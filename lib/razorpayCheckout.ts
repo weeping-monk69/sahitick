@@ -1,0 +1,269 @@
+import type { PaidPlanTier } from '@/lib/accessControl';
+
+export interface RazorpaySuccessPayload {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+export interface RazorpayCheckoutOptions {
+  key: string;
+  amount: number;
+  currency: string;
+  name: string;
+  description: string;
+  order_id: string;
+  prefill?: {
+    name?: string;
+    email?: string;
+  };
+  notes?: Record<string, string>;
+  theme?: {
+    color?: string;
+  };
+  modal?: {
+    ondismiss?: () => void;
+  };
+  handler: (response: RazorpaySuccessPayload) => void | Promise<void>;
+}
+
+interface RazorpayInstance {
+  open: () => void;
+  on: (
+    event: string,
+    callback: (payload: { error?: { description?: string } }) => void
+  ) => void;
+}
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: RazorpayCheckoutOptions) => RazorpayInstance;
+  }
+}
+
+let razorpayScriptPromise: Promise<boolean> | null = null;
+
+/**
+ * Dynamically loads the official Razorpay Checkout v1 browser script once.
+ */
+export function loadRazorpayCheckoutScript(): Promise<boolean> {
+  if (typeof window === 'undefined') {
+    return Promise.resolve(false);
+  }
+  if (typeof window.Razorpay === 'function') {
+    return Promise.resolve(true);
+  }
+  if (razorpayScriptPromise) {
+    return razorpayScriptPromise;
+  }
+
+  razorpayScriptPromise = new Promise<boolean>((resolve) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
+    );
+    if (existing) {
+      existing.addEventListener('load', () => resolve(true), { once: true });
+      existing.addEventListener('error', () => resolve(false), { once: true });
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = () => {
+      razorpayScriptPromise = null;
+      resolve(false);
+    };
+    document.body.appendChild(script);
+  });
+
+  return razorpayScriptPromise;
+}
+
+export interface ValidatedCouponResponse {
+  valid: boolean;
+  source?: 'supabase' | 'local_demo';
+  code?: string;
+  discountPercent?: number;
+  originalAmountPaise?: number;
+  discountPaise?: number;
+  discountedPricePaise?: number;
+  finalAmountPaise?: number;
+  pricesByPlan?: Record<
+    PaidPlanTier,
+    {
+      originalPaise: number;
+      discountPaise: number;
+      finalPaise: number;
+    }
+  >;
+  error?: string;
+}
+
+export async function validateCouponCode(
+  code: string,
+  planTier: PaidPlanTier = 'COMPLETE_PRO'
+): Promise<ValidatedCouponResponse> {
+  const res = await fetch('/api/coupons/validate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code, planTier }),
+  });
+
+  const data = (await res.json()) as ValidatedCouponResponse;
+  return data;
+}
+
+export interface LaunchCheckoutParams {
+  planTier: PaidPlanTier;
+  couponCode?: string | null;
+  onSuccess: (result: {
+    planTier: PaidPlanTier;
+    orderId: string;
+    paymentId: string;
+  }) => void | Promise<void>;
+  onAuthRequired: () => void;
+  onBillingNotConfigured: (message: string) => void;
+  onError: (message: string) => void;
+  onDismiss?: () => void;
+}
+
+/**
+ * Orchestrates the full server-verified Razorpay Checkout lifecycle:
+ * 1. `POST /api/payments/create-order`
+ * 2. Loads `checkout.razorpay.com/v1/checkout.js` & opens Razorpay modal
+ * 3. `POST /api/payments/verify` (HMAC-SHA256 verification + service-role upgrade)
+ */
+export async function launchRazorpayCheckout(
+  params: LaunchCheckoutParams
+): Promise<void> {
+  const {
+    planTier,
+    couponCode,
+    onSuccess,
+    onAuthRequired,
+    onBillingNotConfigured,
+    onError,
+    onDismiss,
+  } = params;
+
+  try {
+    const orderRes = await fetch('/api/payments/create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        planTier,
+        couponCode: couponCode || null,
+      }),
+    });
+
+    const orderJson = (await orderRes.json()) as {
+      orderId?: string;
+      amount?: number;
+      currency?: string;
+      keyId?: string;
+      userEmail?: string;
+      userName?: string;
+      code?: string;
+      error?: string;
+    };
+
+    if (orderRes.status === 401 || orderJson.code === 'AUTH_REQUIRED') {
+      onAuthRequired();
+      return;
+    }
+
+    if (orderRes.status === 503 || orderJson.code === 'BILLING_NOT_CONFIGURED') {
+      onBillingNotConfigured(
+        orderJson.error ??
+          'Razorpay/Supabase credentials are not configured in this local environment.'
+      );
+      return;
+    }
+
+    if (!orderRes.ok || !orderJson.orderId || !orderJson.keyId || !orderJson.amount) {
+      onError(orderJson.error ?? 'Could not initialize Razorpay order.');
+      return;
+    }
+
+    const loaded = await loadRazorpayCheckoutScript();
+    if (!loaded || typeof window.Razorpay !== 'function') {
+      onError(
+        'Failed to load Razorpay Checkout script. Please check your internet connection and retry.'
+      );
+      return;
+    }
+
+    const rzp = new window.Razorpay({
+      key: orderJson.keyId,
+      amount: orderJson.amount,
+      currency: orderJson.currency ?? 'INR',
+      name: 'PrelimsAudit',
+      description:
+        planTier === 'COMPLETE_PRO'
+          ? 'Complete GS-1 + CSAT Prelims Pass (2026)'
+          : 'GS-1 Prelims Behavioral Pass (2026)',
+      order_id: orderJson.orderId,
+      prefill: {
+        name: orderJson.userName || undefined,
+        email: orderJson.userEmail || undefined,
+      },
+      theme: {
+        color: '#4f46e5',
+      },
+      modal: {
+        ondismiss: () => {
+          onDismiss?.();
+        },
+      },
+      handler: async (paymentResponse: RazorpaySuccessPayload) => {
+        try {
+          const verifyRes = await fetch('/api/payments/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(paymentResponse),
+          });
+          const verifyJson = (await verifyRes.json()) as {
+            verified?: boolean;
+            planTier?: PaidPlanTier;
+            orderId?: string;
+            paymentId?: string;
+            error?: string;
+          };
+
+          if (!verifyRes.ok || !verifyJson.verified) {
+            onError(
+              verifyJson.error ??
+                'Payment verification failed. If money was deducted, our webhook will activate your pass automatically within moments.'
+            );
+            return;
+          }
+
+          await onSuccess({
+            planTier: verifyJson.planTier ?? planTier,
+            orderId: verifyJson.orderId ?? paymentResponse.razorpay_order_id,
+            paymentId:
+              verifyJson.paymentId ?? paymentResponse.razorpay_payment_id,
+          });
+        } catch {
+          onError(
+            'Network interruption while verifying payment. Your pass will activate automatically via Razorpay webhook.'
+          );
+        }
+      },
+    });
+
+    rzp.on('payment.failed', (failure) => {
+      onError(
+        failure.error?.description ?? 'Payment was declined or cancelled.'
+      );
+    });
+
+    rzp.open();
+  } catch (err) {
+    onError(
+      err instanceof Error ? err.message : 'Unexpected checkout error.'
+    );
+  }
+}

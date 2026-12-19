@@ -1,0 +1,552 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Flame,
+  Loader2,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+  Tag,
+  X,
+  Zap,
+} from 'lucide-react';
+import {
+  calculateDiscountedPricePaise,
+  formatPaiseAsRupees,
+  PLAN_CATALOG,
+  PLAN_PRICING_PAISE,
+  type PaidPlanTier,
+} from '@/lib/accessControl';
+import {
+  getPersonalizedLeakHook,
+  updateLocalDemoProfileTier,
+} from '@/lib/attemptStore';
+import {
+  launchRazorpayCheckout,
+  validateCouponCode,
+} from '@/lib/razorpayCheckout';
+import { getActiveProfile, isSupabaseConfigured } from '@/lib/supabaseClient';
+import type { Profile } from '@/types/diagnostic';
+
+export type UpgradeTriggerFeature =
+  | 'QUIZ'
+  | 'FIX_MY_LEAKS'
+  | 'MISTAKE_VAULT'
+  | 'CSAT'
+  | 'GENERAL';
+
+export interface UpgradeModalProps {
+  open: boolean;
+  onClose: () => void;
+  personalizedHook?: string | null;
+  recoverableMarks?: number | null;
+  triggerFeature?: UpgradeTriggerFeature;
+  lockedItemTitle?: string;
+  defaultTier?: PaidPlanTier;
+  onUpgradeSuccess?: (updatedProfile: Profile) => void;
+}
+
+const FEATURE_HEADLINES: Record<
+  UpgradeTriggerFeature,
+  { badge: string; title: string; subtitle: string }
+> = {
+  QUIZ: {
+    badge: 'PRO QUIZ UNLOCK',
+    title: 'Unlock Unlimited UPSC Prelims Diagnostics',
+    subtitle:
+      'Go beyond your free trial with the full 15-Yr PYQ Archive, Around-PYQ Satellite Drills, Module Tests, Weekly CA, and Mistake Vault.',
+  },
+  FIX_MY_LEAKS: {
+    badge: 'ADAPTIVE REMEDIATION',
+    title: 'Unlock 15-Q "Fix My Leaks" Corrective Drills',
+    subtitle:
+      'Automatically turn your exact wrong answers, 50-50 misses, and adjacent PYQ satellite concepts into a targeted remediation drill.',
+  },
+  MISTAKE_VAULT: {
+    badge: 'PERSONAL ERROR NOTEBOOK',
+    title: 'Unlock Your Auto-Populated Mistake Vault',
+    subtitle:
+      'Every wrong question organized by Subject, PYQ Concept Cluster, and 8-Factor Mistake Trigger—with trap highlights and revision tracking.',
+  },
+  CSAT: {
+    badge: 'COMPLETE GS-1 + CSAT PASS',
+    title: 'Unlock CSAT Paper-II Behavioral Diagnostics',
+    subtitle:
+      'CSAT quizzes and Reading Comprehension vs Quant ROI diagnostics are included exclusively in the Complete GS-1 + CSAT Pass.',
+  },
+  GENERAL: {
+    badge: 'PRELIMSAUDIT PRO PASS',
+    title: 'Stop Leaking 14–20 Marks Before Prelims Day',
+    subtitle:
+      'One-time season pass with zero subscriptions. Server-verified instant activation via Razorpay UPI, Cards & NetBanking.',
+  },
+};
+
+export default function UpgradeModal({
+  open,
+  onClose,
+  personalizedHook,
+  recoverableMarks,
+  triggerFeature = 'GENERAL',
+  lockedItemTitle,
+  defaultTier = 'COMPLETE_PRO',
+  onUpgradeSuccess,
+}: UpgradeModalProps) {
+  const router = useRouter();
+  const [couponInput, setCouponInput] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    discountPercent: number;
+  } | null>(null);
+  const [couponLoading, setCouponLoading] = useState(false);
+  const [couponError, setCouponError] = useState<string | null>(null);
+
+  const [checkoutLoadingTier, setCheckoutLoadingTier] =
+    useState<PaidPlanTier | null>(null);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [authRequiredPrompt, setAuthRequiredPrompt] = useState(false);
+  const [localFallbackHint, setLocalFallbackHint] = useState<string | null>(
+    null
+  );
+  const [verifiedPlan, setVerifiedPlan] = useState<PaidPlanTier | null>(null);
+
+  const [autoHook, setAutoHook] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setCheckoutError(null);
+    setAuthRequiredPrompt(false);
+    setLocalFallbackHint(null);
+    setVerifiedPlan(null);
+
+    if (!personalizedHook && typeof recoverableMarks !== 'number') {
+      const detected = getPersonalizedLeakHook();
+      setAutoHook(detected.hook);
+    }
+  }, [open, personalizedHook, recoverableMarks]);
+
+  if (!open) return null;
+
+  const effectiveHook =
+    personalizedHook ??
+    (typeof recoverableMarks === 'number' && recoverableMarks > 0
+      ? `You left +${recoverableMarks.toFixed(1)} marks on the table in your free diagnostic test. Fix those exact leaks before Prelims.`
+      : autoHook);
+
+  const headline = FEATURE_HEADLINES[triggerFeature];
+  const discountPct = appliedCoupon?.discountPercent ?? 0;
+  const gsPrice = calculateDiscountedPricePaise('GS_PRO', discountPct);
+  const completePrice = calculateDiscountedPricePaise(
+    'COMPLETE_PRO',
+    discountPct
+  );
+
+  async function handleApplyCoupon(e: React.FormEvent) {
+    e.preventDefault();
+    const cleaned = couponInput.trim().toUpperCase();
+    if (!cleaned) {
+      setAppliedCoupon(null);
+      setCouponError(null);
+      return;
+    }
+
+    setCouponLoading(true);
+    setCouponError(null);
+    try {
+      const res = await validateCouponCode(cleaned, defaultTier);
+      if (!res.valid || !res.code || typeof res.discountPercent !== 'number') {
+        setAppliedCoupon(null);
+        setCouponError(
+          res.error ?? 'Invalid or expired coupon code. Try EARLY100.'
+        );
+      } else {
+        setAppliedCoupon({
+          code: res.code,
+          discountPercent: res.discountPercent,
+        });
+        setCouponError(null);
+      }
+    } catch {
+      setCouponError('Unable to validate coupon right now.');
+    } finally {
+      setCouponLoading(false);
+    }
+  }
+
+  async function handleCheckout(planTier: PaidPlanTier) {
+    setCheckoutError(null);
+    setAuthRequiredPrompt(false);
+    setLocalFallbackHint(null);
+    setCheckoutLoadingTier(planTier);
+
+    await launchRazorpayCheckout({
+      planTier,
+      couponCode: appliedCoupon?.code ?? null,
+      onSuccess: async ({ planTier: activatedTier }) => {
+        setCheckoutLoadingTier(null);
+        setVerifiedPlan(activatedTier);
+        const { profile } = await getActiveProfile();
+        onUpgradeSuccess?.(profile);
+        router.refresh();
+      },
+      onAuthRequired: () => {
+        setCheckoutLoadingTier(null);
+        setAuthRequiredPrompt(true);
+      },
+      onBillingNotConfigured: (msg) => {
+        setCheckoutLoadingTier(null);
+        setLocalFallbackHint(msg);
+      },
+      onError: (msg) => {
+        setCheckoutLoadingTier(null);
+        setCheckoutError(msg);
+      },
+      onDismiss: () => {
+        setCheckoutLoadingTier(null);
+      },
+    });
+  }
+
+  function handleActivateLocalDemoPro(planTier: PaidPlanTier) {
+    const updated = updateLocalDemoProfileTier(planTier);
+    setVerifiedPlan(planTier);
+    onUpgradeSuccess?.(updated);
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/85 p-3 backdrop-blur-sm sm:p-5"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="paywall-upgrade-title"
+    >
+      <div className="relative my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-indigo-500/40 bg-[#0b1120] shadow-2xl shadow-indigo-950/70">
+        {/* Top Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close upgrade modal"
+          className="absolute right-4 top-4 z-10 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        <div className="max-h-[90vh] overflow-y-auto p-5 sm:p-7">
+          {verifiedPlan ? (
+            <div className="py-6 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-300">
+                <CheckCircle2 className="h-7 w-7" />
+              </div>
+              <h3 className="mt-4 text-xl font-bold text-white">
+                {PLAN_CATALOG[verifiedPlan].name} Activated!
+              </h3>
+              <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-300">
+                Your entitlement is now unlocked. Enjoy unlimited 15-Yr PYQs,
+                Around-PYQ Satellite Drills, Module Tests, Mistake Vault, and
+                Fix-My-Leaks quizzes.
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+              >
+                Continue to Unlocked Feature
+              </button>
+            </div>
+          ) : (
+            <>
+              {/* Header & Personalized Hook */}
+              <div className="pr-8">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-300">
+                  <Lock className="h-3 w-3" />
+                  {headline.badge}
+                </div>
+
+                <h3
+                  id="paywall-upgrade-title"
+                  className="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl"
+                >
+                  {headline.title}
+                </h3>
+
+                {lockedItemTitle && (
+                  <p className="mt-1 text-xs font-medium text-indigo-300">
+                    Locked item: {lockedItemTitle}
+                  </p>
+                )}
+
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                  {headline.subtitle}
+                </p>
+              </div>
+
+              {effectiveHook && (
+                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-emerald-500/10 p-3.5">
+                  <Flame className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                  <p className="text-xs font-medium leading-relaxed text-amber-100 sm:text-[13px]">
+                    {effectiveHook}
+                  </p>
+                </div>
+              )}
+
+              {/* Coupon Input Bar */}
+              <div className="mt-5">
+                <form
+                  onSubmit={handleApplyCoupon}
+                  className="flex flex-col gap-2 sm:flex-row"
+                >
+                  <div className="relative flex-1">
+                    <Tag className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    <input
+                      type="text"
+                      value={couponInput}
+                      onChange={(e) => setCouponInput(e.target.value)}
+                      placeholder="Have a coupon code? Try EARLY100 for 20% off"
+                      className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-slate-100 placeholder:normal-case placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={couponLoading}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-indigo-500/50 hover:bg-slate-700 disabled:opacity-50"
+                  >
+                    {couponLoading && (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    )}
+                    Apply Coupon
+                  </button>
+                </form>
+
+                {appliedCoupon && (
+                  <div className="mt-2 flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-300">
+                    <span>
+                      Coupon{' '}
+                      <strong className="font-mono">
+                        {appliedCoupon.code}
+                      </strong>{' '}
+                      applied — {appliedCoupon.discountPercent}% server-verified
+                      discount!
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAppliedCoupon(null);
+                        setCouponInput('');
+                      }}
+                      className="text-emerald-200 hover:text-white"
+                      aria-label="Remove coupon"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+
+                {couponError && (
+                  <p className="mt-2 text-xs text-rose-400">{couponError}</p>
+                )}
+              </div>
+
+              {/* Error / Auth / Local Demo Feedback */}
+              {authRequiredPrompt && (
+                <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-indigo-500/40 bg-indigo-950/40 p-3.5 sm:flex-row sm:items-center">
+                  <div className="text-xs text-indigo-100">
+                    Sign in to bind your Pro pass securely to your Supabase
+                    account before completing Razorpay checkout.
+                  </div>
+                  <Link
+                    href="/login?next=/pricing"
+                    onClick={onClose}
+                    className="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                  >
+                    Sign In &amp; Upgrade
+                  </Link>
+                </div>
+              )}
+
+              {checkoutError && (
+                <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-200">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                  <span>{checkoutError}</span>
+                </div>
+              )}
+
+              {localFallbackHint && (
+                <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-100">
+                  <div className="font-semibold text-amber-200">
+                    Local Demo Environment Detected
+                  </div>
+                  <p className="mt-1 text-amber-100/80">{localFallbackHint}</p>
+                </div>
+              )}
+
+              {/* Plan Cards: ₹499 GS-1 Pass vs Highlighted "Best Value" ₹699 Complete Pass */}
+              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {/* GS_PRO Card */}
+                <div
+                  className={`flex flex-col justify-between rounded-2xl border p-5 ${
+                    defaultTier === 'GS_PRO'
+                      ? 'border-indigo-500/60 bg-slate-900/90'
+                      : 'border-slate-800 bg-slate-950/75'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-300">
+                        GS_PRO
+                      </span>
+                      <span className="text-[11px] text-slate-400">
+                        One-time pass
+                      </span>
+                    </div>
+
+                    <h4 className="mt-3 text-lg font-semibold text-white">
+                      {PLAN_CATALOG.GS_PRO.name}
+                    </h4>
+
+                    <div className="mt-3 flex items-baseline gap-2">
+                      <span className="font-mono text-3xl font-bold text-white tabular-nums">
+                        {formatPaiseAsRupees(gsPrice.finalPaise)}
+                      </span>
+                      {discountPct > 0 && (
+                        <span className="font-mono text-sm text-slate-500 line-through tabular-nums">
+                          {formatPaiseAsRupees(PLAN_PRICING_PAISE.GS_PRO)}
+                        </span>
+                      )}
+                      <span className="text-[11px] text-slate-400">
+                        till Prelims 2026
+                      </span>
+                    </div>
+
+                    <ul className="mt-4 space-y-2 border-t border-slate-800/80 pt-4 text-xs text-slate-300">
+                      {PLAN_CATALOG.GS_PRO.features.slice(0, 6).map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={checkoutLoadingTier !== null}
+                    onClick={() => handleCheckout('GS_PRO')}
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/50 bg-indigo-500/15 py-2.5 text-xs font-semibold text-indigo-100 transition hover:bg-indigo-600 hover:text-white disabled:opacity-50"
+                  >
+                    {checkoutLoadingTier === 'GS_PRO' ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        Opening Razorpay…
+                      </>
+                    ) : (
+                      <>
+                        Pay {formatPaiseAsRupees(gsPrice.finalPaise)} — GS-1
+                        Pass
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* COMPLETE_PRO Card (Highlighted Best Value) */}
+                <div className="relative flex flex-col justify-between rounded-2xl border-2 border-indigo-500/75 bg-gradient-to-b from-[#131c3d] via-[#0d142c] to-[#0a1020] p-5 shadow-lg shadow-indigo-950/50">
+                  <div className="absolute -top-3 right-4 inline-flex items-center gap-1 rounded-full bg-indigo-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow">
+                    <Sparkles className="h-3 w-3" />
+                    Best Value
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="rounded bg-indigo-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-200">
+                        COMPLETE_PRO
+                      </span>
+                      <span className="text-[11px] text-indigo-200/80">
+                        GS-1 + CSAT II
+                      </span>
+                    </div>
+
+                    <h4 className="mt-3 text-lg font-semibold text-white">
+                      {PLAN_CATALOG.COMPLETE_PRO.name}
+                    </h4>
+
+                    <div className="mt-3 flex items-baseline gap-2">
+                      <span className="font-mono text-3xl font-bold text-white tabular-nums">
+                        {formatPaiseAsRupees(completePrice.finalPaise)}
+                      </span>
+                      {discountPct > 0 && (
+                        <span className="font-mono text-sm text-slate-500 line-through tabular-nums">
+                          {formatPaiseAsRupees(PLAN_PRICING_PAISE.COMPLETE_PRO)}
+                        </span>
+                      )}
+                      <span className="text-[11px] text-indigo-200/75">
+                        till Prelims 2026
+                      </span>
+                    </div>
+
+                    <ul className="mt-4 space-y-2 border-t border-indigo-500/20 pt-4 text-xs text-slate-200">
+                      {PLAN_CATALOG.COMPLETE_PRO.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={checkoutLoadingTier !== null}
+                    onClick={() => handleCheckout('COMPLETE_PRO')}
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:bg-indigo-500 disabled:opacity-50"
+                  >
+                    {checkoutLoadingTier === 'COMPLETE_PRO' ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        Opening Razorpay…
+                      </>
+                    ) : (
+                      <>
+                        Pay {formatPaiseAsRupees(completePrice.finalPaise)} —
+                        Complete GS-1 + CSAT
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Trust Strip + Local Demo Mode Preview Button */}
+              <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-4 sm:flex-row">
+                <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                    Razorpay HMAC-SHA256 Verified
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                    UPI, Cards &amp; NetBanking
+                  </span>
+                </div>
+
+                {!isSupabaseConfigured && (
+                  <button
+                    type="button"
+                    onClick={() => handleActivateLocalDemoPro('COMPLETE_PRO')}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+                  >
+                    <Zap className="h-3.5 w-3.5" />
+                    Preview Pro Locally (Demo Mode)
+                  </button>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
