@@ -325,14 +325,14 @@ export default function TestHub({
       {/* Section Header */}
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#101217] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-400 ring-1 ring-inset ring-white/[0.04]">
             <Target className="h-3.5 w-3.5" />
             Interactive Behavioral Test Hub
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#F5F5F7] sm:text-3xl">
             Audit Your Prelims Temperament Across 5 Exam Tiers
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-slate-400">
+          <p className="mt-2 max-w-2xl text-sm text-[#9CA3AF]">
             Every test captures statement-marking logic, option eliminations,
             confidence tags, and switch telemetry—never just a raw score out of
             200.
@@ -343,18 +343,18 @@ export default function TestHub({
           {(!isSupabaseConfigured || profileSource === 'supabase') &&
             profile &&
             !isProProfile(profile) && (
-              <div className="flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-emerald-200">
+              <div className="flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-emerald-300 tabular-nums">
                 <span>
                   Free Left:{' '}
-                  {getRemainingFreeTrials(profile).fullMocksRemaining} Mock •{' '}
+                  {getRemainingFreeTrials(profile).fullMocksRemaining} Mock ·{' '}
                   {getRemainingFreeTrials(profile).miniDrillsRemaining} Drills
                 </span>
               </div>
             )}
-          <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-400">
+          <div className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-1.5 text-xs text-[#9CA3AF]">
             <span
               className={`h-2 w-2 rounded-full ${
-                dataSource === 'supabase' ? 'bg-emerald-400' : 'bg-indigo-400'
+                dataSource === 'supabase' ? 'bg-emerald-400' : 'bg-emerald-500/60'
               }`}
             />
             <span>
@@ -371,7 +371,7 @@ export default function TestHub({
         <div
           role="tablist"
           aria-label="UPSC Test Hub Categories"
-          className="inline-flex min-w-full gap-1.5 rounded-xl border border-slate-800/90 bg-slate-900/80 p-1.5 sm:grid sm:grid-cols-5"
+          className="inline-flex min-w-full gap-1.5 rounded-xl border border-white/[0.08] bg-[#101217] p-1.5 ring-1 ring-inset ring-white/[0.04] sm:grid sm:grid-cols-5"
         >
           {TABS.map((tab) => {
             const Icon = tab.icon;
@@ -387,23 +387,23 @@ export default function TestHub({
                 onClick={() => setActiveTab(tab.key)}
                 className={`group flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-medium transition-all sm:text-[13px] ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-950/60'
-                    : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
+                    ? 'bg-[#1C202B] text-[#F5F5F7] ring-1 ring-inset ring-emerald-500/35 shadow-sm'
+                    : 'text-[#9CA3AF] hover:bg-white/[0.03] hover:text-[#F5F5F7]'
                 }`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
                     isActive
-                      ? 'text-indigo-100'
-                      : 'text-slate-500 group-hover:text-slate-300'
+                      ? 'text-emerald-400'
+                      : 'text-[#6B7280] group-hover:text-[#9CA3AF]'
                   }`}
                 />
                 <span className="whitespace-nowrap">{tab.shortLabel}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
                     isActive
-                      ? 'bg-indigo-500/50 text-white'
-                      : 'bg-slate-800 text-slate-400'
+                      ? 'bg-emerald-500/15 text-emerald-300'
+                      : 'bg-white/[0.05] text-[#6B7280]'
                   }`}
                 >
                   {count}
@@ -415,14 +415,14 @@ export default function TestHub({
       </div>
 
       {/* Active Tab Context Banner */}
-      <div className="mb-6 flex flex-col justify-between gap-2 rounded-xl border border-slate-800/70 bg-slate-900/40 px-4 py-3 sm:flex-row sm:items-center">
+      <div className="mb-6 flex flex-col justify-between gap-2 rounded-xl border border-white/[0.07] bg-[#101217]/80 px-4 py-3 sm:flex-row sm:items-center">
         <div>
-          <h3 className="text-sm font-semibold text-slate-100">
+          <h3 className="text-sm font-semibold text-[#F5F5F7]">
             {activeTabDef.label}
           </h3>
-          <p className="text-xs text-slate-400">{activeTabDef.subtitle}</p>
+          <p className="text-xs text-[#9CA3AF]">{activeTabDef.subtitle}</p>
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-slate-400">
+        <div className="flex items-center gap-3 text-[11px] text-[#9CA3AF]">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Must-Do
@@ -467,83 +467,83 @@ export default function TestHub({
           return (
             <div
               key={quiz.id}
-              className={`group relative flex flex-col justify-between rounded-2xl border p-5 transition-all ${
+              className={`group relative flex flex-col justify-between rounded-2xl border p-5 ring-1 ring-inset ring-white/[0.04] transition-all sm:p-6 ${
                 unlocked
-                  ? 'border-slate-800 bg-[#0b1120]/90 hover:border-indigo-500/50 hover:bg-[#0e1629]'
-                  : 'border-slate-800/80 bg-[#090e1a]/80 hover:border-slate-700'
+                  ? 'border-white/[0.08] bg-[#101217] hover:border-emerald-500/35 hover:bg-[#14171F]'
+                  : 'border-white/[0.07] bg-[#0D0F14] hover:border-emerald-500/35'
               }`}
             >
               <div>
                 {/* Top Meta Row */}
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-md border border-slate-700/80 bg-slate-800/80 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-300">
+                    <span className="rounded-md border border-white/[0.08] bg-[#14171F] px-2 py-0.5 font-mono text-[10px] font-medium text-[#D1D5DB]">
                       {quiz.paper_type === 'GS_1' ? 'GS PAPER I' : 'CSAT II'}
                     </span>
                     {quiz.subject_filter && (
-                      <span className="rounded-md bg-indigo-500/10 px-2 py-0.5 text-[11px] font-medium text-indigo-300">
+                      <span className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-0.5 text-[11px] font-medium text-[#9CA3AF]">
                         {quiz.subject_filter}
                       </span>
                     )}
                   </div>
 
                   {access.reason === 'ALLOWED_FREE_TRIAL' ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-emerald-300">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-emerald-400">
                       <Sparkles className="h-3 w-3" />
                       FREE TRIAL
                     </span>
                   ) : unlocked ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-indigo-400/40 bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-200">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
                       <ShieldCheck className="h-3 w-3" />
                       PRO UNLOCKED
                     </span>
                   ) : access.reason === 'FREE_FULL_MOCK_EXHAUSTED' ||
                     access.reason === 'FREE_MINI_DRILL_EXHAUSTED' ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-400">
                       <Lock className="h-3 w-3" />
                       TRIAL USED
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-400">
                       <Lock className="h-3 w-3" />
-                      PRO PASS
+                      FOUNDING SEAT
                     </span>
                   )}
                 </div>
 
                 {/* Title & Description */}
-                <h4 className="text-base font-semibold leading-snug text-white sm:text-lg">
+                <h4 className="text-base font-semibold tracking-[-0.015em] leading-snug text-[#F5F5F7] sm:text-lg">
                   {quiz.title}
                 </h4>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
                   {quiz.description}
                 </p>
 
                 {/* Metrics Strip */}
-                <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
+                <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-white/[0.07] bg-[#090A0D]/80 p-3">
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6B7280]">
                       Questions
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-slate-200 tabular-nums">
-                      <FileText className="h-3.5 w-3.5 text-indigo-400" />
+                    <div className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-[#F5F5F7] tabular-nums">
+                      <FileText className="h-3.5 w-3.5 text-emerald-400" />
                       {quiz.question_count} Qs
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6B7280]">
                       Duration
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-slate-200 tabular-nums">
-                      <Clock className="h-3.5 w-3.5 text-indigo-400" />
+                    <div className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-[#F5F5F7] tabular-nums">
+                      <Clock className="h-3.5 w-3.5 text-emerald-400" />
                       {formatMinutes(quiz.duration_seconds)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6B7280]">
                       Max Marks
                     </div>
-                    <div className="mt-0.5 font-mono text-sm font-semibold text-slate-200 tabular-nums">
+                    <div className="mt-0.5 font-mono text-sm font-semibold text-[#F5F5F7] tabular-nums">
                       {quiz.estimated_marks} M
                     </div>
                   </div>
@@ -551,22 +551,22 @@ export default function TestHub({
 
                 {/* Selection Tier Blueprint */}
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-                  <span className="text-slate-500">Tier Mix:</span>
-                  <span className="rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-emerald-300 tabular-nums">
+                  <span className="text-[#6B7280]">Tier Mix:</span>
+                  <span className="rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-emerald-400 tabular-nums">
                     {mustDoCount} Must-Do
                   </span>
-                  <span className="rounded bg-amber-500/10 px-2 py-0.5 font-mono text-amber-300 tabular-nums">
+                  <span className="rounded bg-amber-500/10 px-2 py-0.5 font-mono text-amber-400 tabular-nums">
                     {fiftyCount} 50-50
                   </span>
-                  <span className="rounded bg-rose-500/10 px-2 py-0.5 font-mono text-rose-300 tabular-nums">
+                  <span className="rounded bg-rose-500/10 px-2 py-0.5 font-mono text-rose-400 tabular-nums">
                     {bouncerCount} Bouncer
                   </span>
                 </div>
               </div>
 
               {/* Action Row */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-4">
-                <span className="text-xs text-slate-500">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-4">
+                <span className="text-xs text-[#6B7280]">
                   {unlocked
                     ? 'Includes 50-50 ROI & Trap Audit'
                     : 'Included in ₹399 GS-1 & ₹599 Complete Founding Seat'}
@@ -577,19 +577,19 @@ export default function TestHub({
                     <button
                       type="button"
                       onClick={() => openPreview(quiz)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#14171F] px-2.5 py-2 text-xs font-medium text-[#D1D5DB] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
                     >
                       Quick Preview
                     </button>
                     <Link
                       href={`/quiz/${quiz.id}?mode=practice`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
                     >
                       Practice
                     </Link>
                     <Link
                       href={`/quiz/${quiz.id}?mode=exam`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
                     >
                       Start Exam
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -605,10 +605,10 @@ export default function TestHub({
                         isCsat: quiz.paper_type === 'CSAT',
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:border-indigo-500/60 hover:bg-indigo-600 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white active:scale-[0.98]"
                   >
-                    <Lock className="h-3.5 w-3.5 text-amber-400" />
-                    Unlock Pro
+                    <Lock className="h-3.5 w-3.5" />
+                    Unlock Seat
                   </button>
                 )}
               </div>
@@ -620,31 +620,31 @@ export default function TestHub({
       {/* Interactive Diagnostic Question & Telemetry Preview Modal */}
       {previewQuiz && currentQuestion && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={previewQuiz.title}
         >
-          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b1120] shadow-2xl">
+          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101217] ring-1 ring-inset ring-white/[0.04] shadow-2xl">
             {/* Modal Top Bar */}
-            <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-white/[0.07] bg-[#14171F]/80 px-5 py-3.5">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                  <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
                     FREE TRIAL DIAGNOSTIC PREVIEW
                   </span>
-                  <span className="font-mono text-xs text-slate-400 tabular-nums">
+                  <span className="font-mono text-xs text-[#9CA3AF] tabular-nums">
                     Q {previewIndex + 1} / {previewQuestions.length}
                   </span>
                 </div>
-                <h3 className="mt-1 text-sm font-semibold text-white">
+                <h3 className="mt-1 text-sm font-semibold text-[#F5F5F7]">
                   {previewQuiz.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewQuiz(null)}
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                className="rounded-lg p-1.5 text-[#9CA3AF] transition hover:bg-white/[0.06] hover:text-[#F5F5F7]"
                 aria-label="Close preview"
               >
                 <X className="h-5 w-5" />
@@ -820,11 +820,11 @@ export default function TestHub({
               </div>
 
               {/* Confidence Tagging (Core Behavioral Engine Input) */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800/90 bg-slate-900/40 p-3">
-                <span className="text-xs font-medium text-slate-300">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#090A0D]/70 p-3">
+                <span className="text-xs font-medium text-[#D1D5DB]">
                   Behavioral Confidence Tag:
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {(
                     [
                       { key: 'SURE', label: '100% Sure' },
@@ -839,8 +839,8 @@ export default function TestHub({
                       onClick={() => setConfidenceTag(tag.key)}
                       className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                         confidenceTag === tag.key
-                          ? 'border-indigo-400 bg-indigo-500/20 text-indigo-200'
-                          : 'border-slate-700 bg-slate-900 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+                          ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                          : 'border-white/[0.08] bg-[#101217] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
                       }`}
                     >
                       {tag.label}
@@ -851,7 +851,7 @@ export default function TestHub({
 
               {/* Post-Mortem Reveal */}
               {revealed && (
-                <div className="mt-5 rounded-xl border border-indigo-500/30 bg-slate-900/90 p-4">
+                <div className="mt-5 rounded-xl border border-emerald-500/25 bg-[#14171F] p-4">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs font-semibold">
                       {selectedOption === currentQuestion.correct_option ? (
@@ -871,19 +871,19 @@ export default function TestHub({
                       )}
                     </div>
                     {savedNotice && (
-                      <span className="font-mono text-[10px] text-indigo-300">
+                      <span className="font-mono text-[10px] text-emerald-400">
                         {savedNotice}
                       </span>
                     )}
                   </div>
 
-                  <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
+                  <p className="text-xs leading-relaxed text-[#D1D5DB] sm:text-sm">
                     {currentQuestion.explanation}
                   </p>
 
                   {currentQuestion.trap_keywords.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-800 pt-3">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-300">
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/[0.07] pt-3">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-400">
                         <Flame className="h-3.5 w-3.5" />
                         Examiner Trap Keywords:
                       </span>
@@ -902,7 +902,7 @@ export default function TestHub({
             </div>
 
             {/* Modal Footer Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900/90 px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-[#14171F]/80 px-5 py-3.5">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -912,7 +912,7 @@ export default function TestHub({
                     resetQuestionState();
                     setSavedNotice(null);
                   }}
-                  className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800 disabled:opacity-40"
+                  className="rounded-lg border border-white/[0.09] px-3 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:bg-white/[0.05] disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -926,7 +926,7 @@ export default function TestHub({
                     resetQuestionState();
                     setSavedNotice(null);
                   }}
-                  className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800 disabled:opacity-40"
+                  className="rounded-lg border border-white/[0.09] px-3 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:bg-white/[0.05] disabled:opacity-40"
                 >
                   Next Question
                 </button>
@@ -936,7 +936,7 @@ export default function TestHub({
                 <button
                   type="button"
                   onClick={handleRevealAndLog}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
                 >
                   Check Diagnostic Post-Mortem
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -953,7 +953,7 @@ export default function TestHub({
                       setPreviewQuiz(null);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
                 >
                   {previewIndex < previewQuestions.length - 1
                     ? 'Next Diagnostic Question'

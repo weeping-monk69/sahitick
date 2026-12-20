@@ -252,10 +252,10 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#060913] text-slate-300">
-        <Loader2 className="h-6 w-6 animate-spin text-indigo-400" />
-        <p className="text-xs text-slate-400">
-          Running 8-Factor Behavioral Post-Mortem Engine…
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#090A0D] text-[#D1D5DB]">
+        <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
+        <p className="text-xs text-[#9CA3AF]">
+          Running 8-Signal Behavioral Post-Mortem Engine…
         </p>
       </div>
     );
@@ -263,12 +263,14 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
 
   if (!attempt || !diagnostic) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#060913] px-4">
-        <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-center">
-          <h1 className="text-lg font-semibold text-white">Report Not Found</h1>
-          <p className="mt-2 text-xs leading-relaxed text-slate-400">
+      <div className="flex min-h-screen items-center justify-center bg-[#090A0D] px-4">
+        <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#101217] p-6 text-center ring-1 ring-inset ring-white/[0.04]">
+          <h1 className="text-lg font-semibold text-[#F5F5F7]">
+            Report Not Found
+          </h1>
+          <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF]">
             No saved attempt was found for ID{' '}
-            <code className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-slate-300">
+            <code className="rounded bg-[#090A0D] px-1.5 py-0.5 font-mono text-[#D1D5DB]">
               {params.attemptId}
             </code>
             . Take a free diagnostic mock or open our live sample report.
@@ -276,14 +278,14 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
             <Link
               href={`/report/${DEMO_ATTEMPT_ID}`}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500"
             >
               <Sparkles className="h-3.5 w-3.5" />
               View Sample Diagnostic Report
             </Link>
             <Link
               href="/#test-hub"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-800"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.09] bg-[#14171F] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Test Hub
@@ -314,29 +316,29 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
       : 0;
 
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100">
+    <div className="min-h-screen overflow-x-hidden bg-[#090A0D] text-[#F5F5F7]">
       {/* Sticky Top Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060913]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#090A0D]/75 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <Link
               href="/#test-hub"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#101217] text-[#9CA3AF] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
               aria-label="Back to Test Hub"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-indigo-400">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400">
                 <Activity className="h-3 w-3" />
-                Post-Mortem Behavioral Audit
+                Post-Mortem Audit
                 {source === 'demo' && (
                   <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] text-amber-300">
-                    SAMPLE REPORT
+                    SAMPLE
                   </span>
                 )}
               </div>
-              <h1 className="truncate text-sm font-semibold text-white sm:text-base">
+              <h1 className="truncate text-sm font-semibold text-[#F5F5F7] sm:text-base">
                 {quizTitle}
               </h1>
             </div>
@@ -345,21 +347,21 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/mistake-vault"
-              className="hidden items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500/50 hover:text-white sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:border-emerald-500/35 hover:text-[#F5F5F7] sm:inline-flex"
             >
-              <BookMarked className="h-3.5 w-3.5 text-indigo-400" />
+              <BookMarked className="h-3.5 w-3.5 text-emerald-400" />
               Mistake Vault
             </Link>
             <a
               href="#share-score-card"
-              className="hidden items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500/50 hover:text-white md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:border-emerald-500/35 hover:text-[#F5F5F7] md:inline-flex"
             >
               <Share2 className="h-3.5 w-3.5 text-emerald-400" />
               Share Card
             </a>
             <Link
               href={`/quiz/${attempt.quiz_id}?mode=practice`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-600 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Review in Practice</span>
@@ -373,48 +375,52 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
         {/* ================================================================= */}
         {/* 1. HERO REALITY CHECK BANNER                                      */}
         {/* ================================================================= */}
-        <section className="relative overflow-hidden rounded-3xl border border-indigo-500/40 bg-gradient-to-br from-[#0e1630] via-[#0b1120] to-[#080d1a] p-5 shadow-2xl shadow-indigo-950/30 sm:p-7">
+        <section className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] shadow-[0_24px_70px_rgba(0,0,0,0.5)] sm:p-7">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-500/[0.08] blur-3xl"
           />
 
           <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
             {/* Actual vs Potential Score Comparison */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
                 <Flame className="h-3.5 w-3.5 text-amber-400" />
                 Prelims Reality Check • {scoringSchemeLabel}
               </div>
 
               <div className="mt-4 flex flex-wrap items-end gap-5 sm:gap-8">
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9CA3AF]">
                     Actual Net Score
                   </div>
                   <div className="mt-1 flex items-baseline gap-2">
-                    <span className="font-mono text-4xl font-extrabold tracking-tight text-white tabular-nums sm:text-5xl">
+                    <span className="font-mono text-4xl font-semibold tracking-tight text-[#F5F5F7] tabular-nums sm:text-5xl">
                       {diagnostic.net_score.toFixed(2)}
                     </span>
-                    <span className="font-mono text-sm text-slate-500 tabular-nums">
+                    <span className="font-mono text-sm text-[#6B7280] tabular-nums">
                       / {diagnostic.max_score.toFixed(0)}
                     </span>
                   </div>
                 </div>
 
-                <div className="hidden pb-2 text-2xl font-bold text-indigo-400 sm:block">
+                <div className="hidden pb-2 text-2xl font-semibold text-emerald-400 sm:block">
                   →
                 </div>
 
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-wider text-emerald-300">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400">
                     Potential Score
                   </div>
                   <div className="mt-1 flex items-baseline gap-2">
-                    <span className="font-mono text-4xl font-extrabold tracking-tight text-emerald-300 tabular-nums sm:text-5xl">
+                    <span className="font-mono text-4xl font-semibold tracking-tight text-emerald-400 tabular-nums sm:text-5xl">
                       {diagnostic.potential_score.toFixed(2)}
                     </span>
-                    <span className="font-mono text-sm text-emerald-500/80 tabular-nums">
+                    <span className="font-mono text-sm text-emerald-500/70 tabular-nums">
                       / {diagnostic.max_score.toFixed(0)}
                     </span>
                   </div>
@@ -517,7 +523,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
         {/* ================================================================= */}
         <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* 50-50 Battleground Card */}
-          <div className="flex flex-col justify-between rounded-2xl border border-amber-500/30 bg-[#0b1120] p-5 lg:col-span-6">
+          <div className="flex flex-col justify-between rounded-2xl border border-amber-500/25 bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] lg:col-span-6">
             <div>
               <div className="flex items-center justify-between">
                 <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-amber-400">
@@ -645,36 +651,36 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
           </div>
 
           {/* Selection Discipline Matrix */}
-          <div className="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 lg:col-span-6">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] lg:col-span-6">
             <div className="flex items-center justify-between">
-              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-indigo-400">
+              <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Selection Discipline Matrix
               </div>
-              <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+              <span className="font-mono text-[11px] text-[#9CA3AF] tabular-nums">
                 Must-Do Accuracy: {mustDoHitPct}%
               </span>
             </div>
-            <h2 className="mt-0.5 text-base font-semibold text-white">
+            <h2 className="mt-0.5 text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
               Paper-Reading &amp; Bouncer Skipping Audit
             </h2>
 
-            {/* 3 Core Matrix Counters */}
-            <div className="mt-4 grid grid-cols-3 gap-2.5">
-              <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/20 p-3.5 text-center">
-                <div className="font-mono text-2xl font-extrabold text-indigo-300 tabular-nums sm:text-3xl">
+            {/* 3 Core Matrix Counters (Responsive for narrow mobile viewports) */}
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] p-3.5 text-center">
+                <div className="font-mono text-2xl font-semibold text-emerald-400 tabular-nums sm:text-3xl">
                   {disc.smart_bouncer_skips}
                 </div>
-                <div className="mt-1 text-[11px] font-semibold text-indigo-100">
+                <div className="mt-1 text-[11px] font-semibold text-[#F5F5F7]">
                   Smart Bouncer Skips
                 </div>
-                <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                <div className="mt-0.5 font-mono text-[10px] text-[#9CA3AF]">
                   Skipped &lt;25s
                 </div>
               </div>
 
-              <div className="rounded-xl border border-rose-500/35 bg-rose-950/25 p-3.5 text-center">
-                <div className="font-mono text-2xl font-extrabold text-rose-400 tabular-nums sm:text-3xl">
+              <div className="rounded-xl border border-rose-500/30 bg-rose-500/[0.06] p-3.5 text-center">
+                <div className="font-mono text-2xl font-semibold text-rose-400 tabular-nums sm:text-3xl">
                   {disc.ego_bouncer_traps}
                 </div>
                 <div className="mt-1 text-[11px] font-semibold text-rose-100">
@@ -685,8 +691,8 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-amber-500/35 bg-amber-950/20 p-3.5 text-center">
-                <div className="font-mono text-2xl font-extrabold text-amber-300 tabular-nums sm:text-3xl">
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.06] p-3.5 text-center">
+                <div className="font-mono text-2xl font-semibold text-amber-400 tabular-nums sm:text-3xl">
                   {disc.must_do_missed}
                 </div>
                 <div className="mt-1 text-[11px] font-semibold text-amber-100">
@@ -745,14 +751,14 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
         {/* ================================================================= */}
         {/* 4. 3-BUCKET PERFORMANCE SPLIT & SUBJECT/MODULE DRILL-DOWN TABLE   */}
         {/* ================================================================= */}
-        <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0b1120] p-5 sm:p-6">
+        <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-indigo-400">
+              <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400">
                 <Layers className="h-3.5 w-3.5" />
                 3-Bucket Content Audit &amp; Subject Drill-Down
               </div>
-              <h2 className="mt-0.5 text-base font-semibold text-white">
+              <h2 className="mt-0.5 text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
                 Verbatim PYQs vs Around-PYQ Peripheral Static vs Weekly CA
               </h2>
             </div>
@@ -926,18 +932,18 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
         {/* ================================================================= */}
         {/* 5. ACTION CTA BANNER — LAUNCH 15-Q FIX MY LEAKS QUIZ              */}
         {/* ================================================================= */}
-        <section className="relative overflow-hidden rounded-2xl border border-indigo-500/50 bg-gradient-to-r from-indigo-950/75 via-[#131c3d] to-[#0d152e] p-5 sm:p-6">
+        <section className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#14171F] p-5 ring-1 ring-inset ring-white/[0.05] sm:p-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-200">
-                <Zap className="h-3 w-3 text-amber-300" />
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
+                <Zap className="h-3 w-3" />
                 Adaptive Behavioral Remediation
               </div>
-              <h2 className="mt-2 text-lg font-bold text-white sm:text-xl">
+              <h2 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-[#F5F5F7] sm:text-xl">
                 Turn Your +{recoverable.toFixed(2)} Leaked Marks Into Locked
                 Cutoff Points
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1 text-xs leading-relaxed text-[#9CA3AF]">
                 Auto-assembles a targeted 15-question corrective drill from your
                 wrong answers, missed Must-Dos, and surrounding Around-PYQ
                 concept clusters—with trap-keyword practice coaching built in.
@@ -949,7 +955,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
                 type="button"
                 disabled={fixLeaksBusy}
                 onClick={() => void launchFixMyLeaks()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/70 transition hover:bg-indigo-500 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] disabled:opacity-60"
               >
                 {fixLeaksBusy ? (
                   <>
@@ -958,7 +964,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
                   </>
                 ) : (
                   <>
-                    <Sparkles className="h-4 w-4 text-amber-300" />
+                    <Sparkles className="h-4 w-4" />
                     Launch 15-Q Fix My Leaks Quiz
                     <ArrowRight className="h-4 w-4" />
                   </>

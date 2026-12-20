@@ -102,10 +102,10 @@ export function renderWeeklyPulseEmail(
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;">
 <tr><td align="center" style="padding:24px 12px;">
   <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;">
-    <tr><td style="background:#312e81;padding:20px 24px;">
-      <div style="font-size:12px;color:#c7d2fe;letter-spacing:.06em;text-transform:uppercase;">PrelimsAudit · Weekly Pulse</div>
-      <div style="font-size:22px;font-weight:700;color:#ffffff;margin-top:4px;">Hi ${escapeHtml(first)}, here's your week</div>
-      <div style="font-size:12px;color:#a5b4fc;margin-top:2px;">${escapeHtml(analysis.week_start)} → ${escapeHtml(analysis.week_end)}</div>
+    <tr><td style="background:#090A0D;padding:22px 24px;border-bottom:2px solid #10B981;">
+      <div style="font-size:11px;color:#34D399;letter-spacing:.08em;text-transform:uppercase;font-weight:700;">SahiTick · sahitick.in · Weekly Pulse</div>
+      <div style="font-size:22px;font-weight:700;color:#F5F5F7;margin-top:6px;">Hi ${escapeHtml(first)}, here's your week</div>
+      <div style="font-size:12px;color:#9CA3AF;margin-top:3px;">${escapeHtml(analysis.week_start)} → ${escapeHtml(analysis.week_end)}</div>
     </td></tr>
 
     <tr><td style="padding:24px;">
@@ -134,13 +134,13 @@ export function renderWeeklyPulseEmail(
       </div>
 
       <div class="cta" style="text-align:center;margin:28px 0 8px;">
-        <a href="${escapeHtml(quizUrl)}" style="display:inline-block;background:#4f46e5;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:10px;">${WEEKLY_PULSE_CTA_LABEL}</a>
+        <a href="${escapeHtml(quizUrl)}" style="display:inline-block;background:#059669;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:10px;">${WEEKLY_PULSE_CTA_LABEL}</a>
         <div style="font-size:12px;color:#64748b;margin-top:10px;">60% fresh questions from your weakest clusters · 40% habit-correction drills</div>
       </div>
     </td></tr>
 
-    <tr><td style="background:#f8fafc;padding:16px 24px;font-size:12px;color:#94a3b8;text-align:center;">
-      ${params.reportsUrl ? `<a href="${escapeHtml(params.reportsUrl)}" style="color:#6366f1;">View full report history</a> · ` : ''}You receive this because weekly emails are enabled on your PrelimsAudit account.
+    <tr><td style="background:#f8fafc;padding:16px 24px;font-size:12px;color:#64748b;text-align:center;">
+      ${params.reportsUrl ? `<a href="${escapeHtml(params.reportsUrl)}" style="color:#059669;font-weight:600;">View full report history</a> · ` : ''}You receive this because weekly emails are enabled on your SahiTick (sahitick.in) account.
     </td></tr>
   </table>
 </td></tr>

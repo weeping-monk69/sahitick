@@ -59,10 +59,10 @@ const FEATURE_HEADLINES: Record<
   { badge: string; title: string; subtitle: string }
 > = {
   QUIZ: {
-    badge: 'PRO QUIZ UNLOCK',
+    badge: 'SAHITICK FOUNDING SEAT',
     title: 'Unlock Unlimited UPSC Prelims Diagnostics',
     subtitle:
-      'Go beyond your free trial with the full 15-Yr PYQ Archive, Around-PYQ Satellite Drills, Module Tests, Weekly CA, and Mistake Vault.',
+      'Go beyond your free trial with the full 15-Yr PYQ Archive, 20 Signature Mocks, Around-PYQ Satellite Drills, Module Tests, Weekly CA, and Mistake Vault.',
   },
   FIX_MY_LEAKS: {
     badge: 'ADAPTIVE REMEDIATION',
@@ -74,13 +74,13 @@ const FEATURE_HEADLINES: Record<
     badge: 'PERSONAL ERROR NOTEBOOK',
     title: 'Unlock Your Auto-Populated Mistake Vault',
     subtitle:
-      'Every wrong question organized by Subject, PYQ Concept Cluster, and 8-Factor Mistake Trigger—with trap highlights and revision tracking.',
+      'Every wrong question organized by Subject, PYQ Concept Cluster, and 8-Signal Mistake Trigger—with trap highlights and revision tracking.',
   },
   CSAT: {
-    badge: 'COMPLETE GS-1 + CSAT PASS',
+    badge: 'COMPLETE FOUNDING SEAT',
     title: 'Unlock CSAT Paper-II Behavioral Diagnostics',
     subtitle:
-      'CSAT quizzes and Reading Comprehension vs Quant ROI diagnostics are included exclusively in the Complete GS-1 + CSAT Pass.',
+      'CSAT quizzes and Reading Comprehension vs Quant ROI diagnostics are included exclusively in the Complete Founding Seat (GS-1 + CSAT).',
   },
   GENERAL: {
     badge: 'SAHITICK FOUNDING SEAT',
@@ -264,40 +264,46 @@ export default function UpgradeModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/85 p-3 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="paywall-upgrade-title"
     >
-      <div className="relative my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-indigo-500/40 bg-[#0b1120] shadow-2xl shadow-indigo-950/70">
+      <div className="relative my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101217] ring-1 ring-inset ring-white/[0.04] shadow-[0_32px_90px_rgba(0,0,0,0.75)]">
+        {/* Precision Emerald Top Hairline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/70 to-transparent"
+        />
+
         {/* Top Close Button */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close upgrade modal"
-          className="absolute right-4 top-4 z-10 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+          className="absolute right-4 top-4 z-10 rounded-lg p-1.5 text-[#9CA3AF] transition hover:bg-white/[0.06] hover:text-[#F5F5F7]"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="max-h-[90vh] overflow-y-auto p-5 sm:p-7">
           {verifiedPlan ? (
-            <div className="py-6 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-300">
+            <div className="py-8 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/35 bg-emerald-500/15 text-emerald-400">
                 <CheckCircle2 className="h-7 w-7" />
               </div>
-              <h3 className="mt-4 text-xl font-bold text-white">
-                {PLAN_CATALOG[verifiedPlan].name} Activated!
+              <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#F5F5F7]">
+                {PLAN_CATALOG[verifiedPlan].name} Activated
               </h3>
-              <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-300">
-                Your entitlement is now unlocked. Enjoy unlimited 15-Yr PYQs,
-                Around-PYQ Satellite Drills, Module Tests, Mistake Vault, and
-                Fix-My-Leaks quizzes.
+              <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-[#9CA3AF]">
+                Your SahiTick entitlement is now unlocked. Enjoy unlimited
+                15-Yr PYQs, Signature Mocks, Around-PYQ Satellite Drills,
+                Mistake Vault, and Fix-My-Leaks quizzes.
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
               >
                 Continue to Unlocked Feature
               </button>
@@ -306,31 +312,31 @@ export default function UpgradeModal({
             <>
               {/* Header & Personalized Hook */}
               <div className="pr-8">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-300">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
                   <Lock className="h-3 w-3" />
                   {headline.badge}
                 </div>
 
                 <h3
                   id="paywall-upgrade-title"
-                  className="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl"
+                  className="mt-3 text-xl font-semibold tracking-[-0.025em] text-[#F5F5F7] sm:text-2xl"
                 >
                   {headline.title}
                 </h3>
 
                 {lockedItemTitle && (
-                  <p className="mt-1 text-xs font-medium text-indigo-300">
+                  <p className="mt-1 text-xs font-medium text-emerald-400">
                     Locked item: {lockedItemTitle}
                   </p>
                 )}
 
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
                   {headline.subtitle}
                 </p>
               </div>
 
               {effectiveHook && (
-                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-emerald-500/10 p-3.5">
+                <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/[0.06] p-3.5">
                   <Flame className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                   <p className="text-xs font-medium leading-relaxed text-amber-100 sm:text-[13px]">
                     {effectiveHook}
@@ -345,19 +351,19 @@ export default function UpgradeModal({
                   className="flex flex-col gap-2 sm:flex-row"
                 >
                   <div className="relative flex-1">
-                    <Tag className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                    <Tag className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
                     <input
                       type="text"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
                       placeholder="Have a coupon code?"
-                      className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-slate-100 placeholder:normal-case placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-[#F5F5F7] placeholder:normal-case placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={couponLoading}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-indigo-500/50 hover:bg-slate-700 disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.09] bg-[#14171F] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35 hover:bg-[#1C202B] disabled:opacity-50"
                   >
                     {couponLoading && (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -367,14 +373,14 @@ export default function UpgradeModal({
                 </form>
 
                 {appliedCoupon && (
-                  <div className="mt-2 flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-300">
+                  <div className="mt-2 flex items-center justify-between rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-300">
                     <span>
                       Coupon{' '}
                       <strong className="font-mono">
                         {appliedCoupon.code}
                       </strong>{' '}
-                      applied — {appliedCoupon.discountPercent}% server-verified
-                      discount!
+                      applied — {appliedCoupon.discountPercent}% verified
+                      discount
                     </span>
                     <button
                       type="button"
@@ -398,15 +404,15 @@ export default function UpgradeModal({
               {/* Error / Auth / Local Demo Feedback */}
               <div ref={topAlertRef}>
                 {authRequiredPrompt && (
-                  <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-indigo-500/40 bg-indigo-950/40 p-3.5 sm:flex-row sm:items-center">
-                    <div className="text-xs text-indigo-100">
+                  <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-emerald-500/30 bg-[#14171F] p-3.5 sm:flex-row sm:items-center">
+                    <div className="text-xs text-[#D1D5DB]">
                       Sign in to bind your Founding Seat pass securely to your
-                      account before completing Razorpay checkout.
+                      SahiTick account before completing Razorpay checkout.
                     </div>
                     <Link
                       href="/login?next=/pricing"
                       onClick={onClose}
-                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
                     >
                       Sign In &amp; Upgrade
                     </Link>
@@ -414,7 +420,7 @@ export default function UpgradeModal({
                 )}
 
                 {checkoutError && (
-                  <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-200">
+                  <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
                     <span>{checkoutError}</span>
                   </div>
@@ -430,45 +436,45 @@ export default function UpgradeModal({
                 )}
               </div>
 
-              {/* Plan Cards: ₹399 GS-1 Founding Seat vs Highlighted "Best Value" ₹599 Complete Founding Seat */}
+              {/* Plan Cards: ₹399 GS-1 Founding Seat vs ₹599 Complete Founding Seat */}
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {/* GS_PRO Card */}
                 <div
-                  className={`flex flex-col justify-between rounded-2xl border p-5 ${
+                  className={`flex flex-col justify-between rounded-2xl border p-5 ring-1 ring-inset ring-white/[0.04] ${
                     defaultTier === 'GS_PRO'
-                      ? 'border-emerald-500/60 bg-slate-900/90'
-                      : 'border-slate-800 bg-slate-950/75'
+                      ? 'border-emerald-500/40 bg-[#14171F]'
+                      : 'border-white/[0.08] bg-[#090A0D]/70'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
-                        FOUNDING SEAT
+                      <span className="rounded border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-400">
+                        Founding Seat
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="font-mono text-[10px] text-[#6B7280]">
                         One-time pass
                       </span>
                     </div>
 
-                    <h4 className="mt-3 text-lg font-semibold text-white">
+                    <h4 className="mt-3 text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
                       {PLAN_CATALOG.GS_PRO.name}
                     </h4>
 
                     <div className="mt-3 flex flex-wrap items-baseline gap-2">
-                      <span className="font-mono text-3xl font-bold text-white tabular-nums">
+                      <span className="font-mono text-3xl font-semibold tracking-[-0.03em] text-[#F5F5F7] tabular-nums">
                         {formatPaiseAsRupees(gsPrice.finalPaise)}
                       </span>
-                      <span className="font-mono text-sm text-slate-500 line-through tabular-nums">
+                      <span className="font-mono text-xs text-[#6B7280] line-through tabular-nums">
                         {discountPct > 0
                           ? formatPaiseAsRupees(PLAN_PRICING_PAISE.GS_PRO)
                           : PLAN_CATALOG.GS_PRO.mrpDisplay}
                       </span>
-                      <span className="text-[11px] text-emerald-400">
+                      <span className="font-mono text-[10px] text-emerald-400">
                         till Prelims 2026
                       </span>
                     </div>
 
-                    <ul className="mt-4 space-y-2 border-t border-slate-800/80 pt-4 text-xs text-slate-300">
+                    <ul className="mt-4 space-y-2 border-t border-white/[0.07] pt-4 text-xs text-[#D1D5DB]">
                       {PLAN_CATALOG.GS_PRO.features.slice(0, 6).map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
                           <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -480,7 +486,7 @@ export default function UpgradeModal({
 
                   <div className="mt-5 space-y-2">
                     {activeFeedbackTier === 'GS_PRO' && checkoutError && (
-                      <div className="flex items-start gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2.5 text-[11px] text-rose-200">
+                      <div className="flex items-start gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/10 p-2.5 text-[11px] text-rose-200">
                         <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
                         <span>{checkoutError}</span>
                       </div>
@@ -493,7 +499,7 @@ export default function UpgradeModal({
                         isProProfile(authenticatedProfile)
                       }
                       onClick={() => handleCheckout('GS_PRO')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-600/20 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {checkoutLoadingTier === 'GS_PRO' ? (
                         <>
@@ -512,42 +518,43 @@ export default function UpgradeModal({
                   </div>
                 </div>
 
-                {/* COMPLETE_PRO Card (Highlighted Best Value) */}
-                <div className="relative flex flex-col justify-between rounded-2xl border-2 border-emerald-500/75 bg-gradient-to-b from-[#131c3d] via-[#0d142c] to-[#0a1020] p-5 shadow-lg shadow-emerald-950/50">
-                  <div className="absolute -top-3 right-4 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow">
-                    <Sparkles className="h-3 w-3" />
-                    Best Value
-                  </div>
+                {/* COMPLETE_PRO Card (Featured Best Value) */}
+                <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/40 bg-[#14171F] p-5 ring-1 ring-inset ring-white/[0.06]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent"
+                  />
 
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
-                        COMPLETE FOUNDING
+                      <span className="inline-flex items-center gap-1 rounded border border-emerald-400/30 bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-300">
+                        <Sparkles className="h-3 w-3" />
+                        Best Value
                       </span>
-                      <span className="text-[11px] text-indigo-200/80">
+                      <span className="font-mono text-[10px] text-[#9CA3AF]">
                         GS-1 + CSAT + Vault
                       </span>
                     </div>
 
-                    <h4 className="mt-3 text-lg font-semibold text-white">
+                    <h4 className="mt-3 text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
                       {PLAN_CATALOG.COMPLETE_PRO.name}
                     </h4>
 
                     <div className="mt-3 flex flex-wrap items-baseline gap-2">
-                      <span className="font-mono text-3xl font-bold text-white tabular-nums">
+                      <span className="font-mono text-3xl font-semibold tracking-[-0.03em] text-[#F5F5F7] tabular-nums">
                         {formatPaiseAsRupees(completePrice.finalPaise)}
                       </span>
-                      <span className="font-mono text-sm text-slate-500 line-through tabular-nums">
+                      <span className="font-mono text-xs text-[#6B7280] line-through tabular-nums">
                         {discountPct > 0
                           ? formatPaiseAsRupees(PLAN_PRICING_PAISE.COMPLETE_PRO)
                           : PLAN_CATALOG.COMPLETE_PRO.mrpDisplay}
                       </span>
-                      <span className="text-[11px] text-emerald-300">
+                      <span className="font-mono text-[10px] text-emerald-400">
                         till Prelims 2026
                       </span>
                     </div>
 
-                    <ul className="mt-4 space-y-2 border-t border-indigo-500/20 pt-4 text-xs text-slate-200">
+                    <ul className="mt-4 space-y-2 border-t border-white/[0.08] pt-4 text-xs text-[#E5E7EB]">
                       {PLAN_CATALOG.COMPLETE_PRO.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
                           <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -559,7 +566,7 @@ export default function UpgradeModal({
 
                   <div className="mt-5 space-y-2">
                     {activeFeedbackTier === 'COMPLETE_PRO' && checkoutError && (
-                      <div className="flex items-start gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2.5 text-[11px] text-rose-200">
+                      <div className="flex items-start gap-1.5 rounded-lg border border-rose-500/35 bg-rose-500/10 p-2.5 text-[11px] text-rose-200">
                         <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
                         <span>{checkoutError}</span>
                       </div>
@@ -572,7 +579,7 @@ export default function UpgradeModal({
                         isCompleteProProfile(authenticatedProfile)
                       }
                       onClick={() => handleCheckout('COMPLETE_PRO')}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-xs font-semibold text-white shadow-lg shadow-emerald-950/60 transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {checkoutLoadingTier === 'COMPLETE_PRO' ? (
                         <>
@@ -593,8 +600,8 @@ export default function UpgradeModal({
               </div>
 
               {/* Trust Strip + Local Demo Mode Preview Button */}
-              <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-4 sm:flex-row">
-                <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
+              <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-white/[0.07] pt-4 sm:flex-row">
+                <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#9CA3AF]">
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                     Razorpay HMAC-SHA256 Verified
@@ -609,7 +616,7 @@ export default function UpgradeModal({
                   <button
                     type="button"
                     onClick={() => handleActivateLocalDemoPro('COMPLETE_PRO')}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
                   >
                     <Zap className="h-3.5 w-3.5" />
                     Preview Pro Locally (Demo Mode)

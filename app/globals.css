@@ -3,8 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --background: #060913;
-  --foreground: #f1f5f9;
+  --background: #090a0d;
+  --foreground: #f5f5f7;
+  --paper-bg: #faf9f6;
+  --paper-ink: #141413;
+  --paper-border: #e7e5e0;
 }
 
 html {
@@ -15,9 +18,35 @@ html {
 body {
   color: var(--foreground);
   background-color: var(--background);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist-sans), var(--font-devanagari), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.25);
+  color: #a7f3d0;
+}
+
+/* Subtle Obsidian Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090a0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  border: 2px solid #090a0d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.4);
 }
 
 .tabular-nums {

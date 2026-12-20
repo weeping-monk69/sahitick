@@ -4,7 +4,6 @@ import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
-  Activity,
   AlertCircle,
   ArrowLeft,
   ArrowRight,
@@ -18,6 +17,8 @@ import {
   Sparkles,
   User as UserIcon,
 } from 'lucide-react';
+import SahiTickLogo from '@/components/brand/SahiTickLogo';
+import Footer from '@/components/Footer';
 import {
   getPlanDisplayLabel,
   getRemainingFreeTrials,
@@ -222,113 +223,85 @@ function LoginPageInner() {
   const trials = getRemainingFreeTrials(activeProfile);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#060913] text-slate-100">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#090A0D] text-[#F5F5F7]">
+      {/* Subtle Ambient Emerald Spotlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(79,70,229,0.24),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_55%_50%_at_50%_-5%,rgba(16,185,129,0.09),transparent)]"
       />
 
-      {/* Minimal Header */}
-      <header className="relative z-10 border-b border-slate-800/80 bg-[#060913]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-400/40 bg-indigo-600/20 text-indigo-300">
-              <Activity className="h-4 w-4" />
-            </div>
-            <span className="text-base font-semibold tracking-tight text-white">
-              PrelimsAudit
-            </span>
+      {/* Translucent Glass Header */}
+      <header className="relative z-10 border-b border-white/[0.07] bg-[#090A0D]/75 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="inline-flex items-center">
+            <SahiTickLogo />
           </Link>
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-1.5 text-xs font-medium text-[#9CA3AF] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Platform
+            Back to SahiTick
           </Link>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
-        {/* Left Value Proposition Panel */}
-        <div className="lg:col-span-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            RLS-Protected Aspirant Workspace
+      {/* Linear-Style Centered Obsidian Auth Card */}
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-14 sm:px-6 sm:py-20">
+        <div className="w-full max-w-md">
+          {/* Top Minimal Branding */}
+          <div className="mb-7 text-center">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#101217] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-400 ring-1 ring-inset ring-white/[0.04]">
+              <ShieldCheck className="h-3 w-3" />
+              Aspirant Workspace
+            </div>
+            <h1 className="mt-4 text-2xl font-semibold tracking-[-0.03em] leading-[1.1] text-[#F5F5F7] sm:text-3xl">
+              Sign in to SahiTick
+            </h1>
+            <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
+              Sync your 8-Signal telemetry, Mistake Vault, and Founding Seat
+              pass across desktop and mobile.
+            </p>
           </div>
 
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Sync Your Behavioral Telemetry, Mistake Vault &amp; Pro Pass
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            Every free account starts with{' '}
-            <strong className="text-slate-200">
-              1 Full-Length Diagnostic Mock
-            </strong>{' '}
-            and <strong className="text-slate-200">2 Around-PYQ Mini Drills</strong>{' '}
-            — with 100% unlocked Post-Mortem Diagnostic Reports.
-          </p>
+          {/* Centered Auth Card with Emerald Top Hairline */}
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101217] p-6 ring-1 ring-inset ring-white/[0.04] shadow-[0_24px_70px_rgba(0,0,0,0.55)] sm:p-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/80 to-transparent"
+            />
 
-          <div className="mt-6 space-y-3 rounded-2xl border border-slate-800/90 bg-[#0b1120]/80 p-4 text-xs text-slate-300">
-            <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-              <span>
-                <strong className="text-white">Full Post-Mortem Included:</strong>{' '}
-                50-50 ROI, 8-Factor Mistake Classifier, and Bouncer Discipline on
-                every free attempt.
-              </span>
-            </div>
-            <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
-              <span>
-                <strong className="text-white">Cross-Device Cloud Vault:</strong>{' '}
-                Your clickstream analytics and Mistake Vault stay synced across
-                desktop &amp; mobile.
-              </span>
-            </div>
-            <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
-              <span>
-                <strong className="text-white">Server-Verified Billing:</strong>{' '}
-                Razorpay HMAC-verified ₹499 GS-1 &amp; ₹699 Complete GS-1 + CSAT
-                passes.
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Auth Card */}
-        <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-slate-800 bg-[#0b1120]/95 p-6 shadow-2xl shadow-indigo-950/30 sm:p-8">
             {checkingSession ? (
-              <div className="flex flex-col items-center justify-center gap-3 py-12 text-slate-400">
-                <Loader2 className="h-6 w-6 animate-spin text-indigo-400" />
+              <div className="flex flex-col items-center justify-center gap-3 py-12 text-[#9CA3AF]">
+                <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
                 <span className="text-xs">Checking session status…</span>
               </div>
             ) : isAuthenticatedSupabase ? (
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-300">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
                       <UserIcon className="h-5 w-5" />
                     </div>
-                    <div>
-                      <div className="text-xs text-slate-400">Signed in as</div>
-                      <div className="text-sm font-semibold text-white">
+                    <div className="min-w-0">
+                      <div className="text-[11px] text-[#9CA3AF]">
+                        Signed in as
+                      </div>
+                      <div className="truncate text-sm font-semibold text-[#F5F5F7]">
                         {activeProfile.full_name || activeProfile.email}
                       </div>
-                      <div className="font-mono text-[11px] text-slate-400">
+                      <div className="truncate font-mono text-[11px] text-[#6B7280]">
                         {activeProfile.email}
                       </div>
                     </div>
                   </div>
 
                   <span
-                    className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold ${
+                    className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
                       isProProfile(activeProfile)
-                        ? 'border border-indigo-400/40 bg-indigo-500/15 text-indigo-200'
-                        : 'border border-slate-700 bg-slate-800 text-slate-300'
+                        ? 'border border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
+                        : 'border border-white/[0.09] bg-[#14171F] text-[#D1D5DB]'
                     }`}
                   >
                     {getPlanDisplayLabel(activeProfile.plan_tier)}
@@ -336,16 +309,16 @@ function LoginPageInner() {
                 </div>
 
                 {!isProProfile(activeProfile) && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs text-slate-300">
-                    <div className="font-medium text-slate-200">
+                  <div className="rounded-xl border border-white/[0.07] bg-[#090A0D]/80 p-3.5 text-xs text-[#D1D5DB]">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#6B7280]">
                       Free Trial Quota Remaining
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-3 font-mono text-[11px]">
-                      <span className="rounded bg-slate-900 px-2.5 py-1 text-emerald-300">
+                    <div className="mt-2 flex flex-wrap gap-2 font-mono text-[11px] tabular-nums">
+                      <span className="rounded-md border border-white/[0.07] bg-[#101217] px-2.5 py-1 text-emerald-400">
                         Diagnostic Mocks: {trials.fullMocksRemaining} /{' '}
                         {trials.fullMocksLimit}
                       </span>
-                      <span className="rounded bg-slate-900 px-2.5 py-1 text-indigo-300">
+                      <span className="rounded-md border border-white/[0.07] bg-[#101217] px-2.5 py-1 text-[#D1D5DB]">
                         Mini Drills: {trials.miniDrillsRemaining} /{' '}
                         {trials.miniDrillsLimit}
                       </span>
@@ -353,57 +326,54 @@ function LoginPageInner() {
                   </div>
                 )}
 
-                <div className="flex flex-col gap-2.5 sm:flex-row">
+                <div className="flex flex-col gap-2.5">
                   <Link
                     href={nextPath}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
                   >
-                    Continue to PrelimsAudit
+                    Continue to SahiTick
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                  <Link
-                    href="/pricing"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-4 py-2.5 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/20"
-                  >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Manage Plan
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-rose-500/40 hover:text-rose-300"
-                  >
-                    <LogOut className="h-3.5 w-3.5" />
-                    Sign Out
-                  </button>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Link
+                      href="/pricing"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#14171F] px-3 py-2 text-xs font-medium text-[#F5F5F7] transition hover:border-emerald-500/35"
+                    >
+                      <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                      Manage Plan
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#090A0D] px-3 py-2 text-xs font-medium text-[#9CA3AF] transition hover:border-rose-500/35 hover:text-rose-300"
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                      Sign Out
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
               <div>
                 {/* Local Demo Mode Banner when Supabase env vars are absent */}
                 {!isSupabaseConfigured && (
-                  <div className="mb-6 rounded-xl border border-indigo-500/40 bg-indigo-950/35 p-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-indigo-300">
-                          <Sparkles className="h-3.5 w-3.5" />
-                          Local Demo Mode Ready
-                        </div>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                          Supabase credentials are not configured in{' '}
-                          <code className="rounded bg-slate-900 px-1 py-0.5 font-mono text-[11px] text-indigo-200">
-                            .env.local
-                          </code>
-                          . You can explore the full diagnostic player,
-                          post-mortem reports, and trial gating immediately in
-                          Local Demo Mode.
-                        </p>
-                      </div>
+                  <div className="mb-5 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Local Demo Mode Ready
                     </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">
+                      Supabase credentials are not configured in{' '}
+                      <code className="rounded bg-[#090A0D] px-1 py-0.5 font-mono text-[11px] text-[#F5F5F7]">
+                        .env.local
+                      </code>
+                      . Explore the full diagnostic player and reports
+                      immediately.
+                    </p>
                     <button
                       type="button"
                       onClick={handleContinueLocalDemo}
-                      className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:bg-indigo-500"
+                      className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
                     >
                       Continue in Local Demo Mode
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -411,25 +381,15 @@ function LoginPageInner() {
                   </div>
                 )}
 
-                <div className="mb-5">
-                  <h2 className="text-lg font-semibold text-white">
-                    Sign in to PrelimsAudit
-                  </h2>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Use Google OAuth, passwordless Magic Link, or Email &amp;
-                    Password.
-                  </p>
-                </div>
-
                 {/* Google OAuth Button */}
                 <button
                   type="button"
                   disabled={!isSupabaseConfigured || googleLoading}
                   onClick={handleGoogleOAuth}
-                  className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:border-indigo-500/50 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#14171F] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35 hover:bg-[#1C202B] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {googleLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-indigo-400" />
+                    <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
                   ) : (
                     <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                       <path
@@ -454,15 +414,15 @@ function LoginPageInner() {
                 </button>
 
                 <div className="my-5 flex items-center gap-3">
-                  <div className="h-px flex-1 bg-slate-800" />
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                    or continue with email
+                  <div className="h-px flex-1 bg-white/[0.07]" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
+                    or with email
                   </span>
-                  <div className="h-px flex-1 bg-slate-800" />
+                  <div className="h-px flex-1 bg-white/[0.07]" />
                 </div>
 
                 {/* Auth Mode Switcher */}
-                <div className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-slate-950/70 p-1 text-[11px] font-medium">
+                <div className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-white/[0.07] bg-[#090A0D] p-1 text-[11px] font-medium">
                   <button
                     type="button"
                     onClick={() => {
@@ -472,8 +432,8 @@ function LoginPageInner() {
                     }}
                     className={`rounded-lg py-1.5 transition ${
                       authMode === 'magic_link'
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#1C202B] text-[#F5F5F7] shadow-sm'
+                        : 'text-[#6B7280] hover:text-[#D1D5DB]'
                     }`}
                   >
                     Magic Link
@@ -487,8 +447,8 @@ function LoginPageInner() {
                     }}
                     className={`rounded-lg py-1.5 transition ${
                       authMode === 'password_signin'
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#1C202B] text-[#F5F5F7] shadow-sm'
+                        : 'text-[#6B7280] hover:text-[#D1D5DB]'
                     }`}
                   >
                     Password
@@ -502,11 +462,11 @@ function LoginPageInner() {
                     }}
                     className={`rounded-lg py-1.5 transition ${
                       authMode === 'password_signup'
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#1C202B] text-[#F5F5F7] shadow-sm'
+                        : 'text-[#6B7280] hover:text-[#D1D5DB]'
                     }`}
                   >
-                    Create Account
+                    Sign Up
                   </button>
                 </div>
 
@@ -514,48 +474,48 @@ function LoginPageInner() {
                 <form onSubmit={handleEmailSubmit} className="space-y-3.5">
                   {authMode === 'password_signup' && (
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-slate-300">
+                      <label className="mb-1.5 block text-xs font-medium text-[#D1D5DB]">
                         Full Name
                       </label>
                       <div className="relative">
-                        <UserIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                        <UserIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
                         <input
                           type="text"
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="e.g. Aarav Sharma"
                           disabled={!isSupabaseConfigured}
-                          className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-50"
+                          className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2.5 pl-9 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none disabled:opacity-50"
                         />
                       </div>
                     </div>
                   )}
 
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-slate-300">
+                    <label className="mb-1.5 block text-xs font-medium text-[#D1D5DB]">
                       Email Address
                     </label>
                     <div className="relative">
-                      <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                      <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="aspirant@example.com"
+                        placeholder="aspirant@sahitick.in"
                         disabled={!isSupabaseConfigured}
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-50"
+                        className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2.5 pl-9 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none disabled:opacity-50"
                       />
                     </div>
                   </div>
 
                   {authMode !== 'magic_link' && (
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-slate-300">
+                      <label className="mb-1.5 block text-xs font-medium text-[#D1D5DB]">
                         Password
                       </label>
                       <div className="relative">
-                        <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                        <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
                         <input
                           type="password"
                           required
@@ -564,7 +524,7 @@ function LoginPageInner() {
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="Minimum 6 characters"
                           disabled={!isSupabaseConfigured}
-                          className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-9 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-50"
+                          className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2.5 pl-9 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none disabled:opacity-50"
                         />
                       </div>
                     </div>
@@ -587,7 +547,7 @@ function LoginPageInner() {
                   <button
                     type="submit"
                     disabled={!isSupabaseConfigured || submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -602,13 +562,12 @@ function LoginPageInner() {
                   </button>
                 </form>
 
-                {/* Secondary Local Demo Mode option even when Supabase IS configured */}
                 {isSupabaseConfigured && (
-                  <div className="mt-5 border-t border-slate-800/80 pt-4 text-center">
+                  <div className="mt-5 border-t border-white/[0.07] pt-4 text-center">
                     <button
                       type="button"
                       onClick={handleContinueLocalDemo}
-                      className="text-xs font-medium text-slate-400 transition hover:text-indigo-300"
+                      className="text-xs font-medium text-[#9CA3AF] transition hover:text-emerald-400"
                     >
                       Or explore free diagnostic trials without signing in →
                     </button>
@@ -617,8 +576,29 @@ function LoginPageInner() {
               </div>
             )}
           </div>
+
+          {/* Subtle Compact Trust Strip */}
+          <div className="mt-6 space-y-2 rounded-2xl border border-white/[0.06] bg-[#101217]/60 p-4 text-[11px] text-[#9CA3AF]">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <span>
+                1 Free Diagnostic Mock + 2 Around-PYQ Drills included free
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <span>
+                Razorpay-verified{' '}
+                <span className="font-mono text-[#F5F5F7] tabular-nums">
+                  ₹399 GS-1 &amp; ₹599 Complete Founding Seat
+                </span>
+              </span>
+            </div>
+          </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }
@@ -627,8 +607,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#060913] text-slate-400">
-          <Loader2 className="h-6 w-6 animate-spin text-indigo-400" />
+        <div className="flex min-h-screen items-center justify-center bg-[#090A0D] text-[#9CA3AF]">
+          <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
         </div>
       }
     >

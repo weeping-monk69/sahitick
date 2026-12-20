@@ -33,7 +33,7 @@ interface MarksLostChartProps {
 const AUDIT_COLORS = {
   silly: '#f43f5e', // rose-500
   ego: '#f59e0b', // amber-500
-  knowledge: '#6366f1', // indigo-500
+  knowledge: '#94a3b8', // slate-400 precision instrument tone
 } as const;
 
 export default function MarksLostChart({
@@ -86,25 +86,25 @@ export default function MarksLostChart({
   return (
     <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       {/* Left: Recharts Marks Lost Audit */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 lg:col-span-7">
+      <div className="rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] lg:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-rose-400">
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-rose-400">
               Marks Lost Audit ({posMarkLabel} / {negMarkLabel} Negative Bleed)
             </div>
-            <h2 className="mt-0.5 text-base font-semibold text-white">
+            <h2 className="mt-0.5 text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
               Where Your Negative Marks Went
             </h2>
           </div>
 
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-white/[0.08] bg-[#090A0D] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setChartType('donut')}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition ${
                 chartType === 'donut'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-emerald-600 text-white'
+                  : 'text-[#9CA3AF] hover:text-[#F5F5F7]'
               }`}
             >
               <PieIcon className="h-3.5 w-3.5" />
@@ -115,8 +115,8 @@ export default function MarksLostChart({
               onClick={() => setChartType('bar')}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition ${
                 chartType === 'bar'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-emerald-600 text-white'
+                  : 'text-[#9CA3AF] hover:text-[#F5F5F7]'
               }`}
             >
               <BarChart3 className="h-3.5 w-3.5" />
@@ -193,8 +193,8 @@ export default function MarksLostChart({
                     <YAxis
                       type="category"
                       dataKey="name"
-                      width={108}
-                      tick={{ fill: '#cbd5e1', fontSize: 11 }}
+                      width={88}
+                      tick={{ fill: '#cbd5e1', fontSize: 10 }}
                       axisLine={false}
                       tickLine={false}
                     />
@@ -272,8 +272,8 @@ export default function MarksLostChart({
         )}
       </div>
 
-      {/* Right: 8-Factor Priority Mistake Classifier Breakdown */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 lg:col-span-5">
+      {/* Right: 8-Signal Priority Mistake Classifier Breakdown */}
+      <div className="rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] lg:col-span-5">
         <div className="flex items-center justify-between">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-wider text-amber-400">

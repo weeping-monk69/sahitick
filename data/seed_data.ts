@@ -1116,7 +1116,7 @@ export const SEED_QUIZZES: Quiz[] = [
 
 export const DEMO_LOCAL_PROFILE: Profile = {
   id: '00000000-0000-4000-8000-000000000001',
-  email: 'aspirant.demo@prelimsaudit.in',
+  email: 'aspirant.demo@sahitick.in',
   full_name: 'Demo Aspirant (Local Preview)',
   plan_tier: 'FREE',
   is_pro: false,

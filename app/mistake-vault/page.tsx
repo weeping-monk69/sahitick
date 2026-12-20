@@ -366,9 +366,9 @@ export default function MistakeVaultPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#060913] text-slate-300">
-        <Loader2 className="h-6 w-6 animate-spin text-indigo-400" />
-        <p className="text-xs text-slate-400">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#090A0D] text-[#D1D5DB]">
+        <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
+        <p className="text-xs text-[#9CA3AF]">
           Hydrating your personal Mistake Vault…
         </p>
       </div>
@@ -376,40 +376,41 @@ export default function MistakeVaultPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100">
-      {/* Sticky Top Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060913]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
+    <div className="min-h-screen overflow-x-hidden bg-[#090A0D] text-[#F5F5F7]">
+      {/* Sticky Top Header (De-crowded for <375px screens) */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#090A0D]/75 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <Link
               href="/"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#101217] text-[#9CA3AF] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
               aria-label="Back to Home"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
-            <div>
-              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-indigo-400">
+            <div className="min-w-0">
+              <div className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400 sm:flex">
                 <BookMarked className="h-3 w-3" />
                 Personal Error Notebook
               </div>
-              <h1 className="text-sm font-semibold text-white sm:text-base">
+              <h1 className="truncate text-sm font-semibold tracking-[-0.015em] text-[#F5F5F7] sm:text-base">
                 Mistake Vault
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href={`/report/${attempts[0]?.id ?? DEMO_ATTEMPT_ID}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-2.5 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:border-emerald-500/35 hover:text-[#F5F5F7] sm:px-3"
             >
-              <Activity className="h-3.5 w-3.5 text-indigo-400" />
-              Latest Report
+              <Activity className="h-3.5 w-3.5 text-emerald-400" />
+              <span className="hidden sm:inline">Latest Report</span>
+              <span className="sm:hidden">Report</span>
             </Link>
             <Link
               href="/#test-hub"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] sm:px-3"
             >
               Test Hub
             </Link>
@@ -419,59 +420,63 @@ export default function MistakeVaultPage() {
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         {!canAccessMistakeVault(authenticatedProfile) ? (
-          <section className="rounded-2xl border border-indigo-500/40 bg-gradient-to-br from-[#101836] via-[#0b1120] to-[#080d1a] p-6 shadow-2xl sm:p-8">
+          <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101217] p-6 ring-1 ring-inset ring-white/[0.04] shadow-[0_24px_64px_rgba(0,0,0,0.5)] sm:p-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+            />
             <div className="mx-auto max-w-2xl text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/35 bg-amber-500/15 text-amber-300">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
                 <Lock className="h-5 w-5" />
               </div>
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-300">
-                PRELIMSAUDIT PRO FEATURE
+              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
+                SAHITICK PRO FEATURE
               </div>
-              <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
+              <h2 className="mt-4 text-2xl font-semibold tracking-[-0.03em] leading-[1.1] text-[#F5F5F7] sm:text-3xl">
                 Unlock Your Auto-Populated Mistake Vault
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+              <p className="mt-3 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
                 {vaultEntries.length > 0 ? (
                   <>
                     We have already captured{' '}
-                    <strong className="font-mono text-amber-300">
+                    <strong className="font-mono text-amber-400 tabular-nums">
                       {vaultEntries.length} wrong question
                       {vaultEntries.length === 1 ? '' : 's'}
                     </strong>{' '}
-                    from your attempts—classified by 8-Factor Mistake Trigger,
-                    Subject, and PYQ Concept Cluster. Upgrade to Pro to inspect
-                    every trap highlight and track revisions.
+                    from your attempts—classified by 8-Signal Mistake Trigger,
+                    Subject, and PYQ Concept Cluster. Upgrade to SahiTick Pro to
+                    inspect every trap highlight and track revisions.
                   </>
                 ) : (
                   <>
                     Every wrong question across your mocks and drills is
                     automatically organized by Subject, PYQ Concept Cluster, and
-                    8-Factor Mistake Trigger with persistent revision tracking.
+                    8-Signal Mistake Trigger with persistent revision tracking.
                   </>
                 )}
               </p>
 
-              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => setUpgradeModalOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-xs font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:bg-indigo-500 sm:text-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] sm:text-sm"
                 >
-                  <Sparkles className="h-4 w-4 text-amber-300" />
+                  <Sparkles className="h-4 w-4" />
                   Unlock Mistake Vault (₹399 / ₹599)
                 </button>
                 <Link
                   href={`/report/${attempts[0]?.id ?? DEMO_ATTEMPT_ID}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 sm:text-sm"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.09] bg-[#14171F] px-5 py-3 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35 sm:text-sm"
                 >
-                  <Activity className="h-4 w-4 text-indigo-400" />
+                  <Activity className="h-4 w-4 text-emerald-400" />
                   View Free Post-Mortem Report
                 </Link>
               </div>
             </div>
 
             {/* Locked Preview Skeleton Cards */}
-            <div className="mt-8 grid grid-cols-1 gap-3 opacity-55 sm:grid-cols-3">
+            <div className="mt-9 grid grid-cols-1 gap-3 opacity-75 sm:grid-cols-3">
               {[
                 {
                   label: 'Second-Guessing Trap',
@@ -488,13 +493,13 @@ export default function MistakeVaultPage() {
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="rounded-xl border border-slate-800 bg-slate-950/80 p-4"
+                  className="rounded-xl border border-white/[0.07] bg-[#090A0D]/80 p-4"
                 >
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-200">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#F5F5F7]">
                     <span>{card.label}</span>
                     <Lock className="h-3.5 w-3.5 text-amber-400" />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-slate-400">
+                  <p className="mt-1.5 text-[11px] text-[#9CA3AF]">
                     {card.detail}
                   </p>
                 </div>
@@ -504,40 +509,40 @@ export default function MistakeVaultPage() {
         ) : (
         <>
         {/* Top Overview & Revision Progress Banner */}
-        <section className="rounded-2xl border border-slate-800 bg-gradient-to-br from-[#0e152c] via-[#0b1120] to-[#080d1a] p-5 sm:p-6">
+        <section className="rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] sm:p-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-indigo-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
                 <Layers className="h-3.5 w-3.5" />
                 Auto-Populated from {attempts.length > 0 ? `${attempts.length} Saved Attempt${attempts.length === 1 ? '' : 's'}` : useSamplePreview ? 'Sample Preview Attempt' : 'All Past Attempts'}
               </div>
-              <h2 className="mt-2.5 text-xl font-bold text-white sm:text-2xl">
+              <h2 className="mt-3 text-xl font-semibold tracking-[-0.025em] text-[#F5F5F7] sm:text-2xl">
                 Eliminate Repeat Mistakes Before Prelims Day
               </h2>
-              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-400">
+              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#9CA3AF]">
                 Every wrong question across your mocks and drills lands here
-                automatically with its 8-Factor mistake trigger, trap keywords,
+                automatically with its 8-Signal mistake trigger, trap keywords,
                 and concept cluster. Mark items revised as you close each leak.
               </p>
             </div>
 
             {/* Revision Progress Widget */}
-            <div className="w-full max-w-xs rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <div className="w-full max-w-xs rounded-xl border border-white/[0.08] bg-[#090A0D]/80 p-4">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-slate-300">
+                <span className="font-medium text-[#D1D5DB]">
                   Revision Progress
                 </span>
-                <span className="font-mono font-bold text-emerald-300 tabular-nums">
+                <span className="font-mono font-semibold text-emerald-400 tabular-nums">
                   {revisedCount} / {vaultEntries.length} ({revisionPct}%)
                 </span>
               </div>
-              <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-900 ring-1 ring-slate-800">
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#14171F] ring-1 ring-white/[0.06]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all"
+                  className="h-full rounded-full bg-emerald-500 transition-all"
                   style={{ width: `${revisionPct}%` }}
                 />
               </div>
-              <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-slate-500 tabular-nums">
+              <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-[#6B7280] tabular-nums">
                 <span>{vaultEntries.length - revisedCount} Pending</span>
                 <span>{revisedCount} Revised</span>
               </div>
@@ -547,14 +552,14 @@ export default function MistakeVaultPage() {
 
         {/* Empty State (no wrong questions logged yet) */}
         {vaultEntries.length === 0 ? (
-          <section className="rounded-2xl border border-slate-800 bg-[#0b1120] p-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">
+          <section className="rounded-2xl border border-white/[0.08] bg-[#101217] p-8 text-center ring-1 ring-inset ring-white/[0.04]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
               <BookMarked className="h-6 w-6" />
             </div>
-            <h3 className="mt-4 text-lg font-semibold text-white">
+            <h3 className="mt-4 text-lg font-semibold text-[#F5F5F7]">
               Your Mistake Vault Is Clean
             </h3>
-            <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-slate-400">
+            <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#9CA3AF]">
               Complete any diagnostic mock or PYQ drill and every wrong answer
               will auto-populate here grouped by Subject, Concept Cluster, and
               Mistake Category.
@@ -562,7 +567,7 @@ export default function MistakeVaultPage() {
             <div className="mt-6 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
               <Link
                 href={`/quiz/${QUIZ_IDS.FREE_DIAGNOSTIC_MOCK}?mode=exam`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 Take Free Diagnostic Mock
@@ -570,7 +575,7 @@ export default function MistakeVaultPage() {
               <button
                 type="button"
                 onClick={() => setUseSamplePreview(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-indigo-500/40 hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.09] bg-[#14171F] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35"
               >
                 Preview Sample Mistake Vault
               </button>
@@ -579,11 +584,11 @@ export default function MistakeVaultPage() {
         ) : (
           <>
             {/* Grouping, Search & Filter Controls */}
-            <section className="space-y-3.5 rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5">
-              {/* Row 1: Group By Switcher + Search + Sample Preview indicator */}
+            <section className="space-y-3.5 rounded-2xl border border-white/[0.08] bg-[#101217] p-4 ring-1 ring-inset ring-white/[0.04] sm:p-5">
+              {/* Row 1: Group By Switcher + Search */}
               <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
                     Group By:
                   </span>
                   {(
@@ -599,8 +604,8 @@ export default function MistakeVaultPage() {
                       onClick={() => setGroupBy(opt.key)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                         groupBy === opt.key
-                          ? 'bg-indigo-600 text-white'
-                          : 'border border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700'
+                          ? 'bg-emerald-600 text-white'
+                          : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-emerald-500/35 hover:text-[#F5F5F7]'
                       }`}
                     >
                       {opt.label}
@@ -609,20 +614,20 @@ export default function MistakeVaultPage() {
                 </div>
 
                 <div className="relative w-full md:w-72">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search topic, cluster, trap word…"
-                    className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2 pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2 pl-9 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Row 2: Revision Status & Subject Filter Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800/80 pt-3">
-                <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-3">
+                <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
                   <Filter className="h-3 w-3" />
                   Status:
                 </span>
@@ -643,16 +648,16 @@ export default function MistakeVaultPage() {
                     className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                       revisionFilter === st.key
                         ? 'bg-emerald-600 text-white'
-                        : 'border border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700'
+                        : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
                     }`}
                   >
                     {st.label}
                   </button>
                 ))}
 
-                <span className="mx-2 hidden h-4 w-px bg-slate-800 sm:inline-block" />
+                <span className="mx-2 hidden h-4 w-px bg-white/[0.08] sm:inline-block" />
 
-                <span className="mr-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
                   Subject:
                 </span>
                 <button
@@ -660,8 +665,8 @@ export default function MistakeVaultPage() {
                   onClick={() => setSubjectFilter('ALL')}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                     subjectFilter === 'ALL'
-                      ? 'bg-indigo-600 text-white'
-                      : 'border border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700'
+                      ? 'bg-[#1C202B] text-[#F5F5F7] ring-1 ring-emerald-500/40'
+                      : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
                   }`}
                 >
                   All
@@ -673,8 +678,8 @@ export default function MistakeVaultPage() {
                     onClick={() => setSubjectFilter(subj)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                       subjectFilter === subj
-                        ? 'bg-indigo-600 text-white'
-                        : 'border border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700'
+                        ? 'bg-[#1C202B] text-[#F5F5F7] ring-1 ring-emerald-500/40'
+                        : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
                     }`}
                   >
                     {subj} ({count})
@@ -683,8 +688,8 @@ export default function MistakeVaultPage() {
               </div>
 
               {/* Row 3: Mistake Category Filter Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800/80 pt-3">
-                <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-3">
+                <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
                   <Tag className="h-3 w-3" />
                   Mistake:
                 </span>
@@ -693,8 +698,8 @@ export default function MistakeVaultPage() {
                   onClick={() => setMistakeFilter('ALL')}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                     mistakeFilter === 'ALL'
-                      ? 'bg-rose-600 text-white'
-                      : 'border border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700'
+                      ? 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-500/40'
+                      : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
                   }`}
                 >
                   All Patterns
@@ -706,8 +711,8 @@ export default function MistakeVaultPage() {
                     onClick={() => setMistakeFilter(category)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                       mistakeFilter === category
-                        ? 'bg-rose-600 text-white'
-                        : 'border border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700'
+                        ? 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-500/40'
+                        : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
                     }`}
                   >
                     {MISTAKE_CATEGORY_META[category].shortLabel} ({count})
@@ -718,8 +723,8 @@ export default function MistakeVaultPage() {
 
             {/* Grouped Error Cards */}
             {groupedEntries.length === 0 ? (
-              <div className="rounded-2xl border border-slate-800 bg-[#0b1120] p-8 text-center">
-                <p className="text-sm font-medium text-slate-300">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#101217] p-8 text-center">
+                <p className="text-sm font-medium text-[#D1D5DB]">
                   No mistakes match your current filters.
                 </p>
                 <button
@@ -730,7 +735,7 @@ export default function MistakeVaultPage() {
                     setMistakeFilter('ALL');
                     setSearchQuery('');
                   }}
-                  className="mt-3 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/20"
+                  className="mt-3 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
                 >
                   Reset All Filters
                 </button>
@@ -739,18 +744,18 @@ export default function MistakeVaultPage() {
               <div className="space-y-6">
                 {groupedEntries.map((group) => (
                   <section key={group.key} className="space-y-3">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-800/90 pb-2">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.07] pb-2">
                       <div>
-                        <h3 className="text-sm font-bold text-white sm:text-base">
+                        <h3 className="text-sm font-semibold text-[#F5F5F7] sm:text-base">
                           {group.title}
                         </h3>
                         {group.subtitle && (
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-[11px] text-[#9CA3AF]">
                             {group.subtitle}
                           </p>
                         )}
                       </div>
-                      <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 font-mono text-[11px] text-slate-300 tabular-nums">
+                      <span className="rounded-full border border-white/[0.08] bg-[#101217] px-2.5 py-0.5 font-mono text-[11px] text-[#9CA3AF] tabular-nums">
                         {group.items.length} mistake
                         {group.items.length === 1 ? '' : 's'}
                       </span>
@@ -778,10 +783,10 @@ export default function MistakeVaultPage() {
                         return (
                           <article
                             key={question.id}
-                            className={`rounded-2xl border transition ${
+                            className={`rounded-2xl border ring-1 ring-inset ring-white/[0.04] transition ${
                               isRevised
-                                ? 'border-emerald-500/30 bg-[#0a131f]'
-                                : 'border-slate-800 bg-[#0b1120]'
+                                ? 'border-emerald-500/30 bg-[#101217]'
+                                : 'border-white/[0.08] bg-[#101217] hover:border-emerald-500/35'
                             }`}
                           >
                             {/* Card Header */}
@@ -790,25 +795,25 @@ export default function MistakeVaultPage() {
                                 <div className="min-w-0 space-y-2">
                                   {/* Tag Row */}
                                   <div className="flex flex-wrap items-center gap-1.5">
-                                    <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-semibold text-slate-200">
+                                    <span className="rounded-md border border-white/[0.08] bg-[#14171F] px-2 py-0.5 text-[11px] font-medium text-[#E5E7EB]">
                                       {question.subject} • {question.topic}
                                     </span>
-                                    <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/35 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-200">
+                                    <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-300">
                                       <AlertCircle className="h-3 w-3" />
                                       {mistakeMeta.label}
                                     </span>
-                                    <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] text-indigo-300">
+                                    <span className="rounded-md border border-white/[0.08] bg-[#090A0D] px-2 py-0.5 font-mono text-[10px] text-[#9CA3AF]">
                                       {verdictMeta.shortLabel}
                                     </span>
                                     {entry.wrongCount > 1 && (
-                                      <span className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300">
+                                      <span className="rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-400">
                                         Missed {entry.wrongCount}×
                                       </span>
                                     )}
                                   </div>
 
                                   {/* Question Preview Stem */}
-                                  <p className="text-sm font-medium leading-relaxed text-slate-100">
+                                  <p className="text-sm font-medium leading-relaxed text-[#F5F5F7]">
                                     <TrapHighlighter
                                       text={question.question_text}
                                       trapKeywords={question.trap_keywords}
@@ -817,15 +822,15 @@ export default function MistakeVaultPage() {
                                   </p>
 
                                   {/* Concept Cluster & Meta */}
-                                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400">
+                                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#9CA3AF]">
                                     <span>
                                       Cluster:{' '}
-                                      <strong className="text-slate-200">
+                                      <strong className="text-[#E5E7EB]">
                                         {question.concept_cluster}
                                       </strong>
                                     </span>
                                     <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-                                      <Clock className="h-3 w-3 text-indigo-400" />
+                                      <Clock className="h-3 w-3 text-emerald-400" />
                                       {(
                                         latestResult.telemetry.time_spent_ms /
                                         1000
@@ -834,7 +839,7 @@ export default function MistakeVaultPage() {
                                     </span>
                                     <Link
                                       href={`/report/${entry.lastAttemptId}`}
-                                      className="inline-flex items-center gap-1 text-indigo-300 hover:text-indigo-200"
+                                      className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300"
                                     >
                                       View Attempt Report
                                       <ExternalLink className="h-3 w-3" />
@@ -851,8 +856,8 @@ export default function MistakeVaultPage() {
                                     }
                                     className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                                       isRevised
-                                        ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
-                                        : 'border-slate-700 bg-slate-900 text-slate-200 hover:border-emerald-500/40 hover:text-emerald-200'
+                                        ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+                                        : 'border-white/[0.09] bg-[#14171F] text-[#D1D5DB] hover:border-emerald-500/35 hover:text-emerald-300'
                                     }`}
                                   >
                                     {isRevised ? (
@@ -862,7 +867,7 @@ export default function MistakeVaultPage() {
                                       </>
                                     ) : (
                                       <>
-                                        <Circle className="h-3.5 w-3.5 text-slate-400" />
+                                        <Circle className="h-3.5 w-3.5 text-[#6B7280]" />
                                         Mark Revised
                                       </>
                                     )}
@@ -873,7 +878,7 @@ export default function MistakeVaultPage() {
                                     onClick={() =>
                                       handleToggleExpand(question.id)
                                     }
-                                    className="inline-flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
+                                    className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#090A0D] px-3 py-2 text-xs font-medium text-[#9CA3AF] transition hover:border-white/20 hover:text-[#F5F5F7]"
                                   >
                                     {isExpanded ? (
                                       <>
@@ -893,10 +898,10 @@ export default function MistakeVaultPage() {
 
                             {/* Expanded Deep-Dive Panel */}
                             {isExpanded && (
-                              <div className="space-y-4 border-t border-slate-800/80 bg-slate-950/50 p-4 sm:p-5">
+                              <div className="space-y-4 border-t border-white/[0.07] bg-[#090A0D]/60 p-4 sm:p-5">
                                 {/* Timeline */}
                                 {timelineSteps.length > 0 && (
-                                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 font-mono text-[11px] text-slate-300">
+                                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.07] bg-[#101217] px-3 py-2 font-mono text-[11px] text-[#D1D5DB]">
                                     <History className="h-3.5 w-3.5 text-amber-400" />
                                     {timelineSteps.join(' • ')}
                                   </div>
@@ -908,10 +913,10 @@ export default function MistakeVaultPage() {
                                     {question.statements.map((stmt) => (
                                       <div
                                         key={stmt.id}
-                                        className="flex flex-col gap-1.5 rounded-xl border border-slate-800 bg-slate-900/60 p-3 sm:flex-row sm:items-start sm:justify-between"
+                                        className="flex flex-col gap-1.5 rounded-xl border border-white/[0.07] bg-[#101217] p-3 sm:flex-row sm:items-start sm:justify-between"
                                       >
-                                        <p className="text-xs leading-relaxed text-slate-200">
-                                          <span className="mr-2 font-mono font-bold text-indigo-300">
+                                        <p className="text-xs leading-relaxed text-[#E5E7EB]">
+                                          <span className="mr-2 font-mono font-semibold text-emerald-400">
                                             {stmt.id}.
                                           </span>
                                           <TrapHighlighter
@@ -927,8 +932,8 @@ export default function MistakeVaultPage() {
                                           <span
                                             className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                                               stmt.is_correct
-                                                ? 'border-emerald-500/30 text-emerald-300'
-                                                : 'border-rose-500/30 text-rose-300'
+                                                ? 'border-emerald-500/30 text-emerald-400'
+                                                : 'border-rose-500/30 text-rose-400'
                                             }`}
                                           >
                                             {stmt.is_correct
@@ -954,10 +959,10 @@ export default function MistakeVaultPage() {
                                         key={opt.key}
                                         className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs ${
                                           isOfficial
-                                            ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-100'
+                                            ? 'border-emerald-500/45 bg-emerald-500/10 text-emerald-200'
                                             : isSelected
-                                              ? 'border-rose-500/50 bg-rose-500/10 text-rose-100'
-                                              : 'border-slate-800 bg-slate-900/40 text-slate-400'
+                                              ? 'border-rose-500/45 bg-rose-500/10 text-rose-200'
+                                              : 'border-white/[0.07] bg-[#101217] text-[#9CA3AF]'
                                         }`}
                                       >
                                         <span>
@@ -967,12 +972,12 @@ export default function MistakeVaultPage() {
                                           {opt.text}
                                         </span>
                                         {isOfficial && (
-                                          <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] text-emerald-200">
+                                          <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
                                             Correct
                                           </span>
                                         )}
                                         {isSelected && !isOfficial && (
-                                          <span className="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono text-[10px] text-rose-200">
+                                          <span className="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono text-[10px] text-rose-300">
                                             Your Pick
                                           </span>
                                         )}
@@ -982,12 +987,12 @@ export default function MistakeVaultPage() {
                                 </div>
 
                                 {/* Explanation & Remedy */}
-                                <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-                                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-300">
+                                <div className="rounded-xl border border-white/[0.07] bg-[#101217] p-3.5">
+                                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
                                     <BookOpen className="h-3.5 w-3.5" />
                                     Explanation &amp; Behavioral Fix
                                   </div>
-                                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                                  <p className="mt-1.5 text-xs leading-relaxed text-[#D1D5DB]">
                                     {question.explanation}
                                   </p>
                                   <p className="mt-2 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
@@ -997,14 +1002,14 @@ export default function MistakeVaultPage() {
                                 </div>
 
                                 {parentPyq && (
-                                  <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/20 p-3.5">
-                                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-300">
+                                  <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.04] p-3.5">
+                                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
                                       <GitBranch className="h-3.5 w-3.5" />
                                       Linked Parent UPSC PYQ (
                                       {parentPyq.year ?? 'Archive'}) —{' '}
                                       {parentPyq.topic}
                                     </div>
-                                    <p className="mt-1 text-xs text-slate-300">
+                                    <p className="mt-1 text-xs text-[#D1D5DB]">
                                       {parentPyq.question_text}
                                     </p>
                                   </div>

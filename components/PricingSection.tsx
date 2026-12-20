@@ -7,7 +7,6 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
-  CreditCard,
   Loader2,
   ShieldCheck,
   Sparkles,
@@ -189,48 +188,53 @@ export default function PricingSection() {
   return (
     <section
       id="pricing"
-      className="relative mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8"
+      className="relative mx-auto max-w-7xl scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8"
     >
+      {/* Subtle Ambient Emerald Spotlight Behind Featured Pricing */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-12 h-[420px] bg-[radial-gradient(ellipse_55%_55%_at_55%_35%,rgba(16,185,129,0.09),transparent)]"
+      />
+
       {/* Header */}
-      <div className="mx-auto max-w-3xl text-center">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
-          <CreditCard className="h-3.5 w-3.5" />
-          One-Time Season Pass • Zero Subscriptions
+      <div className="relative mx-auto max-w-2xl text-center">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#101217] px-3.5 py-1.5 font-mono text-[11px] font-medium text-emerald-400 ring-1 ring-inset ring-white/[0.04]">
+          SAHITICK FOUNDING SEAT · ONE-TIME PASS
         </div>
-        <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-4xl">
-          Priced for Serious Aspirants, Not Coaching Margins
+        <h2 className="text-3xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#F5F5F7] sm:text-4xl">
+          Flagship UPSC Diagnostics, Accessible Founding Access
         </h2>
-        <p className="mt-3 text-sm text-slate-400 sm:text-base">
-          One payment unlocks the entire diagnostic engine through UPSC Prelims
-          2026. Recovering even 6 marks from 50-50 and Bouncer leaks pays for
-          this pass ten times over.
+        <p className="mt-4 text-sm leading-relaxed text-[#9CA3AF] sm:text-base">
+          One payment unlocks the complete 8-Signal engine through UPSC Prelims
+          2026 with zero recurring renewals. Recovering even 6 marks from 50-50
+          and Bouncer leaks pays for your pass ten times over.
         </p>
       </div>
 
       {/* Coupon Bar */}
-      <div className="mx-auto mt-8 max-w-md">
+      <div className="relative mx-auto mt-9 max-w-md">
         <form onSubmit={handleApplyCoupon} className="flex gap-2">
           <div className="relative flex-1">
-            <Tag className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Tag className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
             <input
               type="text"
               value={couponInput}
               onChange={(e) => setCouponInput(e.target.value)}
               placeholder="Have a coupon code?"
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-slate-100 placeholder:normal-case placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border border-white/[0.08] bg-[#101217] py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-[#F5F5F7] placeholder:normal-case placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={couponLoading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-indigo-500/50 hover:bg-slate-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.09] bg-[#14171F] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35 hover:bg-[#1C202B] disabled:opacity-50"
           >
             {couponLoading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
             Apply
           </button>
         </form>
         {appliedCoupon && (
-          <div className="mt-2 flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-300">
+          <div className="mt-2 flex items-center justify-between rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-300">
             <span>
               Code <strong className="font-mono">{appliedCoupon.code}</strong>{' '}
               applied ({appliedCoupon.discountPercent}% off)
@@ -257,12 +261,12 @@ export default function PricingSection() {
 
       {/* Inline Checkout Status Banners */}
       {activatedTier && (
-        <div className="mx-auto mt-6 flex max-w-3xl items-center justify-between gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-xs text-emerald-100">
+        <div className="relative mx-auto mt-6 flex max-w-3xl items-center justify-between gap-3 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>
               <strong>{PLAN_CATALOG[activatedTier].name}</strong> is now active!
-              Refresh or launch any Pro quiz above.
+              Launch any Pro quiz above.
             </span>
           </div>
           <a
@@ -274,16 +278,16 @@ export default function PricingSection() {
         </div>
       )}
 
-      <div ref={topAlertRef}>
+      <div ref={topAlertRef} className="relative">
         {authPrompt && (
-          <div className="mx-auto mt-6 flex max-w-3xl flex-col justify-between gap-3 rounded-xl border border-indigo-500/40 bg-indigo-950/40 p-4 sm:flex-row sm:items-center">
-            <span className="text-xs text-indigo-100">
+          <div className="mx-auto mt-6 flex max-w-3xl flex-col justify-between gap-3 rounded-xl border border-emerald-500/30 bg-[#101217] p-4 sm:flex-row sm:items-center">
+            <span className="text-xs text-[#D1D5DB]">
               Sign in first so Razorpay binds your verified Founding Seat pass
-              to your account.
+              directly to your SahiTick account.
             </span>
             <Link
               href="/login?next=/pricing"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-emerald-500"
             >
               Sign In &amp; Upgrade
             </Link>
@@ -291,14 +295,14 @@ export default function PricingSection() {
         )}
 
         {checkoutError && (
-          <div className="mx-auto mt-6 flex max-w-3xl items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3.5 text-xs text-rose-200">
+          <div className="mx-auto mt-6 flex max-w-3xl items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
             <span>{checkoutError}</span>
           </div>
         )}
 
         {localFallbackHint && (
-          <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs text-amber-100">
+          <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-100">
             <div className="font-semibold text-amber-200">
               Local Demo Mode — Live Razorpay Keys Not Configured
             </div>
@@ -315,7 +319,7 @@ export default function PricingSection() {
                 </button>
                 <Link
                   href="/pricing"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-semibold text-slate-200 hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#14171F] px-3 py-1.5 font-semibold text-[#F5F5F7] hover:bg-[#1C202B]"
                 >
                   View Full Pricing Matrix
                 </Link>
@@ -326,45 +330,45 @@ export default function PricingSection() {
       </div>
 
       {/* Pricing Cards */}
-      <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Tier 1: ₹399 Birthday Founding Seat — GS-1 Full Pass */}
-        <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0b1120]/90 p-6 sm:p-8">
+        <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#101217] p-7 ring-1 ring-inset ring-white/[0.04] transition hover:border-emerald-500/35 sm:p-9">
           <div>
-            <div className="flex items-center justify-between">
-              <span className="rounded-md bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
-                BIRTHDAY FOUNDING SEAT
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
+                Birthday Founding Seat
               </span>
-              <span className="text-xs text-slate-400">
+              <span className="font-mono text-[11px] text-[#6B7280]">
                 {PLAN_CATALOG.GS_PRO.validity}
               </span>
             </div>
 
-            <h3 className="mt-4 text-xl font-semibold text-white">
+            <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[#F5F5F7]">
               {PLAN_CATALOG.GS_PRO.name}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+            <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
               {PLAN_CATALOG.GS_PRO.tagline}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-baseline gap-2.5">
-              <span className="font-mono text-4xl font-bold tracking-tight text-white tabular-nums">
+            <div className="mt-7 flex flex-wrap items-baseline gap-2.5">
+              <span className="font-mono text-4xl font-semibold tracking-[-0.03em] text-[#F5F5F7] tabular-nums sm:text-[42px]">
                 {formatPaiseAsRupees(gsPrice.finalPaise)}
               </span>
-              <span className="font-mono text-base text-slate-500 line-through tabular-nums">
+              <span className="font-mono text-sm text-[#6B7280] line-through tabular-nums">
                 {discountPct > 0
                   ? formatPaiseAsRupees(PLAN_PRICING_PAISE.GS_PRO)
                   : PLAN_CATALOG.GS_PRO.mrpDisplay}
               </span>
-              <span className="text-xs font-medium text-emerald-400">
-                Founding Offer • one-time
+              <span className="font-mono text-[11px] text-emerald-400">
+                one-time · zero renewal
               </span>
             </div>
 
-            <ul className="mt-6 space-y-3 border-t border-slate-800/80 pt-6">
+            <ul className="mt-7 space-y-3.5 border-t border-white/[0.07] pt-7">
               {PLAN_CATALOG.GS_PRO.features.map((feat) => (
                 <li
                   key={feat}
-                  className="flex items-start gap-2.5 text-xs text-slate-300 sm:text-sm"
+                  className="flex items-start gap-2.5 text-xs text-[#D1D5DB] sm:text-[13px]"
                 >
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span>{feat}</span>
@@ -373,19 +377,19 @@ export default function PricingSection() {
             </ul>
           </div>
 
-          <div className="mt-8 space-y-2.5">
+          <div className="mt-9 space-y-2.5">
             {activeFeedbackTier === 'GS_PRO' && checkoutError && (
-              <div className="flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+              <div className="flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-200">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
                 <span>{checkoutError}</span>
               </div>
             )}
             {activeFeedbackTier === 'GS_PRO' && authPrompt && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-indigo-500/40 bg-indigo-950/50 p-3 text-xs text-indigo-100">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
                 <span>Redirecting to sign in…</span>
                 <Link
                   href="/login?next=/pricing"
-                  className="font-semibold text-indigo-300 underline hover:text-white"
+                  className="font-semibold text-emerald-300 underline hover:text-white"
                 >
                   Sign In →
                 </Link>
@@ -399,7 +403,7 @@ export default function PricingSection() {
                 isProProfile(authenticatedProfile)
               }
               onClick={() => handleCheckout('GS_PRO')}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-600/20 py-3 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-3.5 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {checkoutLoadingTier === 'GS_PRO' ? (
                 <>
@@ -417,49 +421,51 @@ export default function PricingSection() {
           </div>
         </div>
 
-        {/* Tier 2: ₹599 Complete Founding Seat — GS-1 + CSAT */}
-        <div className="relative flex flex-col justify-between rounded-2xl border-2 border-emerald-500/70 bg-gradient-to-b from-[#111936] via-[#0c1328] to-[#0b1120] p-6 shadow-xl shadow-emerald-950/40 sm:p-8">
-          <div className="absolute -top-3 right-6 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow">
-            <Sparkles className="h-3 w-3" />
-            Best Value
-          </div>
+        {/* Tier 2: ₹599 Complete Founding Seat — Featured Executive Pass */}
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/35 bg-[#14171F] p-7 ring-1 ring-inset ring-white/[0.06] shadow-[0_24px_70px_rgba(0,0,0,0.6)] sm:p-9">
+          {/* Precision Emerald Top Hairline Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent"
+          />
 
           <div>
-            <div className="flex items-center justify-between">
-              <span className="rounded-md bg-emerald-500/20 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-200">
-                COMPLETE FOUNDING SEAT
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-emerald-300">
+                <Sparkles className="h-3 w-3" />
+                Best Value · Complete Seat
               </span>
-              <span className="text-xs text-indigo-300/80">
-                GS-1 + CSAT + Pattern Vault
+              <span className="font-mono text-[11px] text-[#9CA3AF]">
+                GS-1 + CSAT + Vault
               </span>
             </div>
 
-            <h3 className="mt-4 text-xl font-semibold text-white">
+            <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[#F5F5F7]">
               {PLAN_CATALOG.COMPLETE_PRO.name}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
               {PLAN_CATALOG.COMPLETE_PRO.tagline}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-baseline gap-2.5">
-              <span className="font-mono text-4xl font-bold tracking-tight text-white tabular-nums">
+            <div className="mt-7 flex flex-wrap items-baseline gap-2.5">
+              <span className="font-mono text-4xl font-semibold tracking-[-0.03em] text-[#F5F5F7] tabular-nums sm:text-[42px]">
                 {formatPaiseAsRupees(completePrice.finalPaise)}
               </span>
-              <span className="font-mono text-base text-slate-500 line-through tabular-nums">
+              <span className="font-mono text-sm text-[#6B7280] line-through tabular-nums">
                 {discountPct > 0
                   ? formatPaiseAsRupees(PLAN_PRICING_PAISE.COMPLETE_PRO)
                   : PLAN_CATALOG.COMPLETE_PRO.mrpDisplay}
               </span>
-              <span className="text-xs font-medium text-emerald-300">
-                Founding Offer • one-time
+              <span className="font-mono text-[11px] text-emerald-400">
+                one-time · zero renewal
               </span>
             </div>
 
-            <ul className="mt-6 space-y-3 border-t border-indigo-500/20 pt-6">
+            <ul className="mt-7 space-y-3.5 border-t border-white/[0.08] pt-7">
               {PLAN_CATALOG.COMPLETE_PRO.features.map((feat) => (
                 <li
                   key={feat}
-                  className="flex items-start gap-2.5 text-xs text-slate-200 sm:text-sm"
+                  className="flex items-start gap-2.5 text-xs text-[#E5E7EB] sm:text-[13px]"
                 >
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span>{feat}</span>
@@ -468,19 +474,19 @@ export default function PricingSection() {
             </ul>
           </div>
 
-          <div className="mt-8 space-y-2.5">
+          <div className="mt-9 space-y-2.5">
             {activeFeedbackTier === 'COMPLETE_PRO' && checkoutError && (
-              <div className="flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+              <div className="flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-200">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
                 <span>{checkoutError}</span>
               </div>
             )}
             {activeFeedbackTier === 'COMPLETE_PRO' && authPrompt && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-indigo-500/40 bg-indigo-950/50 p-3 text-xs text-indigo-100">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
                 <span>Redirecting to sign in…</span>
                 <Link
                   href="/login?next=/pricing"
-                  className="font-semibold text-indigo-300 underline hover:text-white"
+                  className="font-semibold text-emerald-300 underline hover:text-white"
                 >
                   Sign In →
                 </Link>
@@ -494,7 +500,7 @@ export default function PricingSection() {
                 isCompleteProProfile(authenticatedProfile)
               }
               onClick={() => handleCheckout('COMPLETE_PRO')}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/60 transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {checkoutLoadingTier === 'COMPLETE_PRO' ? (
                 <>
@@ -514,18 +520,18 @@ export default function PricingSection() {
       </div>
 
       {/* Trust Strip + Full Comparison Link */}
-      <div className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-400">
+      <div className="relative mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-[#9CA3AF]">
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="h-4 w-4 text-emerald-400" />
           UPI, Cards &amp; NetBanking via Razorpay
         </span>
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="h-4 w-4 text-emerald-400" />
-          HMAC-SHA256 Verified (RLS Protected)
+          HMAC-SHA256 Verified · Zero Auto-Renewal
         </span>
         <Link
           href="/pricing"
-          className="font-medium text-indigo-300 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-200"
+          className="font-medium text-emerald-400 underline decoration-emerald-500/30 underline-offset-4 transition hover:text-emerald-300"
         >
           Full Free vs Pro Comparison →
         </Link>
