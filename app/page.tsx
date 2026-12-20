@@ -14,6 +14,8 @@ import {
 import AuthHeaderActions from '@/components/auth/AuthHeaderActions';
 import SahiTickLogo from '@/components/brand/SahiTickLogo';
 import Footer from '@/components/Footer';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
+import { LiveTrapPreview } from '@/components/landing/LiveTrapPreview';
 import PricingSection from '@/components/PricingSection';
 import TestHub from '@/components/TestHub';
 import {
@@ -119,7 +121,8 @@ export default function HomePage() {
             </Link>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <LanguageToggle compact />
             <AuthHeaderActions />
             <a
               href="#test-hub"
@@ -311,6 +314,13 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* ================================================================= */}
+        {/* LIVE PYQ SIGNAL PREVIEW DEMO                                      */}
+        {/* ================================================================= */}
+        <div className="pb-12 sm:pb-16">
+          <LiveTrapPreview />
+        </div>
 
         {/* ================================================================= */}
         {/* 4 DIAGNOSTIC PILLARS                                              */}

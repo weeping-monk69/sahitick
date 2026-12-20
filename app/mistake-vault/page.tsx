@@ -25,9 +25,18 @@ import {
   Tag,
 } from 'lucide-react';
 import UpgradeModal from '@/components/billing/UpgradeModal';
+import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
 import TrapHighlighter from '@/components/quiz/TrapHighlighter';
+import { SignalPill } from '@/components/signals/SignalPill';
 import { QUIZ_IDS, SEED_QUESTIONS, SEED_QUIZZES } from '@/data/seed_data';
 import { canAccessMistakeVault } from '@/lib/accessControl';
+import {
+  ALL_SIGNAL_CODES,
+  SIGNAL_DEFINITIONS,
+  getQuestionSignals,
+  type SignalCode,
+} from '@/lib/signals';
 import {
   buildDemoDiagnosticAttempt,
   DEMO_ATTEMPT_ID,
@@ -71,6 +80,10 @@ interface MistakeVaultEntry {
 }
 
 export default function MistakeVaultPage() {
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
+
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [telemetryByAttemptId, setTelemetryByAttemptId] = useState<
     Record<string, QuestionTelemetry[]>
@@ -93,6 +106,7 @@ export default function MistakeVaultPage() {
   const [mistakeFilter, setMistakeFilter] = useState<'ALL' | MistakeCategory>(
     'ALL'
   );
+  const [signalFilter, setSignalFilter] = useState<'ALL' | SignalCode>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
@@ -262,6 +276,10 @@ export default function MistakeVaultPage() {
       ) {
         return false;
       }
+      if (signalFilter !== 'ALL') {
+        const qSignals = getQuestionSignals(entry.question);
+        if (!qSignals.includes(signalFilter)) return false;
+      }
       if (qLower) {
         const haystack = [
           entry.question.subject,
@@ -284,6 +302,7 @@ export default function MistakeVaultPage() {
     revisionFilter,
     subjectFilter,
     mistakeFilter,
+    signalFilter,
     searchQuery,
   ]);
 
@@ -400,6 +419,7 @@ export default function MistakeVaultPage() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LanguageToggle compact />
             <Link
               href={`/report/${attempts[0]?.id ?? DEMO_ATTEMPT_ID}`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-2.5 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:border-emerald-500/35 hover:text-[#F5F5F7] sm:px-3"
@@ -719,6 +739,44 @@ export default function MistakeVaultPage() {
                   </button>
                 ))}
               </div>
+
+              {/* Row 4: 8-Signal Filter Pills */}
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-3">
+                <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
+                  <Sparkles className="h-3 w-3" />
+                  Signal:
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSignalFilter('ALL')}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                    signalFilter === 'ALL'
+                      ? 'bg-emerald-600 text-white'
+                      : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
+                  }`}
+                >
+                  All Signals
+                </button>
+                {ALL_SIGNAL_CODES.map((code) => {
+                  const def = SIGNAL_DEFINITIONS[code];
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setSignalFilter(code)}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        isHi ? 'font-devanagari' : ''
+                      } ${
+                        signalFilter === code
+                          ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40'
+                          : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
+                      }`}
+                    >
+                      {isHi ? def.labelHi : def.labelEn}
+                    </button>
+                  );
+                })}
+              </div>
             </section>
 
             {/* Grouped Error Cards */}
@@ -733,6 +791,7 @@ export default function MistakeVaultPage() {
                     setRevisionFilter('ALL');
                     setSubjectFilter('ALL');
                     setMistakeFilter('ALL');
+                    setSignalFilter('ALL');
                     setSearchQuery('');
                   }}
                   className="mt-3 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
@@ -779,6 +838,21 @@ export default function MistakeVaultPage() {
                         const parentPyq = question.parent_pyq_id
                           ? questionLookup.get(question.parent_pyq_id) ?? null
                           : null;
+                        const signals = getQuestionSignals(question);
+                        const activeTrapKeywords =
+                          isHi &&
+                          question.trap_keywords_hi &&
+                          question.trap_keywords_hi.length > 0
+                            ? question.trap_keywords_hi
+                            : question.trap_keywords;
+                        const useHindiStmts =
+                          isHi &&
+                          Array.isArray(question.statements_hi) &&
+                          question.statements_hi.length > 0;
+                        const useHindiOpts =
+                          isHi &&
+                          Array.isArray(question.options_hi) &&
+                          question.options_hi.length > 0;
 
                         return (
                           <article
@@ -810,13 +884,22 @@ export default function MistakeVaultPage() {
                                         Missed {entry.wrongCount}×
                                       </span>
                                     )}
+                                    {signals.map((code) => (
+                                      <SignalPill key={code} code={code} />
+                                    ))}
                                   </div>
 
                                   {/* Question Preview Stem */}
-                                  <p className="text-sm font-medium leading-relaxed text-[#F5F5F7]">
+                                  <p
+                                    className={`text-sm font-medium leading-relaxed text-[#F5F5F7] ${langFont}`}
+                                  >
                                     <TrapHighlighter
-                                      text={question.question_text}
-                                      trapKeywords={question.trap_keywords}
+                                      text={pickLang(
+                                        lang,
+                                        question.question_text,
+                                        question.question_text_hi
+                                      )}
+                                      trapKeywords={activeTrapKeywords}
                                       active={true}
                                     />
                                   </p>
@@ -910,45 +993,65 @@ export default function MistakeVaultPage() {
                                 {/* Statements */}
                                 {question.statements.length > 0 && (
                                   <div className="space-y-2">
-                                    {question.statements.map((stmt) => (
-                                      <div
-                                        key={stmt.id}
-                                        className="flex flex-col gap-1.5 rounded-xl border border-white/[0.07] bg-[#101217] p-3 sm:flex-row sm:items-start sm:justify-between"
-                                      >
-                                        <p className="text-xs leading-relaxed text-[#E5E7EB]">
-                                          <span className="mr-2 font-mono font-semibold text-emerald-400">
-                                            {stmt.id}.
-                                          </span>
-                                          <TrapHighlighter
-                                            text={stmt.text}
-                                            trapKeywords={
-                                              question.trap_keywords
-                                            }
-                                            active={true}
-                                          />
-                                        </p>
-                                        {typeof stmt.is_correct ===
-                                          'boolean' && (
-                                          <span
-                                            className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
-                                              stmt.is_correct
-                                                ? 'border-emerald-500/30 text-emerald-400'
-                                                : 'border-rose-500/30 text-rose-400'
-                                            }`}
+                                    {question.statements.map((stmt, sIdx) => {
+                                      const hiStmt = useHindiStmts
+                                        ? question.statements_hi!.find(
+                                            (s) => s.id === stmt.id
+                                          ) ?? question.statements_hi![sIdx]
+                                        : null;
+                                      const stmtText =
+                                        hiStmt && hiStmt.text.trim().length > 0
+                                          ? hiStmt.text
+                                          : stmt.text;
+                                      return (
+                                        <div
+                                          key={stmt.id}
+                                          className="flex flex-col gap-1.5 rounded-xl border border-white/[0.07] bg-[#101217] p-3 sm:flex-row sm:items-start sm:justify-between"
+                                        >
+                                          <p
+                                            className={`text-xs leading-relaxed text-[#E5E7EB] ${langFont}`}
                                           >
-                                            {stmt.is_correct
-                                              ? 'TRUE'
-                                              : 'FALSE'}
-                                          </span>
-                                        )}
-                                      </div>
-                                    ))}
+                                            <span className="mr-2 font-mono font-semibold text-emerald-400">
+                                              {stmt.id}.
+                                            </span>
+                                            <TrapHighlighter
+                                              text={stmtText}
+                                              trapKeywords={activeTrapKeywords}
+                                              active={true}
+                                            />
+                                          </p>
+                                          {typeof stmt.is_correct ===
+                                            'boolean' && (
+                                            <span
+                                              className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                                stmt.is_correct
+                                                  ? 'border-emerald-500/30 text-emerald-400'
+                                                  : 'border-rose-500/30 text-rose-400'
+                                              }`}
+                                            >
+                                              {stmt.is_correct
+                                                ? 'TRUE'
+                                                : 'FALSE'}
+                                            </span>
+                                          )}
+                                        </div>
+                                      );
+                                    })}
                                   </div>
                                 )}
 
                                 {/* Options Comparison */}
                                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                                  {question.options.map((opt) => {
+                                  {question.options.map((opt, oIdx) => {
+                                    const hiOpt = useHindiOpts
+                                      ? question.options_hi!.find(
+                                          (o) => o.key === opt.key
+                                        ) ?? question.options_hi![oIdx]
+                                      : null;
+                                    const optText =
+                                      hiOpt && hiOpt.text.trim().length > 0
+                                        ? hiOpt.text
+                                        : opt.text;
                                     const isOfficial =
                                       opt.key === question.correct_option;
                                     const isSelected =
@@ -965,11 +1068,11 @@ export default function MistakeVaultPage() {
                                               : 'border-white/[0.07] bg-[#101217] text-[#9CA3AF]'
                                         }`}
                                       >
-                                        <span>
+                                        <span className={langFont}>
                                           <strong className="mr-1.5 font-mono">
                                             ({opt.key})
                                           </strong>
-                                          {opt.text}
+                                          {optText}
                                         </span>
                                         {isOfficial && (
                                           <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
@@ -992,8 +1095,14 @@ export default function MistakeVaultPage() {
                                     <BookOpen className="h-3.5 w-3.5" />
                                     Explanation &amp; Behavioral Fix
                                   </div>
-                                  <p className="mt-1.5 text-xs leading-relaxed text-[#D1D5DB]">
-                                    {question.explanation}
+                                  <p
+                                    className={`mt-1.5 text-xs leading-relaxed text-[#D1D5DB] ${langFont}`}
+                                  >
+                                    {pickLang(
+                                      lang,
+                                      question.explanation,
+                                      question.explanation_hi
+                                    )}
                                   </p>
                                   <p className="mt-2 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
                                     <strong>Fix Rule:</strong>{' '}

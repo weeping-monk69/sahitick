@@ -37,6 +37,8 @@ export type QuizTier =
 
 export type ConfidenceTag = 'SURE' | 'FIFTY_FIFTY' | 'GUESS';
 
+export type RoundTag = 1 | 2 | 3 | null;
+
 export type PaymentStatus = 'CREATED' | 'PAID' | 'FAILED';
 
 export type OptionKey = 'A' | 'B' | 'C' | 'D';
@@ -307,7 +309,7 @@ export interface Question {
   year: number | null;
   question_number?: number | null;
   official_key_status?: 'OFFICIAL' | 'DROPPED' | 'PROVISIONAL';
-  signal_tags?: string[];
+  signal_tags?: string[] | null;
   subject: string;
   module_name: string;
   topic: string;

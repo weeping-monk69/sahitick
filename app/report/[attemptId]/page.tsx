@@ -23,11 +23,20 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react';
+import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
 import FixLeaksUpgradeModal from '@/components/report/FixLeaksUpgradeModal';
 import MarksLostChart from '@/components/report/MarksLostChart';
 import QuestionReviewSection from '@/components/report/QuestionReviewSection';
 import ShareScoreCard from '@/components/report/ShareScoreCard';
+import { SignalPill } from '@/components/signals/SignalPill';
 import { SEED_QUESTIONS, SEED_QUIZZES } from '@/data/seed_data';
+import {
+  ALL_SIGNAL_CODES,
+  GOLDEN_RULE,
+  getQuestionSignals,
+  type SignalCode,
+} from '@/lib/signals';
 import { canAccessFixMyLeaks, isProProfile } from '@/lib/accessControl';
 import {
   createFixMyLeaksQuiz,
@@ -63,6 +72,7 @@ interface ReportPageProps {
 
 export default function AttemptReportPage({ params }: ReportPageProps) {
   const router = useRouter();
+  const { lang } = useLanguage();
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [telemetry, setTelemetry] = useState<QuestionTelemetry[]>([]);
   const [allQuestions, setAllQuestions] = useState<Question[]>(SEED_QUESTIONS);
@@ -170,6 +180,40 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
       quiz?.paper_type ?? 'GS_1'
     );
   }, [attempt, telemetry, questionLookup, quiz]);
+
+  const signalBreakdown = useMemo(() => {
+    if (!diagnostic) return [];
+    const map = new Map<
+      SignalCode,
+      { code: SignalCode; total: number; caught: number; navigated: number }
+    >();
+
+    for (const res of diagnostic.question_results) {
+      const codes = getQuestionSignals(res.question);
+      for (const code of codes) {
+        const entry = map.get(code) ?? {
+          code,
+          total: 0,
+          caught: 0,
+          navigated: 0,
+        };
+        entry.total += 1;
+        if (res.is_correct === false) {
+          entry.caught += 1;
+        } else if (
+          res.is_correct === true ||
+          code === 'PURE_ROTE_SMART_SKIP'
+        ) {
+          entry.navigated += 1;
+        }
+        map.set(code, entry);
+      }
+    }
+
+    return ALL_SIGNAL_CODES.map((code) => map.get(code)).filter(
+      (item): item is NonNullable<typeof item> => Boolean(item)
+    );
+  }, [diagnostic]);
 
   const authenticatedProfile: Profile | null =
     !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
@@ -308,7 +352,11 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
   const scoringSchemeLabel = isCsat
     ? 'UPSC CSAT (+2.5 / -0.83)'
     : 'UPSC GS-1 (+2.0 / -0.66)';
-  const quizTitle = quiz?.title ?? 'UPSC Prelims Behavioral Diagnostic Audit';
+  const quizTitle = pickLang(
+    lang,
+    quiz?.title ?? 'UPSC Prelims Behavioral Diagnostic Audit',
+    quiz?.title_hi
+  );
 
   const mustDoHitPct =
     disc.must_do_total > 0
@@ -345,6 +393,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            <LanguageToggle compact />
             <Link
               href="/mistake-vault"
               className="hidden items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:border-emerald-500/35 hover:text-[#F5F5F7] sm:inline-flex"
@@ -747,6 +796,57 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
             </div>
           </div>
         </section>
+
+        {/* ================================================================= */}
+        {/* 3B. SAHITICK 8-SIGNAL BREAKDOWN                                   */}
+        {/* ================================================================= */}
+        {signalBreakdown.length > 0 && (
+          <section className="rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3.5">
+              <div>
+                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  8-Signal Breakdown
+                </div>
+                <h2 className="mt-0.5 text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
+                  {lang === 'hi'
+                    ? 'इस टेस्ट में 8-सिग्नल प्रदर्शन'
+                    : 'How You Handled Each SahiTick Signal'}
+                </h2>
+              </div>
+              <span className="font-mono text-[11px] text-[#9CA3AF] tabular-nums">
+                {signalBreakdown.length} Signals Encountered
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              {signalBreakdown.map((item) => (
+                <div
+                  key={item.code}
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-white/[0.07] bg-[#090A0D]/80 p-3.5"
+                >
+                  <SignalPill code={item.code} />
+                  <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-xs tabular-nums">
+                    <span className="text-rose-400">
+                      Caught (-ve): <strong>{item.caught}</strong>
+                    </span>
+                    <span className="text-emerald-400">
+                      Navigated (+ve): <strong>{item.navigated}</strong>
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p
+              className={`mt-4 border-t border-white/[0.07] pt-3 text-xs font-medium text-[#9CA3AF] ${
+                lang === 'hi' ? 'font-devanagari' : ''
+              }`}
+            >
+              <span className="text-emerald-400">★</span> {GOLDEN_RULE[lang]}
+            </p>
+          </section>
+        )}
 
         {/* ================================================================= */}
         {/* 4. 3-BUCKET PERFORMANCE SPLIT & SUBJECT/MODULE DRILL-DOWN TABLE   */}

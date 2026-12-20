@@ -13,7 +13,10 @@ import {
   ShieldAlert,
   XCircle,
 } from 'lucide-react';
+import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import TrapHighlighter from '@/components/quiz/TrapHighlighter';
+import { SignalPill } from '@/components/signals/SignalPill';
+import { getQuestionSignals } from '@/lib/signals';
 import {
   formatOptionTimeline,
   MISTAKE_CATEGORY_META,
@@ -78,6 +81,10 @@ export default function QuestionReviewSection({
   tierFilter,
   onTierFilterChange,
 }: QuestionReviewSectionProps) {
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
+
   const wrongCount = useMemo(
     () => results.filter((r) => r.is_correct === false).length,
     [results]
@@ -247,6 +254,21 @@ export default function QuestionReviewSection({
             const parentPyq = question.parent_pyq_id
               ? questionLookup.get(question.parent_pyq_id) ?? null
               : null;
+            const activeTrapKeywords =
+              isHi &&
+              question.trap_keywords_hi &&
+              question.trap_keywords_hi.length > 0
+                ? question.trap_keywords_hi
+                : question.trap_keywords;
+            const signals = getQuestionSignals(question);
+            const useHindiStmts =
+              isHi &&
+              Array.isArray(question.statements_hi) &&
+              question.statements_hi.length > 0;
+            const useHindiOpts =
+              isHi &&
+              Array.isArray(question.options_hi) &&
+              question.options_hi.length > 0;
 
             return (
               <article
@@ -279,6 +301,9 @@ export default function QuestionReviewSection({
                     >
                       {question.selection_tier.replace('_', '-')}
                     </span>
+                    {signals.map((code) => (
+                      <SignalPill key={code} code={code} />
+                    ))}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
@@ -362,10 +387,16 @@ export default function QuestionReviewSection({
 
                 {/* Question Stem & Statements with Inline Red Trap Keywords */}
                 <div className="mt-4">
-                  <p className="text-sm font-medium leading-relaxed text-slate-100">
+                  <p
+                    className={`text-sm font-medium leading-relaxed text-slate-100 ${langFont}`}
+                  >
                     <TrapHighlighter
-                      text={question.question_text}
-                      trapKeywords={question.trap_keywords}
+                      text={pickLang(
+                        lang,
+                        question.question_text,
+                        question.question_text_hi
+                      )}
+                      trapKeywords={activeTrapKeywords}
                       active={true}
                     />
                   </p>
@@ -374,6 +405,15 @@ export default function QuestionReviewSection({
                     <div className="mt-3 space-y-2">
                       {question.statements.map((stmt, sIdx) => {
                         const stmtNum = Number(stmt.id) || sIdx + 1;
+                        const hiStmt = useHindiStmts
+                          ? question.statements_hi!.find(
+                              (s) => s.id === stmt.id
+                            ) ?? question.statements_hi![sIdx]
+                          : null;
+                        const stmtText =
+                          hiStmt && hiStmt.text.trim().length > 0
+                            ? hiStmt.text
+                            : stmt.text;
                         const userMark =
                           telemetry.statement_marks[String(stmtNum)] ??
                           telemetry.statement_marks[stmt.id];
@@ -383,13 +423,15 @@ export default function QuestionReviewSection({
                             key={stmt.id}
                             className="flex flex-col gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/50 p-3 sm:flex-row sm:items-start sm:justify-between"
                           >
-                            <p className="text-xs leading-relaxed text-slate-200">
+                            <p
+                              className={`text-xs leading-relaxed text-slate-200 ${langFont}`}
+                            >
                               <span className="mr-2 font-mono font-bold text-indigo-300">
                                 {stmt.id}.
                               </span>
                               <TrapHighlighter
-                                text={stmt.text}
-                                trapKeywords={question.trap_keywords}
+                                text={stmtText}
+                                trapKeywords={activeTrapKeywords}
                                 active={true}
                               />
                             </p>
@@ -429,7 +471,15 @@ export default function QuestionReviewSection({
 
                 {/* Options Grid */}
                 <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {question.options.map((opt) => {
+                  {question.options.map((opt, oIdx) => {
+                    const hiOpt = useHindiOpts
+                      ? question.options_hi!.find((o) => o.key === opt.key) ??
+                        question.options_hi![oIdx]
+                      : null;
+                    const optText =
+                      hiOpt && hiOpt.text.trim().length > 0
+                        ? hiOpt.text
+                        : opt.text;
                     const isOfficial = opt.key === question.correct_option;
                     const isSelected = opt.key === telemetry.selected_option;
                     const isEliminated = telemetry.eliminated_options.includes(
@@ -456,13 +506,11 @@ export default function QuestionReviewSection({
                             ({opt.key})
                           </span>
                           <span
-                            className={
-                              isEliminated
-                                ? 'line-through opacity-60'
-                                : undefined
-                            }
+                            className={`${langFont} ${
+                              isEliminated ? 'line-through opacity-60' : ''
+                            }`}
                           >
-                            {opt.text}
+                            {optText}
                           </span>
                         </div>
                         <div className="flex shrink-0 items-center gap-1 font-mono text-[10px]">
@@ -503,8 +551,14 @@ export default function QuestionReviewSection({
                         {question.concept_cluster}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                      {question.explanation}
+                    <p
+                      className={`mt-1.5 text-xs leading-relaxed text-slate-300 ${langFont}`}
+                    >
+                      {pickLang(
+                        lang,
+                        question.explanation,
+                        question.explanation_hi
+                      )}
                     </p>
                   </div>
 

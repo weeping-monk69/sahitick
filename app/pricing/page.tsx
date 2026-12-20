@@ -21,6 +21,7 @@ import {
 import AuthHeaderActions from '@/components/auth/AuthHeaderActions';
 import SahiTickLogo from '@/components/brand/SahiTickLogo';
 import Footer from '@/components/Footer';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
 import {
   calculateDiscountedPricePaise,
   formatPaiseAsRupees,
@@ -307,7 +308,8 @@ export default function PricingPage() {
             </span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <LanguageToggle compact />
             <Link
               href="/#test-hub"
               className="hidden items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-2 text-xs font-medium text-[#9CA3AF] transition hover:border-emerald-500/35 hover:text-[#F5F5F7] md:inline-flex"

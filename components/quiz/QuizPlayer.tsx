@@ -17,8 +17,9 @@ import {
   useQuestionTelemetry,
   type QuizMode,
 } from '@/hooks/useQuestionTelemetry';
+import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import { submitQuizAttempt } from '@/lib/attemptStore';
-import type { Question, Quiz } from '@/types/diagnostic';
+import type { Question, Quiz, RoundTag } from '@/types/diagnostic';
 import ConfidenceSelector from './ConfidenceSelector';
 import OptionEliminator from './OptionEliminator';
 import PracticeRevealPanel from './PracticeRevealPanel';
@@ -42,6 +43,8 @@ export default function QuizPlayer({
   mode,
 }: QuizPlayerProps) {
   const router = useRouter();
+  const { lang } = useLanguage();
+  const [surfaceMode, setSurfaceMode] = useState<'dark' | 'paper'>('paper');
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -49,6 +52,29 @@ export default function QuizPlayer({
   const [autoSubmitNotice, setAutoSubmitNotice] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submitLockRef = useRef(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('sahitick_quiz_surface_v1');
+      if (saved === 'paper' || saved === 'dark') {
+        setSurfaceMode(saved);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const handleToggleSurface = useCallback(() => {
+    setSurfaceMode((prev) => {
+      const next = prev === 'dark' ? 'paper' : 'dark';
+      try {
+        window.localStorage.setItem('sahitick_quiz_surface_v1', next);
+      } catch {
+        // Ignore storage write errors
+      }
+      return next;
+    });
+  }, []);
 
   // Lookup map for resolving parent_pyq_id metadata on STATIC_AROUND_PYQ questions
   const questionLookup = useMemo(() => {
@@ -149,6 +175,14 @@ export default function QuizPlayer({
   const currentQuestion = telemetry.currentQuestion;
   const currentTelemetry = telemetry.currentTelemetry;
 
+  const roundTags = useMemo(() => {
+    const map: Record<string, RoundTag> = {};
+    for (const [qId, t] of Object.entries(telemetry.telemetryByQuestionId)) {
+      map[qId] = t.round_tag ?? null;
+    }
+    return map;
+  }, [telemetry.telemetryByQuestionId]);
+
   if (!currentQuestion || !currentTelemetry) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#060913] px-4 text-sm text-slate-400">
@@ -157,6 +191,8 @@ export default function QuizPlayer({
     );
   }
 
+  const isPaper = surfaceMode === 'paper';
+  const isHi = lang === 'hi';
   const isFirst = telemetry.currentIndex === 0;
   const isLast = telemetry.currentIndex === questions.length - 1;
   const isRevealed = mode === 'practice' && currentTelemetry.practice_checked;
@@ -164,9 +200,28 @@ export default function QuizPlayer({
   const parentPyq = currentQuestion.parent_pyq_id
     ? questionLookup.get(currentQuestion.parent_pyq_id) ?? null
     : null;
+  const activeTrapKeywords =
+    isHi &&
+    currentQuestion.trap_keywords_hi &&
+    currentQuestion.trap_keywords_hi.length > 0
+      ? currentQuestion.trap_keywords_hi
+      : currentQuestion.trap_keywords;
+  const currentRoundTag = currentTelemetry.round_tag ?? null;
+
+  const roundButtons: { value: 1 | 2 | 3; label: string }[] = [
+    { value: 1, label: 'R1 · Sure' },
+    { value: 2, label: 'R2 · 50-50' },
+    { value: 3, label: 'R3 · Final' },
+  ];
 
   return (
-    <div className="min-h-screen bg-[#060913] pb-24 text-slate-100 lg:pb-10">
+    <div
+      className={`min-h-screen pb-24 transition-colors lg:pb-10 ${
+        isPaper
+          ? 'bg-[#FAF9F6] text-[#141413]'
+          : 'bg-[#090A0D] text-slate-100'
+      }`}
+    >
       {/* Top Distraction-Free Exam Header */}
       <QuizHeader
         quiz={quiz}
@@ -176,6 +231,8 @@ export default function QuizPlayer({
         answeredCount={telemetry.summaryCounts.answered}
         totalQuestions={telemetry.summaryCounts.total}
         isSubmitting={isSubmitting}
+        surfaceMode={surfaceMode}
+        onToggleSurface={handleToggleSurface}
         onOpenMobilePalette={() => setMobilePaletteOpen(true)}
         onRequestSubmit={() => setConfirmOpen(true)}
       />
@@ -222,22 +279,56 @@ export default function QuizPlayer({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Active Question Card */}
           <section className="lg:col-span-8">
-            <div className="rounded-2xl border border-slate-800/90 bg-[#0b1120] p-4 shadow-xl sm:p-6">
+            <div
+              className={`rounded-2xl border p-4 sm:p-6 ${
+                isPaper
+                  ? 'border-[#E7E5E0] bg-white shadow-sm'
+                  : 'border-white/[0.08] bg-[#101216] shadow-xl'
+              }`}
+            >
               {/* Question Top Metadata Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3.5">
+              <div
+                className={`flex flex-wrap items-center justify-between gap-2 border-b pb-3.5 ${
+                  isPaper ? 'border-[#E7E5E0]' : 'border-white/[0.08]'
+                }`}
+              >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-indigo-500/20 px-2.5 py-1 font-mono text-xs font-bold text-indigo-200 tabular-nums">
+                  <span
+                    className={`rounded-lg px-2.5 py-1 font-mono text-xs font-bold tabular-nums ${
+                      isPaper
+                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                        : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                    }`}
+                  >
                     Q {telemetry.currentIndex + 1} / {questions.length}
                   </span>
-                  <span className="rounded-md border border-slate-800 bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-slate-300">
+                  <span
+                    className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${
+                      isPaper
+                        ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#44403C]'
+                        : 'border-slate-800 bg-slate-900 text-slate-300'
+                    }`}
+                  >
                     {currentQuestion.subject}
                   </span>
-                  <span className="hidden rounded-md border border-slate-800/80 bg-slate-950 px-2 py-0.5 text-[11px] text-slate-400 sm:inline-block">
+                  <span
+                    className={`hidden rounded-md border px-2 py-0.5 text-[11px] sm:inline-block ${
+                      isPaper
+                        ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#78716C]'
+                        : 'border-slate-800/80 bg-slate-950 text-slate-400'
+                    }`}
+                  >
                     {currentQuestion.topic}
                   </span>
                   {currentQuestion.source_type === 'PYQ_15YR' &&
                     currentQuestion.year && (
-                      <span className="rounded-md border border-slate-700 bg-slate-800/70 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span
+                        className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+                          isPaper
+                            ? 'border-[#DDD8CC] bg-[#EDEAE2] text-[#44403C]'
+                            : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                        }`}
+                      >
                         CSE {currentQuestion.year}
                       </span>
                     )}
@@ -245,7 +336,13 @@ export default function QuizPlayer({
 
                 <div className="flex items-center gap-2">
                   {/* Mobile Per-Question Timer */}
-                  <span className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-950/70 px-2 py-1 font-mono text-[11px] text-slate-400 tabular-nums md:hidden">
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[11px] tabular-nums md:hidden ${
+                      isPaper
+                        ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#57534E]'
+                        : 'border-slate-800 bg-slate-950/70 text-slate-400'
+                    }`}
+                  >
                     <Timer className="h-3 w-3 text-slate-500" />
                     {formatClock(Math.floor(telemetry.activeQuestionElapsedMs / 1000))}
                   </span>
@@ -260,14 +357,18 @@ export default function QuizPlayer({
                     aria-pressed={currentTelemetry.marked_for_review}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                       currentTelemetry.marked_for_review
-                        ? 'border-violet-500/60 bg-violet-500/20 text-violet-200'
-                        : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                        ? isPaper
+                          ? 'border-violet-400 bg-violet-50 text-violet-800'
+                          : 'border-violet-500/60 bg-violet-500/20 text-violet-200'
+                        : isPaper
+                          ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#57534E] hover:border-[#BDB6A8] hover:text-[#141413]'
+                          : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
                     }`}
                   >
                     <Bookmark
                       className={`h-3.5 w-3.5 ${
                         currentTelemetry.marked_for_review
-                          ? 'fill-violet-400 text-violet-300'
+                          ? 'fill-violet-500 text-violet-500'
                           : ''
                       }`}
                     />
@@ -280,13 +381,65 @@ export default function QuizPlayer({
                 </div>
               </div>
 
+              {/* Compact 3-Round Tagging Bar */}
+              <div
+                className={`mt-3 flex flex-wrap items-center gap-2 border-b pb-3 ${
+                  isPaper ? 'border-[#E7E5E0]' : 'border-white/[0.06]'
+                }`}
+              >
+                <span
+                  className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                    isPaper ? 'text-[#78716C]' : 'text-slate-500'
+                  }`}
+                >
+                  Round:
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {roundButtons.map((rb) => {
+                    const active = currentRoundTag === rb.value;
+                    return (
+                      <button
+                        key={rb.value}
+                        type="button"
+                        disabled={isSubmitting}
+                        aria-pressed={active}
+                        onClick={() =>
+                          telemetry.setRoundTag(
+                            currentQuestion.id,
+                            active ? null : rb.value
+                          )
+                        }
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition ${
+                          active
+                            ? 'border-emerald-500 bg-emerald-600 text-white shadow-sm'
+                            : isPaper
+                              ? 'border-[#DDD8CC] bg-[#FAF9F6] text-[#57534E] hover:border-[#BDB6A8] hover:text-[#141413]'
+                              : 'border-white/[0.08] bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-slate-200'
+                        }`}
+                      >
+                        {rb.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Question Stem */}
               <div className="mt-4">
-                <p className="text-[15px] font-medium leading-relaxed text-white sm:text-base">
+                <p
+                  className={`text-[15px] font-medium leading-relaxed sm:text-base ${
+                    isPaper ? 'text-[#141413]' : 'text-white'
+                  } ${isHi ? 'font-devanagari leading-relaxed' : ''}`}
+                >
                   <TrapHighlighter
-                    text={currentQuestion.question_text}
-                    trapKeywords={currentQuestion.trap_keywords}
+                    text={pickLang(
+                      lang,
+                      currentQuestion.question_text,
+                      currentQuestion.question_text_hi
+                    )}
+                    trapKeywords={activeTrapKeywords}
                     active={isRevealed}
+                    lightSurface={isPaper}
                   />
                 </p>
               </div>
@@ -294,9 +447,11 @@ export default function QuizPlayer({
               {/* Statement-Level Reading Tracker */}
               <StatementTracker
                 statements={currentQuestion.statements}
+                statementsHi={currentQuestion.statements_hi}
                 statementMarks={currentTelemetry.statement_marks}
-                trapKeywords={currentQuestion.trap_keywords}
+                trapKeywords={activeTrapKeywords}
                 isRevealed={isRevealed}
+                isPaper={isPaper}
                 onToggleMark={(stmtNum, mark) =>
                   telemetry.toggleStatementMark(
                     currentQuestion.id,
@@ -309,11 +464,13 @@ export default function QuizPlayer({
               {/* 50-50 Option Elimination Engine */}
               <OptionEliminator
                 options={currentQuestion.options}
+                optionsHi={currentQuestion.options_hi}
                 paperType={quiz.paper_type}
                 selectedOption={currentTelemetry.selected_option}
                 eliminatedOptions={currentTelemetry.eliminated_options}
                 correctOption={currentQuestion.correct_option}
                 isRevealed={isRevealed}
+                isPaper={isPaper}
                 onSelectOption={(optKey) =>
                   telemetry.selectOption(currentQuestion.id, optKey)
                 }
@@ -343,18 +500,27 @@ export default function QuizPlayer({
                   selectedOption={currentTelemetry.selected_option}
                   parentPyq={parentPyq}
                   timeSpentMs={telemetry.activeQuestionElapsedMs}
+                  isPaper={isPaper}
                 />
               )}
 
               {/* Desktop Action Bar (Prev / Practice Check / Save & Next) */}
-              <div className="mt-6 hidden items-center justify-between gap-3 border-t border-slate-800/90 pt-4 lg:flex">
+              <div
+                className={`mt-6 hidden items-center justify-between gap-3 border-t pt-4 lg:flex ${
+                  isPaper ? 'border-[#E7E5E0]' : 'border-white/[0.08]'
+                }`}
+              >
                 <button
                   type="button"
                   disabled={isFirst || isSubmitting}
                   onClick={() =>
                     telemetry.goToQuestion(telemetry.currentIndex - 1)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 disabled:opacity-40"
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition disabled:opacity-40 ${
+                    isPaper
+                      ? 'border-[#DDD8CC] bg-[#FAF9F6] text-[#141413] hover:bg-[#EDEAE2]'
+                      : 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
+                  }`}
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Previous
@@ -368,7 +534,11 @@ export default function QuizPlayer({
                       onClick={() =>
                         telemetry.markPracticeChecked(currentQuestion.id)
                       }
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition ${
+                        isPaper
+                          ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                          : 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
+                      }`}
                     >
                       <Eye className="h-4 w-4" />
                       Check Answer
@@ -382,7 +552,7 @@ export default function QuizPlayer({
                       onClick={() =>
                         telemetry.goToQuestion(telemetry.currentIndex + 1)
                       }
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-indigo-950/60 transition hover:bg-indigo-500"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-500"
                     >
                       Save &amp; Next
                       <ChevronRight className="h-4 w-4" />
@@ -409,6 +579,8 @@ export default function QuizPlayer({
               questions={questions}
               currentIndex={telemetry.currentIndex}
               telemetryByQuestionId={telemetry.telemetryByQuestionId}
+              roundTags={roundTags}
+              isPaper={isPaper}
               summaryCounts={telemetry.summaryCounts}
               isSubmitting={isSubmitting}
               onSelectQuestion={telemetry.goToQuestion}
@@ -421,14 +593,22 @@ export default function QuizPlayer({
       {/* Mobile-First Thumb-Friendly Fixed Bottom Bar */}
       <nav
         aria-label="Mobile question controls"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-800/90 bg-[#060913]/95 px-3 py-2.5 backdrop-blur-md lg:hidden"
+        className={`fixed inset-x-0 bottom-0 z-30 border-t px-3 py-2.5 backdrop-blur-md lg:hidden ${
+          isPaper
+            ? 'border-[#E7E5E0] bg-[#FAF9F6]/95'
+            : 'border-white/[0.08] bg-[#090A0D]/95'
+        }`}
       >
         <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
           <button
             type="button"
             disabled={isFirst || isSubmitting}
             onClick={() => telemetry.goToQuestion(telemetry.currentIndex - 1)}
-            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-xs font-semibold text-slate-200 transition active:scale-[0.98] disabled:opacity-40"
+            className={`inline-flex h-11 items-center justify-center gap-1 rounded-xl border px-3.5 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-40 ${
+              isPaper
+                ? 'border-[#DDD8CC] bg-white text-[#141413]'
+                : 'border-slate-700 bg-slate-900 text-slate-200'
+            }`}
           >
             <ChevronLeft className="h-4 w-4" />
             Prev
@@ -439,7 +619,11 @@ export default function QuizPlayer({
               type="button"
               disabled={isSubmitting}
               onClick={() => telemetry.markPracticeChecked(currentQuestion.id)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-200 transition active:scale-[0.98]"
+              className={`inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition active:scale-[0.98] ${
+                isPaper
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                  : 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
+              }`}
             >
               <CheckCircle2 className="h-4 w-4" />
               Check Answer
@@ -451,7 +635,7 @@ export default function QuizPlayer({
               type="button"
               disabled={isSubmitting}
               onClick={() => telemetry.goToQuestion(telemetry.currentIndex + 1)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-indigo-600 px-4 text-xs font-semibold text-white transition active:scale-[0.98] hover:bg-indigo-500"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-emerald-600 px-4 text-xs font-semibold text-white transition active:scale-[0.98] hover:bg-emerald-500"
             >
               Save &amp; Next
               <ChevronRight className="h-4 w-4" />
@@ -487,6 +671,8 @@ export default function QuizPlayer({
               questions={questions}
               currentIndex={telemetry.currentIndex}
               telemetryByQuestionId={telemetry.telemetryByQuestionId}
+              roundTags={roundTags}
+              isPaper={isPaper}
               summaryCounts={telemetry.summaryCounts}
               isSubmitting={isSubmitting}
               onSelectQuestion={telemetry.goToQuestion}

@@ -1,3 +1,4 @@
+import type { SignalCode } from '@/lib/signals';
 import type {
   Profile,
   Question,
@@ -5,6 +6,8 @@ import type {
   Coupon,
   WeeklyReport,
 } from '@/types/diagnostic';
+
+const sig = (...codes: SignalCode[]): SignalCode[] => codes;
 
 // ============================================================================
 // Deterministic UUIDs (PostgreSQL-ready for direct seeding & local fallback)
@@ -116,6 +119,7 @@ export const SEED_QUESTIONS: Question[] = [
     explanation_hi:
       'कथन 1 गलत है: भारत का संविधान मंत्रियों को चार श्रेणियों में वर्गीकृत नहीं करता है। यह वर्गीकरण संसदीय परंपरा और मंत्रियों के वेतन और भत्ते अधिनियम, 1952 पर आधारित है ("मंत्रिमंडल/कैबिनेट" शब्द संविधान में केवल एक बार अनुच्छेद 352 में 44वें संशोधन द्वारा जोड़ा गया है)। कथन 2 सही है: 91वें संविधान संशोधन अधिनियम, 2003 द्वारा जोड़े गए अनुच्छेद 75(1A) के अनुसार, मंत्रिपरिषद में प्रधानमंत्री सहित मंत्रियों की कुल संख्या लोकसभा की कुल सदस्य संख्या के 15% से अधिक नहीं होगी।',
     selection_tier: 'MUST_DO',
+    signal_tags: sig('FACT_DATA_SWAP_TRAP', 'EXTREME_SCOPE_TRAP'),
     trap_keywords: ['Constitution of India classifies', 'four ranks'],
     trap_keywords_hi: ['संविधान मंत्रियों को चार श्रेणियों', 'वर्गीकृत करता है'],
     peer_accuracy: 68.4,
@@ -185,6 +189,7 @@ export const SEED_QUESTIONS: Question[] = [
     explanation_hi:
       'कथन 1 गलत है: दसवीं अनुसूची के पैरा 2(3) के अंतर्गत कोई नामनिर्दिष्ट सदस्य सदन में स्थान ग्रहण करने के छह माह के भीतर किसी भी राजनीतिक दल में शामिल हो सकता है; अयोग्यता तभी लागू होती है जब वह छह माह की समाप्ति के बाद किसी राजनीतिक दल में शामिल हो। कथन 2 सही है: दसवीं अनुसूची में पीठासीन अधिकारी (अध्यक्ष/सभापति) द्वारा निर्णय लेने के लिए कोई निश्चित समय-सीमा तय नहीं की गई है।',
     selection_tier: 'MUST_DO',
+    signal_tags: sig('EXTREME_SCOPE_TRAP', 'FACT_DATA_SWAP_TRAP'),
     trap_keywords: ['cannot join', 'within six months', 'does not provide any'],
     trap_keywords_hi: ['शामिल नहीं हो सकता', 'छह माह के अंदर'],
     peer_accuracy: 64.2,
@@ -264,6 +269,7 @@ export const SEED_QUESTIONS: Question[] = [
     explanation_hi:
       'कथन 1 सही है: NEER विदेशी मुद्राओं के संदर्भ में घरेलू मुद्रा की द्विपक्षीय अंकित विनिमय दरों का भारित औसत है; इसमें वृद्धि रुपये की मज़बूती दर्शाती है। कथन 2 गलत है: REER में वृद्धि का अर्थ वास्तविक मूल्यवर्धन है, जिससे भारतीय निर्यात महँगे हो जाते हैं और व्यापार प्रतिस्पर्धात्मकता में कमी आती है, सुधार नहीं। कथन 3 सही है: चूँकि REER घरेलू और विदेशी मुद्रास्फीति के अंतर को शामिल करता है, अधिक घरेलू मुद्रास्फीति NEER और REER के बीच अंतर बढ़ाती है।',
     selection_tier: 'FIFTY_FIFTY',
+    signal_tags: sig('FACT_DATA_SWAP_TRAP', 'BALANCED_POSSIBILITY_CLUE'),
     trap_keywords: ['improvement in trade competitiveness', 'increasing divergence'],
     trap_keywords_hi: ['व्यापार प्रतिस्पर्धात्मकता में सुधार', 'बढ़ते हुए अपसरण'],
     peer_accuracy: 46.8,
@@ -341,6 +347,7 @@ export const SEED_QUESTIONS: Question[] = [
     explanation_hi:
       'कथन 1 गलत है: आरबीआई अधिनियम, 1934 (धारा 21A) के अंतर्गत भारतीय रिज़र्व बैंक केंद्र सरकार और राज्य सरकारों (समझौते के तहत राज्य विकास ऋण/SDL) दोनों की प्रतिभूतियों का प्रबंधन करता है। कथन 2 सही है: ट्रेज़री बिल (91, 182, 364 दिन) केवल केंद्र सरकार जारी करती है, राज्य सरकारें नहीं। कथन 3 सही है: ट्रेज़री बिल अंकित मूल्य से कम (बट्टे) पर जारी होते हैं और परिपक्वता पर पूरे अंकित मूल्य पर भुनाए जाते हैं।',
     selection_tier: 'MUST_DO',
+    signal_tags: sig('CONTRAST_FLAWED_REASON', 'EXTREME_SCOPE_TRAP'),
     trap_keywords: ['not any State Government Securities', 'no treasury bills'],
     trap_keywords_hi: ['किसी राज्य सरकार की प्रतिभूतियों का नहीं', 'कोई ट्रेज़री बिल जारी नहीं'],
     peer_accuracy: 61.5,
@@ -430,6 +437,7 @@ export const SEED_QUESTIONS: Question[] = [
     explanation_hi:
       'कथन 1 सही है: हाथियों का झुंड मातृसत्तात्मक होता है जिसका नेतृत्व सबसे बड़ी मादा करती है। कथन 2 सही है: स्थलीय स्तनधारियों में हाथी की गर्भावधि सबसे लंबी (18 से 22 माह) होती है। कथन 3 गलत है ("केवल 40 वर्ष" ध्यान दें): मादा हाथी लगभग 60–65 वर्ष की आयु तक बच्चे पैदा कर सकती है। कथन 4 गलत है: भारत में सर्वाधिक जंगली हाथी कर्नाटक में हैं, उसके बाद असम और केरल आते हैं।',
     selection_tier: 'FIFTY_FIFTY',
+    signal_tags: sig('EXTREME_SCOPE_TRAP', 'BALANCED_POSSIBILITY_CLUE'),
     trap_keywords: ['40 years only', 'highest elephant population is in Kerala'],
     trap_keywords_hi: ['केवल 40 वर्ष', 'सर्वाधिक जीवसंख्या केरल में'],
     peer_accuracy: 49.3,
@@ -509,6 +517,7 @@ export const SEED_QUESTIONS: Question[] = [
     explanation_hi:
       'कथन 1 गलत है: मिताक्षरा और दायभाग के बीच अंतर क्षेत्रीय था, जाति-आधारित नहीं—दायभाग बंगाल और असम में प्रचलित था, जबकि मिताक्षरा शेष भारत में। कथन 2 सही है: मिताक्षरा में पुत्र को जन्म से ही पैतृक संपत्ति में अधिकार मिलता था, जबकि दायभाग में पिता की मृत्यु के बाद। कथन 3 गलत है ("केवल पुरुष सदस्यों"): दोनों व्यवस्थाएँ स्त्रीधन सहित महिलाओं की संपत्ति से भी संबंधित थीं।',
     selection_tier: 'BOUNCER',
+    signal_tags: sig('EXTREME_SCOPE_TRAP', 'CONTRAST_FLAWED_REASON'),
     trap_keywords: ['upper castes', 'lower castes', 'male members only'],
     trap_keywords_hi: ['ऊँची जाति', 'निम्न जाति', 'केवल पुरुष सदस्यों'],
     peer_accuracy: 31.7,
@@ -537,6 +546,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'With reference to the Constitutional provisions governing the Council of Ministers in India, consider the following statements:',
+    question_text_hi:
+      'भारत में मंत्रिपरिषद से संबंधित संवैधानिक प्रावधानों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -554,17 +565,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: false,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'जहाँ 91वाँ संविधान संशोधन अधिनियम राज्य मंत्रिपरिषद की अधिकतम संख्या विधानसभा की कुल सदस्य संख्या के 15 प्रतिशत तक सीमित करता है, वहीं यह मुख्यमंत्री सहित न्यूनतम 12 मंत्रियों की सीमा भी अनिवार्य करता है।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'राष्ट्रीय राजधानी क्षेत्र दिल्ली के लिए, संविधान मंत्रिपरिषद की संख्या को विधानसभा के कुल सदस्यों के 10 प्रतिशत से अधिक न होने तक सीमित करता है।',
+        is_correct: true,
+      },
+      {
+        id: '3',
+        text: '"मंत्रिमंडल (कैबिनेट)" शब्द को मूल रूप से भारत के संविधान के अनुच्छेद 74 में परिभाषित किया गया था और बाद में 42वें संविधान संशोधन अधिनियम द्वारा इसका विस्तार किया गया।',
+        is_correct: false,
+      },
+    ],
     options: [
       { key: 'A', text: 'Only one' },
       { key: 'B', text: 'Only two' },
       { key: 'C', text: 'All three' },
       { key: 'D', text: 'None' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल एक' },
+      { key: 'B', text: 'केवल दो' },
+      { key: 'C', text: 'सभी तीन' },
+      { key: 'D', text: 'कोई भी नहीं' },
+    ],
     correct_option: 'B',
     explanation:
       'Statement 1 is correct: Article 164(1A), added by the 91st Amendment Act (2003), sets a 15% ceiling AND a floor of not less than 12 ministers (including the CM) for States. Statement 2 is correct: Under Article 239AA(4), Delhi\'s Council of Ministers cannot exceed 10% of the 70-member Legislative Assembly (i.e., maximum 7 ministers including CM). Statement 3 is incorrect: The word "Cabinet" did NOT exist in the original Constitution; it was inserted exclusively in Article 352(3) by the 44th Constitutional Amendment Act, 1978. Hence, only two statements are correct.',
+    explanation_hi:
+      'कथन 1 सही है: 91वें संशोधन अधिनियम (2003) द्वारा जोड़े गए अनुच्छेद 164(1A) में राज्यों के लिए 15% की अधिकतम सीमा के साथ-साथ मुख्यमंत्री सहित न्यूनतम 12 मंत्रियों की सीमा निर्धारित की गई है। कथन 2 सही है: अनुच्छेद 239AA(4) के अंतर्गत दिल्ली की मंत्रिपरिषद 70-सदस्यीय विधानसभा के 10% (अधिकतम 7 मंत्री) से अधिक नहीं हो सकती। कथन 3 गलत है: "कैबिनेट" शब्द मूल संविधान में नहीं था; इसे केवल अनुच्छेद 352(3) में 44वें संविधान संशोधन अधिनियम, 1978 द्वारा जोड़ा गया था। अतः केवल दो कथन सही हैं।',
     selection_tier: 'FIFTY_FIFTY',
+    signal_tags: sig('FACT_DATA_SWAP_TRAP', 'OPTION_PAIR_STRUCTURE'),
     trap_keywords: ['originally defined in Article 74', '42nd Constitutional Amendment'],
+    trap_keywords_hi: ['अनुच्छेद 74 में परिभाषित', '42वें संविधान संशोधन'],
     peer_accuracy: 44.5,
     created_at: SEED_TIMESTAMP,
   },
@@ -587,6 +625,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'Consider the following statements regarding the Tenth Schedule of the Constitution of India:',
+    question_text_hi:
+      'भारत के संविधान की दसवीं अनुसूची के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -604,17 +644,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: false,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'लोकसभा अध्यक्ष चुने जाने पर यदि कोई व्यक्ति स्वेच्छा से अपने राजनीतिक दल की सदस्यता छोड़ दे और पद छोड़ने के बाद पुनः उसमें शामिल हो जाए, तो उस पर दल-बदल के तहत अयोग्यता लागू नहीं होती।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'विधायी दल में एक-तिहाई "विभाजन (split)" के आधार पर अयोग्यता से मिलने वाली छूट को 91वें संविधान संशोधन अधिनियम, 2003 द्वारा समाप्त कर दिया गया।',
+        is_correct: true,
+      },
+      {
+        id: '3',
+        text: 'किहोतो होलोहन मामले (1992) के निर्णय के अनुसार, पीठासीन अधिकारी द्वारा अयोग्यता याचिका पर अंतिम निर्णय सुनाए जाने से पहले ही अंतरिम (interlocutory) चरण में न्यायालय हस्तक्षेप कर सकते हैं।',
+        is_correct: false,
+      },
+    ],
     options: [
       { key: 'A', text: '1 and 2 only' },
       { key: 'B', text: '2 and 3 only' },
       { key: 'C', text: '1 and 3 only' },
       { key: 'D', text: '1, 2 and 3' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल 1 और 2' },
+      { key: 'B', text: 'केवल 2 और 3' },
+      { key: 'C', text: 'केवल 1 और 3' },
+      { key: 'D', text: '1, 2 और 3' },
+    ],
     correct_option: 'A',
     explanation:
       'Statement 1 is correct: Paragraph 5 of the Tenth Schedule specifically exempts the Speaker/Deputy Speaker of Lok Sabha/Assemblies and Deputy Chairman of Rajya Sabha/Chairman of Legislative Councils to uphold impartiality. Statement 2 is correct: Paragraph 3 (allowing 1/3rd split) was deleted by the 91st Amendment Act, 2003, leaving only the 2/3rd merger exception under Paragraph 4. Statement 3 is incorrect: In Kihoto Hollohan (1992), the Supreme Court held that judicial review applies ONLY AFTER the Presiding Officer makes a final decision, and quia timet / interlocutory judicial intervention is ordinarily barred.',
+    explanation_hi:
+      'कथन 1 सही है: दसवीं अनुसूची का पैरा 5 निष्पक्षता बनाए रखने के लिए लोकसभा/विधानसभा के अध्यक्ष-उपाध्यक्ष और राज्यसभा के उपसभापति/विधान परिषद के सभापति को विशेष छूट देता है। कथन 2 सही है: 91वें संशोधन अधिनियम, 2003 द्वारा पैरा 3 (एक-तिहाई विभाजन की छूट) को हटा दिया गया, अब केवल दो-तिहाई विलय (पैरा 4) को छूट है। कथन 3 गलत है: किहोतो होलोहन (1992) में सर्वोच्च न्यायालय ने कहा कि न्यायिक समीक्षा केवल पीठासीन अधिकारी के अंतिम निर्णय के बाद ही लागू होती है; उससे पहले अंतरिम हस्तक्षेप सामान्यतः वर्जित है।',
     selection_tier: 'FIFTY_FIFTY',
+    signal_tags: sig('FACT_DATA_SWAP_TRAP', 'EXTREME_SCOPE_TRAP'),
     trap_keywords: ['interlocutory stage', 'even before'],
+    trap_keywords_hi: ['अंतरिम (interlocutory) चरण', 'निर्णय सुनाए जाने से पहले ही'],
     peer_accuracy: 48.1,
     created_at: SEED_TIMESTAMP,
   },
@@ -637,6 +704,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'With reference to exchange rate management in India, consider the following statements:',
+    question_text_hi:
+      'भारत में विनिमय दर प्रबंधन के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -654,17 +723,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: false,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'भारतीय रिज़र्व बैंक संकीर्ण 6-मुद्रा बास्केट और व्यापक 40-मुद्रा व्यापार-भारित बास्केट, दोनों के आधार पर NEER और REER सूचकांक प्रकाशित करता है।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'जब आरबीआई रुपये के मूल्यवर्धन को रोकने के लिए बाज़ार से विदेशी मुद्रा खरीदता है और साथ ही खुले बाज़ार परिचालन (OMO) के माध्यम से सरकारी प्रतिभूतियाँ बेचता है, तो इसे निष्फल हस्तक्षेप (sterilized intervention) कहा जाता है।',
+        is_correct: true,
+      },
+      {
+        id: '3',
+        text: 'घरेलू मुद्रा का मूल्यह्रास निर्यात और आयात की कीमत लोच की परवाह किए बिना हमेशा व्यापार संतुलन में तत्काल सुधार लाता है।',
+        is_correct: false,
+      },
+    ],
     options: [
       { key: 'A', text: 'Only one' },
       { key: 'B', text: 'Only two' },
       { key: 'C', text: 'All three' },
       { key: 'D', text: 'None' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल एक' },
+      { key: 'B', text: 'केवल दो' },
+      { key: 'C', text: 'सभी तीन' },
+      { key: 'D', text: 'कोई भी नहीं' },
+    ],
     correct_option: 'B',
     explanation:
       'Statement 1 is correct: In 2021, the RBI expanded its broad trade-weighted basket from 36 to 40 currencies (while retaining the 6-currency basket), using CPI for REER inflation adjustment. Statement 2 is correct: Buying FX injects rupee liquidity; simultaneously selling G-Secs drains excess liquidity so domestic money supply remains unchanged—classic sterilized intervention. Statement 3 is incorrect ("always" + "regardless" extreme trap): Per the Marshall-Lerner condition and J-curve effect, depreciation improves the trade balance only if the sum of export and import price elasticities exceeds 1, and in the short run inelastic import bills (like crude oil) often worsen the deficit first.',
+    explanation_hi:
+      'कथन 1 सही है: 2021 में आरबीआई ने अपने व्यापक व्यापार-भारित बास्केट को 36 से बढ़ाकर 40 मुद्राओं का कर दिया (6-मुद्रा बास्केट को बरकरार रखते हुए)। कथन 2 सही है: विदेशी मुद्रा खरीदने से बाज़ार में रुपये की तरलता बढ़ती है; साथ में सरकारी प्रतिभूतियाँ बेचकर अतिरिक्त तरलता सोख लेना निष्फल हस्तक्षेप (sterilized intervention) कहलाता है। कथन 3 गलत है ("हमेशा" और "परवाह किए बिना" अतिवादी ट्रैप): मार्शल-लर्नर शर्त और J-वक्र प्रभाव के अनुसार, मूल्यह्रास तभी व्यापार संतुलन सुधारता है जब निर्यात और आयात की कीमत लोच का योग 1 से अधिक हो।',
     selection_tier: 'MUST_DO',
+    signal_tags: sig('EXTREME_SCOPE_TRAP', 'OPTION_PAIR_STRUCTURE'),
     trap_keywords: ['always leads', 'immediate improvement', 'regardless of'],
+    trap_keywords_hi: ['हमेशा', 'तत्काल सुधार', 'परवाह किए बिना'],
     peer_accuracy: 58.9,
     created_at: SEED_TIMESTAMP,
   },
@@ -687,6 +783,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'With reference to sovereign short-term liquidity and debt instruments in India, consider the following statements:',
+    question_text_hi:
+      'भारत में अल्पकालिक संप्रभु तरलता और ऋण साधनों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -704,17 +802,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: true,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'नकद प्रबंधन बिल (CMBs) की सामान्य प्रकृति ट्रेज़री बिलों जैसी होती है, लेकिन इन्हें 91 दिनों से कम की परिपक्वता अवधि के लिए जारी किया जाता है।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'अर्थोपाय अग्रिम (WMA) प्राप्तियों और भुगतानों में अस्थायी असंतुलन को पाटने के लिए भारतीय रिज़र्व बैंक द्वारा केवल केंद्र सरकार को प्रदान किए जाते हैं।',
+        is_correct: false,
+      },
+      {
+        id: '3',
+        text: 'आरबीआई रिटेल डायरेक्ट योजना के अंतर्गत, व्यक्तिगत खुदरा निवेशक प्राथमिक नीलामियों में सीधे राज्य विकास ऋण (SDLs) और ट्रेज़री बिल खरीद सकते हैं।',
+        is_correct: true,
+      },
+    ],
     options: [
       { key: 'A', text: '1 and 2 only' },
       { key: 'B', text: '2 and 3 only' },
       { key: 'C', text: '1 and 3 only' },
       { key: 'D', text: '1, 2 and 3' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल 1 और 2' },
+      { key: 'B', text: 'केवल 2 और 3' },
+      { key: 'C', text: 'केवल 1 और 3' },
+      { key: 'D', text: '1, 2 और 3' },
+    ],
     correct_option: 'C',
     explanation:
       'Statement 1 is correct: Introduced in 2010, CMBs are non-standard, discounted instruments issued for maturities under 91 days to meet temporary Central Government cash flow mismatches, and they qualify for SLR. Statement 2 is incorrect ("exclusively" trap): Under Section 17(5) of the RBI Act, 1934, WMA facilities are provided to BOTH the Central Government and State Governments (including UTs with legislatures). Statement 3 is correct: The RBI Retail Direct Gilt (RDG) account enables retail investors to invest directly in G-Secs, T-Bills, SDLs, and Sovereign Gold Bonds with zero account fee.',
+    explanation_hi:
+      'कथन 1 सही है: 2010 में शुरू किए गए CMBs 91 दिनों से कम अवधि के बट्टे पर जारी साधन हैं जो SLR के लिए योग्य होते हैं। कथन 2 गलत है ("केवल" अतिवादी ट्रैप): आरबीआई अधिनियम, 1934 की धारा 17(5) के अंतर्गत WMA सुविधा केंद्र और राज्य सरकारों (विधानमंडल वाले केंद्र शासित प्रदेशों सहित) दोनों को दी जाती है। कथन 3 सही है: आरबीआई रिटेल डायरेक्ट गिल्ट खाते से खुदरा निवेशक सीधे G-Secs, ट्रेज़री बिल और SDLs में निवेश कर सकते हैं।',
     selection_tier: 'MUST_DO',
+    signal_tags: sig('EXTREME_SCOPE_TRAP', 'FACT_DATA_SWAP_TRAP'),
     trap_keywords: ['exclusively to the Central Government'],
+    trap_keywords_hi: ['केवल केंद्र सरकार को'],
     peer_accuracy: 63.0,
     created_at: SEED_TIMESTAMP,
   },
@@ -737,6 +862,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'Consider the following statements regarding Elephant Conservation frameworks in India:',
+    question_text_hi:
+      'भारत में हाथी संरक्षण ढाँचे के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -754,17 +881,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: true,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'हाथियों की अवैध हत्या की निगरानी (MIKE) कार्यक्रम संकटग्रस्त प्रजातियों के अंतर्राष्ट्रीय व्यापार पर कन्वेंशन (CITES) के अंतर्गत स्थापित एक अंतर्राष्ट्रीय पहल है।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'टाइगर रिज़र्व की तरह, "हाथी रिज़र्व" को भी वन्यजीव (संरक्षण) अधिनियम, 1972 के अंतर्गत एक अलग वैधानिक संरक्षित क्षेत्र श्रेणी के रूप में स्पष्ट रूप से परिभाषित और अधिसूचित किया गया है।',
+        is_correct: false,
+      },
+      {
+        id: '3',
+        text: 'एशियाई हाथी (Elephas maximus) को IUCN रेड लिस्ट में "संकटग्रस्त (Endangered)" के रूप में वर्गीकृत किया गया है और वन्यजीव (संरक्षण) अधिनियम, 1972 की अनुसूची I में सूचीबद्ध किया गया है।',
+        is_correct: true,
+      },
+    ],
     options: [
       { key: 'A', text: 'Only one' },
       { key: 'B', text: 'Only two' },
       { key: 'C', text: 'All three' },
       { key: 'D', text: 'None' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल एक' },
+      { key: 'B', text: 'केवल दो' },
+      { key: 'C', text: 'सभी तीन' },
+      { key: 'D', text: 'कोई भी नहीं' },
+    ],
     correct_option: 'B',
     explanation:
       'Statement 1 is correct: MIKE was mandated by CITES CoP-10 (1997) to measure poaching trends across Africa and Asia (India has 10 MIKE sites). Statement 2 is incorrect (high-yield UPSC distinction!): Unlike Tiger Reserves (which gained statutory backing via the 2006 amendment establishing NTCA), "Elephant Reserves" are administrative divisions notified by State Governments under Project Elephant and do NOT have a separate statutory protected area category in the WPA, 1972. Statement 3 is correct: Asian Elephants are IUCN Endangered and Schedule I protected. Hence, only two statements are correct.',
+    explanation_hi:
+      'कथन 1 सही है: MIKE कार्यक्रम की स्थापना CITES CoP-10 (1997) के अंतर्गत अवैध शिकार की निगरानी के लिए की गई थी (भारत में 10 MIKE स्थल हैं)। कथन 2 गलत है: टाइगर रिज़र्व (जिन्हें 2006 के संशोधन से वैधानिक दर्जा मिला) के विपरीत, "हाथी रिज़र्व" प्रोजेक्ट एलिफेंट के अंतर्गत राज्य सरकारों द्वारा अधिसूचित प्रशासनिक क्षेत्र हैं और वन्यजीव (संरक्षण) अधिनियम, 1972 में इनकी अलग वैधानिक श्रेणी नहीं है। कथन 3 सही है: एशियाई हाथी IUCN रेड लिस्ट में Endangered और WPA की अनुसूची I में शामिल है। अतः केवल दो कथन सही हैं।',
     selection_tier: 'BOUNCER',
+    signal_tags: sig('FACT_DATA_SWAP_TRAP', 'OPTION_PAIR_STRUCTURE'),
     trap_keywords: ['explicitly defined', 'distinct statutory protected area'],
+    trap_keywords_hi: ['स्पष्ट रूप से परिभाषित', 'अलग वैधानिक संरक्षित क्षेत्र श्रेणी'],
     peer_accuracy: 34.6,
     created_at: SEED_TIMESTAMP,
   },
@@ -787,6 +941,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'With reference to early medieval Indian legal treatises, consider the following statements:',
+    question_text_hi:
+      'प्रारंभिक मध्यकालीन भारतीय विधि ग्रंथों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -804,17 +960,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: false,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'मिताक्षरा की रचना विज्ञानेश्वर ने पश्चिमी चालुक्य शासक विक्रमादित्य षष्ठ के शासनकाल में याज्ञवल्क्य स्मृति पर टीका के रूप में की थी।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'दायभाग ग्रंथ की रचना जीमूतवाहन ने की थी और यह मुख्य रूप से बंगाल और असम में उत्तराधिकार विधि को नियंत्रित करता था।',
+        is_correct: true,
+      },
+      {
+        id: '3',
+        text: 'धर्मशास्त्र साहित्य में, स्त्रीधन का अर्थ केवल राजाओं द्वारा ब्राह्मण परिवारों को दिए जाने वाले भू-राजस्व अनुदान से था।',
+        is_correct: false,
+      },
+    ],
     options: [
       { key: 'A', text: '1 and 2 only' },
       { key: 'B', text: '2 and 3 only' },
       { key: 'C', text: '1 only' },
       { key: 'D', text: '1, 2 and 3' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल 1 और 2' },
+      { key: 'B', text: 'केवल 2 और 3' },
+      { key: 'C', text: 'केवल 1' },
+      { key: 'D', text: '1, 2 और 3' },
+    ],
     correct_option: 'A',
     explanation:
       'Statement 1 is correct: Vijnaneshwara (late 11th–early 12th century) wrote Mitakshara as a commentary on Yajnavalkya Smriti at the court of Vikramaditya VI of the Western Chalukyas of Kalyani. Statement 2 is correct: Jimutavahana (12th century) composed Dayabhaga, which served as the authoritative inheritance digest in Bengal and Assam. Statement 3 is incorrect: Stridhana denoted gifts and wealth received by a woman at marriage or during her lifetime over which she held proprietary rights (whereas tax-free land grants to Brahmanas were called Brahmadeya or Agrahara).',
+    explanation_hi:
+      'कथन 1 सही है: विज्ञानेश्वर ने कल्याणी के पश्चिमी चालुक्य शासक विक्रमादित्य षष्ठ के दरबार में याज्ञवल्क्य स्मृति पर मिताक्षरा टीका लिखी। कथन 2 सही है: जीमूतवाहन द्वारा रचित दायभाग बंगाल और असम में उत्तराधिकार का प्रमुख ग्रंथ था। कथन 3 गलत है: "स्त्री + धन" (शब्द-अर्थ क्लू) विवाह या जीवनकाल में स्त्री को प्राप्त उपहार व संपत्ति को दर्शाता है, जबकि ब्राह्मणों को दिए गए कर-मुक्त भूमि अनुदान को ब्रह्मदेय या अग्रहार कहा जाता था।',
     selection_tier: 'BOUNCER',
+    signal_tags: sig('ROOT_WORD_HINDI_CLUE', 'EXTREME_SCOPE_TRAP'),
     trap_keywords: ['exclusively to land revenue grants'],
+    trap_keywords_hi: ['केवल राजाओं द्वारा ब्राह्मण परिवारों को दिए जाने वाले भू-राजस्व अनुदान'],
     peer_accuracy: 38.4,
     created_at: SEED_TIMESTAMP,
   },
@@ -841,6 +1024,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'In the context of recent 16th Finance Commission consultations with State Governments on fiscal federalism, consider the following statements:',
+    question_text_hi:
+      'राजकोषीय संघवाद पर राज्य सरकारों के साथ 16वें वित्त आयोग की हालिया चर्चाओं के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -858,17 +1043,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: true,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'भारत के संविधान के अनुच्छेद 270 के अंतर्गत, विशिष्ट उद्देश्यों के लिए संघ द्वारा लगाए गए उपकर (cess) और अधिभार (surcharge) से प्राप्त आय को राज्यों के साथ साझा किए जाने वाले विभाज्य पूल से बाहर रखा गया है।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'ऊर्ध्वाधर और क्षैतिज कर हस्तांतरण के संबंध में वित्त आयोग द्वारा की गई सिफारिशें केंद्र सरकार पर संवैधानिक रूप से बाध्यकारी होती हैं।',
+        is_correct: false,
+      },
+      {
+        id: '3',
+        text: 'वित्त आयोग को पंचायतों और नगरपालिकाओं के संसाधनों की पूर्ति के लिए राज्य की संचित निधि को बढ़ाने के उपायों की सिफारिश करने का भी दायित्व सौंपा गया है।',
+        is_correct: true,
+      },
+    ],
     options: [
       { key: 'A', text: '1 and 2 only' },
       { key: 'B', text: '1 and 3 only' },
       { key: 'C', text: '2 and 3 only' },
       { key: 'D', text: '1, 2 and 3' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल 1 और 2' },
+      { key: 'B', text: 'केवल 1 और 3' },
+      { key: 'C', text: 'केवल 2 और 3' },
+      { key: 'D', text: '1, 2 और 3' },
+    ],
     correct_option: 'B',
     explanation:
       'Backward static linkage from 16th Finance Commission news: Statement 1 is correct—Article 270(1) expressly excludes surcharges under Article 271 and specific-purpose cesses from the divisible tax pool, a frequent flashpoint raised by States before the 16th FC. Statement 2 is incorrect—Finance Commission recommendations under Article 280 are advisory in nature, not constitutionally binding. Statement 3 is correct—Articles 280(3)(bb) and 280(3)(c), inserted via the 73rd and 74th Amendments, require the FC to recommend measures for Panchayats and Municipalities based on State Finance Commission reports.',
+    explanation_hi:
+      'कथन 1 सही है: अनुच्छेद 270(1) स्पष्ट रूप से अनुच्छेद 271 के अधिभार और विशिष्ट-उद्देश्य उपकरों को विभाज्य कर पूल से बाहर रखता है। कथन 2 गलत है: अनुच्छेद 280 के अंतर्गत वित्त आयोग की सिफारिशें सलाहकारी प्रकृति की होती हैं, केंद्र सरकार पर संवैधानिक रूप से बाध्यकारी नहीं। कथन 3 सही है: 73वें और 74वें संशोधन द्वारा जोड़े गए अनुच्छेद 280(3)(bb) और (c) के तहत वित्त आयोग पंचायतों व नगरपालिकाओं के संसाधन बढ़ाने के उपाय सुझाता है।',
     selection_tier: 'MUST_DO',
+    signal_tags: sig('FACT_DATA_SWAP_TRAP', 'EXTREME_SCOPE_TRAP'),
     trap_keywords: ['constitutionally binding'],
+    trap_keywords_hi: ['संवैधानिक रूप से बाध्यकारी'],
     peer_accuracy: 66.1,
     created_at: SEED_TIMESTAMP,
   },
@@ -891,6 +1103,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'In the backdrop of recent Monetary Policy Committee (MPC) liquidity operations, consider the following statements:',
+    question_text_hi:
+      'मौद्रिक नीति समिति (MPC) के हालिया तरलता परिचालनों की पृष्ठभूमि में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -908,17 +1122,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: true,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'स्थिर-दर रिवर्स रेपो खिड़की के विपरीत, स्थायी जमा सुविधा (SDF) भारतीय रिज़र्व बैंक को संपार्श्विक (collateral) के रूप में सरकारी प्रतिभूतियाँ दिए बिना अधिशेष तरलता सोखने की अनुमति देती है।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'स्थायी जमा सुविधा (SDF) वर्तमान में सीमांत स्थायी सुविधा (MSF) दर से ऊपर, तरलता समायोजन सुविधा (LAF) कॉरिडोर की ऊपरी सीमा (ceiling) के रूप में कार्य करती है।',
+        is_correct: false,
+      },
+      {
+        id: '3',
+        text: 'मौद्रिक नीति समिति (MPC) भारतीय रिज़र्व बैंक अधिनियम, 1934 के अंतर्गत गठित एक वैधानिक निकाय है, जिसमें मत बराबर होने की स्थिति में आरबीआई गवर्नर के पास निर्णायक मत (casting vote) होता है।',
+        is_correct: true,
+      },
+    ],
     options: [
       { key: 'A', text: 'Only one' },
       { key: 'B', text: 'Only two' },
       { key: 'C', text: 'All three' },
       { key: 'D', text: 'None' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल एक' },
+      { key: 'B', text: 'केवल दो' },
+      { key: 'C', text: 'सभी तीन' },
+      { key: 'D', text: 'कोई भी नहीं' },
+    ],
     correct_option: 'B',
     explanation:
       'Backward static linkage from RBI MPC reviews: Statement 1 is correct—SDF (enabled by the 2018 amendment to Section 17 of the RBI Act and operationalized in April 2022) removes the binding collateral constraint of Reverse Repo. Statement 2 is incorrect (floor vs ceiling reversal trap)—SDF forms the FLOOR of the LAF corridor (25 bps below Repo), while MSF and Bank Rate form the CEILING (25 bps above Repo). Statement 3 is correct—MPC was given statutory backing via Section 45ZB of the RBI Act, 1934, and the Governor chairs it with a casting vote in case of equality of votes.',
+    explanation_hi:
+      'कथन 1 सही है: SDF (अप्रैल 2022 में लागू) रिवर्स रेपो की संपार्श्विक (collateral) बाध्यता को समाप्त करता है। कथन 2 गलत है (ऊपरी व निचली सीमा की अदला-बदली ट्रैप): SDF, LAF कॉरिडोर की निचली सीमा (floor, रेपो से 25 bps नीचे) बनाता है, जबकि MSF और बैंक दर ऊपरी सीमा (ceiling) बनाते हैं। कथन 3 सही है: आरबीआई अधिनियम, 1934 की धारा 45ZB के तहत MPC एक वैधानिक निकाय है और टाई होने पर गवर्नर को निर्णायक मत मिलता है।',
     selection_tier: 'FIFTY_FIFTY',
+    signal_tags: sig('FACT_DATA_SWAP_TRAP', 'OPTION_PAIR_STRUCTURE'),
     trap_keywords: ['upper ceiling', 'above the Marginal Standing Facility'],
+    trap_keywords_hi: ['ऊपरी सीमा (ceiling)', 'सीमांत स्थायी सुविधा (MSF) दर से ऊपर'],
     peer_accuracy: 52.4,
     created_at: SEED_TIMESTAMP,
   },
@@ -941,6 +1182,8 @@ export const SEED_QUESTIONS: Question[] = [
     csat_category: null,
     question_text:
       'With India expanding its network of Ramsar Wetlands of International Importance, consider the following statements:',
+    question_text_hi:
+      'भारत द्वारा अंतर्राष्ट्रीय महत्व की रामसर आर्द्रभूमियों के नेटवर्क के विस्तार के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:',
     statements: [
       {
         id: '1',
@@ -958,17 +1201,44 @@ export const SEED_QUESTIONS: Question[] = [
         is_correct: true,
       },
     ],
+    statements_hi: [
+      {
+        id: '1',
+        text: 'मॉन्ट्रेक्स रिकॉर्ड अंतर्राष्ट्रीय महत्व की आर्द्रभूमियों की सूची में शामिल उन आर्द्रभूमि स्थलों का एक रजिस्टर है जहाँ पारिस्थितिक चरित्र में परिवर्तन हो चुके हैं, हो रहे हैं, या होने की संभावना है।',
+        is_correct: true,
+      },
+      {
+        id: '2',
+        text: 'वर्तमान में, चिल्का झील (ओडिशा), केवलादेव राष्ट्रीय उद्यान (राजस्थान) और लोकटक झील (मणिपुर) सभी मॉन्ट्रेक्स रिकॉर्ड में सक्रिय भारतीय स्थल हैं।',
+        is_correct: false,
+      },
+      {
+        id: '3',
+        text: 'आर्द्रभूमि (संरक्षण और प्रबंधन) नियम, 2017 के अंतर्गत, नदी चैनलों और धान के खेतों को अधिसूचना के लिए आर्द्रभूमि की कानूनी परिभाषा से बाहर रखा गया है।',
+        is_correct: true,
+      },
+    ],
     options: [
       { key: 'A', text: '1 and 2 only' },
       { key: 'B', text: '2 and 3 only' },
       { key: 'C', text: '1 and 3 only' },
       { key: 'D', text: '1, 2 and 3' },
     ],
+    options_hi: [
+      { key: 'A', text: 'केवल 1 और 2' },
+      { key: 'B', text: 'केवल 2 और 3' },
+      { key: 'C', text: 'केवल 1 और 3' },
+      { key: 'D', text: '1, 2 और 3' },
+    ],
     correct_option: 'C',
     explanation:
       'Backward static linkage from recent Ramsar site additions: Statement 1 is correct—that is the exact Ramsar Convention definition of the Montreux Record. Statement 2 is incorrect (classic outdated-fact trap)—Chilika Lake was placed on the Montreux Record in 1993 due to siltation, but was REMOVED in 2002 following successful restoration (earning the Ramsar Wetland Conservation Award); only Keoladeo National Park and Loktak Lake remain on it. Statement 3 is correct—the 2017 Rules explicitly exclude river channels, paddy fields, human-made water bodies for drinking water/aquaculture, and salt production pans.',
+    explanation_hi:
+      'कथन 1 सही है: यह रामसर कन्वेंशन के अंतर्गत मॉन्ट्रेक्स रिकॉर्ड की सटीक परिभाषा है। कथन 2 गलत है: चिल्का झील को गाद जमा होने के कारण 1993 में मॉन्ट्रेक्स रिकॉर्ड में रखा गया था, लेकिन सफल पुनरुद्धार के बाद 2002 में हटा दिया गया; वर्तमान में केवल केवलादेव राष्ट्रीय उद्यान और लोकटक झील इसमें शामिल हैं। कथन 3 सही है: 2017 के नियम स्पष्ट रूप से नदी चैनलों और धान के खेतों को आर्द्रभूमि की कानूनी परिभाषा से बाहर रखते हैं।',
     selection_tier: 'FIFTY_FIFTY',
+    signal_tags: sig('FACT_DATA_SWAP_TRAP', 'TECH_ECOLOGY_SCHEME_SCOPE'),
     trap_keywords: ['Chilika Lake', 'all active Indian sites'],
+    trap_keywords_hi: ['चिल्का झील', 'सभी मॉन्ट्रेक्स रिकॉर्ड में सक्रिय भारतीय स्थल'],
     peer_accuracy: 47.9,
     created_at: SEED_TIMESTAMP,
   },
@@ -982,8 +1252,11 @@ export const SEED_QUIZZES: Quiz[] = [
   {
     id: QUIZ_IDS.FREE_DIAGNOSTIC_MOCK,
     title: 'Baseline Behavioral Diagnostic Mock #01 (GS-1)',
+    title_hi: 'बेसलाइन बिहेवियरल डायग्नोस्टिक मॉक #01 (GS-1)',
     description:
       'Our flagship free diagnostic benchmark. Mixes Must-Do anchors, 50-50 elimination traps, and Bouncers across Polity, Economy, Environment, and History to audit your exact score leakage.',
+    description_hi:
+      'हमारा प्रमुख नि:शुल्क डायग्नोस्टिक टेस्ट। राजव्यवस्था, अर्थव्यवस्था, पर्यावरण और इतिहास में Must-Do, 50-50 एलिमिनेशन ट्रैप और बाउंसर प्रश्नों के साथ आपके स्कोर लीकेज का सटीक ऑडिट करता है।',
     quiz_tier: 'FULL_MOCK',
     paper_type: 'GS_1',
     subject_filter: 'All GS-1 Subjects',
@@ -1007,8 +1280,11 @@ export const SEED_QUIZZES: Quiz[] = [
   {
     id: QUIZ_IDS.PRO_FULL_MOCK_GS1,
     title: 'All-India Elimination & Risk-Discipline Mock #02 (GS-1)',
+    title_hi: 'ऑल-इंडिया एलिमिनेशन और रिस्क-डिसिप्लिन मॉक #02 (GS-1)',
     description:
       'High-friction 2026 UPSC pattern simulation engineered with "How many pairs" & Statement-I/II traps to stress-test your 50-50 ROI and Bouncer skip discipline under clock pressure.',
+    description_hi:
+      '2026 UPSC पैटर्न पर आधारित उच्च-स्तरीय सिमुलेशन—समय के दबाव में "कितने युग्म" और कथन I–II ट्रैप पर आपके 50-50 ROI और बाउंसर स्किप अनुशासन की परीक्षा।',
     quiz_tier: 'FULL_MOCK',
     paper_type: 'GS_1',
     subject_filter: 'All GS-1 Subjects',
@@ -1031,8 +1307,11 @@ export const SEED_QUIZZES: Quiz[] = [
   {
     id: QUIZ_IDS.VERBATIM_PYQ_SET,
     title: '15-Year Verbatim UPSC CSE PYQ Audit Set (2018–2022)',
+    title_hi: '15-वर्षीय वास्तविक UPSC CSE PYQ ऑडिट सेट (2018–2022)',
     description:
       'Authentic verbatim UPSC CSE GS-1 questions calibrated with official UPSC keys, peer accuracy benchmarks, and examiner trap-keyword tags.',
+    description_hi:
+      'आधिकारिक UPSC उत्तर कुंजी, पीयर एक्यूरेसी बेंचमार्क और एग्जामिनर ट्रैप-कीवर्ड टैग्स के साथ वास्तविक UPSC CSE GS-1 विगत वर्षों के प्रश्न।',
     quiz_tier: 'PYQ_ARCHIVE',
     paper_type: 'GS_1',
     subject_filter: 'Polity, Economy, Environment, History',
@@ -1052,8 +1331,11 @@ export const SEED_QUIZZES: Quiz[] = [
   {
     id: QUIZ_IDS.AROUND_PYQ_MINI_DRILL,
     title: 'Around-PYQ Peripheral Concept Mini Drill #01',
+    title_hi: 'अराउंड-PYQ परिधीय अवधारणा मिनी ड्रिल #01',
     description:
       '6 freshly framed multi-statement questions anchored directly to past UPSC CSE themes—testing the exact adjacent clauses UPSC rotates into next year’s paper.',
+    description_hi:
+      'विगत UPSC CSE विषयों से जुड़े 6 नए बहु-कथन प्रश्न—जो ठीक उन्हीं संबद्ध प्रावधानों का परीक्षण करते हैं जिन्हें UPSC अगले वर्ष के पेपर में पूछता है।',
     quiz_tier: 'MINI_DRILL',
     paper_type: 'GS_1',
     subject_filter: 'Multi-Subject PYQ Satellites',
@@ -1073,8 +1355,11 @@ export const SEED_QUIZZES: Quiz[] = [
   {
     id: QUIZ_IDS.POLITY_MODULE_TEST,
     title: 'Polity Module Test: Executive, Parliament & Fiscal Federalism',
+    title_hi: 'राजव्यवस्था मॉड्यूल टेस्ट: कार्यपालिका, संसद और राजकोषीय संघवाद',
     description:
       'Deep-dive module stress test combining verbatim PYQs, 91st Amendment & Tenth Schedule satellite traps, and 16th Finance Commission static-linkage questions.',
+    description_hi:
+      'वास्तविक PYQs, 91वें संशोधन व दसवीं अनुसूची के ट्रैप और 16वें वित्त आयोग से जुड़े स्टैटिक प्रश्नों का गहन मॉड्यूल टेस्ट।',
     quiz_tier: 'MODULE_TEST',
     paper_type: 'GS_1',
     subject_filter: 'Polity',
@@ -1093,8 +1378,11 @@ export const SEED_QUIZZES: Quiz[] = [
   {
     id: QUIZ_IDS.WEEKLY_CA_DRILL,
     title: 'Weekly Current Affairs — Backward Static Linkage Drill',
+    title_hi: 'साप्ताहिक करंट अफेयर्स — स्टैटिक लिंकेज ड्रिल',
     description:
       'No bloated magazine trivia. Tests core static Polity, Economy, and Environment clauses triggered by this week’s news (16th FC, RBI SDF/MPC, Ramsar Montreux Record).',
+    description_hi:
+      'बिना अनावश्यक तथ्यों के—इस सप्ताह की खबरों (16वाँ वित्त आयोग, RBI SDF/MPC, रामसर मॉन्ट्रेक्स रिकॉर्ड) से जुड़े मूल स्टैटिक राजव्यवस्था, अर्थव्यवस्था और पर्यावरण प्रश्नों का अभ्यास।',
     quiz_tier: 'WEEKLY_CA',
     paper_type: 'GS_1',
     subject_filter: 'Current Affairs + Static Core',

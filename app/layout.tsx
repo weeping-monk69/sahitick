@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Noto_Sans_Devanagari } from 'next/font/google';
 import localFont from 'next/font/local';
 import Script from 'next/script';
+import { LanguageProvider } from '@/components/i18n/LanguageProvider';
 import './globals.css';
 
 const geistSans = localFont({
@@ -40,7 +41,7 @@ export default function RootLayout({
       className={`dark ${geistSans.variable} ${geistMono.variable} ${notoDevanagari.variable}`}
     >
       <body className="min-h-screen bg-[#090A0D] font-sans text-[#F5F5F7] antialiased selection:bg-emerald-500/25 selection:text-emerald-200">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <Script
           src="https://checkout.razorpay.com/v1/checkout.js"
           strategy="afterInteractive"

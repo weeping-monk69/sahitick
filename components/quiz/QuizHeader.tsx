@@ -2,8 +2,10 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Clock, Grid2x2, Send, Timer } from 'lucide-react';
+import { ArrowLeft, Clock, Grid2x2, Moon, Send, Sun, Timer } from 'lucide-react';
 import SahiTickLogo from '@/components/brand/SahiTickLogo';
+import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
 import type { QuizMode } from '@/hooks/useQuestionTelemetry';
 import type { Quiz } from '@/types/diagnostic';
 
@@ -15,6 +17,8 @@ interface QuizHeaderProps {
   answeredCount: number;
   totalQuestions: number;
   isSubmitting: boolean;
+  surfaceMode?: 'dark' | 'paper';
+  onToggleSurface?: () => void;
   onOpenMobilePalette: () => void;
   onRequestSubmit: () => void;
 }
@@ -39,21 +43,36 @@ export default function QuizHeader({
   answeredCount,
   totalQuestions,
   isSubmitting,
+  surfaceMode = 'dark',
+  onToggleSurface,
   onOpenMobilePalette,
   onRequestSubmit,
 }: QuizHeaderProps) {
+  const { lang } = useLanguage();
+  const isPaper = surfaceMode === 'paper';
   const isLowTime = mode === 'exam' && remainingSeconds <= 180;
   const isCriticalTime = mode === 'exam' && remainingSeconds <= 60;
   const questionSeconds = Math.floor(activeQuestionElapsedMs / 1000);
+  const localizedTitle = pickLang(lang, quiz.title, quiz.title_hi);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#090A0D]/75 backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-30 border-b backdrop-blur-xl transition-colors ${
+        isPaper
+          ? 'border-[#E7E5E0] bg-[#FAF9F6]/90 text-[#141413]'
+          : 'border-white/[0.07] bg-[#090A0D]/75 text-[#F5F5F7]'
+      }`}
+    >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6 lg:px-8">
         {/* Left: Exit + Brand + Quiz Title */}
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <Link
             href="/"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#101217] text-[#9CA3AF] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition ${
+              isPaper
+                ? 'border-[#DDD8CC] bg-white text-[#57534E] hover:border-emerald-600/40 hover:text-[#141413]'
+                : 'border-white/[0.08] bg-[#101217] text-[#9CA3AF] hover:border-emerald-500/35 hover:text-[#F5F5F7]'
+            }`}
             title="Exit to Test Hub"
             aria-label="Exit to Test Hub"
           >
@@ -65,36 +84,102 @@ export default function QuizHeader({
               <span className="hidden sm:inline-flex">
                 <SahiTickLogo compact />
               </span>
-              <span className="hidden text-white/15 sm:inline">/</span>
+              <span
+                className={`hidden sm:inline ${
+                  isPaper ? 'text-[#D6D3CD]' : 'text-white/15'
+                }`}
+              >
+                /
+              </span>
               <span
                 className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide ${
                   mode === 'exam'
-                    ? 'border border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
-                    : 'border border-white/[0.1] bg-[#14171F] text-[#D1D5DB]'
+                    ? isPaper
+                      ? 'border border-emerald-600/30 bg-emerald-50 text-emerald-800'
+                      : 'border border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
+                    : isPaper
+                      ? 'border border-[#DDD8CC] bg-[#EDEAE2] text-[#44403C]'
+                      : 'border border-white/[0.1] bg-[#14171F] text-[#D1D5DB]'
                 }`}
               >
                 {mode === 'exam' ? 'Exam Mode' : 'Practice Mode'}
               </span>
-              <span className="hidden rounded border border-white/[0.08] bg-[#101217] px-1.5 py-0.5 font-mono text-[10px] text-[#9CA3AF] tabular-nums md:inline-block">
+              <span
+                className={`hidden rounded border px-1.5 py-0.5 font-mono text-[10px] tabular-nums md:inline-block ${
+                  isPaper
+                    ? 'border-[#E7E5E0] bg-white text-[#57534E]'
+                    : 'border-white/[0.08] bg-[#101217] text-[#9CA3AF]'
+                }`}
+              >
                 {quiz.paper_type === 'GS_1'
                   ? 'GS-1 (+2.0 / -0.66)'
                   : 'CSAT (+2.5 / -0.83)'}
               </span>
             </div>
-            <h1 className="truncate text-xs font-semibold text-[#F5F5F7] sm:text-sm">
-              {quiz.title}
+            <h1
+              className={`truncate text-xs font-semibold sm:text-sm ${
+                isPaper ? 'text-[#141413]' : 'text-[#F5F5F7]'
+              } ${lang === 'hi' ? 'font-devanagari' : ''}`}
+            >
+              {localizedTitle}
             </h1>
           </div>
         </div>
 
-        {/* Right: Timers + Mobile Palette Trigger + Desktop Submit */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        {/* Right: Language + Paper Toggle + Timers + Mobile Palette Trigger + Desktop Submit */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          {/* Language Toggle */}
+          <LanguageToggle compact lightSurface={isPaper} />
+
+          {/* Paper / Dark Surface Toggle */}
+          {onToggleSurface && (
+            <button
+              type="button"
+              onClick={onToggleSurface}
+              title={
+                isPaper
+                  ? 'Switch to Obsidian Dark surface'
+                  : 'Switch to Warm Paper surface'
+              }
+              aria-label={
+                isPaper
+                  ? 'Switch to Dark reading surface'
+                  : 'Switch to Paper reading surface'
+              }
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+                isPaper
+                  ? 'border-[#DDD8CC] bg-[#EDEAE2] text-[#141413] hover:bg-[#E5E0D5]'
+                  : 'border-white/[0.09] bg-white/[0.04] text-slate-300 hover:border-white/20 hover:text-white'
+              }`}
+            >
+              {isPaper ? (
+                <>
+                  <Moon className="h-3 w-3 text-slate-600" />
+                  <span className="hidden sm:inline">Dark</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="h-3 w-3 text-amber-300" />
+                  <span className="hidden sm:inline">Paper</span>
+                </>
+              )}
+            </button>
+          )}
+
           {/* Active Question Stopwatch (Desktop) */}
           <div
-            className="hidden items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-2.5 py-1.5 font-mono text-xs text-[#9CA3AF] tabular-nums md:flex"
+            className={`hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs tabular-nums md:flex ${
+              isPaper
+                ? 'border-[#E7E5E0] bg-white text-[#57534E]'
+                : 'border-white/[0.08] bg-[#101217] text-[#9CA3AF]'
+            }`}
             title="Accumulated time on this question"
           >
-            <Timer className="h-3.5 w-3.5 text-[#6B7280]" />
+            <Timer
+              className={`h-3.5 w-3.5 ${
+                isPaper ? 'text-[#78716C]' : 'text-[#6B7280]'
+              }`}
+            />
             <span>Q: {formatClock(questionSeconds)}</span>
           </div>
 
@@ -103,10 +188,16 @@ export default function QuizHeader({
             <div
               className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-semibold tabular-nums sm:px-3 sm:text-sm ${
                 isCriticalTime
-                  ? 'animate-pulse border-rose-500/50 bg-rose-500/15 text-rose-300'
+                  ? isPaper
+                    ? 'animate-pulse border-rose-300 bg-rose-50 text-rose-700'
+                    : 'animate-pulse border-rose-500/50 bg-rose-500/15 text-rose-300'
                   : isLowTime
-                    ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
-                    : 'border-white/[0.09] bg-[#101217] text-[#F5F5F7]'
+                    ? isPaper
+                      ? 'border-amber-300 bg-amber-50 text-amber-800'
+                      : 'border-amber-500/45 bg-amber-500/15 text-amber-300'
+                    : isPaper
+                      ? 'border-[#DDD8CC] bg-white text-[#141413]'
+                      : 'border-white/[0.09] bg-[#101217] text-[#F5F5F7]'
               }`}
               role="timer"
               aria-live="off"
@@ -117,10 +208,14 @@ export default function QuizHeader({
             </div>
           ) : (
             <div
-              className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-2.5 py-1.5 font-mono text-xs text-[#D1D5DB] tabular-nums md:hidden"
+              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs tabular-nums md:hidden ${
+                isPaper
+                  ? 'border-[#E7E5E0] bg-white text-[#44403C]'
+                  : 'border-white/[0.08] bg-[#101217] text-[#D1D5DB]'
+              }`}
               title="Time spent on this question"
             >
-              <Timer className="h-3.5 w-3.5 text-emerald-400" />
+              <Timer className="h-3.5 w-3.5 text-emerald-500" />
               <span>{formatClock(questionSeconds)}</span>
             </div>
           )}
@@ -129,10 +224,14 @@ export default function QuizHeader({
           <button
             type="button"
             onClick={onOpenMobilePalette}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#101217] px-2.5 py-1.5 text-xs font-medium text-[#F5F5F7] transition hover:border-emerald-500/40 lg:hidden"
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition lg:hidden ${
+              isPaper
+                ? 'border-[#DDD8CC] bg-white text-[#141413] hover:border-emerald-600/40'
+                : 'border-white/[0.09] bg-[#101217] text-[#F5F5F7] hover:border-emerald-500/40'
+            }`}
             aria-label="Open question palette"
           >
-            <Grid2x2 className="h-3.5 w-3.5 text-emerald-400" />
+            <Grid2x2 className="h-3.5 w-3.5 text-emerald-500" />
             <span className="font-mono tabular-nums">
               {answeredCount}/{totalQuestions}
             </span>

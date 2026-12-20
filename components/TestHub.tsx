@@ -23,6 +23,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import UpgradeModal from '@/components/billing/UpgradeModal';
+import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import {
   evaluateQuizAccess,
   getRemainingFreeTrials,
@@ -133,6 +134,8 @@ export default function TestHub({
   initialQuizzes,
   initialQuestions,
 }: TestHubProps) {
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
   const [activeTab, setActiveTab] = useState<TestHubTabKey>('DIAGNOSTIC_MOCKS');
   const [quizzes, setQuizzes] = useState<QuizWithMeta[]>(initialQuizzes);
   const [questions, setQuestions] = useState<Question[]>(initialQuestions);
@@ -512,11 +515,19 @@ export default function TestHub({
                 </div>
 
                 {/* Title & Description */}
-                <h4 className="text-base font-semibold tracking-[-0.015em] leading-snug text-[#F5F5F7] sm:text-lg">
-                  {quiz.title}
+                <h4
+                  className={`text-base font-semibold tracking-[-0.015em] leading-snug text-[#F5F5F7] sm:text-lg ${
+                    isHi ? 'font-devanagari' : ''
+                  }`}
+                >
+                  {pickLang(lang, quiz.title, quiz.title_hi)}
                 </h4>
-                <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
-                  {quiz.description}
+                <p
+                  className={`mt-2 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm ${
+                    isHi ? 'font-devanagari' : ''
+                  }`}
+                >
+                  {pickLang(lang, quiz.description, quiz.description_hi)}
                 </p>
 
                 {/* Metrics Strip */}
@@ -583,15 +594,19 @@ export default function TestHub({
                     </button>
                     <Link
                       href={`/quiz/${quiz.id}?mode=practice`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+                      className={`inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20 ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
                     >
-                      Practice
+                      {isHi ? 'अभ्यास' : 'Practice'}
                     </Link>
                     <Link
                       href={`/quiz/${quiz.id}?mode=exam`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
+                      className={`inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
                     >
-                      Start Exam
+                      {isHi ? 'परीक्षा मोड' : 'Exam Mode'}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>

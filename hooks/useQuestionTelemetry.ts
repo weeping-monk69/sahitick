@@ -1,7 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ConfidenceTag, OptionKey, Question } from '@/types/diagnostic';
+import type {
+  ConfidenceTag,
+  OptionKey,
+  Question,
+  RoundTag,
+} from '@/types/diagnostic';
 
 // ============================================================================
 // Behavioral Telemetry Types (Live Interactive Engine)
@@ -34,6 +39,7 @@ export interface LiveQuestionTelemetry {
   marked_for_review: boolean;
   visited: boolean;
   practice_checked: boolean;
+  round_tag?: RoundTag;
 }
 
 export interface PersistedQuizSession {
@@ -79,6 +85,7 @@ function createInitialQuestionTelemetry(
     marked_for_review: false,
     visited: isFirst,
     practice_checked: false,
+    round_tag: null,
   };
 }
 
@@ -615,6 +622,16 @@ export function useQuestionTelemetry({
     [mutateQuestion]
   );
 
+  const setRoundTag = useCallback(
+    (questionId: string, round: RoundTag) => {
+      mutateQuestion(questionId, (prev) => ({
+        ...prev,
+        round_tag: round,
+      }));
+    },
+    [mutateQuestion]
+  );
+
   /**
    * Flushes the live timer on the active question and returns the final
    * ordered telemetry snapshot ready for submission & diagnostic computation.
@@ -693,6 +710,7 @@ export function useQuestionTelemetry({
     setConfidenceTag,
     toggleMarkForReview,
     markPracticeChecked,
+    setRoundTag,
     finalizeSnapshot,
     clearSession: () => clearPersistedQuizSession(quizId),
   };
