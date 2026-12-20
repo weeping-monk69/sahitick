@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -51,6 +51,21 @@ export default function LandingPageClient({
     sampleReport.summary_metrics.avg_potential_score -
     sampleReport.summary_metrics.avg_net_score
   ).toFixed(1);
+
+  useEffect(() => {
+    try {
+      const ref = new URLSearchParams(window.location.search).get('ref')?.trim();
+      if (!ref) return;
+      if (!localStorage.getItem('sahitick_ref_v1')) {
+        localStorage.setItem(
+          'sahitick_ref_v1',
+          JSON.stringify({ ref, landedAt: new Date().toISOString() })
+        );
+      }
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
+  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#F6F1E7] text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6]">
@@ -158,11 +173,7 @@ export default function LandingPageClient({
                 <p
                   className={`mt-6 max-w-xl text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E] sm:text-[16px] sm:leading-[1.68] ${bodyLangFont}`}
                 >
-                  {copy.hero.subtextBefore}
-                  <span className="font-mono font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
-                    {copy.hero.subtextHighlight}
-                  </span>
-                  {copy.hero.subtextAfter}
+                  {copy.hero.subtext}
                 </p>
 
                 {/* Key Precision Capabilities */}

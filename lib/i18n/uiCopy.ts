@@ -18,13 +18,11 @@ export const uiCopy = {
     },
     hero: {
       badge: 'UPSC Prelims 8-Signal Negative-Marking Engine',
-      headlineBefore: 'Audit the ',
-      headlineHighlight: '16 marks',
-      headlineAfter: ' you leak every Prelims.',
-      subtextBefore: 'Serious aspirants stuck at ',
-      subtextHighlight: '78–86 marks',
-      subtextAfter:
-        ' rarely fail from a shortage of PDFs—they lose cutoff points on uncalibrated 50-50 guesses, Bouncer ego traps, and last-second Right→Wrong switches. SahiTick tracks your elimination habits on 15-Year PYQs and UPSC-pattern mocks.',
+      headlineBefore: 'Stop losing marks to ',
+      headlineHighlight: 'UPSC Prelims traps.',
+      headlineAfter: '',
+      subtext:
+        'Whether you are starting your first Prelims attempt or pushing past the cutoff, SahiTick trains your elimination habits on 15-Year PYQs and UPSC-pattern mocks—catching 50-50 guesswork, Bouncer traps, and negative marking before exam day.',
       bullets: [
         '50-50 Elimination Net-ROI Calculator',
         'Must-Do vs Bouncer Attempt Discipline',
@@ -424,13 +422,11 @@ export const uiCopy = {
     },
     hero: {
       badge: 'UPSC Prelims 8-Signal Negative-Marking इंजन',
-      headlineBefore: 'हर Prelims में लीक होने वाले ',
-      headlineHighlight: '16 Marks',
-      headlineAfter: ' को Audit करें।',
-      subtextBefore: '',
-      subtextHighlight: '78–86 marks',
-      subtextAfter:
-        ' पर अटकने वाले serious aspirants PDFs की कमी से नहीं, बल्कि बिना सोचे 50-50 guesses, Bouncer ego traps और आखिरी सेकंड में Right→Wrong switches की वजह से cutoff चूकते हैं। SahiTick 15 साल के PYQs और UPSC-पैटर्न mocks पर आपकी गलतियाँ पकड़ता है।',
+      headlineBefore: 'UPSC Prelims में ',
+      headlineHighlight: 'गलत टिक और ट्रैप',
+      headlineAfter: ' से नंबर गँवाना बंद करें।',
+      subtext:
+        'चाहे आपका पहला अटेम्प्ट हो या आप कटऑफ के क़रीब हों—SahiTick 15 साल के PYQs और UPSC-पैटर्न मॉक्स पर आपकी एलिमिनेशन हैबिट्स तैयार करता है, ताकि 50-50 तुक्के और नेगेटिव मार्किंग से हर अंक बचे।',
       bullets: [
         '50-50 Elimination Net-ROI कैलकुलेटर',
         'Must-Do vs Bouncer Attempt डिसिप्लिन',

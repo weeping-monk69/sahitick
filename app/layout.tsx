@@ -24,6 +24,7 @@ const newsreader = Newsreader({
   style: ['normal', 'italic'],
   variable: '--font-editorial',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const notoDevanagari = Noto_Sans_Devanagari({

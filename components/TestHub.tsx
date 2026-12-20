@@ -6,6 +6,7 @@ import {
   Activity,
   ArrowRight,
   BookOpen,
+  Calendar,
   CheckCircle2,
   Clock,
   Compass,
@@ -621,6 +622,98 @@ export default function TestHub({
           );
         })}
       </div>
+
+      {/* 20-Mock Founding Seat Rollout Calendar (Diagnostic Mocks tab) */}
+      {activeTab === 'DIAGNOSTIC_MOCKS' && (
+        <div className="mt-6 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 shadow-[0_1px_2px_rgba(26,24,21,0.04)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C3] pb-3 dark:border-[#2E2A24]">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-4 w-4 shrink-0 text-[#14532D] dark:text-[#34A876]" />
+              <h3
+                className={`text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${bodyLangFont}`}
+              >
+                {isHi
+                  ? '20 सिग्नेचर मॉक्स · रिलीज़ शेड्यूल'
+                  : '20 Signature Mocks · Rollout Schedule'}
+              </h3>
+            </div>
+            <span className="rounded-full border border-[#DED5C3] bg-[#EDE6D6]/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
+              CSE 2027 · FOUNDING SEAT
+            </span>
+          </div>
+
+          <div className="mt-3 space-y-2">
+            <div className="flex flex-col gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7]/80 px-3.5 py-2.5 dark:border-[#2E2A24] dark:bg-[#141311]/70 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-mono text-xs font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
+                  Mocks #01 – #05
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#14532D] tabular-nums dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#14532D] dark:bg-[#34A876]" />
+                  {isHi ? 'Live / अभी लॉन्च हो रहे हैं' : 'Live / Launching Now'}
+                </span>
+              </div>
+              <span
+                className={`text-xs text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+              >
+                {isHi
+                  ? 'फाउंडेशनल + फुल-लेंथ GS-1'
+                  : 'Foundational + Full-Length GS-1'}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7]/80 px-3.5 py-2.5 dark:border-[#2E2A24] dark:bg-[#141311]/70 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-mono text-xs font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
+                  Mocks #06 – #12
+                </span>
+                <span className="inline-flex items-center rounded-full border border-[#B45309]/30 bg-[#B45309]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#B45309] tabular-nums dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+                  {isHi
+                    ? 'वीकली ड्रॉप्स (Jan – Feb 2027)'
+                    : 'Weekly Drops (Jan – Feb 2027)'}
+                </span>
+              </div>
+              <span
+                className={`text-xs text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+              >
+                {isHi
+                  ? 'सब्जेक्ट डेप्थ + करंट अफेयर्स फ्यूज़न'
+                  : 'Subject Depth + Current Affairs Fusion'}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7]/80 px-3.5 py-2.5 dark:border-[#2E2A24] dark:bg-[#141311]/70 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-mono text-xs font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
+                  Mocks #13 – #20
+                </span>
+                <span className="inline-flex items-center rounded-full border border-[#DED5C3] bg-[#EDE6D6]/85 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
+                  {isHi
+                    ? 'प्री-प्रीलिम्स स्प्रिंट (Mar – Apr 2027)'
+                    : 'Pre-Prelims Sprint (Mar – Apr 2027)'}
+                </span>
+              </div>
+              <span
+                className={`text-xs text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+              >
+                {isHi
+                  ? 'फुल UPSC सिमुलेशन + CSAT'
+                  : 'Full UPSC Simulation + CSAT'}
+              </span>
+            </div>
+          </div>
+
+          <p
+            className={`mt-3 border-t border-[#DED5C3]/80 pt-3 font-mono text-[11px] text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:text-[#A39B8E] ${
+              isHi ? 'font-devanagari text-xs' : ''
+            }`}
+          >
+            {isHi
+              ? '₹399 / ₹599 Founding Seat में सभी 20 मॉक्स अपने-आप अनलॉक होंगे—कोई एक्स्ट्रा चार्ज नहीं।'
+              : 'All 20 mocks unlock automatically inside your ₹399 / ₹599 Founding Seat—zero extra fees.'}
+          </p>
+        </div>
+      )}
 
       {/* Interactive Diagnostic Question & Telemetry Preview Modal */}
       {previewQuiz && currentQuestion && (
