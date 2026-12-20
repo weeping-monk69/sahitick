@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Newsreader, Noto_Sans_Devanagari } from 'next/font/google';
 import localFont from 'next/font/local';
+import { Analytics } from '@vercel/analytics/next';
 import Script from 'next/script';
 import { LanguageProvider } from '@/components/i18n/LanguageProvider';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
@@ -35,9 +36,25 @@ const notoDevanagari = Noto_Sans_Devanagari({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://sahitick.in'),
   title: 'SahiTick — UPSC Prelims Negative-Marking Diagnostic & 8-Signal Engine',
   description:
-    'Audit the 14–20 marks you leak every UPSC Prelims on 50-50 misfires, Bouncer ego traps, and Right→Wrong switches. 8-Signal behavioral telemetry, 15-Year verbatim PYQs, and Around-PYQ drills at sahitick.in.',
+    'Audit the 14–20 marks you leak every UPSC Prelims on 50-50 misfires, Bouncer ego traps, and Right→Wrong switches. 8-Signal behavioral telemetry, official GS-1 & CSAT PYQs, and Around-PYQ drills at sahitick.in.',
+  openGraph: {
+    title: 'SahiTick — UPSC Prelims GS-1 & CSAT Diagnostic (हिंदी | EN)',
+    description:
+      'Official UPSC GS-1 & CSAT PYQs, Signature Mocks aur 8-Signal Negative-Marking Audit — pehla GS-1 & CSAT diagnostic mock bilkul free.',
+    url: 'https://sahitick.in',
+    siteName: 'SahiTick',
+    locale: 'hi_IN',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SahiTick — UPSC Prelims GS-1 & CSAT Diagnostic',
+    description:
+      'Free 2025 Official GS-1 & CSAT PYQs + Signature Mocks with 8-Signal Elimination Audit.',
+  },
 };
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('sahitick_theme_v1');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light';}}catch(e){}})();`;
@@ -64,6 +81,7 @@ export default function RootLayout({
           src="https://checkout.razorpay.com/v1/checkout.js"
           strategy="afterInteractive"
         />
+        <Analytics />
       </body>
     </html>
   );
