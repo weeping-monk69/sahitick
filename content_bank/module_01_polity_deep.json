@@ -1,0 +1,3245 @@
+{
+  "quizzes": [
+    {
+      "id": "a109759f-ea62-59ef-968b-19c045fae5ed",
+      "title": "Module Deep-Dive — Indian Polity Core & Amendments",
+      "title_hi": "मॉड्यूल डीप-डाइव — भारतीय राजव्यवस्था और संशोधन",
+      "description": "30-question targeted Polity module auditing Articles, Amendments, Federalism, and Judiciary.",
+      "description_hi": "30 सवालों का टारगेटेड Polity मॉड्यूल — अनुच्छेद, संविधान संशोधन, संघवाद और न्यायपालिका।",
+      "quiz_tier": "MODULE_TEST",
+      "paper_type": "GS_1",
+      "subject_filter": "Polity",
+      "module_filter": "Constitutional Core",
+      "duration_seconds": 2100,
+      "is_free_trial": true,
+      "question_ids": [
+        "d477ec6c-b7dc-5056-8d9a-a949a47b0133",
+        "b2ef2cf6-77fb-5153-8b61-87df4bb9d94f",
+        "19424504-28c8-50c6-a660-084bb76ad7ac",
+        "9fcbcc0c-6e74-51f1-9230-bacffaaa61fc",
+        "cf48d761-57ed-5a47-94c5-d5550ddf2d2b",
+        "d342437b-4c9e-5ae7-8b9e-60dea113e1f5",
+        "ecee5686-30ed-5f15-bf73-f93adf2d8672",
+        "a34cce05-d852-5bc1-a256-ac528f5f0855",
+        "8285393b-4ac2-50a4-90ea-f6e53d5e170f",
+        "6d30d69f-dbf7-59b3-9c6d-4dc7ec4e8388",
+        "822b28fa-ccc5-5d01-b981-61e68d08ac56",
+        "188f4260-5de0-5d96-9026-c9034fd79d61",
+        "2449bccb-8113-5b7d-8548-7e1d08581666",
+        "e34a0366-ca95-594e-aa1f-38b24eed7f13",
+        "82ee1b38-1584-52d5-9e95-dba2d00528f8",
+        "baf49eae-8814-5c26-a387-7d43b9fe310f",
+        "188b863f-538d-597d-8c62-466158ab2832",
+        "f2f0e298-0998-5805-90da-9ae4ac496df8",
+        "73b206c6-b981-5ffd-bf4f-0a9b883a47e0",
+        "4bfd8d3a-9392-5ab7-9bba-f69e94fe09b3",
+        "26a9893e-2752-5dc0-b3a7-f7438c3ebc14",
+        "354b2df6-6b47-5083-96e5-c4402378926e",
+        "757285e0-498a-57da-b23c-5c1d9f1edf24",
+        "02b5e78e-8f47-5e7d-9aca-385fd7f48bfe",
+        "29d376e6-9320-514e-ba72-57bf8d94c718",
+        "f6843c1b-21e7-56a2-b21a-18b8128ea843",
+        "4169cdaf-b27a-5969-9bd4-75c6a5bac73a",
+        "6c405fdb-73cf-5275-b12d-eda59baad213",
+        "36a47fa4-47db-5025-9fde-a901bd949025",
+        "1b1a1978-9d3b-514a-a052-1ef9a33bb1f9"
+      ],
+      "created_at": "2026-12-20T12:21:39Z",
+      "release_date": "2026-12-20T12:21:39Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "d477ec6c-b7dc-5056-8d9a-a949a47b0133",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Article 21 and Due Process of Law",
+      "concept_cluster": "Fundamental Rights - Right to Life",
+      "peripheral_angles": [
+        "Maneka Gandhi case",
+        "Procedure established by law",
+        "American Due Process"
+      ],
+      "csat_category": null,
+      "question_text": "With respect to the expression 'Procedure established by law' under Article 21 of the Indian Constitution, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "भारतीय संविधान के अनुच्छेद 21 के अंतर्गत 'विधि द्वारा स्थापित प्रक्रिया' (Procedure established by law) अभिव्यक्ति के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The expression 'Procedure established by law' is borrowed from the Constitution of the USA.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Post-Maneka Gandhi case (1978), the Supreme Court has interpreted 'Procedure established by law' to include the American 'Due Process of law'.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Under this doctrine, the validity of a law cannot be questioned by the judiciary if it has been enacted correctly by the legislature, even if it is unjust or unfair.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "'विधि द्वारा स्थापित प्रक्रिया' अभिव्यक्ति संयुक्त राज्य अमेरिका के संविधान से ली गई है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "मेनका गांधी वाद (1978) के बाद, सर्वोच्च न्यायालय ने 'विधि द्वारा स्थापित प्रक्रिया' में अमेरिकी 'विधि की उचित प्रक्रिया' (Due Process of law) को शामिल कर लिया है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "इस सिद्धांत के तहत, यदि किसी कानून को विधायिका द्वारा सही ढंग से बनाया गया है, तो न्यायपालिका द्वारा उसकी वैधता पर सवाल नहीं उठाया जा सकता, भले ही वह अन्यायपूर्ण या अनुचित हो।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is incorrect because 'Procedure established by law' is borrowed from Japan, while 'Due Process of law' is from the USA. Statement 2 is correct; Maneka Gandhi case expanded Article 21 to incorporate due process elements (fair, just, and reasonable). Statement 3 describes the literal original scope of procedure established by law, but post-1978, Indian judiciary examines fairness, making the absolute 'cannot be questioned' part wrong.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि 'विधि द्वारा स्थापित प्रक्रिया' जापान से ली गई है, जबकि 'विधि की उचित प्रक्रिया' यूएसए से है। कथन 2 सही है; मेनका गांधी मामले ने अनुच्छेद 21 के दायरे का विस्तार करते हुए इसमें उचित प्रक्रिया के तत्वों को शामिल किया। कथन 3 गलत है क्योंकि 1978 के बाद न्यायपालिका अब कानून की निष्पक्षता और न्यायसंगतता की जांच करती है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "borrowed from the Constitution of the USA",
+        "cannot be questioned"
+      ],
+      "trap_keywords_hi": [
+        "संयुक्त राज्य अमेरिका के संविधान",
+        "सवाल नहीं उठाया जा सकता"
+      ],
+      "peer_accuracy": 45.2,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "b2ef2cf6-77fb-5153-8b61-87df4bb9d94f",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Writ Jurisdiction",
+      "concept_cluster": "Article 32 vs Article 226",
+      "peripheral_angles": [
+        "Territorial jurisdiction",
+        "Discretionary remedy",
+        "Public Interest Litigation"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the writ jurisdictions of the Supreme Court and High Courts under the Indian Constitution. How many of the above statements are correct?",
+      "question_text_hi": "भारतीय संविधान के तहत सर्वोच्च न्यायालय और उच्च न्यायालयों की रिट अधिकारिता के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Supreme Court can issue writs only for the enforcement of Fundamental Rights, whereas High Courts can issue writs for Fundamental Rights as well as for any other purpose.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The territorial jurisdiction of the Supreme Court for issuing writs extends throughout the territory of India, whereas that of a High Court extends only within the territories subject to its geographical jurisdiction, unless the cause of action arises outside.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The right to move the Supreme Court for the enforcement of Fundamental Rights can be suspended during any emergency proclaimed under Article 352 without exception.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "सर्वोच्च न्यायालय केवल मूल अधिकारों के प्रवर्तन के लिए रिट जारी कर सकता है, जबकि उच्च न्यायालय मूल अधिकारों के साथ-साथ किसी अन्य उद्देश्य के लिए भी रिट जारी कर सकता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "रिट जारी करने के लिए सर्वोच्च न्यायालय का प्रादेशिक क्षेत्राधिकार संपूर्ण भारत में है, जबकि उच्च न्यायालय का क्षेत्राधिकार केवल उसके भौगोलिक क्षेत्र तक सीमित है, जब तक कि वाद का कारण (cause of action) बाहर उत्पन्न न हुआ हो।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "अनुच्छेद 352 के तहत घोषित किसी भी आपातकाल के दौरान मूल अधिकारों के प्रवर्तन के लिए सर्वोच्च न्यायालय जाने के अधिकार को बिना किसी अपवाद के निलंबित किया जा सकता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statements 1 and 2 are correct. Statement 3 is incorrect because by virtue of the 44th Amendment Act, the right to move the court for enforcement of rights guaranteed under Articles 20 and 21 cannot be suspended even during a National Emergency.",
+      "explanation_hi": "कथन 1 और 2 सही हैं। कथन 3 गलत है क्योंकि 44वें संशोधन अधिनियम के अनुसार, अनुच्छेद 20 और 21 के तहत प्रदत्त अधिकारों के प्रवर्तन के लिए अदालत जाने के अधिकार को राष्ट्रीय आपातकाल के दौरान भी निलंबित नहीं किया जा सकता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "without exception",
+        "only for the enforcement"
+      ],
+      "trap_keywords_hi": [
+        "बिना किसी अपवाद के",
+        "केवल मूल अधिकारों"
+      ],
+      "peer_accuracy": 72.4,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "19424504-28c8-50c6-a660-084bb76ad7ac",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Directive Principles of State Policy - Classification",
+      "concept_cluster": "DPSP Categories",
+      "peripheral_angles": [
+        "Socialistic principles",
+        "Gandhian principles",
+        "Liberal-intellectual principles"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following Directive Principles of State Policy can be classified primarily under 'Gandhian Principles'?",
+      "question_text_hi": "निम्नलिखित में से कौन सा नीति निर्देशक तत्व मुख्य रूप से 'गांधीवादी सिद्धांतों' के अंतर्गत वर्गीकृत किया जा सकता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "To secure for all citizens a Uniform Civil Code throughout the territory of India"
+        },
+        {
+          "key": "B",
+          "text": "To organize village panchayats and endow them with necessary powers"
+        },
+        {
+          "key": "C",
+          "text": "To separate the judiciary from the executive in the public services of the State"
+        },
+        {
+          "key": "D",
+          "text": "To promote international peace and security"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "भारत के पूरे क्षेत्र में सभी नागरिकों के लिए एक समान नागरिक संहिता सुनिश्चित करना"
+        },
+        {
+          "key": "B",
+          "text": "ग्राम पंचायतों को संगठित करना और उन्हें आवश्यक शक्तियां प्रदान करना"
+        },
+        {
+          "key": "C",
+          "text": "राज्य की लोक सेवाओं में न्यायपालिका को कार्यपालिका से अलग करना"
+        },
+        {
+          "key": "D",
+          "text": "अंतर्राष्ट्रीय शांति और सुरक्षा को बढ़ावा देना"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Option B (Article 40) is a Gandhian principle based on the ideals of Mahatma Gandhi. Option A and C are Liberal-Intellectual principles (Articles 44 and 50), and Option D is part of Liberal-Intellectual / International peace (Article 51).",
+      "explanation_hi": "विकल्प B (अनुच्छेद 40) महात्मा गांधी के आदर्शों पर आधारित एक गांधीवादी सिद्धांत है। विकल्प A और C उदारवादी-बौद्धिक सिद्धांत हैं (अनुच्छेद 44 और 50), और विकल्प D अनुच्छेद 51 के तहत अंतर्राष्ट्रीय शांति से संबंधित है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "Uniform Civil Code",
+        "separate the judiciary"
+      ],
+      "trap_keywords_hi": [
+        "समान नागरिक संहिता",
+        "न्यायपालिका को कार्यपालिका से अलग करना"
+      ],
+      "peer_accuracy": 81.1,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "9fcbcc0c-6e74-51f1-9230-bacffaaa61fc",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Article 19 - Reasonable Restrictions",
+      "concept_cluster": "Freedom of Speech and Expression",
+      "peripheral_angles": [
+        "Sovereignty and integrity of India",
+        "Public order",
+        "Contempt of court"
+      ],
+      "csat_category": null,
+      "question_text": "The grounds for imposing reasonable restrictions on the freedom of speech and expression under Article 19(2) do not include which of the following?",
+      "question_text_hi": "अनुच्छेद 19(2) के तहत वाक् और अभिव्यक्ति की स्वतंत्रता पर उचित प्रतिबंध लगाने के आधारों में निम्नलिखित में से क्या शामिल नहीं है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Friendly relations with foreign States"
+        },
+        {
+          "key": "B",
+          "text": "Public order"
+        },
+        {
+          "key": "C",
+          "text": "Social equality and eradication of untouchability"
+        },
+        {
+          "key": "D",
+          "text": "Defamation"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "विदेशी राज्यों के साथ मैत्रीपूर्ण संबंध"
+        },
+        {
+          "key": "B",
+          "text": "लोक व्यवस्था"
+        },
+        {
+          "key": "C",
+          "text": "सामाजिक समानता और अस्पृश्यता का उन्मूलन"
+        },
+        {
+          "key": "D",
+          "text": "मानहानि"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Article 19(2) specifies 8 grounds for reasonable restrictions: sovereignty and integrity of India, security of the State, friendly relations with foreign States, public order, decency or morality, contempt of court, defamation, and incitement to an offence. 'Social equality and eradication of untouchability' is not a ground under Article 19(2) (untouchability is prohibited under Article 17).",
+      "explanation_hi": "अनुच्छेद 19(2) उचित प्रतिबंधों के लिए 8 आधार निर्दिष्ट करता है: भारत की संप्रभुता और अखंडता, राज्य की सुरक्षा, विदेशी राज्यों के साथ मैत्रीपूर्ण संबंध, लोक व्यवस्था, शिष्टाचार या सदाचार, न्यायालय की अवमानना, मानहानि और किसी अपराध के लिए उकसाना। 'सामाजिक समानता और अस्पृश्यता का उन्मूलन' इसमें शामिल नहीं है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "do not include",
+        "Social equality"
+      ],
+      "trap_keywords_hi": [
+        "शामिल नहीं है",
+        "सामाजिक समानता"
+      ],
+      "peer_accuracy": 76.8,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "ROOT_WORD_HINDI_CLUE"
+      ]
+    },
+    {
+      "id": "cf48d761-57ed-5a47-94c5-d5550ddf2d2b",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Basic Structure Doctrine",
+      "concept_cluster": "Kesavananda Bharati Case & Evolution",
+      "peripheral_angles": [
+        "Judicial review",
+        "Harmonious construction",
+        "Minerva Mills case"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following elements that have been explicitly declared by the Supreme Court of India as part of the 'Basic Structure' of the Constitution. How many of the above are recognized elements?",
+      "question_text_hi": "भारत के सर्वोच्च न्यायालय द्वारा संविधान के 'बुनियादी ढांचे' (Basic Structure) के हिस्से के रूप में स्पष्ट रूप से घोषित निम्नलिखित तत्वों पर विचार कीजिए। उपर्युक्त में से कितने मान्यता प्राप्त तत्व हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Supremacy of the Constitution",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Free and fair elections",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Principle of harmonization between Fundamental Rights and Directive Principles",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "संविधान की सर्वोच्चता",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "स्वतंत्र और निष्पक्ष चुनाव",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "मूल अधिकारों और नीति निर्देशक सिद्धांतों के बीच सामंजस्य का सिद्धांत",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "All three are recognized components of the basic structure. Supremacy of the Constitution, free and fair elections, and harmony between FRs and DPSPs have all been upheld by the Supreme Court in landmark judgments like Kesavananda Bharati and Minerva Mills.",
+      "explanation_hi": "तीनों ही बुनियादी ढांचे के मान्यता प्राप्त घटक हैं। संविधान की सर्वोच्चता, स्वतंत्र और निष्पक्ष चुनाव, तथा मूल अधिकारों और नीति निर्देशक तत्वों के बीच सामंजस्य—इन सभी को केशवानंद भारती और मिनर्वा मिल्स जैसे ऐतिहासिक निर्णयों में सर्वोच्च न्यायालय द्वारा पुष्ट किया गया है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "Principle of harmonization"
+      ],
+      "trap_keywords_hi": [
+        "सामंजस्य का सिद्धांत"
+      ],
+      "peer_accuracy": 52.1,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "OPTION_PAIR_STRUCTURE"
+      ]
+    },
+    {
+      "id": "d342437b-4c9e-5ae7-8b9e-60dea113e1f5",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Article 32 - Habeas Corpus and other Writs",
+      "concept_cluster": "Constitutional Remedies",
+      "peripheral_angles": [
+        "Quo-Warranto",
+        "Mandamus",
+        "Certiorari"
+      ],
+      "csat_category": null,
+      "question_text": "Match the following constitutional writs with their literal meanings or definitions correctly:",
+      "question_text_hi": "निम्नलिखित संवैधानिक रिटों को उनके शाब्दिक अर्थों या परिभाषाओं के साथ सही ढंग से सुमेलित कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Habeas Corpus: To have the body of",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Mandamus: We command",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Quo-Warranto: By what authority or warrant",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बंदी प्रत्यक्षीकरण (Habeas Corpus): को शरीर के रूप में प्रस्तुत करना (To have the body of)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "परमादेश (Mandamus): हम आदेश देते हैं (We command)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "अधिकार पृच्छा (Quo-Warranto): किस प्राधिकार या वारंट द्वारा (By what authority or warrant)",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "explanation": "All three pairs are correctly matched. Habeas Corpus literally means 'to have the body of' (protects against illegal detention), Mandamus means 'we command' (issued to a public official to perform a duty), and Quo-Warranto means 'by what authority or warrant' (prevents illegal usurpation of a public office).",
+      "explanation_hi": "तीनों युग्म सही ढंग से सुमेलित हैं। बंदी प्रत्यक्षीकरण का शाब्दिक अर्थ है 'शरीर को प्रस्तुत करना', परमादेश का अर्थ है 'हम आदेश देते हैं', और अधिकार पृच्छा का अर्थ है 'किस प्राधिकार या वारंट द्वारा'।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "literal meanings"
+      ],
+      "trap_keywords_hi": [
+        "शाब्दिक अर्थों"
+      ],
+      "peer_accuracy": 84.5,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "OPTION_PAIR_STRUCTURE"
+      ]
+    },
+    {
+      "id": "ecee5686-30ed-5f15-bf73-f93adf2d8672",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Enforcement of Fundamental Rights",
+      "concept_cluster": "Article 33 and Article 34",
+      "peripheral_angles": [
+        "Armed forces",
+        "Martial law",
+        "Parliamentary competence"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the restrictions on Fundamental Rights under Articles 33 and 34. How many of the above statements are correct?",
+      "question_text_hi": "अनुच्छेद 33 और 34 के तहत मूल अधिकारों पर प्रतिबंधों के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Power to make laws curtailing Fundamental Rights of members of the armed forces and intelligence agencies is vested solely in State Legislatures.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Martial Law can be declared under Article 34 in any area within the territory of India, and it automatically suspends the operation of Habeas Corpus.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "An act passed under Article 34 providing for indemnity cannot be challenged in any court for the violation of Fundamental Rights.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "सशस्त्र बलों और खुफिया एजेंसियों के सदस्यों के मूल अधिकारों को सीमित करने वाले कानून बनाने की शक्ति केवल राज्य विधानमंडलों में निहित है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "मार्शल लॉ को भारत के क्षेत्र के भीतर किसी भी क्षेत्र में घोषित किया जा सकता है, और यह स्वतः ही बंदी प्रत्यक्षीकरण (Habeas Corpus) के संचालन को निलंबित कर देता है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "अनुच्छेद 34 के तहत पारित क्षतिपूर्ति (indemnity) अधिनियम को मूल अधिकारों के उल्लंघन के लिए किसी भी अदालत में चुनौती नहीं दी जा सकती।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "D",
+      "explanation": "Statement 1 is incorrect because the power is vested ONLY in Parliament, not State Legislatures. Statement 2 is incorrect because Martial Law is not specifically defined in the Constitution and Habeas Corpus is not automatically suspended by Martial Law. Statement 3 is incorrect because indemnity acts passed under Article 34 protect acts done during martial law, but they cannot protect acts done malafide or illegal acts lacking nexus.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि यह शक्ति केवल संसद में निहित है, राज्य विधानमंडलों में नहीं। कथन 2 गलत है क्योंकि संविधान में मार्शल लॉ को परिभाषित नहीं किया गया है और यह बंदी प्रत्यक्षीकरण को स्वतः निलंबित नहीं करता। कथन 3 गलत है क्योंकि दुर्भावनापूर्ण कार्यों को क्षतिपूर्ति अधिनियम से संरक्षण नहीं मिलता।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "vested solely in State Legislatures",
+        "automatically suspends"
+      ],
+      "trap_keywords_hi": [
+        "केवल राज्य विधानमंडलों में",
+        "स्वतः ही"
+      ],
+      "peer_accuracy": 22.1,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "a34cce05-d852-5bc1-a256-ac528f5f0855",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Article 31C - DPSP Primacy",
+      "concept_cluster": "Relationship between FR and DPSP",
+      "peripheral_angles": [
+        "25th Constitutional Amendment",
+        "42nd Constitutional Amendment",
+        "Judicial review"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to Article 31C of the Constitution of India, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "भारत के संविधान के अनुच्छेद 31C के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It was originally introduced by the 25th Constitutional Amendment Act, 1971.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "It provided that no law giving effect to socialistic Directive Principles under Article 39(b) and (c) shall be deemed to be void on the ground of infringement of Articles 14, 19, or 31.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The Supreme Court in the Minerva Mills case (1980) upheld the extension of Article 31C to cover all Directive Principles.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "इसे मूल रूप से 25वें संविधान संशोधन अधिनियम, 1971 द्वारा जोड़ा गया था।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इसमें प्रावधान किया गया था कि अनुच्छेद 39(b) और (c) के तहत समाजवादी नीति निर्देशक सिद्धांतों को प्रभावी बनाने वाले किसी भी कानून को अनुच्छेद 14, 19 या 31 के उल्लंघन के आधार पर शून्य नहीं माना जाएगा।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "सर्वोच्च न्यायालय ने मिनर्वा मिल्स मामले (1980) में सभी नीति निर्देशक सिद्धांतों को कवर करने के लिए अनुच्छेद 31C के विस्तार को बरकरार रखा।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statements 1 and 2 are correct. Statement 3 is incorrect because the 42nd Amendment Act (1976) extended Article 31C to cover ALL Directive Principles, but the Supreme Court in the Minerva Mills case (1980) struck down this extension, restoring Article 31C to its original 25th Amendment scope (only for Article 39(b) and (c)).",
+      "explanation_hi": "कथन 1 और 2 सही हैं। कथन 3 गलत है क्योंकि 42वें संशोधन ने इसे सभी डीपीएस पर लागू कर दिया था, जिसे मिनर्वा मिल्स मामले में सर्वोच्च न्यायालय ने रद्द कर दिया और केवल अनुच्छेद 39(b) और (c) तक सीमित रखा।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "upheld the extension",
+        "all Directive Principles"
+      ],
+      "trap_keywords_hi": [
+        "विस्तार को बरकरार रखा",
+        "सभी नीति निर्देशक सिद्धांतों"
+      ],
+      "peer_accuracy": 48.9,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "8285393b-4ac2-50a4-90ea-f6e53d5e170f",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Article 20 - Protection in Respect of Conviction",
+      "concept_cluster": "Ex-post facto law, Double jeopardy, Self-incrimination",
+      "peripheral_angles": [
+        "Criminal law safeguards",
+        "Emergency provisions",
+        "Civil liability"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following protections is/are guaranteed under Article 20 of the Indian Constitution?",
+      "question_text_hi": "भारतीय संविधान के अनुच्छेद 20 के तहत निम्नलिखित में से कौन सी सुरक्षा गारंटीकृत है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Protection against ex-post facto criminal legislation, applicable to both civil and criminal laws.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Protection against double jeopardy, available only in proceedings before a court of law or judicial tribunal.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Protection against self-incrimination, extending to compulsory production of material objects and thumb impressions.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "पूर्वव्यापी दांडिक विधियों (ex-post facto law) के विरुद्ध संरक्षण, जो दीवानी और फौजदारी दोनों कानूनों पर लागू होता है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "दोहरे खतरे (double jeopardy) के विरुद्ध संरक्षण, जो केवल अदालत या न्यायिक न्यायाधिकरण के समक्ष कार्यवाही में उपलब्ध है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "आत्म-अभिशंसन (self-incrimination) के विरुद्ध संरक्षण, जो भौतिक वस्तुओं और अंगूठे के निशान की अनिवार्य प्रस्तुति तक विस्तारित है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "2 and 3 only"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "केवल 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect because ex-post facto protection applies ONLY to criminal laws, not civil laws or tax laws. Statement 2 is correct; double jeopardy protection is available only before a court of law or judicial tribunal (not departmental authorities). Statement 3 is incorrect because compulsory production of material objects, thumb impressions, blood specimens, and signatures do NOT violate self-incrimination protection (Supreme Court rulings in State of Bombay v. Kathi Kalu Oghad).",
+      "explanation_hi": "कथन 1 गलत है क्योंकि पूर्वव्यापी संरक्षण केवल फौजदारी (criminal) कानूनों पर लागू होता है, दीवानी कानूनों पर नहीं। कथन 2 सही है। कथन 3 गलत है क्योंकि अंगूठे के निशान, हस्ताक्षर और रक्त के नमूने देना आत्म-अभिशंसन के दायरे में उल्लंघन नहीं माना जाता है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "both civil and criminal",
+        "compulsory production"
+      ],
+      "trap_keywords_hi": [
+        "दीवानी और फौजदारी दोनों",
+        "अनिवार्य प्रस्तुति"
+      ],
+      "peer_accuracy": 28.3,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "6d30d69f-dbf7-59b3-9c6d-4dc7ec4e8388",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Fundamental Rights, DPSP & Basic Structure",
+      "topic": "Fundamental Duties - Article 51A",
+      "concept_cluster": "Part IVA - 42nd and 86th Amendments",
+      "peripheral_angles": [
+        "Swaran Singh Committee",
+        "Non-justiciable nature",
+        "Environmental protection duties"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Fundamental Duties enshrined in Part IV-A of the Constitution. How many of the above statements are correct?",
+      "question_text_hi": "संविधान के भाग IV-A में निहित मौलिक कर्तव्यों के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Swaran Singh Committee suggested the inclusion of penalty provisions for the non-compliance of Fundamental Duties, which were duly accepted by Parliament in 1976.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Like Directive Principles of State Policy, Fundamental Duties are non-justiciable in nature.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The duty to provide opportunities for education to one's child between the age of 6 and 14 years was added by the 86th Constitutional Amendment Act, 2002.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "स्वर्ण सिंह समिति ने मौलिक कर्तव्यों का पालन न करने पर दंड के प्रावधानों को शामिल करने का सुझाव दिया था, जिसे 1976 में संसद द्वारा स्वीकार कर लिया गया था।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "राज्य के नीति निर्देशक तत्वों की तरह, मौलिक कर्तव्य प्रकृति में गैर-न्यायसंगत (non-justiciable) हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "6 से 14 वर्ष की आयु के अपने बच्चे को शिक्षा के अवसर प्रदान करने का कर्तव्य 86वें संविधान संशोधन अधिनियम, 2002 द्वारा जोड़ा गया था।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect because although the Swaran Singh Committee recommended penalties/punishments for non-fulfillment of duties, Parliament did NOT accept this recommendation and omitted penalty provisions from the 42nd Amendment Act. Statements 2 and 3 are correct.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि स्वर्ण सिंह समिति ने दंड की सिफारिश की थी, जिसे संसद ने स्वीकार नहीं किया था। कथन 2 और 3 सही हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "duly accepted by Parliament",
+        "penalty provisions"
+      ],
+      "trap_keywords_hi": [
+        "संसद द्वारा स्वीकार कर लिया गया था",
+        "दंड के प्रावधानों"
+      ],
+      "peer_accuracy": 54.7,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "822b28fa-ccc5-5d01-b981-61e68d08ac56",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Presidential Election Process",
+      "concept_cluster": "Union Executive",
+      "peripheral_angles": [
+        "Value of votes of MPs and MLAs",
+        "Disputes regarding Presidential election",
+        "Constitutional provisions under Article 54 and 55"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the election of the President of India. How many of the above statements are correct?",
+      "question_text_hi": "भारत के राष्ट्रपति के चुनाव के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Nominated members of both Houses of Parliament and Legislative Assemblies of States are entitled to vote in the Presidential election.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "The value of the vote of an MLA is determined by dividing the population of the state by the total number of elected members of the state legislative assembly, further multiplied by 1000.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "All doubts and disputes arising out of or in connection with the election of a President are inquired into and decided by the Supreme Court whose decision shall be final.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "संसद के दोनों सदनों और राज्यों की विधानसभाओं के मनोनीत सदस्य राष्ट्रपति के चुनाव में मतदान करने के हकदार हैं।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "एक विधायक के मत का मूल्य राज्य की जनसंख्या को राज्य की विधानसभा के कुल निर्वाचित सदस्यों की संख्या से विभाजित करके तथा आगे 1000 से गुणा करके निर्धारित किया जाता है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "राष्ट्रपति के चुनाव से उत्पन्न होने वाले या उसके संबंध में सभी संदेहों और विवादों की जाँच उच्चतम न्यायालय द्वारा की जाती है और उसका निर्णय अंतिम होता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is incorrect because nominated members do not vote in the presidential election; only elected members do. Statement 2 is incorrect because it misses the division by 100 in the final step (population divided by elected members divided by 1000). Statement 3 is correct under Article 71.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि मनोनीत सदस्य राष्ट्रपति चुनाव में मतदान नहीं करते हैं; केवल निर्वाचित सदस्य करते हैं। कथन 2 गलत है क्योंकि इसमें अंतिम चरण में 100 से विभाजित करने का उल्लेख छूट गया है। अनुच्छेद 71 के तहत कथन 3 सही है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "Nominated members",
+        "multiplied by 1000"
+      ],
+      "trap_keywords_hi": [
+        "मनोनीत सदस्य",
+        "1000 से गुणा"
+      ],
+      "peer_accuracy": 42.1,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "188f4260-5de0-5d96-9026-c9034fd79d61",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Pardoning Power of the President",
+      "concept_cluster": "Union Executive",
+      "peripheral_angles": [
+        "Article 72 vs Article 161",
+        "Judicial review of mercy petitions",
+        "Types of executive clemency"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the pardoning power of the President of India under Article 72, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "अनुच्छेद 72 के तहत भारत के राष्ट्रपति की क्षमादान शक्ति के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The President can grant pardon, reprieve, respite, remission, suspension, or commutation in all cases where the punishment or sentence is by a Court Martial.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The pardoning power of the President is independent of the Judiciary and is not subject to judicial review under any circumstances.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The Governor of a state also possesses concurrent power to grant pardons, reprieves, respites, and remissions in respect to death sentences passed under state laws.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "राष्ट्रपति उन सभी मामलों में क्षमा, प्राविलंबन, विराम, परिहार, निलंबन या लघुकरण प्रदान कर सकता है जहाँ दंड या सजा किसी कोर्ट मार्शल (सैन्य न्यायालय) द्वारा दी गई हो।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "राष्ट्रपति की क्षमादान शक्ति न्यायपालिका से स्वतंत्र है और किसी भी परिस्थिति में न्यायिक समीक्षा के अधीन नहीं है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "राज्य के राज्यपाल के पास भी राज्य कानूनों के तहत पारित मृत्युदंड के संबंध में क्षमा, प्राविलंबन, विराम और परिहार प्रदान करने की समवर्ती शक्ति है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct. Statement 2 is incorrect because the Supreme Court held that the President's power under Article 72 is subject to judicial review against arbitrary or mala fide exercise. Statement 3 is incorrect because under Article 161, the Governor does NOT have the power to pardon a death sentence.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि उच्चतम न्यायालय ने माना है कि अनुच्छेद 72 के तहत राष्ट्रपति की शक्ति मनमाने या दुर्भावनापूर्ण अभ्यास के खिलाफ न्यायिक समीक्षा के अधीन है। कथन 3 गलत है क्योंकि अनुच्छेद 161 के तहत राज्यपाल को मृत्युदंड को क्षमा करने की शक्ति नहीं है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "not subject to judicial review",
+        "death sentences"
+      ],
+      "trap_keywords_hi": [
+        "न्यायिक समीक्षा के अधीन नहीं",
+        "मृत्युदंड"
+      ],
+      "peer_accuracy": 28.4,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP",
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "2449bccb-8113-5b7d-8548-7e1d08581666",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Speaker Pro Tem and Lok Sabha",
+      "concept_cluster": "Parliament",
+      "peripheral_angles": [
+        "Constitutional basis of Speaker Pro Tem",
+        "Oath administration",
+        "Traditions of Parliament"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Speaker Pro Tem of the Lok Sabha:",
+      "question_text_hi": "लोकसभा के प्रोटेम स्पीकर (अस्थायी अध्यक्ष) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The office of the Speaker Pro Tem is explicitly mentioned in the Constitution of India under Article 93.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "He is usually the seniormost member of the newly elected Lok Sabha and is sworn in by the President.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The main duty of the Speaker Pro Tem is to preside over the election of the regular Speaker and administer oaths to new members.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "प्रोटेम स्पीकर का पद भारतीय संविधान के अनुच्छेद 93 के तहत स्पष्ट रूप से उल्लेखित है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "वह आमतौर पर नवनिर्वाचित लोकसभा के सबसे वरिष्ठ सदस्य होते हैं और उन्हें राष्ट्रपति द्वारा शपथ दिलाई जाती है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "प्रोटेम स्पीकर का मुख्य कर्तव्य नियमित स्पीकर के चुनाव की अध्यक्षता करना और नए सदस्यों को शपथ दिलाना है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one statement"
+        },
+        {
+          "key": "B",
+          "text": "Only two statements"
+        },
+        {
+          "key": "C",
+          "text": "All three statements"
+        },
+        {
+          "key": "D",
+          "text": "None of the statements"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक कथन"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो कथन"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन कथन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी कथन नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect because the Constitution does not mention the 'Speaker Pro Tem'; it is a convention-based executive appointment under Parliamentary rules. Statements 2 and 3 are correct.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि संविधान 'प्रोटेम स्पीकर' का उल्लेख नहीं करता है; यह संसदीय नियमों के तहत एक परंपरा-आधारित कार्यकारी नियुक्ति है। कथन 2 और 3 सही हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "explicitly mentioned",
+        "Article 93"
+      ],
+      "trap_keywords_hi": [
+        "स्पष्ट रूप से उल्लेखित",
+        "अनुच्छेद 93"
+      ],
+      "peer_accuracy": 74.2,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "e34a0366-ca95-594e-aa1f-38b24eed7f13",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Anti-Defection Law (Tenth Schedule)",
+      "concept_cluster": "Parliament & Anti-Defection",
+      "peripheral_angles": [
+        "91st Constitutional Amendment Act 2003",
+        "Role of Presiding Officer as tribunal",
+        "Exemptions from disqualification"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Tenth Schedule (Anti-Defection Law) of the Constitution of India, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "भारत के संविधान की दसवीं अनुसूची (दल-बदल विरोधी कानून) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "A nominated member of Parliament can join any political party within six months of taking seat without incurring disqualification.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The decision of the Presiding Officer on a question of disqualification under the Tenth Schedule is final and immune from judicial review under all circumstances.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The 91st Amendment Act of 2003 eliminated the provision that allowed a 'split' of a political party by one-third of its members to be exempted from disqualification.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "संसद का एक मनोनीत सदस्य सीट ग्रहण करने के छह महीने के भीतर बिना अयोग्यता के किसी भी राजनीतिक दल में शामिल हो सकता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "दसवीं अनुसूची के तहत अयोग्यता के प्रश्न पर पीठासीन अधिकारी का निर्णय अंतिम होता है और सभी परिस्थितियों में न्यायिक समीक्षा से परे होता है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "2003 के 91वें संशोधन अधिनियम ने उस प्रावधान को समाप्त कर दिया जो राजनीतिक दल के एक-तिहाई सदस्यों द्वारा 'विभाजन' को अयोग्यता से छूट की अनुमति देता था।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct because under the Tenth Schedule, a nominated member can join a political party within six months of taking their seat without incurring disqualification. Statement 2 is incorrect because the Presiding Officer's decision is subject to judicial review (Kihoto Hollohan case). Statement 3 is correct as the 91st Amendment Act (2003) deleted the 'split' exception. Thus, statements 1 and 3 are correct (Only two).",
+      "explanation_hi": "कथन 1 सही है क्योंकि दसवीं अनुसूची के तहत, एक मनोनीत सदस्य अपने पद की शपथ लेने के छह महीने के भीतर किसी राजनीतिक दल में शामिल हो सकता है।कथन 2 गलत है क्योंकि पीठासीन अधिकारी का निर्णय न्यायिक समीक्षा के अधीन है।कथन 3 सही है क्योंकि 91वें संशोधन अधिनियम (2003) ने 'विभाजन' (split) के अपवाद को समाप्त कर दिया। अतः कथन 1 और 3 सही हैं (केवल दो)।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "under all circumstances",
+        "within six months"
+      ],
+      "trap_keywords_hi": [
+        "सभी परिस्थितियों में",
+        "छह महीने के भीतर"
+      ],
+      "peer_accuracy": 45.6,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "82ee1b38-1584-52d5-9e95-dba2d00528f8",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Financial Bills vs Money Bills",
+      "concept_cluster": "Parliament",
+      "peripheral_angles": [
+        "Article 110, Article 117(1) and Article 117(3)",
+        "Role of Rajya Sabha in Financial Bills",
+        "Joint sitting provisions"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding Financial Bills and Money Bills:",
+      "question_text_hi": "वित्तीय विधेयकों और धन विधेयकों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "All Money Bills are Financial Bills, but all Financial Bills are not Money Bills.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "A Financial Bill (I) under Article 117(1) can be introduced only in the Lok Sabha and requires the recommendation of the President for its introduction.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Unlike a Money Bill, a Financial Bill (II) under Article 117(3) can be referred to a joint sitting of both Houses of Parliament in case of a deadlock.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "सभी धन विधेयक वित्तीय विधेयक होते हैं, लेकिन सभी वित्तीय विधेयक धन विधेयक नहीं होते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अनुच्छेद 117(1) के अंतर्गत वित्तीय विधेयक (I) केवल लोकसभा में पेश किया जा सकता है और इसे पेश करने के लिए राष्ट्रपति की सिफारिश आवश्यक होती है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "धन विधेयक के विपरीत, अनुच्छेद 117(3) के अंतर्गत वित्तीय विधेयक (II) को गतिरोध की स्थिति में संसद के दोनों सदनों की संयुक्त बैठक में भेजा जा सकता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one statement"
+        },
+        {
+          "key": "B",
+          "text": "Only two statements"
+        },
+        {
+          "key": "C",
+          "text": "All three statements"
+        },
+        {
+          "key": "D",
+          "text": "None of the statements"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक कथन"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो कथन"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन कथन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी कथन नहीं"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "All three statements are factually correct as per Laxmikanth and constitutional classification under Articles 110 and 117. Financial Bill (I) shares similarities with Money Bills regarding introduction, while Financial Bill (II) can have joint sittings.",
+      "explanation_hi": "लक्ष्मीकांत और अनुच्छेद 110 व 117 के तहत संवैधानिक वर्गीकरण के अनुसार तीनों कथन तथ्यात्मक रूप से सही हैं। वित्तीय विधेयक (I) पुनरुत्पादन के मामले में धन विधेयक के समान है, जबकि वित्तीय विधेयक (II) पर संयुक्त बैठक हो सकती है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "All Money Bills are Financial Bills",
+        "joint sitting"
+      ],
+      "trap_keywords_hi": [
+        "सभी धन विधेयक वित्तीय विधेयक हैं",
+        "संयुक्त बैठक"
+      ],
+      "peer_accuracy": 71.8,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "baf49eae-8814-5c26-a387-7d43b9fe310f",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Ordinance Making Power of the President",
+      "concept_cluster": "Union Executive",
+      "peripheral_angles": [
+        "Article 123",
+        "Co-extensive with legislative power",
+        "DC Wadhwa case and re-promulgation of ordinances"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the ordinance-making power of the President under Article 123, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "अनुच्छेद 123 के तहत राष्ट्रपति की अध्यादेश निर्माण शक्ति के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "An ordinance can be promulgated by the President only when both Houses of Parliament are not in session or when only one House is in session.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The ordinance-making power of the President is a discretionary power that can be exercised without the aid and advice of the Council of Ministers.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Every ordinance must be approved by both Houses of Parliament within six weeks from reassembly, failing which it ceases to operate.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "राष्ट्रपति द्वारा अध्यादेश तभी प्रख्यापित किया जा सकता है जब संसद के दोनों सदन सत्र में न हों या जब केवल एक सदन सत्र में हो।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "राष्ट्रपति की अध्यादेश निर्माण शक्ति एक विवेकशील शक्ति है जिसका उपयोग मंत्रिपरिषद की सहायता और सलाह के बिना किया जा सकता है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "प्रत्येक अध्यादेश को पुनः समवेत होने से छह सप्ताह के भीतर संसद के दोनों सदनों द्वारा अनुमोदित किया जाना चाहिए, ऐसा न होने पर वह निष्प्रभावी हो जाता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statements 1 and 3 are correct. Statement 2 is incorrect because the President acts only on the aid and advice of the Council of Ministers (Article 74) even while promulgating ordinances.",
+      "explanation_hi": "कथन 1 और 3 सही हैं। कथन 2 गलत है क्योंकि राष्ट्रपति अध्यादेश प्रख्यापित करते समय भी केवल मंत्रिपरिषद की सहायता और सलाह पर कार्य करते हैं (अनुच्छेद 74)।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "discretionary power",
+        "aid and advice"
+      ],
+      "trap_keywords_hi": [
+        "विवेकशील शक्ति",
+        "सहायता और सलाह"
+      ],
+      "peer_accuracy": 79.5,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "188b863f-538d-597d-8c62-466158ab2832",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Parliamentary Committees",
+      "concept_cluster": "Parliament",
+      "peripheral_angles": [
+        "Estimates Committee vs Public Accounts Committee",
+        "Departmentally Related Standing Committees",
+        "Composition and tenure"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the financial committees of Parliament. How many of the above statements are correct?",
+      "question_text_hi": "संसद की वित्तीय समितियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Public Accounts Committee consists of 30 members, all elected from the Lok Sabha through proportional representation.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "A minister is not eligible for election as a member of the Estimates Committee.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The chairman of the Public Accounts Committee is invariably appointed from the ruling party by the Speaker.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "लोक लेखा समिति में 30 सदस्य होते हैं, जो सभी आनुपातिक प्रतिनिधित्व के माध्यम से लोकसभा से चुने जाते हैं।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "एक मंत्री प्राक्कलन समिति के सदस्य के रूप में चुनाव के लिए पात्र नहीं है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "लोक लेखा समिति के अध्यक्ष को स्पीकर द्वारा हमेशा सत्ताधारी दल से नियुक्त किया जाता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is incorrect because PAC has 22 members (15 from Lok Sabha and 7 from Rajya Sabha). Statement 2 is correct (ministers cannot be members of Estimates Committee). Statement 3 is incorrect because since 1967, the chairman of PAC is invariably appointed from the opposition by the Speaker.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि लोक लेखा समिति में 22 सदस्य (15 लोकसभा और 7 राज्यसभा से) होते हैं। कथन 2 सही है (मंत्री प्राक्कलन समिति के सदस्य नहीं हो सकते)। कथन 3 गलत है क्योंकि 1967 से PAC का अध्यक्ष हमेशा विपक्ष से नियुक्त किया जाता है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "all elected from the Lok Sabha",
+        "ruling party"
+      ],
+      "trap_keywords_hi": [
+        "सभी लोकसभा से चुने जाते हैं",
+        "सत्ताधारी दल"
+      ],
+      "peer_accuracy": 51.3,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "f2f0e298-0998-5805-90da-9ae4ac496df8",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "No-Confidence Motion and Censure Motion",
+      "concept_cluster": "Parliament",
+      "peripheral_angles": [
+        "Differences between motions",
+        "Rule 198 of Lok Sabha",
+        "Effect on government"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the parliamentary motions in India, consider the following statements:",
+      "question_text_hi": "भारत में संसदीय प्रस्तावों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "A No-Confidence Motion needs the support of at least 50 members to be admitted by the Speaker in the Lok Sabha.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "A Censure Motion can be moved against an individual minister, a group of ministers, or the entire council of ministers.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The adoption of a Censure Motion in the Lok Sabha leads to the resignation of the Council of Ministers.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "लोकसभा में अध्यक्ष द्वारा स्वीकार किए जाने के लिए अविश्वास प्रस्ताव को कम से कम 50 सदस्यों के समर्थन की आवश्यकता होती है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "निंदा प्रस्ताव किसी व्यक्तिगत मंत्री, मंत्रियों के समूह या संपूर्ण मंत्रिपरिषद के खिलाफ लाया जा सकता है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "लोकसभा में निंदा प्रस्ताव पारित होने से मंत्रिपरिषद को त्यागपत्र देना पड़ता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one statement"
+        },
+        {
+          "key": "B",
+          "text": "Only two statements"
+        },
+        {
+          "key": "C",
+          "text": "All three statements"
+        },
+        {
+          "key": "D",
+          "text": "None of the statements"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक कथन"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो कथन"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन कथन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी कथन नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statements 1 and 2 are correct. Statement 3 is incorrect because adoption of a C censure motion does NOT lead to the resignation of the Council of Ministers (unlike a No-Confidence Motion).",
+      "explanation_hi": "कथन 1 और 2 सही हैं। कथन 3 गलत है क्योंकि निंदा प्रस्ताव पारित होने से मंत्रिपरिषद को इस्तीफा नहीं देना पड़ता है (अविश्वास प्रस्ताव के विपरीत)।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "resignation of the Council of Ministers"
+      ],
+      "trap_keywords_hi": [
+        "मंत्रीपरिषद का त्यागपत्र"
+      ],
+      "peer_accuracy": 76.4,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "73b206c6-b981-5ffd-bf4f-0a9b883a47e0",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Veto Powers of the President",
+      "concept_cluster": "Union Executive",
+      "peripheral_angles": [
+        "Absolute, Suspensive, Pocket veto",
+        "Constitutional Amendment Bills and veto",
+        "State legislation and President's veto"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the veto powers of the President of India. How many of the above statements are correct?",
+      "question_text_hi": "भारत के राष्ट्रपति की वीटो शक्तियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The President has the power of absolute veto in respect of private member bills.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The President can exercise suspensive veto in the case of a Money Bill.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The Constitution prescribes a time limit of six months within which the President must declare his assent or withholding of assent to a bill.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "राष्ट्रपति के पास गैर-सरकारी सदस्यों के विधेयकों के संबंध में अत्यधिक (अब्सोल्यूट) वीटो की शक्ति होती है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "राष्ट्रपति धन विधेयक के मामले में निलंबनकारी (सस्पेंसिव) वीटो का प्रयोग कर सकता है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "संविधान छह महीने की समय सीमा निर्धारित करता है जिसके भीतर राष्ट्रपति को किसी विधेयक पर अपनी सहमति देनी होगी या रोकनी होगी।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct (Absolute veto is used for private member bills or when cabinet resigns). Statement 2 is incorrect because Money Bills cannot be returned for reconsideration (Suspensive veto cannot be used). Statement 3 is incorrect because the Constitution does NOT prescribe any time limit for the President to give assent (leading to Pocket Veto).",
+      "explanation_hi": "कथन 1 सही है (निजी सदस्यों के विधेयकों के लिए अत्यधिक वीटो का उपयोग किया जाता है)। कथन 2 गलत है क्योंकि धन विधेयक को पुनर्विचार के लिए वापस नहीं भेजा जा सकता। कथन 3 गलत है क्योंकि संविधान कोई समय सीमा निर्धारित नहीं करता है (जिससे पॉकेट वीटो उत्पन्न होता है)।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "Money Bill",
+        "time limit of six months"
+      ],
+      "trap_keywords_hi": [
+        "धन विधेयक",
+        "छह महीने की समय सीमा"
+      ],
+      "peer_accuracy": 44.8,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "4bfd8d3a-9392-5ab7-9bba-f69e94fe09b3",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Union Executive, Parliament & Anti-Defection",
+      "topic": "Privileges of Parliament",
+      "concept_cluster": "Parliament",
+      "peripheral_angles": [
+        "Article 105",
+        "Collective and individual privileges",
+        "Freedom from arrest in civil cases"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following parliamentary privileges are available to a member of Parliament in India?",
+      "question_text_hi": "भारत में संसद के किसी सदस्य को निम्नलिखित में से कौन से संसदीय विशेषाधिकार प्राप्त हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Freedom from arrest in civil cases during the continuance of the session and 40 days before its commencement and 40 days after its conclusion.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Complete immunity from arrest and criminal prosecution for any criminal offence during the session of Parliament.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Freedom of speech in Parliament, which is absolute and subject to no constitutional restrictions whatsoever.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "सत्र के दौरान तथा उसके शुरू होने के 40 दिन पहले और उसके समाप्त होने के 40 दिन बाद दीवानी मामलों में गिरफ्तारी से स्वतंत्रता।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "संसद सत्र के दौरान किसी भी आपराधिक अपराध के लिए गिरफ्तारी और आपराधिक अभियोजन से पूर्ण छूट।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "संसद में वाक् स्वतंत्रता, जो पूर्ण है और जिस पर किसी भी प्रकार के संवैधानिक प्रतिबंध नहीं हैं।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct (privilege of freedom from civil arrest). Statement 2 is incorrect because MPs can be arrested in criminal cases. Statement 3 is incorrect because freedom of speech in Parliament is subject to constitutional provisions and rules/standing orders of Parliament (Article 105(1)).",
+      "explanation_hi": "कथन 1 सही है (दीवानी गिरफ्तारी से स्वतंत्रता)। कथन 2 गलत है क्योंकि सांसदों को आपराधिक मामलों में गिरफ्तार किया जा सकता है। कथन 3 गलत है क्योंकि संसद में वाक् स्वतंत्रता संवैधानिक प्रावधानों और नियमों के अधीन है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "Complete immunity",
+        "absolute and subject to no constitutional restrictions"
+      ],
+      "trap_keywords_hi": [
+        "पूर्ण छूट",
+        "पूर्ण है और किसी भी प्रकार के संवैधानिक प्रतिबंध नहीं हैं"
+      ],
+      "peer_accuracy": 39.2,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "26a9893e-2752-5dc0-b3a7-f7438c3ebc14",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Original Jurisdiction of the Supreme Court",
+      "concept_cluster": "Supreme Court Jurisdiction",
+      "peripheral_angles": [
+        "Article 131",
+        "Inter-state water disputes",
+        "Suits by private citizens"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Original Jurisdiction of the Supreme Court under Article 131 of the Constitution. How many of the above statements are correct?",
+      "question_text_hi": "संविधान के अनुच्छेद 131 के तहत उच्चतम न्यायालय के मूल क्षेत्राधिकार (Original Jurisdiction) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It extends to any dispute between the Government of India and one or more States.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "It covers any dispute arising out of a treaty, agreement, covenant, engagement, or similar instrument executed before the commencement of the Constitution.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Disputes relating to inter-state water rivers are explicitly excluded from this jurisdiction.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह भारत सरकार और एक या अधिक राज्यों के बीच किसी भी विवाद तक विस्तारित है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "यह संविधान के प्रारंभ होने से पहले निष्पादित किसी संधि, समझौते, प्रसंविदा या अन्य समान लिखत से उत्पन्न होने वाले किसी भी विवाद को कवर करता है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "अंतर-राज्यीय नदी जल से संबंधित विवादों को इस क्षेत्राधिकार से स्पष्ट रूप से बाहर रखा गया है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct as Article 131 covers Centre-State disputes. Statement 2 is incorrect because the proviso to Article 131 excludes disputes arising from any treaty, agreement, covenant, engagement or similar instrument which was executed before the commencement of the Constitution and continues in operation. Statement 3 is correct because Article 262 explicitly bars the Supreme Court's jurisdiction in inter-state water disputes.",
+      "explanation_hi": "कथन 1 सही है क्योंकि अनुच्छेद 131 केंद्र-राज्य विवादों को कवर करता है। कथन 2 गलत है क्योंकि अनुच्छेद 131 का परंतुक (proviso) उन विवादों को बाहर करता है जो संविधान के प्रारंभ होने से पहले निष्पादित किसी संधि या समझौते से उत्पन्न होते हैं। कथन 3 सही है क्योंकि अनुच्छेद 262 अंतर-राज्यीय जल विवादों में उच्चतम न्यायालय के क्षेत्राधिकार को स्पष्ट रूप से प्रतिबंधित करता है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "before the commencement",
+        "explicitly excluded"
+      ],
+      "trap_keywords_hi": [
+        "प्रारंभ होने से पहले",
+        "बाहर रखा गया है"
+      ],
+      "peer_accuracy": 52.4,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "354b2df6-6b47-5083-96e5-c4402378926e",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Inter-State Council",
+      "concept_cluster": "Centre-State Relations",
+      "peripheral_angles": [
+        "Article 263",
+        "Sarkaria Commission",
+        "Standing Committee"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Inter-State Council established under Article 263. How many of the above statements are correct?",
+      "question_text_hi": "अनुच्छेद 263 के तहत स्थापित अंतर-राज्य परिषद के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It is a permanent constitutional body created by a presidential order.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "The Prime Minister of India acts as the Chairman of the Council.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Its decisions are binding on the Union and State governments.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह एक स्थायी संवैधानिक निकाय है जिसे राष्ट्रपति के आदेश द्वारा बनाया गया है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "भारत के प्रधानमंत्री परिषद के अध्यक्ष के रूप में कार्य करते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "इसके निर्णय संघ और राज्य सरकारों पर बाध्यकारी होते हैं।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is incorrect because while it is a constitutional body (Article 263), it is established by the President (not 'created' as a permanent standalone organ without executive operational backing, but set up by Presidential order). Statement 2 is correct as the Prime Minister is the Chairman. Statement 3 is incorrect because the Inter-State Council is only a recommendatory body and its decisions/recommendations are not binding.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि यद्यपि यह एक संवैधानिक निकाय (अनुच्छेद 263) है, यह राष्ट्रपति के आदेश द्वारा स्थापित किया जाता है। कथन 2 सही है क्योंकि प्रधानमंत्री इसके अध्यक्ष होते हैं। कथन 3 गलत है क्योंकि अंतर-राज्य परिषद केवल एक संस्तुति करने वाली (recommendatory) निकाय है और इसके निर्णय बाध्यकारी नहीं होते हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "constitutional body",
+        "binding"
+      ],
+      "trap_keywords_hi": [
+        "संवैधानिक निकाय",
+        "बाध्यकारी"
+      ],
+      "peer_accuracy": 74.1,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "757285e0-498a-57da-b23c-5c1d9f1edf24",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Panchayats Extension to Scheduled Areas (PESA) Act, 1996",
+      "concept_cluster": "Local Government & Panchayats",
+      "peripheral_angles": [
+        "Schedule V",
+        "Gram Sabha powers",
+        "Minor forest produce"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following is/are among the powers and functions assigned to the Gram Sabha under the PESA Act, 1996?",
+      "question_text_hi": "PESA अधिनियम, 1996 के तहत ग्राम सभा को सौंपी गई शक्तियाँ और कार्य निम्नलिखित में से कौन से हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Enforcement of prohibition or restriction on the sale and consumption of intoxicants.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Ownership of minor forest produce in the scheduled areas.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Power to control institutions and functionaries in all social sectors without exception.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "नशीले पदार्थों की बिक्री और उपभोग पर प्रतिबंध या नियंत्रण लागू करना।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अनुसूचित क्षेत्रों में लघु वनोपज का स्वामित्व।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बिना किसी अपवाद के सभी सामाजिक क्षेत्रों में संस्थानों और कार्यकर्ताओं को नियंत्रित करने की शक्ति।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statements 1 and 2 are explicit powers devolved to the Gram Sabha under the PESA Act, 1996. Statement 3 is incorrect because the control over institutions and functionaries is not 'without exception' but pertains specifically to designated social sectors and local plans as devolved by state laws.",
+      "explanation_hi": "कथन 1 और 2 PESA अधिनियम, 1996 के तहत ग्राम सभा को प्रदत्त स्पष्ट शक्तियाँ हैं। कथन 3 गलत है क्योंकि संस्थानों और कार्यकर्ताओं पर नियंत्रण 'बिना किसी अपवाद के' नहीं है, बल्कि यह राज्य कानूनों द्वारा प्रदत्त निर्दिष्ट सामाजिक क्षेत्रों तक सीमित है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "without exception",
+        "ownership"
+      ],
+      "trap_keywords_hi": [
+        "बिना किसी अपवाद के",
+        "स्वामित्व"
+      ],
+      "peer_accuracy": 44.8,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "02b5e78e-8f47-5e7d-9aca-385fd7f48bfe",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Supreme Court Advisory Jurisdiction",
+      "concept_cluster": "Supreme Court Jurisdiction",
+      "peripheral_angles": [
+        "Article 143",
+        "Reference by President",
+        "Binding nature of opinion"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Advisory Jurisdiction of the Supreme Court under Article 143. How many of the above statements are correct?",
+      "question_text_hi": "अनुच्छेद 143 के तहत उच्चतम न्यायालय के परामर्शदात्री क्षेत्राधिकार (Advisory Jurisdiction) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The President can refer any matter of public importance to the Supreme Court for its opinion.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The Supreme Court is bound to tender its opinion to the President in all cases referred under Article 143(1).",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The opinion given by the Supreme Court is not binding on the President.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "राष्ट्रपति लोक महत्व के किसी भी मामले पर अपनी राय के लिए उच्चतम न्यायालय को संदर्भित कर सकते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "उच्चतम न्यायालय अनुच्छेद 143(1) के तहत संदर्भित सभी मामलों में राष्ट्रपति को अपनी राय देने के लिए बाध्य है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "उच्चतम न्यायालय द्वारा दी गई राय राष्ट्रपति पर बाध्यकारी नहीं होती है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct. Statement 2 is incorrect because under Article 143(1), the Supreme Court 'may' report its opinion (it has discretion and may refuse to give opinion on pre-constitutional disputes under clause 2, but under clause 1, it has the discretion to tender or not tender, though customarily it does; however, under clause 2 it is obligatory to give opinion, while under clause 1 it is discretionary for the Court). Wait, under Article 143(1) the Court has the discretion to give or not give opinion, whereas under Article 143(2) it is obligatory. Thus Statement 2 is wrong because it says 'bound to tender' under 143(1). Statement 3 is correct as the opinion is purely advisory.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि अनुच्छेद 143(1) के तहत न्यायालय के पास राय देने या न देने का विवेक (discretion) है, वह इसके लिए बाध्य नहीं है (जबकि 143(2) के तहत राय देना अनिवार्य है)। कथन 3 सही है क्योंकि न्यायालय की राय केवल परामर्शदात्री होती है, राष्ट्रपति पर बाध्यकारी नहीं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "bound to tender",
+        "not binding"
+      ],
+      "trap_keywords_hi": [
+        "राय देने के लिए बाध्य",
+        "बाध्यकारी नहीं"
+      ],
+      "peer_accuracy": 69.5,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "29d376e6-9320-514e-ba72-57bf8d94c718",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Financial Relations between Centre and States",
+      "concept_cluster": "Centre-State Relations",
+      "peripheral_angles": [
+        "Article 268-281",
+        "GST Council",
+        "Cesses and Surcharges"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the distribution of legislative and financial powers under the Indian Constitution. Which of the statements given below is/are correct?",
+      "question_text_hi": "भारतीय संविधान के तहत विधाई और वित्तीय शक्तियों के वितरण के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। नीचे दिए गए कथनों में से कौन सा/से सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Surcharges levied on certain taxes and duties for purposes of the Union are shareable with the States.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Parliament has exclusive power to make laws with respect to any matter not enumerated in the Concurrent List or State List (Residuary Powers).",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "संघ के उद्देश्यों के लिए कुछ करों और शुल्कों पर लगाए गए उपकर (Surcharges) राज्यों के साथ साझा किए जाते हैं।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "संसद के पास समवर्ती सूची या राज्य सूची में शामिल नहीं किसी भी मामले के संबंध में कानून बनाने की अनन्य शक्ति है (अवशिष्ट शक्तियाँ)।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect because surcharges levied under Article 271 go entirely to the Consolidated Fund of India and are NOT shareable with the States. Statement 2 is correct as Article 248 grants residuary powers of legislation exclusively to the Parliament.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि अनुच्छेद 271 के तहत लगाए गए उपकर पूरी तरह से भारत की संचित निधि में जाते हैं और राज्यों के साथ साझा नहीं किए जाते हैं। कथन 2 सही है क्योंकि अनुच्छेद 248 संसद को अनन्य अवशिष्ट विधायी शक्तियाँ प्रदान करता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "shareable",
+        "exclusive power"
+      ],
+      "trap_keywords_hi": [
+        "साझा किए जाते हैं",
+        "अनन्य शक्ति"
+      ],
+      "peer_accuracy": 78.2,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "f6843c1b-21e7-56a2-b21a-18b8128ea843",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Supreme Court Bench Strength and Curative Petition",
+      "concept_cluster": "Supreme Court Practice & Procedure",
+      "peripheral_angles": [
+        "Constitutional Bench",
+        "Rupa Ashok Hurra case",
+        "Review petition"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding Supreme Court procedures and benches. How many of the above statements are correct?",
+      "question_text_hi": "उच्चतम न्यायालय की प्रक्रियाओं और पीठों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "A Constitutional Bench must consist of at least a minimum of five judges.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "A Curative Petition is explicitly mentioned in Article 145 of the Constitution of India.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "All decisions of the Supreme Court are binding on all courts within the territory of India under Article 141.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "संविधान पीठ में कम से कम पांच न्यायाधीश होने चाहिए।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "उपचारात्मक याचिका (Curative Petition) का उल्लेख भारत के संविधान के अनुच्छेद 145 में स्पष्ट रूप से किया गया है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "अनुच्छेद 141 के तहत उच्चतम न्यायालय के सभी निर्णय भारत के राज्यक्षेत्र के भीतर सभी न्यायालयों पर बाध्यकारी हैं।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct (Article 145(3) specifies a minimum of 5 judges for Constitutional interpretation cases). Statement 2 is incorrect because Curative Petitions are a judicial innovation established by the Supreme Court in the Rupa Ashok Hurra case (2002) under its inherent powers, not explicitly written in Article 145. Statement 3 is correct under Article 141.",
+      "explanation_hi": "कथन 1 सही है (अनुच्छेद 145(3) के अनुसार संविधान पीठ में कम से कम 5 न्यायाधीश होने चाहिए)। कथन 2 गलत है क्योंकि उपचारात्मक याचिका (Curative Petition) का संविधान में स्पष्ट उल्लेख नहीं है, इसे रूप अशोक हुरा मामले (2002) में उच्चतम न्यायालय द्वारा अपनी अंतर्निहित शक्तियों के तहत विकसित किया गया था। कथन 3 अनुच्छेद 141 के तहत सही है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "explicitly mentioned",
+        "inherent powers"
+      ],
+      "trap_keywords_hi": [
+        "स्पष्ट रूप से किया गया है",
+        "अंतर्निहित शक्तियाँ"
+      ],
+      "peer_accuracy": 41.2,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "4169cdaf-b27a-5969-9bd4-75c6a5bac73a",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Municipalities and Urban Local Government",
+      "concept_cluster": "Local Government & Urban Bodies",
+      "peripheral_angles": [
+        "74th Amendment Act",
+        "District Planning Committee",
+        "Metropolitan Planning Committee"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following bodies are mandated by the 74th Constitutional Amendment Act, 1992?",
+      "question_text_hi": "74वें संविधान संशोधन अधिनियम, 1992 द्वारा निम्नलिखित में से कौन सी निकाय अनिवार्य की गई हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "District Planning Committee (DPC) in every State.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Metropolitan Planning Committee (MPC) in every metropolitan area.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "State Finance Commission to review the financial position of municipalities.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "प्रत्येक राज्य में जिला योजना समिति (DPC)।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "प्रत्येक महानगर क्षेत्र में महानगर योजना समिति (MPC)।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "नगरपालिकाओं की वित्तीय स्थिति की समीक्षा के लिए राज्य वित्त आयोग।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "explanation": "All three are mandatory provisions introduced by the 74th Amendment Act. Article 243ZD mandates DPCs, Article 243ZE mandates MPCs, and Article 243I/Y mandates the constitution of a Finance Commission to review financial positions of panchayats and municipalities respectively.",
+      "explanation_hi": "तीनों ही 74वें संशोधन अधिनियम द्वारा शुरू किए गए अनिवार्य प्रावधान हैं। अनुच्छेद 243ZD DPC को, अनुच्छेद 243ZE MPC को और अनुच्छेद 243I/Y वित्त आयोग के गठन को अनिवार्य बनाते हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "mandated",
+        "every State"
+      ],
+      "trap_keywords_hi": [
+        "अनिवार्य",
+        "प्रत्येक राज्य"
+      ],
+      "peer_accuracy": 82.5,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "6c405fdb-73cf-5275-b12d-eda59baad213",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Contempt of Court",
+      "concept_cluster": "Supreme Court Powers & Accountability",
+      "peripheral_angles": [
+        "Article 129",
+        "Article 215",
+        "Contempt of Courts Act 1971",
+        "Civil vs Criminal contempt"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding 'Contempt of Court' in India. How many of the above statements are correct?",
+      "question_text_hi": "भारत में 'न्यायालय की अवमानना' (Contempt of Court) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Supreme Court and High Courts derive their power to punish for contempt directly from Articles 129 and 215 respectively.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Truth can never be pleaded as a valid defense in any proceeding for contempt of court under Indian law.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Criminal contempt includes the publication of any matter that scandalizes or lowers the authority of any court.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "उच्चतम न्यायालय और उच्च न्यायालय अवमानना के लिए दंडित करने की अपनी शक्ति क्रमशः अनुच्छेद 129 और 215 से प्राप्त करते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "भारतीय कानून के तहत न्यायालय की अवमानना की किसी भी कार्यवाही में सत्य को कभी भी वैध बचाव के रूप में प्रस्तुत नहीं किया जा सकता है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "आपराधिक अवमानना में किसी भी ऐसे मामले का प्रकाशन शामिल है जो किसी न्यायालय की प्रामाणिकता को कम करता है या उसकी निंदा करता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct. Statement 2 is incorrect because the Contempt of Courts (Amendment) Act, 2006 introduced 'truth' as a valid defense if it is in the public interest and the invocation of truth is bonafide. Statement 3 is correct under Section 2(c) of the Contempt of Courts Act, 1971.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि अवमानना (संशोधन) अधिनियम, 2006 ने 'सत्य' को एक वैध बचाव के रूप में शामिल किया है यदि यह जनहित में हो और सद्भावनापूर्ण हो। कथन 3 कंटम्प्ट ऑफ कोर्ट्स एक्ट, 1971 की धारा 2(c) के तहत सही है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "never be pleaded",
+        "Truth"
+      ],
+      "trap_keywords_hi": [
+        "कभी भी वैध बचाव",
+        "सत्य"
+      ],
+      "peer_accuracy": 39.4,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "36a47fa4-47db-5025-9fde-a901bd949025",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Emergency Provisions and Centre-State Impact",
+      "concept_cluster": "Centre-State Relations & Emergency",
+      "peripheral_angles": [
+        "Article 356",
+        "President's Rule",
+        "S.R. Bommai case"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following consequences ensues immediately upon the proclamation of President's Rule (Article 356) in a State?",
+      "question_text_hi": "किसी राज्य में राष्ट्रपति शासन (अनुच्छेद 356) की घोषणा के तुरंत बाद निम्नलिखित में से कौन सा परिणाम सामने आता है?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The President can assume to himself all or any of the functions of the Government of the State.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The State Legislative Assembly is invariably dissolved automatically the moment the proclamation is made.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The President can declare that the powers of the Legislature of the State shall be exercisable by or under the authority of Parliament.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "राष्ट्रपति राज्य सरकार के सभी या किसी भी कार्य को अपने हाथ में ले सकते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "घोषणा होते ही राज्य विधानसभा स्वतः अनिवार्य रूप से भंग हो जाती है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "राष्ट्रपति यह घोषणा कर सकते हैं कि राज्य के विधानमंडल की शक्तियां संसद द्वारा या उसके प्राधिकार के अधीन प्रयोग की जाएंगी।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Statements 1 and 3 are correct powers under Article 356. Statement 2 is incorrect because the State Legislative Assembly is not automatically dissolved upon proclamation; the President may only suspend or dissolve it, and dissolution requires parliamentary approval of the proclamation first.",
+      "explanation_hi": "कथन 1 और 3 अनुच्छेद 356 के तहत सही शक्तियां हैं। कथन 2 गलत है क्योंकि घोषणा के तुरंत बाद राज्य विधानसभा स्वतः भंग नहीं होती; राष्ट्रपति इसे केवल निलंबित कर सकते हैं और संसद द्वारा अनुमोदन के बाद ही इसे भंग किया जा सकता है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "invariably dissolved automatically",
+        "all or any"
+      ],
+      "trap_keywords_hi": [
+        "स्वतः अनिवार्य रूप से भंग",
+        "सभी या किसी भी"
+      ],
+      "peer_accuracy": 28.7,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "1b1a1978-9d3b-514a-a052-1ef9a33bb1f9",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Supreme Court, Centre-State & Local Bodies",
+      "topic": "Administrative Relations between Union and States",
+      "concept_cluster": "Centre-State Relations",
+      "peripheral_angles": [
+        "Article 256",
+        "Article 257",
+        "All-India Services"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the administrative relations between the Union and the States under Part XI of the Constitution. How many of the above statements are correct?",
+      "question_text_hi": "संविधान के भाग XI के तहत संघ और राज्यों के बीच प्रशासनिक संबंधों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The executive power of every State shall be so exercised as to ensure compliance with the laws made by Parliament.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The executive power of the Union extends to the giving of directions to a State regarding the construction and maintenance of means of communication declared to be of national or military importance.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "State governments have the ultimate authority to dismiss members of All-India Services operating within their territory.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "प्रत्येक राज्य की कार्यकारी शक्ति का प्रयोग इस प्रकार किया जाएगा जिससे संसद द्वारा बनाए गए कानूनों का अनुपालन सुनिश्चित हो सके।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "संघ की कार्यकारी शक्ति का विस्तार किसी राज्य को राष्ट्रीय या सैन्य महत्व के रूप में घोषित संचार साधनों के निर्माण और रखरखाव के संबंध में निर्देश देने तक है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "राज्य सरकारों के पास अपने क्षेत्र में कार्यरत अखिल भारतीय सेवाओं के सदस्यों को बर्खास्त करने का अंतिम अधिकार है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct (Article 256). Statement 2 is correct (Article 257(2)). Statement 3 is incorrect because while All-India Services officers serve in states, only the President (Union Government) has the power to dismiss or remove them from service.",
+      "explanation_hi": "कथन 1 सही है (अनुच्छेद 256)। कथन 2 सही है (अनुच्छेद 257(2))। कथन 3 गलत है क्योंकि अखिल भारतीय सेवा के अधिकारियों को राज्यों में तैनात किया जाता है, लेकिन उन्हें सेवा से बर्खास्त करने का अधिकार केवल राष्ट्रपति (केंद्र सरकार) के पास है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "ultimate authority to dismiss",
+        "All-India Services"
+      ],
+      "trap_keywords_hi": [
+        "बर्खास्त करने का अंतिम अधिकार",
+        "अखिल भारतीय सेवाओं"
+      ],
+      "peer_accuracy": 51.6,
+      "created_at": "2026-12-20T12:21:39Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    }
+  ]
+}

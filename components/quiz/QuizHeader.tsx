@@ -60,8 +60,8 @@ export default function QuizHeader({
         {/* Left: Exit + Brand + Quiz Title */}
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <Link
-            href="/"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] transition hover:border-[#14532D]/45 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:border-[#34A876]/45 dark:hover:text-[#F3EFE6]"
+            href="/tests"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] transition hover:border-[#14532D]/45 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:border-[#34A876]/45 dark:hover:text-[#F3EFE6]"
             title="Exit to Test Hub"
             aria-label="Exit to Test Hub"
           >
@@ -146,7 +146,7 @@ export default function QuizHeader({
           <button
             type="button"
             onClick={onOpenMobilePalette}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1.5 text-xs font-medium text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6] dark:hover:border-[#34A876]/45 lg:hidden"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1.5 text-xs font-medium text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6] dark:hover:border-[#34A876]/45 hidden"
             aria-label="Open question palette"
           >
             <Grid2x2 className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />

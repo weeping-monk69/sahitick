@@ -60,6 +60,7 @@ export default function PracticeRevealPanel({
   const { lang } = useLanguage();
   const copy = uiCopy[lang].pages.quiz;
   const [signalOpen, setSignalOpen] = useState(false);
+  const [detailOpen, setDetailOpen] = useState(false);
 
   const isHi = lang === 'hi';
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
@@ -74,6 +75,10 @@ export default function PracticeRevealPanel({
       ? question.trap_keywords_hi
       : question.trap_keywords;
   const signals = getQuestionSignals(question);
+  const rawTags = (question as { signal_tags?: unknown }).signal_tags;
+  const hasSignalTags = Array.isArray(rawTags) && rawTags.length > 0;
+  const showSignals =
+    signals.length > 0 && !(paperType === 'CSAT' && !hasSignalTags);
 
   return (
     <div className="mt-6 space-y-4 rounded-2xl border border-[#DED5C3] bg-[#F6F1E7] p-4 shadow-[0_1px_2px_rgba(26,24,21,0.04)] dark:border-[#2E2A24] dark:bg-[#141311]/90 sm:p-5">
@@ -114,6 +119,27 @@ export default function PracticeRevealPanel({
         </div>
       </div>
 
+      {/* Collapsible Diagnostic & Explanation */}
+      <button
+        type="button"
+        onClick={() => setDetailOpen((prev) => !prev)}
+        aria-expanded={detailOpen}
+        className={`flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-4 text-left text-sm font-semibold text-[#1A1815] transition hover:bg-[#EDE6D6]/60 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6] dark:hover:bg-[#26231E] ${
+          isHi ? 'font-devanagari' : ''
+        }`}
+      >
+        <span>
+          {isHi ? 'विश्लेषण और समाधान देखें' : 'View Diagnostic & Explanation'}
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 transition-transform ${
+            detailOpen ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+
+      {detailOpen && (
+      <div className="space-y-4">
       {/* STATIC_AROUND_PYQ Parent PYQ Concept Linkage Badge */}
       {question.source_type === 'STATIC_AROUND_PYQ' && question.parent_pyq_id && (
         <div className="flex items-start gap-2.5 rounded-xl border border-[#14532D]/25 bg-[#14532D]/[0.06] px-3.5 py-3 text-xs text-[#14532D] dark:border-[#34A876]/30 dark:bg-[#34A876]/10 dark:text-[#6EE7B7]">
@@ -174,13 +200,14 @@ export default function PracticeRevealPanel({
           {copy.diagnosticExplanation}
         </div>
         <p
-          className={`text-sm leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
+          className={`whitespace-pre-line text-sm leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] sm:text-[15px] ${langFont}`}
         >
           {pickLang(lang, question.explanation, question.explanation_hi)}
         </p>
       </div>
 
       {/* Collapsible SahiTick 8-Signal Insight */}
+      {showSignals && (
       <div className="overflow-hidden rounded-xl border border-[#DED5C3] bg-[#FBF8F1] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
         <button
           type="button"
@@ -229,6 +256,9 @@ export default function PracticeRevealPanel({
           </div>
         )}
       </div>
+      )}
+      </div>
+      )}
     </div>
   );
 }

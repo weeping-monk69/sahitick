@@ -44,7 +44,7 @@ export default function OptionEliminator({
     paperType === 'CSAT' ? '+2.50 / -0.83' : '+2.00 / -0.66';
 
   return (
-    <div className="mt-6">
+    <div className="mt-7">
       {/* Section Header + 50-50 Mode Active Indicator */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
@@ -84,7 +84,7 @@ export default function OptionEliminator({
       </div>
 
       {/* Options List */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3">
         {options.map((opt, idx) => {
           const hiMatch = useHindi
             ? optionsHi!.find((o) => o.key === opt.key) ?? optionsHi![idx]
@@ -121,7 +121,7 @@ export default function OptionEliminator({
           return (
             <div
               key={opt.key}
-              className={`flex items-stretch justify-between gap-2 rounded-xl border p-2.5 transition-all sm:p-3 ${containerClass}`}
+              className={`flex min-h-[48px] items-stretch justify-between gap-2 rounded-xl border p-2.5 transition-all sm:p-3.5 ${containerClass}`}
             >
               {/* Selectable Option Body */}
               <button
@@ -129,16 +129,16 @@ export default function OptionEliminator({
                 disabled={isEliminated || isRevealed}
                 aria-pressed={isSelected}
                 onClick={() => onSelectOption(opt.key)}
-                className="flex flex-1 items-center gap-3 text-left disabled:cursor-not-allowed"
+                className="flex min-h-[48px] flex-1 items-center gap-3 text-left disabled:cursor-not-allowed"
               >
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold transition ${bubbleClass}`}
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold transition ${bubbleClass}`}
                 >
                   {opt.key}
                 </span>
 
                 <span
-                  className={`flex-1 text-sm leading-snug transition ${langFont} ${
+                  className={`flex-1 text-[15px] leading-relaxed transition sm:text-base ${langFont} ${
                     isEliminated
                       ? 'text-[#5C564C] line-through opacity-40 dark:text-[#A39B8E]'
                       : 'text-[#1A1815] dark:text-[#F3EFE6]'
@@ -165,7 +165,7 @@ export default function OptionEliminator({
                       ? `Un-strike option ${opt.key}`
                       : `Strike out option ${opt.key}`
                   }
-                  className={`inline-flex shrink-0 items-center gap-1 self-center rounded-lg border px-2 py-1.5 text-[11px] font-medium transition ${
+                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 self-center rounded-lg border px-3 py-1.5 text-[11px] font-medium transition ${
                     isEliminated
                       ? 'border-[#D4C9B4] bg-[#FBF8F1] text-[#1A1815] hover:border-[#1A1815]/40 dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#E5DFD3]'
                       : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#B91C1C]/40 hover:bg-[#B91C1C]/10 hover:text-[#B91C1C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:border-[#E06C65]/40 dark:hover:bg-[#E06C65]/15 dark:hover:text-[#E06C65]'

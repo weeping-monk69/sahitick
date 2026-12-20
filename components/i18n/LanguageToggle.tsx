@@ -15,7 +15,7 @@ export function LanguageToggle({
 }: LanguageToggleProps) {
   const { lang, setLang } = useLanguage();
 
-  const sizeClasses = compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1 text-xs';
+  const sizeClasses = compact ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-1.5 text-xs';
 
   return (
     <div

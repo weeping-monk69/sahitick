@@ -37,3 +37,9 @@ next-env.d.ts
 
 .env.local
 .env*.local
+
+raw_pyqs/
+
+scripts/__pycache__/
+
+content_bank/audit_report.txt

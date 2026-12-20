@@ -1,0 +1,1551 @@
+{
+  "quizzes": [
+    {
+      "id": "53715e19-a026-5847-a141-db7d89e7f387",
+      "title": "CSAT Qualifier Sprint #01 — RC & Number System",
+      "title_hi": "CSAT क्वालिफायर स्प्रिंट #01 — RC और नंबर सिस्टम",
+      "description": "Free 20-question rapid CSAT qualifier drill focused on high-yield RC inference and Number System calculations.",
+      "description_hi": "फ्री 20 सवालों का CSAT ड्रिल — सबसे ज़्यादा पूछे जाने वाले RC और Number System सवाल।",
+      "quiz_tier": "MINI_DRILL",
+      "paper_type": "CSAT",
+      "subject_filter": "CSAT",
+      "module_filter": null,
+      "duration_seconds": 1800,
+      "is_free_trial": true,
+      "question_ids": [
+        "417264eb-9b7a-5b1f-be16-c2fd6d310b55",
+        "ea9e8bd4-f101-559b-bdca-fb780a05c7ac",
+        "9ed2f26e-931c-58db-9799-8c89469932d6",
+        "3c1d83d5-1076-5609-9b53-7e1d08c02181",
+        "99420405-e612-5f4e-90f2-08905889a28b",
+        "2181c1fd-4dd3-5fb9-8aef-100a25072d31",
+        "1b7a5c52-be5f-5bc2-a05c-448ec97477f8",
+        "183d28c7-eb5b-556c-8abb-12706dda5b6f",
+        "1573df1c-fc7a-5435-bc8c-8c11a8f1c3fb",
+        "9dd5639f-52d3-5e50-99ee-1a007b8afb80",
+        "67fd857f-b49f-52f3-b5a1-fc615dcf87d5",
+        "80b37a88-00a0-5181-b0be-c6cc78530dde",
+        "a72f9cef-af50-50f3-8cb9-99f1a11e0cd3",
+        "f2207495-a81a-5193-b943-48587917eaee",
+        "8713e362-52a1-5cff-bd4e-42a80be3b9eb",
+        "082c8553-49c1-5d32-adc5-cf30da0df270",
+        "9f5436b1-9de6-5443-aef0-5f3f50810613",
+        "d84e00b6-01e3-5b40-9aff-2f5177eebef3",
+        "c49790fc-8551-5c85-8024-4dfa3b16222c",
+        "df106536-6ea5-556c-acc1-719e291ea4a0"
+      ],
+      "created_at": "2026-12-20T18:51:11Z",
+      "release_date": "2026-12-20T18:51:11Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "417264eb-9b7a-5b1f-be16-c2fd6d310b55",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Inference Formulation",
+      "peripheral_angles": [
+        "Distinguishing implication from speculation",
+        "Scope limitation"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nModern agricultural practices have drastically altered rural ecosystems. While synthetic fertilizers and chemical pesticides have undeniably boosted short-term crop yields to feed a growing global population, their intensive accumulation in soil and water bodies has triggered severe biodiversity loss. Furthermore, these chemical inputs frequently disrupt natural pest-predator cycles, creating an artificial dependency where the agro-ecosystem becomes inherently vulnerable to sudden pest outbreaks. Sustainable farming, therefore, requires a paradigm shift toward regenerative practices that harness natural ecological synergies rather than attempting to subdue nature through aggressive chemical intervention.\n\nWhich one of the following statements best reflects the most logical and rational inference that can be drawn from the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nआधुनिक कृषि पद्धतियों ने ग्रामीण पारिस्थितिकी तंत्र को भारी रूप से बदल दिया है। यद्यपि सिंथेटिक उर्वरकों और रासायनिक कीटनाशकों ने बढ़ती वैश्विक आबादी का पेट भरने के लिए अल्पकालिक फसल की पैदावार को निस्संदेह बढ़ाया है, लेकिन मिट्टी और जल निकायों में उनके गहन संचय ने गंभीर जैव विविधता के नुकसान को ट्रिगर किया है। इसके अलावा, ये रासायनिक इनपुट अक्सर प्राकृतिक कीट-शिकारी चक्रों को बाधित करते हैं, जिससे एक कृत्रिम निर्भरता पैदा होती है जहाँ कृषि-पारिस्थितिकी तंत्र अचानक कीट के प्रकोप के प्रति स्वाभाविक रूप से संवेदनशील हो जाता है। इसलिए, टिकाऊ कृषि के लिए आक्रामक रासायनिक हस्तक्षेप के माध्यम से प्रकृति को वश में करने का प्रयास करने के बजाय प्राकृतिक पारिस्थितिकी तालमेल का उपयोग करने वाली पुनर्योजी प्रथाओं की ओर एक प्रतिमान बदलाव की आवश्यकता है।\n\nनिम्नलिखित में से कौन सा कथन गद्यांश से निकाले जा सकने वाले सबसे तार्किक और तर्कसंगत अनुमान को सर्वोत्तम रूप से दर्शाता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Chemical agriculture must be completely banned worldwide immediately to prevent ecological collapse."
+        },
+        {
+          "key": "B",
+          "text": "Reliance on chemical inputs creates long-term ecological vulnerabilities that undermine sustainable crop production."
+        },
+        {
+          "key": "C",
+          "text": "Modern technology is inherently incompatible with any form of agricultural development."
+        },
+        {
+          "key": "D",
+          "text": "Biodiversity loss in rural areas is caused exclusively by synthetic fertilizers rather than pesticides."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "पारिस्थितिक पतन को रोकने के लिए रासायनिक कृषि पर तुरंत दुनिया भर में पूरी तरह से प्रतिबंध लगाया जाना चाहिए।"
+        },
+        {
+          "key": "B",
+          "text": "रासायनिक इनपुट पर निर्भरता दीर्घकालिक पारिस्थितिक कमियों को पैदा करती है जो टिकाऊ फसल उत्पादन को कम करती हैं।"
+        },
+        {
+          "key": "C",
+          "text": "आधुनिक तकनीक कृषि विकास के किसी भी रूप के साथ सहज रूप से असंगत है।"
+        },
+        {
+          "key": "D",
+          "text": "ग्रामीण क्षेत्रों में जैव विविधता का नुकसान कीटनाशकों के बजाय विशेष रूप से सिंथेटिक उर्वरकों के कारण होता है।"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "The passage discusses how short-term gains from chemicals lead to ecosystem vulnerability and pest outbreaks, pointing to the need for regenerative practices. Option B perfectly captures this core argument without extreme assertions. Option A uses 'completely banned worldwide immediately' (extreme scope trap). Option C is too broad. Option D misinterprets 'exclusively' as both fertilizers and pesticides are mentioned.",
+      "explanation_hi": "गद्यांश चर्चा करता है कि रसायनों से अल्पकालिक लाभ पारिस्थितिकी तंत्र की लाचारी और कीट के प्रकोप की ओर कैसे ले जाते हैं। विकल्प B इस मुख्य तर्क को बिना किसी अतिशयोक्ति के सही ढंग से दर्शाता है। विकल्प A में 'पूरी तरह से प्रतिबंधित' अत्यधिक दायरा (extreme scope trap) है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "completely banned",
+        "exclusively"
+      ],
+      "trap_keywords_hi": [
+        "पूरी तरह से प्रतिबंधित",
+        "विशेष रूप से"
+      ],
+      "peer_accuracy": 78.5,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "ea9e8bd4-f101-559b-bdca-fb780a05c7ac",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Assumption Identification",
+      "peripheral_angles": [
+        "Unstated premise detection",
+        "Logical necessity"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nRapid urbanization and the proliferation of private automobiles have resulted in severe traffic congestion and choking air pollution in major metropolitan cities. While expanding public transport infrastructure is essential, policymakers often overlook the psychological dimension of commuting behavior. Unless urban centers implement stringent economic deterrents against private car usage, such as congestion pricing and high parking tariffs, citizens will continue to prioritize personal convenience over collective environmental health. Therefore, managing urban mobility successfully demands a blend of infrastructure expansion and policy measures that actively penalize private vehicle dominance.\n\nWhich one of the following is the most logical and rational assumption that can be made from the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nतेजी से शहरीकरण और निजी ऑटोमोबाइल की भरमार के परिणामस्वरूप प्रमुख महानगरीय शहरों में गंभीर यातायात की भीड़ और दम घुटने वाला वायु प्रदूषण हुआ है। यद्यपि सार्वजनिक परिवहन बुनियादी ढांचे का विस्तार करना आवश्यक है, नीति निर्माता अक्सर आवागमन के व्यवहार के मनोवैज्ञानिक आयाम की उपेक्षा करते हैं। जब तक शहरी केंद्र निजी कार के उपयोग के खिलाफ कड़े आर्थिक निवारक लागू नहीं करते हैं, जैसे कि भीड़ मूल्य निर्धारण और उच्च पार्किंग शुल्क, नागरिक सामूहिक पर्यावरणीय स्वास्थ्य पर व्यक्तिगत सुविधा को प्राथमिकता देना जारी रखेंगे। इसलिए, शहरी गतिशीलता को सफलतापूर्वक प्रबंधित करने के लिए बुनियादी ढांचा विस्तार और नीतिगत उपायों के मिश्रण की आवश्यकता होती है जो निजी वाहन के प्रभुत्व को सक्रिय रूप से दंडित करते हैं।\n\nनिम्नलिखित में से कौन सा गद्यांश से निकाला जा सकने वाला सबसे तार्किक और तर्कसंगत पूर्वाधार (assumption) है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "People voluntarily choose public transport primarily out of environmental altruism without financial incentives."
+        },
+        {
+          "key": "B",
+          "text": "Infrastructure expansion alone is insufficient to alter commuting choices without economic disincentives for private cars."
+        },
+        {
+          "key": "C",
+          "text": "Private automobiles are the sole cause of urban environmental degradation and climate change."
+        },
+        {
+          "key": "D",
+          "text": "Congestion pricing completely eliminates traffic jams in all major metropolitan areas."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "लोग वित्तीय प्रोत्साहन के बिना मुख्य रूप से पर्यावरणीय परोपकार के बाहर स्वेच्छा से सार्वजनिक परिवहन चुनते हैं।"
+        },
+        {
+          "key": "B",
+          "text": "निजी कारों के लिए आर्थिक हतोत्साहन के बिना आने-जाने के विकल्पों को बदलने के लिए केवल बुनियादी ढांचा विस्तार अपर्याप्त है।"
+        },
+        {
+          "key": "C",
+          "text": "निजी ऑटोमोबाइल शहरी पर्यावरणीय गिरावट और जलवायु परिवर्तन का एकमात्र कारण हैं।"
+        },
+        {
+          "key": "D",
+          "text": "भीड़भाड़ मूल्य निर्धारण सभी प्रमुख महानगरीय क्षेत्रों में यातायात जाम को पूरी तरह से समाप्त कर देता है।"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "The passage asserts that infrastructure expansion is not enough and economic deterrents are needed so people do not prioritize convenience over collective health. Thus, option B is a necessary unstated assumption underlying the author's argument. Option A contradicts the text. Options C and D contain extreme words ('sole cause', 'completely eliminates').",
+      "explanation_hi": "गद्यांश का तर्क है कि केवल बुनियादी ढांचे का विस्तार पर्याप्त नहीं है और आर्थिक निवारक आवश्यक हैं। इसलिए विकल्प B इसका अंतर्निहित पूर्वाधार है। विकल्प C और D अतिशयोक्तिपूर्ण हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "sole cause",
+        "completely eliminates"
+      ],
+      "trap_keywords_hi": [
+        "एकमात्र कारण",
+        "पूरी तरह से समाप्त"
+      ],
+      "peer_accuracy": 45.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "9ed2f26e-931c-58db-9799-8c89469932d6",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Core Message / Central Idea",
+      "peripheral_angles": [
+        "Author's primary intent",
+        "Synthesis of arguments"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nIn the contemporary digital economy, data has become the most valuable asset, frequently characterized as the new oil. However, unlike physical commodities, personal data is generated continuously by individuals who often remain unaware of its commercial exploitation. While digital platforms offer seemingly free services, they extract, monetize, and trade user information without transparent consent mechanisms. This asymmetry of power between massive tech conglomerates and individual citizens raises profound ethical questions regarding privacy, autonomy, and democratic governance, necessitating robust regulatory frameworks to protect digital rights.\n\nWhich one of the following statements best reflects the central idea of the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nसमकालीन डिजिटल अर्थव्यवस्था में, डेटा सबसे मूल्यवान संपत्ति बन गया है, जिसे अक्सर नए तेल के रूप में चित्रित किया जाता है। हालांकि, भौतिक वस्तुओं के विपरीत, व्यक्तिगत डेटा लगातार उन व्यक्तियों द्वारा उत्पन्न किया जाता है जो अक्सर इसके व्यावसायिक शोषण से अनभिज्ञ रहते हैं। हालांकि डिजिटल प्लेटफॉर्म प्रतीत होने वाली मुफ्त सेवाएं प्रदान करते हैं, वे पारदर्शी सहमति तंत्र के बिना उपयोगकर्ता की जानकारी निकालते हैं, उसका मुद्रीकरण करते हैं और व्यापार करते हैं। विशाल तकनीकी conglomerates और व्यक्तिगत नागरिकों के बीच शक्ति की यह असमानता गोपनीयता, स्वायत्तता और लोकतांत्रिक शासन के संबंध में गंभीर नैतिक प्रश्न खड़े करती है, जिससे डिजिटल अधिकारों की रक्षा के लिए मजबूत नियामक ढाँचों की आवश्यकता होती है।\n\nनिम्नलिखित में से कौन सा कथन गद्यांश के केंद्रीय विचार को सर्वोत्तम रूप से दर्शाता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Digital platforms should be banned from offering free services to consumers."
+        },
+        {
+          "key": "B",
+          "text": "The commercialization of personal data without transparent consent creates power asymmetries that demand strict regulatory oversight."
+        },
+        {
+          "key": "C",
+          "text": "Data is fundamentally less valuable than traditional physical commodities like oil."
+        },
+        {
+          "key": "D",
+          "text": "Individual citizens have complete control over how tech companies utilize their personal information."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "डिजिटल प्लेटफॉर्म को उपभोक्ताओं को मुफ्त सेवाएं देने से प्रतिबंधित किया जाना चाहिए।"
+        },
+        {
+          "key": "B",
+          "text": "पारदर्शी सहमति के बिना व्यक्तिगत डेटा का व्यावसायीकरण शक्ति विषमता पैदा करता है जिसकी सख्त नियामक निगरानी की मांग है।"
+        },
+        {
+          "key": "C",
+          "text": "डेटा पारंपरिक भौतिक वस्तुओं जैसे तेल की तुलना में मौलिक रूप से कम मूल्यवान है।"
+        },
+        {
+          "key": "D",
+          "text": "व्यक्तिगत नागरिकों का इस बात पर पूरा नियंत्रण होता है कि तकनीकी कंपनियां उनकी व्यक्तिगत जानकारी का उपयोग कैसे करती हैं।"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Option B encapsulates the passage's dual focus on unauthorized personal data monetization and the resultant need for robust regulatory frameworks. Option A is extreme ('banned'). Option C contradicts the passage ('valuable asset... new oil'). Option D directly contradicts the text ('remain unaware', 'asymmetry of power').",
+      "explanation_hi": "विकल्प B गद्यांश के मुख्य बिंदु को समेटता है कि कैसे डेटा का अनधिकृत मुद्रीकरण और शक्ति विषमता मजबूत नियमों की मांग करती है। अन्य विकल्प या तो अत्यधिक हैं या पाठ के विपरीत हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "banned",
+        "complete control"
+      ],
+      "trap_keywords_hi": [
+        "प्रतिबंधित",
+        "पूरा नियंत्रण"
+      ],
+      "peer_accuracy": 82.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "3c1d83d5-1076-5609-9b53-7e1d08c02181",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Critical Inference & Evaluation",
+      "peripheral_angles": [
+        "Nuance interpretation",
+        "Cause-effect relationship"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nEducation systems across developing nations have historically prioritized rote memorization over critical thinking and creative problem-solving. While this legacy model successfully produced a standardized workforce suited for industrial-era clerical tasks, it is woefully inadequate for the dynamic demands of the twenty-first-century knowledge economy. Employers now seek adaptability, emotional intelligence, and technological literacy—qualities that traditional examination formats fail to measure. Unless educational curricula undergo a fundamental structural overhaul, youth unemployment will persist alongside a severe shortage of skilled human capital.\n\nWhich one of the following is the most logical corollary that can be drawn from the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nविकासशील देशों में शिक्षा प्रणालियों ने ऐतिहासिक रूप से महत्वपूर्ण सोच और रचनात्मक समस्या-समाधान पर रटने को प्राथमिकता दी है। यद्यपि इस पारंपरिक मॉडल ने औद्योगिक-युग के लिपिकीय कार्यों के लिए उपयुक्त एक मानकीकृत कार्यबल सफलताපૂર્વক तैयार किया, यह इक्कीसवीं सदी की ज्ञान अर्थव्यवस्था की गतिशील मांगों के लिए पूरी तरह से अपर्याप्त है। नियोक्ता अब अनुकूलनशीलता, भावनात्मक बुद्धिमत्ता और तकनीकी साक्षरता की तलाश करते हैं—ऐसी खूबियां जिन्हें पारंपरिक परीक्षा प्रारूप मापने में विफल रहते हैं। जब तक शैक्षिक पाठ्यक्रम में बुनियादी संरचनात्मक ओवरहाल नहीं होता है, तब तक कुशल मानव पूंजी की गंभीर कमी के साथ-साथ युवाओं की बेरोजगारी बनी रहेगी।\n\nनिम्नलिखित में से कौन सा गद्यांश से निकाला जा सकने वाला सबसे तार्किक परिणाम (corollary) है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Rote learning is completely useless and should be eradicated from every level of schooling immediately."
+        },
+        {
+          "key": "B",
+          "text": "Reforming educational frameworks to foster critical thinking is vital to bridge the employability and skills gap."
+        },
+        {
+          "key": "C",
+          "text": "Industrial-era jobs required higher emotional intelligence than modern knowledge-economy jobs."
+        },
+        {
+          "key": "D",
+          "text": "Unemployment in developing nations is caused exclusively by a lack of infrastructure."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "रटने की विद्या पूरी तरह से बेकार है और इसे स्कूली शिक्षा के हर स्तर से तुरंत समाप्त कर दिया जाना चाहिए।"
+        },
+        {
+          "key": "B",
+          "text": "महत्वपूर्ण सोच को बढ़ावा देने के लिए शैक्षणिक ढाँचों में सुधार करना रोजगार और कौशल अंतर को पाटने के लिए महत्वपूर्ण है।"
+        },
+        {
+          "key": "C",
+          "text": "औद्योगिक युग की नौकरियों के लिए आधुनिक ज्ञान-अर्थव्यवस्था की नौकरियों की तुलना में उच्च भावनात्मक बुद्धिमत्ता की आवश्यकता थी।"
+        },
+        {
+          "key": "D",
+          "text": "विकासशील राष्ट्रों में बेरोजगारी विशेष रूप से बुनियादी ढाँचे की कमी के कारण होती है।"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Option B logically follows from the passage's premise that rote learning fails modern demands and that structural curriculum overhaul is necessary to avoid unemployment and skills shortage. Option A uses absolute language ('completely useless', 'eradicated... immediately'). Option C reverses the text's claim. Option D attributes unemployment 'exclusively' to infrastructure, which contradicts the text.",
+      "explanation_hi": "विकल्प B सीधे तौर पर गद्यांश के इस निष्कर्ष से मेल खाता है कि पाठ्यक्रम में सुधार रोजगार अंतर को पाटने के लिए महत्वपूर्ण है। विकल्प A और D में अत्यधिक शब्दों का प्रयोग किया गया है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "completely useless",
+        "exclusively"
+      ],
+      "trap_keywords_hi": [
+        "पूरी तरह से बेकार",
+        "विशेष रूप से"
+      ],
+      "peer_accuracy": 31.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "99420405-e612-5f4e-90f2-08905889a28b",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Assumption Identification",
+      "peripheral_angles": [
+        "Implicit conditions",
+        "Logical necessity"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nWater scarcity is no longer confined to arid regions; it has transformed into a systemic global crisis driven by climate change, inefficient irrigation, and unregulated industrial extraction. Many municipal authorities attempt to resolve urban water shortages by drilling deeper into subterranean aquifers. However, this is a dangerously unsustainable Band-Aid solution. Without aggressive watershed management, artificial groundwater recharge, and stringent water-use efficiency norms, subterranean reserves will be permanently depleted, leading to irreversible ecological and humanitarian catastrophes.\n\nWhich one of the following is the most critical assumption underlying the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nजल की कमी अब केवल शुष्क क्षेत्रों तक सीमित नहीं है; यह जलवायु परिवर्तन, अकुशल सिंचाई और अनियमित औद्योगिक निष्कर्षण से प्रेरित एक प्रणालीगत वैश्विक संकट में बदल गई है। कई नगरपालिका प्राधिकरण उपसतह जलवाही स्तर में गहरे ड्रिलिंग करके शहरी पानी की कमी को हल करने का प्रयास करते हैं। हालांकि, यह एक खतरनाक रूप से अस्थाई अल्पकालिक उपाय है। आक्रामक वाटरशेड प्रबंधन, कृत्रिम भूजल पुनर्भरण, और कड़े जल-उपयोग दक्षता मानदंडों के बिना, उपसतह भंडार स्थायी रूप से समाप्त हो जाएंगे, जिससे अपरिवर्तनीय पारिस्थितिक और मानवीय आपदाएं होंगी।\n\nनिम्नलिखित में से कौन सा गद्यांश के अंतर्निहित सबसे महत्वपूर्ण पूर्वाधार (assumption) है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Drilling deeper into aquifers accelerates the permanent depletion of groundwater reserves."
+        },
+        {
+          "key": "B",
+          "text": "Climate change is the sole factor responsible for declining global water tables."
+        },
+        {
+          "key": "C",
+          "text": "Municipal authorities intentionally ignore water conservation to promote industrial growth."
+        },
+        {
+          "key": "D",
+          "text": "Artificial groundwater recharge can completely eliminate all future droughts worldwide."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "जलवाही स्तर में गहरी ड्रिलिंग भूजल भंडारों की स्थायी समाप्ति को तेज करती है।"
+        },
+        {
+          "key": "B",
+          "text": "जलवायु परिवर्तन वैश्विक जल स्तर में गिरावट के लिए जिम्मेदार एकमात्र कारक है।"
+        },
+        {
+          "key": "C",
+          "text": "नगरपालिका प्राधिकरण औद्योगिक विकास को बढ़ावा देने के लिए जानबूझकर जल संरक्षण की उपेक्षा करते हैं।"
+        },
+        {
+          "key": "D",
+          "text": "कृत्रिम भूजल पुनर्भरण दुनिया भर में भविष्य के सभी सूखे को पूरी तरह से समाप्त कर सकता है।"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "The passage argues that drilling deeper is an unsustainable Band-Aid solution and warns of permanent depletion unless proper management is undertaken. This relies on the assumption that drilling deeper depletes reserves rather than replenishing them. Options B, C, and D contain unsupported extreme claims ('sole factor', 'intentionally ignore', 'completely eliminate').",
+      "explanation_hi": "गद्यांश यह तर्क देता है कि गहरी ड्रिलिंग एक अस्थाई उपाय है। इसके पीछे का अंतर्निहित पूर्वाधार विकल्प A है। अन्य विकल्पों में अत्यधिक और निराधार दावे हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "sole factor",
+        "completely eliminate"
+      ],
+      "trap_keywords_hi": [
+        "एकमात्र कारक",
+        "पूरी तरह से समाप्त"
+      ],
+      "peer_accuracy": 54.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "2181c1fd-4dd3-5fb9-8aef-100a25072d31",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Inference Formulation",
+      "peripheral_angles": [
+        "Implicit message extraction",
+        "Logical deduction"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nEconomic globalization has undeniably lifted millions out of extreme poverty and facilitated unprecedented technological exchange across borders. Yet, the distribution of these benefits has been profoundly unequal. Within many nations, the gap between the ultra-wealthy and the working class has widened sharply, breeding social resentment and political populism. Furthermore, multinational corporations frequently exploit regulatory loopholes in developing countries, externalizing environmental costs while hoarding profits in tax havens. Consequently, the prevailing model of globalization faces a legitimacy crisis that can only be resolved through equitable wealth redistribution and cooperative international regulation.\n\nWhich one of the following statements best reflects the most logical and rational inference that can be drawn from the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nआर्थिक वैश्वीकरण ने निस्संदेह लाखों लोगों को अत्यधिक गरीबी से बाहर निकाला है और सीमाओं के पार अभूतपूर्व तकनीकी आदान-प्रदान की सुविधा प्रदान की है। फिर भी, इन लाभों का वितरण बेहद असमान रहा है। कई देशों के भीतर, अति-धनवान और श्रमिक वर्ग के बीच की खाई तेजी से चौड़ी हुई है, जिससे सामाजिक नाराजगी और राजनीतिक लोकोपयोगिता (populism) पैदा हुई है। इसके अलावा, बहुराष्ट्रीय निगम अक्सर विकासशील देशों में विनियामक कमियों का फायदा उठाते हैं, कर हेवन में मुनाफे को जमा करते हुए पर्यावरणीय लागतों को बाहरी करते हैं। परिणामस्वरूप, वैश्वीकरण के प्रचलित मॉडल को एक वैधता संकट का सामना करना पड़ रहा है जिसे केवल न्यायसंगत धन पुनर्वितरण और सहकारी अंतरराष्ट्रीय विनियमन के माध्यम से हल किया जा सकता है।\n\nनिम्नलिखित में से कौन सा कथन गद्यांश से निकाले जा सकने वाले सबसे तार्किक और तर्कसंगत अनुमान को सर्वोत्तम रूप से दर्शाता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Economic globalization has failed entirely and should be replaced by complete national autarky."
+        },
+        {
+          "key": "B",
+          "text": "The benefits of globalization have been unevenly shared, causing socioeconomic inequalities and a crisis of legitimacy."
+        },
+        {
+          "key": "C",
+          "text": "Developing countries never derived any economic advantage whatsoever from international trade."
+        },
+        {
+          "key": "D",
+          "text": "Multinational corporations are the sole beneficiaries of technological exchange across borders."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "आर्थिक वैश्वीकरण पूरी तरह से विफल रहा है और इसे पूर्ण राष्ट्रीय आत्मनिर्भरता (autarky) द्वारा प्रतिस्थापित किया जाना चाहिए।"
+        },
+        {
+          "key": "B",
+          "text": "वैश्वीकरण के लाभों को असमान रूप से साझा किया गया है, जिससे सामाजिक-आर्थिक असमानताएं और वैधता का संकट पैदा हुआ है।"
+        },
+        {
+          "key": "C",
+          "text": "विकासशील देशों ने अंतरराष्ट्रीय व्यापार से कभी कोई आर्थिक लाभ प्राप्त नहीं किया है।"
+        },
+        {
+          "key": "D",
+          "text": "बहुराष्ट्रीय निगम सीमाओं के पार तकनीकी आदान-प्रदान के एकमात्र लाभार्थी हैं।"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Option B accurately reflects the balanced inference from the passage: globalization brought benefits, but unequal distribution and exploitation caused a legitimacy crisis. Option A uses extreme words ('failed entirely', 'complete national autarky'). Option C uses absolute negation ('never derived any... whatsoever'). Option D uses 'sole beneficiaries'.",
+      "explanation_hi": "विकल्प B गद्यांश के उस संतुलित निष्कर्ष को दर्शाता है कि वैश्वीकरण के लाभ तो मिले हैं, लेकिन उनके असमान वितरण ने संकट पैदा किया है। अन्य विकल्पों में अत्यधिक (extreme) भाषा का उपयोग किया गया है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "failed entirely",
+        "never derived any",
+        "sole beneficiaries"
+      ],
+      "trap_keywords_hi": [
+        "पूरी तरह से विफल",
+        "कभी कोई... नहीं",
+        "एकमात्र लाभार्थी"
+      ],
+      "peer_accuracy": 76.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "1b7a5c52-be5f-5bc2-a05c-448ec97477f8",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Assumption Identification",
+      "peripheral_angles": [
+        "Hidden premises",
+        "Logical necessity"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nArtificial Intelligence (AI) algorithms are increasingly deployed in criminal justice systems to predict recidivism and assist judges in sentencing decisions. Proponents argue that machine learning models eliminate human bias and enhance judicial efficiency. However, because these algorithms are trained on historical crime data that often reflect systemic socioeconomic prejudices, they frequently replicate and even amplify historical discrimination. Consequently, algorithmic fairness cannot be achieved simply by writing clean code; it requires rigorous socio-legal auditing and continuous monitoring of underlying dataset biases.\n\nWhich one of the following is the most logical and rational assumption that can be made from the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nआर्टिफिशियल इंटेलिजेंस (AI) एल्गोरिदम का उपयोग आपराधिक न्याय प्रणालियों में पुनरावृत्ति (recidivism) की भविष्यवाणी करने और sentencing के निर्णयों में न्यायाधीशों की सहायता के लिए तेजी से किया जा रहा है। समर्थकों का तर्क है कि मशीन लर्निंग मॉडल मानवीय पूर्वाग्रह को समाप्त करते हैं और न्यायिक दक्षता बढ़ाते हैं। हालांकि, चूंकि इन एल्गोरिदम को ऐतिहासिक अपराध डेटा पर प्रशिक्षित किया जाता है जो अक्सर प्रणालीगत सामाजिक-आर्थिक पूर्वाग्रहों को दर्शाते हैं, वे अक्सर ऐतिहासिक भेदभाव को दोहराते हैं और यहां तक कि बढ़ाते हैं। नतीजतन, एल्गोरिथम निष्पक्षता केवल साफ कोड लिखकर हासिल नहीं की जा सकती है; इसके लिए कठोर सामाजिक-कानूनी ऑडिट और अंतर्निहित डेटासेट पूर्वाग्रहों की निरंतर निगरानी की आवश्यकता होती है।\n\nनिम्नलिखित में से कौन सा गद्यांश से निकाला जा सकने वाला सबसे तार्किक और तर्कसंगत पूर्वाधार (assumption) है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Historical crime data inherently contains societal prejudices that can influence algorithmic outputs."
+        },
+        {
+          "key": "B",
+          "text": "Artificial intelligence models are completely incapable of processing legal documents accurately."
+        },
+        {
+          "key": "C",
+          "text": "Judges rely exclusively on machine learning predictions without exercising any personal discretion."
+        },
+        {
+          "key": "D",
+          "text": "Socio-legal auditing permanently eliminates all forms of bias from criminal justice systems."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "ऐतिहासिक अपराध डेटा में स्वाभाविक रूप से सामाजिक पूर्वाग्रह शामिल होते हैं जो एल्गोरिथम आउटपुट को प्रभावित कर सकते हैं।"
+        },
+        {
+          "key": "B",
+          "text": "आर्टिफिशियल इंटेलिजेंस मॉडल कानूनी दस्तावेजों को सटीक रूप से संसाधित करने में पूरी तरह से असमर्थ हैं।"
+        },
+        {
+          "key": "C",
+          "text": "न्यायाधीश बिना किसी व्यक्तिगत विवेक का प्रयोग किए विशेष रूप से मशीन लर्निंग भविष्यवाणियों पर भरोसा करते हैं।"
+        },
+        {
+          "key": "D",
+          "text": "सामाजिक-कानूनी ऑडिट आपराधिक न्याय प्रणालियों से सभी प्रकार के पूर्वाग्रह को स्थायी रूप से समाप्त कर देता है।"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "The passage's core warning rests on the premise that algorithms are trained on historical data reflecting systemic prejudices, which makes them replicate discrimination. Option A captures this unstated necessary premise. Options B, C, and D contain exaggerated and false claims ('completely incapable', 'exclusively', 'permanently eliminates').",
+      "explanation_hi": "गद्यांश की चेतावनी इस आधार पर है कि ऐतिहासिक डेटा में पूर्वाग्रह होते हैं। विकल्प A इस अंतर्निहित पूर्वाधार को स्पष्ट करता है। अन्य विकल्प अतिशयोक्तिपूर्ण हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "completely incapable",
+        "exclusively",
+        "permanently eliminates"
+      ],
+      "trap_keywords_hi": [
+        "पूरी तरह से असमर्थ",
+        "विशेष रूप से",
+        "स्थायी रूप से समाप्त"
+      ],
+      "peer_accuracy": 48.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "183d28c7-eb5b-556c-8abb-12706dda5b6f",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Central Idea / Core Message",
+      "peripheral_angles": [
+        "Synthesis of text",
+        "Author's intent"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nIn the race to dominate artificial intelligence, tech companies are training colossal neural networks on vast swathes of unfiltered internet text. While these language models exhibit remarkable fluency, they operate as black boxes, generating outputs whose underlying reasoning remains opaque even to their creators. This lack of interpretability poses severe risks when AI systems are deployed in high-stakes domains such as medical diagnosis, financial trading, and autonomous weapon systems. Ensuring human oversight and demanding algorithmic transparency are therefore paramount before society entrusts critical decision-making authority to machine intelligence.\n\nWhich one of the following statements best reflects the central idea of the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nआर्टिफिशियल इंटेलिजेंस पर हावी होने की दौड़ में, तकनीकी कंपनियां बिना फ़िल्टर किए गए इंटरनेट टेक्स्ट के विशाल हिस्सों पर विशाल तंत्रिका नेटवर्क को प्रशिक्षित कर रही हैं। हालांकि ये भाषा मॉडल उल्लेखनीय प्रवाह प्रदर्शित करते हैं, वे ब्लैक बॉक्स के रूप में काम करते हैं, ऐसे आउटपुट उत्पन्न करते हैं जिनकी अंतर्निहित तर्क उनके रचनाकारों के लिए भी अपारदर्शी रहती है। व्याख्यात्मकता की यह कमी गंभीर जोखिम पैदा करती है जब एआई सिस्टम को चिकित्सा निदान, वित्तीय व्यापार और स्वायत्त हथियार प्रणालियों जैसे उच्च-दांव वाले डोमेन में तैनात किया जाता है। मानव निरीक्षण सुनिश्चित करना और एल्गोरिथम पारदर्शिता की मांग करना इसलिए सर्वोपरि है इससे पहले कि समाज मशीन बुद्धिमत्ता को महत्वपूर्ण निर्णय लेने का अधिकार सौंपे।\n\nनिम्नलिखित में से कौन सा कथन गद्यांश के केंद्रीय विचार को सर्वोत्तम रूप से दर्शाता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Artificial intelligence models should be prohibited from processing unfiltered internet data entirely."
+        },
+        {
+          "key": "B",
+          "text": "The opacity and lack of interpretability in advanced AI necessitate strict transparency and human oversight in high-stakes applications."
+        },
+        {
+          "key": "C",
+          "text": "Machine intelligence is fundamentally superior to human judgment in all medical and financial domains."
+        },
+        {
+          "key": "D",
+          "text": "Language models are incapable of generating fluent text without human intervention."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "आर्टिफिशियल इंटेलिजेंस मॉडल को पूरी तरह से अनफ़िल्टर्ड इंटरनेट डेटा को संसाधित करने से प्रतिबंधित किया जाना चाहिए।"
+        },
+        {
+          "key": "B",
+          "text": "उन्नत एआई में अस्पष्टता और व्याख्यात्मकता की कमी उच्च-दांव वाले अनुप्रयोगों में सख्त पारदर्शिता और मानव निरीक्षण की आवश्यकता होती है।"
+        },
+        {
+          "key": "C",
+          "text": "मशीन बुद्धिमत्ता सभी चिकित्सा और वित्तीय डोमेन में मानवीय निर्णय से मौलिक रूप से बेहतर है।"
+        },
+        {
+          "key": "D",
+          "text": "भाषा मॉडल मानव हस्तक्षेप के बिना धाराप्रवाह पाठ उत्पन्न करने में असमर्थ हैं।"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Option B accurately encapsulates the author's message that opaque AI models pose risks in critical domains, requiring transparency and human oversight. Option A uses extreme prohibition ('prohibited... entirely'). Option C contradicts the passage. Option D contradicts the text which notes they 'exhibit remarkable fluency'.",
+      "explanation_hi": "विकल्प B गद्यांश के मुख्य संदेश को समेटता है कि अपारदर्शी एआई मॉडल के जोखिमों के कारण पारदर्शिता और मानव निरीक्षण आवश्यक है। अन्य विकल्प पाठ के विपरीत या अत्यधिक हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "prohibited... entirely",
+        "fundamentally superior"
+      ],
+      "trap_keywords_hi": [
+        "पूरी तरह से प्रतिबंधित",
+        "मौलिक रूप से बेहतर"
+      ],
+      "peer_accuracy": 80.5,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "1573df1c-fc7a-5435-bc8c-8c11a8f1c3fb",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Critical Inference & Evaluation",
+      "peripheral_angles": [
+        "Logical deduction",
+        "Nuance assessment"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nTraditional knowledge systems, nurtured over generations by indigenous communities, hold profound insights into sustainable resource management and biodiversity conservation. However, modern scientific establishments have frequently dismissed these practices as unscientific folklore, prioritizing western empirical paradigms. This epistemological arrogance not only alienates local communities but also deprives humanity of invaluable ecological strategies honed through centuries of empirical observation. Integrating indigenous wisdom with modern science is no longer a matter of cultural courtesy; it is an ecological necessity for planetary survival.\n\nWhich one of the following is the most logical and rational inference that can be drawn from the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nस्वदेशी समुदायों द्वारा पीढ़ियों से पोषित पारंपरिक ज्ञान प्रणालियाँ, टिकाऊ संसाधन प्रबंधन और जैव विविधता संरक्षण में गहरी अंतर्दृष्टि रखती हैं। हालांकि, आधुनिक वैज्ञानिक प्रतिष्ठानों ने अक्सर पश्चिमी अनुभवजन्य प्रतिमानों को प्राथमिकता देते हुए इन प्रथाओं को अवैज्ञानिक लोककथाओं के रूप में खारिज कर दिया है। यह ज्ञानमीमांसा का अहंकार (epistemological arrogance) न केवल स्थानीय समुदायों को अलग-थलग करता है बल्कि मानवता को सदियों के अनुभवजन्य अवलोकन के माध्यम से तराशी गई अमूल्य पारिस्थितिक रणनीतियों से भी वंचित करता है। आधुनिक विज्ञान के साथ स्वदेशी ज्ञान को एकीकृत करना अब सांस्कृतिक शिष्टाचार का मामला नहीं है; यह ग्रहीय अस्तित्व के लिए एक पारिस्थितिक आवश्यकता है।\n\nनिम्नलिखित में से कौन सा गद्यांश से निकाले जा सकने वाले सबसे तार्किक और तर्कसंगत अनुमान को सर्वोत्तम रूप से दर्शाता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Modern science is entirely devoid of any value and should be abandoned in favor of indigenous folklore."
+        },
+        {
+          "key": "B",
+          "text": "Ignoring indigenous knowledge systems hinders effective ecological conservation and ignores valuable empirical wisdom."
+        },
+        {
+          "key": "C",
+          "text": "Indigenous communities possess a monopoly on all scientific discoveries related to medicine."
+        },
+        {
+          "key": "D",
+          "text": "Western empirical paradigms have successfully solved every environmental crisis on Earth."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "आधुनिक विज्ञान पूरी तरह से किसी भी मूल्य से रहित है और इसे स्वदेशी लोककथाओं के पक्ष में छोड़ दिया जाना चाहिए।"
+        },
+        {
+          "key": "B",
+          "text": "स्वदेशी ज्ञान प्रणालियों की उपेक्षा करना प्रभावी पारिस्थितिक संरक्षण में बाधा डालता है और मूल्यवान अनुभवजन्य ज्ञान की उपेक्षा करता है।"
+        },
+        {
+          "key": "C",
+          "text": "स्वदेशी समुदायों के पास चिकित्सा से संबंधित सभी वैज्ञानिक खोजों पर एकाधिकार है।"
+        },
+        {
+          "key": "D",
+          "text": "पश्चिमी अनुभवजन्य प्रतिमानों ने पृथ्वी पर हर पर्यावरण संकट को सफलतापूर्वक हल कर लिया है।"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Option B captures the balanced inference that dismissing indigenous knowledge hurts conservation efforts and deprives humanity of valuable empirical wisdom. Option A uses extreme dismissal ('entirely devoid', 'abandoned'). Option C uses absolute terms ('monopoly'). Option D uses extreme generalization ('successfully solved every environmental crisis').",
+      "explanation_hi": "विकल्प B संतुलित निष्कर्ष प्रस्तुत करता है कि स्वदेशी ज्ञान की उपेक्षा संरक्षण प्रयासों को बाधित करती है। अन्य विकल्पों में अत्यधिक (extreme) भाषा का प्रयोग हुआ है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "entirely devoid",
+        "monopoly",
+        "every environmental crisis"
+      ],
+      "trap_keywords_hi": [
+        "पूरी तरह से... रहित",
+        "एकाधिकार",
+        "हर पर्यावरण संकट"
+      ],
+      "peer_accuracy": 62.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "9dd5639f-52d3-5e50-99ee-1a007b8afb80",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Reading Comprehension — Assumptions & Inference",
+      "topic": "Reading Comprehension",
+      "concept_cluster": "Assumption Identification",
+      "peripheral_angles": [
+        "Unstated premises",
+        "Logical necessity"
+      ],
+      "csat_category": "READING_COMP",
+      "question_text": "Read the following passage and answer the item that follows:\n\nPassage:\nCryptocurrencies and decentralized finance platforms have introduced revolutionary possibilities for cross-border transactions, bypassing traditional banking intermediaries. Yet, because these digital assets operate largely outside regulatory oversight, they have concurrently become preferred vehicles for illicit activities such as money laundering, ransomware extortion, and terrorist financing. While absolute financial surveillance would stifle the innovation inherent in blockchain technology, complete regulatory laissez-faire invites financial chaos. Establishing balanced regulatory guardrails is therefore essential to curb criminal exploitation without choking technological progress.\n\nWhich one of the following is the most critical assumption underlying the passage?",
+      "question_text_hi": "निम्नलिखित गद्यांश को पढ़िए और उसके नीचे दिए गए प्रश्न का उत्तर दीजिए:\n\nगद्यांश:\nक्रिप्टोक्यूरेंसी और विकेंद्रीकृत वित्त प्लेटफार्मों ने पारंपरिक बैंकिंग मध्यस्थों को दरकिनार करते हुए सीमा पार लेनदेन के लिए क्रांतिकारी संभावनाएं पेश की हैं। फिर भी, क्योंकि ये डिजिटल संपत्ति काफी हद तक नियामक निगरानी के बाहर काम करती हैं, वे समवर्ती रूप से मनी लॉन्ड्रिंग, ransomware जबरन वसूली और आतंकवादी वित्त जैसे अवैध गतिविधियों के लिए पसंदीदा वाहन बन गए हैं। हालांकि पूर्ण वित्तीय निगरानी ब्लॉकचेन तकनीक में निहित नवाचार को दबा देगी, पूर्ण नियामक अहस्तक्षेप (laissez-faire) वित्तीय अराजकता को आमंत्रित करता है। इसलिए आपराधिक शोषण पर अंकुश लगाने के लिए संतुलित नियामक सुरक्षा गार्ड स्थापित करना आवश्यक है बिना तकनीकी प्रगति को रोके।\n\nनिम्नलिखित में से कौन सा गद्यांश के अंतर्निहित सबसे महत्वपूर्ण पूर्वाधार (assumption) है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "Unregulated decentralized finance systems facilitate illicit financial transactions due to a lack of oversight."
+        },
+        {
+          "key": "B",
+          "text": "Blockchain technology is exclusively designed to promote illegal money laundering worldwide."
+        },
+        {
+          "key": "C",
+          "text": "Absolute financial surveillance completely eradicates all forms of technological innovation."
+        },
+        {
+          "key": "D",
+          "text": "Traditional banking intermediaries are entirely free from any form of financial corruption."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "अविनियमित विकेंद्रीकृत वित्त प्रणालियाँ निगरानी की कमी के कारण अवैध वित्तीय लेनदेन की सुविधा प्रदान करती हैं।"
+        },
+        {
+          "key": "B",
+          "text": "ब्लॉकचेन तकनीक विशेष रूप से दुनिया भर में अवैध मनी लॉन्ड्रिंग को बढ़ावा देने के लिए डिज़ाइन की गई है।"
+        },
+        {
+          "key": "C",
+          "text": "पूर्ण वित्तीय निगरानी सभी प्रकार के तकनीकी नवाचार को पूरी तरह से मिटा देती है।"
+        },
+        {
+          "key": "D",
+          "text": "पारंपरिक बैंकिंग मध्यस्थ वित्तीय भ्रष्टाचार के किसी भी रूप से पूरी तरह से मुक्त हैं।"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "The passage argues that because digital assets operate outside regulatory oversight, they become vehicles for illicit activities. This relies directly on the assumption that lack of oversight facilitates such illegal transactions. Options B, C, and D contain extreme claims ('exclusively designed', 'completely eradicates', 'entirely free').",
+      "explanation_hi": "गद्यांश का तर्क है कि नियामक निगरानी की कमी के कारण डिजिटल संपत्तियां अवैध गतिविधियों का साधन बन जाती हैं। विकल्प A इस अंतर्निहित पूर्वाधार को स्पष्ट करता है। अन्य विकल्प अतिशयोक्तिपूर्ण हैं।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "exclusively designed",
+        "completely eradicates",
+        "entirely free"
+      ],
+      "trap_keywords_hi": [
+        "विशेष रूप से... डिज़ाइन की गई",
+        "पूरी तरह से मिटा देती है",
+        "पूरी तरह से मुक्त"
+      ],
+      "peer_accuracy": 34.5,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "67fd857f-b49f-52f3-b5a1-fc615dcf87d5",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Divisibility and Remainders",
+      "peripheral_angles": [
+        "Euler's Totient Theorem",
+        "Cyclicity of remainders"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "What is the remainder when $7^{99}$ is divided by $25$?",
+      "question_text_hi": "जब $7^{99}$ को $25$ से विभाजित किया जाता है, तो शेषफल क्या होता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "14"
+        },
+        {
+          "key": "C",
+          "text": "18"
+        },
+        {
+          "key": "D",
+          "text": "24"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "14"
+        },
+        {
+          "key": "C",
+          "text": "18"
+        },
+        {
+          "key": "D",
+          "text": "24"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "We need to find the remainder of $7^{99} \\pmod{25}$. Note that $7^2 = 49 \\equiv -1 \\pmod{25}$. Therefore, $7^{98} = (7^2)^{49} \\equiv (-1)^{49} \\equiv -1 \\pmod{25}$. Thus, $7^{99} = 7 \\times 7^{98} \\equiv 7 \\times (-1) \\equiv -7 \\equiv 18 \\pmod{25}$. The remainder is 18.",
+      "explanation_hi": "हमें $7^{99} \\pmod{25}$ का शेषफल ज्ञात करना है। ध्यान दीजिए कि $7^2 = 49 \\equiv -1 \\pmod{25}$। इसलिए, $7^{98} = (7^2)^{49} \\equiv (-1)^{49} \\equiv -1 \\pmod{25}$। अतः, $7^{99} = 7 \\times 7^{98} \\equiv 7 \\times (-1) \\equiv -7 \\equiv 18 \\pmod{25}$। शेषफल 18 है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "remainder",
+        "modular arithmetic"
+      ],
+      "trap_keywords_hi": [
+        "शेषफल",
+        "मॉड्यूलर अंकगणित"
+      ],
+      "peer_accuracy": 45.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "80b37a88-00a0-5181-b0be-c6cc78530dde",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Trailing Zeros",
+      "peripheral_angles": [
+        "Legendre's Formula",
+        "Prime factorization of factorials"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "Find the number of trailing zeros in the product $100!$",
+      "question_text_hi": "गुणनफल $100!$ में अंत में शून्यों की संख्या ज्ञात कीजिए।",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "20"
+        },
+        {
+          "key": "B",
+          "text": "24"
+        },
+        {
+          "key": "C",
+          "text": "25"
+        },
+        {
+          "key": "D",
+          "text": "28"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "20"
+        },
+        {
+          "key": "B",
+          "text": "24"
+        },
+        {
+          "key": "C",
+          "text": "25"
+        },
+        {
+          "key": "D",
+          "text": "28"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "The number of trailing zeros in $n!$ is determined by the exponent of 5 in its prime factorization, given by Legendre's formula: $\\lfloor 100/5 \\rfloor + \\lfloor 100/25 \\rfloor = 20 + 4 = 24$.",
+      "explanation_hi": "$n!$ में अंत में शून्यों की संख्या इसके अजेय गुणनखंड में 5 के घातांक द्वारा निर्धारित होती है, जिसे लेजेंड्रे के सूत्र द्वारा दिया जाता है: $\\lfloor 100/5 \\rfloor + \\lfloor 100/25 \\rfloor = 20 + 4 = 24$।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "trailing zeros",
+        "factorial"
+      ],
+      "trap_keywords_hi": [
+        "अंत में शून्य",
+        "गुणनपho"
+      ],
+      "peer_accuracy": 78.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "a72f9cef-af50-50f3-8cb9-99f1a11e0cd3",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "HCF and LCM",
+      "peripheral_angles": [
+        "Product of two numbers = HCF * LCM",
+        "Word problems on bells/intervals"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "The HCF and LCM of two numbers are 12 and 240 respectively. If one of the numbers is 60, what is the other number?",
+      "question_text_hi": "दो संख्याओं का म.स.प. (HCF) और ल.स.प. (LCM) क्रमशः 12 और 240 हैं। यदि उनमें से एक संख्या 60 है, तो दूसरी संख्या क्या है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "36"
+        },
+        {
+          "key": "B",
+          "text": "48"
+        },
+        {
+          "key": "C",
+          "text": "60"
+        },
+        {
+          "key": "D",
+          "text": "72"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "36"
+        },
+        {
+          "key": "B",
+          "text": "48"
+        },
+        {
+          "key": "C",
+          "text": "60"
+        },
+        {
+          "key": "D",
+          "text": "72"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Using the relation: Product of two numbers = HCF × LCM. Let the other number be $x$. $60 \\times x = 12 \\times 240 \\implies x = \\frac{12 \\times 240}{60} = 48$.",
+      "explanation_hi": "संबंध का उपयोग करते हुए: दो संख्याओं का गुणनफल = म.स.प. × ल.स.प.। मान लीजिए दूसरी संख्या $x$ है। $60 \\times x = 12 \\times 240 \\implies x = \\frac{12 \\times 240}{60} = 48$।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "HCF",
+        "LCM"
+      ],
+      "trap_keywords_hi": [
+        "महत्तम समापवर्तक",
+        "लघुत्तम समापवर्त्य"
+      ],
+      "peer_accuracy": 82.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "f2207495-a81a-5193-b943-48587917eaee",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Number of Factors",
+      "peripheral_angles": [
+        "Sum of factors",
+        "Product of factors"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "Find the total number of divisors (factors) of 720, excluding 1 and the number itself.",
+      "question_text_hi": "720 के कुल भाजकों (गुणनखंडों) की संख्या ज्ञात कीजिए, जिसमें 1 और संख्या स्वयं शामिल नहीं हैं।",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "28"
+        },
+        {
+          "key": "B",
+          "text": "30"
+        },
+        {
+          "key": "C",
+          "text": "26"
+        },
+        {
+          "key": "D",
+          "text": "24"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "28"
+        },
+        {
+          "key": "B",
+          "text": "30"
+        },
+        {
+          "key": "C",
+          "text": "26"
+        },
+        {
+          "key": "D",
+          "text": "24"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Prime factorization of $720 = 72 \\times 10 = 2^4 \\times 3^2 \\times 5^1$. Total number of divisors = $(4+1)(2+1)(1+1) = 5 \\times 3 \\times 2 = 30$. Excluding 1 and 720 itself, the number of divisors is $30 - 2 = 28$. Thus, Option A is correct.",
+      "explanation_hi": "$720$ का अभाज्य गुणनखंड $72 \\times 10 = 2^4 \\times 3^2 \\times 5^1$ है। भाजकों की कुल संख्या = $(4+1)(2+1)(1+1) = 5 \\times 3 \\times 2 = 30$ है। 1 और 720 को छोड़कर, भाजकों की संख्या $30 - 2 = 28$ होगी। अत:, विकल्प A सही है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "excluding 1 and the number itself",
+        "divisors"
+      ],
+      "trap_keywords_hi": [
+        "1 और स्वयं संख्या को छोड़कर",
+        "भाजक"
+      ],
+      "peer_accuracy": 42.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "8713e362-52a1-5cff-bd4e-42a80be3b9eb",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Unit Digit",
+      "peripheral_angles": [
+        "Cyclicity of powers",
+        "Modular arithmetic"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "What is the unit digit of the expression $(246)^{37} + (137)^{58} + (319)^{12}$?",
+      "question_text_hi": "व्यंजक $(246)^{37} + (137)^{58} + (319)^{12}$ का इकाई अंक क्या है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "7"
+        },
+        {
+          "key": "D",
+          "text": "9"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "7"
+        },
+        {
+          "key": "D",
+          "text": "9"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "We need to find the unit digit of $(246)^{37} + (137)^{58} + (312)^{13}$. 1) For $246^{37}$, base is 6, so unit digit is 6. 2) For $137^{58}$, exponent 58 divided by 4 leaves remainder 2; $7^2 = 49$, so unit digit is 9. 3) For $312^{13}$, exponent 13 divided by 4 leaves remainder 1; $2^1 = 2$, so unit digit is 2. Sum of unit digits = $6 + 9 + 2 = 17$. The unit digit of the sum is 7.",
+      "explanation_hi": "हमें व्यंजक $(246)^{37} + (137)^{58} + (312)^{13}$ का इकाई अंक ज्ञात करना है। 1) $246^{37}$ के लिए, आधार 6 है, अतः इकाई का अंक 6 होगा। 2) $137^{58}$ के लिए, घातांक 58 को 4 से विभाजित करने पर शेषफल 2 बचता है; $7^2 = 49$, अतः इकाई का अंक 9 होगा। 3) $312^{13}$ के लिए, घातांक 13 को 4 से विभाजित करने पर शेषफल 1 बचता है; $2^1 = 2$, अतः इकाई का अंक 2 होगा। इकाई अंकों का योग = $6 + 9 + 2 = 17$, जिसका इकाई अंक 7 है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "unit digit",
+        "cyclicity"
+      ],
+      "trap_keywords_hi": [
+        "इकाई अंक",
+        "चक्रीयता"
+      ],
+      "peer_accuracy": 70.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "082c8553-49c1-5d32-adc5-cf30da0df270",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Fractions and Decimals",
+      "peripheral_angles": [
+        "Recurring decimals to fractions",
+        "Simplification"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "What is the fraction equivalent of the recurring decimal $0.3424242...$ (i.e., $0.3\\overline{42}$)?",
+      "question_text_hi": "आवर्ती दशमलव $0.3424242...$ (अर्थात $0.3\\overline{42}$) का भिन्न रूप क्या है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "113/330"
+        },
+        {
+          "key": "B",
+          "text": "17/50"
+        },
+        {
+          "key": "C",
+          "text": "342/999"
+        },
+        {
+          "key": "D",
+          "text": "57/165"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "113/330"
+        },
+        {
+          "key": "B",
+          "text": "17/50"
+        },
+        {
+          "key": "C",
+          "text": "342/999"
+        },
+        {
+          "key": "D",
+          "text": "57/165"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Let $x = 0.3424242...$. Then $1000x = 342.424242...$ and $10x = 3.424242...$. Subtracting the two: $990x = 342 - 3 = 339 \\implies x = \\frac{339}{990}$. Dividing numerator and denominator by 3: $x = \\frac{113}{330}$.",
+      "explanation_hi": "मान लीजिए $x = 0.3424242...$ है। तब $1000x = 342.424242...$ और $10x = 3.424242...$। दोनों को घटाने पर: $990x = 342 - 3 = 339 \\implies x = \\frac{339}{990}$। अंश और हर को 3 से भाग देने पर: $x = \\frac{113}{330}$।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "recurring decimal",
+        "fraction equivalent"
+      ],
+      "trap_keywords_hi": [
+        "आवर्ती दशमलव",
+        "भिन्न रूप"
+      ],
+      "peer_accuracy": 50.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "9f5436b1-9de6-5443-aef0-5f3f50810613",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Data Sufficiency - Number Properties",
+      "peripheral_angles": [
+        "Divisibility rules",
+        "Prime numbers"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "Is the integer $n$ divisible by 12?",
+      "question_text_hi": "क्या पूर्णांक $n$ संख्या 12 से विभाज्य है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "The statement-I alone is sufficient to answer the question."
+        },
+        {
+          "key": "B",
+          "text": "The statement-II alone is sufficient to answer the question."
+        },
+        {
+          "key": "C",
+          "text": "Both statement-I and statement-II together are necessary to answer the question."
+        },
+        {
+          "key": "D",
+          "text": "Both statement-I and statement-II together are not sufficient to answer the question."
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "अकेले कथन-I प्रश्न का उत्तर देने के लिए पर्याप्त है।"
+        },
+        {
+          "key": "B",
+          "text": "अकेले कथन-II प्रश्न का उत्तर देने के लिए पर्याप्त है।"
+        },
+        {
+          "key": "C",
+          "text": "प्रश्न का उत्तर देने के लिए कथन-I और कथन-II दोनों एक साथ आवश्यक हैं।"
+        },
+        {
+          "key": "D",
+          "text": "कथन-I और कथन-II दोनों एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त नहीं हैं।"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Statement I tells us that $n$ is divisible by 4. Statement II tells us that $n$ is divisible by 6. Taking both together, since $\\text{LCM}(4, 6) = 12$, any integer divisible by both 4 and 6 must be divisible by 12. Therefore, both statements together are sufficient to answer the question.",
+      "explanation_hi": "कथन I बताता है कि $n$, 4 से विभाज्य है। कथन II बताता है कि $n$, 6 से विभाज्य है। दोनों को एक साथ लेने पर, चूंकि $\\text{LCM}(4, 6) = 12$ है, इसलिए 4 और 6 दोनों से विभाज्य कोई भी पूर्णांक 12 से भी विभाज्य होगा। अतः दोनों कथन मिलकर प्रश्न का उत्तर देने के लिए पर्याप्त हैं।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "divisible",
+        "LCM vs HCF"
+      ],
+      "trap_keywords_hi": [
+        "विभाज्य",
+        "ल.स.प. और म.स.प."
+      ],
+      "peer_accuracy": 28.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "d84e00b6-01e3-5b40-9aff-2f5177eebef3",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Remainder Theorem",
+      "peripheral_angles": [
+        "Chinese Remainder Theorem",
+        "Successive division"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "A number when divided by 5 leaves a remainder of 3, and when divided by 7 leaves a remainder of 4. What is the remainder when the same number is divided by 35?",
+      "question_text_hi": "एक संख्या को जब 5 से विभाजित किया जाता है तो शेषफल 3 बचता है, और जब उसे 7 से विभाजित किया जाता है तो शेषफल 4 बचता है। उसी संख्या को 35 से विभाजित करने पर शेषफल क्या होगा?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "12"
+        },
+        {
+          "key": "B",
+          "text": "18"
+        },
+        {
+          "key": "C",
+          "text": "24"
+        },
+        {
+          "key": "D",
+          "text": "32"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "12"
+        },
+        {
+          "key": "B",
+          "text": "18"
+        },
+        {
+          "key": "C",
+          "text": "24"
+        },
+        {
+          "key": "D",
+          "text": "32"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Let the number be $N$. $N = 5x + 3$ and $N = 7y + 4$. Testing values: $N = 3, 8, 13, 18, 23, 28, 33, 38...$ For $N = 18$: $18 \\div 5$ gives remainder 3 ($18 = 5(3)+3$), and $18 \\div 7$ gives remainder 4 ($18 = 7(2)+4$). Thus $N = 18$ satisfies both conditions. When 18 is divided by 35, the remainder is 18.",
+      "explanation_hi": "मान लीजिए संख्या $N$ है। $N = 5x + 3$ और $N = 7y + 4$। मान रखकर जाँच करने पर: $N = 18$ पर, $18 \\div 5$ शेषफल 3 देता है और $18 \\div 7$ शेषफल 4 देता है। अतः 18 दोनों शर्तों को संतुष्ट करता है। जब 18 को 35 से विभाजित किया जाता है, तो शेषफल 18 होता है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "successive remainders",
+        "simultaneous linear congruences"
+      ],
+      "trap_keywords_hi": [
+        "क्रमिक शेषफल",
+        "समकालिक रैखिक सर्वांगसमता"
+      ],
+      "peer_accuracy": 55.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "c49790fc-8551-5c85-8024-4dfa3b16222c",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Progressions / Series",
+      "peripheral_angles": [
+        "Sum of arithmetic progression",
+        "Number of terms"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "What is the sum of all two-digit natural numbers that leave a remainder of 1 when divided by 4?",
+      "question_text_hi": "उन सभी दो-अकीय प्राकृतिक संख्याओं का योग क्या है जो 4 से विभाजित होने पर 1 शेषफल छोड़ती हैं?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "1210"
+        },
+        {
+          "key": "B",
+          "text": "1225"
+        },
+        {
+          "key": "C",
+          "text": "2376"
+        },
+        {
+          "key": "D",
+          "text": "2420"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "1210"
+        },
+        {
+          "key": "B",
+          "text": "1225"
+        },
+        {
+          "key": "C",
+          "text": "2376"
+        },
+        {
+          "key": "D",
+          "text": "2420"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Two-digit numbers leaving a remainder of 1 when divided by 4 are of the form $4k + 1$. Smallest two-digit number of this form is 13 ($4(3)+1$) and largest is 97 ($4(24)+1$). The terms form an AP: $13, 17, 21, \\dots, 97$. Number of terms $n = \\frac{97 - 13}{4} + 1 = \\frac{84}{4} + 1 = 21 + 1 = 22$. Sum $= \\frac{n}{2}(a + l) = \\frac{22}{2}(13 + 97) = 11 \\times 110 = 1210$.",
+      "explanation_hi": "4 से विभाजित होने पर 1 शेषफल देने वाली दो-अकीय संख्याएँ $4k + 1$ के रूप की हैं। सबसे छोटी संख्या 13 है और सबसे बड़ी 97 है। पदों की संख्या $n = \\frac{97 - 13}{4} + 1 = 22$ है। योग $= \\frac{22}{2}(13 + 97) = 11 \\times 110 = 1210$ है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "two-digit natural numbers",
+        "remainder"
+      ],
+      "trap_keywords_hi": [
+        "दो-अकीय प्राकृतिक संख्याएँ",
+        "शेषफल"
+      ],
+      "peer_accuracy": 22.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    },
+    {
+      "id": "df106536-6ea5-556c-acc1-719e291ea4a0",
+      "paper_type": "CSAT",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "CSAT",
+      "module_name": "Number System, Ratios & Basic Numeracy",
+      "topic": "Number System",
+      "concept_cluster": "Ratios and Proportions",
+      "peripheral_angles": [
+        "Componendo and Dividendo",
+        "Direct/Inverse variation"
+      ],
+      "csat_category": "QUANT",
+      "question_text": "If $x : y = 3 : 4$, what is the value of the expression $\\frac{5x + 2y}{3x + 5y}$?",
+      "question_text_hi": "यदि $x : y = 3 : 4$ है, तो व्यंजक $\\frac{5x + 2y}{3x + 5y}$ का मान क्या है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "23/29"
+        },
+        {
+          "key": "B",
+          "text": "15/28"
+        },
+        {
+          "key": "C",
+          "text": "7/11"
+        },
+        {
+          "key": "D",
+          "text": "19/27"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "23/29"
+        },
+        {
+          "key": "B",
+          "text": "15/28"
+        },
+        {
+          "key": "C",
+          "text": "7/11"
+        },
+        {
+          "key": "D",
+          "text": "19/27"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Substitute $x = 3k$ and $y = 4k$ into the expression: $\\frac{5(3k) + 2(4k)}{3(3k) + 5(4k)} = \\frac{15k + 8k}{9k + 20k} = \\frac{23k}{29k} = \\frac{23}{29}$.",
+      "explanation_hi": "व्यंजक में $x = 3k$ और $y = 4k$ रखने पर: $\\frac{5(3k) + 2(4k)}{3(3k) + 5(4k)} = \\frac{15k + 8k}{9k + 20k} = \\frac{23k}{29k} = \\frac{23}{29}$ प्राप्त होता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "ratio",
+        "proportion"
+      ],
+      "trap_keywords_hi": [
+        "अनुपात",
+        "समानुपात"
+      ],
+      "peer_accuracy": 80.0,
+      "created_at": "2026-12-20T18:51:11Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": []
+    }
+  ]
+}

@@ -1,0 +1,2155 @@
+{
+  "quizzes": [
+    {
+      "id": "792e18e4-5235-5dfb-9406-4c9da99eee3d",
+      "title": "Weekly CA Backward-Linkage Drill — December 2026",
+      "title_hi": "वीकली CA बैकवर्ड-लिंकेज ड्रिल — दिसंबर 2026",
+      "description": "20-question current affairs drill linking recent 2026 policy, environment, and global events to static UPSC concepts.",
+      "description_hi": "20 सवालों का करंट अफेयर्स ड्रिल — हालिया 2026 की खबरों को स्टैटिक UPSC कॉन्सेप्ट्स से जोड़कर।",
+      "quiz_tier": "WEEKLY_CA",
+      "paper_type": "GS_1",
+      "subject_filter": null,
+      "module_filter": null,
+      "duration_seconds": 1500,
+      "is_free_trial": true,
+      "question_ids": [
+        "e706c420-6b57-5a57-897e-13ea37cb02b5",
+        "65fa0af7-1032-59ea-b91c-279d740c9a31",
+        "1405a827-cc2c-542c-a7c7-b89315933d02",
+        "756bc215-53a6-5a9f-9b96-c346c9f36f45",
+        "f229789c-fd2f-505a-a14c-a77cb87d4049",
+        "6a02dcbe-be1f-565b-9192-51758235d21c",
+        "43a3d4a9-0f6e-54a3-b691-9138a7dacaca",
+        "46a5e78d-c5ae-5696-b058-4900b7a1ddad",
+        "2e27a32a-42d6-5594-bbdc-c57445f1c2c4",
+        "2facc49c-b9b8-57b1-8499-d8905fa5a4a7",
+        "4d1cf59c-3832-5759-ac53-4e89381b2f31",
+        "37a66717-542a-5c2b-a2d0-bede161713e3",
+        "59792cb1-2a4b-590f-a9a7-65e4ce1b71ab",
+        "eb8d51f8-b798-564b-96ee-00709e232416",
+        "30e16a6d-2905-573d-8ddf-735fe3b1e577",
+        "b61c60ed-25b8-5640-b840-d1eee2e6654f",
+        "16421df2-0845-55f8-83d3-425d423496d5",
+        "74370043-8280-5f26-9ffa-037c8a7019d5",
+        "c0fd563f-5b15-50c1-8ce4-7097cf7646b9",
+        "447f3357-2ecf-5350-a00b-8a1fcf4c6bb8"
+      ],
+      "created_at": "2026-12-20T12:22:50Z",
+      "release_date": "2026-12-20T12:22:50Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "e706c420-6b57-5a57-897e-13ea37cb02b5",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Monetary Policy Committee and Inflation Targeting",
+      "concept_cluster": "RBI and Monetary Policy Framework",
+      "peripheral_angles": [
+        "Headline Inflation",
+        "CPI-Combined",
+        "Monetary Policy Transmission"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Monetary Policy Committee (MPC) in India. How many of the above statements are correct?",
+      "question_text_hi": "भारत में मौद्रिक नीति समिति (MPC) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It is a statutory body established under the provisions of the Reserve Bank of India Act, 1934.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The committee consists of a total of six members, where the Governor of RBI has a casting vote in case of a tie.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The primary mandate of the MPC is to maintain price stability while keeping the economic growth objective completely subordinate.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह भारतीय रिजर्व बैंक अधिनियम, 1934 के प्रावधानों के तहत स्थापित एक सांविधिक निकाय है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इस समिति में कुल छह सदस्य होते हैं, जहाँ टाई की स्थिति में RBI गवर्नर के पास निर्णायक मत होता है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "MPC का प्राथमिक अधिदेश आर्थिक विकास के उद्देश्य को पूरी तरह से गौण रखते हुए मूल्य स्थिरता बनाए रखना है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct as MPC was constituted under Section 45ZB of the RBI Act. Statement 2 is correct; it has 6 members and the Governor has a casting vote. Statement 3 is incorrect because the statute mandates price stability 'keeping in mind the objective of growth', meaning growth is not completely subordinate.",
+      "explanation_hi": "कथन 1 सही है क्योंकि MPC का गठन RBI अधिनियम की धारा 45ZB के तहत किया गया था। कथन 2 सही है; इसमें 6 सदस्य होते हैं और गवर्नर के पास निर्णायक मत होता है। कथन 3 गलत है क्योंकि कानून में मूल्य स्थिरता बनाए रखने के साथ-साथ 'विकास के उद्देश्य को ध्यान में रखने' का भी प्रावधान है, यानी विकास पूरी तरह से गौण नहीं है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "completely subordinate",
+        "statutory body"
+      ],
+      "trap_keywords_hi": [
+        "पूरी तरह से गौण",
+        "सांविधिक निकाय"
+      ],
+      "peer_accuracy": 52.4,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "65fa0af7-1032-59ea-b91c-279d740c9a31",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Central Bank Digital Currency (CBDC)",
+      "concept_cluster": "Digital Rupee and Payment Systems",
+      "peripheral_angles": [
+        "Wholesale and Retail CBDC",
+        "Blockchain Technology",
+        "Fiat Currency"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Central Bank Digital Currency (CBDC) or Digital Rupee in India, consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "भारत में सेंट्रल बैंक डिजिटल करेंसी (CBDC) या डिजिटल रुपया के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It is a sovereign currency issued by the Reserve Bank of India in alignment with the central bank's fiat money.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "CBDC yields interest similar to commercial bank deposits to encourage large-scale public savings.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह केंद्रीय बैंक की फिएट मनी के अनुरूप भारतीय रिजर्व बैंक द्वारा जारी की जाने वाली एक संप्रभु मुद्रा है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "बड़े पैमाने पर सार्वजनिक बचत को प्रोत्साहित करने के लिए CBDC पर वाणिज्यिक बैंक जमा के समान ब्याज मिलता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct as Digital Rupee is a sovereign fiat currency issued by the RBI. Statement 2 is incorrect because CBDC is generally designed as non-interest bearing to prevent massive capital flight from commercial banks into the risk-free central bank vault.",
+      "explanation_hi": "कथन 1 सही है क्योंकि डिजिटल रुपया RBI द्वारा जारी की जाने वाली एक संप्रभु फिएट मुद्रा है। कथन 2 गलत है क्योंकि CBDC को आमतौर पर गैर-ब्याज वाली मुद्रा के रूप में डिजाइन किया जाता है ताकि वाणिज्यिक बैंकों से जोखिम-मुक्त केंद्रीय बैंक तिजोरी में बड़े पैमाने पर पूंजी पलायन को रोका जा सके।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "yields interest",
+        "sovereign currency"
+      ],
+      "trap_keywords_hi": [
+        "ब्याज मिलता है",
+        "संप्रभु मुद्रा"
+      ],
+      "peer_accuracy": 78.1,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "1405a827-cc2c-542c-a7c7-b89315933d02",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Current Account Deficit and Capital Account",
+      "concept_cluster": "Balance of Payments",
+      "peripheral_angles": [
+        "Invisible Trade",
+        "External Commercial Borrowings",
+        "Foreign Portfolio Investment"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following components are strictly included in the 'Current Account' of India's Balance of Payments? Select the correct answer using the code given below.",
+      "question_text_hi": "निम्नलिखित में से कौन से घटक भारत के भुगतान संतुलन के 'चालू खाते' में कड़ाई से शामिल किए जाते हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Trade in goods (merchandise export and import)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Trade in services (invisibles like software, travel)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "External Commercial Borrowings (ECBs)",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Unilateral transfers (remittances and gifts)",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "वस्तुओं का व्यापार (व्यापारिक निर्यात और आयात)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "सेवाओं का व्यापार (सॉफ्टवेयर, यात्रा जैसी अदृश्य मदें)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बाहरी वाणिज्यिक उधार (ECB)",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "एकतरफा हस्तांतरण (प्रेषण और उपहार)",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1, 2 and 4 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "2, 3 and 4 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 and 4"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1, 2 और 4"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2, 3 और 4"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 और 4"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Goods, services, and unilateral transfers form the core of the Current Account. External Commercial Borrowings (ECBs) alter the assets and liabilities of residents and thus belong strictly to the Capital Account.",
+      "explanation_hi": "वस्तुएं, सेवाएं और एकतरफा हस्तांतरण चालू खाते का मूल आधार बनाते हैं। बाहरी वाणिज्यिक उधार (ECBs) निवासियों की परिसंपत्तियों और देनदारियों को बदलते हैं और इसलिए कड़ाई से पूंजी खाते से संबंधित हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "External Commercial Borrowings",
+        "Capital Account"
+      ],
+      "trap_keywords_hi": [
+        "बाहरी वाणिज्यिक उधार",
+        "पूंजी खाता"
+      ],
+      "peer_accuracy": 74.5,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "OPTION_PAIR_STRUCTURE"
+      ]
+    },
+    {
+      "id": "756bc215-53a6-5a9f-9b96-c346c9f36f45",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Prompt Corrective Action (PCA) Framework",
+      "concept_cluster": "Banking Regulation and NPA Management",
+      "peripheral_angles": [
+        "Capital to Risk-Weighted Assets Ratio",
+        "Net NPA",
+        "RBI Supervisory Powers"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Prompt Corrective Action (PCA) framework for banks. How many of the above statements are correct?",
+      "question_text_hi": "बैंकों के लिए त्वरित सुधारात्मक कार्रवाई (PCA) फ्रेमवर्क के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It is applied by the RBI to interventionist monitoring of banks when they breach certain thresholds of capital, asset quality, and profitability.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Non-Banking Financial Companies (NBFCs) are strictly exempt from the purview of the PCA framework.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Restrictions under PCA include a ban on branch expansion, dividend distribution, and curtailment of high-risk lending.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह RBI द्वारा बैंकों पर हस्तक्षेपकारी निगरानी के लिए तब लागू किया जाता है जब वे पूंजी, परिसंपत्ति गुणवत्ता और लाभप्रदता के कुछ निश्चित मानदंडों का उल्लंघन करते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "गैर-बैंकिंग वित्तीय कंपनियों (NBFC) को PCA फ्रेमवर्क के दायरे से पूरी तरह छूट दी गई है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "PCA के तहत प्रतिबंधों में शाखा विस्तार पर प्रतिबंध, लाभांश वितरण और उच्च जोखिम वाले ऋण पर रोक शामिल है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 and 3 are correct as PCA monitors CRAR, Net NPAs, and imposes operational/expansion restrictions. Statement 2 is incorrect because the RBI extended the PCA framework to cover certain categories of NBFCs as well.",
+      "explanation_hi": "कथन 1 और 3 सही हैं क्योंकि PCA CRAR, शुद्ध NPA की निगरानी करता है और परिचालन/विस्तार प्रतिबंध लगाता है। कथन 2 गलत है क्योंकि RBI ने NBFCs की कुछ श्रेणियों को भी PCA फ्रेमवर्क के दायरे में शामिल कर लिया है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "strictly exempt",
+        "Non-Banking Financial Companies"
+      ],
+      "trap_keywords_hi": [
+        "पूरी तरह छूट",
+        "गैर-बैंकिंग वित्तीय कंपनियां"
+      ],
+      "peer_accuracy": 45.2,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "f229789c-fd2f-505a-a14c-a77cb87d4049",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Insolvency and Bankruptcy Code (IBC)",
+      "concept_cluster": "Corporate Distress and Financial Resolution",
+      "peripheral_angles": [
+        "National Company Law Tribunal",
+        "Financial Creditors",
+        "Operational Creditors"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Insolvency and Bankruptcy Code (IBC), consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "दिवाला और शोधन अक्षमता संहिता (IBC) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The National Company Law Tribunal (NCLT) is the adjudicating authority for corporate persons under the Code.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "During the Corporate Insolvency Resolution Process (CIRP), the management of the company is handed over to the Committee of Creditors (CoC) directly.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "राष्ट्रीय कंपनी कानून न्यायाधिकरण (NCLT) इस संहिता के तहत कॉर्पोरेट व्यक्तियों के लिए न्यायनिर्णयन प्राधिकरण है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "कॉर्पोरेट दिवाला समाधान प्रक्रिया (CIRP) के दौरान, कंपनी का प्रबंधन सीधे लेनदारों की समिति (CoC) को सौंप दिया जाता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct; NCLT handles corporates while DRT handles individuals/partnership firms. Statement 2 is incorrect because management is run by an Insolvency Professional (Resolution Professional), not directly by the CoC.",
+      "explanation_hi": "कथन 1 सही है; NCLT कॉर्पोरेट मामलों को संभालता है जबकि DRT व्यक्तियों/साझेदारी फर्मों को संभालता है। कथन 2 गलत है क्योंकि प्रबंधन एक दिवाला पेशेवर (रेजोल्यूशन प्रोफेशनल) द्वारा चलाया जाता है, न कि सीधे CoC द्वारा।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "handed over to the Committee of Creditors directly",
+        "Resolution Professional"
+      ],
+      "trap_keywords_hi": [
+        "सीधे लेनदारों की समिति को सौंप दिया जाता है",
+        "रेजोल्यूशन प्रोफेशनल"
+      ],
+      "peer_accuracy": 51.0,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "6a02dcbe-be1f-565b-9192-51758235d21c",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Wholesale Price Index vs Consumer Price Index",
+      "concept_cluster": "Inflation Measurement in India",
+      "peripheral_angles": [
+        "Office of Economic Adviser",
+        "National Statistical Office",
+        "Core Inflation"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the WPI and CPI in India. How many of the above statements are correct?",
+      "question_text_hi": "भारत में WPI और CPI के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Wholesale Price Index (WPI) is published monthly by the Office of the Economic Adviser in the Ministry of Commerce and Industry.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Unlike CPI, WPI includes the prices of services consumed by households to capture generalized price trends.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "RBI currently utilizes CPI-Combined as its sole benchmark for anchoring monetary policy inflation targets.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "थोक मूल्य सूचकांक (WPI) वाणिज्य और उद्योग मंत्रालय के अंतर्गत आर्थिक सलाहकार के कार्यालय द्वारा मासिक रूप से प्रकाशित किया जाता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "CPI के विपरीत, WPI में सामान्यीकृत मूल्य प्रवृत्तियों को पकड़ने के लिए परिवारों द्वारा उपभोग की जाने वाली सेवाओं की कीमतें शामिल होती हैं।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "RBI वर्तमान में मौद्रिक नीति मुद्रास्फीति लक्ष्यों को तय करने के लिए अपने एकमात्र मानदंड के रूप में CPI-संयुक्त का उपयोग करता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statements 1 and 3 are correct. Statement 2 is incorrect because WPI does *not* include services (it tracks goods only), whereas CPI includes both goods and services.",
+      "explanation_hi": "कथन 1 और 3 सही हैं। कथन 2 गलत है क्योंकि WPI में सेवाएं शामिल *नहीं* हैं (यह केवल वस्तुओं को ट्रैक करता है), जबकि CPI में वस्तुएं और सेवाएं दोनों शामिल हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "Unlike CPI, WPI includes",
+        "services"
+      ],
+      "trap_keywords_hi": [
+        "CPI के विपरीत, WPI में शामिल",
+        "सेवाओं"
+      ],
+      "peer_accuracy": 72.8,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "43a3d4a9-0f6e-54a3-b691-9138a7dacaca",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "External Debt and Vulnerability Indicators",
+      "concept_cluster": "External Sector Stability",
+      "peripheral_angles": [
+        "Short-term Debt",
+        "Foreign Exchange Reserves",
+        "Concessional Debt"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following factors generally indicate a robust and safe external debt position for an emerging economy like India?",
+      "question_text_hi": "निम्नलिखित में से कौन सा कारक आमतौर पर भारत जैसी उभरती अर्थव्यवस्था के लिए मजबूत और सुरक्षित बाहरी ऋण स्थिति का संकेत देता है?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "High ratio of foreign exchange reserves to total external debt",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "High proportion of short-term debt based on residual maturity",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "High share of concessional debt in total government external debt",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "कुल बाहरी ऋण के मुकाबले विदेशी मुद्रा भंडार का उच्च अनुपात",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अवशिष्ट परिपक्वता के आधार पर अल्पकालिक ऋण का उच्च अनुपात",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "कुल सरकारी बाहरी ऋण में रियायत ऋण की उच्च हिस्सेदारी",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "High reserves-to-debt and high concessional debt (low interest, long maturity) indicate safety. Conversely, a *high* proportion of short-term debt increases rollover vulnerability and risk, making statement 2 incorrect.",
+      "explanation_hi": "उच्च भंडार-से-ऋण और उच्च रियायत ऋण (कम ब्याज, लंबी परिपक्वता) सुरक्षा का संकेत देते हैं। इसके विपरीत, अल्पकालिक ऋण का *उच्च* अनुपात रोलओवर के जोखिम को बढ़ाता है, जिससे कथन 2 गलत हो जाता है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "High proportion of short-term debt",
+        "vulnerability"
+      ],
+      "trap_keywords_hi": [
+        "अल्पकालिक ऋण का उच्च अनुपात",
+        "सुभेद्यता"
+      ],
+      "peer_accuracy": 28.6,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "46a5e78d-c5ae-5696-b058-4900b7a1ddad",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Open Market Operations and Liquidity Management",
+      "concept_cluster": "RBI Quantitative Monetary Tools",
+      "peripheral_angles": [
+        "G-SAP",
+        "OMO Sales/Purchases",
+        "Securities Market"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding Open Market Operations (OMOs) conducted by the Reserve Bank of India. Which of the statements given above is/are correct?",
+      "question_text_hi": "भारतीय रिजर्व बैंक द्वारा संचालित खुले बाजार कीoperations (OMOs) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "OMOs involve the simultaneous outright purchase or sale of government securities by the RBI to regulate rupee liquidity in the system.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "When the RBI intends to suck out excess liquidity from the economy, it resorts to large-scale purchase of government securities.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "OMO में प्रणाली में रुपये की तरलता को विनियमित करने के लिए RBI द्वारा सरकारी प्रतिभूतियों की एक साथ सीधी खरीद या बिक्री शामिल है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "जब RBI अर्थव्यवस्था से अत्यधिक तरलता को बाहर निकालना चाहता है, तो वह सरकारी प्रतिभूतियों की बड़े पैमाने पर खरीद का सहारा लेता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct. Statement 2 is incorrect because to absorb/suck out excess liquidity, the RBI *sells* government securities (taking cash from banks in exchange for paper), whereas purchasing securities injects liquidity.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि अत्यधिक तरलता को अवशोषित करने/बाहर निकालने के लिए, RBI सरकारी प्रतिभूतियां *बेचता* है (कागज़ के बदले बैंकों से नकदी लेता है), जबकि प्रतिभूतियां खरीदने से तरलता注入 (प्रवेश) होती है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "purchase of government securities",
+        "suck out excess liquidity"
+      ],
+      "trap_keywords_hi": [
+        "सरकारी प्रतिभूतियों की खरीद",
+        "अतिरिक्त तरलता को बाहर निकालना"
+      ],
+      "peer_accuracy": 81.2,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "2e27a32a-42d6-5594-bbdc-c57445f1c2c4",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Capital Adequacy Ratio and Basel III Norms",
+      "concept_cluster": "Banking Supervision and Capital Standards",
+      "peripheral_angles": [
+        "Tier 1 Capital",
+        "Tier 2 Capital",
+        "Risk-Weighted Assets"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Capital to Risk-Weighted Assets Ratio (CRAR) under Basel III norms, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "बेसल III मानदंडों के तहत पूंजी से जोखिम-भारित परिसंपत्ति अनुपात (CRAR) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "CRAR is the ratio of a bank's capital to its risk-weighted assets and current liabilities combined.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Tier 1 capital under Basel III consists mainly of common equity and disclosed reserves, offering the highest loss-absorption capacity.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "RBI mandates a higher minimum CRAR for commercial banks in India compared to the baseline minimum prescribed internationally by the Basel Committee.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "CRAR किसी बैंक की पूंजी का उसकी जोखिम-भारित परिसंपत्तियों और वर्तमान देनदारियों के संयुक्त योग का अनुपात है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "बेसल III के तहत टीयर 1 पूंजी में मुख्य रूप से सामान्य इक्विटी और प्रकट भंडार शामिल हैं, जो उच्चतम हानि-अवशोषण क्षमता प्रदान करते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "RBI बेसल समिति द्वारा अंतरराष्ट्रीय स्तर पर निर्धारित आधारभूत न्यूनतम की तुलना میں भारत में वाणिज्यिक बैंकों के लिए उच्च न्यूनतम CRAR अनिवार्य करता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect because CRAR is capital divided strictly by *Risk-Weighted Assets* (RWA), not current liabilities. Statements 2 and 3 are correct.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि CRAR केवल *जोखिम-भारित परिसंपत्तियों* (RWA) से विभाजित पूंजी है, न कि वर्तमान देनदारियों से। कथन 2 और 3 सही हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "current liabilities combined",
+        "Risk-Weighted Assets"
+      ],
+      "trap_keywords_hi": [
+        "वर्तमान देनदारियों के संयुक्त योग",
+        "जोखिम-भारित परिसंपत्तियों"
+      ],
+      "peer_accuracy": 42.1,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "2facc49c-b9b8-57b1-8499-d8905fa5a4a7",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "2026 Monetary, Trade & Policy Developments",
+      "topic": "Special Drawing Rights (SDR) and IMF",
+      "concept_cluster": "International Financial Architecture",
+      "peripheral_angles": [
+        "IMF Basket of Currencies",
+        "Global Liquidity",
+        "Foreign Exchange Reserves"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following currencies are currently included in the International Monetary Fund's (IMF) Special Drawing Rights (SDR) basket?",
+      "question_text_hi": "अंतर्राष्ट्रीय मुद्रा कोष (IMF) की स्पेशल ड्राइंग राइट्स (SDR) बास्केट में वर्तमान में निम्नलिखित में से कौन सी मुद्राएँ शामिल हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "US Dollar and Euro",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Chinese Renminbi (Yuan)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Indian Rupee",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Japanese Yen and British Pound",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यूएस डॉलर और यूरो",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "चीनी रॅन्मिन्बी (युआन)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भारतीय रुपया",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "जापानी येन और ब्रिटिश पाउंड",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1, 2 and 4 only"
+        },
+        {
+          "key": "B",
+          "text": "1, 3 and 4 only"
+        },
+        {
+          "key": "C",
+          "text": "2, 3 and 4 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 and 4"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1, 2 और 4"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1, 3 और 4"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2, 3 और 4"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 और 4"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "The SDR basket consists of 5 currencies: US Dollar, Euro, Chinese Renminbi, Japanese Yen, and British Pound. The Indian Rupee is *not* part of the SDR basket.",
+      "explanation_hi": "SDR बास्केट में 5 मुद्राएं शामिल हैं: यूएस डॉलर, यूरो, चीनी रॅन्मिन्बी, जापानी येन और ब्रिटिश पाउंड। भारतीय रुपया SDR बास्केट का हिस्सा *नहीं* है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "Indian Rupee",
+        "IMF basket"
+      ],
+      "trap_keywords_hi": [
+        "भारतीय रुपया",
+        "IMF बास्केट"
+      ],
+      "peer_accuracy": 79.4,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "OPTION_PAIR_STRUCTURE"
+      ]
+    },
+    {
+      "id": "4d1cf59c-3832-5759-ac53-4e89381b2f31",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Global Methane Pledge and Satellite Monitoring",
+      "concept_cluster": "Climate Change Mitigation & Greenhouse Gases",
+      "peripheral_angles": [
+        "EDGAR database",
+        "Methane Alert and Response System (MARS)",
+        "Global warming potential compared to CO2"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding atmospheric methane and international mitigation initiatives. Which of the statements given above is/are correct?",
+      "question_text_hi": "वायुमंडलीय मीथेन और अंतर्राष्ट्रीय समन पहलों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Methane has a significantly higher global warming potential (GWP) than carbon dioxide over a 20-year timescale, making it a primary target for rapid near-term cooling.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "India is a founding signatory of the Global Methane Pledge launched at COP26, committing to an absolute 30% economy-wide reduction in agricultural emissions by 2030.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The Methane Alert and Response System (MARS) initiative is operated under the framework of the United Nations Environment Programme (UNEP).",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "20 वर्षों के समय-छेद पर कार्बन डाइऑक्साइड की तुलना में मीथेन की ग्लोबल वार्मिंग क्षमता (GWP) काफी अधिक होती है, जो इसे तीव्र अल्पकालिक शीतलन के लिए एक प्राथमिक लक्ष्य बनाती है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "भारत COP26 में शुरू की गई ग्लोबल मीथेन प्रॉमिस का संस्थापक हस्ताक्षरकर्ता है, जो 2030 तक कृषि उत्सर्जन में पूर्ण 30% अर्थव्यवस्था-व्यापी कमी के लिए प्रतिबद्ध है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "मीथेन अलर्ट एंड रिस्पांस सिस्टम (MARS) पहल संयुक्त राष्ट्र पर्यावरण कार्यक्रम (UNEP) के ढांचे के तहत संचालित की जाती है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct: Methane has a GWP ~80 times higher than CO2 over 20 years. Statement 2 is incorrect because India has notably not signed the Global Methane Pledge due to concerns over livelihood security for smallholder farmers and livestock emissions. Statement 3 is correct: MARS was launched by UNEP, IEA, and the Climate and Clean Air Coalition.",
+      "explanation_hi": "कथन 1 सही है: 20 वर्षों में मीथेन का GWP CO2 से लगभग 80 गुना अधिक होता है। कथन 2 गलत है क्योंकि भारत ने छोटे किसानों और पशुधन उत्सर्जन की आजीविका सुरक्षा को लेकर चिंताओं के कारण ग्लोबल मीथेन प्रॉमिस पर हस्ताक्षर नहीं किए हैं। कथन 3 सही है: MARS को UNEP, IEA और क्लाइमेट एंड क्लीन एयर कोएलिशन द्वारा लॉन्च किया गया था।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "founding signatory",
+        "absolute 30%",
+        "agricultural emissions"
+      ],
+      "trap_keywords_hi": [
+        "संस्थापक हस्ताक्षरकर्ता",
+        "पूर्ण 30%",
+        "कृषि उत्सर्जन"
+      ],
+      "peer_accuracy": 44.2,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP",
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "37a66717-542a-5c2b-a2d0-bede161713e3",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Deep-Sea Minerals and International Seabed Authority",
+      "concept_cluster": "Oceanography & Marine Biodiversity Conservation",
+      "peripheral_angles": [
+        "Polymetallic nodules",
+        "Clarion-Clipperton Zone",
+        "UNCLOS Part XI"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the International Seabed Authority (ISA) and deep-sea mining, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "अंतर्राष्ट्रीय समुद्र तल प्राधिकरण (ISA) और गहरे समुद्र के खनन के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The International Seabed Authority is an autonomous international organization established under the 1982 United Nations Convention on the Law of the Sea (UNCLOS).",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Its mandate is strictly limited to regulating commercial mineral prospecting in territorial waters and exclusive economic zones (EEZs) of coastal nations.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Polymetallic nodules found on the abyssal plains are rich in nickel, cobalt, copper, and manganese.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "अंतर्राष्ट्रीय समुद्र तल प्राधिकरण (ISA) 1982 के संयुक्त राष्ट्र समुद्र कानून सम्मेलन (UNCLOS) के तहत स्थापित एक स्वायत्त अंतर्राष्ट्रीय संगठन है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इसका अधिदेश तटीय राष्ट्रों के प्रादेशिक जल और अनन्य आर्थिक क्षेत्रों (EEZs) में वाणिज्यिक खनिज अन्वेषण को विनियमित करने तक सख्ती से सीमित है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "गहन महासागरीय मैदानों पर पाए जाने वाले पॉलीमेटेलिक नॉर्ड्यूल्स निकल, कोबाल्ट, तांबा और मैंगनीज से समृद्ध होते हैं।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "तीनों"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct: ISA was established under UNCLOS. Statement 2 is incorrect: ISA regulates activities in the 'Area', which refers to the seabed and ocean floor beyond national jurisdiction (not territorial waters or EEZs). Statement 3 is correct: Polymetallic nodules contain high-grade nickel, cobalt, copper, and manganese.",
+      "explanation_hi": "कथन 1 सही है: ISA की स्थापना UNCLOS के तहत की गई थी। कथन 2 गलत है: ISA राष्ट्रीय क्षेत्राधिकार से परे के समुद्र तल और महासागर के तल (क्षेत्र या 'The Area') में गतिविधियों को नियंत्रित करता है, न कि प्रादेशिक जल या EEZ में। कथन 3 सही है: पॉलीमेटेलिक नॉर्ड्यूल्स में उच्च श्रेणी के निकल, कोबाल्ट, तांबा और मैंगनीज होते हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "territorial waters",
+        "exclusive economic zones",
+        "strictly limited"
+      ],
+      "trap_keywords_hi": [
+        "प्रादेशिक जल",
+        "अनन्य आर्थिक क्षेत्र",
+        "सختی से सीमित"
+      ],
+      "peer_accuracy": 72.5,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "59792cb1-2a4b-590f-a9a7-65e4ce1b71ab",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "RAMSAR Sites and Wetland Ecosystem Services",
+      "concept_cluster": "Biodiversity Conservation & Wetlands",
+      "peripheral_angles": [
+        "Montreux Record",
+        "WLI Network",
+        "Wasteland mapping"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Ramsar Convention on Wetlands. Which of the statements given above is/are correct?",
+      "question_text_hi": "आर्द्रभूमि पर रामसर कन्वेंशन के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Ramsar Convention is an intergovernmental treaty developed by UNESCO and is legally binding on all contracting parties.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "The Montreux Record is maintained as a register of wetland sites on the List of Wetlands of International Importance where changes in ecological character have occurred, are occurring, or are likely to occur.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "India currently has the highest number of designated Ramsar wetland sites in the continent of Asia.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "रामसर कन्वेंशन यूनेस्को द्वारा विकसित एक अंतर-सरकारी संधि है और सभी अनुबंधकारी पक्षों पर कानूनी रूप से बाध्यकारी है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "मॉन्टreux रिकॉर्ड को अंतर्राष्ट्रीय महत्व की आर्द्रभूमि की सूची में उन आर्द्रभूमि स्थलों के रजिस्टर के रूप में बनाए रखा जाता है जहाँ पारिस्थितिक चरित्र में परिवर्तन हुए हैं, हो रहे हैं, या होने की संभावना है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "वर्तमान में एशिया महाद्वीप में भारत में नामित रामसर आर्द्रभूमि स्थलों की संख्या सबसे अधिक है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect: The Ramsar Convention was negotiated by countries in Ramsar, Iran, and is administered by IUCN (not UNESCO), and it operates as a treaty that relies on national implementation rather than strict punitive international enforcement. Statement 2 is correct (definition of Montreux Record). Statement 3 is correct: India boasts the largest network of Ramsar sites in South Asia/Asia.",
+      "explanation_hi": "कथन 1 गलत है: रामसर कन्वेंशन ईरान के रामसर में देशों द्वारा बातचीत किया गया था, और यह IUCN (यूनेस्को नहीं) द्वारा प्रशासित है। कथन 2 सही है (मॉन्ट्रेक्स रिकॉर्ड की परिभाषा)। कथन 3 सही है: भारत में एशिया में सबसे अधिक रामसर स्थल हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "developed by UNESCO",
+        "legally binding"
+      ],
+      "trap_keywords_hi": [
+        "यूनेस्को द्वारा विकसित",
+        "कानूनी रूप से बाध्यकारी"
+      ],
+      "peer_accuracy": 51.0,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "eb8d51f8-b798-564b-96ee-00709e232416",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Carbon Border Adjustment Mechanism (CBAM)",
+      "concept_cluster": "Environmental Economics & Trade Policy",
+      "peripheral_angles": [
+        "EU Green Deal",
+        "Scope 1 and Scope 2 emissions",
+        "WTO compatibility"
+      ],
+      "csat_category": null,
+      "question_text": "The Carbon Border Adjustment Mechanism (CBAM), frequently discussed in recent times, is an instrument designed by which of the following?",
+      "question_text_hi": "हाल ही में चर्चा में रहा कार्बन बॉर्डर एडजस्टमेंट मैकेनिज्म (CBAM) निम्नलिखित में से किसके द्वारा डिजाइन किया गया एक उपकरण है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "World Trade Organization (WTO) to penalize nations failing to curb carbon intensity in exports"
+        },
+        {
+          "key": "B",
+          "text": "European Union (EU) to put a fair price on carbon emitted during the production of carbon-intensive goods entering the EU"
+        },
+        {
+          "key": "C",
+          "text": "BRICS nations to establish an alternate carbon trading currency and carbon tax framework"
+        },
+        {
+          "key": "D",
+          "text": "Intergovernmental Panel on Climate Change (IPCC) to mandate voluntary carbon offsets for transnational shipping"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "विश्व व्यापार संगठन (WTO) द्वारा निर्यात में कार्बन तीव्रता को नियंत्रित करने में विफल रहने वाले देशों को दंडित करने के लिए"
+        },
+        {
+          "key": "B",
+          "text": "यूरोपीय संघ (EU) द्वारा यूरोपीय संघ में प्रवेश करने वाली कार्बन-सघन वस्तुओं के उत्पादन के दौरान उत्सर्जित कार्बन पर उचित मूल्य तय करने के लिए"
+        },
+        {
+          "key": "C",
+          "text": "ब्रिक्स राष्ट्रों द्वारा एक वैकल्पिक कार्बन ट्रेडिंग मुद्रा और कार्बन कर ढांचा स्थापित करने के लिए"
+        },
+        {
+          "key": "D",
+          "text": "अंतर्राष्ट्रीय जलवायु परिवर्तन पैनल (IPCC) द्वारा अंतरराष्ट्रीय शिपिंग के लिए स्वैच्छिक कार्बन ऑफसेट अनिवार्य करने के लिए"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Option B is correct: CBAM is a landmark tool of the European Union designed to prevent carbon leakage by equalizing the carbon price between domestic products and imports. It requires importers to buy carbon certificates corresponding to the carbon price that would have been paid had the goods been produced under the EU's carbon pricing rules.",
+      "explanation_hi": "विकल्प B सही है: CBAM यूरोपीय संघ का एक ऐतिहासिक उपकरण है जिसे घरेलू उत्पादों और आयात के बीच कार्बन मूल्य को बराबर करके कार्बन रिसाव को रोकने के लिए डिज़ाइन किया गया है। यह आयातकों को कार्बन प्रमाणपत्र खरीदने के लिए बाध्य करता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "World Trade Organization",
+        "BRICS nations"
+      ],
+      "trap_keywords_hi": [
+        "विश्व व्यापार संगठन",
+        "ब्रिक्स राष्ट्र"
+      ],
+      "peer_accuracy": 79.4,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "TECH_ECOLOGY_SCHEME_SCOPE"
+      ]
+    },
+    {
+      "id": "30e16a6d-2905-573d-8ddf-735fe3b1e577",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Bonn Challenge and Forest Landscape Restoration",
+      "concept_cluster": "Forestry, Land Degradation & Biodiversity",
+      "peripheral_angles": [
+        "UNCCD COP",
+        "REDD+",
+        "Aichi Biodiversity Targets"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Bonn Challenge. Which of the statements given above is/are correct?",
+      "question_text_hi": "बॉन चैलेंज के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It is a global effort to bring 350 million hectares of deforested and degraded land into restoration by 2030.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The initiative was jointly launched by the Government of Germany and the International Union for Conservation of Nature (IUCN).",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "India made a national commitment under the Bonn Challenge to restore 50 million hectares of degraded land by 2030, the highest target globally.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह 2030 तक 350 मिलियन हेक्टेयर वनों की कटाई और क्षरित भूमि को पुनर्स्थापना के दायरे में लाने का एक वैश्विक प्रयास है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इस पहल को संयुक्त रूप से जर्मनी सरकार और प्रकृति संरक्षण के लिए अंतर्राष्ट्रीय संघ (IUCN) द्वारा शुरू किया गया था।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भारत ने बॉन चैलेंज के तहत 2030 तक 50 मिलियन हेक्टेयर क्षरित भूमि को पुनर्स्थापित करने की राष्ट्रीय प्रतिबद्धता जताई है, जो वैश्विक स्तर पर सबसे अधिक लक्ष्य है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statements 1 and 2 are correct: The Bonn Challenge aims for 350 million hectares by 2030 and was launched by Germany and IUCN in 2011. Statement 3 is incorrect: India's national commitment under the Bonn Challenge is to restore 26 million hectares of degraded and deforested land by 2030 (not 50 million).",
+      "explanation_hi": "कथन 1 और 2 सही हैं: बॉन चैलेंज का लक्ष्य 2030 तक 350 मिलियन हेक्टेयर है और इसे 2011 में जर्मनी और IUCN द्वारा लॉन्च किया गया था। कथन 3 गलत है: बॉन चैलेंज के तहत भारत की राष्ट्रीय प्रतिबद्धता 2030 तक 26 मिलियन हेक्टेयर क्षरित भूमि को पुनर्स्थापित करना है (50 मिलियन नहीं)।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "50 million hectares",
+        "highest target globally"
+      ],
+      "trap_keywords_hi": [
+        "50 मिलियन हेक्टेयर",
+        "वैश्विक स्तर पर सबसे अधिक लक्ष्य"
+      ],
+      "peer_accuracy": 48.6,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "b61c60ed-25b8-5640-b840-d1eee2e6654f",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Indian Rhino Vision (IRV) 2020 and Conservation Status",
+      "concept_cluster": "Wildlife Protection & Endemic Species",
+      "peripheral_angles": [
+        "Manas National Park",
+        "Kaziranga National Park",
+        "IUCN Red List status"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Greater One-Horned Rhinoceros (Rhinoceros unicornis). How many of the above statements are correct?",
+      "question_text_hi": "ग्रेटर वन-हॉर्न्ड गैंडे (राइनोसेरोस यूनिकॉर्निस) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The species is currently classified under the 'Vulnerable' category on the IUCN Red List.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "More than 70% of the world's total population of greater one-horned rhinos reside within the protected boundaries of Kaziranga National Park in Assam.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Under the Indian Wildlife (Protection) Act, 1972, this rhinoceros species is listed under Schedule V as vermin due to agricultural depredation.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "इस प्रजाति को वर्तमान में IUCN रेड लिस्ट में 'सुभेद्य' (Vulnerable) श्रेणी के तहत वर्गीकृत किया गया है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "ग्रेटर वन-हॉर्न्ड गैंडों की कुल विश्व आबादी का 70% से अधिक हिस्सा असम के काजीरंगा राष्ट्रीय उद्यान की संरक्षित सीमाओं के भीतर निवास करता है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भारतीय वन्यजीव (संरक्षण) अधिनियम, 1972 के तहत, कृषि को नुकसान पहुँचाने के कारण इस गैंडे की प्रजाति को अनुसूची V में वर्मिन (पीड़क) के रूप में सूचीबद्ध किया गया है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "तीनों"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct: The greater one-horned rhino is Vulnerable. Statement 2 is correct: Kaziranga holds the overwhelming majority of the global population. Statement 3 is incorrect: It enjoys the highest level of legal protection under Schedule I of the Wildlife (Protection) Act, 1972, not Schedule V.",
+      "explanation_hi": "कथन 1 सही है: ग्रेटर वन-हॉर्न्ड गैंडा सुभेद्य (Vulnerable) है। कथन 2 सही है: काजीरंगा में वैश्विक आबादी का अधिकांश हिस्सा है। कथन 3 गलत है: इसे वन्यजीव (संरक्षण) अधिनियम, 1972 की अनुसूची I के तहत सर्वोच्च कानूनी संरक्षण प्राप्त है, अनुसूची V के तहत नहीं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "Schedule V",
+        "vermin"
+      ],
+      "trap_keywords_hi": [
+        "अनुसूची V",
+        "वर्मिन (पीड़क)"
+      ],
+      "peer_accuracy": 81.2,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "16421df2-0845-55f8-83d3-425d423496d5",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Bio-Geochemical Cycles: Nitrogen and Phosphorus",
+      "concept_cluster": "Ecology & Environmental Chemistry",
+      "peripheral_angles": [
+        "Eutrophication",
+        "Haber-Bosch process",
+        "Dead zones"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the nitrogen cycle and human alterations to biogeochemical cycles. Which of the statements given above is/are correct?",
+      "question_text_hi": "नाइट्रोजन चक्र और जैव-भू-रासायनिक चक्रों में मानवीय परिवर्तनों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Atmospheric nitrogen (N2) can be directly assimilated by higher vascular plants without requiring fixation into reactive forms.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "The Haber-Bosch industrial process for synthesizing ammonia has more than doubled the rate of reactive nitrogen input into terrestrial ecosystems.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Excess reactive nitrogen runoff into coastal marine waters frequently leads to algal blooms and oxygen-depleted dead zones.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "वायुमंडलीय नाइट्रोजन (N2) को प्रतिक्रियाशील रूपों में स्थिरीकरण की आवश्यकता के बिना उच्च संवहनी पौधों द्वारा सीधे आत्मसात किया जा सकता है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "अमोनिया के संश्लेषण के लिए हैबर-बॉश औद्योगिक प्रक्रिया ने स्थलीय पारिस्थितिकी तंत्र में प्रतिक्रियाशील नाइट्रोजन इनपुट की दर को दोगुने से अधिक कर दिया है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "तटीय समुद्री जल में अतिरिक्त प्रतिक्रियाशील नाइट्रोजन का प्रवाह अक्सर शैवाल प्रस्फुटन (algal blooms) और ऑक्सीजन-रहित मृत क्षेत्रों (dead zones) की ओर ले जाता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect: Higher plants cannot use atmospheric N2 directly because of the strong triple covalent bond; they rely on fixed forms like nitrates and ammonium. Statements 2 and 3 are correct descriptions of anthropogenic impacts of synthetic fertilizers and nitrogen fixation.",
+      "explanation_hi": "कथन 1 गलत है: मजबूत ट्रिपल सहसंयोजक बंध के कारण उच्च पौधे सीधे वायुमंडलीय N2 का उपयोग नहीं कर सकते हैं; वे नाइट्रेट्स और अमोनियम जैसे स्थिर रूपों पर निर्भर करते हैं। कथन 2 और 3 सिंथेटिक उर्वरकों के मानवीय प्रभावों के सही वर्णन हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "directly assimilated",
+        "without requiring fixation"
+      ],
+      "trap_keywords_hi": [
+        "सीधे आत्मसात",
+        "स्थिरीकरण की आवश्यकता के बिना"
+      ],
+      "peer_accuracy": 75.6,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "74370043-8280-5f26-9ffa-037c8a7019d5",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Deep-Ocean Mission and Samudrayaan Project",
+      "concept_cluster": "Marine Science & Technology Developments",
+      "peripheral_angles": [
+        "MATSYA 6000",
+        "Ministry of Earth Sciences",
+        "Exclusive Economic Zone exploration"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding India's Deep Ocean Mission. Which of the statements given above is/are correct?",
+      "question_text_hi": "भारत के गहरे समुद्र मिशन (Deep Ocean Mission) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The mission is implemented by the Ministry of Science and Technology.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "The 'Samudrayaan' initiative under this mission aims to send three personnel in a manned submersible vehicle to a depth of about 6,000 meters into the ocean.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "One of the key components of the mission involves the development of ocean climate change advisory services.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "इस मिशन को विज्ञान और प्रौद्योगिकी मंत्रालय द्वारा कार्यान्वित किया जाता है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "इस मिशन के तहत 'समुद्रयान' पहल का उद्देश्य महासागर में लगभग 6,000 मीटर की गहराई तक एक मानवयुक्त पनडुब्बी वाहन में तीन कर्मियों को भेजना है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "मिशन के प्रमुख घटकों में से एक महासागर जलवायु परिवर्तन सलाहकार सेवाओं का विकास शामिल है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect: The Deep Ocean Mission is implemented by the Ministry of Earth Sciences (MoES), not the Ministry of Science and Technology. Statements 2 and 3 are correct: Samudrayaan sends personnel to 6,000 meters using MATSYA 6000, and climate advisory services are a core pillar.",
+      "explanation_hi": "कथन 1 गलत है: गहरे समुद्र मिशन को पृथ्वी विज्ञान मंत्रालय (MoES) द्वारा कार्यान्वित किया जाता है, विज्ञान और प्रौद्योगिकी मंत्रालय द्वारा नहीं। कथन 2 और 3 सही हैं: समुद्रयान MATSYA 6000 का उपयोग करके 6,000 मीटर की गहराई तक जाता है, और जलवायु सलाहकार सेवाएं इसका एक मुख्य स्तंभ हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "Ministry of Science and Technology",
+        "6,000 meters"
+      ],
+      "trap_keywords_hi": [
+        "विज्ञान और प्रौद्योगिकी मंत्रालय",
+        "6,000 मीटर"
+      ],
+      "peer_accuracy": 54.8,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "c0fd563f-5b15-50c1-8ce4-7097cf7646b9",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Green Hydrogen and National Green Hydrogen Mission",
+      "concept_cluster": "Clean Energy Transitions & Technology",
+      "peripheral_angles": [
+        "Electrolysis",
+        "SIGHT program",
+        "Net zero targets"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to Green Hydrogen produced via water electrolysis, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "जल विद्युत अपघटन (electrolysis) के माध्यम से उत्पादित ग्रीन हाइड्रोजन के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Green hydrogen production emits zero greenhouse gases at the point of production when powered exclusively by renewable energy sources.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Under India's National Green Hydrogen Mission, the targeted annual production capacity is set to reach at least 5 million metric tonnes by 2030.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Grey hydrogen is produced using coal gasification without any carbon capture and storage mechanisms.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "जब विशेष रूप से अक्षय ऊर्जा स्रोतों द्वारा संचालित किया जाता है, तो ग्रीन हाइड्रोजन उत्पादन उत्पादन बिंदु पर शून्य ग्रीनहाउस गैसों का उत्सर्जन करता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "भारत के राष्ट्रीय ग्रीन हाइड्रोजन मिशन के तहत, लक्षित वार्षिक उत्पादन क्षमता 2030 तक कम से कम 5 मिलियन मीट्रिक टन तक पहुँचने के लिए निर्धारित की गई है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "ग्रे हाइड्रोजन का उत्पादन बिना किसी कार्बन कैप्चर और स्टोरेज तंत्र के कोयला गैसीकरण का उपयोग करके किया जाता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "तीनों"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct: Green hydrogen uses renewables and emits nothing during electrolysis. Statement 2 is correct: The target is 5 MMT per annum by 2030. Statement 3 is incorrect: Grey hydrogen is produced from natural gas (steam methane reforming), whereas hydrogen produced from coal gasification is known as 'Brown' or 'Black' hydrogen.",
+      "explanation_hi": "कथन 1 सही है: ग्रीन हाइड्रोजन नवीकरणीय ऊर्जा का उपयोग करता है और विद्युत अपघटन के दौरान कुछ भी उत्सर्जित नहीं करता है। कथन 2 सही है: 2030 तक 5 MMT प्रति वर्ष का लक्ष्य है। कथन 3 गलत है: ग्रे हाइड्रोजन प्राकृतिक गैस (स्टीम मीथेन रीफॉर्मिंग) से उत्पन्न होता है, जबकि कोयला गैसीकरण से उत्पन्न हाइड्रोजन को 'ब्राउन' या 'ब्लैक' हाइड्रोजन कहा जाता है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "coal gasification",
+        "Grey hydrogen"
+      ],
+      "trap_keywords_hi": [
+        "कोयला गैसीकरण",
+        "ग्रे हाइड्रोजन"
+      ],
+      "peer_accuracy": 31.5,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP",
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "447f3357-2ecf-5350-a00b-8a1fcf4c6bb8",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "module_name": "2026 Climate, Wildlife & Science Developments",
+      "topic": "Kunming-Montreal Global Biodiversity Framework (GBF)",
+      "concept_cluster": "International Environmental Conventions & Targets",
+      "peripheral_angles": [
+        "30x30 target",
+        "CBD COP15",
+        "Global Biodiversity Fund"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following best describes the '30x30 target' globally agreed upon under the Kunming-Montreal Global Biodiversity Framework?",
+      "question_text_hi": "कुनमिंग-मॉन्ट्रियल ग्लोबल बायोडायवर्सिटी फ्रेमवर्क के तहत वैश्विक स्तर पर सहमति व्यक्त किए गए '30x30 लक्ष्य' का सबसे अच्छा वर्णन निम्नलिखित में से कौन सा करता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        {
+          "key": "A",
+          "text": "To reduce global carbon emissions by 30 percent below 2010 levels by the year 2030"
+        },
+        {
+          "key": "B",
+          "text": "To effectively conserve and manage at least 30 percent of the world's terrestrial, inland water, and coastal and marine areas by 2030"
+        },
+        {
+          "key": "C",
+          "text": "To phase out 30 percent of fossil fuel subsidies globally by 2030 to prevent biodiversity loss"
+        },
+        {
+          "key": "D",
+          "text": "To increase official development assistance for biodiversity in developing countries to 30 billion dollars annually by 2030"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "वर्ष 2030 तक वैश्विक कार्बन उत्सर्जन को 2010 के स्तर से 30 प्रतिशत कम करना"
+        },
+        {
+          "key": "B",
+          "text": "2030 तक दुनिया के स्थलीय, अंतरदेशीय जल, और तटीय तथा समुद्री क्षेत्रों के कम से कम 30 प्रतिशत हिस्से को प्रभावी ढंग से संरक्षित और प्रबंधित करना"
+        },
+        {
+          "key": "C",
+          "text": "जैविक विविधता के नुकसान को रोकने के लिए 2030 तक वैश्विक स्तर पर जीवाश्म ईंधन सब्सिडी का 30 प्रतिशत समाप्त करना"
+        },
+        {
+          "key": "D",
+          "text": "2030 तक विकासशील देशों में जैव विविधता के लिए आधिकारिक विकास सहायता को सालाना 30 बिलियन डॉलर तक बढ़ाना"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Option B is correct: Target 3 of the Kunming-Montreal Global Biodiversity Framework (agreed at CBD COP15) sets out the '30x30' goal to ensure and enable that at least 30 percent of terrestrial, inland water, and coastal and marine areas are effectively conserved and managed.",
+      "explanation_hi": "विकल्प B सही है: कुनमिंग-मॉन्ट्रियल ग्लोबल बायोडायवर्सिटी फ्रेमवर्क (CBD COP15 में सहमत) का लक्ष्य 3 यह सुनिश्चित करना है कि 2030 तक स्थलीय, अंतरदेशीय जल और तटीय तथा समुद्री क्षेत्रों का कम से कम 30 प्रतिशत हिस्सा प्रभावी ढंग से संरक्षित और प्रबंधित किया जाए।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "reduce global carbon emissions",
+        "fossil fuel subsidies"
+      ],
+      "trap_keywords_hi": [
+        "वैश्विक कार्बन उत्सर्जन कम करना",
+        "जीवाश्म ईंधन सब्सिडी"
+      ],
+      "peer_accuracy": 85.1,
+      "created_at": "2026-12-20T12:22:50Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "TECH_ECOLOGY_SCHEME_SCOPE"
+      ]
+    }
+  ]
+}

@@ -76,7 +76,7 @@ export default function StatementTracker({
   const langFont = useHindi ? 'font-devanagari leading-relaxed' : '';
 
   return (
-    <div className="mt-5 space-y-2.5">
+    <div className="mt-7 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <span
           className={`font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E] ${
@@ -94,7 +94,7 @@ export default function StatementTracker({
         </span>
       </div>
 
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         {statements.map((stmt, idx) => {
           const stmtNum = Number(stmt.id) || idx + 1;
           const hiMatch = useHindi
@@ -144,7 +144,7 @@ export default function StatementTracker({
                     {stmt.id}
                   </span>
                   <p
-                    className={`text-sm leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-[15px] ${langFont}`}
+                    className={`text-[15px] leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${langFont}`}
                   >
                     <TrapHighlighter
                       text={displayText}
@@ -157,7 +157,7 @@ export default function StatementTracker({
 
                 {/* Compact 1-Tap Toggle Pills */}
                 <div
-                  className="flex shrink-0 items-center gap-1.5 pl-8 sm:pl-0"
+                  className="flex shrink-0 items-center gap-2 pl-8 sm:pl-0"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {MARK_PILLS.map((pill) => {
@@ -170,13 +170,13 @@ export default function StatementTracker({
                         disabled={isRevealed}
                         aria-pressed={isActive}
                         onClick={() => onToggleMark(stmtNum, pill.value)}
-                        className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition active:scale-[0.98] disabled:cursor-default ${
+                        className={`inline-flex min-h-[48px] flex-1 items-center justify-center gap-1 rounded-lg border px-3 text-xs font-medium transition active:scale-[0.98] disabled:cursor-default sm:min-h-[48px] sm:flex-none sm:px-3.5 ${
                           isActive
                             ? pill.activeClass
                             : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                         }`}
                       >
-                        <Icon className="h-3 w-3 shrink-0" />
+                        <Icon className="h-3.5 w-3.5 shrink-0" />
                         <span>{pill.label}</span>
                       </button>
                     );

@@ -20,7 +20,7 @@ export interface LanguageContextValue {
 }
 
 const DEFAULT_CONTEXT: LanguageContextValue = {
-  lang: 'en',
+  lang: 'hi',
   setLang: () => {},
   toggleLang: () => {},
 };
@@ -40,17 +40,45 @@ export function LanguageProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [lang, setLangState] = useState<Language>('en');
+  const [lang, setLangState] = useState<Language>('hi');
 
   useEffect(() => {
+    let saved: string | null = null;
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === 'hi') {
-        setLangState('hi');
-      }
+      saved = window.localStorage.getItem(STORAGE_KEY);
     } catch {
       // Ignore storage access failures in private browsing contexts
     }
+    if (saved === 'hi' || saved === 'en') {
+      setLangState(saved);
+      return;
+    }
+
+    // No saved preference: default stays Hindi unless the user profile says otherwise
+    let active = true;
+    void (async () => {
+      try {
+        const client = getSupabaseBrowserClient();
+        if (!client) return;
+        const {
+          data: { user },
+        } = await client.auth.getUser();
+        if (!user || !active) return;
+        const { data } = await client
+          .from('profiles')
+          .select('preferred_language')
+          .eq('id', user.id)
+          .maybeSingle();
+        const pref = (data as { preferred_language?: string } | null)
+          ?.preferred_language;
+        if (active && (pref === 'en' || pref === 'hi')) setLangState(pref);
+      } catch {
+        // Keep Hindi default
+      }
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const setLang = useCallback((next: Language) => {

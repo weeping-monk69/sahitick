@@ -1,0 +1,2214 @@
+{
+  "quizzes": [
+    {
+      "id": "2aa6be09-639a-5a1a-a52f-5f1af9712559",
+      "title": "Around-PYQ Sprint Drill #01 — Polity & Economy Traps",
+      "title_hi": "Around-PYQ स्प्रिंट ड्रिल #01 — राजव्यवस्था और अर्थव्यवस्था ट्रैप्स",
+      "description": "Free 20-question rapid elimination drill built on the highest-leakage UPSC PYQ traps.",
+      "description_hi": "फ्री 20 सवालों का तेज़ एलिमिनेशन ड्रिल — सबसे ज़्यादा गलत होने वाले PYQ ट्रैप्स पर।",
+      "quiz_tier": "MINI_DRILL",
+      "paper_type": "GS_1",
+      "subject_filter": null,
+      "module_filter": null,
+      "duration_seconds": 1500,
+      "is_free_trial": true,
+      "question_ids": [
+        "acb24549-4e2b-503c-82d9-42b407d218d7",
+        "a0d94dca-37f9-59b9-98b1-af71cb793c6c",
+        "48b81660-6f13-5064-9df7-9bef2a5c0453",
+        "9aceda84-1681-5da5-807c-d79403d85334",
+        "bf80a31b-55b1-51d7-bff5-4699025971dd",
+        "9169981f-ffd1-5121-a732-40138c4f6cda",
+        "b92ee42e-3e50-5667-9ede-e7083b5d9d9c",
+        "db6085f9-4828-5c6d-9934-ffe3a127a46e",
+        "39e4161c-549b-59f5-9c7e-64d31eb84792",
+        "fe5aa7f1-833f-5bd8-9c18-a25aaa5bf134",
+        "7d4345ea-1a82-57bb-a001-eb4317c3b35d",
+        "3573ad23-32c7-5efd-b97a-2530ae35e294",
+        "4c369d0e-ab95-5f3f-81ad-ac49c5948ff5",
+        "5e61845f-a758-5635-95fd-bb6728fe21d5",
+        "b9e4aff2-1d06-5004-ba35-0f683511900e",
+        "4002405a-d12c-549a-b866-268f0f85a463",
+        "a1a6dce3-d853-5bc3-a6b9-49998f8f65c1",
+        "7291776d-dfd2-527d-8cc0-d19e8c8fe7af",
+        "f5115522-f386-52b6-bfcf-cf835d3380cb",
+        "8b815cd8-e610-54b5-affd-2613a8332907"
+      ],
+      "created_at": "2026-12-20T12:20:54Z",
+      "release_date": "2026-12-20T12:20:54Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "acb24549-4e2b-503c-82d9-42b407d218d7",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Parliamentary Privileges",
+      "concept_cluster": "Privileges of Parliament and Members",
+      "peripheral_angles": [
+        "Article 105",
+        "Codification of privileges",
+        "Judicial review"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the parliamentary privileges in India. How many of the above statements are correct?",
+      "question_text_hi": "भारत में संसदीय विशेषाधिकारों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Constitution of India explicitly defines and codifies all parliamentary privileges available to the Houses and their members in a separate comprehensive legislation.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "The freedom of speech inside Parliament is subject to the provisions of the Constitution and the rules and standing orders regulating the procedure of Parliament.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "A member of Parliament can be arrested in a civil case during the session of Parliament and for a period of 40 days before and 40 days after the session.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "भारत का संविधान एक अलग व्यापक कानून में सदनों और उनके सदस्यों के लिए उपलब्ध सभी संसदीय विशेषाधिकारों को स्पष्ट रूप से परिभाषित और संहिताबद्ध करता है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "संसद के भीतर वाक् स्वतंत्रता संविधान के प्रावधानों और संसद की प्रक्रिया को विनियमित करने वाले नियमों तथा स्थायी आदेशों के अधीन है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "संसद के सदस्य को संसद सत्र के दौरान तथा सत्र से 40 दिन पहले और 40 दिन बाद की अवधि के लिए किसी दीवानी मामले में गिरफ्तार किया जा सकता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is incorrect because Indian Parliament has not codified privileges; instead, Article 105 equates them to those of the British House of Commons. Statement 2 is correct as Article 105(1) subjects freedom of speech to constitutional provisions and rules. Statement 3 is incorrect because freedom from arrest is available only in civil cases, and MPs *cannot* be arrested during the specified 40-day window before and after a session.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि भारतीय संसद ने विशेषाधिकारों को संहिताबद्ध नहीं किया है; इसके बजाय, अनुच्छेद 105 उन्हें ब्रिटिश हाउस ऑफ कॉमन्स के समकक्ष बनाता है। कथन 2 सही है क्योंकि अनुच्छेद 105(1) वाक् स्वतंत्रता को संवैधानिक प्रावधानों और नियमों के अधीन करता है। कथन 3 गलत है क्योंकि दीवानी मामलों में गिरफ्तारी से मुक्ति मिलती है, और सांसदों को सत्र से पहले और बाद की 40 दिनों की अवधि के दौरान गिरफ्तार *नहीं* किया जा सकता है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "explicitly defines and codifies",
+        "civil case",
+        "40 days"
+      ],
+      "trap_keywords_hi": [
+        "स्पष्ट रूप से परिभाषित और संहिताबद्ध",
+        "दीवानी मामले",
+        "40 दिन"
+      ],
+      "peer_accuracy": 42.1,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP",
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "a0d94dca-37f9-59b9-98b1-af71cb793c6c",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Financial Committees",
+      "concept_cluster": "Parliamentary Committees",
+      "peripheral_angles": [
+        "Public Accounts Committee",
+        "Estimates Committee",
+        "Committee on Public Undertakings"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Committee on Public Undertakings. How many of the above statements are correct?",
+      "question_text_hi": "सार्वजनिक उपक्रम समिति के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The committee was created on the recommendation of the Krishna Menon Committee.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "It consists of 30 members, with 20 from Lok Sabha and 10 from Rajya Sabha, elected by proportional representation.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "A minister is eligible to be elected as a member of this committee.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "इस समिति का गठन कृष्ण मेनन समिति की सिफारिश पर किया गया था।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इसमें 30 सदस्य होते हैं, जिनमें से 20 लोकसभा से और 10 राज्यसभा से आनुपातिक प्रतिनिधित्व द्वारा चुने जाते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "एक मंत्री इस समिति के सदस्य کے रूप میں चुने जाने के लिए पात्र है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct (formed in 1964 on Krishna Menon Committee recommendation). Statement 2 is correct (30 members: 20 Lok Sabha + 10 Rajya Sabha). Statement 3 is incorrect because a minister cannot be elected as a member of any major parliamentary financial committee.",
+      "explanation_hi": "कथन 1 सही है (कृष्ण मेनन समिति की सिफारिश पर 1964 में गठित)। कथन 2 सही है (30 सदस्य: 20 लोकसभा + 10 राज्यसभा)। कथन 3 गलत है क्योंकि कोई भी मंत्री किसी भी प्रमुख संसदीय वित्तीय समिति के सदस्य के रूप में चुने जाने के लिए पात्र नहीं होता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "minister is eligible"
+      ],
+      "trap_keywords_hi": [
+        "मंत्री पात्र है"
+      ],
+      "peer_accuracy": 78.4,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "48b81660-6f13-5064-9df7-9bef2a5c0453",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Constitutional Bodies",
+      "concept_cluster": "Comptroller and Auditor General of India",
+      "peripheral_angles": [
+        "Article 148",
+        "Removal procedure",
+        "Post-retirement bar"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Comptroller and Auditor General (CAG) of India, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "भारत के नियंत्रक-महालेखापरीक्षक (CAG) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The CAG is appointed by the President by warrant under his hand and seal and can be removed in the same manner as a judge of the Supreme Court.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The administrative expenses of the office of the CAG, including all salaries and pensions, are charged upon the Consolidated Fund of India.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "He is eligible for further office, either under the Government of India or of any State, after he ceases to hold his office.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "CAG को राष्ट्रपति द्वारा अपनी हस्ताक्षर और मुहर सहित वारंट द्वारा नियुक्त किया जाता है और उसे सर्वोच्च न्यायालय के न्यायाधीश की तरह ही हटाया जा सकता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "CAG कार्यालय के प्रशासनिक खर्च, जिसमें सभी वेतन और पेंशन शामिल हैं, भारत की संचित निधि पर भारित होते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "वह अपना पद छोड़ने के बाद भारत सरकार या किसी भी राज्य के अधीन किसी अन्य पद के लिए पात्र होता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct (Article 148). Statement 2 is correct (administrative expenses including salaries and pensions of CAG are charged on CFI). Statement 3 is incorrect because the CAG is *not* eligible for further office under the Government of India or any state after retirement.",
+      "explanation_hi": "कथन 1 सही है (अनुच्छेद 148)। कथन 2 सही है (CAG के वेतन और पेंशन सहित प्रशासनिक खर्च संचित निधि पर भारित होते हैं)। कथन 3 गलत है क्योंकि CAG सेवानिवृत्ति के बाद भारत सरकार या किसी राज्य के अधीन किसी अन्य पद के लिए पात्र *नहीं* होता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "eligible for further office"
+      ],
+      "trap_keywords_hi": [
+        "अन्य पद के लिए पात्र होता है"
+      ],
+      "peer_accuracy": 81.2,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "9aceda84-1681-5da5-807c-d79403d85334",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Ordinance Making Power",
+      "concept_cluster": "Executive and Legislative Powers",
+      "peripheral_angles": [
+        "Article 123",
+        "Judicial Review",
+        "DK Thomas case"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the ordinance-making power of the President under Article 123 of the Constitution. How many of the above statements are correct?",
+      "question_text_hi": "संविधान के अनुच्छेद 123 के तहत राष्ट्रपति की अध्यादेश जारी करने की शक्ति के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "An ordinance can be issued only when both Houses of Parliament are not in session or when only one House is in session.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The ordinance-making power is co-extensive with the legislative power of Parliament with respect to subjects and constitutional limitations.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The satisfaction of the President in issuing an ordinance is completely immune from judicial review.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "अध्यादेश केवल तभी जारी किया जा सकता है जब संसद के दोनों सदन सत्र में न हों या जब केवल एक सदन सत्र में हो।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अध्यादेश जारी करने की शक्ति विषयों और संवैधानिक सीमाओं के संबंध में संसद की विधाई शक्ति के सह-विस्तार (co-extensive) में है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "अध्यादेश जारी करने में राष्ट्रपति का संतोष न्यायिक समीक्षा से पूरी तरह सुरक्षित (immune) है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "All three are incorrect"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "सभी तीन गलत हैं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct (issued when both Houses or even one House is not in session). Statement 2 is correct (co-extensive with Parliament's legislative competence). Statement 3 is incorrect because the 38th Constitutional Amendment Act's bar on judicial review of presidential satisfaction was deleted by the 44th Amendment Act; it is subject to judicial review if mala fide.",
+      "explanation_hi": "कथन 1 सही है (तब जारी किया जाता है जब दोनों या एक भी सदन सत्र में न हो)। कथन 2 सही है (संसद की विधाई शक्ति के सह-विस्तार में है)। कथन 3 गलत है क्योंकि 38वें संविधान संशोधन द्वारा राष्ट्रपति के संतोष पर लगाए गए न्यायिक समीक्षा के प्रतिबंध को 44वें संशोधन द्वारा हटा दिया गया था; दुर्भावनापूर्ण होने पर यह न्यायिक समीक्षा के अधीन है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "only one House is in session",
+        "immune from judicial review"
+      ],
+      "trap_keywords_hi": [
+        "केवल एक सदन सत्र में हो",
+        "न्यायिक समीक्षा से पूरी तरह सुरक्षित"
+      ],
+      "peer_accuracy": 39.5,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "bf80a31b-55b1-51d7-bff5-4699025971dd",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Motions in Parliament",
+      "concept_cluster": "Parliamentary Devices",
+      "peripheral_angles": [
+        "Censure Motion",
+        "No-Confidence Motion",
+        "Adjournment Motion"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following differences between a Censure Motion and a No-Confidence Motion. How many of the above statements are correct?",
+      "question_text_hi": "निंदा प्रस्ताव (Censure Motion) और अविश्वास प्रस्ताव (No-Confidence Motion) के बीच निम्नलिखित अंतरों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "A Censure Motion can be moved against an individual minister or a group of ministers, whereas a No-Confidence Motion is moved against the entire council of ministers.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The adoption of a Censure Motion requires the resignation of the council of ministers from office.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "A No-Confidence Motion needs to state the reasons for its adoption, while a Censure Motion does not require any reasons.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "निंदा प्रस्ताव किसी एक मंत्री या मंत्रियों के समूह के खिलाफ लाया जा सकता है, जबकि अविश्वास प्रस्ताव पूरी मंत्रिपरिषद के खिलाफ लाया जाता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "निंदा प्रस्ताव के पारित होने पर मंत्रिपरिषद को पद से इस्तीफा देना अनिवार्य होता है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "अविश्वास प्रस्ताव को अपनाने के लिए कारणों को बताना आवश्यक होता है, जबकि निंदा प्रस्ताव के लिए किसी कारण की आवश्यकता नहीं होती।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct (Censure can be against individual/group; No-Confidence is against the entire council). Statement 2 is incorrect because a Censure Motion does *not* require the resignation of the council of ministers (only No-Confidence does). Statement 3 is reversed: a *Censure Motion* must state the reasons for its adoption, whereas a *No-Confidence Motion* does not need to state any reasons.",
+      "explanation_hi": "कथन 1 सही है (निंदा प्रस्ताव व्यक्तिगत या समूह पर हो सकता है; अविश्वास संपूर्ण मंत्रिपरिषद पर)। कथन 2 गलत है क्योंकि निंदा प्रस्ताव पारित होने पर मंत्रिपरिषद को इस्तीफा *नहीं* देना पड़ता (केवल अविश्वास प्रस्ताव पर देना पड़ता है)। कथन 3 उल्टे रूप में दिया गया है: *निंदा प्रस्ताव* के लिए कारणों को बताना आवश्यक होता है, जबकि *अविश्वास प्रस्ताव* के लिए कोई कारण बताना आवश्यक नहीं होता।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "individual minister",
+        "resignation",
+        "needs to state the reasons"
+      ],
+      "trap_keywords_hi": [
+        "किसी एक मंत्री",
+        "इस्तीफा",
+        "कारणों को बताना आवश्यक"
+      ],
+      "peer_accuracy": 24.8,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "9169981f-ffd1-5121-a732-40138c4f6cda",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Attorney General of India",
+      "concept_cluster": "Law Officers of the Country",
+      "peripheral_angles": [
+        "Article 76",
+        "Right to speak in Parliament",
+        "Remuneration"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Attorney General of India, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "भारत के महान्यायवादी (Attorney General) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "He must be a person who is qualified to be appointed as a judge of the Supreme Court.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "He has the right to speak and take part in the proceedings of both Houses of Parliament and vote on any matter.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "He is a whole-time counsel for the Government and is debarred from private legal practice.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "वह ऐसा व्यक्ति होना चाहिए जो सर्वोच्च न्यायालय के न्यायाधीश के रूप में नियुक्त होने के लिए योग्य हो।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "उन्हें संसद के दोनों सदनों की बैठकों में बोलने और भाग लेने तथा किसी भी मामले पर मतदान करने का अधिकार है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "वह सरकार के लिए पूर्णकालिक वकील होते हैं और उन्हें निजी कानूनी अभ्यास (private practice) से वंचित किया जाता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct (Article 76 qualification is same as Supreme Court judge). Statement 2 is incorrect because the Attorney General has the right to speak and participate in parliamentary proceedings *without the right to vote*. Statement 3 is incorrect because the Attorney General is *not* a full-time counsel and is not debarred from private legal practice (subject to certain restrictions).",
+      "explanation_hi": "कथन 1 सही है (अनुच्छेद 76 के अनुसार योग्यता सर्वोच्च न्यायालय के न्यायाधीश जैसी होती है)। कथन 2 गलत है क्योंकि महान्यायवादी को संसद की बैठकों में बोलने और भाग लेने का अधिकार है, लेकिन *मतदान का अधिकार नहीं है*। कथन 3 गलत है क्योंकि महान्यायवादी पूर्णकालिक वकील नहीं होते हैं और उन्हें निजी वकालत से पूरी तरह वंचित नहीं किया जाता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "vote on any matter",
+        "debarred from private legal practice"
+      ],
+      "trap_keywords_hi": [
+        "मतदान करने का अधिकार",
+        "निजी कानूनी अभ्यास से वंचित"
+      ],
+      "peer_accuracy": 71.5,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "b92ee42e-3e50-5667-9ede-e7083b5d9d9c",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Union Public Service Commission",
+      "concept_cluster": "Constitutional Bodies",
+      "peripheral_angles": [
+        "Article 315-323",
+        "Removal and Suspension",
+        "Independence safeguards"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Union Public Service Commission (UPSC). How many of the above statements are correct?",
+      "question_text_hi": "संघ लोक सेवा आयोग (UPSC) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Chairman and members of the UPSC are appointed by the President for a term of six years or until they attain the age of 65 years, whichever is earlier.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "A member of the UPSC is eligible for appointment as the Chairman of UPSC or of a State Public Service Commission, but for no other employment under the Government.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The President can suspend a member of the UPSC pending an inquiry by the Supreme Court into their misbehavior.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "UPSC के अध्यक्ष और सदस्यों की नियुक्ति राष्ट्रपति द्वारा 6 वर्ष की अवधि या 65 वर्ष की आयु प्राप्त करने तक (जो भी पहले हो) के लिए की जाती है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "UPSC का कोई सदस्य UPSC के अध्यक्ष या किसी राज्य लोक सेवा आयोग के अध्यक्ष के रूप में नियुक्ति के लिए पात्र होता है, लेकिन सरकार के अधीन किसी अन्य रोजगार के लिए नहीं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "राष्ट्रपति, सर्वोच्च न्यायालय द्वारा कदाचार की जांच किए जाने के लंबित रहने तक UPSC के किसी सदस्य को निलंबित कर सकते हैं।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "All three statements are correct. Statement 1 accurately states tenure and age limit (6/65). Statement 2 correctly outlines post-retirement employment restrictions under Article 316. Statement 3 correctly notes that the President has the explicit power to suspend a UPSC member during the Supreme Court's inquiry into misbehavior.",
+      "explanation_hi": "तीनों कथन सही हैं। कथन 1 कार्यकाल और आयु सीमा (6/65) को सही ढंग से बताता है। कथन 2 अनुच्छेद 316 के तहत सेवानिवृत्ति के बाद रोजगार प्रतिबंधों का सही उल्लेख करता है। कथन 3 सही ढंग से बताता है कि राष्ट्रपति को कदाचार पर उच्चतम न्यायालय की जांच के दौरान UPSC सदस्य को निलंबित करने की शक्ति प्राप्त है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "whichever is earlier",
+        "suspend a member"
+      ],
+      "trap_keywords_hi": [
+        "जो भी पहले हो",
+        "निलंबित कर सकते हैं"
+      ],
+      "peer_accuracy": 45.2,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "db6085f9-4828-5c6d-9934-ffe3a127a46e",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Anti-Defection Law",
+      "concept_cluster": "Tenth Schedule",
+      "peripheral_angles": [
+        "Speaker's role",
+        "Judicial review",
+        "Merger exception"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Tenth Schedule of the Constitution (Anti-Defection Law), consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "संविधान की दसवीं अनुसूची (दल-बदल विरोधी कानून) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The law provides that an elected member of a House gets disqualified if they voluntarily give up membership of their political party.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Nominated members of Parliament are exempted from disqualification if they join any political party within six months of taking their seat.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The decision of the Presiding Officer regarding disqualification under the Tenth Schedule is completely immune from judicial review.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "कानून में यह प्रावधान है कि यदि सदन का कोई निर्वाचित सदस्य स्वेच्छा से अपनी राजनीतिक दल की सदस्यता छोड़ देता है, तो वह अयोग्य हो जाता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "संसद के मनोनीत सदस्यों को अपना पद ग्रहण करने के छह महीने के भीतर किसी भी राजनीतिक दल में शामिल होने पर अयोग्यता से छूट दी जाती है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "दसवीं अनुसूची के तहत अयोग्यता के संबंध में पीठासीन अधिकारी का निर्णय न्यायिक समीक्षा से पूरी तरह सुरक्षित है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct (voluntary resignation of party membership triggers disqualification). Statement 2 is incorrect because nominated members can join a party only within *the first six months* of taking their seat; after that, joining a party leads to disqualification. Statement 3 is incorrect because the Supreme Court in the Kihoto Hollohan case ruled that the Speaker's decision is subject to judicial review.",
+      "explanation_hi": "कथन 1 सही है (दल की सदस्यता स्वेच्छा से छोड़ना अयोग्यता का कारण बनता है)। कथन 2 गलत है क्योंकि मनोनीत सदस्य पद ग्रहण करने के *पहले छह महीने* के भीतर ही पार्टी में शामिल हो सकते हैं; उसके बाद शामिल होने पर अयोग्यता लागू होती है। कथन 3 गलत है क्योंकि किहोतो होलोहन मामले में सर्वोच्च न्यायालय ने फैसला सुनाया था कि स्पीकर का निर्णय न्यायिक समीक्षा के अधीन है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "within six months",
+        "immune from judicial review"
+      ],
+      "trap_keywords_hi": [
+        "छह महीने के भीतर",
+        "न्यायिक समीक्षा से सुरक्षित"
+      ],
+      "peer_accuracy": 69.8,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "39e4161c-549b-59f5-9c7e-64d31eb84792",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Parliamentary Sessions",
+      "concept_cluster": "Sittings and Dissolution of Parliament",
+      "peripheral_angles": [
+        "Prorogation vs Dissolution",
+        "Lapsing of Bills",
+        "Article 85"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the dissolution of the Lok Sabha and its effects on pending bills. How many of the above statements are correct?",
+      "question_text_hi": "लोकसभा के विघटन और लंबित विधेयकों पर इसके प्रभावों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "A bill pending in the Lok Sabha lapses on its dissolution, whether it originated in the Lok Sabha or was transmitted to it by the Rajya Sabha.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "A bill passed by the Lok Sabha and pending in the Rajya Sabha lapses upon the dissolution of the Lok Sabha.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "A bill pending in the Rajya Sabha which has not been passed by the Lok Sabha lapses when the Lok Sabha is dissolved.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "लोकसभा में लंबित कोई भी विधेयक इसके विघटन पर व्यपगत (lapse) हो जाता है, चाहे वह लोकसभा में शुरू हुआ हो या राज्यसभा द्वारा भेजा गया हो।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "लोकसभा द्वारा पारित और राज्यसभा में लंबित विधेयक लोकसभा के विघटन पर व्यपगत हो जाता है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "राज्यसभा में लंबित एक ऐसा विधेयक जिसे लोकसभा ने पारित नहीं किया है, लोकसभा के विघटन पर व्यपगत हो जाता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statements 1 and 2 are correct according to Article 107 rules on lapsing of bills. Statement 3 is incorrect because a bill pending *only* in the Rajya Sabha that has not been passed by the Lok Sabha does *not* lapse upon Lok Sabha's dissolution.",
+      "explanation_hi": "विधेयकों के व्यपगत होने से संबंधित अनुच्छेद 107 के नियमों के अनुसार कथन 1 और 2 सही हैं। कथन 3 गलत है क्योंकि राज्यसभा में लंबित ऐसा विधेयक जिसे लोकसभा ने पारित नहीं किया है, लोकसभा के विघटन पर व्यपगत *नहीं* होता है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "pending in the Rajya Sabha",
+        "lapses"
+      ],
+      "trap_keywords_hi": [
+        "राज्यसभा में लंबित",
+        "व्यपगत हो जाता है"
+      ],
+      "peer_accuracy": 51.4,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "OPTION_PAIR_STRUCTURE"
+      ]
+    },
+    {
+      "id": "fe5aa7f1-833f-5bd8-9c18-a25aaa5bf134",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Polity",
+      "module_name": "Parliamentary Procedures & Constitutional Bodies",
+      "topic": "Finance Commission",
+      "concept_cluster": "Constitutional Bodies",
+      "peripheral_angles": [
+        "Article 280",
+        "Composition and functions",
+        "Recommendations advisory nature"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Finance Commission of India, consider the following statements. How many of the above statements are correct?",
+      "question_text_hi": "भारत के वित्त आयोग के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It is a quasi-judicial constitutional body constituted by the President every fifth year or even earlier if considered necessary.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The recommendations made by the Finance Commission are binding on the Central Government in matters of tax devolution to states.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The Constitution specifies the qualifications of members of the Finance Commission and the manner in which they should be selected.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह राष्ट्रपति द्वारा हर पांचवें वर्ष या आवश्यक समझे जाने पर उससे पहले गठित एक अर्ध-न्यायिक संवैधानिक निकाय है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "राज्यों को करों के हस्तांतरण के मामलों में वित्त आयोग की सिफारिशें केंद्र सरकार पर बाध्यकारी होती हैं।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "संविधान वित्त आयोग के सदस्यों की योग्यताओं और उनके चयन के तरीके को स्पष्ट रूप से निर्दिष्ट करता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct (Article 280 quasi-judicial body). Statement 2 is incorrect because recommendations of the Finance Commission are *advisory* in nature and not binding on the government. Statement 3 is incorrect because the Constitution empowers Parliament to determine qualifications and selection methods (Parliament enacted the Finance Commission Act, 1951 for this).",
+      "explanation_hi": "कथन 1 सही है (अनुच्छेद 280 के तहत अर्ध-न्यायिक निकाय)। कथन 2 गलत है क्योंकि वित्त आयोग की सिफारिशें प्रकृति में *सलाहकार* होती हैं, सरकार पर बाध्यकारी नहीं। कथन 3 गलत है क्योंकि संविधान संसद को योग्यता और चयन के तरीके निर्धारित करने का अधिकार देता है (संसद ने इसके लिए वित्त आयोग अधिनियम, 1951 बनाया है)।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "binding on the Central Government",
+        "Constitution specifies the qualifications"
+      ],
+      "trap_keywords_hi": [
+        "केंद्र सरकार पर बाध्यकारी",
+        "संविधान... निर्दिष्ट करता है"
+      ],
+      "peer_accuracy": 28.3,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "7d4345ea-1a82-57bb-a001-eb4317c3b35d",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Liquidity Adjustment Facility",
+      "concept_cluster": "RBI Monetary Policy Tools",
+      "peripheral_angles": [
+        "Repo Rate",
+        "Reverse Repo Rate",
+        "Standing Deposit Facility"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Liquidity Adjustment Facility (LAF) of the Reserve Bank of India. How many of the above statements are correct?",
+      "question_text_hi": "भारतीय रिजर्व बैंक की तरलता समायोजन सुविधा (LAF) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "LAF is the primary operational instrument for managing liquidity in the banking system through overnight or term repo and reverse repo operations.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The Standing Deposit Facility (SDF) requires eligible entities to pledge collateral securities to absorb liquidity from the system.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "All scheduled commercial banks, barring Regional Rural Banks, are mandated to maintain the Cash Reserve Ratio (CRR) with the RBI.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "LAF ओवरनाइट या टर्म रेपो और रिवर्स रेपो संचालन के माध्यम से बैंकिंग प्रणाली में तरलता के प्रबंधन के लिए प्राथमिक परिचालन उपकरण है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "स्थाई जमा सुविधा (SDF) के तहत प्रणाली से तरलता को अवशोषित करने के लिए पात्र संस्थाओं को संपार्श्विक प्रतिभूतियां (collateral) गिरवी रखनी होती हैं।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "क्षेत्रीय ग्रामीण बैंकों को छोड़कर सभी अनुसूचित वाणिज्यिक बैंकों को आरबीआई के पास नकद आरक्षित अनुपात (CRR) बनाए रखना अनिवार्य है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct as LAF is RBI's primary tool for managing daily liquidity. Statement 2 is incorrect because SDF is an uncollateralized liquidity absorption tool. Statement 3 is incorrect because Regional Rural Banks (RRBs) are also required to maintain CRR.",
+      "explanation_hi": "कथन 1 सही है क्योंकि LAF दैनिक तरलता प्रबंधन के लिए आरबीआई का प्राथमिक उपकरण है। कथन 2 गलत है क्योंकि SDF एक गैर-संपार्श्विक (uncollateralized) तरलता अवशोषण उपकरण है। कथन 3 गलत है क्योंकि क्षेत्रीय ग्रामीण बैंकों (RRBs) को भी CRR बनाए रखना आवश्यक है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "uncollateralized",
+        "Regional Rural Banks"
+      ],
+      "trap_keywords_hi": [
+        "गैर-संपार्श्विक",
+        "क्षेत्रीय ग्रामीण बैंक"
+      ],
+      "peer_accuracy": 42.1,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "3573ad23-32c7-5efd-b97a-2530ae35e294",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Inflation Targeting",
+      "concept_cluster": "Monetary Policy Framework",
+      "peripheral_angles": [
+        "CPI-Combined",
+        "Monetary Policy Committee",
+        "Filing of Report"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the inflation-targeting framework in India, consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "भारत में मुद्रास्फीति-लक्ष्यीकरण (inflation-targeting) ढांचे के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The inflation target is set by the Central Government in consultation with the Reserve Bank of India once every five years.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The statutory target is anchored to the Consumer Price Index (CPI) combined index.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "मुद्रास्फीति लक्ष्य को केंद्र सरकार द्वारा भारतीय रिजर्व बैंक के परामर्श से प्रत्येक पाँच वर्ष में एक बार निर्धारित किया जाता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "वैधानिक लक्ष्य उपभोक्ता मूल्य सूचकांक (CPI) संयुक्त सूचकांक पर आधारित है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Both statements are factually correct. Under the RBI Act, 1934, the Central Government, in consultation with RBI, determines the inflation target in terms of CPI-Combined once in every 5 years (currently 4% with a band of +/- 2%).",
+      "explanation_hi": "दोनों कथन तथ्यात्मक रूप से सही हैं। आरबीआई अधिनियम, 1934 के तहत, केंद्र सरकार, आरबीआई के परामर्श से, हर 5 साल में एक बार CPI-संयुक्त के संदर्भ में मुद्रास्फीति लक्ष्य निर्धारित करती है (वर्तमान में +/- 2% की सीमा के साथ 4%)।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "once every five years",
+        "CPI combined"
+      ],
+      "trap_keywords_hi": [
+        "प्रत्येक पाँच वर्ष में एक बार",
+        "CPI संयुक्त"
+      ],
+      "peer_accuracy": 78.4,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "4c369d0e-ab95-5f3f-81ad-ac49c5948ff5",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Capital Account Convertibility",
+      "concept_cluster": "External Sector & Balance of Payments",
+      "peripheral_angles": [
+        "Tarapore Committee",
+        "Current Account Convertibility",
+        "FDI and FPI"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding Capital Account Convertibility (CAC) in India. How many of the above statements are correct?",
+      "question_text_hi": "भारत में पूंजी खाता परिवर्तनीयता (CAC) के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "India currently has full capital account convertibility for all resident individuals.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "The Tarapore Committee (I and II) laid down roadmap milestones for achieving full capital account convertibility in India.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Current account convertibility is mandated under Article VIII of the IMF's Articles of Agreement, which India accepted in 1994.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "भारत में वर्तमान में सभी निवासी व्यक्तियों के लिए पूर्ण पूंजी खाता परिवर्तनीयता है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "तारापोरे समिति (I और II) ने भारत में पूर्ण पूंजी खाता परिवर्तनीयता प्राप्त करने के लिए रोडमैप मील के पत्थर तय किए थे।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "चालू खाता परिवर्तनीयता IMF के अनुच्छेद VIII के तहत अनिवार्य है, जिसे भारत ने 1994 में स्वीकार किया था।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect because India has partial capital account convertibility for residents (governed by Liberalised Remittance Scheme limits). Statements 2 and 3 are correct.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि भारत में निवासियों के लिए आंशिक पूंजी खाता परिवर्तनीयता है (जो उदारीकृत प्रेषण योजना की सीमाओं द्वारा शासित है)। कथन 2 और 3 सही हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "full capital account convertibility",
+        "resident individuals"
+      ],
+      "trap_keywords_hi": [
+        "पूर्ण पूंजी खाता परिवर्तनीयता",
+        "निवासी व्यक्ति"
+      ],
+      "peer_accuracy": 51.2,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "5e61845f-a758-5635-95fd-bb6728fe21d5",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Statutory Liquidity Ratio",
+      "concept_cluster": "Banking Regulation & Monetary Tools",
+      "peripheral_angles": [
+        "CRAR",
+        "Basel III Norms",
+        "G-Secs"
+      ],
+      "csat_category": null,
+      "question_text": "Which of the following assets can be counted by commercial banks to maintain the Statutory Liquidity Ratio (SLR)?",
+      "question_text_hi": "वैधानिक तरलता अनुपात (SLR) को बनाए रखने के लिए वाणिज्यिक बैंकों द्वारा निम्नलिखित में से किन परिसंपत्तियों की गणना की जा सकती है?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Cash in hand",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Gold owned by the bank",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Unencumbered approved government securities (G-Secs)",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "हाथ में नकदी",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "बैंक के स्वामित्व वाला सोना",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भारमुक्त अनुमोदित सरकारी प्रतिभूतियां (G-Secs)",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1, 2 and 3"
+        },
+        {
+          "key": "D",
+          "text": "1 and 2 only"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "1, 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "केवल 1 और 2"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "All three assets—cash, gold, and unencumbered approved securities (such as Central and State Government securities)—qualify for maintaining SLR under Section 24 of the Banking Regulation Act, 1949.",
+      "explanation_hi": "बैंकिंग विनियमन अधिनियम, 1949 की धारा 24 के तहत SLR बनाए रखने के लिए तीनों परिसंपत्तियां—नकदी, सोना, और भारमुक्त अनुमोदित प्रतिभूतियां (जैसे केंद्र और राज्य सरकार की प्रतिभूतियां) अर्हता प्राप्त करती हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "unencumbered",
+        "approved government securities"
+      ],
+      "trap_keywords_hi": [
+        "भारमुक्त",
+        "अनुमोदित सरकारी प्रतिभूतियां"
+      ],
+      "peer_accuracy": 71.9,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "OPTION_PAIR_STRUCTURE"
+      ]
+    },
+    {
+      "id": "b9e4aff2-1d06-5004-ba35-0f683511900e",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Balance of Payments",
+      "concept_cluster": "External Sector",
+      "peripheral_angles": [
+        "Invisibles",
+        "Capital Account",
+        "Current Account Deficit"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following items of a country's Balance of Payments. Which of the above are included in the 'Current Account'?",
+      "question_text_hi": "किसी देश के भुगतान संतुलन (BoP) की निम्नलिखित मदों पर विचार कीजिए। उपर्युक्त में से कौन सी मदें 'चालू खाता' (Current Account) में शामिल हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Export and import of software services",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Remittances received from overseas workers",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "External Commercial Borrowings (ECBs)",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Foreign Direct Investment (FDI) inflows",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "सॉफ्टवेयर सेवाओं का निर्यात और आयात",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "विदेशी श्रमिकों से प्राप्त प्रेषण (Remittances)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बाहरी वाणिज्यिक उधार (ECBs)",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "प्रत्यक्ष विदेशी निवेश (FDI) अंतःप्रवाह",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "1, 2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "3 and 4 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 and 4"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1, 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 3 और 4"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 और 4"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Software services (invisible trade) and worker remittances (unilateral transfers) form part of the Current Account. ECBs and FDI inflows create liabilities or assets involving foreign exchange and belong to the Capital Account.",
+      "explanation_hi": "सॉफ्टवेयर सेवाएं (अदृश्य व्यापार) और श्रमिक प्रेषण (एकतरफा हस्तांतरण) चालू खाते का हिस्सा हैं। ECB और FDI अंतःप्रवाह विदेशी मुद्रा से जुड़ी देनदारियां या परिसंपत्तियां बनाते हैं और पूंजी खाते के अंतर्गत आते हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "Remittances",
+        "External Commercial Borrowings"
+      ],
+      "trap_keywords_hi": [
+        "प्रेषण",
+        "बाहरी वाणिज्यिक उधार"
+      ],
+      "peer_accuracy": 74.2,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "4002405a-d12c-549a-b866-268f0f85a463",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Open Market Operations",
+      "concept_cluster": "RBI Monetary Tools",
+      "peripheral_angles": [
+        "G-Sec Acquisition Programme",
+        "Sterilization",
+        "Liquidity Management"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding Open Market Operations (OMOs) conducted by the RBI. Which of the statements given above is/are correct?",
+      "question_text_hi": "आरबीआई द्वारा संचालित खुले बाजार की क्रियाओं (OMOs) के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "OMOs involve the direct sale or purchase of government securities by the central bank to regulate money supply in the economy.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "When the RBI purchases government securities from the market, it leads to a contraction of liquidity in the banking system.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "OMOs में अर्थव्यवस्था में मुद्रा आपूर्ति को विनियमित करने के लिए केंद्रीय बैंक द्वारा सरकारी प्रतिभूतियों की प्रत्यक्ष बिक्री या खरीद शामिल है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "जब आरबीआई बाजार से सरकारी प्रतिभूतियां खरीदता है, तो इससे बैंकिंग प्रणाली में तरलता का संकुचन होता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct. Statement 2 is incorrect because when RBI *purchases* securities, it injects rupees into the market, leading to an expansion of liquidity, not contraction.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि जब आरबीआई प्रतिभूतियां *खरीदता* है, तो यह बाजार में रुपये डालता है, जिससे तरलता का विस्तार होता है, संकुचन नहीं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "contraction of liquidity",
+        "purchases"
+      ],
+      "trap_keywords_hi": [
+        "तरलता का संकुचन",
+        "खरीदता है"
+      ],
+      "peer_accuracy": 82.5,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "a1a6dce3-d853-5bc3-a6b9-49998f8f65c1",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "WPI versus CPI",
+      "concept_cluster": "Inflation Measurement",
+      "peripheral_angles": [
+        "Office of Economic Adviser",
+        "NSO",
+        "Services sector inflation"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements comparing the Wholesale Price Index (WPI) and the Consumer Price Index (CPI) in India. How many of the above statements are correct?",
+      "question_text_hi": "भारत में थोक मूल्य सूचकांक (WPI) और उपभोक्ता मूल्य सूचकांक (CPI) की तुलना करते हुए निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "WPI is published by the National Statistical Office (NSO), Ministry of Statistics and Programme Implementation.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Unlike CPI, WPI does not capture changes in prices of services.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Manufactured products carry the highest weight in the WPI basket.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "WPI सांख्यिकी और कार्यक्रम कार्यान्वयन मंत्रालय के राष्ट्रीय सांख्यिकी कार्यालय (NSO) द्वारा प्रकाशित किया जाता है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "CPI के विपरीत, WPI सेवाओं की कीमतों में बदलाव को शामिल नहीं करता है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "WPI बास्केट में विनिर्मित उत्पादों (Manufactured products) का भारांक (weight) सबसे अधिक होता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect because WPI is released by the Office of Economic Adviser, Ministry of Commerce and Industry (while CPI is released by NSO). Statements 2 and 3 are correct.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि WPI वाणिज्य और उद्योग मंत्रालय के आर्थिक सलाहकार कार्यालय द्वारा जारी किया जाता है (जबकि CPI NSO द्वारा जारी किया जाता है)। कथन 2 और 3 सही हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "National Statistical Office",
+        "Office of Economic Adviser"
+      ],
+      "trap_keywords_hi": [
+        "राष्ट्रीय सांख्यिकी कार्यालय",
+        "आर्थिक सलाहकार कार्यालय"
+      ],
+      "peer_accuracy": 45.8,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7291776d-dfd2-527d-8cc0-d19e8c8fe7af",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Special Drawing Rights (SDR)",
+      "concept_cluster": "International Monetary System & Forex Reserves",
+      "peripheral_angles": [
+        "IMF",
+        "Foreign Exchange Reserves",
+        "Currency Basket"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following currencies included in the International Monetary Fund's (IMF) Special Drawing Rights (SDR) basket. How many of the above are part of the SDR basket?",
+      "question_text_hi": "अंतर्राष्ट्रीय मुद्रा कोष (IMF) की विशेष आहरण अधिकार (SDR) टोकरी में शामिल निम्नलिखित मुद्राओं पर विचार कीजिए। उपर्युक्त में से कितनी मुद्राएँ SDR टोकरी का हिस्सा हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Indian Rupee",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Chinese Yuan (Renminbi)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Japanese Yen",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Australian Dollar",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "भारतीय रुपया",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "चीनी युआन (रेनमिनबी)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "जापानी येन",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "ऑस्ट्रेलियन डॉलर",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only two"
+        },
+        {
+          "key": "B",
+          "text": "Only three"
+        },
+        {
+          "key": "C",
+          "text": "All four"
+        },
+        {
+          "key": "D",
+          "text": "Only one"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल दो"
+        },
+        {
+          "key": "B",
+          "text": "केवल तीन"
+        },
+        {
+          "key": "C",
+          "text": "सभी चार"
+        },
+        {
+          "key": "D",
+          "text": "केवल एक"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "The SDR basket comprises 5 currencies: US Dollar, Euro, Chinese Yuan, Japanese Yen, and British Pound. Indian Rupee and Australian Dollar are not part of it.",
+      "explanation_hi": "SDR टोकरी में 5 मुद्राएं शामिल हैं: अमेरिकी डॉलर, यूरो, चीनी युआन, जापानी येन और ब्रिटिश पाउंड। भारतीय रुपया और ऑस्ट्रेलियन डॉलर इसका हिस्सा नहीं हैं।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "Indian Rupee",
+        "Chinese Yuan"
+      ],
+      "trap_keywords_hi": [
+        "भारतीय रुपया",
+        "चीनी युआन"
+      ],
+      "peer_accuracy": 28.6,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "f5115522-f386-52b6-bfcf-cf835d3380cb",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Marginal Standing Facility",
+      "concept_cluster": "RBI Liquidity Management",
+      "peripheral_angles": [
+        "Repo Rate",
+        "SLR window",
+        "Emergency liquidity"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Marginal Standing Facility (MSF). Which of the statements given above is/are correct?",
+      "question_text_hi": "सीमांत स्थायी सुविधा (MSF) के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "MSF is a penal rate at which scheduled commercial banks can borrow overnight funds from the RBI when they face severe liquidity shortfalls.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Banks can utilize their excess SLR securities holdings up to a specified limit to borrow under the MSF.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "MSF एक दंडनात्मक दर है जिस पर अनुसूचित वाणिज्यिक बैंक गंभीर तरलता की कमी का सामना करने पर आरबीआई से रात्रिक (overnight) ऋण ले सकते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "बैंक MSF के तहत ऋण लेने के लिए एक निर्दिष्ट सीमा तक अपनी अतिरिक्त SLR प्रतिभूतियों के होल्डिंग्स का उपयोग कर सकते हैं।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Both statements are correct. MSF acts as a safety valve for commercial banks against unanticipated liquidity shocks, allowing borrowing against unencumbered approved securities including excess SLR up to permissible limits.",
+      "explanation_hi": "दोनों कथन सही हैं। MSF अप्रत्याशित तरलता झटकों के खिलाफ वाणिज्यिक बैंकों के लिए एक सुरक्षा वाल्व के रूप में कार्य करता है, जो अनुमत सीमाओं तक अतिरिक्त SLR सहित भारमुक्त अनुमोदित प्रतिभूतियों के एवज में उधार लेने की अनुमति देता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "penal rate",
+        "excess SLR securities"
+      ],
+      "trap_keywords_hi": [
+        "दंडनात्मक दर",
+        "अतिरिक्त SLR प्रतिभूतियां"
+      ],
+      "peer_accuracy": 76.8,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE"
+      ]
+    },
+    {
+      "id": "8b815cd8-e610-54b5-affd-2613a8332907",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Economy",
+      "module_name": "Inflation, RBI Tools & External Sector",
+      "topic": "Nominal vs Real Effective Exchange Rate",
+      "concept_cluster": "External Sector & Exchange Rates",
+      "peripheral_angles": [
+        "NEER",
+        "REER",
+        "Inflation differential"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Nominal Effective Exchange Rate (NEER) and Real Effective Exchange Rate (REER) of a currency. How many of the above statements are correct?",
+      "question_text_hi": "किसी मुद्रा के नाममात्र प्रभावी विनिमय दर (NEER) और वास्तविक प्रभावी विनिमय दर (REER) के संबंध में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "NEER is the weighted average of bilateral nominal exchange rates of a home currency in terms of foreign currencies without adjusting for inflation differentials.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "REER adjusts NEER for inflation differentials between the home country and its trading partners, serving as an indicator of external competitiveness.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "A REER value significantly above 100 always indicates that the domestic currency is undervalued in international markets.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "NEER मुद्रास्फीति अंतर के लिए समायोजन किए बिना विदेशी मुद्राओं के संदर्भ में घरेलू मुद्रा के द्विपक्षीय नाममात्र विनिमय दरों का भारित औसत है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "REER घरेलू देश और उसके व्यापारिक साझेदारों के बीच मुद्रास्फीति अंतर के लिए NEER को समायोजित करता है, जो बाहरी प्रतिस्पर्धा के संकेतक के रूप में कार्य करता है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "100 से काफी ऊपर REER मान हमेशा यह इंगित करता है कि घरेलू मुद्रा अंतरराष्ट्रीय बाजारों में कम मूल्यांकित (undervalued) है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statements 1 and 2 are correct definitions. Statement 3 is incorrect because a REER above 100 indicates overvaluation (loss of competitiveness), not undervaluation.",
+      "explanation_hi": "कथन 1 और 2 सही परिभाषाएँ हैं। कथन 3 गलत है क्योंकि 100 से ऊपर का REER अधिक मूल्यांकन (overvaluation) यानी प्रतिस्पर्धा में कमी को दर्शाता है, न कि कम मूल्यांकन।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "significantly above 100",
+        "undervalued"
+      ],
+      "trap_keywords_hi": [
+        "100 से काफी ऊपर",
+        "कम मूल्यांकित"
+      ],
+      "peer_accuracy": 39.4,
+      "created_at": "2026-12-20T12:20:54Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "CONTRAST_FLAWED_REASON"
+      ]
+    }
+  ]
+}

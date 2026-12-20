@@ -199,7 +199,7 @@ export default function QuizPlayer({
   ];
 
   return (
-    <div className="bg-paper-grid min-h-screen bg-[#F6F1E7] pb-24 text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6] lg:pb-10">
+    <div className="bg-paper-grid min-h-screen overflow-x-hidden bg-[#F6F1E7] pb-32 text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6] lg:pb-10">
       {/* Top Distraction-Free Exam Header */}
       <QuizHeader
         quiz={quiz}
@@ -249,11 +249,11 @@ export default function QuizPlayer({
       )}
 
       {/* Main 2-Column Exam Workspace */}
-      <main className="mx-auto max-w-7xl px-3 pt-4 sm:px-6 sm:pt-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+      <main className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Left Column: Active Question Sheet */}
           <section className="lg:col-span-8">
-            <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-6">
+            <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-6 lg:p-8">
               {/* Question Top Metadata Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C3] pb-3.5 dark:border-[#2E2A24]">
                 <div className="flex flex-wrap items-center gap-2">
@@ -317,43 +317,10 @@ export default function QuizPlayer({
                 </div>
               </div>
 
-              {/* Compact 3-Round Tagging Bar */}
-              <div className="mt-3 flex flex-wrap items-center gap-2 border-b border-[#DED5C3] pb-3 dark:border-[#2E2A24]">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
-                  Round:
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {roundButtons.map((rb) => {
-                    const active = currentRoundTag === rb.value;
-                    return (
-                      <button
-                        key={rb.value}
-                        type="button"
-                        disabled={isSubmitting}
-                        aria-pressed={active}
-                        onClick={() =>
-                          telemetry.setRoundTag(
-                            currentQuestion.id,
-                            active ? null : rb.value
-                          )
-                        }
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition ${
-                          active
-                            ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] shadow-sm dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
-                            : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                        }`}
-                      >
-                        {rb.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               {/* Question Stem */}
-              <div className="mt-4">
-                <p
-                  className={`text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${
+              <div className="mt-5">
+                <div
+                  className={`whitespace-pre-line text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base md:text-[17px] ${
                     isHi ? 'font-devanagari leading-relaxed' : ''
                   }`}
                 >
@@ -367,7 +334,7 @@ export default function QuizPlayer({
                     active={isRevealed}
                     lightSurface={isPaper}
                   />
-                </p>
+                </div>
               </div>
 
               {/* Statement-Level Reading Tracker */}
@@ -408,15 +375,79 @@ export default function QuizPlayer({
                 }
               />
 
-              {/* Confidence Calibration Selector */}
-              <ConfidenceSelector
-                confidenceTag={currentTelemetry.confidence_tag}
-                isFiftyFiftyAutoActive={isFiftyFiftyActive}
-                disabled={isRevealed || isSubmitting}
-                onSelect={(tag) =>
-                  telemetry.setConfidenceTag(currentQuestion.id, tag)
-                }
-              />
+              {/* Practice: inline Show Answer (mobile/tablet) */}
+              {mode === 'practice' && !isRevealed && (
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() =>
+                    telemetry.markPracticeChecked(currentQuestion.id)
+                  }
+                  className={`mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#14532D]/35 bg-[#14532D]/10 px-4 text-sm font-semibold text-[#14532D] transition active:scale-[0.98] dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7] lg:hidden ${
+                    isHi ? 'font-devanagari' : ''
+                  }`}
+                >
+                  <Eye className="h-4 w-4" />
+                  {copy.checkAnswer}
+                </button>
+              )}
+
+              {/* Secondary calibration tools (collapsed by default) */}
+              <details className="group mt-5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7]/60 dark:border-[#2E2A24] dark:bg-[#141311]/50">
+                <summary
+                  className={`flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 px-3.5 text-xs font-semibold text-[#5C564C] dark:text-[#A39B8E] ${
+                    isHi ? 'font-devanagari' : ''
+                  }`}
+                >
+                  <span>
+                    {isHi
+                      ? 'कॉन्फिडेंस और राउंड टैग (वैकल्पिक)'
+                      : 'Confidence & round tags (optional)'}
+                  </span>
+                  <span className="text-[10px] transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <div className="space-y-3 px-3 pb-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                      Round:
+                    </span>
+                    {roundButtons.map((rb) => {
+                      const active = currentRoundTag === rb.value;
+                      return (
+                        <button
+                          key={rb.value}
+                          type="button"
+                          disabled={isSubmitting}
+                          aria-pressed={active}
+                          onClick={() =>
+                            telemetry.setRoundTag(
+                              currentQuestion.id,
+                              active ? null : rb.value
+                            )
+                          }
+                          className={`min-h-[40px] rounded-full border px-3 font-mono text-[11px] font-medium transition ${
+                            active
+                              ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] shadow-sm dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
+                              : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                          }`}
+                        >
+                          {rb.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <ConfidenceSelector
+                    confidenceTag={currentTelemetry.confidence_tag}
+                    isFiftyFiftyAutoActive={isFiftyFiftyActive}
+                    disabled={isRevealed || isSubmitting}
+                    onSelect={(tag) =>
+                      telemetry.setConfidenceTag(currentQuestion.id, tag)
+                    }
+                  />
+                </div>
+              </details>
 
               {/* Practice Mode Post-Check Reveal Panel */}
               {isRevealed && (
@@ -515,37 +546,37 @@ export default function QuizPlayer({
       {/* Mobile-First Thumb-Friendly Fixed Bottom Bar */}
       <nav
         aria-label="Mobile question controls"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DED5C3] bg-[#F6F1E7]/95 px-3 py-2.5 backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#141311]/95 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DED5C3] bg-[#F6F1E7]/95 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#141311]/95 lg:hidden"
       >
         <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
           <button
             type="button"
             disabled={isFirst || isSubmitting}
             onClick={() => telemetry.goToQuestion(telemetry.currentIndex - 1)}
-            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-3.5 text-xs font-semibold text-[#1A1815] transition active:scale-[0.98] disabled:opacity-40 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6]"
+            className="inline-flex h-12 items-center justify-center gap-1 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-3.5 text-xs font-semibold text-[#1A1815] transition active:scale-[0.98] disabled:opacity-40 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6]"
           >
             <ChevronLeft className="h-4 w-4" />
             {copy.previous}
           </button>
 
-          {mode === 'practice' && !isRevealed && (
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => telemetry.markPracticeChecked(currentQuestion.id)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#14532D]/35 bg-[#14532D]/10 px-3 text-xs font-semibold text-[#14532D] transition active:scale-[0.98] dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]"
-            >
-              <CheckCircle2 className="h-4 w-4" />
-              {copy.checkAnswer}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setMobilePaletteOpen(true)}
+            aria-label="Open question palette"
+            className="inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#14532D]/30 bg-[#14532D]/10 px-2 font-mono text-xs font-semibold text-[#14532D] tabular-nums transition active:scale-[0.98] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]"
+          >
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span className="truncate">
+              Q {telemetry.currentIndex + 1}/{questions.length}
+            </span>
+          </button>
 
           {!isLast ? (
             <button
               type="button"
               disabled={isSubmitting}
               onClick={() => telemetry.goToQuestion(telemetry.currentIndex + 1)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-[#1A1815] px-4 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
+              className="inline-flex h-12 items-center justify-center gap-1 rounded-xl bg-[#1A1815] px-4 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
             >
               {copy.saveNext}
               <ChevronRight className="h-4 w-4" />
@@ -555,7 +586,7 @@ export default function QuizPlayer({
               type="button"
               disabled={isSubmitting}
               onClick={() => setConfirmOpen(true)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1A1815] px-4 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
+              className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-[#1A1815] px-4 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
             >
               <Send className="h-3.5 w-3.5" />
               {copy.submitTest}
@@ -574,7 +605,7 @@ export default function QuizPlayer({
           onClick={() => setMobilePaletteOpen(false)}
         >
           <div
-            className="max-h-[82vh] w-full overflow-y-auto p-3"
+            className="max-h-[82vh] w-full overflow-y-auto p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
             <QuestionPalette
