@@ -200,12 +200,17 @@ export async function submitQuizAttempt(params: {
   // 2. Write to Supabase if configured and an authenticated session is active
   const client = getSupabaseBrowserClient();
   if (client) {
-    try {
-      const {
-        data: { user },
-      } = await client.auth.getUser();
+    const {
+      data: { user },
+    } = await client.auth.getUser();
 
-      if (user) {
+    if (user) {
+      const isUuidQuiz =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          params.quiz.id
+        );
+
+      if (isUuidQuiz) {
         const supabaseAttempt: Attempt = { ...attempt, user_id: user.id };
         const { data: savedAttempt, error: attemptErr } = await client
           .from('attempts')
@@ -213,36 +218,46 @@ export async function submitQuizAttempt(params: {
           .select('id')
           .single();
 
-        if (!attemptErr && savedAttempt) {
-          if (telemetryRows.length > 0) {
-            const rowsForDb = telemetryRows.map((row) => ({
-              ...row,
-              attempt_id: savedAttempt.id,
-            }));
-            await client
-              .from('question_telemetry')
-              .upsert(rowsForDb, { onConflict: 'attempt_id,question_id' });
-          }
+        if (attemptErr || !savedAttempt) {
+          throw new Error(
+            attemptErr?.message
+              ? `Failed to save your attempt to SahiTick cloud: ${attemptErr.message}`
+              : 'Failed to save your attempt to SahiTick cloud. Please retry.'
+          );
+        }
 
-          const canonicalAttempt: Attempt = {
-            ...supabaseAttempt,
-            id: savedAttempt.id,
-          };
-          const canonicalTelemetry = telemetryRows.map((r) => ({
-            ...r,
+        if (telemetryRows.length > 0) {
+          const rowsForDb = telemetryRows.map((row) => ({
+            ...row,
             attempt_id: savedAttempt.id,
           }));
-          mirrorToLocalStorage(canonicalAttempt, canonicalTelemetry);
+          const { error: telemetryErr } = await client
+            .from('question_telemetry')
+            .upsert(rowsForDb, { onConflict: 'attempt_id,question_id' });
 
-          return {
-            attempt: canonicalAttempt,
-            telemetryRows: canonicalTelemetry,
-            savedTo: 'supabase+local',
-          };
+          if (telemetryErr) {
+            throw new Error(
+              `Failed to save question telemetry: ${telemetryErr.message}`
+            );
+          }
         }
+
+        const canonicalAttempt: Attempt = {
+          ...supabaseAttempt,
+          id: savedAttempt.id,
+        };
+        const canonicalTelemetry = telemetryRows.map((r) => ({
+          ...r,
+          attempt_id: savedAttempt.id,
+        }));
+        mirrorToLocalStorage(canonicalAttempt, canonicalTelemetry);
+
+        return {
+          attempt: canonicalAttempt,
+          telemetryRows: canonicalTelemetry,
+          savedTo: 'supabase+local',
+        };
       }
-    } catch {
-      // Local mirror already persisted; fall through safely
     }
   }
 
@@ -421,7 +436,65 @@ export async function getAttemptWithTelemetry(attemptId: string): Promise<{
     };
   }
 
-  // Check local mirror first for instant load
+  // When authenticated with Supabase, check Supabase first (prevents cross-account localStorage bleed)
+  const client = getSupabaseBrowserClient();
+  if (client) {
+    try {
+      const {
+        data: { user },
+      } = await client.auth.getUser();
+
+      if (user) {
+        const [attemptRes, telemetryRes] = await Promise.all([
+          client
+            .from('attempts')
+            .select('*')
+            .eq('id', attemptId)
+            .eq('user_id', user.id)
+            .maybeSingle(),
+          client
+            .from('question_telemetry')
+            .select('*')
+            .eq('attempt_id', attemptId)
+            .order('question_order', { ascending: true }),
+        ]);
+
+        if (!attemptRes.error && attemptRes.data) {
+          return {
+            attempt: attemptRes.data as Attempt,
+            telemetry: (telemetryRes.data ?? []) as QuestionTelemetry[],
+            source: 'supabase',
+          };
+        }
+
+        // Only allow local mirror fallback if it explicitly belongs to this authenticated user
+        const localAttemptsForUser = readLocalJson<Attempt[]>(
+          STORAGE_KEYS.ATTEMPTS,
+          []
+        );
+        const ownLocalAttempt =
+          localAttemptsForUser.find(
+            (a) => a.id === attemptId && a.user_id === user.id
+          ) ?? null;
+        if (ownLocalAttempt) {
+          const localTelemetryMap = readLocalJson<
+            Record<string, QuestionTelemetry[]>
+          >(STORAGE_KEYS.TELEMETRY, {});
+          return {
+            attempt: ownLocalAttempt,
+            telemetry: localTelemetryMap[attemptId] ?? [],
+            source: 'local',
+          };
+        }
+
+        return { attempt: null, telemetry: [], source: null };
+      }
+    } catch {
+      // Fall through to local mirror when offline
+    }
+  }
+
+  // Signed-out / local demo mode: read from localStorage
   const localAttempts = readLocalJson<Attempt[]>(STORAGE_KEYS.ATTEMPTS, []);
   const localAttempt = localAttempts.find((a) => a.id === attemptId) ?? null;
   if (localAttempt) {
@@ -435,48 +508,19 @@ export async function getAttemptWithTelemetry(attemptId: string): Promise<{
     };
   }
 
-  // Fallback to Supabase when available
-  const client = getSupabaseBrowserClient();
-  if (client) {
-    try {
-      const [attemptRes, telemetryRes] = await Promise.all([
-        client.from('attempts').select('*').eq('id', attemptId).single(),
-        client
-          .from('question_telemetry')
-          .select('*')
-          .eq('attempt_id', attemptId)
-          .order('question_order', { ascending: true }),
-      ]);
-
-      if (!attemptRes.error && attemptRes.data) {
-        return {
-          attempt: attemptRes.data as Attempt,
-          telemetry: (telemetryRes.data ?? []) as QuestionTelemetry[],
-          source: 'supabase',
-        };
-      }
-    } catch {
-      // Ignore and return null
-    }
-  }
-
   return { attempt: null, telemetry: [], source: null };
 }
 
 /**
  * Loads all persisted attempts and their telemetry rows (for Mistake Vault).
+ * Strict isolation: when authenticated with Supabase, NEVER merges anonymous or
+ * cross-account `localStorage` attempts into Mistake Vault.
  */
 export async function getAllAttemptsWithTelemetry(): Promise<{
   attempts: Attempt[];
   telemetryByAttemptId: Record<string, QuestionTelemetry[]>;
   source: 'supabase' | 'local';
 }> {
-  const localAttempts = readLocalJson<Attempt[]>(STORAGE_KEYS.ATTEMPTS, []);
-  const localTelemetry = readLocalJson<Record<string, QuestionTelemetry[]>>(
-    STORAGE_KEYS.TELEMETRY,
-    {}
-  );
-
   const client = getSupabaseBrowserClient();
   if (client) {
     try {
@@ -491,7 +535,15 @@ export async function getAllAttemptsWithTelemetry(): Promise<{
           .eq('user_id', user.id)
           .order('started_at', { ascending: false });
 
-        if (!error && dbAttempts && dbAttempts.length > 0) {
+        if (!error && dbAttempts) {
+          if (dbAttempts.length === 0) {
+            return {
+              attempts: [],
+              telemetryByAttemptId: {},
+              source: 'supabase',
+            };
+          }
+
           const attemptIds = dbAttempts.map((a) => a.id as string);
           const { data: dbTelemetry } = await client
             .from('question_telemetry')
@@ -499,41 +551,36 @@ export async function getAllAttemptsWithTelemetry(): Promise<{
             .in('attempt_id', attemptIds)
             .order('question_order', { ascending: true });
 
-          const mergedTelemetry: Record<string, QuestionTelemetry[]> = {
-            ...localTelemetry,
-          };
+          const dbTelemetryByAttemptId: Record<string, QuestionTelemetry[]> =
+            {};
           for (const row of (dbTelemetry ?? []) as QuestionTelemetry[]) {
-            if (!mergedTelemetry[row.attempt_id]) {
-              mergedTelemetry[row.attempt_id] = [];
+            if (!dbTelemetryByAttemptId[row.attempt_id]) {
+              dbTelemetryByAttemptId[row.attempt_id] = [];
             }
-            if (
-              !mergedTelemetry[row.attempt_id].some((r) => r.id === row.id)
-            ) {
-              mergedTelemetry[row.attempt_id].push(row);
-            }
-          }
-
-          const byId = new Map<string, Attempt>();
-          for (const a of dbAttempts as Attempt[]) byId.set(a.id, a);
-          for (const a of localAttempts) {
-            if (!byId.has(a.id)) byId.set(a.id, a);
+            dbTelemetryByAttemptId[row.attempt_id].push(row);
           }
 
           return {
-            attempts: Array.from(byId.values()).sort((a, b) =>
+            attempts: (dbAttempts as Attempt[]).sort((a, b) =>
               (b.submitted_at ?? b.started_at).localeCompare(
                 a.submitted_at ?? a.started_at
               )
             ),
-            telemetryByAttemptId: mergedTelemetry,
+            telemetryByAttemptId: dbTelemetryByAttemptId,
             source: 'supabase',
           };
         }
       }
     } catch {
-      // Fall through to local mirror
+      // Fall through only on network failure
     }
   }
+
+  const localAttempts = readLocalJson<Attempt[]>(STORAGE_KEYS.ATTEMPTS, []);
+  const localTelemetry = readLocalJson<Record<string, QuestionTelemetry[]>>(
+    STORAGE_KEYS.TELEMETRY,
+    {}
+  );
 
   return {
     attempts: localAttempts,
@@ -543,11 +590,52 @@ export async function getAllAttemptsWithTelemetry(): Promise<{
 }
 
 // ============================================================================
-// Mistake Vault Revision State Persistence
+// Mistake Vault Revision State Persistence (Supabase `mistake_revisions` + Local Demo Fallback)
 // ============================================================================
 
 export function getMistakeRevisionMap(): Record<string, string> {
   return readLocalJson<Record<string, string>>(STORAGE_KEYS.MISTAKE_REVISED, {});
+}
+
+export async function loadMistakeRevisionMap(): Promise<{
+  revisionMap: Record<string, string>;
+  source: 'supabase' | 'local';
+}> {
+  const client = getSupabaseBrowserClient();
+  if (client) {
+    try {
+      const {
+        data: { user },
+      } = await client.auth.getUser();
+
+      if (user) {
+        const { data, error } = await client
+          .from('mistake_revisions')
+          .select('question_id, revised_at')
+          .eq('user_id', user.id);
+
+        if (!error && Array.isArray(data)) {
+          const map: Record<string, string> = {};
+          for (const row of data as Array<{
+            question_id: string;
+            revised_at: string;
+          }>) {
+            if (row.question_id) {
+              map[row.question_id] = row.revised_at;
+            }
+          }
+          return { revisionMap: map, source: 'supabase' };
+        }
+
+        // Authenticated user, even if table migration hasn't run yet: do not bleed cross-account localStorage
+        return { revisionMap: {}, source: 'supabase' };
+      }
+    } catch {
+      // Offline fallback
+    }
+  }
+
+  return { revisionMap: getMistakeRevisionMap(), source: 'local' };
 }
 
 export function toggleMistakeRevised(questionId: string): Record<string, string> {
@@ -558,6 +646,55 @@ export function toggleMistakeRevised(questionId: string): Record<string, string>
   } else {
     next[questionId] = new Date().toISOString();
   }
+  writeLocalJson(STORAGE_KEYS.MISTAKE_REVISED, next);
+  return next;
+}
+
+export async function toggleMistakeRevisedPersisted(
+  questionId: string,
+  currentMap: Record<string, string>
+): Promise<Record<string, string>> {
+  const wasRevised = Boolean(currentMap[questionId]);
+  const nowIso = new Date().toISOString();
+  const next = { ...currentMap };
+  if (wasRevised) {
+    delete next[questionId];
+  } else {
+    next[questionId] = nowIso;
+  }
+
+  const client = getSupabaseBrowserClient();
+  if (client) {
+    try {
+      const {
+        data: { user },
+      } = await client.auth.getUser();
+
+      if (user) {
+        if (wasRevised) {
+          await client
+            .from('mistake_revisions')
+            .delete()
+            .eq('user_id', user.id)
+            .eq('question_id', questionId);
+        } else {
+          await client.from('mistake_revisions').upsert(
+            {
+              user_id: user.id,
+              question_id: questionId,
+              revised_at: nowIso,
+            },
+            { onConflict: 'user_id,question_id' }
+          );
+        }
+        return next;
+      }
+    } catch {
+      // Return optimistic state safely
+      return next;
+    }
+  }
+
   writeLocalJson(STORAGE_KEYS.MISTAKE_REVISED, next);
   return next;
 }

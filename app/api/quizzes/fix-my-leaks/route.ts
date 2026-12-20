@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isProProfile } from '@/lib/accessControl';
 import { createFixMyLeaksQuizForUser } from '@/lib/fixMyLeaksGenerator';
 import { analyzeUserWeek } from '@/lib/weeklyAnalyzer';
 import {
@@ -14,9 +15,9 @@ export async function POST() {
     if (!user) {
       return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
     }
-    if (!profile?.is_pro) {
+    if (!isProProfile(profile)) {
       return NextResponse.json(
-        { error: 'Fix-My-Leaks quizzes are available on Pro plans.' },
+        { error: 'Fix-My-Leaks quizzes are available on SahiTick Pro plans.' },
         { status: 403 }
       );
     }

@@ -28,7 +28,7 @@ import MarksLostChart from '@/components/report/MarksLostChart';
 import QuestionReviewSection from '@/components/report/QuestionReviewSection';
 import ShareScoreCard from '@/components/report/ShareScoreCard';
 import { SEED_QUESTIONS, SEED_QUIZZES } from '@/data/seed_data';
-import { canAccessFixMyLeaks } from '@/lib/accessControl';
+import { canAccessFixMyLeaks, isProProfile } from '@/lib/accessControl';
 import {
   createFixMyLeaksQuiz,
   DEMO_ATTEMPT_ID,
@@ -43,6 +43,7 @@ import {
 import {
   getActiveProfile,
   getQuizzesWithMeta,
+  isSupabaseConfigured,
 } from '@/lib/supabaseClient';
 import type {
   Attempt,
@@ -67,12 +68,17 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
   const [allQuestions, setAllQuestions] = useState<Question[]>(SEED_QUESTIONS);
   const [allQuizzes, setAllQuizzes] = useState<Quiz[]>(SEED_QUIZZES);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileSource, setProfileSource] = useState<'supabase' | 'local'>(
+    'local'
+  );
   const [source, setSource] = useState<'supabase' | 'local' | 'demo' | null>(
     null
   );
   const [loading, setLoading] = useState(true);
 
   const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
+  const [fixLeaksBusy, setFixLeaksBusy] = useState(false);
+  const [fixLeaksError, setFixLeaksError] = useState<string | null>(null);
   const [mistakeFilter, setMistakeFilter] = useState<
     'ALL' | 'WRONG_ONLY' | MistakeCategory
   >('ALL');
@@ -107,6 +113,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
       setAllQuizzes(Array.from(quizMap.values()));
 
       setProfile(profileRes.profile);
+      setProfileSource(profileRes.source);
       setLoading(false);
     }
     void load();
@@ -164,17 +171,58 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
     );
   }, [attempt, telemetry, questionLookup, quiz]);
 
-  function launchFixMyLeaks(overridePro = false) {
+  const authenticatedProfile: Profile | null =
+    !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
+
+  async function launchFixMyLeaks(overridePro = false) {
     if (!attempt || !diagnostic) return;
-    const isProUser = overridePro || canAccessFixMyLeaks(profile);
+    setFixLeaksError(null);
+    const isProUser = overridePro || canAccessFixMyLeaks(authenticatedProfile);
 
     if (!isProUser) {
       setUpgradeModalOpen(true);
       return;
     }
 
+    // Authenticated Supabase Pro user: generate canonical UUID quiz via server API
+    if (profileSource === 'supabase' && isProProfile(profile)) {
+      setFixLeaksBusy(true);
+      try {
+        const res = await fetch('/api/quizzes/fix-my-leaks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        });
+        const body = (await res.json()) as {
+          quizId?: string;
+          url?: string;
+          error?: string;
+        };
+
+        if (!res.ok || (!body.url && !body.quizId)) {
+          throw new Error(
+            body.error ?? 'Could not generate your Fix-My-Leaks quiz.'
+          );
+        }
+
+        router.push(body.url ?? `/quiz/${body.quizId}?mode=practice`);
+        return;
+      } catch (err) {
+        setFixLeaksBusy(false);
+        setFixLeaksError(
+          err instanceof Error
+            ? err.message
+            : 'Unable to build Fix-My-Leaks quiz right now. Please retry.'
+        );
+        return;
+      }
+    }
+
+    // Strictly signed-out / offline local demo fallback
     const wrongQuestionIds = diagnostic.question_results
-      .filter((r) => r.is_correct === false || r.selection_verdict === 'CUTOFF_LEAK_MISS')
+      .filter(
+        (r) =>
+          r.is_correct === false || r.selection_verdict === 'CUTOFF_LEAK_MISS'
+      )
       .map((r) => r.question.id);
 
     const correctiveQuiz = createFixMyLeaksQuiz({
@@ -190,8 +238,9 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
   function handlePreviewProLocally() {
     const upgraded = updateLocalDemoProfileTier('COMPLETE_PRO');
     setProfile(upgraded);
+    setProfileSource('local');
     setUpgradeModalOpen(false);
-    launchFixMyLeaks(true);
+    void launchFixMyLeaks(true);
   }
 
   function handleJumpToMistakeFilter(category: MistakeCategory) {
@@ -250,6 +299,13 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
   const ff = summary.fifty_fifty_roi;
   const disc = summary.selection_discipline;
   const buckets = summary.bucket_performance;
+  const paperType = quiz?.paper_type ?? 'GS_1';
+  const isCsat = paperType === 'CSAT';
+  const posMark = isCsat ? 2.5 : 2.0;
+  const negMark = isCsat ? 0.83 : 0.66;
+  const scoringSchemeLabel = isCsat
+    ? 'UPSC CSAT (+2.5 / -0.83)'
+    : 'UPSC GS-1 (+2.0 / -0.66)';
   const quizTitle = quiz?.title ?? 'UPSC Prelims Behavioral Diagnostic Audit';
 
   const mustDoHitPct =
@@ -328,7 +384,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
                 <Flame className="h-3.5 w-3.5 text-amber-400" />
-                Prelims Reality Check • UPSC GS-1 (+2.0 / -0.66)
+                Prelims Reality Check • {scoringSchemeLabel}
               </div>
 
               <div className="mt-4 flex flex-wrap items-end gap-5 sm:gap-8">
@@ -369,7 +425,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
               <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono font-semibold text-emerald-300 tabular-nums">
                   {diagnostic.raw_correct} Correct (+
-                  {(diagnostic.raw_correct * 2).toFixed(0)} M)
+                  {(diagnostic.raw_correct * posMark).toFixed(isCsat ? 1 : 0)} M)
                 </span>
                 <span className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 font-mono font-semibold text-rose-300 tabular-nums">
                   {diagnostic.raw_wrong} Wrong (-
@@ -452,6 +508,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
         {/* ================================================================= */}
         <MarksLostChart
           summary={summary}
+          paperType={paperType}
           onSelectMistakeFilter={handleJumpToMistakeFilter}
         />
 
@@ -504,7 +561,8 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
                     {ff.fifty_fifty_net_roi.toFixed(2)} M
                   </div>
                   <div className="mt-1 font-mono text-[11px] text-slate-500 tabular-nums">
-                    ({ff.correct}×2.0) − ({ff.wrong}×0.66)
+                    ({ff.correct}×{posMark.toFixed(1)}) − ({ff.wrong}×
+                    {negMark.toFixed(2)})
                   </div>
                 </div>
               </div>
@@ -623,7 +681,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
                   Ego Bouncer Traps
                 </div>
                 <div className="mt-0.5 font-mono text-[10px] text-rose-300/80">
-                  0 elim &amp; wrong (-0.66)
+                  0 elim &amp; wrong (-{negMark.toFixed(2)})
                 </div>
               </div>
 
@@ -889,15 +947,30 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
             <div className="flex shrink-0 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
               <button
                 type="button"
-                onClick={() => launchFixMyLeaks()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/70 transition hover:bg-indigo-500"
+                disabled={fixLeaksBusy}
+                onClick={() => void launchFixMyLeaks()}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/70 transition hover:bg-indigo-500 disabled:opacity-60"
               >
-                <Sparkles className="h-4 w-4 text-amber-300" />
-                Launch 15-Q Fix My Leaks Quiz
-                <ArrowRight className="h-4 w-4" />
+                {fixLeaksBusy ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Building 15-Q Fix My Leaks…
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="h-4 w-4 text-amber-300" />
+                    Launch 15-Q Fix My Leaks Quiz
+                    <ArrowRight className="h-4 w-4" />
+                  </>
+                )}
               </button>
             </div>
           </div>
+          {fixLeaksError && (
+            <div className="mt-3 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200">
+              {fixLeaksError}
+            </div>
+          )}
         </section>
 
         {/* ================================================================= */}
@@ -935,8 +1008,9 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
         wrongCount={diagnostic.raw_wrong}
         onUpgradeSuccess={(updatedProfile) => {
           setProfile(updatedProfile);
+          setProfileSource('supabase');
           setUpgradeModalOpen(false);
-          launchFixMyLeaks(true);
+          void launchFixMyLeaks(true);
         }}
         onPreviewProLocally={handlePreviewProLocally}
       />

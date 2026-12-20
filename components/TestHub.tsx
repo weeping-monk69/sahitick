@@ -32,6 +32,7 @@ import {
 import {
   getActiveProfile,
   getQuizzesWithMeta,
+  isSupabaseConfigured,
   saveAttemptWithTelemetry,
 } from '@/lib/supabaseClient';
 import type {
@@ -114,6 +115,20 @@ function formatMinutes(seconds: number): string {
   return `${mins} min`;
 }
 
+function createUuid(): string {
+  if (
+    typeof crypto !== 'undefined' &&
+    typeof crypto.randomUUID === 'function'
+  ) {
+    return crypto.randomUUID();
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
+
 export default function TestHub({
   initialQuizzes,
   initialQuestions,
@@ -122,6 +137,9 @@ export default function TestHub({
   const [quizzes, setQuizzes] = useState<QuizWithMeta[]>(initialQuizzes);
   const [questions, setQuestions] = useState<Question[]>(initialQuestions);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileSource, setProfileSource] = useState<'supabase' | 'local'>(
+    'local'
+  );
   const [dataSource, setDataSource] = useState<'supabase' | 'local'>('local');
 
   // Interactive Blueprint / Sample Question Preview Modal state
@@ -155,6 +173,7 @@ export default function TestHub({
       setQuestions(quizRes.questions);
       setDataSource(quizRes.source);
       setProfile(profileRes.profile);
+      setProfileSource(profileRes.source);
     }
     hydrate();
     return () => {
@@ -235,10 +254,10 @@ export default function TestHub({
 
     const isCorrect = selectedOption === currentQuestion.correct_option;
     const nowIso = new Date().toISOString();
-    const attemptId =
-      typeof crypto !== 'undefined' && 'randomUUID' in crypto
-        ? crypto.randomUUID()
-        : `local-${Date.now()}`;
+    const attemptId = createUuid();
+    const isCsatPreview = previewQuiz.paper_type === 'CSAT';
+    const posMarks = isCsatPreview ? 2.5 : 2;
+    const negMarks = isCsatPreview ? -0.83 : -0.66;
 
     const sampleAttempt: Attempt = {
       id: attemptId,
@@ -246,8 +265,8 @@ export default function TestHub({
       quiz_id: previewQuiz.id,
       started_at: nowIso,
       submitted_at: nowIso,
-      net_score: selectedOption ? (isCorrect ? 2 : -0.66) : 0,
-      potential_score: 2,
+      net_score: selectedOption ? (isCorrect ? posMarks : negMarks) : 0,
+      potential_score: posMarks,
       raw_correct: isCorrect ? 1 : 0,
       raw_wrong: selectedOption && !isCorrect ? 1 : 0,
       skipped_count: selectedOption ? 0 : 1,
@@ -255,7 +274,7 @@ export default function TestHub({
     };
 
     const telemetryRow: QuestionTelemetry = {
-      id: `${attemptId}-q0`,
+      id: createUuid(),
       attempt_id: attemptId,
       question_id: currentQuestion.id,
       question_order: previewIndex,
@@ -321,15 +340,17 @@ export default function TestHub({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
-          {profile && !isProProfile(profile) && (
-            <div className="flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-emerald-200">
-              <span>
-                Free Left: {getRemainingFreeTrials(profile).fullMocksRemaining}{' '}
-                Mock • {getRemainingFreeTrials(profile).miniDrillsRemaining}{' '}
-                Drills
-              </span>
-            </div>
-          )}
+          {(!isSupabaseConfigured || profileSource === 'supabase') &&
+            profile &&
+            !isProProfile(profile) && (
+              <div className="flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-emerald-200">
+                <span>
+                  Free Left:{' '}
+                  {getRemainingFreeTrials(profile).fullMocksRemaining} Mock •{' '}
+                  {getRemainingFreeTrials(profile).miniDrillsRemaining} Drills
+                </span>
+              </div>
+            )}
           <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-400">
             <span
               className={`h-2 w-2 rounded-full ${
@@ -420,21 +441,28 @@ export default function TestHub({
       {/* Quiz Cards Grid */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {visibleQuizzes.map((quiz) => {
-          const access = evaluateQuizAccess(profile, quiz);
+          const effectiveProfile =
+            !isSupabaseConfigured || profileSource === 'supabase'
+              ? profile
+              : null;
+          const access = evaluateQuizAccess(effectiveProfile, quiz);
           const unlocked = access.allowed;
           const quizQs = quiz.question_ids
             .map((id) => questionMap.get(id))
             .filter((q): q is Question => Boolean(q));
 
-          const mustDoCount = quizQs.filter(
-            (q) => q.selection_tier === 'MUST_DO'
-          ).length;
-          const fiftyCount = quizQs.filter(
-            (q) => q.selection_tier === 'FIFTY_FIFTY'
-          ).length;
-          const bouncerCount = quizQs.filter(
-            (q) => q.selection_tier === 'BOUNCER'
-          ).length;
+          const mustDoCount =
+            quiz.must_do_count && quiz.must_do_count > 0
+              ? quiz.must_do_count
+              : quizQs.filter((q) => q.selection_tier === 'MUST_DO').length;
+          const fiftyCount =
+            quiz.fifty_fifty_count && quiz.fifty_fifty_count > 0
+              ? quiz.fifty_fifty_count
+              : quizQs.filter((q) => q.selection_tier === 'FIFTY_FIFTY').length;
+          const bouncerCount =
+            quiz.bouncer_count && quiz.bouncer_count > 0
+              ? quiz.bouncer_count
+              : quizQs.filter((q) => q.selection_tier === 'BOUNCER').length;
 
           return (
             <div
@@ -541,7 +569,7 @@ export default function TestHub({
                 <span className="text-xs text-slate-500">
                   {unlocked
                     ? 'Includes 50-50 ROI & Trap Audit'
-                    : 'Included in ₹499 GS-1 & ₹699 Complete Pass'}
+                    : 'Included in ₹399 GS-1 & ₹599 Complete Founding Seat'}
                 </span>
 
                 {unlocked ? (
@@ -945,9 +973,13 @@ export default function TestHub({
         triggerFeature={upgradeModalQuiz?.isCsat ? 'CSAT' : 'QUIZ'}
         lockedItemTitle={upgradeModalQuiz?.title}
         defaultTier={upgradeModalQuiz?.requiredTier ?? 'COMPLETE_PRO'}
-        onUpgradeSuccess={(updatedProfile) => {
+        onUpgradeSuccess={async (updatedProfile) => {
           setProfile(updatedProfile);
+          setProfileSource('supabase');
           setUpgradeModalQuiz(null);
+          const refreshed = await getQuizzesWithMeta();
+          setQuizzes(refreshed.quizzes);
+          setQuestions(refreshed.questions);
         }}
       />
     </section>

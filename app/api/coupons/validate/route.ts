@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           valid: false,
-          error: `Coupon "${normalizedCode}" was not found. Try EARLY100 for 20% off.`,
+          error: `Coupon "${normalizedCode}" is invalid or was not found.`,
         },
         { status: 404 }
       );

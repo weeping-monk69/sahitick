@@ -264,21 +264,41 @@ export async function createFixMyLeaksQuizForUser(
     )
   );
 
-  const { data: inserted, error: insertError } = await admin
+  const baseQuizPayload = {
+    title: `Fix My Leaks: ${HABIT_LABELS[plan.habit]} (${plan.question_ids.length} Qs)`,
+    description: `Personalized drill: ${plan.fresh_ids.length} fresh questions from your weakest clusters plus ${plan.habit_ids.length} habit-correction questions for "${HABIT_LABELS[plan.habit]}".`,
+    quiz_tier: 'FIX_MY_LEAKS' as const,
+    paper_type: 'GS_1' as const,
+    subject_filter: subjects.slice(0, 4).join(', ') || null,
+    module_filter: 'Weekly Habit Correction',
+    duration_seconds:
+      plan.question_ids.length * FIX_MY_LEAKS_SECONDS_PER_QUESTION,
+    is_free_trial: false,
+    question_ids: plan.question_ids,
+  };
+
+  let { data: inserted, error: insertError } = await admin
     .from('quizzes')
     .insert({
-      title: `Fix My Leaks: ${HABIT_LABELS[plan.habit]} (${plan.question_ids.length} Qs)`,
-      description: `Personalized drill: ${plan.fresh_ids.length} fresh questions from your weakest clusters plus ${plan.habit_ids.length} habit-correction questions for "${HABIT_LABELS[plan.habit]}".`,
-      quiz_tier: 'FIX_MY_LEAKS',
-      paper_type: 'GS_1',
-      subject_filter: subjects.slice(0, 4).join(', ') || null,
-      module_filter: 'Weekly Habit Correction',
-      duration_seconds: plan.question_ids.length * FIX_MY_LEAKS_SECONDS_PER_QUESTION,
-      is_free_trial: false,
-      question_ids: plan.question_ids,
+      ...baseQuizPayload,
+      user_id: userId,
     })
     .select('*')
     .single();
+
+  // Graceful fallback if migration_launch_v1.sql has not added quizzes.user_id yet
+  if (
+    insertError &&
+    (insertError.code === '42703' || insertError.message.includes('user_id'))
+  ) {
+    const retry = await admin
+      .from('quizzes')
+      .insert(baseQuizPayload)
+      .select('*')
+      .single();
+    inserted = retry.data;
+    insertError = retry.error;
+  }
 
   if (insertError || !inserted) {
     throw new Error(`quiz insert failed: ${insertError?.message ?? 'unknown error'}`);

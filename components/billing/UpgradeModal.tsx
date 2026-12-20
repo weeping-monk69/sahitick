@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -19,6 +19,8 @@ import {
 import {
   calculateDiscountedPricePaise,
   formatPaiseAsRupees,
+  isCompleteProProfile,
+  isProProfile,
   PLAN_CATALOG,
   PLAN_PRICING_PAISE,
   type PaidPlanTier,
@@ -81,10 +83,10 @@ const FEATURE_HEADLINES: Record<
       'CSAT quizzes and Reading Comprehension vs Quant ROI diagnostics are included exclusively in the Complete GS-1 + CSAT Pass.',
   },
   GENERAL: {
-    badge: 'PRELIMSAUDIT PRO PASS',
+    badge: 'SAHITICK FOUNDING SEAT',
     title: 'Stop Leaking 14–20 Marks Before Prelims Day',
     subtitle:
-      'One-time season pass with zero subscriptions. Server-verified instant activation via Razorpay UPI, Cards & NetBanking.',
+      'Birthday Founding Seat one-time pass with zero subscriptions. Server-verified instant activation via Razorpay UPI, Cards & NetBanking.',
   },
 };
 
@@ -109,12 +111,20 @@ export default function UpgradeModal({
 
   const [checkoutLoadingTier, setCheckoutLoadingTier] =
     useState<PaidPlanTier | null>(null);
+  const [activeFeedbackTier, setActiveFeedbackTier] =
+    useState<PaidPlanTier | null>(null);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [authRequiredPrompt, setAuthRequiredPrompt] = useState(false);
   const [localFallbackHint, setLocalFallbackHint] = useState<string | null>(
     null
   );
   const [verifiedPlan, setVerifiedPlan] = useState<PaidPlanTier | null>(null);
+  const [activeProfile, setActiveProfile] = useState<Profile | null>(null);
+  const [profileSource, setProfileSource] = useState<'supabase' | 'local'>(
+    'local'
+  );
+  const [profileLoaded, setProfileLoaded] = useState(false);
+  const topAlertRef = useRef<HTMLDivElement | null>(null);
 
   const [autoHook, setAutoHook] = useState<string | null>(null);
 
@@ -124,14 +134,38 @@ export default function UpgradeModal({
     setAuthRequiredPrompt(false);
     setLocalFallbackHint(null);
     setVerifiedPlan(null);
+    setActiveFeedbackTier(null);
 
     if (!personalizedHook && typeof recoverableMarks !== 'number') {
       const detected = getPersonalizedLeakHook();
       setAutoHook(detected.hook);
     }
+
+    let mounted = true;
+    void getActiveProfile().then((res) => {
+      if (!mounted) return;
+      setActiveProfile(res.profile);
+      setProfileSource(res.source);
+      setProfileLoaded(true);
+    });
+    return () => {
+      mounted = false;
+    };
   }, [open, personalizedHook, recoverableMarks]);
 
+  useEffect(() => {
+    if (
+      (checkoutError || authRequiredPrompt || localFallbackHint) &&
+      topAlertRef.current
+    ) {
+      topAlertRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [checkoutError, authRequiredPrompt, localFallbackHint]);
+
   if (!open) return null;
+
+  const authenticatedProfile: Profile | null =
+    !isSupabaseConfigured || profileSource === 'supabase' ? activeProfile : null;
 
   const effectiveHook =
     personalizedHook ??
@@ -162,9 +196,7 @@ export default function UpgradeModal({
       const res = await validateCouponCode(cleaned, defaultTier);
       if (!res.valid || !res.code || typeof res.discountPercent !== 'number') {
         setAppliedCoupon(null);
-        setCouponError(
-          res.error ?? 'Invalid or expired coupon code. Try EARLY100.'
-        );
+        setCouponError(res.error ?? 'Invalid or expired coupon code.');
       } else {
         setAppliedCoupon({
           code: res.code,
@@ -183,6 +215,15 @@ export default function UpgradeModal({
     setCheckoutError(null);
     setAuthRequiredPrompt(false);
     setLocalFallbackHint(null);
+    setActiveFeedbackTier(planTier);
+
+    if (isSupabaseConfigured && profileLoaded && profileSource !== 'supabase') {
+      setAuthRequiredPrompt(true);
+      onClose();
+      router.push('/login?next=/pricing');
+      return;
+    }
+
     setCheckoutLoadingTier(planTier);
 
     await launchRazorpayCheckout({
@@ -191,8 +232,10 @@ export default function UpgradeModal({
       onSuccess: async ({ planTier: activatedTier }) => {
         setCheckoutLoadingTier(null);
         setVerifiedPlan(activatedTier);
-        const { profile } = await getActiveProfile();
-        onUpgradeSuccess?.(profile);
+        const res = await getActiveProfile();
+        setActiveProfile(res.profile);
+        setProfileSource(res.source);
+        onUpgradeSuccess?.(res.profile);
         router.refresh();
       },
       onAuthRequired: () => {
@@ -307,7 +350,7 @@ export default function UpgradeModal({
                       type="text"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
-                      placeholder="Have a coupon code? Try EARLY100 for 20% off"
+                      placeholder="Have a coupon code?"
                       className="w-full rounded-xl border border-slate-800 bg-slate-900/90 py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-slate-100 placeholder:normal-case placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
                     />
                   </div>
@@ -353,52 +396,54 @@ export default function UpgradeModal({
               </div>
 
               {/* Error / Auth / Local Demo Feedback */}
-              {authRequiredPrompt && (
-                <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-indigo-500/40 bg-indigo-950/40 p-3.5 sm:flex-row sm:items-center">
-                  <div className="text-xs text-indigo-100">
-                    Sign in to bind your Pro pass securely to your Supabase
-                    account before completing Razorpay checkout.
+              <div ref={topAlertRef}>
+                {authRequiredPrompt && (
+                  <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-indigo-500/40 bg-indigo-950/40 p-3.5 sm:flex-row sm:items-center">
+                    <div className="text-xs text-indigo-100">
+                      Sign in to bind your Founding Seat pass securely to your
+                      account before completing Razorpay checkout.
+                    </div>
+                    <Link
+                      href="/login?next=/pricing"
+                      onClick={onClose}
+                      className="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
+                    >
+                      Sign In &amp; Upgrade
+                    </Link>
                   </div>
-                  <Link
-                    href="/login?next=/pricing"
-                    onClick={onClose}
-                    className="inline-flex shrink-0 items-center justify-center rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500"
-                  >
-                    Sign In &amp; Upgrade
-                  </Link>
-                </div>
-              )}
+                )}
 
-              {checkoutError && (
-                <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-200">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-                  <span>{checkoutError}</span>
-                </div>
-              )}
-
-              {localFallbackHint && (
-                <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-100">
-                  <div className="font-semibold text-amber-200">
-                    Local Demo Environment Detected
+                {checkoutError && (
+                  <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 p-3 text-xs text-rose-200">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                    <span>{checkoutError}</span>
                   </div>
-                  <p className="mt-1 text-amber-100/80">{localFallbackHint}</p>
-                </div>
-              )}
+                )}
 
-              {/* Plan Cards: ₹499 GS-1 Pass vs Highlighted "Best Value" ₹699 Complete Pass */}
+                {localFallbackHint && (
+                  <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-100">
+                    <div className="font-semibold text-amber-200">
+                      Local Demo Environment Detected
+                    </div>
+                    <p className="mt-1 text-amber-100/80">{localFallbackHint}</p>
+                  </div>
+                )}
+              </div>
+
+              {/* Plan Cards: ₹399 GS-1 Founding Seat vs Highlighted "Best Value" ₹599 Complete Founding Seat */}
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {/* GS_PRO Card */}
                 <div
                   className={`flex flex-col justify-between rounded-2xl border p-5 ${
                     defaultTier === 'GS_PRO'
-                      ? 'border-indigo-500/60 bg-slate-900/90'
+                      ? 'border-emerald-500/60 bg-slate-900/90'
                       : 'border-slate-800 bg-slate-950/75'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-300">
-                        GS_PRO
+                      <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                        FOUNDING SEAT
                       </span>
                       <span className="text-[11px] text-slate-400">
                         One-time pass
@@ -409,16 +454,16 @@ export default function UpgradeModal({
                       {PLAN_CATALOG.GS_PRO.name}
                     </h4>
 
-                    <div className="mt-3 flex items-baseline gap-2">
+                    <div className="mt-3 flex flex-wrap items-baseline gap-2">
                       <span className="font-mono text-3xl font-bold text-white tabular-nums">
                         {formatPaiseAsRupees(gsPrice.finalPaise)}
                       </span>
-                      {discountPct > 0 && (
-                        <span className="font-mono text-sm text-slate-500 line-through tabular-nums">
-                          {formatPaiseAsRupees(PLAN_PRICING_PAISE.GS_PRO)}
-                        </span>
-                      )}
-                      <span className="text-[11px] text-slate-400">
+                      <span className="font-mono text-sm text-slate-500 line-through tabular-nums">
+                        {discountPct > 0
+                          ? formatPaiseAsRupees(PLAN_PRICING_PAISE.GS_PRO)
+                          : PLAN_CATALOG.GS_PRO.mrpDisplay}
+                      </span>
+                      <span className="text-[11px] text-emerald-400">
                         till Prelims 2026
                       </span>
                     </div>
@@ -426,47 +471,61 @@ export default function UpgradeModal({
                     <ul className="mt-4 space-y-2 border-t border-slate-800/80 pt-4 text-xs text-slate-300">
                       {PLAN_CATALOG.GS_PRO.features.slice(0, 6).map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
                           <span>{feat}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={checkoutLoadingTier !== null}
-                    onClick={() => handleCheckout('GS_PRO')}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/50 bg-indigo-500/15 py-2.5 text-xs font-semibold text-indigo-100 transition hover:bg-indigo-600 hover:text-white disabled:opacity-50"
-                  >
-                    {checkoutLoadingTier === 'GS_PRO' ? (
-                      <>
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        Opening Razorpay…
-                      </>
-                    ) : (
-                      <>
-                        Pay {formatPaiseAsRupees(gsPrice.finalPaise)} — GS-1
-                        Pass
-                      </>
+                  <div className="mt-5 space-y-2">
+                    {activeFeedbackTier === 'GS_PRO' && checkoutError && (
+                      <div className="flex items-start gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2.5 text-[11px] text-rose-200">
+                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
+                        <span>{checkoutError}</span>
+                      </div>
                     )}
-                  </button>
+
+                    <button
+                      type="button"
+                      disabled={
+                        checkoutLoadingTier !== null ||
+                        isProProfile(authenticatedProfile)
+                      }
+                      onClick={() => handleCheckout('GS_PRO')}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-600/20 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {checkoutLoadingTier === 'GS_PRO' ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          Opening Razorpay…
+                        </>
+                      ) : isProProfile(authenticatedProfile) ? (
+                        'Active Plan'
+                      ) : (
+                        <>
+                          Pay {formatPaiseAsRupees(gsPrice.finalPaise)} — GS-1
+                          Founding Seat
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {/* COMPLETE_PRO Card (Highlighted Best Value) */}
-                <div className="relative flex flex-col justify-between rounded-2xl border-2 border-indigo-500/75 bg-gradient-to-b from-[#131c3d] via-[#0d142c] to-[#0a1020] p-5 shadow-lg shadow-indigo-950/50">
-                  <div className="absolute -top-3 right-4 inline-flex items-center gap-1 rounded-full bg-indigo-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow">
+                <div className="relative flex flex-col justify-between rounded-2xl border-2 border-emerald-500/75 bg-gradient-to-b from-[#131c3d] via-[#0d142c] to-[#0a1020] p-5 shadow-lg shadow-emerald-950/50">
+                  <div className="absolute -top-3 right-4 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow">
                     <Sparkles className="h-3 w-3" />
                     Best Value
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="rounded bg-indigo-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-200">
-                        COMPLETE_PRO
+                      <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-200">
+                        COMPLETE FOUNDING
                       </span>
                       <span className="text-[11px] text-indigo-200/80">
-                        GS-1 + CSAT II
+                        GS-1 + CSAT + Vault
                       </span>
                     </div>
 
@@ -474,16 +533,16 @@ export default function UpgradeModal({
                       {PLAN_CATALOG.COMPLETE_PRO.name}
                     </h4>
 
-                    <div className="mt-3 flex items-baseline gap-2">
+                    <div className="mt-3 flex flex-wrap items-baseline gap-2">
                       <span className="font-mono text-3xl font-bold text-white tabular-nums">
                         {formatPaiseAsRupees(completePrice.finalPaise)}
                       </span>
-                      {discountPct > 0 && (
-                        <span className="font-mono text-sm text-slate-500 line-through tabular-nums">
-                          {formatPaiseAsRupees(PLAN_PRICING_PAISE.COMPLETE_PRO)}
-                        </span>
-                      )}
-                      <span className="text-[11px] text-indigo-200/75">
+                      <span className="font-mono text-sm text-slate-500 line-through tabular-nums">
+                        {discountPct > 0
+                          ? formatPaiseAsRupees(PLAN_PRICING_PAISE.COMPLETE_PRO)
+                          : PLAN_CATALOG.COMPLETE_PRO.mrpDisplay}
+                      </span>
+                      <span className="text-[11px] text-emerald-300">
                         till Prelims 2026
                       </span>
                     </div>
@@ -498,24 +557,38 @@ export default function UpgradeModal({
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={checkoutLoadingTier !== null}
-                    onClick={() => handleCheckout('COMPLETE_PRO')}
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:bg-indigo-500 disabled:opacity-50"
-                  >
-                    {checkoutLoadingTier === 'COMPLETE_PRO' ? (
-                      <>
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        Opening Razorpay…
-                      </>
-                    ) : (
-                      <>
-                        Pay {formatPaiseAsRupees(completePrice.finalPaise)} —
-                        Complete GS-1 + CSAT
-                      </>
+                  <div className="mt-5 space-y-2">
+                    {activeFeedbackTier === 'COMPLETE_PRO' && checkoutError && (
+                      <div className="flex items-start gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2.5 text-[11px] text-rose-200">
+                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
+                        <span>{checkoutError}</span>
+                      </div>
                     )}
-                  </button>
+
+                    <button
+                      type="button"
+                      disabled={
+                        checkoutLoadingTier !== null ||
+                        isCompleteProProfile(authenticatedProfile)
+                      }
+                      onClick={() => handleCheckout('COMPLETE_PRO')}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-xs font-semibold text-white shadow-lg shadow-emerald-950/60 transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {checkoutLoadingTier === 'COMPLETE_PRO' ? (
+                        <>
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          Opening Razorpay…
+                        </>
+                      ) : isCompleteProProfile(authenticatedProfile) ? (
+                        'Active Plan'
+                      ) : (
+                        <>
+                          Pay {formatPaiseAsRupees(completePrice.finalPaise)} —
+                          Complete Founding Seat
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
 

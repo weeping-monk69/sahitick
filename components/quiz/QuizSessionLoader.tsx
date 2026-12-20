@@ -6,7 +6,11 @@ import { ArrowLeft, Loader2, Lock, Sparkles } from 'lucide-react';
 import UpgradeModal from '@/components/billing/UpgradeModal';
 import type { QuizMode } from '@/hooks/useQuestionTelemetry';
 import { evaluateQuizAccess } from '@/lib/accessControl';
-import { getActiveProfile, getQuizWithQuestions } from '@/lib/supabaseClient';
+import {
+  getActiveProfile,
+  getQuizWithQuestions,
+  isSupabaseConfigured,
+} from '@/lib/supabaseClient';
 import type { Profile, Question, Quiz } from '@/types/diagnostic';
 import QuizPlayer from './QuizPlayer';
 
@@ -28,7 +32,12 @@ export default function QuizSessionLoader({
   const [quiz, setQuiz] = useState<Quiz | null>(initialQuiz);
   const [questions, setQuestions] = useState<Question[]>(initialQuestions);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [loading, setLoading] = useState<boolean>(!initialQuiz);
+  const [profileSource, setProfileSource] = useState<'supabase' | 'local'>(
+    'local'
+  );
+  const [loading, setLoading] = useState<boolean>(
+    !initialQuiz || initialQuestions.length === 0
+  );
   const [profileLoaded, setProfileLoaded] = useState<boolean>(false);
   const [upgradeOpen, setUpgradeOpen] = useState<boolean>(false);
 
@@ -45,6 +54,7 @@ export default function QuizSessionLoader({
         setQuestions(quizRes.questions);
       }
       setProfile(profileRes.profile);
+      setProfileSource(profileRes.source);
       setProfileLoaded(true);
       setLoading(false);
     }
@@ -65,7 +75,7 @@ export default function QuizSessionLoader({
     );
   }
 
-  if (!quiz || questions.length === 0) {
+  if (!quiz) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#060913] px-4">
         <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-center">
@@ -89,7 +99,9 @@ export default function QuizSessionLoader({
     );
   }
 
-  const access = evaluateQuizAccess(profile, quiz);
+  const effectiveProfile: Profile | null =
+    !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
+  const access = evaluateQuizAccess(effectiveProfile, quiz);
 
   if (!access.allowed) {
     return (
@@ -100,7 +112,7 @@ export default function QuizSessionLoader({
           </div>
           <h1 className="mt-4 text-lg font-semibold text-white">
             {access.reason === 'REQUIRES_COMPLETE_PRO'
-              ? 'Complete GS-1 + CSAT Pass Required'
+              ? 'Complete Founding Seat Required'
               : access.reason === 'FREE_FULL_MOCK_EXHAUSTED' ||
                   access.reason === 'FREE_MINI_DRILL_EXHAUSTED'
                 ? 'Free Trial Quota Used'
@@ -114,10 +126,10 @@ export default function QuizSessionLoader({
             <button
               type="button"
               onClick={() => setUpgradeOpen(true)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              Unlock Pro Pass
+              Unlock Founding Seat
             </button>
             <Link
               href="/#test-hub"
@@ -135,11 +147,41 @@ export default function QuizSessionLoader({
           triggerFeature={quiz.paper_type === 'CSAT' ? 'CSAT' : 'QUIZ'}
           lockedItemTitle={quiz.title}
           defaultTier={access.requiredTier ?? 'COMPLETE_PRO'}
-          onUpgradeSuccess={(updated) => {
+          onUpgradeSuccess={async (updated) => {
             setProfile(updated);
+            setProfileSource(isSupabaseConfigured ? 'supabase' : 'local');
             setUpgradeOpen(false);
+            setLoading(true);
+            const refreshed = await getQuizWithQuestions(quizId);
+            if (refreshed.quiz) {
+              setQuiz(refreshed.quiz);
+              setQuestions(refreshed.questions);
+            }
+            setLoading(false);
           }}
         />
+      </div>
+    );
+  }
+
+  if (questions.length === 0) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#060913] px-4">
+        <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#0b1120] p-6 text-center">
+          <h1 className="text-lg font-semibold text-white">
+            Questions Unavailable
+          </h1>
+          <p className="mt-2 text-xs leading-relaxed text-slate-400">
+            This quiz has no loaded questions yet or is still being published.
+          </p>
+          <Link
+            href="/#test-hub"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Return to Test Hub
+          </Link>
+        </div>
       </div>
     );
   }

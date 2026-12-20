@@ -12,8 +12,13 @@ export const FREE_TRIAL_LIMITS = {
 } as const;
 
 export const PLAN_PRICING_PAISE: Record<PaidPlanTier, number> = {
-  GS_PRO: 49900, // ₹499
-  COMPLETE_PRO: 69900, // ₹699
+  GS_PRO: 39900, // ₹399 Birthday Founding Seat
+  COMPLETE_PRO: 59900, // ₹599 Complete Founding Seat
+};
+
+export const PLAN_MRP_PAISE: Record<PaidPlanTier, number> = {
+  GS_PRO: 99900, // ₹999
+  COMPLETE_PRO: 149900, // ₹1,499
 };
 
 export interface PlanCatalogItem {
@@ -23,6 +28,8 @@ export interface PlanCatalogItem {
   badge?: string;
   pricePaise: number;
   priceRupees: number;
+  mrpPaise: number;
+  mrpDisplay: string;
   tagline: string;
   validity: string;
   features: string[];
@@ -31,41 +38,45 @@ export interface PlanCatalogItem {
 export const PLAN_CATALOG: Record<PaidPlanTier, PlanCatalogItem> = {
   GS_PRO: {
     tier: 'GS_PRO',
-    name: 'GS-1 Prelims Pass',
-    shortName: 'GS-1 Pass',
+    name: 'Birthday Founding Seat — GS-1 Full Pass',
+    shortName: 'GS-1 Founding Seat',
+    badge: 'Founding Offer',
     pricePaise: PLAN_PRICING_PAISE.GS_PRO,
-    priceRupees: 499,
+    priceRupees: 399,
+    mrpPaise: PLAN_MRP_PAISE.GS_PRO,
+    mrpDisplay: '₹999',
     tagline:
-      'Complete GS Paper I behavioral diagnostics, 15-Yr PYQ archive, Around-PYQ drills, and weekly coaching.',
+      'Birthday Founding Seat — GS-1 Full Pass: 15-Year PYQs + 20 Signature Mocks + 8-Signal Diagnostics + Mistake Vault.',
     validity: 'Valid till UPSC Prelims 2026',
     features: [
-      'Unlimited Full-Length GS-1 Diagnostic Mocks',
-      'Unlimited 15-Yr Verbatim UPSC CSE PYQ Archive',
-      'Unlimited Around-PYQ Static Satellite Mini Drills',
-      'All Subject & Module Deep-Dive Tests',
-      'Weekly Current Affairs Backward-Linkage Drills',
-      'Unlimited "Fix My Leaks" 15-Q Corrective Retests',
+      '15-Year Verbatim UPSC CSE PYQ Archive Unlocked',
+      '20 Calibrated GS-1 Signature Mocks & Around-PYQ Drills',
+      '8-Signal Behavioral & Elimination Diagnostics',
       'Personal Mistake Vault Error Notebook & Revision Tracker',
-      'Automated Sunday Root-Cause Coaching Emails',
+      'All Subject & Module Deep-Dive Tests + Weekly CA',
+      'Unlimited "Fix My Leaks" 15-Q Corrective Retests',
+      'Automated Sunday Root-Cause Coaching Reports',
     ],
   },
   COMPLETE_PRO: {
     tier: 'COMPLETE_PRO',
-    name: 'Complete GS-1 + CSAT Pass',
-    shortName: 'Complete GS-1 + CSAT',
+    name: 'Complete Founding Seat — GS-1 + CSAT',
+    shortName: 'Complete Founding Seat',
     badge: 'Best Value',
     pricePaise: PLAN_PRICING_PAISE.COMPLETE_PRO,
-    priceRupees: 699,
+    priceRupees: 599,
+    mrpPaise: PLAN_MRP_PAISE.COMPLETE_PRO,
+    mrpDisplay: '₹1,499',
     tagline:
-      'Everything in GS-1 Pass plus full Paper-II CSAT behavioral diagnostics, RC vs Quant ROI split, and CSAT mocks.',
+      'Complete Founding Seat — GS-1 + CSAT + Upcoming Pattern Vault.',
     validity: 'Valid till UPSC Prelims 2026',
     features: [
-      'Everything in the ₹499 GS-1 Prelims Pass',
-      'Future CSAT Paper-II Mocks & Behavioral Drills Unlocked',
+      'Everything in the ₹399 Birthday Founding Seat (GS-1 Full Pass)',
+      'CSAT Paper-II Mocks & Behavioral Diagnostics Unlocked',
+      'Upcoming Pattern Vault & 2026 Pre-Prelims Releases',
       'Reading Comprehension vs Quant vs Reasoning ROI Audit',
       'Safe-Attempt Calibration for 66.67 Qualifying Cutoff',
       'CSAT Time-Sinkhole & Passage Trap Detection',
-      'Priority Access to All 2026 Pre-Prelims Diagnostic Releases',
     ],
   },
 };
@@ -177,7 +188,7 @@ export function evaluateQuizAccess(
       reason: 'REQUIRES_COMPLETE_PRO',
       requiredTier: 'COMPLETE_PRO',
       message:
-        'CSAT Paper-II quizzes require the ₹699 Complete GS-1 + CSAT Pass.',
+        'CSAT Paper-II quizzes require the ₹599 Complete Founding Seat Pass.',
     };
   }
 
@@ -240,7 +251,7 @@ export function evaluateQuizAccess(
     reason: 'REQUIRES_PRO',
     requiredTier: 'GS_PRO',
     message:
-      'Unlock unlimited 15-Yr PYQ Archive, Around-PYQ Drills, Module Tests, Weekly CA, Fix-My-Leaks, and Mistake Vault with PrelimsAudit Pro.',
+      'Unlock unlimited 15-Yr PYQ Archive, 20 Signature Mocks, 8-Signal Diagnostics, Fix-My-Leaks, and Mistake Vault with SahiTick Pro.',
   };
 }
 

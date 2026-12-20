@@ -41,10 +41,13 @@ declare global {
   }
 }
 
+const RAZORPAY_SCRIPT_SRC = 'https://checkout.razorpay.com/v1/checkout.js';
 let razorpayScriptPromise: Promise<boolean> | null = null;
 
 /**
- * Dynamically loads the official Razorpay Checkout v1 browser script once.
+ * Dynamically loads (or attaches to preloaded) Razorpay Checkout v1 browser script.
+ * Guarantees failed script loads remove the broken DOM node and reset the promise
+ * so retries never hang permanently.
  */
 export function loadRazorpayCheckoutScript(): Promise<boolean> {
   if (typeof window === 'undefined') {
@@ -58,22 +61,70 @@ export function loadRazorpayCheckoutScript(): Promise<boolean> {
   }
 
   razorpayScriptPromise = new Promise<boolean>((resolve) => {
+    if (typeof window.Razorpay === 'function') {
+      resolve(true);
+      return;
+    }
+
+    let settled = false;
+    const finish = (ok: boolean, elToRemove?: HTMLScriptElement | null) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeoutId);
+      if (!ok) {
+        if (elToRemove && elToRemove.parentNode) {
+          elToRemove.parentNode.removeChild(elToRemove);
+        }
+        razorpayScriptPromise = null;
+      }
+      resolve(ok);
+    };
+
     const existing = document.querySelector<HTMLScriptElement>(
-      'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
+      `script[src="${RAZORPAY_SCRIPT_SRC}"]`
     );
+
+    const timeoutId = window.setTimeout(() => {
+      if (typeof window.Razorpay === 'function') {
+        finish(true);
+      } else {
+        const stale = document.querySelector<HTMLScriptElement>(
+          `script[src="${RAZORPAY_SCRIPT_SRC}"]`
+        );
+        finish(false, stale);
+      }
+    }, 12000);
+
     if (existing) {
-      existing.addEventListener('load', () => resolve(true), { once: true });
-      existing.addEventListener('error', () => resolve(false), { once: true });
+      if (typeof window.Razorpay === 'function') {
+        finish(true);
+        return;
+      }
+      existing.addEventListener(
+        'load',
+        () => {
+          finish(typeof window.Razorpay === 'function', existing);
+        },
+        { once: true }
+      );
+      existing.addEventListener(
+        'error',
+        () => {
+          finish(false, existing);
+        },
+        { once: true }
+      );
       return;
     }
 
     const script = document.createElement('script');
-    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.src = RAZORPAY_SCRIPT_SRC;
     script.async = true;
-    script.onload = () => resolve(true);
+    script.onload = () => {
+      finish(typeof window.Razorpay === 'function', script);
+    };
     script.onerror = () => {
-      razorpayScriptPromise = null;
-      resolve(false);
+      finish(false, script);
     };
     document.body.appendChild(script);
   });
@@ -199,18 +250,18 @@ export async function launchRazorpayCheckout(
       key: orderJson.keyId,
       amount: orderJson.amount,
       currency: orderJson.currency ?? 'INR',
-      name: 'PrelimsAudit',
+      name: 'SahiTick',
       description:
         planTier === 'COMPLETE_PRO'
-          ? 'Complete GS-1 + CSAT Prelims Pass (2026)'
-          : 'GS-1 Prelims Behavioral Pass (2026)',
+          ? 'Complete Founding Seat — GS-1 + CSAT + Upcoming Pattern Vault'
+          : 'Birthday Founding Seat — GS-1 Full Pass',
       order_id: orderJson.orderId,
       prefill: {
         name: orderJson.userName || undefined,
         email: orderJson.userEmail || undefined,
       },
       theme: {
-        color: '#4f46e5',
+        color: '#059669',
       },
       modal: {
         ondismiss: () => {

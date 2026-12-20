@@ -117,7 +117,7 @@ export default function HomePage() {
               Mistake Vault
             </Link>
             <Link href="/pricing" className="transition hover:text-white">
-              Pricing (₹499 / ₹699)
+              Pricing (₹399 / ₹599)
             </Link>
           </nav>
 
@@ -194,7 +194,7 @@ export default function HomePage() {
                   href="#pricing"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-indigo-500/50 hover:bg-slate-800 hover:text-white"
                 >
-                  Compare Passes (₹499 / ₹699)
+                  Compare Passes (₹399 / ₹599)
                 </a>
               </div>
 

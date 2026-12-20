@@ -32,8 +32,8 @@ import {
   buildDemoDiagnosticAttempt,
   DEMO_ATTEMPT_ID,
   getAllAttemptsWithTelemetry,
-  getMistakeRevisionMap,
-  toggleMistakeRevised,
+  loadMistakeRevisionMap,
+  toggleMistakeRevisedPersisted,
 } from '@/lib/attemptStore';
 import {
   formatOptionTimeline,
@@ -43,7 +43,11 @@ import {
   SELECTION_VERDICT_META,
   type AnalyzedQuestionResult,
 } from '@/lib/diagnosticEngine';
-import { getActiveProfile, getQuizzesWithMeta } from '@/lib/supabaseClient';
+import {
+  getActiveProfile,
+  getQuizzesWithMeta,
+  isSupabaseConfigured,
+} from '@/lib/supabaseClient';
 import type {
   Attempt,
   MistakeCategory,
@@ -74,6 +78,9 @@ export default function MistakeVaultPage() {
   const [allQuestions, setAllQuestions] = useState<Question[]>(SEED_QUESTIONS);
   const [allQuizzes, setAllQuizzes] = useState<Quiz[]>(SEED_QUIZZES);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileSource, setProfileSource] = useState<'supabase' | 'local'>(
+    'local'
+  );
   const [revisionMap, setRevisionMap] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [useSamplePreview, setUseSamplePreview] = useState(false);
@@ -92,17 +99,20 @@ export default function MistakeVaultPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [attemptsRes, catalogRes, profileRes] = await Promise.all([
-        getAllAttemptsWithTelemetry(),
-        getQuizzesWithMeta(),
-        getActiveProfile(),
-      ]);
+      const [attemptsRes, catalogRes, profileRes, revisionsRes] =
+        await Promise.all([
+          getAllAttemptsWithTelemetry(),
+          getQuizzesWithMeta(),
+          getActiveProfile(),
+          loadMistakeRevisionMap(),
+        ]);
       if (!active) return;
 
       setAttempts(attemptsRes.attempts);
       setTelemetryByAttemptId(attemptsRes.telemetryByAttemptId);
       setProfile(profileRes.profile);
-      setRevisionMap(getMistakeRevisionMap());
+      setProfileSource(profileRes.source);
+      setRevisionMap(revisionsRes.revisionMap);
 
       if (catalogRes.questions.length > 0) {
         const merged = new Map<string, Question>();
@@ -333,9 +343,21 @@ export default function MistakeVaultPage() {
       ? Math.round((revisedCount / vaultEntries.length) * 100)
       : 0;
 
-  function handleToggleRevised(questionId: string) {
-    const next = toggleMistakeRevised(questionId);
-    setRevisionMap(next);
+  const authenticatedProfile: Profile | null =
+    !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
+
+  async function handleToggleRevised(questionId: string) {
+    const prevMap = revisionMap;
+    const optimistic = { ...prevMap };
+    if (optimistic[questionId]) {
+      delete optimistic[questionId];
+    } else {
+      optimistic[questionId] = new Date().toISOString();
+    }
+    setRevisionMap(optimistic);
+
+    const persisted = await toggleMistakeRevisedPersisted(questionId, prevMap);
+    setRevisionMap(persisted);
   }
 
   function handleToggleExpand(questionId: string) {
@@ -396,7 +418,7 @@ export default function MistakeVaultPage() {
       </header>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-        {!canAccessMistakeVault(profile) ? (
+        {!canAccessMistakeVault(authenticatedProfile) ? (
           <section className="rounded-2xl border border-indigo-500/40 bg-gradient-to-br from-[#101836] via-[#0b1120] to-[#080d1a] p-6 shadow-2xl sm:p-8">
             <div className="mx-auto max-w-2xl text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/35 bg-amber-500/15 text-amber-300">
@@ -436,7 +458,7 @@ export default function MistakeVaultPage() {
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-xs font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:bg-indigo-500 sm:text-sm"
                 >
                   <Sparkles className="h-4 w-4 text-amber-300" />
-                  Unlock Mistake Vault (₹499 / ₹699)
+                  Unlock Mistake Vault (₹399 / ₹599)
                 </button>
                 <Link
                   href={`/report/${attempts[0]?.id ?? DEMO_ATTEMPT_ID}`}
@@ -1008,9 +1030,17 @@ export default function MistakeVaultPage() {
         onClose={() => setUpgradeModalOpen(false)}
         triggerFeature="MISTAKE_VAULT"
         defaultTier="COMPLETE_PRO"
-        onUpgradeSuccess={(updatedProfile) => {
+        onUpgradeSuccess={async (updatedProfile) => {
           setProfile(updatedProfile);
+          setProfileSource('supabase');
           setUpgradeModalOpen(false);
+          const [attemptsRes, revisionsRes] = await Promise.all([
+            getAllAttemptsWithTelemetry(),
+            loadMistakeRevisionMap(),
+          ]);
+          setAttempts(attemptsRes.attempts);
+          setTelemetryByAttemptId(attemptsRes.telemetryByAttemptId);
+          setRevisionMap(revisionsRes.revisionMap);
         }}
       />
     </div>

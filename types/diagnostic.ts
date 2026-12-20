@@ -233,6 +233,9 @@ export interface WeeklyWindowMetrics {
   pyq_attempted: number;
   static_around_accuracy_pct: number | null;
   static_around_attempted: number;
+  potential_score?: number;
+  bouncer_trap_rate_pct?: number;
+  dominant_mistake_category?: MistakeCategory;
 }
 
 export interface WeeklyClusterLeak {
@@ -302,6 +305,9 @@ export interface Question {
   exam_source: ExamSource;
   parent_pyq_id: string | null;
   year: number | null;
+  question_number?: number | null;
+  official_key_status?: 'OFFICIAL' | 'DROPPED' | 'PROVISIONAL';
+  signal_tags?: string[];
   subject: string;
   module_name: string;
   topic: string;
@@ -338,6 +344,8 @@ export interface Quiz {
   duration_seconds: number;
   is_free_trial: boolean;
   question_ids: string[];
+  user_id?: string | null;
+  release_date?: string | null;
   created_at: string;
 }
 
@@ -414,8 +422,26 @@ export type TestHubTabKey =
   | 'MODULE_TESTS'
   | 'WEEKLY_CA';
 
+export interface QuizCatalogStatsRow {
+  quiz_id: string;
+  question_count: number;
+  must_do_count: number;
+  fifty_fifty_count: number;
+  bouncer_count: number;
+  subjects: string[];
+}
+
+export interface MistakeRevision {
+  user_id: string;
+  question_id: string;
+  revised_at: string;
+}
+
 export interface QuizWithMeta extends Quiz {
   question_count: number;
   subjects: string[];
   estimated_marks: number;
+  must_do_count?: number;
+  fifty_fifty_count?: number;
+  bouncer_count?: number;
 }

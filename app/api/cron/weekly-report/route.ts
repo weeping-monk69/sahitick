@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'crypto';
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { round2 } from '@/lib/diagnosticEngine';
 import { renderWeeklyPulseEmail } from '@/lib/emailTemplates/weeklyPulseEmail';
 import {
   createFixMyLeaksQuizForUser,
@@ -8,7 +9,26 @@ import {
 } from '@/lib/fixMyLeaksGenerator';
 import { createSupabaseAdminClient } from '@/lib/supabaseServer';
 import { analyzeUserWeek, summarizeDiagnosis } from '@/lib/weeklyAnalyzer';
-import type { WeeklySummaryMetrics } from '@/types/diagnostic';
+import type {
+  MistakeCategory,
+  WeeklyRootCauseCode,
+  WeeklySummaryMetrics,
+} from '@/types/diagnostic';
+
+function mapHabitToMistakeCategory(
+  habit: WeeklyRootCauseCode
+): MistakeCategory {
+  switch (habit) {
+    case 'SECOND_GUESS_LEAK':
+      return 'SECOND_GUESSING_TRAP';
+    case 'SPEED_BLINDNESS':
+      return 'KEYWORD_BLINDNESS';
+    case 'BOUNCER_BLEED':
+      return 'BLIND_GUESS_PENALTY';
+    default:
+      return 'CONCEPTUAL_GAP';
+  }
+}
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
@@ -56,7 +76,7 @@ async function handle(request: Request) {
   const resend = new Resend(resendKey);
   const from =
     process.env.RESEND_FROM_EMAIL?.trim() ||
-    'PrelimsAudit <onboarding@resend.dev>';
+    'SahiTick <onboarding@resend.dev>';
   const baseUrl = getBaseUrl(request);
 
   const result = { processed: 0, sent: 0, skipped: 0, failed: 0 };
@@ -67,6 +87,7 @@ async function handle(request: Request) {
       .from('profiles')
       .select('id, email, full_name')
       .eq('is_pro', true)
+      .in('plan_tier', ['GS_PRO', 'COMPLETE_PRO'])
       .eq('email_opt_in', true)
       .order('id')
       .range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
@@ -128,17 +149,42 @@ async function handle(request: Request) {
           throw new Error(sendResult.error.message);
         }
 
+        const attemptsCount = Math.max(1, analysis.current.attempts);
+        const avgNetScore = round2(analysis.current.net_score / attemptsCount);
+        const totalPotential =
+          analysis.current.potential_score ??
+          round2(
+            analysis.current.net_score +
+              analysis.current.bouncer_trap_marks_lost +
+              (analysis.current.second_guessing_errors +
+                analysis.current.keyword_blindness_errors) *
+                2.66
+          );
+        const avgPotentialScore = Math.max(
+          avgNetScore,
+          round2(totalPotential / attemptsCount)
+        );
+        const dominantCategory: MistakeCategory =
+          analysis.current.dominant_mistake_category &&
+          analysis.current.dominant_mistake_category !== 'CONCEPTUAL_GAP'
+            ? analysis.current.dominant_mistake_category
+            : analysis.root_cause
+              ? mapHabitToMistakeCategory(analysis.root_cause.code)
+              : (analysis.current.dominant_mistake_category ??
+                'CONCEPTUAL_GAP');
+
         const summary: WeeklySummaryMetrics = {
           attempts_completed: analysis.current.attempts,
           questions_analyzed: analysis.current.questions_practiced,
-          avg_net_score: analysis.current.net_score,
-          avg_potential_score: analysis.current.net_score,
-          fifty_fifty_net_roi_marks:
+          avg_net_score: avgNetScore,
+          avg_potential_score: avgPotentialScore,
+          fifty_fifty_net_roi_marks: round2(
             analysis.current.fifty_fifty_wins * 2 -
-            analysis.current.fifty_fifty_losses * 0.66,
-          bouncer_trap_rate_pct: 0,
+              analysis.current.fifty_fifty_losses * 0.66
+          ),
+          bouncer_trap_rate_pct: analysis.current.bouncer_trap_rate_pct ?? 0,
           right_to_wrong_switches: analysis.current.second_guessing_errors,
-          dominant_mistake_category: 'CONCEPTUAL_GAP',
+          dominant_mistake_category: dominantCategory,
           weakest_concept_clusters: analysis.top_leaking_clusters.map(
             (c) => c.concept_cluster
           ),

@@ -1,9 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { round2 } from '@/lib/diagnosticEngine';
+import { MISTAKE_PRIORITY_ORDER, round2 } from '@/lib/diagnosticEngine';
 import type {
   MistakeCategory,
   QuestionSourceType,
   QuizTier,
+  SelectionTier,
   SelectionVerdict,
   WeeklyAnalysis,
   WeeklyClusterLeak,
@@ -50,6 +51,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 export interface WeeklyAttemptRow {
   id: string;
   net_score: number | null;
+  potential_score?: number | null;
   /** ISO timestamp used to bucket the attempt into a 7-day window. */
   at: string;
   quiz_tier: QuizTier | null;
@@ -72,6 +74,7 @@ export interface WeeklyQuestionRow {
   concept_cluster: string;
   subject: string;
   paper_type: 'GS_1' | 'CSAT';
+  selection_tier?: SelectionTier;
 }
 
 export interface WeeklyAnalyzerInput {
@@ -118,6 +121,7 @@ function computeWindow(
   let wrong = 0;
   let ffWins = 0;
   let ffLosses = 0;
+  let bouncerTotal = 0;
   let bouncerTraps = 0;
   let bouncerMarks = 0;
   let keywordErrors = 0;
@@ -128,6 +132,7 @@ function computeWindow(
   let pyqCorrect = 0;
   let staticAttempted = 0;
   let staticCorrect = 0;
+  const mistakeCounts = new Map<MistakeCategory, number>();
 
   interface ClusterAcc {
     subject: string;
@@ -146,9 +151,24 @@ function computeWindow(
     }
     if (t.selection_verdict === 'FIFTY_FIFTY_WIN') ffWins += 1;
     if (t.selection_verdict === 'FIFTY_FIFTY_LOSS') ffLosses += 1;
+    if (
+      q?.selection_tier === 'BOUNCER' ||
+      t.selection_verdict === 'EGO_BOUNCER_TRAP' ||
+      t.selection_verdict === 'SMART_BOUNCER_SKIP' ||
+      t.selection_verdict === 'SLOW_BOUNCER_SKIP' ||
+      t.selection_verdict === 'BOUNCER_LOSS'
+    ) {
+      bouncerTotal += 1;
+    }
     if (t.selection_verdict === 'EGO_BOUNCER_TRAP') {
       bouncerTraps += 1;
       bouncerMarks += q?.paper_type === 'CSAT' ? 0.83 : 0.66;
+    }
+    if (t.mistake_category) {
+      mistakeCounts.set(
+        t.mistake_category,
+        (mistakeCounts.get(t.mistake_category) ?? 0) + 1
+      );
     }
     if (t.mistake_category === 'KEYWORD_BLINDNESS') keywordErrors += 1;
     if (t.mistake_category === 'SECOND_GUESSING_TRAP') secondGuessErrors += 1;
@@ -204,6 +224,39 @@ function computeWindow(
     );
 
   const ffTotal = ffWins + ffLosses;
+  const totalNetScore = round2(
+    attempts.reduce((sum, a) => sum + (a.net_score ?? 0), 0)
+  );
+  const hasExplicitPotential = attempts.some(
+    (a) => typeof a.potential_score === 'number'
+  );
+  const totalPotentialScore = hasExplicitPotential
+    ? round2(
+        attempts.reduce(
+          (sum, a) => sum + (a.potential_score ?? a.net_score ?? 0),
+          0
+        )
+      )
+    : round2(
+        totalNetScore +
+          bouncerMarks +
+          (keywordErrors + secondGuessErrors) * 2.66
+      );
+
+  let dominantMistake: MistakeCategory = 'CONCEPTUAL_GAP';
+  let bestMistakeCount = 0;
+  for (const cat of MISTAKE_PRIORITY_ORDER) {
+    const count = mistakeCounts.get(cat) ?? 0;
+    if (count > bestMistakeCount) {
+      bestMistakeCount = count;
+      dominantMistake = cat;
+    }
+  }
+
+  const bouncerTrapRatePct =
+    bouncerTotal > 0
+      ? pct(bouncerTraps, bouncerTotal)
+      : pct(bouncerTraps, rows.length);
 
   return {
     totalWrong: wrong,
@@ -215,14 +268,15 @@ function computeWindow(
       correct,
       wrong,
       accuracy_pct: pct(correct, attempted),
-      net_score: round2(
-        attempts.reduce((sum, a) => sum + (a.net_score ?? 0), 0)
-      ),
+      net_score: totalNetScore,
+      potential_score: Math.max(totalNetScore, totalPotentialScore),
       fifty_fifty_wins: ffWins,
       fifty_fifty_losses: ffLosses,
       fifty_fifty_strike_rate: pct(ffWins, ffTotal),
       bouncer_trap_count: bouncerTraps,
       bouncer_trap_marks_lost: round2(bouncerMarks),
+      bouncer_trap_rate_pct: bouncerTrapRatePct,
+      dominant_mistake_category: dominantMistake,
       avg_reading_time_sec:
         readingCount > 0 ? round2(readingMs / readingCount / 1000) : 0,
       keyword_blindness_errors: keywordErrors,
@@ -567,7 +621,7 @@ export async function loadWeeklyAnalyzerInput(
 
   const { data: attemptData, error: attemptError } = await supabase
     .from('attempts')
-    .select('id, net_score, submitted_at, quiz:quizzes(quiz_tier)')
+    .select('id, net_score, potential_score, submitted_at, quiz:quizzes(quiz_tier)')
     .eq('user_id', userId)
     .not('submitted_at', 'is', null)
     .gte('submitted_at', since);
@@ -577,6 +631,7 @@ export async function loadWeeklyAnalyzerInput(
   type RawAttempt = {
     id: string;
     net_score: number | null;
+    potential_score: number | null;
     submitted_at: string;
     quiz: { quiz_tier: QuizTier } | { quiz_tier: QuizTier }[] | null;
   };
@@ -587,6 +642,7 @@ export async function loadWeeklyAnalyzerInput(
       return {
         id: a.id,
         net_score: a.net_score,
+        potential_score: a.potential_score,
         at: a.submitted_at,
         quiz_tier: quiz?.quiz_tier ?? null,
       };
@@ -613,13 +669,34 @@ export async function loadWeeklyAnalyzerInput(
   for (const ids of chunk(questionIds, 100)) {
     const { data, error } = await supabase
       .from('questions')
-      .select('id, source_type, concept_cluster, subject, paper_type')
+      .select('id, source_type, concept_cluster, subject, paper_type, selection_tier')
       .in('id', ids);
     if (error) throw new Error(`questions query failed: ${error.message}`);
     questions.push(...((data ?? []) as WeeklyQuestionRow[]));
   }
 
-  return { attempts, telemetry, questions, now };
+  // Hydrate revised clusters from public.mistake_revisions if table exists
+  const revisedClusters = new Set<string>();
+  try {
+    const { data: revRows, error: revErr } = await supabase
+      .from('mistake_revisions')
+      .select('question_id')
+      .eq('user_id', userId);
+    if (!revErr && Array.isArray(revRows) && revRows.length > 0) {
+      const revQIds = new Set(
+        (revRows as Array<{ question_id: string }>).map((r) => r.question_id)
+      );
+      for (const q of questions) {
+        if (revQIds.has(q.id)) {
+          revisedClusters.add(q.concept_cluster);
+        }
+      }
+    }
+  } catch {
+    // Graceful fallback if mistake_revisions is not yet migrated
+  }
+
+  return { attempts, telemetry, questions, now, revisedClusters };
 }
 
 export async function analyzeUserWeek(

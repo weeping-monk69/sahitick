@@ -5,7 +5,11 @@ import {
   markPaymentFailedIfCreated,
   verifyHmacSha256Signature,
 } from '@/lib/paymentFulfillment';
-import { getServerAuthContext } from '@/lib/supabaseServer';
+import {
+  createSupabaseAdminClient,
+  getServerAuthContext,
+} from '@/lib/supabaseServer';
+import type { Payment } from '@/types/diagnostic';
 
 const VerifyPaymentSchema = z.object({
   razorpay_order_id: z.string().trim().min(1),
@@ -56,6 +60,45 @@ export async function POST(request: Request) {
       );
     }
 
+    const admin = createSupabaseAdminClient();
+    if (!admin) {
+      return NextResponse.json(
+        {
+          verified: false,
+          error: 'Supabase service-role client is not configured on the server.',
+        },
+        { status: 503 }
+      );
+    }
+
+    // 1b. Verify order ownership BEFORE mutating status on invalid signature
+    const { data: existingRow, error: lookupError } = await admin
+      .from('payments')
+      .select('id, user_id, status')
+      .eq('razorpay_order_id', razorpay_order_id)
+      .maybeSingle();
+
+    if (lookupError || !existingRow) {
+      return NextResponse.json(
+        {
+          verified: false,
+          error: 'Payment order record not found.',
+        },
+        { status: 404 }
+      );
+    }
+
+    const payment = existingRow as Pick<Payment, 'id' | 'user_id' | 'status'>;
+    if (payment.user_id !== user.id) {
+      return NextResponse.json(
+        {
+          verified: false,
+          error: 'Payment order does not belong to the authenticated user.',
+        },
+        { status: 403 }
+      );
+    }
+
     // 2. Cryptographic HMAC-SHA256 verification using crypto.timingSafeEqual
     const payload = `${razorpay_order_id}|${razorpay_payment_id}`;
     const isSignatureValid = verifyHmacSha256Signature({
@@ -68,6 +111,7 @@ export async function POST(request: Request) {
       await markPaymentFailedIfCreated({
         orderId: razorpay_order_id,
         paymentId: razorpay_payment_id,
+        expectedUserId: user.id,
       });
 
       return NextResponse.json(

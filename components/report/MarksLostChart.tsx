@@ -18,10 +18,15 @@ import {
   MISTAKE_CATEGORY_META,
   MISTAKE_PRIORITY_ORDER,
 } from '@/lib/diagnosticEngine';
-import type { DiagnosticSummary, MistakeCategory } from '@/types/diagnostic';
+import type {
+  DiagnosticSummary,
+  MistakeCategory,
+  PaperType,
+} from '@/types/diagnostic';
 
 interface MarksLostChartProps {
   summary: DiagnosticSummary;
+  paperType?: PaperType;
   onSelectMistakeFilter?: (category: MistakeCategory) => void;
 }
 
@@ -33,10 +38,14 @@ const AUDIT_COLORS = {
 
 export default function MarksLostChart({
   summary,
+  paperType = 'GS_1',
   onSelectMistakeFilter,
 }: MarksLostChartProps) {
   const [chartType, setChartType] = useState<'donut' | 'bar'>('donut');
   const audit = summary.marks_lost_audit;
+  const isCsat = paperType === 'CSAT';
+  const posMarkLabel = isCsat ? '+2.5' : '+2.0';
+  const negMarkLabel = isCsat ? '-0.83' : '-0.66';
 
   const chartData = [
     {
@@ -53,7 +62,7 @@ export default function MarksLostChart({
       marksLost: audit.ego_bouncer_marks,
       count: audit.ego_bouncer_count,
       color: AUDIT_COLORS.ego,
-      hint: 'Bouncers attempted with 0 eliminations (-0.66 bleed)',
+      hint: `Bouncers attempted with 0 eliminations (${negMarkLabel} bleed)`,
     },
     {
       key: 'knowledge',
@@ -81,7 +90,7 @@ export default function MarksLostChart({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-wider text-rose-400">
-              Marks Lost Audit (-0.66 Negative Bleed)
+              Marks Lost Audit ({posMarkLabel} / {negMarkLabel} Negative Bleed)
             </div>
             <h2 className="mt-0.5 text-base font-semibold text-white">
               Where Your Negative Marks Went

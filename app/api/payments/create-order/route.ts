@@ -11,12 +11,31 @@ import {
   getServerAuthContext,
   isSupabaseServerConfigured,
 } from '@/lib/supabaseServer';
-import type { Coupon } from '@/types/diagnostic';
+import type { Coupon, Profile } from '@/types/diagnostic';
 
 const CreateOrderSchema = z.object({
   planTier: z.enum(['GS_PRO', 'COMPLETE_PRO']),
   couponCode: z.string().trim().max(64).optional().nullable(),
 });
+
+function extractRazorpayErrorMessage(err: unknown): string {
+  if (typeof err === 'object' && err !== null) {
+    const maybeObj = err as {
+      error?: { description?: unknown; reason?: unknown };
+      message?: unknown;
+    };
+    if (
+      typeof maybeObj.error?.description === 'string' &&
+      maybeObj.error.description.trim()
+    ) {
+      return maybeObj.error.description.trim();
+    }
+    if (typeof maybeObj.message === 'string' && maybeObj.message.trim()) {
+      return maybeObj.message.trim();
+    }
+  }
+  return 'Failed to create Razorpay order.';
+}
 
 export async function POST(request: Request) {
   try {
@@ -65,29 +84,91 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           code: 'AUTH_REQUIRED',
-          error: 'Please sign in before upgrading to PrelimsAudit Pro.',
+          error: 'Please sign in before upgrading to SahiTick Pro.',
         },
         { status: 401 }
       );
     }
 
+    // 2b. Guarantee public.profiles row exists via service_role before creating Razorpay order
+    //     so payments.user_id FK never fails 500 or leaves an orphaned gateway order.
+    let effectiveProfile: Profile | null = profile;
+    if (!effectiveProfile) {
+      const { data: existingAdminProfile, error: lookupProfileErr } = await admin
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      if (lookupProfileErr) {
+        console.error(
+          '[payments/create-order] Failed to query user profile via admin:',
+          lookupProfileErr
+        );
+      }
+
+      if (existingAdminProfile) {
+        effectiveProfile = existingAdminProfile as Profile;
+      } else {
+        const metaName =
+          typeof user.user_metadata?.full_name === 'string'
+            ? user.user_metadata.full_name
+            : typeof user.user_metadata?.name === 'string'
+              ? user.user_metadata.name
+              : null;
+
+        const { error: upsertProfileErr } = await admin.from('profiles').upsert(
+          {
+            id: user.id,
+            email: user.email ?? '',
+            full_name: metaName,
+            plan_tier: 'FREE',
+            is_pro: false,
+          },
+          { onConflict: 'id', ignoreDuplicates: true }
+        );
+
+        if (upsertProfileErr) {
+          console.error(
+            '[payments/create-order] Failed to upsert missing profile row:',
+            upsertProfileErr
+          );
+          return NextResponse.json(
+            {
+              error:
+                'Could not initialize your account profile for billing. Please try signing out and back in.',
+            },
+            { status: 500 }
+          );
+        }
+
+        const { data: reloadedProfile } = await admin
+          .from('profiles')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+
+        effectiveProfile = (reloadedProfile as Profile | null) ?? null;
+      }
+    }
+
     // Prevent redundant purchase of already-owned or lower tier
-    if (profile?.is_pro) {
-      if (profile.plan_tier === 'COMPLETE_PRO') {
+    if (effectiveProfile?.is_pro) {
+      if (effectiveProfile.plan_tier === 'COMPLETE_PRO') {
         return NextResponse.json(
           {
             code: 'ALREADY_SUBSCRIBED',
             error:
-              'You already have the Complete GS-1 + CSAT Pro pass active on your account.',
+              'You already have the Complete Founding Seat (GS-1 + CSAT) pass active on your account.',
           },
           { status: 409 }
         );
       }
-      if (profile.plan_tier === 'GS_PRO' && planTier === 'GS_PRO') {
+      if (effectiveProfile.plan_tier === 'GS_PRO' && planTier === 'GS_PRO') {
         return NextResponse.json(
           {
             code: 'ALREADY_SUBSCRIBED',
-            error: 'You already have the GS-1 Prelims Pro pass active.',
+            error: 'You already have the GS-1 Founding Seat pass active.',
           },
           { status: 409 }
         );
@@ -136,7 +217,7 @@ export async function POST(request: Request) {
       key_secret: razorpayKeySecret,
     });
 
-    const receipt = `pa_${planTier.toLowerCase()}_${Date.now().toString(36)}`.slice(
+    const receipt = `st_${planTier.toLowerCase()}_${Date.now().toString(36)}`.slice(
       0,
       40
     );
@@ -182,11 +263,11 @@ export async function POST(request: Request) {
       discountPercent,
       originalAmountPaise: baseAmountPaise,
       userEmail: user.email ?? '',
-      userName: profile?.full_name ?? '',
+      userName: effectiveProfile?.full_name ?? '',
     });
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : 'Failed to create Razorpay order.';
+    console.error('[payments/create-order] Checkout order creation failed:', err);
+    const message = extractRazorpayErrorMessage(err);
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

@@ -3,15 +3,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
+  AlertCircle,
   Bookmark,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Eye,
+  RotateCcw,
   Send,
   Timer,
 } from 'lucide-react';
-import { SEED_QUESTIONS } from '@/data/seed_data';
 import {
   useQuestionTelemetry,
   type QuizMode,
@@ -46,12 +47,12 @@ export default function QuizPlayer({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [autoSubmitNotice, setAutoSubmitNotice] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const submitLockRef = useRef(false);
 
   // Lookup map for resolving parent_pyq_id metadata on STATIC_AROUND_PYQ questions
   const questionLookup = useMemo(() => {
     const map = new Map<string, Question>();
-    for (const q of SEED_QUESTIONS) map.set(q.id, q);
     if (allKnownQuestions) {
       for (const q of allKnownQuestions) map.set(q.id, q);
     }
@@ -82,6 +83,7 @@ export default function QuizPlayer({
     async (isAutoExpire = false) => {
       if (submitLockRef.current) return;
       submitLockRef.current = true;
+      setSubmitError(null);
       setIsSubmitting(true);
       setIsSubmitted(true);
       setConfirmOpen(false);
@@ -98,10 +100,16 @@ export default function QuizPlayer({
         });
         telemetry.clearSession();
         router.push(`/report/${result.attempt.id}`);
-      } catch {
+      } catch (err) {
         submitLockRef.current = false;
         setIsSubmitting(false);
         setIsSubmitted(false);
+        setAutoSubmitNotice(false);
+        setSubmitError(
+          err instanceof Error
+            ? err.message
+            : 'Submission failed due to a network error. Your answers are safely preserved — please click Retry.'
+        );
       }
     },
     [telemetry, quiz, questions, router]
@@ -177,6 +185,35 @@ export default function QuizPlayer({
         <div className="border-b border-rose-500/40 bg-rose-950/50 px-4 py-2.5 text-center text-xs font-medium text-rose-200">
           Exam countdown expired — automatically finalizing your responses and
           generating your behavioral diagnostic report…
+        </div>
+      )}
+
+      {/* Submission Failure Inline Error Banner + Retry CTA */}
+      {submitError && (
+        <div
+          role="alert"
+          className="border-b border-rose-500/50 bg-rose-950/70 px-4 py-3"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-2.5 text-xs text-rose-100">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <div>
+                <span className="font-semibold text-white">
+                  Could not submit test:{' '}
+                </span>
+                <span>{submitError}</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={() => void handleFinalSubmit(false)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-500 disabled:opacity-50"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Retry Submission
+            </button>
+          </div>
         </div>
       )}
 

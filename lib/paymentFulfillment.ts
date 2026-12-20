@@ -133,19 +133,42 @@ export async function fulfillVerifiedPayment(params: {
     }
   }
 
-  // 3. Increment coupon used_count ONLY on first transition to PAID
+  // 3. Increment coupon used_count ONLY on first transition to PAID (safe & non-blocking)
   if (!alreadyPaid && payment.coupon_code) {
-    const { data: couponRow } = await admin
-      .from('coupons')
-      .select('code, used_count')
-      .eq('code', payment.coupon_code)
-      .maybeSingle();
-
-    if (couponRow) {
-      await admin
+    try {
+      const { data: couponRow, error: couponFetchErr } = await admin
         .from('coupons')
-        .update({ used_count: Number(couponRow.used_count ?? 0) + 1 })
-        .eq('code', payment.coupon_code);
+        .select('code, used_count')
+        .eq('code', payment.coupon_code)
+        .maybeSingle();
+
+      if (couponFetchErr) {
+        console.error(
+          '[paymentFulfillment] Non-blocking coupon lookup failed:',
+          couponFetchErr
+        );
+      } else if (couponRow) {
+        const currentUsed = Math.max(
+          0,
+          Number(couponRow.used_count ?? 0) || 0
+        );
+        const { error: couponUpdateErr } = await admin
+          .from('coupons')
+          .update({ used_count: currentUsed + 1 })
+          .eq('code', payment.coupon_code);
+
+        if (couponUpdateErr) {
+          console.error(
+            '[paymentFulfillment] Non-blocking coupon used_count update failed:',
+            couponUpdateErr
+          );
+        }
+      }
+    } catch (couponErr) {
+      console.error(
+        '[paymentFulfillment] Non-blocking coupon increment exception:',
+        couponErr
+      );
     }
   }
 
@@ -190,11 +213,12 @@ export async function fulfillVerifiedPayment(params: {
 export async function markPaymentFailedIfCreated(params: {
   orderId: string;
   paymentId?: string | null;
+  expectedUserId?: string;
 }): Promise<void> {
   const admin = createSupabaseAdminClient();
   if (!admin) return;
 
-  await admin
+  let query = admin
     .from('payments')
     .update({
       status: 'FAILED',
@@ -202,4 +226,10 @@ export async function markPaymentFailedIfCreated(params: {
     })
     .eq('razorpay_order_id', params.orderId)
     .eq('status', 'CREATED');
+
+  if (params.expectedUserId) {
+    query = query.eq('user_id', params.expectedUserId);
+  }
+
+  await query;
 }

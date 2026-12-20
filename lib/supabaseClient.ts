@@ -13,6 +13,7 @@ import type {
   Question,
   QuestionTelemetry,
   Quiz,
+  QuizCatalogStatsRow,
   QuizWithMeta,
   WeeklyReport,
 } from '@/types/diagnostic';
@@ -152,26 +153,59 @@ export async function incrementFreeTrialCounter(
 
 export function enrichQuizWithMeta(
   quiz: Quiz,
-  questionMap: Map<string, Question>
+  questionMap: Map<string, Question>,
+  catalogStats?: QuizCatalogStatsRow
 ): QuizWithMeta {
   const subjects = new Set<string>();
+  let matchedCount = 0;
+  let mustDoCount = 0;
+  let fiftyFiftyCount = 0;
+  let bouncerCount = 0;
+
   for (const qId of quiz.question_ids) {
     const q = questionMap.get(qId);
-    if (q) subjects.add(q.subject);
+    if (q) {
+      matchedCount += 1;
+      subjects.add(q.subject);
+      if (q.selection_tier === 'MUST_DO') mustDoCount += 1;
+      else if (q.selection_tier === 'FIFTY_FIFTY') fiftyFiftyCount += 1;
+      else if (q.selection_tier === 'BOUNCER') bouncerCount += 1;
+    }
   }
-  const questionCount = quiz.question_ids.length;
+
+  const useRpcStats = Boolean(
+    catalogStats &&
+      (matchedCount === 0 || catalogStats.question_count >= matchedCount)
+  );
+
+  const questionCount =
+    useRpcStats && catalogStats && catalogStats.question_count > 0
+      ? catalogStats.question_count
+      : quiz.question_ids.length;
   const marksPerQuestion = quiz.paper_type === 'CSAT' ? 2.5 : 2;
+
+  const resolvedSubjects =
+    useRpcStats && catalogStats && catalogStats.subjects.length > 0
+      ? catalogStats.subjects
+      : subjects.size > 0
+        ? Array.from(subjects)
+        : quiz.subject_filter
+          ? [quiz.subject_filter]
+          : [quiz.paper_type === 'CSAT' ? 'CSAT' : 'GS-1'];
 
   return {
     ...quiz,
     question_count: questionCount,
-    subjects:
-      subjects.size > 0
-        ? Array.from(subjects)
-        : quiz.subject_filter
-          ? [quiz.subject_filter]
-          : ['GS-1'],
+    subjects: resolvedSubjects,
     estimated_marks: questionCount * marksPerQuestion,
+    must_do_count:
+      useRpcStats && catalogStats ? catalogStats.must_do_count : mustDoCount,
+    fifty_fifty_count:
+      useRpcStats && catalogStats
+        ? catalogStats.fifty_fifty_count
+        : fiftyFiftyCount,
+    bouncer_count:
+      useRpcStats && catalogStats ? catalogStats.bouncer_count : bouncerCount,
   };
 }
 
@@ -221,19 +255,32 @@ export async function getQuizzesWithMeta(): Promise<{
   const client = getSupabaseBrowserClient();
   if (client) {
     try {
-      const [quizRes, questionRes] = await Promise.all([
+      const [quizRes, questionRes, statsRes] = await Promise.all([
         client
           .from('quizzes')
           .select('*')
           .order('created_at', { ascending: true }),
         client.from('questions').select('*'),
+        Promise.resolve(client.rpc('get_quiz_catalog_stats')).catch(() => ({
+          data: null,
+          error: null,
+        })),
       ]);
 
       if (!quizRes.error && quizRes.data && quizRes.data.length > 0) {
         const questions = (questionRes.data ?? []) as Question[];
         const questionMap = new Map(questions.map((q) => [q.id, q]));
+        const statsMap = new Map<string, QuizCatalogStatsRow>();
+        if (!statsRes.error && Array.isArray(statsRes.data)) {
+          for (const row of statsRes.data as QuizCatalogStatsRow[]) {
+            if (row && row.quiz_id) {
+              statsMap.set(row.quiz_id, row);
+            }
+          }
+        }
+
         const quizzes = (quizRes.data as Quiz[]).map((qz) =>
-          enrichQuizWithMeta(qz, questionMap)
+          enrichQuizWithMeta(qz, questionMap, statsMap.get(qz.id))
         );
         return { quizzes, questions, source: 'supabase' };
       }
@@ -268,13 +315,11 @@ export async function getQuizWithQuestions(quizId: string): Promise<{
           .select('*')
           .in('id', quiz.question_ids);
 
-        if (qData && qData.length > 0) {
-          const byId = new Map((qData as Question[]).map((q) => [q.id, q]));
-          const ordered = quiz.question_ids
-            .map((id) => byId.get(id))
-            .filter((q): q is Question => Boolean(q));
-          return { quiz, questions: ordered, source: 'supabase' };
-        }
+        const byId = new Map(((qData ?? []) as Question[]).map((q) => [q.id, q]));
+        const ordered = quiz.question_ids
+          .map((id) => byId.get(id))
+          .filter((q): q is Question => Boolean(q));
+        return { quiz, questions: ordered, source: 'supabase' };
       }
     } catch {
       // Fall through to seed data
