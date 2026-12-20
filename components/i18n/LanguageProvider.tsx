@@ -43,6 +43,25 @@ export function LanguageProvider({
   const [lang, setLangState] = useState<Language>('hi');
 
   useEffect(() => {
+    // Priority 1: URL query param override (?lang=en | ?lang=hi)
+    let urlLang: string | undefined;
+    try {
+      urlLang =
+        new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+    } catch {
+      // Ignore URL parsing failures
+    }
+    if (urlLang === 'en' || urlLang === 'hi') {
+      setLangState(urlLang);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, urlLang);
+      } catch {
+        // Ignore storage write failures
+      }
+      return;
+    }
+
+    // Priority 2: saved preference
     let saved: string | null = null;
     try {
       saved = window.localStorage.getItem(STORAGE_KEY);
