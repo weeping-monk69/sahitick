@@ -7,6 +7,7 @@ import type {
   LiveStatementMark,
   StatementMarkEntry,
 } from '@/hooks/useQuestionTelemetry';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import type { QuestionStatement } from '@/types/diagnostic';
 import TrapHighlighter from './TrapHighlighter';
 
@@ -24,35 +25,28 @@ const MARK_PILLS: {
   value: LiveStatementMark;
   label: string;
   shortIcon: React.ComponentType<{ className?: string }>;
-  activeDarkClass: string;
-  activePaperClass: string;
+  activeClass: string;
 }[] = [
   {
     value: 'TRUE',
     label: 'True',
     shortIcon: Check,
-    activeDarkClass:
-      'border-emerald-500/70 bg-emerald-500/20 text-emerald-200 shadow-sm shadow-emerald-950/50',
-    activePaperClass:
-      'border-emerald-500 bg-emerald-50 text-emerald-800 shadow-sm',
+    activeClass:
+      'border-[#14532D] bg-[#14532D]/12 text-[#14532D] shadow-sm dark:border-[#34A876] dark:bg-[#34A876]/18 dark:text-[#6EE7B7]',
   },
   {
     value: 'FALSE',
     label: 'False',
     shortIcon: X,
-    activeDarkClass:
-      'border-rose-500/70 bg-rose-500/20 text-rose-200 shadow-sm shadow-rose-950/50',
-    activePaperClass:
-      'border-rose-500 bg-rose-50 text-rose-800 shadow-sm',
+    activeClass:
+      'border-[#B91C1C] bg-[#B91C1C]/12 text-[#B91C1C] shadow-sm dark:border-[#E06C65] dark:bg-[#E06C65]/18 dark:text-[#F2ABA6]',
   },
   {
     value: 'DOUBT',
     label: 'Doubt',
     shortIcon: HelpCircle,
-    activeDarkClass:
-      'border-amber-500/70 bg-amber-500/20 text-amber-200 shadow-sm shadow-amber-950/50',
-    activePaperClass:
-      'border-amber-500 bg-amber-50 text-amber-800 shadow-sm',
+    activeClass:
+      'border-[#B45309] bg-[#B45309]/12 text-[#B45309] shadow-sm dark:border-[#D99B43] dark:bg-[#D99B43]/18 dark:text-[#D99B43]',
   },
 ];
 
@@ -60,7 +54,7 @@ function getNextCycleMark(current?: LiveStatementMark): LiveStatementMark {
   if (!current) return 'TRUE';
   if (current === 'TRUE') return 'FALSE';
   if (current === 'FALSE') return 'DOUBT';
-  return 'DOUBT'; // clicking already-DOUBT will toggle off via onToggleMark
+  return 'DOUBT';
 }
 
 export default function StatementTracker({
@@ -69,28 +63,34 @@ export default function StatementTracker({
   statementMarks,
   trapKeywords,
   isRevealed,
-  isPaper = false,
+  isPaper = true,
   onToggleMark,
 }: StatementTrackerProps) {
   const { lang } = useLanguage();
+  const copy = uiCopy[lang].pages.quiz;
   if (statements.length === 0) return null;
 
+  const isHi = lang === 'hi';
   const useHindi =
-    lang === 'hi' && Array.isArray(statementsHi) && statementsHi.length > 0;
+    isHi && Array.isArray(statementsHi) && statementsHi.length > 0;
   const langFont = useHindi ? 'font-devanagari leading-relaxed' : '';
 
   return (
     <div className="mt-5 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <span
-          className={`font-semibold uppercase tracking-wider ${
-            isPaper ? 'text-[#57534E]' : 'text-slate-400'
+          className={`font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E] ${
+            isHi ? 'font-devanagari normal-case tracking-normal' : ''
           }`}
         >
-          Statement-Level Reading Tracker
+          {copy.statementTracker}
         </span>
-        <span className={isPaper ? 'text-[#78716C]' : 'text-slate-500'}>
-          Tap a statement or pill to mark ✓ True / ✕ False / ? Doubt
+        <span
+          className={`text-[#5C564C] dark:text-[#A39B8E] ${
+            isHi ? 'font-devanagari' : ''
+          }`}
+        >
+          {copy.statementHint}
         </span>
       </div>
 
@@ -107,21 +107,14 @@ export default function StatementTracker({
           const markEntry = statementMarks[stmtNum];
           const currentMark = markEntry?.mark;
 
-          const cardBorderClass = isPaper
-            ? currentMark === 'TRUE'
-              ? 'border-emerald-400 bg-emerald-50/70 text-[#141413]'
+          const cardBorderClass =
+            currentMark === 'TRUE'
+              ? 'border-[#14532D]/45 bg-[#14532D]/[0.06] dark:border-[#34A876]/45 dark:bg-[#34A876]/10'
               : currentMark === 'FALSE'
-                ? 'border-rose-400 bg-rose-50/70 text-[#141413]'
+                ? 'border-[#B91C1C]/45 bg-[#B91C1C]/[0.06] dark:border-[#E06C65]/45 dark:bg-[#E06C65]/10'
                 : currentMark === 'DOUBT'
-                  ? 'border-amber-400 bg-amber-50/70 text-[#141413]'
-                  : 'border-[#E7E5E0] bg-[#FAF9F6] text-[#141413] hover:border-[#D6D3CD]'
-            : currentMark === 'TRUE'
-              ? 'border-emerald-500/50 bg-emerald-500/[0.06]'
-              : currentMark === 'FALSE'
-                ? 'border-rose-500/50 bg-rose-500/[0.06]'
-                : currentMark === 'DOUBT'
-                  ? 'border-amber-500/50 bg-amber-500/[0.06]'
-                  : 'border-slate-800/90 bg-slate-900/50 hover:border-slate-700';
+                  ? 'border-[#B45309]/45 bg-[#B45309]/[0.06] dark:border-[#D99B43]/45 dark:bg-[#D99B43]/10'
+                  : 'border-[#DED5C3] bg-[#F6F1E7]/75 hover:border-[#1A1815]/30 dark:border-[#2E2A24] dark:bg-[#141311]/70 dark:hover:border-[#F3EFE6]/25';
 
           return (
             <div
@@ -140,28 +133,18 @@ export default function StatementTracker({
                   <span
                     className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-semibold ${
                       currentMark === 'TRUE'
-                        ? isPaper
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-emerald-500/20 text-emerald-300'
+                        ? 'bg-[#14532D]/15 text-[#14532D] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]'
                         : currentMark === 'FALSE'
-                          ? isPaper
-                            ? 'bg-rose-100 text-rose-800'
-                            : 'bg-rose-500/20 text-rose-300'
+                          ? 'bg-[#B91C1C]/15 text-[#B91C1C] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]'
                           : currentMark === 'DOUBT'
-                            ? isPaper
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-amber-500/20 text-amber-300'
-                            : isPaper
-                              ? 'bg-[#EDEAE2] text-[#44403C]'
-                              : 'bg-slate-800 text-slate-400'
+                            ? 'bg-[#B45309]/15 text-[#B45309] dark:bg-[#D99B43]/20 dark:text-[#D99B43]'
+                            : 'bg-[#EDE6D6] text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]'
                     }`}
                   >
                     {stmt.id}
                   </span>
                   <p
-                    className={`text-sm leading-relaxed sm:text-[15px] ${
-                      isPaper ? 'text-[#141413]' : 'text-slate-100'
-                    } ${langFont}`}
+                    className={`text-sm leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-[15px] ${langFont}`}
                   >
                     <TrapHighlighter
                       text={displayText}
@@ -189,12 +172,8 @@ export default function StatementTracker({
                         onClick={() => onToggleMark(stmtNum, pill.value)}
                         className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition active:scale-[0.98] disabled:cursor-default ${
                           isActive
-                            ? isPaper
-                              ? pill.activePaperClass
-                              : pill.activeDarkClass
-                            : isPaper
-                              ? 'border-[#DDD8CC] bg-white text-[#57534E] hover:border-[#BDB6A8] hover:text-[#141413]'
-                              : 'border-slate-700/80 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+                            ? pill.activeClass
+                            : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                         }`}
                       >
                         <Icon className="h-3 w-3 shrink-0" />
@@ -207,32 +186,20 @@ export default function StatementTracker({
 
               {/* Practice Mode Post-Check Ground Truth Strip */}
               {isRevealed && typeof stmt.is_correct === 'boolean' && (
-                <div
-                  className={`mt-2.5 flex flex-wrap items-center gap-2 border-t pt-2 pl-8 text-[11px] ${
-                    isPaper ? 'border-[#E7E5E0]' : 'border-slate-800/70'
-                  }`}
-                >
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-[#DED5C3] pl-8 pt-2 text-[11px] dark:border-[#2E2A24]">
                   <span
                     className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono font-semibold ${
                       stmt.is_correct
-                        ? isPaper
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-emerald-500/15 text-emerald-300'
-                        : isPaper
-                          ? 'bg-rose-100 text-rose-800'
-                          : 'bg-rose-500/15 text-rose-300'
+                        ? 'bg-[#14532D]/12 text-[#14532D] dark:bg-[#34A876]/18 dark:text-[#6EE7B7]'
+                        : 'bg-[#B91C1C]/12 text-[#B91C1C] dark:bg-[#E06C65]/18 dark:text-[#F2ABA6]'
                     }`}
                   >
                     {stmt.is_correct ? '✓ Official: TRUE' : '✕ Official: FALSE'}
                   </span>
                   {currentMark && (
-                    <span
-                      className={isPaper ? 'text-[#57534E]' : 'text-slate-400'}
-                    >
+                    <span className="text-[#5C564C] dark:text-[#A39B8E]">
                       Your mark:{' '}
-                      <strong
-                        className={isPaper ? 'text-[#141413]' : 'text-slate-200'}
-                      >
+                      <strong className="text-[#1A1815] dark:text-[#F3EFE6]">
                         {currentMark}
                       </strong>
                     </span>

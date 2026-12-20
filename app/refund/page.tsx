@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Clock, ShieldCheck } from 'lucide-react';
 import SahiTickLogo from '@/components/brand/SahiTickLogo';
 import Footer from '@/components/Footer';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 export const metadata: Metadata = {
   title: 'Cancellation & Refund Policy — SahiTick',
@@ -30,60 +32,64 @@ const ELIGIBLE_CASES = [
 
 export default function RefundPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#090A0D] text-[#F5F5F7]">
-      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#090A0D]/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+    <div className="flex min-h-screen flex-col bg-[#F6F1E7] text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6]">
+      <header className="sticky top-0 z-40 border-b border-[#DED5C3] bg-[#F6F1E7]/85 backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#141311]/85">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
           <Link href="/" className="inline-flex items-center">
             <SahiTickLogo />
           </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-1.5 text-xs font-medium text-[#9CA3AF] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Home
-          </Link>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <LanguageToggle compact />
+            <ThemeToggle compact />
+            <Link
+              href="/"
+              className="hidden items-center gap-1.5 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#5C564C] transition hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6] sm:inline-flex"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Home
+            </Link>
+          </div>
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-14 sm:px-6 sm:py-20">
-        <div className="border-b border-white/[0.07] pb-8">
-          <div className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-emerald-400">
+        <div className="border-b border-[#DED5C3] pb-8 dark:border-[#2E2A24]">
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532D] dark:text-[#34A876]">
             Billing Transparency
           </div>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#F5F5F7] sm:text-4xl">
+          <h1 className="mt-3 font-serif text-3xl font-medium tracking-[-0.02em] leading-[1.08] text-[#1A1815] dark:text-[#F3EFE6] sm:text-4xl">
             Cancellation &amp; Refund Policy
           </h1>
-          <p className="mt-3 font-mono text-xs text-[#6B7280] tabular-nums">
+          <p className="mt-3 font-mono text-xs text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
             Effective Date: December 2026 · Platform: SahiTick (sahitick.in)
           </p>
         </div>
 
         {/* At-a-Glance Summary Cards */}
         <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04]">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400">
+          <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876]">
               <ShieldCheck className="h-3.5 w-3.5" />
               Zero Auto-Renewal
             </div>
-            <div className="mt-2 text-sm font-semibold text-[#F5F5F7]">
+            <div className="mt-2 text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
               One-Time Digital Season Pass
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
               SahiTick does not run recurring subscriptions. You are never
               auto-charged again, so no subscription cancellation is required.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04]">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400">
+          <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+            <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876]">
               <Clock className="h-3.5 w-3.5" />
               Processing Timeline
             </div>
-            <div className="mt-2 font-mono text-sm font-semibold text-[#F5F5F7] tabular-nums">
+            <div className="mt-2 font-mono text-sm font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
               5–7 Business Days
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
               Approved refunds are issued back to your original payment method
               (UPI, card, or bank account) via Razorpay.
             </p>
@@ -91,17 +97,17 @@ export default function RefundPage() {
         </section>
 
         {/* Detailed Sections */}
-        <div className="mt-10 divide-y divide-white/[0.07]">
+        <div className="mt-10 divide-y divide-[#DED5C3] dark:divide-[#2E2A24]">
           <section className="pb-7">
             <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-medium text-emerald-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
                 01
               </span>
-              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
+              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
                 No Subscriptions &amp; Cancellation Policy
               </h2>
             </div>
-            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#9CA3AF]">
+            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
               All Founding Seat passes on SahiTick (₹399 GS-1 Full Pass and ₹599
               Complete GS-1 + CSAT Pass) are one-time digital purchases with
               zero auto-renewal or hidden recurring mandates. Because digital
@@ -114,18 +120,20 @@ export default function RefundPage() {
 
           <section className="py-7">
             <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-medium text-emerald-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
                 02
               </span>
-              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
+              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
                 7-Day Full Refund Eligibility
               </h2>
             </div>
-            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#9CA3AF]">
+            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
               You are eligible for a{' '}
-              <strong className="text-[#F5F5F7]">100% full refund</strong>{' '}
+              <strong className="text-[#1A1815] dark:text-[#F3EFE6]">
+                100% full refund
+              </strong>{' '}
               when requested within{' '}
-              <span className="font-mono text-[#F5F5F7] tabular-nums">
+              <span className="font-mono font-medium text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
                 7 days
               </span>{' '}
               of your purchase date in any of the following cases:
@@ -134,14 +142,14 @@ export default function RefundPage() {
               {ELIGIBLE_CASES.map((item) => (
                 <div
                   key={item.title}
-                  className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-[#101217] p-4"
+                  className="flex items-start gap-3 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] p-4 dark:border-[#2E2A24] dark:bg-[#1D1B18]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D] dark:text-[#34A876]" />
                   <div>
-                    <div className="text-xs font-semibold text-[#F5F5F7]">
+                    <div className="text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                       {item.title}
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#9CA3AF]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
                       {item.detail}
                     </p>
                   </div>
@@ -152,14 +160,14 @@ export default function RefundPage() {
 
           <section className="py-7">
             <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-medium text-emerald-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
                 03
               </span>
-              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
+              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
                 Try Before You Upgrade
               </h2>
             </div>
-            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#9CA3AF]">
+            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
               Every aspirant receives 1 Free Full Diagnostic Mock and 2 Free
               Around-PYQ Mini Drills with 100% unlocked Post-Mortem Reports
               before paying anything. Refunds are generally not issued for
@@ -170,24 +178,24 @@ export default function RefundPage() {
 
           <section className="py-7">
             <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-medium text-emerald-400 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
                 04
               </span>
-              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#F5F5F7]">
+              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
                 How to Request a Refund
               </h2>
             </div>
-            <div className="mt-3 space-y-3 pl-7 text-sm leading-relaxed text-[#9CA3AF]">
+            <div className="mt-3 space-y-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
               <p>
                 Email{' '}
                 <a
                   href="mailto:teamsahitick@gmail.com"
-                  className="font-mono text-emerald-400 hover:text-emerald-300"
+                  className="font-mono font-medium text-[#14532D] hover:underline dark:text-[#34A876]"
                 >
                   teamsahitick@gmail.com
                 </a>{' '}
                 with the subject line{' '}
-                <span className="font-mono text-xs text-[#F5F5F7]">
+                <span className="font-mono text-xs font-medium text-[#1A1815] dark:text-[#F3EFE6]">
                   Refund Request — [Your Razorpay Order ID]
                 </span>{' '}
                 along with your registered email address and a brief note on the
@@ -197,7 +205,7 @@ export default function RefundPage() {
                 Once verified, approved refunds are initiated immediately via
                 Razorpay and credited back to your original payment method
                 within{' '}
-                <strong className="font-mono text-[#F5F5F7] tabular-nums">
+                <strong className="font-mono text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
                   5–7 business days
                 </strong>
                 , depending on your bank or UPI provider.

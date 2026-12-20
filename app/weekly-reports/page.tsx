@@ -13,9 +13,15 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import UpgradeModal from '@/components/billing/UpgradeModal';
+import SahiTickLogo from '@/components/brand/SahiTickLogo';
+import Footer from '@/components/Footer';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { SEED_QUESTIONS } from '@/data/seed_data';
 import { isProProfile } from '@/lib/accessControl';
 import { createFixMyLeaksQuiz } from '@/lib/attemptStore';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import {
   getActiveProfile,
   getSupabaseBrowserClient,
@@ -53,6 +59,15 @@ function fromReport(r: WeeklyReport): DisplayReport {
 
 export default function WeeklyReportsPage() {
   const router = useRouter();
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const copy = uiCopy[lang].pages.weeklyReports;
+  const navCopy = uiCopy[lang].nav;
+  const displayHeadingFont = isHi
+    ? 'font-devanagari font-bold tracking-[-0.015em]'
+    : 'font-serif font-medium tracking-[-0.02em]';
+  const bodyLangFont = isHi ? 'font-devanagari' : '';
+
   const [reports, setReports] = useState<DisplayReport[]>([]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [profileSource, setProfileSource] = useState<'supabase' | 'local'>(
@@ -99,7 +114,6 @@ export default function WeeklyReportsPage() {
         return;
       }
 
-      // Offline local demo mode with simulated Pro
       const demo = buildDemoWeeklyAnalyses();
       setReports(
         demo.map((analysis) => ({
@@ -117,7 +131,6 @@ export default function WeeklyReportsPage() {
       return;
     }
 
-    // Free or signed-out user: prepare 1 sample preview card for locked paywall display
     const sample = buildDemoWeeklyAnalyses().slice(0, 1);
     setReports(
       sample.map((analysis) => ({
@@ -183,328 +196,385 @@ export default function WeeklyReportsPage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-4xl px-4 py-8 text-slate-100">
-      <Link
-        href="/"
-        className="mb-6 inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white"
-      >
-        <ArrowLeft className="h-4 w-4" /> Back home
-      </Link>
-      <h1 className="text-2xl font-bold">Weekly Root-Cause Reports</h1>
-      <p className="mt-1 text-sm text-slate-400">
-        Your Sunday coaching history: week-over-week deltas, your #1 leak, and a
-        1-click corrective quiz.
-      </p>
-
-      {error && (
-        <div className="mt-4 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">
-          {error}
+    <div className="flex min-h-screen flex-col bg-[#F6F1E7] text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6]">
+      <header className="sticky top-0 z-40 border-b border-[#DED5C3] bg-[#F6F1E7]/85 backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#141311]/85">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
+          <Link href="/" className="inline-flex items-center">
+            <SahiTickLogo />
+          </Link>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <LanguageToggle compact />
+            <ThemeToggle compact />
+            <Link
+              href="/"
+              className={`hidden items-center gap-1.5 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#5C564C] transition hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6] sm:inline-flex ${bodyLangFont}`}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              {navCopy.backHome}
+            </Link>
+          </div>
         </div>
-      )}
+      </header>
 
-      {loading ? (
-        <div className="mt-10 flex items-center gap-2 text-slate-400">
-          <Loader2 className="h-4 w-4 animate-spin" /> Loading reports…
-        </div>
-      ) : !isEntitledPro ? (
-        <div className="mt-6 space-y-6">
-          {/* Locked Pro Gate Card */}
-          <section className="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-[#0f1d2d] via-[#0b1120] to-[#080d1a] p-6 shadow-2xl sm:p-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/35 bg-amber-500/15 text-amber-300">
-                <Lock className="h-5 w-5" />
-              </div>
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
-                SAHITICK PRO COACHING
-              </div>
-              <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">
-                Unlock Automated Sunday Root-Cause Coaching
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                Every Sunday, SahiTick audits your week-over-week score delta,
-                50-50 strike rate, Bouncer bleed, and top 3 leaking PYQ concept
-                clusters—and generates a personalized 15-question Fix-My-Leaks
-                drill.
-              </p>
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6">
+        <h1
+          className={`text-3xl text-[#1A1815] dark:text-[#F3EFE6] sm:text-4xl ${displayHeadingFont}`}
+        >
+          {copy.title}
+        </h1>
+        <p
+          className={`mt-2 text-sm text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+        >
+          {copy.subtitle}
+        </p>
 
-              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={() => setUpgradeModalOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-xs font-semibold text-white shadow-lg shadow-emerald-950/60 transition hover:bg-emerald-500 sm:text-sm"
-                >
-                  <Sparkles className="h-4 w-4 text-amber-200" />
-                  Claim Founding Seat (₹399 / ₹599)
-                </button>
-                {isSupabaseConfigured && !isSignedInSupabase && (
-                  <Link
-                    href="/login?next=/weekly-reports"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 sm:text-sm"
-                  >
-                    <LogIn className="h-4 w-4 text-indigo-400" />
-                    Already Pro? Sign In
-                  </Link>
-                )}
-              </div>
-            </div>
-          </section>
+        {error && (
+          <div className="mt-4 rounded-xl border border-[#B91C1C]/35 bg-[#B91C1C]/10 p-3 text-sm text-[#991B1B] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
+            {error}
+          </div>
+        )}
 
-          {/* Locked Sample Report Preview */}
-          {reports[0]?.analysis && (
-            <section className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-300">
-                  <Lock className="h-3 w-3" />
-                  SAMPLE WEEKLY REPORT PREVIEW
-                </span>
-                <span className="text-xs text-slate-500">
-                  Delivered every Sunday 8 PM IST
-                </span>
-              </div>
-
-              <div className="mt-4 grid grid-cols-2 gap-3 opacity-80 sm:grid-cols-4">
-                <Stat
-                  label="Net score"
-                  value={String(reports[0].analysis.current.net_score)}
-                  sub={`${signed(reports[0].analysis.deltas.net_score)} WoW`}
-                  good={reports[0].analysis.deltas.net_score >= 0}
-                  icon
-                />
-                <Stat
-                  label="50-50 strike"
-                  value={`${reports[0].analysis.current.fifty_fifty_strike_rate}%`}
-                  sub={signed(
-                    reports[0].analysis.deltas.fifty_fifty_strike_rate,
-                    1
-                  )}
-                  good={reports[0].analysis.deltas.fifty_fifty_strike_rate >= 0}
-                />
-                <Stat
-                  label="Bouncer traps"
-                  value={String(reports[0].analysis.current.bouncer_trap_count)}
-                  sub={signed(reports[0].analysis.deltas.bouncer_trap_count, 0)}
-                  good={reports[0].analysis.deltas.bouncer_trap_count <= 0}
-                />
-                <Stat
-                  label="Avg reading"
-                  value={`${reports[0].analysis.current.avg_reading_time_sec}s`}
-                  sub={`${signed(reports[0].analysis.deltas.avg_reading_time_sec, 1)}s`}
-                  good
-                />
-              </div>
-
-              {reports[0].analysis.root_cause && (
-                <div className="mt-4 rounded-xl border border-rose-500/25 bg-rose-500/10 p-4 opacity-80">
-                  <div className="text-xs font-bold uppercase tracking-wide text-rose-300">
-                    Sample #1 Root-Cause Diagnosis
-                  </div>
-                  <div className="mt-1 text-base font-semibold">
-                    {reports[0].analysis.root_cause.title}
-                  </div>
-                  <p className="mt-1 text-xs text-slate-300">
-                    {reports[0].analysis.root_cause.message}
-                  </p>
+        {loading ? (
+          <div className="mt-10 flex items-center gap-2 text-[#5C564C] dark:text-[#A39B8E]">
+            <Loader2 className="h-4 w-4 animate-spin text-[#14532D] dark:text-[#34A876]" />{' '}
+            Loading reports…
+          </div>
+        ) : !isEntitledPro ? (
+          <div className="mt-6 space-y-6">
+            {/* Locked Pro Gate Card */}
+            <section className="relative overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-6 shadow-[0_4px_20px_rgba(26,24,21,0.06)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#14532D] dark:bg-[#34A876]"
+              />
+              <div className="mx-auto max-w-2xl text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B45309]/30 bg-[#B45309]/10 text-[#B45309] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+                  <Lock className="h-5 w-5" />
                 </div>
-              )}
-
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-800 pt-4">
-                <span className="text-xs text-slate-400">
-                  Upgrade to unlock your personal weekly root-cause history &amp;
-                  1-click Fix-My-Leaks drills.
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setUpgradeModalOpen(true)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-600 hover:text-white"
-                >
-                  <Lock className="h-3.5 w-3.5" />
-                  Unlock Pro
-                </button>
-              </div>
-            </section>
-          )}
-        </div>
-      ) : reports.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
-          <p className="text-sm text-slate-300">
-            No weekly reports generated yet. Your first automated Sunday
-            Root-Cause Coaching digest arrives on Sunday at 8 PM IST after you
-            complete your weekly practice.
-          </p>
-          <button
-            type="button"
-            onClick={startFixMyLeaks}
-            disabled={busy}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
-          >
-            {busy ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Sparkles className="h-4 w-4" />
-            )}
-            Generate 15-Question Fix-My-Leaks Quiz Now
-          </button>
-        </div>
-      ) : (
-        <div className="mt-6 space-y-6">
-          {reports.map((r, idx) => {
-            const a = r.analysis;
-            const up = (a?.deltas.net_score ?? 0) >= 0;
-            return (
-              <section
-                key={r.key}
-                className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-sm font-semibold text-slate-300">
-                    {r.week_start} → {r.week_end}
-                    {idx === 0 && (
-                      <span className="ml-2 rounded bg-indigo-500/20 px-2 py-0.5 text-xs text-indigo-300">
-                        Latest
-                      </span>
-                    )}
-                  </h2>
-                  {r.emailed && (
-                    <span className="text-xs text-slate-500">Emailed</span>
-                  )}
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/30 bg-[#14532D]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                  {copy.proBadge}
                 </div>
+                <h2
+                  className={`mt-3 text-2xl text-[#1A1815] dark:text-[#F3EFE6] sm:text-3xl ${displayHeadingFont}`}
+                >
+                  {copy.unlockTitle}
+                </h2>
+                <p
+                  className={`mt-2 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] sm:text-sm ${bodyLangFont}`}
+                >
+                  {copy.unlockSubtitle}
+                </p>
 
-                {a ? (
-                  <>
-                    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                      <Stat
-                        label="Net score"
-                        value={String(a.current.net_score)}
-                        sub={`${signed(a.deltas.net_score)} WoW`}
-                        good={up}
-                        icon
-                      />
-                      <Stat
-                        label="50-50 strike"
-                        value={`${a.current.fifty_fifty_strike_rate}%`}
-                        sub={signed(a.deltas.fifty_fifty_strike_rate, 1)}
-                        good={a.deltas.fifty_fifty_strike_rate >= 0}
-                      />
-                      <Stat
-                        label="Bouncer traps"
-                        value={String(a.current.bouncer_trap_count)}
-                        sub={signed(a.deltas.bouncer_trap_count, 0)}
-                        good={a.deltas.bouncer_trap_count <= 0}
-                      />
-                      <Stat
-                        label="Avg reading"
-                        value={`${a.current.avg_reading_time_sec}s`}
-                        sub={`${signed(a.deltas.avg_reading_time_sec, 1)}s`}
-                        good
-                      />
-                    </div>
-
-                    {a.root_cause ? (
-                      <div className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4">
-                        <div className="text-xs font-bold uppercase tracking-wide text-rose-300">
-                          #1 Root-Cause Diagnosis
-                        </div>
-                        <div className="mt-1 text-lg font-semibold">
-                          {a.root_cause.title}
-                        </div>
-                        <p className="mt-1 text-sm text-slate-200">
-                          {a.root_cause.message}
-                        </p>
-                        <p className="mt-2 text-xs text-slate-400">
-                          {a.root_cause.evidence}
-                        </p>
-                      </div>
-                    ) : a.win ? (
-                      <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-                        <div className="text-xs font-bold uppercase tracking-wide text-emerald-300">
-                          Biggest Win
-                        </div>
-                        <div className="mt-1 text-lg font-semibold">
-                          {a.win.title}
-                        </div>
-                        <p className="mt-1 text-sm text-slate-200">
-                          {a.win.message}
-                        </p>
-                      </div>
-                    ) : null}
-
-                    <div className="mt-4">
-                      <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                        Top 3 weak concept clusters
-                      </div>
-                      {a.top_leaking_clusters.length === 0 ? (
-                        <p className="mt-1 text-sm text-slate-500">
-                          No leaking clusters.
-                        </p>
-                      ) : (
-                        <ol className="mt-1 space-y-1 text-sm">
-                          {a.top_leaking_clusters.map((c) => (
-                            <li
-                              key={c.concept_cluster}
-                              className="text-slate-200"
-                            >
-                              {c.concept_cluster}{' '}
-                              <span className="text-xs text-slate-500">
-                                · {c.subject} · {c.wrong}/{c.attempted} wrong
-                              </span>
-                            </li>
-                          ))}
-                        </ol>
-                      )}
-                    </div>
-                  </>
-                ) : (
-                  <p className="mt-3 text-sm text-slate-300">{r.diagnosis}</p>
-                )}
-
-                {idx === 0 && (
+                <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
                   <button
                     type="button"
-                    onClick={() => {
-                      if (r.recommendedQuizId) {
-                        router.push(`/quiz/${r.recommendedQuizId}?mode=practice`);
-                      } else {
-                        void startFixMyLeaks();
-                      }
-                    }}
-                    disabled={busy}
-                    className="mt-5 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
+                    onClick={() => setUpgradeModalOpen(true)}
+                    className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A1815] px-6 py-3 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] sm:text-sm ${bodyLangFont}`}
                   >
-                    {busy ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Sparkles className="h-4 w-4" />
-                    )}
-                    Start My 15-Question Fix-My-Leaks Quiz
+                    <Sparkles className="h-4 w-4 text-[#D99B43]" />
+                    {copy.claimSeat}
                   </button>
-                )}
-              </section>
-            );
-          })}
-        </div>
-      )}
+                  {isSupabaseConfigured && !isSignedInSupabase && (
+                    <Link
+                      href="/login?next=/weekly-reports"
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#EDE6D6] px-5 py-3 text-xs font-semibold text-[#1A1815] transition hover:bg-[#E4DAC5] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#F3EFE6] sm:text-sm ${bodyLangFont}`}
+                    >
+                      <LogIn className="h-4 w-4 text-[#14532D] dark:text-[#34A876]" />
+                      {copy.alreadyPro}
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </section>
 
-      <UpgradeModal
-        open={upgradeModalOpen}
-        onClose={() => setUpgradeModalOpen(false)}
-        triggerFeature="GENERAL"
-        defaultTier="COMPLETE_PRO"
-        onUpgradeSuccess={() => {
-          setUpgradeModalOpen(false);
-          void loadReports();
-        }}
-      />
-    </main>
+            {/* Locked Sample Report Preview */}
+            {reports[0]?.analysis && (
+              <section className="relative overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#B45309]/30 bg-[#B45309]/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#B45309] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+                    <Lock className="h-3 w-3" />
+                    SAMPLE WEEKLY REPORT PREVIEW
+                  </span>
+                  <span className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
+                    Delivered every Sunday 8 PM IST
+                  </span>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-3 opacity-90 sm:grid-cols-4">
+                  <Stat
+                    label="Net score"
+                    value={String(reports[0].analysis.current.net_score)}
+                    sub={`${signed(reports[0].analysis.deltas.net_score)} WoW`}
+                    good={reports[0].analysis.deltas.net_score >= 0}
+                    icon
+                  />
+                  <Stat
+                    label="50-50 strike"
+                    value={`${reports[0].analysis.current.fifty_fifty_strike_rate}%`}
+                    sub={signed(
+                      reports[0].analysis.deltas.fifty_fifty_strike_rate,
+                      1
+                    )}
+                    good={
+                      reports[0].analysis.deltas.fifty_fifty_strike_rate >= 0
+                    }
+                  />
+                  <Stat
+                    label="Bouncer traps"
+                    value={String(
+                      reports[0].analysis.current.bouncer_trap_count
+                    )}
+                    sub={signed(
+                      reports[0].analysis.deltas.bouncer_trap_count,
+                      0
+                    )}
+                    good={reports[0].analysis.deltas.bouncer_trap_count <= 0}
+                  />
+                  <Stat
+                    label="Avg reading"
+                    value={`${reports[0].analysis.current.avg_reading_time_sec}s`}
+                    sub={`${signed(reports[0].analysis.deltas.avg_reading_time_sec, 1)}s`}
+                    good
+                  />
+                </div>
+
+                {reports[0].analysis.root_cause && (
+                  <div className="mt-4 rounded-xl border border-[#B91C1C]/25 bg-[#B91C1C]/[0.06] p-4 dark:border-[#E06C65]/30 dark:bg-[#E06C65]/10">
+                    <div className="text-xs font-bold uppercase tracking-wide text-[#B91C1C] dark:text-[#E06C65]">
+                      Sample #1 Root-Cause Diagnosis
+                    </div>
+                    <div className="mt-1 text-base font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                      {reports[0].analysis.root_cause.title}
+                    </div>
+                    <p className="mt-1 text-xs text-[#5C564C] dark:text-[#C5BEB2]">
+                      {reports[0].analysis.root_cause.message}
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#DED5C3] pt-4 dark:border-[#2E2A24]">
+                  <span className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
+                    Upgrade to unlock your personal weekly root-cause history
+                    &amp; 1-click Fix-My-Leaks drills.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setUpgradeModalOpen(true)}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1A1815] px-3.5 py-2 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311]"
+                  >
+                    <Lock className="h-3.5 w-3.5" />
+                    Unlock Pro
+                  </button>
+                </div>
+              </section>
+            )}
+          </div>
+        ) : reports.length === 0 ? (
+          <div className="mt-8 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-6 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+            <p className="text-sm text-[#5C564C] dark:text-[#C5BEB2]">
+              No weekly reports generated yet. Your first automated Sunday
+              Root-Cause Coaching digest arrives on Sunday at 8 PM IST after you
+              complete your weekly practice.
+            </p>
+            <button
+              type="button"
+              onClick={startFixMyLeaks}
+              disabled={busy}
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] hover:bg-[#2E2A25] disabled:opacity-60 dark:bg-[#F3EFE6] dark:text-[#141311]"
+            >
+              {busy ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Sparkles className="h-4 w-4" />
+              )}
+              Generate 15-Question Fix-My-Leaks Quiz Now
+            </button>
+          </div>
+        ) : (
+          <div className="mt-6 space-y-6">
+            {reports.map((r, idx) => {
+              const a = r.analysis;
+              const up = (a?.deltas.net_score ?? 0) >= 0;
+              return (
+                <section
+                  key={r.key}
+                  className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-mono text-sm font-semibold text-[#1A1815] dark:text-[#E5DFD3]">
+                      {r.week_start} → {r.week_end}
+                      {idx === 0 && (
+                        <span className="ml-2 rounded bg-[#14532D]/12 px-2 py-0.5 text-xs text-[#14532D] dark:bg-[#34A876]/18 dark:text-[#6EE7B7]">
+                          Latest
+                        </span>
+                      )}
+                    </h2>
+                    {r.emailed && (
+                      <span className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
+                        Emailed
+                      </span>
+                    )}
+                  </div>
+
+                  {a ? (
+                    <>
+                      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                        <Stat
+                          label="Net score"
+                          value={String(a.current.net_score)}
+                          sub={`${signed(a.deltas.net_score)} WoW`}
+                          good={up}
+                          icon
+                        />
+                        <Stat
+                          label="50-50 strike"
+                          value={`${a.current.fifty_fifty_strike_rate}%`}
+                          sub={signed(a.deltas.fifty_fifty_strike_rate, 1)}
+                          good={a.deltas.fifty_fifty_strike_rate >= 0}
+                        />
+                        <Stat
+                          label="Bouncer traps"
+                          value={String(a.current.bouncer_trap_count)}
+                          sub={signed(a.deltas.bouncer_trap_count, 0)}
+                          good={a.deltas.bouncer_trap_count <= 0}
+                        />
+                        <Stat
+                          label="Avg reading"
+                          value={`${a.current.avg_reading_time_sec}s`}
+                          sub={`${signed(a.deltas.avg_reading_time_sec, 1)}s`}
+                          good
+                        />
+                      </div>
+
+                      {a.root_cause ? (
+                        <div className="mt-4 rounded-xl border border-[#B91C1C]/30 bg-[#B91C1C]/[0.06] p-4 dark:border-[#E06C65]/30 dark:bg-[#E06C65]/10">
+                          <div className="text-xs font-bold uppercase tracking-wide text-[#B91C1C] dark:text-[#E06C65]">
+                            #1 Root-Cause Diagnosis
+                          </div>
+                          <div className="mt-1 text-lg font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                            {a.root_cause.title}
+                          </div>
+                          <p className="mt-1 text-sm text-[#1A1815] dark:text-[#E5DFD3]">
+                            {a.root_cause.message}
+                          </p>
+                          <p className="mt-2 text-xs text-[#5C564C] dark:text-[#A39B8E]">
+                            {a.root_cause.evidence}
+                          </p>
+                        </div>
+                      ) : a.win ? (
+                        <div className="mt-4 rounded-xl border border-[#14532D]/30 bg-[#14532D]/[0.06] p-4 dark:border-[#34A876]/30 dark:bg-[#34A876]/10">
+                          <div className="text-xs font-bold uppercase tracking-wide text-[#14532D] dark:text-[#34A876]">
+                            Biggest Win
+                          </div>
+                          <div className="mt-1 text-lg font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                            {a.win.title}
+                          </div>
+                          <p className="mt-1 text-sm text-[#1A1815] dark:text-[#E5DFD3]">
+                            {a.win.message}
+                          </p>
+                        </div>
+                      ) : null}
+
+                      <div className="mt-4">
+                        <div className="text-xs font-semibold uppercase tracking-wide text-[#5C564C] dark:text-[#A39B8E]">
+                          Top 3 weak concept clusters
+                        </div>
+                        {a.top_leaking_clusters.length === 0 ? (
+                          <p className="mt-1 text-sm text-[#5C564C] dark:text-[#A39B8E]">
+                            No leaking clusters.
+                          </p>
+                        ) : (
+                          <ol className="mt-1 space-y-1 text-sm">
+                            {a.top_leaking_clusters.map((c) => (
+                              <li
+                                key={c.concept_cluster}
+                                className="text-[#1A1815] dark:text-[#E5DFD3]"
+                              >
+                                {c.concept_cluster}{' '}
+                                <span className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
+                                  · {c.subject} · {c.wrong}/{c.attempted} wrong
+                                </span>
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+                      </div>
+                    </>
+                  ) : (
+                    <p className="mt-3 text-sm text-[#5C564C] dark:text-[#C5BEB2]">
+                      {r.diagnosis}
+                    </p>
+                  )}
+
+                  {idx === 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (r.recommendedQuizId) {
+                          router.push(
+                            `/quiz/${r.recommendedQuizId}?mode=practice`
+                          );
+                        } else {
+                          void startFixMyLeaks();
+                        }
+                      }}
+                      disabled={busy}
+                      className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#1A1815] px-4 py-2.5 text-sm font-semibold text-[#FBF8F1] hover:bg-[#2E2A25] disabled:opacity-60 dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
+                    >
+                      {busy ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Sparkles className="h-4 w-4" />
+                      )}
+                      Start My 15-Question Fix-My-Leaks Quiz
+                    </button>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        )}
+
+        <UpgradeModal
+          open={upgradeModalOpen}
+          onClose={() => setUpgradeModalOpen(false)}
+          triggerFeature="GENERAL"
+          defaultTier="COMPLETE_PRO"
+          onUpgradeSuccess={() => {
+            setUpgradeModalOpen(false);
+            void loadReports();
+          }}
+        />
+      </main>
+
+      <Footer />
+    </div>
   );
 }
 
-function Stat(props: { label: string; value: string; sub: string; good: boolean; icon?: boolean }) {
+function Stat(props: {
+  label: string;
+  value: string;
+  sub: string;
+  good: boolean;
+  icon?: boolean;
+}) {
   const Icon = props.good ? TrendingUp : TrendingDown;
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-      <div className="text-[11px] uppercase tracking-wide text-slate-500">{props.label}</div>
-      <div className="mt-0.5 text-xl font-bold tabular-nums">{props.value}</div>
-      <div className={`flex items-center gap-1 text-xs ${props.good ? 'text-emerald-400' : 'text-rose-400'}`}>
+    <div className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/75">
+      <div className="text-[11px] uppercase tracking-wide text-[#5C564C] dark:text-[#A39B8E]">
+        {props.label}
+      </div>
+      <div className="mt-0.5 font-mono text-xl font-bold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
+        {props.value}
+      </div>
+      <div
+        className={`flex items-center gap-1 font-mono text-xs ${
+          props.good
+            ? 'text-[#14532D] dark:text-[#34A876]'
+            : 'text-[#B91C1C] dark:text-[#E06C65]'
+        }`}
+      >
         {props.icon && <Icon className="h-3 w-3" />}
         {props.sub}
       </div>

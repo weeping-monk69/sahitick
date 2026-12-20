@@ -30,6 +30,7 @@ import {
   isProProfile,
   type PaidPlanTier,
 } from '@/lib/accessControl';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import {
   getActiveProfile,
   getQuizzesWithMeta,
@@ -54,67 +55,19 @@ interface TestHubProps {
   initialQuestions: Question[];
 }
 
-interface TabDefinition {
+interface TabConfig {
   key: TestHubTabKey;
-  label: string;
-  shortLabel: string;
   tier: QuizTier;
-  subtitle: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
-const TABS: TabDefinition[] = [
-  {
-    key: 'DIAGNOSTIC_MOCKS',
-    label: 'Diagnostic & Full Mocks',
-    shortLabel: 'Diagnostic Mocks',
-    tier: 'FULL_MOCK',
-    subtitle:
-      'Calibrated GS-1 mocks that separate Must-Do anchors, 50-50 elimination traps, and Bouncers.',
-    icon: Activity,
-  },
-  {
-    key: 'PYQ_ARCHIVE',
-    label: '15-Yr Verbatim PYQs',
-    shortLabel: '15-Yr PYQs',
-    tier: 'PYQ_ARCHIVE',
-    subtitle:
-      'Authentic verbatim UPSC CSE questions tagged with official keys, peer accuracy, and trap keywords.',
-    icon: BookOpen,
-  },
-  {
-    key: 'AROUND_PYQ_DRILLS',
-    label: 'Around-PYQ Static Drills',
-    shortLabel: 'Around-PYQ Drills',
-    tier: 'MINI_DRILL',
-    subtitle:
-      'Fresh UPSC-style multi-statement questions anchored to past PYQ concept clusters and peripheral clauses.',
-    icon: Compass,
-  },
-  {
-    key: 'MODULE_TESTS',
-    label: 'Module Tests',
-    shortLabel: 'Module Tests',
-    tier: 'MODULE_TEST',
-    subtitle:
-      'Subject & module deep dives blending verbatim PYQs, peripheral satellites, and static-linked news.',
-    icon: Layers,
-  },
-  {
-    key: 'WEEKLY_CA',
-    label: 'Weekly Current Affairs',
-    shortLabel: 'Weekly CA',
-    tier: 'WEEKLY_CA',
-    subtitle:
-      'Zero trivia fluff. High-yield backward static linkage from weekly policy, RBI, and treaty developments.',
-    icon: Newspaper,
-  },
+const TAB_CONFIGS: TabConfig[] = [
+  { key: 'DIAGNOSTIC_MOCKS', tier: 'FULL_MOCK', icon: Activity },
+  { key: 'PYQ_ARCHIVE', tier: 'PYQ_ARCHIVE', icon: BookOpen },
+  { key: 'AROUND_PYQ_DRILLS', tier: 'MINI_DRILL', icon: Compass },
+  { key: 'MODULE_TESTS', tier: 'MODULE_TEST', icon: Layers },
+  { key: 'WEEKLY_CA', tier: 'WEEKLY_CA', icon: Newspaper },
 ];
-
-function formatMinutes(seconds: number): string {
-  const mins = Math.round(seconds / 60);
-  return `${mins} min`;
-}
 
 function createUuid(): string {
   if (
@@ -136,6 +89,12 @@ export default function TestHub({
 }: TestHubProps) {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
+  const copy = uiCopy[lang].testHub;
+  const displayHeadingFont = isHi
+    ? 'font-devanagari font-bold tracking-[-0.015em]'
+    : 'font-serif font-medium tracking-[-0.02em]';
+  const bodyLangFont = isHi ? 'font-devanagari' : '';
+
   const [activeTab, setActiveTab] = useState<TestHubTabKey>('DIAGNOSTIC_MOCKS');
   const [quizzes, setQuizzes] = useState<QuizWithMeta[]>(initialQuizzes);
   const [questions, setQuestions] = useState<Question[]>(initialQuestions);
@@ -189,14 +148,16 @@ export default function TestHub({
     [questions]
   );
 
-  const activeTabDef = useMemo(
-    () => TABS.find((t) => t.key === activeTab) ?? TABS[0],
+  const activeTabConfig = useMemo(
+    () => TAB_CONFIGS.find((t) => t.key === activeTab) ?? TAB_CONFIGS[0],
     [activeTab]
   );
 
+  const activeTabCopy = copy.tabs[activeTabConfig.key];
+
   const visibleQuizzes = useMemo(
-    () => quizzes.filter((q) => q.quiz_tier === activeTabDef.tier),
-    [quizzes, activeTabDef]
+    () => quizzes.filter((q) => q.quiz_tier === activeTabConfig.tier),
+    [quizzes, activeTabConfig]
   );
 
   const previewQuestions = useMemo(() => {
@@ -328,17 +289,23 @@ export default function TestHub({
       {/* Section Header */}
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#101217] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-400 ring-1 ring-inset ring-white/[0.04]">
+          <div
+            className={`mb-3 inline-flex items-center gap-2 rounded-full border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] shadow-[0_1px_2px_rgba(26,24,21,0.04)] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#34A876] ${
+              isHi ? 'font-devanagari normal-case tracking-normal text-[11px]' : ''
+            }`}
+          >
             <Target className="h-3.5 w-3.5" />
-            Interactive Behavioral Test Hub
+            {copy.eyebrow}
           </div>
-          <h2 className="text-2xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#F5F5F7] sm:text-3xl">
-            Audit Your Prelims Temperament Across 5 Exam Tiers
+          <h2
+            className={`text-2xl leading-[1.14] text-[#1A1815] dark:text-[#F3EFE6] sm:text-3xl lg:text-4xl ${displayHeadingFont}`}
+          >
+            {copy.title}
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[#9CA3AF]">
-            Every test captures statement-marking logic, option eliminations,
-            confidence tags, and switch telemetry—never just a raw score out of
-            200.
+          <p
+            className={`mt-2 max-w-2xl text-sm text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+          >
+            {copy.subtitle}
           </p>
         </div>
 
@@ -346,24 +313,28 @@ export default function TestHub({
           {(!isSupabaseConfigured || profileSource === 'supabase') &&
             profile &&
             !isProProfile(profile) && (
-              <div className="flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] text-emerald-300 tabular-nums">
+              <div className="flex items-center gap-2 rounded-lg border border-[#14532D]/25 bg-[#14532D]/10 px-3 py-1.5 font-mono text-[11px] font-medium text-[#14532D] tabular-nums dark:border-[#34A876]/30 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                 <span>
-                  Free Left:{' '}
-                  {getRemainingFreeTrials(profile).fullMocksRemaining} Mock ·{' '}
-                  {getRemainingFreeTrials(profile).miniDrillsRemaining} Drills
+                  {copy.freeLeft}{' '}
+                  {getRemainingFreeTrials(profile).fullMocksRemaining}{' '}
+                  {copy.mockUnit} ·{' '}
+                  {getRemainingFreeTrials(profile).miniDrillsRemaining}{' '}
+                  {copy.drillsUnit}
                 </span>
               </div>
             )}
-          <div className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-1.5 text-xs text-[#9CA3AF]">
+          <div
+            className={`flex items-center gap-2 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1.5 text-xs text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] ${bodyLangFont}`}
+          >
             <span
               className={`h-2 w-2 rounded-full ${
-                dataSource === 'supabase' ? 'bg-emerald-400' : 'bg-emerald-500/60'
+                dataSource === 'supabase'
+                  ? 'bg-[#14532D] dark:bg-[#34A876]'
+                  : 'bg-[#B45309] dark:bg-[#D99B43]'
               }`}
             />
             <span>
-              {dataSource === 'supabase'
-                ? 'Live Supabase Connected'
-                : 'Local Diagnostic Engine Active'}
+              {dataSource === 'supabase' ? copy.supabaseLive : copy.localActive}
             </span>
           </div>
         </div>
@@ -374,12 +345,13 @@ export default function TestHub({
         <div
           role="tablist"
           aria-label="UPSC Test Hub Categories"
-          className="inline-flex min-w-full gap-1.5 rounded-xl border border-white/[0.08] bg-[#101217] p-1.5 ring-1 ring-inset ring-white/[0.04] sm:grid sm:grid-cols-5"
+          className="inline-flex min-w-full gap-1.5 rounded-xl border border-[#DED5C3] bg-[#EDE6D6]/75 p-1.5 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:grid sm:grid-cols-5"
         >
-          {TABS.map((tab) => {
+          {TAB_CONFIGS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.key;
             const count = quizzes.filter((q) => q.quiz_tier === tab.tier).length;
+            const tabCopy = copy.tabs[tab.key];
 
             return (
               <button
@@ -388,25 +360,25 @@ export default function TestHub({
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.key)}
-                className={`group flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-medium transition-all sm:text-[13px] ${
+                className={`group flex shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-medium transition-all sm:text-[13px] ${bodyLangFont} ${
                   isActive
-                    ? 'bg-[#1C202B] text-[#F5F5F7] ring-1 ring-inset ring-emerald-500/35 shadow-sm'
-                    : 'text-[#9CA3AF] hover:bg-white/[0.03] hover:text-[#F5F5F7]'
+                    ? 'bg-[#FBF8F1] text-[#1A1815] shadow-sm ring-1 ring-inset ring-[#DED5C3] dark:bg-[#26231E] dark:text-[#F3EFE6] dark:ring-[#3A352D]'
+                    : 'text-[#5C564C] hover:bg-[#FBF8F1]/60 hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:bg-[#26231E]/60 dark:hover:text-[#F3EFE6]'
                 }`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
                     isActive
-                      ? 'text-emerald-400'
-                      : 'text-[#6B7280] group-hover:text-[#9CA3AF]'
+                      ? 'text-[#14532D] dark:text-[#34A876]'
+                      : 'text-[#5C564C] group-hover:text-[#1A1815] dark:text-[#A39B8E] dark:group-hover:text-[#F3EFE6]'
                   }`}
                 />
-                <span className="whitespace-nowrap">{tab.shortLabel}</span>
+                <span className="whitespace-nowrap">{tabCopy.shortLabel}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
                     isActive
-                      ? 'bg-emerald-500/15 text-emerald-300'
-                      : 'bg-white/[0.05] text-[#6B7280]'
+                      ? 'bg-[#14532D]/12 text-[#14532D] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]'
+                      : 'bg-[#DED5C3]/70 text-[#5C564C] dark:bg-[#2E2A24] dark:text-[#A39B8E]'
                   }`}
                 >
                   {count}
@@ -418,25 +390,31 @@ export default function TestHub({
       </div>
 
       {/* Active Tab Context Banner */}
-      <div className="mb-6 flex flex-col justify-between gap-2 rounded-xl border border-white/[0.07] bg-[#101217]/80 px-4 py-3 sm:flex-row sm:items-center">
+      <div className="mb-6 flex flex-col justify-between gap-2 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-4 py-3 shadow-[0_1px_2px_rgba(26,24,21,0.04)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:flex-row sm:items-center">
         <div>
-          <h3 className="text-sm font-semibold text-[#F5F5F7]">
-            {activeTabDef.label}
+          <h3
+            className={`text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${bodyLangFont}`}
+          >
+            {activeTabCopy.label}
           </h3>
-          <p className="text-xs text-[#9CA3AF]">{activeTabDef.subtitle}</p>
+          <p
+            className={`text-xs text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+          >
+            {activeTabCopy.subtitle}
+          </p>
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-[#9CA3AF]">
+        <div className="flex items-center gap-3 text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Must-Do
+            <span className="h-2 w-2 rounded-full bg-[#14532D] dark:bg-[#34A876]" />
+            {copy.legendMustDo}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-amber-400" />
-            50-50 Trap
+            <span className="h-2 w-2 rounded-full bg-[#B45309] dark:bg-[#D99B43]" />
+            {copy.legendFiftyFifty}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-rose-400" />
-            Bouncer
+            <span className="h-2 w-2 rounded-full bg-[#B91C1C] dark:bg-[#E06C65]" />
+            {copy.legendBouncer}
           </span>
         </div>
       </div>
@@ -467,120 +445,136 @@ export default function TestHub({
               ? quiz.bouncer_count
               : quizQs.filter((q) => q.selection_tier === 'BOUNCER').length;
 
+          const durationMins = Math.round(quiz.duration_seconds / 60);
+
           return (
             <div
               key={quiz.id}
-              className={`group relative flex flex-col justify-between rounded-2xl border p-5 ring-1 ring-inset ring-white/[0.04] transition-all sm:p-6 ${
+              className={`group relative flex flex-col justify-between rounded-2xl border p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] transition-all sm:p-6 ${
                 unlocked
-                  ? 'border-white/[0.08] bg-[#101217] hover:border-emerald-500/35 hover:bg-[#14171F]'
-                  : 'border-white/[0.07] bg-[#0D0F14] hover:border-emerald-500/35'
+                  ? 'border-[#DED5C3] bg-[#FBF8F1] hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:hover:border-[#34A876]/45'
+                  : 'border-[#DED5C3]/85 bg-[#FBF8F1]/80 hover:border-[#B45309]/45 dark:border-[#2E2A24] dark:bg-[#1A1815] dark:hover:border-[#D99B43]/45'
               }`}
             >
               <div>
                 {/* Top Meta Row */}
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-md border border-white/[0.08] bg-[#14171F] px-2 py-0.5 font-mono text-[10px] font-medium text-[#D1D5DB]">
+                    <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
                       {quiz.paper_type === 'GS_1' ? 'GS PAPER I' : 'CSAT II'}
                     </span>
                     {quiz.subject_filter && (
-                      <span className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-0.5 text-[11px] font-medium text-[#9CA3AF]">
+                      <span className="rounded-md border border-[#DED5C3]/80 bg-[#F6F1E7] px-2 py-0.5 text-[11px] font-medium text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
                         {quiz.subject_filter}
                       </span>
                     )}
                   </div>
 
                   {access.reason === 'ALLOWED_FREE_TRIAL' ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-emerald-400">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                       <Sparkles className="h-3 w-3" />
-                      FREE TRIAL
+                      {copy.badges.freeTrial}
                     </span>
                   ) : unlocked ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                       <ShieldCheck className="h-3 w-3" />
-                      PRO UNLOCKED
+                      {copy.badges.proUnlocked}
                     </span>
                   ) : access.reason === 'FREE_FULL_MOCK_EXHAUSTED' ||
                     access.reason === 'FREE_MINI_DRILL_EXHAUSTED' ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-400">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#B45309]/30 bg-[#B45309]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#B45309] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
                       <Lock className="h-3 w-3" />
-                      TRIAL USED
+                      {copy.badges.trialUsed}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber-400">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#B45309]/30 bg-[#B45309]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#B45309] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
                       <Lock className="h-3 w-3" />
-                      FOUNDING SEAT
+                      {copy.badges.foundingSeat}
                     </span>
                   )}
                 </div>
 
                 {/* Title & Description */}
                 <h4
-                  className={`text-base font-semibold tracking-[-0.015em] leading-snug text-[#F5F5F7] sm:text-lg ${
-                    isHi ? 'font-devanagari' : ''
-                  }`}
+                  className={`text-base font-semibold tracking-[-0.015em] leading-snug text-[#1A1815] dark:text-[#F3EFE6] sm:text-lg ${bodyLangFont}`}
                 >
                   {pickLang(lang, quiz.title, quiz.title_hi)}
                 </h4>
                 <p
-                  className={`mt-2 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm ${
-                    isHi ? 'font-devanagari' : ''
-                  }`}
+                  className={`mt-2 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] sm:text-sm ${bodyLangFont}`}
                 >
                   {pickLang(lang, quiz.description, quiz.description_hi)}
                 </p>
 
                 {/* Metrics Strip */}
-                <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-white/[0.07] bg-[#090A0D]/80 p-3">
+                <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/75">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6B7280]">
-                      Questions
+                    <div
+                      className={`font-mono text-[10px] uppercase tracking-[0.08em] text-[#5C564C] dark:text-[#A39B8E] ${
+                        isHi ? 'font-devanagari normal-case tracking-normal' : ''
+                      }`}
+                    >
+                      {copy.metrics.questions}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-[#F5F5F7] tabular-nums">
-                      <FileText className="h-3.5 w-3.5 text-emerald-400" />
-                      {quiz.question_count} Qs
+                    <div className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
+                      <FileText className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
+                      {quiz.question_count} {copy.metrics.qsSuffix}
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6B7280]">
-                      Duration
+                    <div
+                      className={`font-mono text-[10px] uppercase tracking-[0.08em] text-[#5C564C] dark:text-[#A39B8E] ${
+                        isHi ? 'font-devanagari normal-case tracking-normal' : ''
+                      }`}
+                    >
+                      {copy.metrics.duration}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-[#F5F5F7] tabular-nums">
-                      <Clock className="h-3.5 w-3.5 text-emerald-400" />
-                      {formatMinutes(quiz.duration_seconds)}
+                    <div className="mt-0.5 flex items-center gap-1.5 font-mono text-sm font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
+                      <Clock className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
+                      {durationMins} {copy.metrics.minSuffix}
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6B7280]">
-                      Max Marks
+                    <div
+                      className={`font-mono text-[10px] uppercase tracking-[0.08em] text-[#5C564C] dark:text-[#A39B8E] ${
+                        isHi ? 'font-devanagari normal-case tracking-normal' : ''
+                      }`}
+                    >
+                      {copy.metrics.maxMarks}
                     </div>
-                    <div className="mt-0.5 font-mono text-sm font-semibold text-[#F5F5F7] tabular-nums">
-                      {quiz.estimated_marks} M
+                    <div className="mt-0.5 font-mono text-sm font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
+                      {quiz.estimated_marks} {copy.metrics.marksSuffix}
                     </div>
                   </div>
                 </div>
 
                 {/* Selection Tier Blueprint */}
                 <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-                  <span className="text-[#6B7280]">Tier Mix:</span>
-                  <span className="rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-emerald-400 tabular-nums">
+                  <span
+                    className={`text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+                  >
+                    {copy.metrics.tierMix}
+                  </span>
+                  <span className="rounded bg-[#14532D]/10 px-2 py-0.5 font-mono font-medium text-[#14532D] tabular-nums dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                     {mustDoCount} Must-Do
                   </span>
-                  <span className="rounded bg-amber-500/10 px-2 py-0.5 font-mono text-amber-400 tabular-nums">
+                  <span className="rounded bg-[#B45309]/10 px-2 py-0.5 font-mono font-medium text-[#B45309] tabular-nums dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
                     {fiftyCount} 50-50
                   </span>
-                  <span className="rounded bg-rose-500/10 px-2 py-0.5 font-mono text-rose-400 tabular-nums">
+                  <span className="rounded bg-[#B91C1C]/10 px-2 py-0.5 font-mono font-medium text-[#B91C1C] tabular-nums dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
                     {bouncerCount} Bouncer
                   </span>
                 </div>
               </div>
 
               {/* Action Row */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-4">
-                <span className="text-xs text-[#6B7280]">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#DED5C3] pt-4 dark:border-[#2E2A24]">
+                <span
+                  className={`text-xs text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+                >
                   {unlocked
-                    ? 'Includes 50-50 ROI & Trap Audit'
-                    : 'Included in ₹399 GS-1 & ₹599 Complete Founding Seat'}
+                    ? copy.actions.unlockedNote
+                    : copy.actions.lockedNote}
                 </span>
 
                 {unlocked ? (
@@ -588,25 +582,21 @@ export default function TestHub({
                     <button
                       type="button"
                       onClick={() => openPreview(quiz)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#14171F] px-2.5 py-2 text-xs font-medium text-[#D1D5DB] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
+                      className={`inline-flex items-center gap-1 rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-2 text-xs font-medium text-[#5C564C] transition hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6] ${bodyLangFont}`}
                     >
-                      Quick Preview
+                      {copy.actions.quickPreview}
                     </button>
                     <Link
                       href={`/quiz/${quiz.id}?mode=practice`}
-                      className={`inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20 ${
-                        isHi ? 'font-devanagari' : ''
-                      }`}
+                      className={`inline-flex items-center gap-1 rounded-lg border border-[#14532D]/30 bg-[#14532D]/10 px-3 py-2 text-xs font-semibold text-[#14532D] transition hover:bg-[#14532D]/15 dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876]/25 ${bodyLangFont}`}
                     >
-                      {isHi ? 'अभ्यास' : 'Practice'}
+                      {copy.actions.practice}
                     </Link>
                     <Link
                       href={`/quiz/${quiz.id}?mode=exam`}
-                      className={`inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] ${
-                        isHi ? 'font-devanagari' : ''
-                      }`}
+                      className={`inline-flex items-center gap-1.5 rounded-lg bg-[#1A1815] px-3.5 py-2 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${bodyLangFont}`}
                     >
-                      {isHi ? 'परीक्षा मोड' : 'Exam Mode'}
+                      {copy.actions.examMode}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -620,10 +610,10 @@ export default function TestHub({
                         isCsat: quiz.paper_type === 'CSAT',
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-600 hover:text-white active:scale-[0.98]"
+                    className={`inline-flex items-center gap-1.5 rounded-lg border border-[#1A1815]/25 bg-[#EDE6D6] px-3.5 py-2 text-xs font-semibold text-[#1A1815] transition hover:bg-[#1A1815] hover:text-[#FBF8F1] active:scale-[0.98] dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#F3EFE6] dark:hover:bg-[#F3EFE6] dark:hover:text-[#141311] ${bodyLangFont}`}
                   >
                     <Lock className="h-3.5 w-3.5" />
-                    Unlock Seat
+                    {copy.actions.unlockSeat}
                   </button>
                 )}
               </div>
@@ -635,31 +625,33 @@ export default function TestHub({
       {/* Interactive Diagnostic Question & Telemetry Preview Modal */}
       {previewQuiz && currentQuestion && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1815]/70 p-3 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={previewQuiz.title}
         >
-          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#101217] ring-1 ring-inset ring-white/[0.04] shadow-2xl">
+          <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] text-[#1A1815] shadow-2xl dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6]">
             {/* Modal Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/[0.07] bg-[#14171F]/80 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[#DED5C3] bg-[#EDE6D6]/70 px-5 py-3.5 dark:border-[#2E2A24] dark:bg-[#26231E]">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+                  <span className="rounded bg-[#14532D]/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#14532D] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                     FREE TRIAL DIAGNOSTIC PREVIEW
                   </span>
-                  <span className="font-mono text-xs text-[#9CA3AF] tabular-nums">
+                  <span className="font-mono text-xs text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
                     Q {previewIndex + 1} / {previewQuestions.length}
                   </span>
                 </div>
-                <h3 className="mt-1 text-sm font-semibold text-[#F5F5F7]">
-                  {previewQuiz.title}
+                <h3
+                  className={`mt-1 text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${bodyLangFont}`}
+                >
+                  {pickLang(lang, previewQuiz.title, previewQuiz.title_hi)}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewQuiz(null)}
-                className="rounded-lg p-1.5 text-[#9CA3AF] transition hover:bg-white/[0.06] hover:text-[#F5F5F7]"
+                className="rounded-lg p-1.5 text-[#5C564C] transition hover:bg-[#DED5C3]/60 hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:bg-[#2E2A24] dark:hover:text-[#F3EFE6]"
                 aria-label="Close preview"
               >
                 <X className="h-5 w-5" />
@@ -670,10 +662,10 @@ export default function TestHub({
             <div className="flex-1 overflow-y-auto px-5 py-5">
               {/* Question Taxonomy Badges */}
               <div className="mb-4 flex flex-wrap items-center gap-2 text-[11px]">
-                <span className="rounded-md bg-indigo-500/15 px-2 py-0.5 font-medium text-indigo-300">
+                <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6] px-2 py-0.5 font-medium text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
                   {currentQuestion.subject} • {currentQuestion.topic}
                 </span>
-                <span className="rounded-md border border-slate-700 bg-slate-800/80 px-2 py-0.5 font-mono text-slate-300">
+                <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 font-mono text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
                   {currentQuestion.source_type === 'PYQ_15YR'
                     ? `UPSC CSE ${currentQuestion.year ?? ''} Verbatim`
                     : currentQuestion.source_type === 'STATIC_AROUND_PYQ'
@@ -683,10 +675,10 @@ export default function TestHub({
                 <span
                   className={`rounded-md px-2 py-0.5 font-mono font-medium ${
                     currentQuestion.selection_tier === 'MUST_DO'
-                      ? 'bg-emerald-500/15 text-emerald-300'
+                      ? 'bg-[#14532D]/12 text-[#14532D] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
                       : currentQuestion.selection_tier === 'FIFTY_FIFTY'
-                        ? 'bg-amber-500/15 text-amber-300'
-                        : 'bg-rose-500/15 text-rose-300'
+                        ? 'bg-[#B45309]/12 text-[#B45309] dark:bg-[#D99B43]/15 dark:text-[#D99B43]'
+                        : 'bg-[#B91C1C]/12 text-[#B91C1C] dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]'
                   }`}
                 >
                   {currentQuestion.selection_tier.replace('_', '-')} • Peer{' '}
@@ -696,8 +688,8 @@ export default function TestHub({
 
               {/* Parent PYQ Linkage Badge (if STATIC_AROUND_PYQ) */}
               {parentPyq && (
-                <div className="mb-4 flex items-start gap-2 rounded-xl border border-indigo-500/30 bg-indigo-950/30 px-3.5 py-2.5 text-xs text-indigo-200">
-                  <Link2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
+                <div className="mb-4 flex items-start gap-2 rounded-xl border border-[#14532D]/25 bg-[#14532D]/[0.06] px-3.5 py-2.5 text-xs text-[#14532D] dark:border-[#34A876]/30 dark:bg-[#34A876]/10 dark:text-[#6EE7B7]">
+                  <Link2 className="mt-0.5 h-4 w-4 shrink-0" />
                   <div>
                     <span className="font-semibold">
                       Anchored to UPSC CSE {parentPyq.year} PYQ:
@@ -708,14 +700,20 @@ export default function TestHub({
               )}
 
               {/* Stem */}
-              <p className="text-sm font-medium leading-relaxed text-slate-100 sm:text-[15px]">
-                {currentQuestion.question_text}
+              <p
+                className={`text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-[15px] ${bodyLangFont}`}
+              >
+                {pickLang(
+                  lang,
+                  currentQuestion.question_text,
+                  currentQuestion.question_text_hi
+                )}
               </p>
 
               {/* Interactive Statement Marking List */}
               {currentQuestion.statements.length > 0 && (
                 <div className="mt-4 space-y-2.5">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
                     Click a statement badge to mark True / False / Unsure
                   </div>
                   {currentQuestion.statements.map((stmt) => {
@@ -723,19 +721,19 @@ export default function TestHub({
                     return (
                       <div
                         key={stmt.id}
-                        className="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3"
+                        className="flex items-start gap-3 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/70"
                       >
                         <button
                           type="button"
                           onClick={() => cycleStatementMark(stmt.id)}
                           className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold transition ${
                             mark === 'TRUE'
-                              ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-300'
+                              ? 'border-[#14532D] bg-[#14532D]/15 text-[#14532D] dark:border-[#34A876] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]'
                               : mark === 'FALSE'
-                                ? 'border-rose-500/60 bg-rose-500/20 text-rose-300'
+                                ? 'border-[#B91C1C] bg-[#B91C1C]/15 text-[#B91C1C] dark:border-[#E06C65] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]'
                                 : mark === 'UNSURE'
-                                  ? 'border-amber-500/60 bg-amber-500/20 text-amber-300'
-                                  : 'border-slate-700 bg-slate-800 text-slate-400 hover:border-indigo-500/50'
+                                  ? 'border-[#B45309] bg-[#B45309]/15 text-[#B45309] dark:border-[#D99B43] dark:bg-[#D99B43]/20 dark:text-[#D99B43]'
+                                  : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#1A1815]/40 dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]'
                           }`}
                           title="Toggle statement mark (True / False / Unsure)"
                         >
@@ -749,8 +747,8 @@ export default function TestHub({
                             stmt.id
                           )}
                         </button>
-                        <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
-                          <span className="mr-1.5 font-mono text-slate-500">
+                        <p className="text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] sm:text-sm">
+                          <span className="mr-1.5 font-mono text-[#5C564C] dark:text-[#A39B8E]">
                             {stmt.id}.
                           </span>
                           {stmt.text}
@@ -763,7 +761,7 @@ export default function TestHub({
 
               {/* Options + Strike-through Elimination */}
               <div className="mt-5">
-                <div className="mb-2 flex items-center justify-between text-[11px] text-slate-500">
+                <div className="mb-2 flex items-center justify-between text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
                   <span className="uppercase tracking-wider">
                     Select Answer (or Strike-through to Eliminate)
                   </span>
@@ -785,27 +783,27 @@ export default function TestHub({
                         key={opt.key}
                         className={`flex items-center justify-between rounded-xl border px-3 py-2.5 transition ${
                           isCorrectOpt
-                            ? 'border-emerald-500 bg-emerald-500/15'
+                            ? 'border-[#14532D] bg-[#14532D]/12 dark:border-[#34A876] dark:bg-[#34A876]/15'
                             : isWrongSelected
-                              ? 'border-rose-500 bg-rose-500/15'
+                              ? 'border-[#B91C1C] bg-[#B91C1C]/12 dark:border-[#E06C65] dark:bg-[#E06C65]/15'
                               : isSelected
-                                ? 'border-indigo-500 bg-indigo-500/15'
+                                ? 'border-[#14532D] bg-[#14532D]/[0.08] dark:border-[#34A876] dark:bg-[#34A876]/12'
                                 : isEliminated
-                                  ? 'border-slate-800/60 bg-slate-950/40 opacity-50'
-                                  : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'
+                                  ? 'border-[#DED5C3]/50 bg-[#EDE6D6]/40 opacity-50 dark:border-[#2E2A24]/50 dark:bg-[#141311]/40'
+                                  : 'border-[#DED5C3] bg-[#F6F1E7] hover:border-[#1A1815]/35 dark:border-[#2E2A24] dark:bg-[#141311]/70 dark:hover:border-[#F3EFE6]/30'
                         }`}
                       >
                         <button
                           type="button"
                           disabled={isEliminated || revealed}
                           onClick={() => setSelectedOption(opt.key)}
-                          className="flex flex-1 items-center gap-2.5 text-left text-xs text-slate-100 sm:text-sm"
+                          className="flex flex-1 items-center gap-2.5 text-left text-xs text-[#1A1815] dark:text-[#F3EFE6] sm:text-sm"
                         >
                           <span
-                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-semibold ${
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold ${
                               isSelected
-                                ? 'bg-indigo-500 text-white'
-                                : 'bg-slate-800 text-slate-300'
+                                ? 'bg-[#14532D] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]'
+                                : 'bg-[#EDE6D6] text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]'
                             }`}
                           >
                             {opt.key}
@@ -820,8 +818,8 @@ export default function TestHub({
                             onClick={() => toggleEliminate(opt.key)}
                             className={`ml-2 rounded px-1.5 py-0.5 text-[10px] font-medium transition ${
                               isEliminated
-                                ? 'bg-slate-800 text-slate-300'
-                                : 'text-slate-500 hover:bg-slate-800 hover:text-rose-300'
+                                ? 'bg-[#EDE6D6] text-[#1A1815] dark:bg-[#26231E] dark:text-[#E5DFD3]'
+                                : 'text-[#5C564C] hover:bg-[#B91C1C]/10 hover:text-[#B91C1C] dark:text-[#A39B8E] dark:hover:bg-[#E06C65]/15 dark:hover:text-[#E06C65]'
                             }`}
                             title="Eliminate option"
                           >
@@ -834,9 +832,9 @@ export default function TestHub({
                 </div>
               </div>
 
-              {/* Confidence Tagging (Core Behavioral Engine Input) */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#090A0D]/70 p-3">
-                <span className="text-xs font-medium text-[#D1D5DB]">
+              {/* Confidence Tagging */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/70">
+                <span className="text-xs font-medium text-[#1A1815] dark:text-[#E5DFD3]">
                   Behavioral Confidence Tag:
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
@@ -854,8 +852,8 @@ export default function TestHub({
                       onClick={() => setConfidenceTag(tag.key)}
                       className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                         confidenceTag === tag.key
-                          ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                          : 'border-white/[0.08] bg-[#101217] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
+                          ? 'border-[#14532D] bg-[#14532D]/12 text-[#14532D] dark:border-[#34A876] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                          : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                       }`}
                     >
                       {tag.label}
@@ -866,46 +864,50 @@ export default function TestHub({
 
               {/* Post-Mortem Reveal */}
               {revealed && (
-                <div className="mt-5 rounded-xl border border-emerald-500/25 bg-[#14171F] p-4">
+                <div className="mt-5 rounded-xl border border-[#14532D]/30 bg-[#EDE6D6]/55 p-4 dark:border-[#34A876]/30 dark:bg-[#26231E]">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs font-semibold">
                       {selectedOption === currentQuestion.correct_option ? (
-                        <span className="text-emerald-400">
+                        <span className="text-[#14532D] dark:text-[#34A876]">
                           ✓ Correct (+2.00 Marks)
                         </span>
                       ) : selectedOption ? (
-                        <span className="text-rose-400">
+                        <span className="text-[#B91C1C] dark:text-[#E06C65]">
                           ✗ Wrong (-0.66 Marks) • Correct Answer:{' '}
                           {currentQuestion.correct_option}
                         </span>
                       ) : (
-                        <span className="text-amber-300">
+                        <span className="text-[#B45309] dark:text-[#D99B43]">
                           Skipped (0.00) • Correct Answer:{' '}
                           {currentQuestion.correct_option}
                         </span>
                       )}
                     </div>
                     {savedNotice && (
-                      <span className="font-mono text-[10px] text-emerald-400">
+                      <span className="font-mono text-[10px] text-[#14532D] dark:text-[#34A876]">
                         {savedNotice}
                       </span>
                     )}
                   </div>
 
-                  <p className="text-xs leading-relaxed text-[#D1D5DB] sm:text-sm">
-                    {currentQuestion.explanation}
+                  <p className="text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] sm:text-sm">
+                    {pickLang(
+                      lang,
+                      currentQuestion.explanation,
+                      currentQuestion.explanation_hi
+                    )}
                   </p>
 
                   {currentQuestion.trap_keywords.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/[0.07] pt-3">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-400">
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#DED5C3] pt-3 dark:border-[#2E2A24]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#B45309] dark:text-[#D99B43]">
                         <Flame className="h-3.5 w-3.5" />
                         Examiner Trap Keywords:
                       </span>
                       {currentQuestion.trap_keywords.map((kw) => (
                         <span
                           key={kw}
-                          className="rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] text-amber-200"
+                          className="rounded bg-[#B45309]/12 px-2 py-0.5 font-mono text-[11px] text-[#92400E] dark:bg-[#D99B43]/15 dark:text-[#F3D19B]"
                         >
                           &ldquo;{kw}&rdquo;
                         </span>
@@ -917,7 +919,7 @@ export default function TestHub({
             </div>
 
             {/* Modal Footer Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-[#14171F]/80 px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DED5C3] bg-[#EDE6D6]/70 px-5 py-3.5 dark:border-[#2E2A24] dark:bg-[#26231E]">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -927,7 +929,7 @@ export default function TestHub({
                     resetQuestionState();
                     setSavedNotice(null);
                   }}
-                  className="rounded-lg border border-white/[0.09] px-3 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:bg-white/[0.05] disabled:opacity-40"
+                  className="rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#1A1815] transition hover:bg-[#EDE6D6] disabled:opacity-40 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3] dark:hover:bg-[#2E2A24]"
                 >
                   Previous
                 </button>
@@ -941,7 +943,7 @@ export default function TestHub({
                     resetQuestionState();
                     setSavedNotice(null);
                   }}
-                  className="rounded-lg border border-white/[0.09] px-3 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:bg-white/[0.05] disabled:opacity-40"
+                  className="rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#1A1815] transition hover:bg-[#EDE6D6] disabled:opacity-40 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3] dark:hover:bg-[#2E2A24]"
                 >
                   Next Question
                 </button>
@@ -951,7 +953,7 @@ export default function TestHub({
                 <button
                   type="button"
                   onClick={handleRevealAndLog}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A1815] px-4 py-2 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
                 >
                   Check Diagnostic Post-Mortem
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -968,7 +970,7 @@ export default function TestHub({
                       setPreviewQuiz(null);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A1815] px-4 py-2 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
                 >
                   {previewIndex < previewQuestions.length - 1
                     ? 'Next Diagnostic Question'
@@ -981,7 +983,7 @@ export default function TestHub({
         </div>
       )}
 
-      {/* High-Converting Paywall Modal for Locked Quizzes */}
+      {/* Paywall Modal for Locked Quizzes */}
       <UpgradeModal
         open={Boolean(upgradeModalQuiz)}
         onClose={() => setUpgradeModalQuiz(null)}

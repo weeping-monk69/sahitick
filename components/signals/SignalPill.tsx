@@ -13,7 +13,6 @@ export interface SignalPillProps {
 
 export function SignalPill({
   code,
-  lightSurface = false,
   showRule = false,
   className = '',
 }: SignalPillProps) {
@@ -28,20 +27,17 @@ export function SignalPill({
   let dotStyle = '';
 
   if (def.kind === 'TRAP') {
-    pillStyle = lightSurface
-      ? 'bg-rose-50 border-rose-200 text-rose-700'
-      : 'bg-rose-500/10 border-rose-500/25 text-rose-300';
-    dotStyle = lightSurface ? 'bg-rose-500' : 'bg-rose-400';
+    pillStyle =
+      'bg-[#B91C1C]/10 border-[#B91C1C]/25 text-[#991B1B] dark:bg-[#E06C65]/15 dark:border-[#E06C65]/30 dark:text-[#F2ABA6]';
+    dotStyle = 'bg-[#B91C1C] dark:bg-[#E06C65]';
   } else if (def.kind === 'CLUE') {
-    pillStyle = lightSurface
-      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-      : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300';
-    dotStyle = lightSurface ? 'bg-emerald-600' : 'bg-emerald-400';
+    pillStyle =
+      'bg-[#14532D]/10 border-[#14532D]/25 text-[#14532D] dark:bg-[#34A876]/15 dark:border-[#34A876]/30 dark:text-[#6EE7B7]';
+    dotStyle = 'bg-[#14532D] dark:bg-[#34A876]';
   } else {
-    pillStyle = lightSurface
-      ? 'bg-stone-100 border-stone-300 text-stone-700'
-      : 'bg-slate-500/10 border-slate-500/25 text-slate-300';
-    dotStyle = lightSurface ? 'bg-stone-500' : 'bg-slate-400';
+    pillStyle =
+      'bg-[#EDE6D6] border-[#D4C9B4] text-[#5C564C] dark:bg-[#26231E] dark:border-[#3A352D] dark:text-[#C5BEB2]';
+    dotStyle = 'bg-[#5C564C] dark:bg-[#A39B8E]';
   }
 
   const langFont = lang === 'hi' ? 'font-devanagari' : '';
@@ -68,9 +64,7 @@ export function SignalPill({
         <span>{label}</span>
       </span>
       <p
-        className={`text-xs leading-relaxed ${
-          lightSurface ? 'text-[#57534E]' : 'text-slate-400'
-        } ${langFont}`}
+        className={`text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
       >
         {rule}
       </p>

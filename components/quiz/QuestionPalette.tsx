@@ -2,7 +2,9 @@
 
 import React, { useState } from 'react';
 import { Bookmark, Scale, Send, X } from 'lucide-react';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
 import type { LiveQuestionTelemetry } from '@/hooks/useQuestionTelemetry';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import type { Question, RoundTag } from '@/types/diagnostic';
 
 type PaletteFilter = 'ALL' | 'R1' | 'R2' | 'R3' | 'REVIEW';
@@ -40,13 +42,15 @@ export default function QuestionPalette({
   currentIndex,
   telemetryByQuestionId,
   roundTags,
-  isPaper = false,
   summaryCounts,
   isSubmitting,
   onSelectQuestion,
   onRequestSubmit,
   onCloseMobile,
 }: QuestionPaletteProps) {
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const copy = uiCopy[lang].pages.quiz;
   const [activeFilter, setActiveFilter] = useState<PaletteFilter>('ALL');
 
   const indexedQuestions = questions.map((q, idx) => ({ q, idx }));
@@ -61,44 +65,26 @@ export default function QuestionPalette({
   });
 
   return (
-    <div
-      className={`flex h-full flex-col rounded-2xl border p-4 ${
-        isPaper
-          ? 'border-[#E7E5E0] bg-white shadow-sm'
-          : 'border-slate-800/90 bg-[#0b1120] shadow-xl'
-      }`}
-    >
+    <div className="flex h-full flex-col rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
       {/* Header */}
-      <div
-        className={`flex items-center justify-between border-b pb-3 ${
-          isPaper ? 'border-[#E7E5E0]' : 'border-slate-800'
-        }`}
-      >
+      <div className="flex items-center justify-between border-b border-[#DED5C3] pb-3 dark:border-[#2E2A24]">
         <div>
           <h2
-            className={`text-sm font-semibold ${
-              isPaper ? 'text-[#141413]' : 'text-white'
+            className={`text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${
+              isHi ? 'font-devanagari' : ''
             }`}
           >
-            Question Palette
+            {copy.paletteTitle}
           </h2>
-          <p
-            className={`mt-0.5 font-mono text-[11px] tabular-nums ${
-              isPaper ? 'text-[#57534E]' : 'text-slate-400'
-            }`}
-          >
-            {summaryCounts.answered} / {summaryCounts.total} Answered
+          <p className="mt-0.5 font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+            {summaryCounts.answered} / {summaryCounts.total} {copy.answered}
           </p>
         </div>
         {onCloseMobile && (
           <button
             type="button"
             onClick={onCloseMobile}
-            className={`rounded-lg p-1.5 transition lg:hidden ${
-              isPaper
-                ? 'text-[#57534E] hover:bg-[#EDEAE2] hover:text-[#141413]'
-                : 'text-slate-400 hover:bg-slate-800 hover:text-white'
-            }`}
+            className="rounded-lg p-1.5 text-[#5C564C] transition hover:bg-[#EDE6D6] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:bg-[#26231E] dark:hover:text-[#F3EFE6] lg:hidden"
             aria-label="Close palette"
           >
             <X className="h-5 w-5" />
@@ -108,98 +94,42 @@ export default function QuestionPalette({
 
       {/* Live Status Legend & Counters */}
       <div className="mt-3.5 grid grid-cols-2 gap-2 text-[11px]">
-        <div
-          className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 ${
-            isPaper
-              ? 'border-[#E7E5E0] bg-[#FAF9F6]'
-              : 'border-slate-800/80 bg-slate-950/60'
-          }`}
-        >
-          <span
-            className={`inline-flex items-center gap-1.5 ${
-              isPaper ? 'text-[#44403C]' : 'text-slate-300'
-            }`}
-          >
-            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
+        <div className="flex items-center justify-between rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 dark:border-[#2E2A24] dark:bg-[#141311]/70">
+          <span className="inline-flex items-center gap-1.5 text-[#5C564C] dark:text-[#A39B8E]">
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#14532D] dark:bg-[#34A876]" />
             Answered
           </span>
-          <span
-            className={`font-mono font-semibold tabular-nums ${
-              isPaper ? 'text-emerald-700' : 'text-emerald-300'
-            }`}
-          >
+          <span className="font-mono font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
             {summaryCounts.answered}
           </span>
         </div>
 
-        <div
-          className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 ${
-            isPaper
-              ? 'border-[#E7E5E0] bg-[#FAF9F6]'
-              : 'border-slate-800/80 bg-slate-950/60'
-          }`}
-        >
-          <span
-            className={`inline-flex items-center gap-1.5 ${
-              isPaper ? 'text-[#44403C]' : 'text-slate-300'
-            }`}
-          >
-            <span className="h-2.5 w-2.5 rounded-sm bg-violet-500" />
+        <div className="flex items-center justify-between rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 dark:border-[#2E2A24] dark:bg-[#141311]/70">
+          <span className="inline-flex items-center gap-1.5 text-[#5C564C] dark:text-[#A39B8E]">
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#B45309] dark:bg-[#D99B43]" />
             Review
           </span>
-          <span
-            className={`font-mono font-semibold tabular-nums ${
-              isPaper ? 'text-violet-700' : 'text-violet-300'
-            }`}
-          >
+          <span className="font-mono font-semibold text-[#B45309] tabular-nums dark:text-[#D99B43]">
             {summaryCounts.markedForReview}
           </span>
         </div>
 
-        <div
-          className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 ${
-            isPaper
-              ? 'border-[#E7E5E0] bg-[#FAF9F6]'
-              : 'border-slate-800/80 bg-slate-950/60'
-          }`}
-        >
-          <span
-            className={`inline-flex items-center gap-1.5 ${
-              isPaper ? 'text-[#44403C]' : 'text-slate-300'
-            }`}
-          >
-            <span className="h-2.5 w-2.5 rounded-sm border border-rose-400/70 bg-rose-500/20" />
+        <div className="flex items-center justify-between rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 dark:border-[#2E2A24] dark:bg-[#141311]/70">
+          <span className="inline-flex items-center gap-1.5 text-[#5C564C] dark:text-[#A39B8E]">
+            <span className="h-2.5 w-2.5 rounded-sm border border-[#B91C1C]/60 bg-[#B91C1C]/15 dark:border-[#E06C65]/60 dark:bg-[#E06C65]/20" />
             Skipped
           </span>
-          <span
-            className={`font-mono font-semibold tabular-nums ${
-              isPaper ? 'text-rose-700' : 'text-rose-300'
-            }`}
-          >
+          <span className="font-mono font-semibold text-[#B91C1C] tabular-nums dark:text-[#E06C65]">
             {summaryCounts.skipped}
           </span>
         </div>
 
-        <div
-          className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 ${
-            isPaper
-              ? 'border-[#E7E5E0] bg-[#FAF9F6]'
-              : 'border-slate-800/80 bg-slate-950/60'
-          }`}
-        >
-          <span
-            className={`inline-flex items-center gap-1.5 ${
-              isPaper ? 'text-[#44403C]' : 'text-slate-300'
-            }`}
-          >
-            <Scale className="h-3 w-3 text-amber-500" />
+        <div className="flex items-center justify-between rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 dark:border-[#2E2A24] dark:bg-[#141311]/70">
+          <span className="inline-flex items-center gap-1.5 text-[#5C564C] dark:text-[#A39B8E]">
+            <Scale className="h-3 w-3 text-[#B45309] dark:text-[#D99B43]" />
             50-50
           </span>
-          <span
-            className={`font-mono font-semibold tabular-nums ${
-              isPaper ? 'text-amber-700' : 'text-amber-300'
-            }`}
-          >
+          <span className="font-mono font-semibold text-[#B45309] tabular-nums dark:text-[#D99B43]">
             {summaryCounts.fiftyFiftyActive}
           </span>
         </div>
@@ -216,10 +146,8 @@ export default function QuestionPalette({
               onClick={() => setActiveFilter(opt.key)}
               className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold transition ${
                 isActive
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : isPaper
-                    ? 'bg-[#EDEAE2] text-[#57534E] hover:text-[#141413]'
-                    : 'bg-white/[0.04] text-slate-400 hover:bg-white/[0.08] hover:text-slate-200'
+                  ? 'bg-[#1A1815] text-[#FBF8F1] shadow-sm dark:bg-[#F3EFE6] dark:text-[#141311]'
+                  : 'bg-[#EDE6D6] text-[#5C564C] hover:text-[#1A1815] dark:bg-[#26231E] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
               }`}
             >
               {opt.label}
@@ -231,11 +159,7 @@ export default function QuestionPalette({
       {/* Question Number Grid */}
       <div className="mt-3.5 flex-1 overflow-y-auto pr-0.5">
         {filteredQuestions.length === 0 ? (
-          <p
-            className={`py-6 text-center text-xs ${
-              isPaper ? 'text-[#78716C]' : 'text-slate-500'
-            }`}
-          >
+          <p className="py-6 text-center text-xs text-[#5C564C] dark:text-[#A39B8E]">
             No questions match this filter.
           </p>
         ) : (
@@ -250,26 +174,21 @@ export default function QuestionPalette({
               const isSkipped = Boolean(t?.visited) && !isAnswered;
               const rTag = roundTags ? roundTags[q.id] : t?.round_tag ?? null;
 
-              let tileStyle = isPaper
-                ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#57534E] hover:border-[#BDB6A8] hover:text-[#141413]'
-                : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-600 hover:text-slate-200';
+              let tileStyle =
+                'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311]/70 dark:text-[#A39B8E] dark:hover:border-[#F3EFE6]/30 dark:hover:text-[#F3EFE6]';
 
               if (isReview && isAnswered) {
-                tileStyle = isPaper
-                  ? 'border-violet-400 bg-emerald-50 text-emerald-800'
-                  : 'border-violet-400/70 bg-emerald-500/20 text-emerald-200';
+                tileStyle =
+                  'border-[#B45309] bg-[#14532D]/12 text-[#14532D] dark:border-[#D99B43] dark:bg-[#34A876]/18 dark:text-[#6EE7B7]';
               } else if (isReview) {
-                tileStyle = isPaper
-                  ? 'border-violet-400 bg-violet-50 text-violet-800'
-                  : 'border-violet-500/60 bg-violet-500/20 text-violet-200';
+                tileStyle =
+                  'border-[#B45309]/55 bg-[#B45309]/12 text-[#92400E] dark:border-[#D99B43]/55 dark:bg-[#D99B43]/15 dark:text-[#F3D19B]';
               } else if (isAnswered) {
-                tileStyle = isPaper
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
-                  : 'border-emerald-500/50 bg-emerald-500/20 text-emerald-200';
+                tileStyle =
+                  'border-[#14532D]/45 bg-[#14532D]/12 text-[#14532D] dark:border-[#34A876]/50 dark:bg-[#34A876]/18 dark:text-[#6EE7B7]';
               } else if (isSkipped) {
-                tileStyle = isPaper
-                  ? 'border-rose-300 bg-rose-50 text-rose-700'
-                  : 'border-rose-500/40 bg-rose-500/10 text-rose-200';
+                tileStyle =
+                  'border-[#B91C1C]/35 bg-[#B91C1C]/10 text-[#B91C1C] dark:border-[#E06C65]/40 dark:bg-[#E06C65]/12 dark:text-[#F2ABA6]';
               }
 
               return (
@@ -287,9 +206,7 @@ export default function QuestionPalette({
                   }${rTag ? `, Round ${rTag}` : ''}`}
                   className={`relative flex h-10 items-center justify-center rounded-lg border font-mono text-xs font-semibold tabular-nums transition ${tileStyle} ${
                     isCurrent
-                      ? isPaper
-                        ? 'ring-2 ring-emerald-600 ring-offset-2 ring-offset-white'
-                        : 'ring-2 ring-emerald-400 ring-offset-2 ring-offset-[#0b1120]'
+                      ? 'ring-2 ring-[#14532D] ring-offset-2 ring-offset-[#FBF8F1] dark:ring-[#34A876] dark:ring-offset-[#1D1B18]'
                       : ''
                   }`}
                 >
@@ -301,33 +218,27 @@ export default function QuestionPalette({
                       title={`Round ${rTag}`}
                       className={`absolute left-1 top-0.5 font-mono text-[8px] font-bold leading-none ${
                         rTag === 1
-                          ? isPaper
-                            ? 'text-emerald-700'
-                            : 'text-emerald-300'
+                          ? 'text-[#14532D] dark:text-[#34A876]'
                           : rTag === 2
-                            ? isPaper
-                              ? 'text-amber-700'
-                              : 'text-amber-300'
-                            : isPaper
-                              ? 'text-sky-700'
-                              : 'text-sky-300'
+                            ? 'text-[#B45309] dark:text-[#D99B43]'
+                            : 'text-[#5C564C] dark:text-[#A39B8E]'
                       }`}
                     >
                       R{rTag}
                     </span>
                   )}
 
-                  {/* 50-50 Active Amber Dot */}
+                  {/* 50-50 Active Brass Dot */}
                   {isFiftyFifty && (
                     <span
                       title="50-50 Mode Active"
-                      className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-amber-400"
+                      className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#B45309] dark:bg-[#D99B43]"
                     />
                   )}
 
                   {/* Marked for Review Micro-Bookmark */}
                   {isReview && (
-                    <Bookmark className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 fill-violet-400 text-violet-400" />
+                    <Bookmark className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 fill-[#B45309] text-[#B45309] dark:fill-[#D99B43] dark:text-[#D99B43]" />
                   )}
                 </button>
               );
@@ -337,11 +248,7 @@ export default function QuestionPalette({
       </div>
 
       {/* Footer Submit Action */}
-      <div
-        className={`mt-4 border-t pt-3.5 ${
-          isPaper ? 'border-[#E7E5E0]' : 'border-slate-800'
-        }`}
-      >
+      <div className="mt-4 border-t border-[#DED5C3] pt-3.5 dark:border-[#2E2A24]">
         <button
           type="button"
           disabled={isSubmitting}
@@ -349,10 +256,12 @@ export default function QuestionPalette({
             onCloseMobile?.();
             onRequestSubmit();
           }}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-500 disabled:opacity-50"
+          className={`inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] disabled:opacity-50 dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${
+            isHi ? 'font-devanagari' : ''
+          }`}
         >
           <Send className="h-3.5 w-3.5" />
-          {isSubmitting ? 'Computing Diagnostic Audit…' : 'Finish & Submit Test'}
+          {isSubmitting ? copy.submitting : copy.finishSubmit}
         </button>
       </div>
     </div>

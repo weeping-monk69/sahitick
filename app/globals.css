@@ -3,16 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --background: #090a0d;
-  --foreground: #f5f5f7;
-  --paper-bg: #faf9f6;
-  --paper-ink: #141413;
-  --paper-border: #e7e5e0;
+  --background: #F6F1E7;
+  --foreground: #1A1815;
+  --card: #FBF8F1;
+  --inset: #EDE6D6;
+  --border: #DED5C3;
+  --muted: #5C564C;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #141311;
+  --foreground: #F3EFE6;
+  --card: #1D1B18;
+  --inset: #26231E;
+  --border: #2E2A24;
+  --muted: #A39B8E;
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 body {
@@ -25,32 +36,60 @@ body {
 }
 
 ::selection {
-  background-color: rgba(16, 185, 129, 0.25);
-  color: #a7f3d0;
+  background-color: rgba(20, 83, 45, 0.18);
+  color: #14532D;
 }
 
-/* Subtle Obsidian Custom Scrollbar */
+.dark ::selection {
+  background-color: rgba(52, 168, 118, 0.28);
+  color: #D5F5E7;
+}
+
+/* Archival Paper / Midnight Study Lamp Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #090a0d;
+  background: #F6F1E7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(26, 24, 21, 0.18);
   border-radius: 9999px;
-  border: 2px solid #090a0d;
+  border: 2px solid #F6F1E7;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.4);
+  background: rgba(20, 83, 45, 0.45);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #141311;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(243, 239, 230, 0.16);
+  border: 2px solid #141311;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 168, 118, 0.45);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.bg-paper-grid {
+  background-image: radial-gradient(rgba(26, 24, 21, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-paper-grid {
+  background-image: radial-gradient(rgba(243, 239, 230, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 @layer utilities {

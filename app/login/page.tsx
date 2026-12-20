@@ -19,11 +19,15 @@ import {
 } from 'lucide-react';
 import SahiTickLogo from '@/components/brand/SahiTickLogo';
 import Footer from '@/components/Footer';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import {
   getPlanDisplayLabel,
   getRemainingFreeTrials,
   isProProfile,
 } from '@/lib/accessControl';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import {
   getActiveProfile,
   getSupabaseBrowserClient,
@@ -44,6 +48,15 @@ function sanitizeNext(nextParam: string | null): string {
 function LoginPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const copy = uiCopy[lang].pages.login;
+  const navCopy = uiCopy[lang].nav;
+  const displayHeadingFont = isHi
+    ? 'font-devanagari font-bold tracking-[-0.015em]'
+    : 'font-serif font-medium tracking-[-0.02em]';
+  const bodyLangFont = isHi ? 'font-devanagari' : '';
+
   const nextPath = sanitizeNext(searchParams.get('next'));
   const urlError = searchParams.get('error');
 
@@ -223,75 +236,76 @@ function LoginPageInner() {
   const trials = getRemainingFreeTrials(activeProfile);
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#090A0D] text-[#F5F5F7]">
-      {/* Subtle Ambient Emerald Spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_55%_50%_at_50%_-5%,rgba(16,185,129,0.09),transparent)]"
-      />
-
-      {/* Translucent Glass Header */}
-      <header className="relative z-10 border-b border-white/[0.07] bg-[#090A0D]/75 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#F6F1E7] text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6]">
+      {/* Frosted Header */}
+      <header className="sticky top-0 z-40 border-b border-[#DED5C3] bg-[#F6F1E7]/85 backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#141311]/85">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
           <Link href="/" className="inline-flex items-center">
             <SahiTickLogo />
           </Link>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-3 py-1.5 text-xs font-medium text-[#9CA3AF] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to SahiTick
-          </Link>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <LanguageToggle compact />
+            <ThemeToggle compact />
+            <Link
+              href="/"
+              className={`hidden items-center gap-1.5 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#5C564C] transition hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6] sm:inline-flex ${bodyLangFont}`}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              {navCopy.backToSahiTick}
+            </Link>
+          </div>
         </div>
       </header>
 
-      {/* Linear-Style Centered Obsidian Auth Card */}
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-14 sm:px-6 sm:py-20">
+      {/* Centered Archival Auth Card */}
+      <main className="bg-paper-grid relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-14 sm:px-6 sm:py-20">
         <div className="w-full max-w-md">
-          {/* Top Minimal Branding */}
+          {/* Top Branding */}
           <div className="mb-7 text-center">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#101217] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-emerald-400 ring-1 ring-inset ring-white/[0.04]">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] shadow-[0_1px_2px_rgba(26,24,21,0.04)] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#34A876]">
               <ShieldCheck className="h-3 w-3" />
-              Aspirant Workspace
+              {copy.badge}
             </div>
-            <h1 className="mt-4 text-2xl font-semibold tracking-[-0.03em] leading-[1.1] text-[#F5F5F7] sm:text-3xl">
-              Sign in to SahiTick
+            <h1
+              className={`mt-4 text-3xl leading-[1.1] text-[#1A1815] dark:text-[#F3EFE6] sm:text-4xl ${displayHeadingFont}`}
+            >
+              {copy.title}
             </h1>
-            <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
-              Sync your 8-Signal telemetry, Mistake Vault, and Founding Seat
-              pass across desktop and mobile.
+            <p
+              className={`mt-2 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] sm:text-sm ${bodyLangFont}`}
+            >
+              {copy.subtitle}
             </p>
           </div>
 
-          {/* Centered Auth Card with Emerald Top Hairline */}
-          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101217] p-6 ring-1 ring-inset ring-white/[0.04] shadow-[0_24px_70px_rgba(0,0,0,0.55)] sm:p-8">
+          {/* Auth Card */}
+          <div className="relative overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-6 shadow-[0_8px_28px_rgba(26,24,21,0.07)] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/80 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#14532D] dark:bg-[#34A876]"
             />
 
             {checkingSession ? (
-              <div className="flex flex-col items-center justify-center gap-3 py-12 text-[#9CA3AF]">
-                <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
+              <div className="flex flex-col items-center justify-center gap-3 py-12 text-[#5C564C] dark:text-[#A39B8E]">
+                <Loader2 className="h-6 w-6 animate-spin text-[#14532D] dark:text-[#34A876]" />
                 <span className="text-xs">Checking session status…</span>
               </div>
             ) : isAuthenticatedSupabase ? (
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#14532D]/30 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#34A876]">
                       <UserIcon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[11px] text-[#9CA3AF]">
+                      <div className="text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
                         Signed in as
                       </div>
-                      <div className="truncate text-sm font-semibold text-[#F5F5F7]">
+                      <div className="truncate text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                         {activeProfile.full_name || activeProfile.email}
                       </div>
-                      <div className="truncate font-mono text-[11px] text-[#6B7280]">
+                      <div className="truncate font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
                         {activeProfile.email}
                       </div>
                     </div>
@@ -300,8 +314,8 @@ function LoginPageInner() {
                   <span
                     className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
                       isProProfile(activeProfile)
-                        ? 'border border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
-                        : 'border border-white/[0.09] bg-[#14171F] text-[#D1D5DB]'
+                        ? 'border border-[#14532D]/35 bg-[#14532D]/12 text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                        : 'border border-[#DED5C3] bg-[#EDE6D6] text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]'
                     }`}
                   >
                     {getPlanDisplayLabel(activeProfile.plan_tier)}
@@ -309,16 +323,16 @@ function LoginPageInner() {
                 </div>
 
                 {!isProProfile(activeProfile) && (
-                  <div className="rounded-xl border border-white/[0.07] bg-[#090A0D]/80 p-3.5 text-xs text-[#D1D5DB]">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#6B7280]">
+                  <div className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3.5 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311]/75 dark:text-[#E5DFD3]">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5C564C] dark:text-[#A39B8E]">
                       Free Trial Quota Remaining
                     </div>
                     <div className="mt-2 flex flex-wrap gap-2 font-mono text-[11px] tabular-nums">
-                      <span className="rounded-md border border-white/[0.07] bg-[#101217] px-2.5 py-1 text-emerald-400">
+                      <span className="rounded-md border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1 text-[#14532D] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#34A876]">
                         Diagnostic Mocks: {trials.fullMocksRemaining} /{' '}
                         {trials.fullMocksLimit}
                       </span>
-                      <span className="rounded-md border border-white/[0.07] bg-[#101217] px-2.5 py-1 text-[#D1D5DB]">
+                      <span className="rounded-md border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1 text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3]">
                         Mini Drills: {trials.miniDrillsRemaining} /{' '}
                         {trials.miniDrillsLimit}
                       </span>
@@ -329,7 +343,7 @@ function LoginPageInner() {
                 <div className="flex flex-col gap-2.5">
                   <Link
                     href={nextPath}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
                   >
                     Continue to SahiTick
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -337,15 +351,15 @@ function LoginPageInner() {
                   <div className="grid grid-cols-2 gap-2.5">
                     <Link
                       href="/pricing"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#14171F] px-3 py-2 text-xs font-medium text-[#F5F5F7] transition hover:border-emerald-500/35"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#EDE6D6] px-3 py-2 text-xs font-medium text-[#1A1815] transition hover:bg-[#E4DAC5] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#F3EFE6]"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
                       Manage Plan
                     </Link>
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#090A0D] px-3 py-2 text-xs font-medium text-[#9CA3AF] transition hover:border-rose-500/35 hover:text-rose-300"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-xs font-medium text-[#5C564C] transition hover:border-[#B91C1C]/40 hover:text-[#B91C1C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#E06C65]"
                     >
                       <LogOut className="h-3.5 w-3.5" />
                       Sign Out
@@ -357,14 +371,14 @@ function LoginPageInner() {
               <div>
                 {/* Local Demo Mode Banner when Supabase env vars are absent */}
                 {!isSupabaseConfigured && (
-                  <div className="mb-5 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4">
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
+                  <div className="mb-5 rounded-xl border border-[#14532D]/30 bg-[#14532D]/[0.06] p-4 dark:border-[#34A876]/30 dark:bg-[#34A876]/10">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#14532D] dark:text-[#34A876]">
                       <Sparkles className="h-3.5 w-3.5" />
                       Local Demo Mode Ready
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#9CA3AF]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
                       Supabase credentials are not configured in{' '}
-                      <code className="rounded bg-[#090A0D] px-1 py-0.5 font-mono text-[11px] text-[#F5F5F7]">
+                      <code className="rounded bg-[#EDE6D6] px-1 py-0.5 font-mono text-[11px] text-[#1A1815] dark:bg-[#141311] dark:text-[#F3EFE6]">
                         .env.local
                       </code>
                       . Explore the full diagnostic player and reports
@@ -373,7 +387,7 @@ function LoginPageInner() {
                     <button
                       type="button"
                       onClick={handleContinueLocalDemo}
-                      className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
+                      className="mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
                     >
                       Continue in Local Demo Mode
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -386,10 +400,10 @@ function LoginPageInner() {
                   type="button"
                   disabled={!isSupabaseConfigured || googleLoading}
                   onClick={handleGoogleOAuth}
-                  className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#14171F] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35 hover:bg-[#1C202B] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  className={`flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-4 py-2.5 text-xs font-semibold text-[#1A1815] transition hover:border-[#1A1815]/35 hover:bg-[#EDE6D6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#F3EFE6] dark:hover:bg-[#302C25] ${bodyLangFont}`}
                 >
                   {googleLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin text-emerald-400" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[#14532D] dark:text-[#34A876]" />
                   ) : (
                     <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                       <path
@@ -410,19 +424,19 @@ function LoginPageInner() {
                       />
                     </svg>
                   )}
-                  Continue with Google
+                  {copy.googleCta}
                 </button>
 
                 <div className="my-5 flex items-center gap-3">
-                  <div className="h-px flex-1 bg-white/[0.07]" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                    or with email
+                  <div className="h-px flex-1 bg-[#DED5C3] dark:bg-[#2E2A24]" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E]">
+                    {copy.orEmail}
                   </span>
-                  <div className="h-px flex-1 bg-white/[0.07]" />
+                  <div className="h-px flex-1 bg-[#DED5C3] dark:bg-[#2E2A24]" />
                 </div>
 
                 {/* Auth Mode Switcher */}
-                <div className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-white/[0.07] bg-[#090A0D] p-1 text-[11px] font-medium">
+                <div className="mb-4 grid grid-cols-3 gap-1 rounded-xl border border-[#DED5C3] bg-[#EDE6D6]/75 p-1 text-[11px] font-medium dark:border-[#2E2A24] dark:bg-[#141311]">
                   <button
                     type="button"
                     onClick={() => {
@@ -430,13 +444,13 @@ function LoginPageInner() {
                       setErrorMsg(null);
                       setSuccessMsg(null);
                     }}
-                    className={`rounded-lg py-1.5 transition ${
+                    className={`rounded-lg py-1.5 transition ${bodyLangFont} ${
                       authMode === 'magic_link'
-                        ? 'bg-[#1C202B] text-[#F5F5F7] shadow-sm'
-                        : 'text-[#6B7280] hover:text-[#D1D5DB]'
+                        ? 'bg-[#FBF8F1] font-semibold text-[#1A1815] shadow-sm dark:bg-[#26231E] dark:text-[#F3EFE6]'
+                        : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                     }`}
                   >
-                    Magic Link
+                    {copy.magicLink}
                   </button>
                   <button
                     type="button"
@@ -445,13 +459,13 @@ function LoginPageInner() {
                       setErrorMsg(null);
                       setSuccessMsg(null);
                     }}
-                    className={`rounded-lg py-1.5 transition ${
+                    className={`rounded-lg py-1.5 transition ${bodyLangFont} ${
                       authMode === 'password_signin'
-                        ? 'bg-[#1C202B] text-[#F5F5F7] shadow-sm'
-                        : 'text-[#6B7280] hover:text-[#D1D5DB]'
+                        ? 'bg-[#FBF8F1] font-semibold text-[#1A1815] shadow-sm dark:bg-[#26231E] dark:text-[#F3EFE6]'
+                        : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                     }`}
                   >
-                    Password
+                    {copy.password}
                   </button>
                   <button
                     type="button"
@@ -460,13 +474,13 @@ function LoginPageInner() {
                       setErrorMsg(null);
                       setSuccessMsg(null);
                     }}
-                    className={`rounded-lg py-1.5 transition ${
+                    className={`rounded-lg py-1.5 transition ${bodyLangFont} ${
                       authMode === 'password_signup'
-                        ? 'bg-[#1C202B] text-[#F5F5F7] shadow-sm'
-                        : 'text-[#6B7280] hover:text-[#D1D5DB]'
+                        ? 'bg-[#FBF8F1] font-semibold text-[#1A1815] shadow-sm dark:bg-[#26231E] dark:text-[#F3EFE6]'
+                        : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                     }`}
                   >
-                    Sign Up
+                    {copy.signUp}
                   </button>
                 </div>
 
@@ -474,29 +488,29 @@ function LoginPageInner() {
                 <form onSubmit={handleEmailSubmit} className="space-y-3.5">
                   {authMode === 'password_signup' && (
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#D1D5DB]">
+                      <label className="mb-1.5 block text-xs font-medium text-[#1A1815] dark:text-[#E5DFD3]">
                         Full Name
                       </label>
                       <div className="relative">
-                        <UserIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
+                        <UserIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
                         <input
                           type="text"
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="e.g. Aarav Sharma"
                           disabled={!isSupabaseConfigured}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2.5 pl-9 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none disabled:opacity-50"
+                          className="w-full rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2.5 pl-9 pr-3 text-xs text-[#1A1815] placeholder:text-[#5C564C] focus:border-[#14532D] focus:outline-none disabled:opacity-50 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E] dark:focus:border-[#34A876]"
                         />
                       </div>
                     </div>
                   )}
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-[#D1D5DB]">
+                    <label className="mb-1.5 block text-xs font-medium text-[#1A1815] dark:text-[#E5DFD3]">
                       Email Address
                     </label>
                     <div className="relative">
-                      <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
+                      <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
                       <input
                         type="email"
                         required
@@ -504,18 +518,18 @@ function LoginPageInner() {
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="aspirant@sahitick.in"
                         disabled={!isSupabaseConfigured}
-                        className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2.5 pl-9 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none disabled:opacity-50"
+                        className="w-full rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2.5 pl-9 pr-3 text-xs text-[#1A1815] placeholder:text-[#5C564C] focus:border-[#14532D] focus:outline-none disabled:opacity-50 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E] dark:focus:border-[#34A876]"
                       />
                     </div>
                   </div>
 
                   {authMode !== 'magic_link' && (
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#D1D5DB]">
+                      <label className="mb-1.5 block text-xs font-medium text-[#1A1815] dark:text-[#E5DFD3]">
                         Password
                       </label>
                       <div className="relative">
-                        <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
+                        <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
                         <input
                           type="password"
                           required
@@ -524,21 +538,21 @@ function LoginPageInner() {
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="Minimum 6 characters"
                           disabled={!isSupabaseConfigured}
-                          className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2.5 pl-9 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none disabled:opacity-50"
+                          className="w-full rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2.5 pl-9 pr-3 text-xs text-[#1A1815] placeholder:text-[#5C564C] focus:border-[#14532D] focus:outline-none disabled:opacity-50 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E] dark:focus:border-[#34A876]"
                         />
                       </div>
                     </div>
                   )}
 
                   {errorMsg && (
-                    <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+                    <div className="flex items-start gap-2 rounded-xl border border-[#B91C1C]/35 bg-[#B91C1C]/10 p-3 text-xs text-[#991B1B] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>{errorMsg}</span>
                     </div>
                   )}
 
                   {successMsg && (
-                    <div className="flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+                    <div className="flex items-start gap-2 rounded-xl border border-[#14532D]/35 bg-[#14532D]/10 p-3 text-xs text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>{successMsg}</span>
                     </div>
@@ -547,7 +561,7 @@ function LoginPageInner() {
                   <button
                     type="submit"
                     disabled={!isSupabaseConfigured || submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${bodyLangFont}`}
                   >
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -555,21 +569,21 @@ function LoginPageInner() {
                       <Lock className="h-3.5 w-3.5" />
                     )}
                     {authMode === 'magic_link'
-                      ? 'Send Magic Sign-In Link'
+                      ? copy.sendMagicLink
                       : authMode === 'password_signin'
-                        ? 'Sign In with Password'
-                        : 'Create Free Account'}
+                        ? copy.signInPassword
+                        : copy.createAccount}
                   </button>
                 </form>
 
                 {isSupabaseConfigured && (
-                  <div className="mt-5 border-t border-white/[0.07] pt-4 text-center">
+                  <div className="mt-5 border-t border-[#DED5C3] pt-4 text-center dark:border-[#2E2A24]">
                     <button
                       type="button"
                       onClick={handleContinueLocalDemo}
-                      className="text-xs font-medium text-[#9CA3AF] transition hover:text-emerald-400"
+                      className={`text-xs font-medium text-[#5C564C] transition hover:text-[#14532D] dark:text-[#A39B8E] dark:hover:text-[#34A876] ${bodyLangFont}`}
                     >
-                      Or explore free diagnostic trials without signing in →
+                      {copy.exploreFree}
                     </button>
                   </div>
                 )}
@@ -577,19 +591,19 @@ function LoginPageInner() {
             )}
           </div>
 
-          {/* Subtle Compact Trust Strip */}
-          <div className="mt-6 space-y-2 rounded-2xl border border-white/[0.06] bg-[#101217]/60 p-4 text-[11px] text-[#9CA3AF]">
+          {/* Compact Trust Strip */}
+          <div className="mt-6 space-y-2 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/85 p-4 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18]/80 dark:text-[#A39B8E]">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#34A876]" />
               <span>
                 1 Free Diagnostic Mock + 2 Around-PYQ Drills included free
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#34A876]" />
               <span>
                 Razorpay-verified{' '}
-                <span className="font-mono text-[#F5F5F7] tabular-nums">
+                <span className="font-mono font-medium text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
                   ₹399 GS-1 &amp; ₹599 Complete Founding Seat
                 </span>
               </span>
@@ -607,8 +621,8 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#090A0D] text-[#9CA3AF]">
-          <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
+        <div className="flex min-h-screen items-center justify-center bg-[#F6F1E7] text-[#5C564C] dark:bg-[#141311] dark:text-[#A39B8E]">
+          <Loader2 className="h-6 w-6 animate-spin text-[#14532D] dark:text-[#34A876]" />
         </div>
       }
     >

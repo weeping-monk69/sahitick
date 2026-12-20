@@ -3,6 +3,7 @@
 import React from 'react';
 import { CheckCircle2, RotateCcw, Scale, X, XCircle } from 'lucide-react';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import type { OptionKey, PaperType, QuestionOption } from '@/types/diagnostic';
 
 interface OptionEliminatorProps {
@@ -27,14 +28,15 @@ export default function OptionEliminator({
   eliminatedOptions,
   correctOption,
   isRevealed,
-  isPaper = false,
   onSelectOption,
   onToggleEliminate,
   onClearSelection,
 }: OptionEliminatorProps) {
   const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const copy = uiCopy[lang].pages.quiz;
   const useHindi =
-    lang === 'hi' && Array.isArray(optionsHi) && optionsHi.length > 0;
+    isHi && Array.isArray(optionsHi) && optionsHi.length > 0;
   const langFont = useHindi ? 'font-devanagari leading-relaxed' : '';
 
   const isFiftyFiftyActive = eliminatedOptions.length === 2;
@@ -47,27 +49,19 @@ export default function OptionEliminator({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className={`text-[11px] font-semibold uppercase tracking-wider ${
-              isPaper ? 'text-[#57534E]' : 'text-slate-400'
+            className={`text-[11px] font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E] ${
+              isHi ? 'font-devanagari normal-case tracking-normal' : ''
             }`}
           >
-            Options &amp; Elimination Engine
+            {copy.optionsEngine}
           </span>
 
           {isFiftyFiftyActive && (
             <span
               role="status"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
-                isPaper
-                  ? 'border-amber-300 bg-amber-50 text-amber-800'
-                  : 'border-amber-400/50 bg-amber-500/15 text-amber-200 shadow-sm shadow-amber-950/40'
-              }`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#B45309]/40 bg-[#B45309]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309] dark:border-[#D99B43]/45 dark:bg-[#D99B43]/15 dark:text-[#D99B43]"
             >
-              <Scale
-                className={`h-3 w-3 ${
-                  isPaper ? 'text-amber-600' : 'text-amber-300'
-                }`}
-              />
+              <Scale className="h-3 w-3" />
               50-50 Mode Active
             </span>
           )}
@@ -78,20 +72,12 @@ export default function OptionEliminator({
             <button
               type="button"
               onClick={onClearSelection}
-              className={`font-medium underline underline-offset-2 transition ${
-                isPaper
-                  ? 'text-[#57534E] decoration-[#A8A29E] hover:text-[#141413]'
-                  : 'text-slate-400 decoration-slate-600 hover:text-slate-200'
-              }`}
+              className="font-medium text-[#5C564C] underline decoration-[#A39B8E] underline-offset-2 transition hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
             >
               Clear response
             </button>
           )}
-          <span
-            className={`font-mono tabular-nums ${
-              isPaper ? 'text-[#78716C]' : 'text-slate-500'
-            }`}
-          >
+          <span className="font-mono text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
             {scoringLabel}
           </span>
         </div>
@@ -112,39 +98,25 @@ export default function OptionEliminator({
           const isWrongSelected =
             isRevealed && isSelected && opt.key !== correctOption;
 
-          const containerClass = isPaper
-            ? isCorrectRevealed
-              ? 'border-emerald-500 bg-emerald-50 shadow-sm'
-              : isWrongSelected
-                ? 'border-rose-500 bg-rose-50'
-                : isSelected
-                  ? 'border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-500/25'
-                  : isEliminated
-                    ? 'border-[#E7E5E0] bg-[#F5F3EE]/60'
-                    : 'border-[#E7E5E0] bg-[#FAF9F6] hover:border-[#D6D3CD] hover:bg-white'
-            : isCorrectRevealed
-              ? 'border-emerald-500 bg-emerald-500/15 shadow-sm shadow-emerald-950/40'
-              : isWrongSelected
-                ? 'border-rose-500 bg-rose-500/15'
-                : isSelected
-                  ? 'border-emerald-500/70 bg-emerald-500/10 ring-1 ring-emerald-500/25'
-                  : isEliminated
-                    ? 'border-slate-800/60 bg-slate-950/40'
-                    : 'border-slate-800 bg-slate-900/60 hover:border-slate-700 hover:bg-slate-900/90';
+          const containerClass = isCorrectRevealed
+            ? 'border-[#14532D] bg-[#14532D]/10 shadow-sm dark:border-[#34A876] dark:bg-[#34A876]/15'
+            : isWrongSelected
+              ? 'border-[#B91C1C] bg-[#B91C1C]/10 dark:border-[#E06C65] dark:bg-[#E06C65]/15'
+              : isSelected
+                ? 'border-[#14532D] bg-[#14532D]/[0.08] ring-1 ring-[#14532D]/25 dark:border-[#34A876] dark:bg-[#34A876]/12 dark:ring-[#34A876]/30'
+                : isEliminated
+                  ? 'border-[#DED5C3]/55 bg-[#EDE6D6]/40 dark:border-[#2E2A24]/55 dark:bg-[#141311]/40'
+                  : 'border-[#DED5C3] bg-[#F6F1E7]/75 hover:border-[#1A1815]/35 hover:bg-[#FBF8F1] dark:border-[#2E2A24] dark:bg-[#141311]/70 dark:hover:border-[#F3EFE6]/30 dark:hover:bg-[#26231E]';
 
           const bubbleClass = isCorrectRevealed
-            ? 'bg-emerald-600 border-emerald-500 text-white ring-2 ring-emerald-500/30'
+            ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] ring-2 ring-[#14532D]/25 dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311] dark:ring-[#34A876]/30'
             : isWrongSelected
-              ? 'bg-rose-600 border-rose-500 text-white ring-2 ring-rose-500/30'
+              ? 'border-[#B91C1C] bg-[#B91C1C] text-[#FBF8F1] ring-2 ring-[#B91C1C]/25 dark:border-[#E06C65] dark:bg-[#E06C65] dark:text-[#141311] dark:ring-[#E06C65]/30'
               : isSelected
-                ? 'bg-emerald-600 border-emerald-500 text-white ring-2 ring-emerald-500/30'
+                ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] ring-2 ring-[#14532D]/25 dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311] dark:ring-[#34A876]/30'
                 : isEliminated
-                  ? isPaper
-                    ? 'border-[#DDD8CC] bg-[#EDEAE2] text-[#A8A29E]'
-                    : 'border-slate-800 bg-slate-900 text-slate-600'
-                  : isPaper
-                    ? 'border-[#D6D3CD] bg-white text-[#44403C]'
-                    : 'border-slate-700 bg-slate-800/80 text-slate-300';
+                  ? 'border-[#DED5C3] bg-[#EDE6D6] text-[#A39B8E] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#5C564C]'
+                  : 'border-[#D4C9B4] bg-[#FBF8F1] text-[#5C564C] dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#A39B8E]';
 
           return (
             <div
@@ -168,30 +140,18 @@ export default function OptionEliminator({
                 <span
                   className={`flex-1 text-sm leading-snug transition ${langFont} ${
                     isEliminated
-                      ? isPaper
-                        ? 'text-[#78716C] line-through opacity-35'
-                        : 'text-slate-400 line-through opacity-35'
-                      : isPaper
-                        ? 'text-[#141413]'
-                        : 'text-slate-100'
+                      ? 'text-[#5C564C] line-through opacity-40 dark:text-[#A39B8E]'
+                      : 'text-[#1A1815] dark:text-[#F3EFE6]'
                   }`}
                 >
                   {displayText}
                 </span>
 
                 {isCorrectRevealed && (
-                  <CheckCircle2
-                    className={`h-4 w-4 shrink-0 ${
-                      isPaper ? 'text-emerald-600' : 'text-emerald-400'
-                    }`}
-                  />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14532D] dark:text-[#34A876]" />
                 )}
                 {isWrongSelected && (
-                  <XCircle
-                    className={`h-4 w-4 shrink-0 ${
-                      isPaper ? 'text-rose-600' : 'text-rose-400'
-                    }`}
-                  />
+                  <XCircle className="h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E06C65]" />
                 )}
               </button>
 
@@ -207,12 +167,8 @@ export default function OptionEliminator({
                   }
                   className={`inline-flex shrink-0 items-center gap-1 self-center rounded-lg border px-2 py-1.5 text-[11px] font-medium transition ${
                     isEliminated
-                      ? isPaper
-                        ? 'border-[#D6D3CD] bg-white text-[#44403C] hover:border-[#A8A29E]'
-                        : 'border-slate-700 bg-slate-800 text-slate-200 hover:border-slate-500'
-                      : isPaper
-                        ? 'border-[#E7E5E0] bg-white text-[#57534E] hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700'
-                        : 'border-slate-800 bg-slate-950/70 text-slate-400 hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-300'
+                      ? 'border-[#D4C9B4] bg-[#FBF8F1] text-[#1A1815] hover:border-[#1A1815]/40 dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#E5DFD3]'
+                      : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#B91C1C]/40 hover:bg-[#B91C1C]/10 hover:text-[#B91C1C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:border-[#E06C65]/40 dark:hover:bg-[#E06C65]/15 dark:hover:text-[#E06C65]'
                   }`}
                 >
                   {isEliminated ? (

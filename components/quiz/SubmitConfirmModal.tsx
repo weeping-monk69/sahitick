@@ -28,18 +28,18 @@ export default function SubmitConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1815]/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Confirm test submission"
     >
-      <div className="w-full max-w-md rounded-2xl border border-slate-700/80 bg-[#0b1120] p-5 shadow-2xl sm:p-6">
+      <div className="w-full max-w-md rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 text-[#1A1815] shadow-2xl dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6] sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 className="text-base font-semibold text-white">
+            <h3 className="text-base font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
               Submit Test &amp; Run Behavioral Audit?
             </h3>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[#5C564C] dark:text-[#A39B8E]">
               We will finalize your timers, compute your 50-50 ROI and 8-factor
               mistake taxonomy, and open your diagnostic report.
             </p>
@@ -48,7 +48,7 @@ export default function SubmitConfirmModal({
             type="button"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1 text-[#5C564C] transition hover:bg-[#EDE6D6] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:bg-[#26231E] dark:hover:text-[#F3EFE6]"
             aria-label="Cancel submission"
           >
             <X className="h-4 w-4" />
@@ -57,35 +57,43 @@ export default function SubmitConfirmModal({
 
         {/* Attempt Summary Grid */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-            <div className="text-[11px] text-slate-400">Answered</div>
-            <div className="mt-0.5 font-mono text-lg font-bold text-emerald-400 tabular-nums">
+          <div className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/80">
+            <div className="text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+              Answered
+            </div>
+            <div className="mt-0.5 font-mono text-lg font-bold text-[#14532D] tabular-nums dark:text-[#34A876]">
               {summaryCounts.answered} / {summaryCounts.total}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-            <div className="text-[11px] text-slate-400">Unanswered</div>
-            <div className="mt-0.5 font-mono text-lg font-bold text-slate-200 tabular-nums">
+          <div className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/80">
+            <div className="text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+              Unanswered
+            </div>
+            <div className="mt-0.5 font-mono text-lg font-bold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
               {summaryCounts.unanswered}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-            <div className="text-[11px] text-slate-400">Marked for Review</div>
-            <div className="mt-0.5 font-mono text-lg font-bold text-violet-300 tabular-nums">
+          <div className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/80">
+            <div className="text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+              Marked for Review
+            </div>
+            <div className="mt-0.5 font-mono text-lg font-bold text-[#B45309] tabular-nums dark:text-[#D99B43]">
               {summaryCounts.markedForReview}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
-            <div className="text-[11px] text-slate-400">50-50 Active</div>
-            <div className="mt-0.5 font-mono text-lg font-bold text-amber-300 tabular-nums">
+          <div className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/80">
+            <div className="text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+              50-50 Active
+            </div>
+            <div className="mt-0.5 font-mono text-lg font-bold text-[#B45309] tabular-nums dark:text-[#D99B43]">
               {summaryCounts.fiftyFiftyActive}
             </div>
           </div>
         </div>
 
         {summaryCounts.unanswered > 0 && (
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-950/20 px-3 py-2.5 text-xs text-amber-200">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#B45309]/30 bg-[#B45309]/10 px-3 py-2.5 text-xs text-[#92400E] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/12 dark:text-[#F3D19B]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#D99B43]" />
             <span>
               You have {summaryCounts.unanswered} unanswered{' '}
               {summaryCounts.unanswered === 1 ? 'question' : 'questions'}.
@@ -99,7 +107,7 @@ export default function SubmitConfirmModal({
             type="button"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white disabled:opacity-50"
+            className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-4 py-2.5 text-xs font-semibold text-[#5C564C] transition hover:bg-[#EDE6D6] hover:text-[#1A1815] disabled:opacity-50 dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
           >
             Resume Test
           </button>
@@ -107,7 +115,7 @@ export default function SubmitConfirmModal({
             type="button"
             disabled={isSubmitting}
             onClick={onConfirm}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] disabled:opacity-50 dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
           >
             <Send className="h-3.5 w-3.5" />
             {isSubmitting ? 'Submitting…' : 'Confirm Submit'}

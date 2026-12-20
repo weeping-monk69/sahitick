@@ -18,7 +18,9 @@ import {
   type QuizMode,
 } from '@/hooks/useQuestionTelemetry';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
+import { useTheme } from '@/components/theme/ThemeProvider';
 import { submitQuizAttempt } from '@/lib/attemptStore';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import type { Question, Quiz, RoundTag } from '@/types/diagnostic';
 import ConfidenceSelector from './ConfidenceSelector';
 import OptionEliminator from './OptionEliminator';
@@ -44,7 +46,10 @@ export default function QuizPlayer({
 }: QuizPlayerProps) {
   const router = useRouter();
   const { lang } = useLanguage();
-  const [surfaceMode, setSurfaceMode] = useState<'dark' | 'paper'>('paper');
+  const { theme } = useTheme();
+  const isPaper = theme === 'light';
+  const copy = uiCopy[lang].pages.quiz;
+
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -52,29 +57,6 @@ export default function QuizPlayer({
   const [autoSubmitNotice, setAutoSubmitNotice] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submitLockRef = useRef(false);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem('sahitick_quiz_surface_v1');
-      if (saved === 'paper' || saved === 'dark') {
-        setSurfaceMode(saved);
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-  }, []);
-
-  const handleToggleSurface = useCallback(() => {
-    setSurfaceMode((prev) => {
-      const next = prev === 'dark' ? 'paper' : 'dark';
-      try {
-        window.localStorage.setItem('sahitick_quiz_surface_v1', next);
-      } catch {
-        // Ignore storage write errors
-      }
-      return next;
-    });
-  }, []);
 
   // Lookup map for resolving parent_pyq_id metadata on STATIC_AROUND_PYQ questions
   const questionLookup = useMemo(() => {
@@ -156,7 +138,10 @@ export default function QuizPlayer({
       ) {
         return;
       }
-      if (e.key === 'ArrowRight' && telemetry.currentIndex < questions.length - 1) {
+      if (
+        e.key === 'ArrowRight' &&
+        telemetry.currentIndex < questions.length - 1
+      ) {
         telemetry.goToQuestion(telemetry.currentIndex + 1);
       } else if (e.key === 'ArrowLeft' && telemetry.currentIndex > 0) {
         telemetry.goToQuestion(telemetry.currentIndex - 1);
@@ -185,13 +170,12 @@ export default function QuizPlayer({
 
   if (!currentQuestion || !currentTelemetry) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#060913] px-4 text-sm text-slate-400">
+      <div className="flex min-h-screen items-center justify-center bg-[#F6F1E7] px-4 text-sm text-[#5C564C] dark:bg-[#141311] dark:text-[#A39B8E]">
         No questions available in this test.
       </div>
     );
   }
 
-  const isPaper = surfaceMode === 'paper';
   const isHi = lang === 'hi';
   const isFirst = telemetry.currentIndex === 0;
   const isLast = telemetry.currentIndex === questions.length - 1;
@@ -215,13 +199,7 @@ export default function QuizPlayer({
   ];
 
   return (
-    <div
-      className={`min-h-screen pb-24 transition-colors lg:pb-10 ${
-        isPaper
-          ? 'bg-[#FAF9F6] text-[#141413]'
-          : 'bg-[#090A0D] text-slate-100'
-      }`}
-    >
+    <div className="bg-paper-grid min-h-screen bg-[#F6F1E7] pb-24 text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6] lg:pb-10">
       {/* Top Distraction-Free Exam Header */}
       <QuizHeader
         quiz={quiz}
@@ -231,15 +209,13 @@ export default function QuizPlayer({
         answeredCount={telemetry.summaryCounts.answered}
         totalQuestions={telemetry.summaryCounts.total}
         isSubmitting={isSubmitting}
-        surfaceMode={surfaceMode}
-        onToggleSurface={handleToggleSurface}
         onOpenMobilePalette={() => setMobilePaletteOpen(true)}
         onRequestSubmit={() => setConfirmOpen(true)}
       />
 
       {/* Auto-Submit Banner (Exam Mode Expiry) */}
       {autoSubmitNotice && (
-        <div className="border-b border-rose-500/40 bg-rose-950/50 px-4 py-2.5 text-center text-xs font-medium text-rose-200">
+        <div className="border-b border-[#B91C1C]/35 bg-[#B91C1C]/12 px-4 py-2.5 text-center text-xs font-medium text-[#991B1B] dark:border-[#E06C65]/40 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
           Exam countdown expired — automatically finalizing your responses and
           generating your behavioral diagnostic report…
         </div>
@@ -249,15 +225,13 @@ export default function QuizPlayer({
       {submitError && (
         <div
           role="alert"
-          className="border-b border-rose-500/50 bg-rose-950/70 px-4 py-3"
+          className="border-b border-[#B91C1C]/40 bg-[#B91C1C]/12 px-4 py-3 dark:border-[#E06C65]/45 dark:bg-[#E06C65]/15"
         >
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-2.5 text-xs text-rose-100">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+            <div className="flex items-start gap-2.5 text-xs text-[#991B1B] dark:text-[#F2ABA6]">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
-                <span className="font-semibold text-white">
-                  Could not submit test:{' '}
-                </span>
+                <span className="font-semibold">Could not submit test: </span>
                 <span>{submitError}</span>
               </div>
             </div>
@@ -265,7 +239,7 @@ export default function QuizPlayer({
               type="button"
               disabled={isSubmitting}
               onClick={() => void handleFinalSubmit(false)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-500 disabled:opacity-50"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#B91C1C] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Retry Submission
@@ -277,58 +251,24 @@ export default function QuizPlayer({
       {/* Main 2-Column Exam Workspace */}
       <main className="mx-auto max-w-7xl px-3 pt-4 sm:px-6 sm:pt-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Active Question Card */}
+          {/* Left Column: Active Question Sheet */}
           <section className="lg:col-span-8">
-            <div
-              className={`rounded-2xl border p-4 sm:p-6 ${
-                isPaper
-                  ? 'border-[#E7E5E0] bg-white shadow-sm'
-                  : 'border-white/[0.08] bg-[#101216] shadow-xl'
-              }`}
-            >
+            <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-6">
               {/* Question Top Metadata Bar */}
-              <div
-                className={`flex flex-wrap items-center justify-between gap-2 border-b pb-3.5 ${
-                  isPaper ? 'border-[#E7E5E0]' : 'border-white/[0.08]'
-                }`}
-              >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C3] pb-3.5 dark:border-[#2E2A24]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`rounded-lg px-2.5 py-1 font-mono text-xs font-bold tabular-nums ${
-                      isPaper
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                        : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                    }`}
-                  >
+                  <span className="rounded-lg border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#14532D] tabular-nums dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                     Q {telemetry.currentIndex + 1} / {questions.length}
                   </span>
-                  <span
-                    className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${
-                      isPaper
-                        ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#44403C]'
-                        : 'border-slate-800 bg-slate-900 text-slate-300'
-                    }`}
-                  >
+                  <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[11px] font-medium text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
                     {currentQuestion.subject}
                   </span>
-                  <span
-                    className={`hidden rounded-md border px-2 py-0.5 text-[11px] sm:inline-block ${
-                      isPaper
-                        ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#78716C]'
-                        : 'border-slate-800/80 bg-slate-950 text-slate-400'
-                    }`}
-                  >
+                  <span className="hidden rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] sm:inline-block">
                     {currentQuestion.topic}
                   </span>
                   {currentQuestion.source_type === 'PYQ_15YR' &&
                     currentQuestion.year && (
-                      <span
-                        className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${
-                          isPaper
-                            ? 'border-[#DDD8CC] bg-[#EDEAE2] text-[#44403C]'
-                            : 'border-slate-700 bg-slate-800/70 text-slate-300'
-                        }`}
-                      >
+                      <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6] px-2 py-0.5 font-mono text-[10px] font-medium text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
                         CSE {currentQuestion.year}
                       </span>
                     )}
@@ -336,15 +276,11 @@ export default function QuizPlayer({
 
                 <div className="flex items-center gap-2">
                   {/* Mobile Per-Question Timer */}
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[11px] tabular-nums md:hidden ${
-                      isPaper
-                        ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#57534E]'
-                        : 'border-slate-800 bg-slate-950/70 text-slate-400'
-                    }`}
-                  >
-                    <Timer className="h-3 w-3 text-slate-500" />
-                    {formatClock(Math.floor(telemetry.activeQuestionElapsedMs / 1000))}
+                  <span className="inline-flex items-center gap-1 rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-1 font-mono text-[11px] text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] md:hidden">
+                    <Timer className="h-3 w-3" />
+                    {formatClock(
+                      Math.floor(telemetry.activeQuestionElapsedMs / 1000)
+                    )}
                   </span>
 
                   {/* Mark for Review Toggle */}
@@ -357,41 +293,33 @@ export default function QuizPlayer({
                     aria-pressed={currentTelemetry.marked_for_review}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                       currentTelemetry.marked_for_review
-                        ? isPaper
-                          ? 'border-violet-400 bg-violet-50 text-violet-800'
-                          : 'border-violet-500/60 bg-violet-500/20 text-violet-200'
-                        : isPaper
-                          ? 'border-[#E7E5E0] bg-[#FAF9F6] text-[#57534E] hover:border-[#BDB6A8] hover:text-[#141413]'
-                          : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                        ? 'border-[#B45309]/45 bg-[#B45309]/12 text-[#92400E] dark:border-[#D99B43]/50 dark:bg-[#D99B43]/18 dark:text-[#F3D19B]'
+                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                     }`}
                   >
                     <Bookmark
                       className={`h-3.5 w-3.5 ${
                         currentTelemetry.marked_for_review
-                          ? 'fill-violet-500 text-violet-500'
+                          ? 'fill-[#B45309] text-[#B45309] dark:fill-[#D99B43] dark:text-[#D99B43]'
                           : ''
                       }`}
                     />
-                    <span className="hidden sm:inline">
+                    <span
+                      className={`hidden sm:inline ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
+                    >
                       {currentTelemetry.marked_for_review
-                        ? 'Marked for Review'
-                        : 'Mark for Review'}
+                        ? copy.markedReview
+                        : copy.markReview}
                     </span>
                   </button>
                 </div>
               </div>
 
               {/* Compact 3-Round Tagging Bar */}
-              <div
-                className={`mt-3 flex flex-wrap items-center gap-2 border-b pb-3 ${
-                  isPaper ? 'border-[#E7E5E0]' : 'border-white/[0.06]'
-                }`}
-              >
-                <span
-                  className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
-                    isPaper ? 'text-[#78716C]' : 'text-slate-500'
-                  }`}
-                >
+              <div className="mt-3 flex flex-wrap items-center gap-2 border-b border-[#DED5C3] pb-3 dark:border-[#2E2A24]">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
                   Round:
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -411,10 +339,8 @@ export default function QuizPlayer({
                         }
                         className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition ${
                           active
-                            ? 'border-emerald-500 bg-emerald-600 text-white shadow-sm'
-                            : isPaper
-                              ? 'border-[#DDD8CC] bg-[#FAF9F6] text-[#57534E] hover:border-[#BDB6A8] hover:text-[#141413]'
-                              : 'border-white/[0.08] bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-slate-200'
+                            ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] shadow-sm dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
+                            : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                         }`}
                       >
                         {rb.label}
@@ -427,9 +353,9 @@ export default function QuizPlayer({
               {/* Question Stem */}
               <div className="mt-4">
                 <p
-                  className={`text-[15px] font-medium leading-relaxed sm:text-base ${
-                    isPaper ? 'text-[#141413]' : 'text-white'
-                  } ${isHi ? 'font-devanagari leading-relaxed' : ''}`}
+                  className={`text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${
+                    isHi ? 'font-devanagari leading-relaxed' : ''
+                  }`}
                 >
                   <TrapHighlighter
                     text={pickLang(
@@ -482,7 +408,7 @@ export default function QuizPlayer({
                 }
               />
 
-              {/* Confidence Calibration Selector (directly above Next/Save action) */}
+              {/* Confidence Calibration Selector */}
               <ConfidenceSelector
                 confidenceTag={currentTelemetry.confidence_tag}
                 isFiftyFiftyAutoActive={isFiftyFiftyActive}
@@ -504,26 +430,20 @@ export default function QuizPlayer({
                 />
               )}
 
-              {/* Desktop Action Bar (Prev / Practice Check / Save & Next) */}
-              <div
-                className={`mt-6 hidden items-center justify-between gap-3 border-t pt-4 lg:flex ${
-                  isPaper ? 'border-[#E7E5E0]' : 'border-white/[0.08]'
-                }`}
-              >
+              {/* Desktop Action Bar */}
+              <div className="mt-6 hidden items-center justify-between gap-3 border-t border-[#DED5C3] pt-4 dark:border-[#2E2A24] lg:flex">
                 <button
                   type="button"
                   disabled={isFirst || isSubmitting}
                   onClick={() =>
                     telemetry.goToQuestion(telemetry.currentIndex - 1)
                   }
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition disabled:opacity-40 ${
-                    isPaper
-                      ? 'border-[#DDD8CC] bg-[#FAF9F6] text-[#141413] hover:bg-[#EDEAE2]'
-                      : 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
+                  className={`inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-4 py-2.5 text-xs font-semibold text-[#1A1815] transition hover:bg-[#EDE6D6] disabled:opacity-40 dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#F3EFE6] dark:hover:bg-[#302C25] ${
+                    isHi ? 'font-devanagari' : ''
                   }`}
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  Previous
+                  {copy.previous}
                 </button>
 
                 <div className="flex items-center gap-2.5">
@@ -534,14 +454,12 @@ export default function QuizPlayer({
                       onClick={() =>
                         telemetry.markPracticeChecked(currentQuestion.id)
                       }
-                      className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition ${
-                        isPaper
-                          ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
-                          : 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
+                      className={`inline-flex items-center gap-1.5 rounded-xl border border-[#14532D]/35 bg-[#14532D]/10 px-4 py-2.5 text-xs font-semibold text-[#14532D] transition hover:bg-[#14532D]/15 dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876]/25 ${
+                        isHi ? 'font-devanagari' : ''
                       }`}
                     >
                       <Eye className="h-4 w-4" />
-                      Check Answer
+                      {copy.checkAnswer}
                     </button>
                   )}
 
@@ -552,9 +470,11 @@ export default function QuizPlayer({
                       onClick={() =>
                         telemetry.goToQuestion(telemetry.currentIndex + 1)
                       }
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-500"
+                      className={`inline-flex items-center gap-1.5 rounded-xl bg-[#1A1815] px-5 py-2.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
                     >
-                      Save &amp; Next
+                      {copy.saveNext}
                       <ChevronRight className="h-4 w-4" />
                     </button>
                   ) : (
@@ -562,10 +482,12 @@ export default function QuizPlayer({
                       type="button"
                       disabled={isSubmitting}
                       onClick={() => setConfirmOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-500"
+                      className={`inline-flex items-center gap-1.5 rounded-xl bg-[#1A1815] px-5 py-2.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${
+                        isHi ? 'font-devanagari' : ''
+                      }`}
                     >
                       <Send className="h-3.5 w-3.5" />
-                      Submit &amp; View Audit
+                      {copy.submitAudit}
                     </button>
                   )}
                 </div>
@@ -593,25 +515,17 @@ export default function QuizPlayer({
       {/* Mobile-First Thumb-Friendly Fixed Bottom Bar */}
       <nav
         aria-label="Mobile question controls"
-        className={`fixed inset-x-0 bottom-0 z-30 border-t px-3 py-2.5 backdrop-blur-md lg:hidden ${
-          isPaper
-            ? 'border-[#E7E5E0] bg-[#FAF9F6]/95'
-            : 'border-white/[0.08] bg-[#090A0D]/95'
-        }`}
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DED5C3] bg-[#F6F1E7]/95 px-3 py-2.5 backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#141311]/95 lg:hidden"
       >
         <div className="mx-auto flex max-w-xl items-center justify-between gap-2">
           <button
             type="button"
             disabled={isFirst || isSubmitting}
             onClick={() => telemetry.goToQuestion(telemetry.currentIndex - 1)}
-            className={`inline-flex h-11 items-center justify-center gap-1 rounded-xl border px-3.5 text-xs font-semibold transition active:scale-[0.98] disabled:opacity-40 ${
-              isPaper
-                ? 'border-[#DDD8CC] bg-white text-[#141413]'
-                : 'border-slate-700 bg-slate-900 text-slate-200'
-            }`}
+            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-3.5 text-xs font-semibold text-[#1A1815] transition active:scale-[0.98] disabled:opacity-40 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6]"
           >
             <ChevronLeft className="h-4 w-4" />
-            Prev
+            {copy.previous}
           </button>
 
           {mode === 'practice' && !isRevealed && (
@@ -619,14 +533,10 @@ export default function QuizPlayer({
               type="button"
               disabled={isSubmitting}
               onClick={() => telemetry.markPracticeChecked(currentQuestion.id)}
-              className={`inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition active:scale-[0.98] ${
-                isPaper
-                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                  : 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
-              }`}
+              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#14532D]/35 bg-[#14532D]/10 px-3 text-xs font-semibold text-[#14532D] transition active:scale-[0.98] dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]"
             >
               <CheckCircle2 className="h-4 w-4" />
-              Check Answer
+              {copy.checkAnswer}
             </button>
           )}
 
@@ -635,9 +545,9 @@ export default function QuizPlayer({
               type="button"
               disabled={isSubmitting}
               onClick={() => telemetry.goToQuestion(telemetry.currentIndex + 1)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-emerald-600 px-4 text-xs font-semibold text-white transition active:scale-[0.98] hover:bg-emerald-500"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-[#1A1815] px-4 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
             >
-              Save &amp; Next
+              {copy.saveNext}
               <ChevronRight className="h-4 w-4" />
             </button>
           ) : (
@@ -645,10 +555,10 @@ export default function QuizPlayer({
               type="button"
               disabled={isSubmitting}
               onClick={() => setConfirmOpen(true)}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-xs font-semibold text-white transition active:scale-[0.98] hover:bg-emerald-500"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1A1815] px-4 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
             >
               <Send className="h-3.5 w-3.5" />
-              Submit
+              {copy.submitTest}
             </button>
           )}
         </div>
@@ -657,7 +567,7 @@ export default function QuizPlayer({
       {/* Mobile Collapsible Palette Drawer */}
       {mobilePaletteOpen && (
         <div
-          className="fixed inset-0 z-40 flex items-end bg-slate-950/80 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 flex items-end bg-[#1A1815]/70 backdrop-blur-sm lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Question palette drawer"

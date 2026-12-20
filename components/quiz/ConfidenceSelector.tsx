@@ -2,6 +2,8 @@
 
 import React from 'react';
 import { Dices, Scale, ShieldCheck } from 'lucide-react';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import type { ConfidenceTag } from '@/types/diagnostic';
 
 interface ConfidenceSelectorProps {
@@ -24,7 +26,7 @@ const CONFIDENCE_OPTIONS: {
     shortLabel: '100% Sure',
     icon: ShieldCheck,
     activeClass:
-      'border-emerald-500/50 bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/25',
+      'border-[#14532D] bg-[#14532D]/12 text-[#14532D] ring-1 ring-[#14532D]/25 dark:border-[#34A876] dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:ring-[#34A876]/30',
   },
   {
     key: 'FIFTY_FIFTY',
@@ -32,7 +34,7 @@ const CONFIDENCE_OPTIONS: {
     shortLabel: '50-50',
     icon: Scale,
     activeClass:
-      'border-amber-500/50 bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/25',
+      'border-[#B45309] bg-[#B45309]/12 text-[#B45309] ring-1 ring-[#B45309]/25 dark:border-[#D99B43] dark:bg-[#D99B43]/15 dark:text-[#D99B43] dark:ring-[#D99B43]/30',
   },
   {
     key: 'GUESS',
@@ -40,7 +42,7 @@ const CONFIDENCE_OPTIONS: {
     shortLabel: 'Guess',
     icon: Dices,
     activeClass:
-      'border-rose-500/50 bg-rose-500/15 text-rose-300 ring-1 ring-rose-500/25',
+      'border-[#B91C1C] bg-[#B91C1C]/12 text-[#B91C1C] ring-1 ring-[#B91C1C]/25 dark:border-[#E06C65] dark:bg-[#E06C65]/15 dark:text-[#F2ABA6] dark:ring-[#E06C65]/30',
   },
 ];
 
@@ -50,14 +52,22 @@ export default function ConfidenceSelector({
   disabled = false,
   onSelect,
 }: ConfidenceSelectorProps) {
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const copy = uiCopy[lang].pages.quiz;
+
   return (
-    <div className="mt-6 flex flex-col gap-2.5 rounded-xl border border-white/[0.08] bg-[#101217] p-3 ring-1 ring-inset ring-white/[0.04] sm:flex-row sm:items-center sm:justify-between sm:p-3.5">
+    <div className="mt-6 flex flex-col gap-2.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/75 sm:flex-row sm:items-center sm:justify-between sm:p-3.5">
       <div className="flex items-center gap-2">
-        <span className="text-xs font-semibold text-[#F5F5F7]">
-          Confidence Calibration
+        <span
+          className={`text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${
+            isHi ? 'font-devanagari' : ''
+          }`}
+        >
+          {copy.confidenceCalibration}
         </span>
         {isFiftyFiftyAutoActive && confidenceTag === 'FIFTY_FIFTY' && (
-          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] text-amber-400">
+          <span className="rounded bg-[#B45309]/12 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#B45309] dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
             Auto-set
           </span>
         )}
@@ -81,7 +91,7 @@ export default function ConfidenceSelector({
               className={`inline-flex min-w-0 items-center justify-center gap-1 rounded-lg border px-2 py-2 text-xs font-medium transition active:scale-[0.98] disabled:cursor-default disabled:opacity-60 sm:gap-1.5 sm:px-3 ${
                 isActive
                   ? opt.activeClass
-                  : 'border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
+                  : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#1A1815]/35 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
               }`}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />

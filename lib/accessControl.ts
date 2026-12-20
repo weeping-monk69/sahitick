@@ -47,7 +47,7 @@ export const PLAN_CATALOG: Record<PaidPlanTier, PlanCatalogItem> = {
     mrpDisplay: '₹999',
     tagline:
       'Birthday Founding Seat — GS-1 Full Pass: 15-Year PYQs + 20 Signature Mocks + 8-Signal Diagnostics + Mistake Vault.',
-    validity: 'Valid till UPSC Prelims 2026',
+    validity: 'Valid till UPSC Prelims 2027',
     features: [
       '15-Year Verbatim UPSC CSE PYQ Archive Unlocked',
       '20 Calibrated GS-1 Signature Mocks & Around-PYQ Drills',
@@ -69,11 +69,11 @@ export const PLAN_CATALOG: Record<PaidPlanTier, PlanCatalogItem> = {
     mrpDisplay: '₹1,499',
     tagline:
       'Complete Founding Seat — GS-1 + CSAT + Upcoming Pattern Vault.',
-    validity: 'Valid till UPSC Prelims 2026',
+    validity: 'Valid till UPSC Prelims 2027',
     features: [
       'Everything in the ₹399 Birthday Founding Seat (GS-1 Full Pass)',
       'CSAT Paper-II Mocks & Behavioral Diagnostics Unlocked',
-      'Upcoming Pattern Vault & 2026 Pre-Prelims Releases',
+      'Upcoming Pattern Vault & 2027 Pre-Prelims Releases',
       'Reading Comprehension vs Quant vs Reasoning ROI Audit',
       'Safe-Attempt Calibration for 66.67 Qualifying Cutoff',
       'CSAT Time-Sinkhole & Passage Trap Detection',

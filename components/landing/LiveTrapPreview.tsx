@@ -98,14 +98,14 @@ export function LiveTrapPreview() {
   return (
     <section
       aria-label="Live PYQ Signal Demo"
-      className="mx-auto max-w-4xl px-4 py-10 sm:px-6"
+      className="mx-auto max-w-4xl px-4 sm:px-6"
     >
-      <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101216] shadow-2xl shadow-black/40">
+      <div className="overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] text-[#1A1815] shadow-[0_6px_24px_rgba(26,24,21,0.06)] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
         {/* Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-white/[0.02] px-4 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DED5C3] bg-[#EDE6D6]/65 px-4 py-3 dark:border-[#2E2A24] dark:bg-[#26231E]/80 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+            <span className="inline-flex h-2 w-2 rounded-full bg-[#14532D] dark:bg-[#34A876]" />
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532D] dark:text-[#34A876]">
               LIVE PYQ SIGNAL DEMO · UPSC CSE 2022
             </span>
           </div>
@@ -114,7 +114,7 @@ export function LiveTrapPreview() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-slate-300 transition hover:border-white/20 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-full border border-[#D4C9B4] bg-[#FBF8F1] px-2.5 py-1 text-[11px] font-medium text-[#5C564C] transition hover:border-[#1A1815]/40 hover:text-[#1A1815] dark:border-[#3A352D] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
               >
                 <RotateCcw className="h-3 w-3" />
                 {isHi ? 'फिर से प्रयास' : 'Reset'}
@@ -127,7 +127,9 @@ export function LiveTrapPreview() {
         {/* Question Body */}
         <div className="space-y-5 p-4 sm:p-6">
           <div className="space-y-3">
-            <p className={`text-sm font-medium text-slate-200 ${langFont}`}>
+            <p
+              className={`text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+            >
               {pickLang(lang, DEMO_PYQ.stemEn, DEMO_PYQ.stemHi)}
             </p>
 
@@ -138,12 +140,12 @@ export function LiveTrapPreview() {
                   className={`flex items-start gap-3 rounded-xl border px-3.5 py-3 text-sm transition ${
                     revealed
                       ? stmt.isCorrect
-                        ? 'border-emerald-500/25 bg-emerald-500/[0.04] text-slate-100'
-                        : 'border-rose-500/25 bg-rose-500/[0.04] text-slate-100'
-                      : 'border-white/[0.07] bg-[#0B0D11] text-slate-200'
+                        ? 'border-[#14532D]/35 bg-[#14532D]/[0.06] text-[#1A1815] dark:border-[#34A876]/35 dark:bg-[#34A876]/10 dark:text-[#F3EFE6]'
+                        : 'border-[#B91C1C]/35 bg-[#B91C1C]/[0.06] text-[#1A1815] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/10 dark:text-[#F3EFE6]'
+                      : 'border-[#DED5C3] bg-[#F6F1E7]/75 text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311]/70 dark:text-[#E5DFD3]'
                   }`}
                 >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-white/[0.04] font-mono text-[11px] font-semibold text-slate-300">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#DED5C3] bg-[#FBF8F1] font-mono text-[11px] font-semibold text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
                     {stmt.id}
                   </span>
                   <p className={`flex-1 ${langFont}`}>
@@ -157,8 +159,8 @@ export function LiveTrapPreview() {
                     <span
                       className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
                         stmt.isCorrect
-                          ? 'bg-emerald-500/15 text-emerald-300'
-                          : 'bg-rose-500/15 text-rose-300'
+                          ? 'bg-[#14532D]/15 text-[#14532D] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]'
+                          : 'bg-[#B91C1C]/15 text-[#B91C1C] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]'
                       }`}
                     >
                       {stmt.isCorrect ? 'TRUE' : 'FALSE'}
@@ -168,7 +170,9 @@ export function LiveTrapPreview() {
               ))}
             </div>
 
-            <p className={`text-sm font-medium text-slate-300 ${langFont}`}>
+            <p
+              className={`text-sm font-medium text-[#5C564C] dark:text-[#C5BEB2] ${langFont}`}
+            >
               {pickLang(lang, DEMO_PYQ.promptEn, DEMO_PYQ.promptHi)}
             </p>
           </div>
@@ -181,27 +185,32 @@ export function LiveTrapPreview() {
               const isOptionCorrect = opt.key === DEMO_PYQ.correctOption;
 
               let rowClasses =
-                'border-white/[0.08] bg-[#0B0D11] hover:border-white/[0.18]';
+                'border-[#DED5C3] bg-[#F6F1E7]/70 hover:border-[#1A1815]/35 dark:border-[#2E2A24] dark:bg-[#141311]/70 dark:hover:border-[#F3EFE6]/30';
               let bubbleClasses =
-                'border-white/[0.16] bg-white/[0.03] text-slate-300';
+                'border-[#D4C9B4] bg-[#FBF8F1] text-[#5C564C] dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#A39B8E]';
 
               if (revealed) {
                 if (isOptionCorrect) {
-                  rowClasses = 'border-emerald-500/45 bg-emerald-500/[0.09]';
+                  rowClasses =
+                    'border-[#14532D] bg-[#14532D]/10 dark:border-[#34A876] dark:bg-[#34A876]/12';
                   bubbleClasses =
-                    'border-emerald-500 bg-emerald-600 text-white ring-2 ring-emerald-500/30';
+                    'border-[#14532D] bg-[#14532D] text-[#FBF8F1] ring-2 ring-[#14532D]/25 dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311] dark:ring-[#34A876]/30';
                 } else if (isSelected && !isOptionCorrect) {
-                  rowClasses = 'border-rose-500/45 bg-rose-500/[0.09]';
+                  rowClasses =
+                    'border-[#B91C1C] bg-[#B91C1C]/10 dark:border-[#E06C65] dark:bg-[#E06C65]/12';
                   bubbleClasses =
-                    'border-rose-500 bg-rose-600 text-white ring-2 ring-rose-500/30';
+                    'border-[#B91C1C] bg-[#B91C1C] text-[#FBF8F1] ring-2 ring-[#B91C1C]/25 dark:border-[#E06C65] dark:bg-[#E06C65] dark:text-[#141311] dark:ring-[#E06C65]/30';
                 }
               } else if (isSelected) {
-                rowClasses = 'border-emerald-500/50 bg-emerald-500/[0.08]';
+                rowClasses =
+                  'border-[#14532D] bg-[#14532D]/[0.08] ring-1 ring-[#14532D]/25 dark:border-[#34A876] dark:bg-[#34A876]/12 dark:ring-[#34A876]/30';
                 bubbleClasses =
-                  'border-emerald-500 bg-emerald-600 text-white ring-2 ring-emerald-500/30';
+                  'border-[#14532D] bg-[#14532D] text-[#FBF8F1] ring-2 ring-[#14532D]/25 dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311] dark:ring-[#34A876]/30';
               } else if (isEliminated) {
-                rowClasses = 'border-white/[0.05] bg-white/[0.01]';
-                bubbleClasses = 'border-white/[0.08] text-slate-500';
+                rowClasses =
+                  'border-[#DED5C3]/60 bg-[#EDE6D6]/35 dark:border-[#2E2A24]/60 dark:bg-[#141311]/35';
+                bubbleClasses =
+                  'border-[#DED5C3] text-[#A39B8E] dark:border-[#2E2A24] dark:text-[#5C564C]';
               }
 
               return (
@@ -225,9 +234,9 @@ export function LiveTrapPreview() {
                       {opt.key}
                     </span>
                     <span
-                      className={`text-sm font-medium text-slate-100 transition ${langFont} ${
+                      className={`text-sm font-medium text-[#1A1815] transition dark:text-[#F3EFE6] ${langFont} ${
                         isEliminated && !revealed
-                          ? 'line-through opacity-35'
+                          ? 'line-through opacity-40'
                           : ''
                       }`}
                     >
@@ -255,8 +264,8 @@ export function LiveTrapPreview() {
                       }
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs transition ${
                         isEliminated
-                          ? 'border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
-                          : 'border-white/[0.08] bg-white/[0.02] text-slate-500 hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-300'
+                          ? 'border-[#B45309]/35 bg-[#B45309]/10 text-[#B45309] hover:bg-[#B45309]/20 dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]'
+                          : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#B91C1C]/40 hover:bg-[#B91C1C]/10 hover:text-[#B91C1C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:border-[#E06C65]/40 dark:hover:bg-[#E06C65]/15 dark:hover:text-[#E06C65]'
                       }`}
                     >
                       {isEliminated ? (
@@ -274,40 +283,42 @@ export function LiveTrapPreview() {
           {/* Primary Action */}
           {!revealed && (
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <p className={`text-xs text-slate-400 ${langFont}`}>
+              <p
+                className={`text-xs text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
+              >
                 {isHi
-                  ? 'टिप: किसी विकल्प को काटने के लिए दाईं ओर X दबाएँ — ठीक SahiTick टेस्ट प्लेयर की तरह।'
+                  ? 'टिप: किसी option को काटने के लिए दाईं ओर X दबाएँ — ठीक SahiTick exam player की तरह।'
                   : 'Tip: Click X on any option to strike it out — just like the SahiTick exam player.'}
               </p>
               <button
                 type="button"
                 onClick={() => setRevealed(true)}
-                className={`inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-500 ${
+                className={`inline-flex items-center gap-2 rounded-xl bg-[#1A1815] px-4 py-2.5 text-sm font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${
                   isHi ? 'font-devanagari' : ''
                 }`}
               >
                 <Sparkles className="h-4 w-4" />
-                {isHi ? '8-सिग्नल विश्लेषण देखें' : 'Reveal 8-Signal Diagnosis'}
+                {isHi ? '8-Signal विश्लेषण देखें' : 'Reveal 8-Signal Diagnosis'}
               </button>
             </div>
           )}
 
           {/* Revealed 8-Signal Diagnosis Panel */}
           {revealed && (
-            <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#0B0D11] p-4 sm:p-5">
+            <div className="space-y-4 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-4 dark:border-[#2E2A24] dark:bg-[#141311]/90 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   {selected === null ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-500/30 bg-slate-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4C9B4] bg-[#EDE6D6] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#5C564C] dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#A39B8E]">
                       SKIPPED · {scoreDelta}
                     </span>
                   ) : isCorrect ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/30 bg-[#14532D]/12 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       CORRECT · {scoreDelta}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-rose-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B91C1C]/30 bg-[#B91C1C]/12 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#B91C1C] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
                       <XCircle className="h-3.5 w-3.5" />
                       TRAP HIT · {scoreDelta}
                     </span>
@@ -320,9 +331,9 @@ export function LiveTrapPreview() {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3 text-xs text-slate-300">
-                <span className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-rose-300">
-                  {isHi ? 'पकड़े गए ट्रैप शब्द' : 'Highlighted Examiner Trap'}
+              <div className="rounded-lg border border-[#DED5C3] bg-[#FBF8F1] p-3 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3]">
+                <span className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#B91C1C] dark:text-[#E06C65]">
+                  {isHi ? 'पकड़े गए Trap शब्द' : 'Highlighted Examiner Trap'}
                 </span>
                 <p className={langFont}>
                   <TrapHighlighter
@@ -337,7 +348,9 @@ export function LiveTrapPreview() {
                 </p>
               </div>
 
-              <p className={`text-sm text-slate-300 ${langFont}`}>
+              <p
+                className={`text-sm text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
+              >
                 {pickLang(
                   lang,
                   DEMO_PYQ.explanationEn,
@@ -345,23 +358,23 @@ export function LiveTrapPreview() {
                 )}
               </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DED5C3] pt-3 dark:border-[#2E2A24]">
                 <p
-                  className={`text-xs font-medium text-slate-400 ${
+                  className={`text-xs font-medium text-[#5C564C] dark:text-[#A39B8E] ${
                     isHi ? 'font-devanagari' : ''
                   }`}
                 >
-                  <span className="text-emerald-400">★</span>{' '}
+                  <span className="text-[#14532D] dark:text-[#34A876]">★</span>{' '}
                   {GOLDEN_RULE[lang]}
                 </p>
                 <a
                   href="#test-hub"
-                  className={`inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 transition hover:text-emerald-300 ${
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[#14532D] transition hover:underline dark:text-[#34A876] ${
                     isHi ? 'font-devanagari' : ''
                   }`}
                 >
                   {isHi
-                    ? 'फ्री डायग्नोस्टिक टेस्ट शुरू करें →'
+                    ? 'फ्री Diagnostic टेस्ट शुरू करें →'
                     : 'Try Full Free Diagnostic Test →'}
                 </a>
               </div>

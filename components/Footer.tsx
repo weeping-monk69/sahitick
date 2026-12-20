@@ -1,22 +1,31 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import SahiTickLogo from '@/components/brand/SahiTickLogo';
-
-const PRODUCT_LINKS = [
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/weekly-reports', label: 'Weekly Pulse' },
-  { href: '/contact', label: 'Contact' },
-] as const;
-
-const LEGAL_LINKS = [
-  { href: '/terms', label: 'Terms' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/refund', label: 'Refunds' },
-] as const;
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 
 export default function Footer() {
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const copy = uiCopy[lang].footer;
+  const langFont = isHi ? 'font-devanagari' : '';
+
+  const productLinks = [
+    { href: '/pricing', label: copy.pricing },
+    { href: '/weekly-reports', label: copy.weeklyPulse },
+    { href: '/contact', label: copy.contact },
+  ];
+
+  const legalLinks = [
+    { href: '/terms', label: copy.terms },
+    { href: '/privacy', label: copy.privacy },
+    { href: '/refund', label: copy.refunds },
+  ];
+
   return (
-    <footer className="border-t border-white/[0.07] bg-[#090A0D]">
+    <footer className="border-t border-[#DED5C3] bg-[#EDE6D6]/50 dark:border-[#2E2A24] dark:bg-[#141311]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           {/* Brand & Tagline */}
@@ -24,14 +33,15 @@ export default function Footer() {
             <Link href="/" className="inline-flex items-center">
               <SahiTickLogo />
             </Link>
-            <p className="text-xs leading-relaxed text-[#9CA3AF]">
-              Precision negative-marking diagnostics for serious UPSC Prelims
-              aspirants.
+            <p
+              className={`text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
+            >
+              {copy.tagline}
             </p>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6B7280]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5C564C] dark:text-[#A39B8E]">
               <a
                 href="mailto:teamsahitick@gmail.com"
-                className="font-mono text-[11px] text-[#9CA3AF] transition hover:text-emerald-400"
+                className="font-mono text-[11px] font-medium text-[#1A1815] transition hover:text-[#14532D] dark:text-[#E5DFD3] dark:hover:text-[#34A876]"
               >
                 teamsahitick@gmail.com
               </a>
@@ -43,15 +53,21 @@ export default function Footer() {
           {/* Horizontal Link Groups */}
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-12">
             <div>
-              <div className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#6B7280]">
-                Platform
+              <div
+                className={`font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E] ${
+                  isHi ? 'font-devanagari normal-case tracking-normal' : ''
+                }`}
+              >
+                {copy.platform}
               </div>
-              <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#9CA3AF]">
-                {PRODUCT_LINKS.map((item) => (
+              <ul
+                className={`mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
+              >
+                {productLinks.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="transition hover:text-[#F5F5F7]"
+                      className="transition hover:text-[#1A1815] dark:hover:text-[#F3EFE6]"
                     >
                       {item.label}
                     </Link>
@@ -61,15 +77,21 @@ export default function Footer() {
             </div>
 
             <div>
-              <div className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#6B7280]">
-                Legal &amp; Trust
+              <div
+                className={`font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E] ${
+                  isHi ? 'font-devanagari normal-case tracking-normal' : ''
+                }`}
+              >
+                {copy.legalTrust}
               </div>
-              <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#9CA3AF]">
-                {LEGAL_LINKS.map((item) => (
+              <ul
+                className={`mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
+              >
+                {legalLinks.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="transition hover:text-[#F5F5F7]"
+                      className="transition hover:text-[#1A1815] dark:hover:text-[#F3EFE6]"
                     >
                       {item.label}
                     </Link>
@@ -81,12 +103,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Hairline */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/[0.06] pt-6 text-[11px] text-[#6B7280] sm:flex-row sm:items-center">
-          <span>© 2026 SahiTick. All rights reserved.</span>
-          <span>
-            Independent UPSC CSE Prelims preparation platform — not affiliated
-            with UPSC.
-          </span>
+        <div
+          className={`mt-10 flex flex-col items-start justify-between gap-2 border-t border-[#DED5C3] pt-6 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:text-[#A39B8E] sm:flex-row sm:items-center ${langFont}`}
+        >
+          <span>{copy.copyright}</span>
+          <span>{copy.disclaimer}</span>
         </div>
       </div>
     </footer>

@@ -14,14 +14,13 @@ function escapeRegExp(str: string): string {
 }
 
 /**
- * Renders text and, when `active` is true (Practice mode post-check),
- * highlights every examiner `trap_keywords` match inline in red.
+ * Renders text and, when `active` is true, highlights every examiner
+ * `trap_keywords` match inline in terracotta/vermilion.
  */
 export default function TrapHighlighter({
   text,
   trapKeywords,
   active,
-  lightSurface = false,
 }: TrapHighlighterProps) {
   if (!active || !trapKeywords || trapKeywords.length === 0) {
     return <>{text}</>;
@@ -52,11 +51,7 @@ export default function TrapHighlighter({
           <mark
             key={index}
             title="Examiner Trap Keyword"
-            className={
-              lightSurface
-                ? 'rounded bg-rose-100 px-1 py-0.5 font-medium text-rose-800 ring-1 ring-inset ring-rose-300/80 underline decoration-rose-500/70 decoration-wavy underline-offset-2'
-                : 'rounded bg-rose-500/25 px-1 py-0.5 font-medium text-rose-200 ring-1 ring-inset ring-rose-500/50 underline decoration-rose-400/80 decoration-wavy underline-offset-2'
-            }
+            className="rounded bg-[#B91C1C]/12 px-1 py-0.5 font-medium text-[#991B1B] ring-1 ring-inset ring-[#B91C1C]/30 underline decoration-[#B91C1C]/70 decoration-wavy underline-offset-2 dark:bg-[#E06C65]/22 dark:text-[#F6C3BF] dark:ring-[#E06C65]/45 dark:decoration-[#E06C65]/80"
           >
             {part}
           </mark>

@@ -3,7 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { LogIn, ShieldCheck, Sparkles } from 'lucide-react';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
 import { getPlanDisplayLabel, isProProfile } from '@/lib/accessControl';
+import { uiCopy } from '@/lib/i18n/uiCopy';
 import {
   getActiveProfile,
   getSupabaseBrowserClient,
@@ -11,7 +13,17 @@ import {
 } from '@/lib/supabaseClient';
 import type { Profile } from '@/types/diagnostic';
 
-export default function AuthHeaderActions() {
+export interface AuthHeaderActionsProps {
+  hidePricingLink?: boolean;
+}
+
+export default function AuthHeaderActions({
+  hidePricingLink = false,
+}: AuthHeaderActionsProps) {
+  const { lang } = useLanguage();
+  const copy = uiCopy[lang].nav;
+  const isHi = lang === 'hi';
+
   const [profile, setProfile] = useState<Profile | null>(null);
   const [source, setSource] = useState<'supabase' | 'local'>('local');
 
@@ -48,30 +60,34 @@ export default function AuthHeaderActions() {
       {isPro ? (
         <Link
           href="/pricing"
-          className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-emerald-200 transition hover:bg-emerald-500/25 sm:gap-1.5 sm:px-3 sm:py-2"
+          className="inline-flex items-center gap-1 rounded-lg border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#14532D] transition hover:bg-[#14532D]/15 dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#34A876] dark:hover:bg-[#34A876]/25 sm:gap-1.5 sm:px-3 sm:py-2"
         >
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+          <ShieldCheck className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
           <span className="sm:hidden">Pro</span>
           <span className="hidden sm:inline">
             {getPlanDisplayLabel(authenticatedProfile?.plan_tier)}
           </span>
         </Link>
-      ) : (
+      ) : !hidePricingLink ? (
         <Link
           href="/pricing"
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-emerald-500/50 hover:text-white sm:gap-1.5 sm:px-3 sm:py-2"
+          className={`inline-flex items-center gap-1 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1.5 text-xs font-medium text-[#5C564C] shadow-[0_1px_2px_rgba(26,24,21,0.04)] transition hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:border-[#34A876]/40 dark:hover:text-[#F3EFE6] sm:gap-1.5 sm:px-3 sm:py-2 ${
+            isHi ? 'font-devanagari' : ''
+          }`}
         >
-          <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-          <span>Pricing</span>
+          <Sparkles className="h-3.5 w-3.5 text-[#B45309] dark:text-[#D99B43]" />
+          <span>{copy.pricing}</span>
         </Link>
-      )}
+      ) : null}
 
       <Link
         href="/login"
-        className="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500/50 hover:text-white sm:gap-1.5 sm:px-3 sm:py-2"
+        className={`inline-flex items-center gap-1 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1.5 text-xs font-medium text-[#1A1815] shadow-[0_1px_2px_rgba(26,24,21,0.04)] transition hover:border-[#1A1815]/40 hover:bg-[#EDE6D6] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6] dark:hover:border-[#F3EFE6]/30 dark:hover:bg-[#26231E] sm:gap-1.5 sm:px-3 sm:py-2 ${
+          isHi ? 'font-devanagari' : ''
+        }`}
       >
-        <LogIn className="h-3.5 w-3.5 text-indigo-400" />
-        <span>{isSignedInSupabase ? 'Account' : 'Sign In'}</span>
+        <LogIn className="h-3.5 w-3.5 text-[#5C564C] dark:text-[#A39B8E]" />
+        <span>{isSignedInSupabase ? copy.account : copy.signIn}</span>
       </Link>
     </div>
   );

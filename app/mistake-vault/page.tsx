@@ -29,14 +29,9 @@ import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import { LanguageToggle } from '@/components/i18n/LanguageToggle';
 import TrapHighlighter from '@/components/quiz/TrapHighlighter';
 import { SignalPill } from '@/components/signals/SignalPill';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { QUIZ_IDS, SEED_QUESTIONS, SEED_QUIZZES } from '@/data/seed_data';
 import { canAccessMistakeVault } from '@/lib/accessControl';
-import {
-  ALL_SIGNAL_CODES,
-  SIGNAL_DEFINITIONS,
-  getQuestionSignals,
-  type SignalCode,
-} from '@/lib/signals';
 import {
   buildDemoDiagnosticAttempt,
   DEMO_ATTEMPT_ID,
@@ -52,6 +47,13 @@ import {
   SELECTION_VERDICT_META,
   type AnalyzedQuestionResult,
 } from '@/lib/diagnosticEngine';
+import { uiCopy } from '@/lib/i18n/uiCopy';
+import {
+  ALL_SIGNAL_CODES,
+  SIGNAL_DEFINITIONS,
+  getQuestionSignals,
+  type SignalCode,
+} from '@/lib/signals';
 import {
   getActiveProfile,
   getQuizzesWithMeta,
@@ -82,7 +84,11 @@ interface MistakeVaultEntry {
 export default function MistakeVaultPage() {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
+  const copy = uiCopy[lang].pages.mistakeVault;
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
+  const displayHeadingFont = isHi
+    ? 'font-devanagari font-bold tracking-[-0.015em]'
+    : 'font-serif font-medium tracking-[-0.02em]';
 
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [telemetryByAttemptId, setTelemetryByAttemptId] = useState<
@@ -160,7 +166,6 @@ export default function MistakeVaultPage() {
     return map;
   }, [allQuizzes]);
 
-  // Build deduplicated Mistake Vault entries from real attempts (or sample preview)
   const vaultEntries = useMemo<MistakeVaultEntry[]>(() => {
     let sourceAttempts = attempts;
     let sourceTelemetry = telemetryByAttemptId;
@@ -171,7 +176,6 @@ export default function MistakeVaultPage() {
       sourceTelemetry = { [demo.attempt.id]: demo.telemetryRows };
     }
 
-    // Sort newest first so latest telemetry wins when deduplicating by question_id
     const sortedAttempts = [...sourceAttempts].sort((a, b) =>
       (b.submitted_at ?? b.started_at).localeCompare(
         a.submitted_at ?? a.started_at
@@ -309,7 +313,12 @@ export default function MistakeVaultPage() {
   const groupedEntries = useMemo(() => {
     const groups = new Map<
       string,
-      { key: string; title: string; subtitle?: string; items: MistakeVaultEntry[] }
+      {
+        key: string;
+        title: string;
+        subtitle?: string;
+        items: MistakeVaultEntry[];
+      }
     >();
 
     for (const entry of filteredEntries) {
@@ -385,9 +394,9 @@ export default function MistakeVaultPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#090A0D] text-[#D1D5DB]">
-        <Loader2 className="h-6 w-6 animate-spin text-emerald-400" />
-        <p className="text-xs text-[#9CA3AF]">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#F6F1E7] text-[#1A1815] dark:bg-[#141311] dark:text-[#F3EFE6]">
+        <Loader2 className="h-6 w-6 animate-spin text-[#14532D] dark:text-[#34A876]" />
+        <p className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
           Hydrating your personal Mistake Vault…
         </p>
       </div>
@@ -395,44 +404,53 @@ export default function MistakeVaultPage() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#090A0D] text-[#F5F5F7]">
-      {/* Sticky Top Header (De-crowded for <375px screens) */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#090A0D]/75 backdrop-blur-xl">
+    <div className="min-h-screen overflow-x-hidden bg-[#F6F1E7] text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6]">
+      {/* Sticky Top Header */}
+      <header className="sticky top-0 z-40 border-b border-[#DED5C3] bg-[#F6F1E7]/85 backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#141311]/85">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <Link
               href="/"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#101217] text-[#9CA3AF] transition hover:border-emerald-500/35 hover:text-[#F5F5F7]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] transition hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
               aria-label="Back to Home"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div className="min-w-0">
-              <div className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-400 sm:flex">
+              <div className="hidden items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876] sm:flex">
                 <BookMarked className="h-3 w-3" />
-                Personal Error Notebook
+                {copy.eyebrow}
               </div>
-              <h1 className="truncate text-sm font-semibold tracking-[-0.015em] text-[#F5F5F7] sm:text-base">
-                Mistake Vault
+              <h1
+                className={`truncate text-sm font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${
+                  isHi ? 'font-devanagari' : ''
+                }`}
+              >
+                {copy.title}
               </h1>
             </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LanguageToggle compact />
+            <ThemeToggle compact />
             <Link
               href={`/report/${attempts[0]?.id ?? DEMO_ATTEMPT_ID}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#101217] px-2.5 py-1.5 text-xs font-medium text-[#D1D5DB] transition hover:border-emerald-500/35 hover:text-[#F5F5F7] sm:px-3"
+              className={`inline-flex items-center gap-1.5 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1.5 text-xs font-medium text-[#1A1815] transition hover:border-[#14532D]/40 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3] sm:px-3 ${
+                isHi ? 'font-devanagari' : ''
+              }`}
             >
-              <Activity className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">Latest Report</span>
-              <span className="sm:hidden">Report</span>
+              <Activity className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
+              <span className="hidden sm:inline">{copy.latestReport}</span>
+              <span className="sm:hidden">{copy.report}</span>
             </Link>
             <Link
               href="/#test-hub"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] sm:px-3"
+              className={`inline-flex items-center gap-1.5 rounded-lg bg-[#1A1815] px-2.5 py-1.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] sm:px-3 ${
+                isHi ? 'font-devanagari' : ''
+              }`}
             >
-              Test Hub
+              {copy.testHub}
             </Link>
           </div>
         </div>
@@ -440,26 +458,28 @@ export default function MistakeVaultPage() {
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         {!canAccessMistakeVault(authenticatedProfile) ? (
-          <section className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101217] p-6 ring-1 ring-inset ring-white/[0.04] shadow-[0_24px_64px_rgba(0,0,0,0.5)] sm:p-10">
+          <section className="relative overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-6 shadow-[0_6px_24px_rgba(26,24,21,0.06)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-10">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#14532D] dark:bg-[#34A876]"
             />
             <div className="mx-auto max-w-2xl text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B45309]/30 bg-[#B45309]/10 text-[#B45309] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
                 <Lock className="h-5 w-5" />
               </div>
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
-                SAHITICK PRO FEATURE
+              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/30 bg-[#14532D]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                {copy.proFeature}
               </div>
-              <h2 className="mt-4 text-2xl font-semibold tracking-[-0.03em] leading-[1.1] text-[#F5F5F7] sm:text-3xl">
-                Unlock Your Auto-Populated Mistake Vault
+              <h2
+                className={`mt-4 text-2xl leading-[1.12] text-[#1A1815] dark:text-[#F3EFE6] sm:text-3xl ${displayHeadingFont}`}
+              >
+                {copy.unlockTitle}
               </h2>
-              <p className="mt-3 text-xs leading-relaxed text-[#9CA3AF] sm:text-sm">
+              <p className="mt-3 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] sm:text-sm">
                 {vaultEntries.length > 0 ? (
                   <>
                     We have already captured{' '}
-                    <strong className="font-mono text-amber-400 tabular-nums">
+                    <strong className="font-mono text-[#B45309] tabular-nums dark:text-[#D99B43]">
                       {vaultEntries.length} wrong question
                       {vaultEntries.length === 1 ? '' : 's'}
                     </strong>{' '}
@@ -480,23 +500,27 @@ export default function MistakeVaultPage() {
                 <button
                   type="button"
                   onClick={() => setUpgradeModalOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98] sm:text-sm"
+                  className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#1A1815] px-6 py-3 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] sm:text-sm ${
+                    isHi ? 'font-devanagari' : ''
+                  }`}
                 >
-                  <Sparkles className="h-4 w-4" />
-                  Unlock Mistake Vault (₹399 / ₹599)
+                  <Sparkles className="h-4 w-4 text-[#D99B43]" />
+                  {copy.unlockCta}
                 </button>
                 <Link
                   href={`/report/${attempts[0]?.id ?? DEMO_ATTEMPT_ID}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.09] bg-[#14171F] px-5 py-3 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35 sm:text-sm"
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#EDE6D6] px-5 py-3 text-xs font-semibold text-[#1A1815] transition hover:bg-[#E4DAC5] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#F3EFE6] sm:text-sm ${
+                    isHi ? 'font-devanagari' : ''
+                  }`}
                 >
-                  <Activity className="h-4 w-4 text-emerald-400" />
-                  View Free Post-Mortem Report
+                  <Activity className="h-4 w-4 text-[#14532D] dark:text-[#34A876]" />
+                  {copy.viewFreeReport}
                 </Link>
               </div>
             </div>
 
             {/* Locked Preview Skeleton Cards */}
-            <div className="mt-9 grid grid-cols-1 gap-3 opacity-75 sm:grid-cols-3">
+            <div className="mt-9 grid grid-cols-1 gap-3 opacity-85 sm:grid-cols-3">
               {[
                 {
                   label: 'Second-Guessing Trap',
@@ -513,13 +537,13 @@ export default function MistakeVaultPage() {
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="rounded-xl border border-white/[0.07] bg-[#090A0D]/80 p-4"
+                  className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-4 dark:border-[#2E2A24] dark:bg-[#141311]/75"
                 >
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#F5F5F7]">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                     <span>{card.label}</span>
-                    <Lock className="h-3.5 w-3.5 text-amber-400" />
+                    <Lock className="h-3.5 w-3.5 text-[#B45309] dark:text-[#D99B43]" />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-[#9CA3AF]">
+                  <p className="mt-1.5 text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
                     {card.detail}
                   </p>
                 </div>
@@ -527,615 +551,640 @@ export default function MistakeVaultPage() {
             </div>
           </section>
         ) : (
-        <>
-        {/* Top Overview & Revision Progress Banner */}
-        <section className="rounded-2xl border border-white/[0.08] bg-[#101217] p-5 ring-1 ring-inset ring-white/[0.04] sm:p-6">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-emerald-400">
-                <Layers className="h-3.5 w-3.5" />
-                Auto-Populated from {attempts.length > 0 ? `${attempts.length} Saved Attempt${attempts.length === 1 ? '' : 's'}` : useSamplePreview ? 'Sample Preview Attempt' : 'All Past Attempts'}
-              </div>
-              <h2 className="mt-3 text-xl font-semibold tracking-[-0.025em] text-[#F5F5F7] sm:text-2xl">
-                Eliminate Repeat Mistakes Before Prelims Day
-              </h2>
-              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#9CA3AF]">
-                Every wrong question across your mocks and drills lands here
-                automatically with its 8-Signal mistake trigger, trap keywords,
-                and concept cluster. Mark items revised as you close each leak.
-              </p>
-            </div>
-
-            {/* Revision Progress Widget */}
-            <div className="w-full max-w-xs rounded-xl border border-white/[0.08] bg-[#090A0D]/80 p-4">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-[#D1D5DB]">
-                  Revision Progress
-                </span>
-                <span className="font-mono font-semibold text-emerald-400 tabular-nums">
-                  {revisedCount} / {vaultEntries.length} ({revisionPct}%)
-                </span>
-              </div>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#14171F] ring-1 ring-white/[0.06]">
-                <div
-                  className="h-full rounded-full bg-emerald-500 transition-all"
-                  style={{ width: `${revisionPct}%` }}
-                />
-              </div>
-              <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-[#6B7280] tabular-nums">
-                <span>{vaultEntries.length - revisedCount} Pending</span>
-                <span>{revisedCount} Revised</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Empty State (no wrong questions logged yet) */}
-        {vaultEntries.length === 0 ? (
-          <section className="rounded-2xl border border-white/[0.08] bg-[#101217] p-8 text-center ring-1 ring-inset ring-white/[0.04]">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
-              <BookMarked className="h-6 w-6" />
-            </div>
-            <h3 className="mt-4 text-lg font-semibold text-[#F5F5F7]">
-              Your Mistake Vault Is Clean
-            </h3>
-            <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#9CA3AF]">
-              Complete any diagnostic mock or PYQ drill and every wrong answer
-              will auto-populate here grouped by Subject, Concept Cluster, and
-              Mistake Category.
-            </p>
-            <div className="mt-6 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-              <Link
-                href={`/quiz/${QUIZ_IDS.FREE_DIAGNOSTIC_MOCK}?mode=exam`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition hover:bg-emerald-500 active:scale-[0.98]"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                Take Free Diagnostic Mock
-              </Link>
-              <button
-                type="button"
-                onClick={() => setUseSamplePreview(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.09] bg-[#14171F] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition hover:border-emerald-500/35"
-              >
-                Preview Sample Mistake Vault
-              </button>
-            </div>
-          </section>
-        ) : (
           <>
-            {/* Grouping, Search & Filter Controls */}
-            <section className="space-y-3.5 rounded-2xl border border-white/[0.08] bg-[#101217] p-4 ring-1 ring-inset ring-white/[0.04] sm:p-5">
-              {/* Row 1: Group By Switcher + Search */}
-              <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                    Group By:
-                  </span>
-                  {(
-                    [
-                      { key: 'subject', label: 'Subject' },
-                      { key: 'concept_cluster', label: 'Concept Cluster' },
-                      { key: 'mistake_category', label: 'Mistake Category' },
-                    ] as const
-                  ).map((opt) => (
-                    <button
-                      key={opt.key}
-                      type="button"
-                      onClick={() => setGroupBy(opt.key)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                        groupBy === opt.key
-                          ? 'bg-emerald-600 text-white'
-                          : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-emerald-500/35 hover:text-[#F5F5F7]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
+            {/* Top Overview & Revision Progress Banner */}
+            <section className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-6">
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#14532D]/25 bg-[#14532D]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#14532D] dark:border-[#34A876]/30 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                    <Layers className="h-3.5 w-3.5" />
+                    Auto-Populated from{' '}
+                    {attempts.length > 0
+                      ? `${attempts.length} Saved Attempt${attempts.length === 1 ? '' : 's'}`
+                      : useSamplePreview
+                        ? 'Sample Preview Attempt'
+                        : 'All Past Attempts'}
+                  </div>
+                  <h2
+                    className={`mt-3 text-xl text-[#1A1815] dark:text-[#F3EFE6] sm:text-2xl ${displayHeadingFont}`}
+                  >
+                    {copy.heroTitle}
+                  </h2>
+                  <p
+                    className={`mt-1.5 max-w-2xl text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
+                  >
+                    {copy.heroSubtitle}
+                  </p>
                 </div>
 
-                <div className="relative w-full md:w-72">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7280]" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search topic, cluster, trap word…"
-                    className="w-full rounded-xl border border-white/[0.08] bg-[#090A0D] py-2 pl-9 pr-3 text-xs text-[#F5F5F7] placeholder:text-[#6B7280] focus:border-emerald-500/50 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              {/* Row 2: Revision Status & Subject Filter Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-3">
-                <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                  <Filter className="h-3 w-3" />
-                  Status:
-                </span>
-                {(
-                  [
-                    { key: 'ALL', label: `All (${vaultEntries.length})` },
-                    {
-                      key: 'UNREVISED',
-                      label: `Unrevised (${vaultEntries.length - revisedCount})`,
-                    },
-                    { key: 'REVISED', label: `Revised (${revisedCount})` },
-                  ] as const
-                ).map((st) => (
-                  <button
-                    key={st.key}
-                    type="button"
-                    onClick={() => setRevisionFilter(st.key)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                      revisionFilter === st.key
-                        ? 'bg-emerald-600 text-white'
-                        : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
-                    }`}
-                  >
-                    {st.label}
-                  </button>
-                ))}
-
-                <span className="mx-2 hidden h-4 w-px bg-white/[0.08] sm:inline-block" />
-
-                <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                  Subject:
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSubjectFilter('ALL')}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                    subjectFilter === 'ALL'
-                      ? 'bg-[#1C202B] text-[#F5F5F7] ring-1 ring-emerald-500/40'
-                      : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
-                  }`}
-                >
-                  All
-                </button>
-                {availableSubjects.map(([subj, count]) => (
-                  <button
-                    key={subj}
-                    type="button"
-                    onClick={() => setSubjectFilter(subj)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                      subjectFilter === subj
-                        ? 'bg-[#1C202B] text-[#F5F5F7] ring-1 ring-emerald-500/40'
-                        : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
-                    }`}
-                  >
-                    {subj} ({count})
-                  </button>
-                ))}
-              </div>
-
-              {/* Row 3: Mistake Category Filter Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-3">
-                <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                  <Tag className="h-3 w-3" />
-                  Mistake:
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMistakeFilter('ALL')}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                    mistakeFilter === 'ALL'
-                      ? 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-500/40'
-                      : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
-                  }`}
-                >
-                  All Patterns
-                </button>
-                {availableMistakes.map(({ category, count }) => (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setMistakeFilter(category)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                      mistakeFilter === category
-                        ? 'bg-rose-500/20 text-rose-200 ring-1 ring-rose-500/40'
-                        : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
-                    }`}
-                  >
-                    {MISTAKE_CATEGORY_META[category].shortLabel} ({count})
-                  </button>
-                ))}
-              </div>
-
-              {/* Row 4: 8-Signal Filter Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-3">
-                <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B7280]">
-                  <Sparkles className="h-3 w-3" />
-                  Signal:
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSignalFilter('ALL')}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                    signalFilter === 'ALL'
-                      ? 'bg-emerald-600 text-white'
-                      : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
-                  }`}
-                >
-                  All Signals
-                </button>
-                {ALL_SIGNAL_CODES.map((code) => {
-                  const def = SIGNAL_DEFINITIONS[code];
-                  return (
-                    <button
-                      key={code}
-                      type="button"
-                      onClick={() => setSignalFilter(code)}
-                      className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                {/* Revision Progress Widget */}
+                <div className="w-full max-w-xs rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-4 dark:border-[#2E2A24] dark:bg-[#141311]/75">
+                  <div className="flex items-center justify-between text-xs">
+                    <span
+                      className={`font-medium text-[#1A1815] dark:text-[#E5DFD3] ${
                         isHi ? 'font-devanagari' : ''
-                      } ${
-                        signalFilter === code
-                          ? 'bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40'
-                          : 'border border-white/[0.08] bg-[#090A0D] text-[#9CA3AF] hover:border-white/20 hover:text-[#F5F5F7]'
                       }`}
                     >
-                      {isHi ? def.labelHi : def.labelEn}
-                    </button>
-                  );
-                })}
+                      {copy.revisionProgress}
+                    </span>
+                    <span className="font-mono font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
+                      {revisedCount} / {vaultEntries.length} ({revisionPct}%)
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#EDE6D6] dark:bg-[#26231E]">
+                    <div
+                      className="h-full rounded-full bg-[#14532D] transition-all dark:bg-[#34A876]"
+                      style={{ width: `${revisionPct}%` }}
+                    />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                    <span>{vaultEntries.length - revisedCount} Pending</span>
+                    <span>{revisedCount} Revised</span>
+                  </div>
+                </div>
               </div>
             </section>
 
-            {/* Grouped Error Cards */}
-            {groupedEntries.length === 0 ? (
-              <div className="rounded-2xl border border-white/[0.08] bg-[#101217] p-8 text-center">
-                <p className="text-sm font-medium text-[#D1D5DB]">
-                  No mistakes match your current filters.
+            {/* Empty State */}
+            {vaultEntries.length === 0 ? (
+              <section className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-8 text-center shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#14532D]/25 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/30 dark:bg-[#34A876]/15 dark:text-[#34A876]">
+                  <BookMarked className="h-6 w-6" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                  Your Mistake Vault Is Clean
+                </h3>
+                <p className="mx-auto mt-1.5 max-w-md text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
+                  Complete any diagnostic mock or PYQ drill and every wrong
+                  answer will auto-populate here grouped by Subject, Concept
+                  Cluster, and Mistake Category.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setRevisionFilter('ALL');
-                    setSubjectFilter('ALL');
-                    setMistakeFilter('ALL');
-                    setSignalFilter('ALL');
-                    setSearchQuery('');
-                  }}
-                  className="mt-3 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
-                >
-                  Reset All Filters
-                </button>
-              </div>
+                <div className="mt-6 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
+                  <Link
+                    href={`/quiz/${QUIZ_IDS.FREE_DIAGNOSTIC_MOCK}?mode=exam`}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311]"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Take Free Diagnostic Mock
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setUseSamplePreview(true)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#EDE6D6] px-4 py-2.5 text-xs font-semibold text-[#1A1815] transition hover:bg-[#E4DAC5] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#F3EFE6]"
+                  >
+                    Preview Sample Mistake Vault
+                  </button>
+                </div>
+              </section>
             ) : (
-              <div className="space-y-6">
-                {groupedEntries.map((group) => (
-                  <section key={group.key} className="space-y-3">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.07] pb-2">
-                      <div>
-                        <h3 className="text-sm font-semibold text-[#F5F5F7] sm:text-base">
-                          {group.title}
-                        </h3>
-                        {group.subtitle && (
-                          <p className="text-[11px] text-[#9CA3AF]">
-                            {group.subtitle}
-                          </p>
-                        )}
-                      </div>
-                      <span className="rounded-full border border-white/[0.08] bg-[#101217] px-2.5 py-0.5 font-mono text-[11px] text-[#9CA3AF] tabular-nums">
-                        {group.items.length} mistake
-                        {group.items.length === 1 ? '' : 's'}
+              <>
+                {/* Grouping, Search & Filter Controls */}
+                <section className="space-y-3.5 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-5">
+                  {/* Row 1: Group By Switcher + Search */}
+                  <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E]">
+                        {copy.groupBy}
                       </span>
+                      {(
+                        [
+                          { key: 'subject', label: copy.subject },
+                          {
+                            key: 'concept_cluster',
+                            label: copy.conceptCluster,
+                          },
+                          {
+                            key: 'mistake_category',
+                            label: copy.mistakeCategory,
+                          },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          onClick={() => setGroupBy(opt.key)}
+                          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                            isHi ? 'font-devanagari' : ''
+                          } ${
+                            groupBy === opt.key
+                              ? 'bg-[#1A1815] text-[#FBF8F1] dark:bg-[#F3EFE6] dark:text-[#141311]'
+                              : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
                     </div>
 
-                    <div className="space-y-3">
-                      {group.items.map((entry) => {
-                        const { question, latestResult } = entry;
-                        const isRevised = Boolean(revisionMap[question.id]);
-                        const isExpanded = Boolean(expandedIds[question.id]);
-                        const mistakeMeta =
-                          MISTAKE_CATEGORY_META[entry.mistakeCategory];
-                        const verdictMeta =
-                          SELECTION_VERDICT_META[
-                            latestResult.selection_verdict
-                          ];
-                        const timelineSteps = formatOptionTimeline(
-                          latestResult.telemetry.option_switch_history,
-                          latestResult.telemetry.first_click_ms
-                        );
-                        const parentPyq = question.parent_pyq_id
-                          ? questionLookup.get(question.parent_pyq_id) ?? null
-                          : null;
-                        const signals = getQuestionSignals(question);
-                        const activeTrapKeywords =
-                          isHi &&
-                          question.trap_keywords_hi &&
-                          question.trap_keywords_hi.length > 0
-                            ? question.trap_keywords_hi
-                            : question.trap_keywords;
-                        const useHindiStmts =
-                          isHi &&
-                          Array.isArray(question.statements_hi) &&
-                          question.statements_hi.length > 0;
-                        const useHindiOpts =
-                          isHi &&
-                          Array.isArray(question.options_hi) &&
-                          question.options_hi.length > 0;
+                    <div className="relative w-full md:w-72">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search topic, cluster, trap word…"
+                        className="w-full rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2 pl-9 pr-3 text-xs text-[#1A1815] placeholder:text-[#5C564C] focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E] dark:focus:border-[#34A876]"
+                      />
+                    </div>
+                  </div>
 
-                        return (
-                          <article
-                            key={question.id}
-                            className={`rounded-2xl border ring-1 ring-inset ring-white/[0.04] transition ${
-                              isRevised
-                                ? 'border-emerald-500/30 bg-[#101217]'
-                                : 'border-white/[0.08] bg-[#101217] hover:border-emerald-500/35'
-                            }`}
-                          >
-                            {/* Card Header */}
-                            <div className="p-4 sm:p-5">
-                              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                                <div className="min-w-0 space-y-2">
-                                  {/* Tag Row */}
-                                  <div className="flex flex-wrap items-center gap-1.5">
-                                    <span className="rounded-md border border-white/[0.08] bg-[#14171F] px-2 py-0.5 text-[11px] font-medium text-[#E5E7EB]">
-                                      {question.subject} • {question.topic}
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-300">
-                                      <AlertCircle className="h-3 w-3" />
-                                      {mistakeMeta.label}
-                                    </span>
-                                    <span className="rounded-md border border-white/[0.08] bg-[#090A0D] px-2 py-0.5 font-mono text-[10px] text-[#9CA3AF]">
-                                      {verdictMeta.shortLabel}
-                                    </span>
-                                    {entry.wrongCount > 1 && (
-                                      <span className="rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-400">
-                                        Missed {entry.wrongCount}×
-                                      </span>
-                                    )}
-                                    {signals.map((code) => (
-                                      <SignalPill key={code} code={code} />
-                                    ))}
-                                  </div>
+                  {/* Row 2: Revision Status & Subject Filter Pills */}
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[#DED5C3] pt-3 dark:border-[#2E2A24]">
+                    <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E]">
+                      <Filter className="h-3 w-3" />
+                      Status:
+                    </span>
+                    {(
+                      [
+                        { key: 'ALL', label: `All (${vaultEntries.length})` },
+                        {
+                          key: 'UNREVISED',
+                          label: `Unrevised (${vaultEntries.length - revisedCount})`,
+                        },
+                        { key: 'REVISED', label: `Revised (${revisedCount})` },
+                      ] as const
+                    ).map((st) => (
+                      <button
+                        key={st.key}
+                        type="button"
+                        onClick={() => setRevisionFilter(st.key)}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                          revisionFilter === st.key
+                            ? 'bg-[#14532D] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]'
+                            : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                        }`}
+                      >
+                        {st.label}
+                      </button>
+                    ))}
 
-                                  {/* Question Preview Stem */}
-                                  <p
-                                    className={`text-sm font-medium leading-relaxed text-[#F5F5F7] ${langFont}`}
-                                  >
-                                    <TrapHighlighter
-                                      text={pickLang(
-                                        lang,
-                                        question.question_text,
-                                        question.question_text_hi
-                                      )}
-                                      trapKeywords={activeTrapKeywords}
-                                      active={true}
-                                    />
-                                  </p>
+                    <span className="mx-2 hidden h-4 w-px bg-[#DED5C3] dark:bg-[#2E2A24] sm:inline-block" />
 
-                                  {/* Concept Cluster & Meta */}
-                                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#9CA3AF]">
-                                    <span>
-                                      Cluster:{' '}
-                                      <strong className="text-[#E5E7EB]">
-                                        {question.concept_cluster}
-                                      </strong>
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-                                      <Clock className="h-3 w-3 text-emerald-400" />
-                                      {(
-                                        latestResult.telemetry.time_spent_ms /
-                                        1000
-                                      ).toFixed(1)}
-                                      s
-                                    </span>
-                                    <Link
-                                      href={`/report/${entry.lastAttemptId}`}
-                                      className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300"
-                                    >
-                                      View Attempt Report
-                                      <ExternalLink className="h-3 w-3" />
-                                    </Link>
-                                  </div>
-                                </div>
+                    <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E]">
+                      Subject:
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSubjectFilter('ALL')}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        subjectFilter === 'ALL'
+                          ? 'bg-[#EDE6D6] font-semibold text-[#1A1815] ring-1 ring-[#14532D]/40 dark:bg-[#26231E] dark:text-[#F3EFE6] dark:ring-[#34A876]/40'
+                          : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                      }`}
+                    >
+                      All
+                    </button>
+                    {availableSubjects.map(([subj, count]) => (
+                      <button
+                        key={subj}
+                        type="button"
+                        onClick={() => setSubjectFilter(subj)}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                          subjectFilter === subj
+                            ? 'bg-[#EDE6D6] font-semibold text-[#1A1815] ring-1 ring-[#14532D]/40 dark:bg-[#26231E] dark:text-[#F3EFE6] dark:ring-[#34A876]/40'
+                            : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                        }`}
+                      >
+                        {subj} ({count})
+                      </button>
+                    ))}
+                  </div>
 
-                                {/* Right Action Controls: Mark Revised + Expand */}
-                                <div className="flex shrink-0 items-center gap-2">
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleToggleRevised(question.id)
-                                    }
-                                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                                      isRevised
-                                        ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
-                                        : 'border-white/[0.09] bg-[#14171F] text-[#D1D5DB] hover:border-emerald-500/35 hover:text-emerald-300'
-                                    }`}
-                                  >
-                                    {isRevised ? (
-                                      <>
-                                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-                                        Revised
-                                      </>
-                                    ) : (
-                                      <>
-                                        <Circle className="h-3.5 w-3.5 text-[#6B7280]" />
-                                        Mark Revised
-                                      </>
-                                    )}
-                                  </button>
+                  {/* Row 3: Mistake Category Filter Pills */}
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[#DED5C3] pt-3 dark:border-[#2E2A24]">
+                    <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E]">
+                      <Tag className="h-3 w-3" />
+                      Mistake:
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setMistakeFilter('ALL')}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        mistakeFilter === 'ALL'
+                          ? 'bg-[#B91C1C]/15 font-semibold text-[#991B1B] ring-1 ring-[#B91C1C]/35 dark:bg-[#E06C65]/20 dark:text-[#F2ABA6] dark:ring-[#E06C65]/40'
+                          : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                      }`}
+                    >
+                      All Patterns
+                    </button>
+                    {availableMistakes.map(({ category, count }) => (
+                      <button
+                        key={category}
+                        type="button"
+                        onClick={() => setMistakeFilter(category)}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                          mistakeFilter === category
+                            ? 'bg-[#B91C1C]/15 font-semibold text-[#991B1B] ring-1 ring-[#B91C1C]/35 dark:bg-[#E06C65]/20 dark:text-[#F2ABA6] dark:ring-[#E06C65]/40'
+                            : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                        }`}
+                      >
+                        {MISTAKE_CATEGORY_META[category].shortLabel} ({count})
+                      </button>
+                    ))}
+                  </div>
 
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleToggleExpand(question.id)
-                                    }
-                                    className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#090A0D] px-3 py-2 text-xs font-medium text-[#9CA3AF] transition hover:border-white/20 hover:text-[#F5F5F7]"
-                                  >
-                                    {isExpanded ? (
-                                      <>
-                                        Hide
-                                        <ChevronUp className="h-3.5 w-3.5" />
-                                      </>
-                                    ) : (
-                                      <>
-                                        Inspect
-                                        <ChevronDown className="h-3.5 w-3.5" />
-                                      </>
-                                    )}
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
+                  {/* Row 4: 8-Signal Filter Pills */}
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[#DED5C3] pt-3 dark:border-[#2E2A24]">
+                    <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E]">
+                      <Sparkles className="h-3 w-3" />
+                      Signal:
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSignalFilter('ALL')}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                        signalFilter === 'ALL'
+                          ? 'bg-[#14532D] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]'
+                          : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                      }`}
+                    >
+                      All Signals
+                    </button>
+                    {ALL_SIGNAL_CODES.map((code) => {
+                      const def = SIGNAL_DEFINITIONS[code];
+                      return (
+                        <button
+                          key={code}
+                          type="button"
+                          onClick={() => setSignalFilter(code)}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                            isHi ? 'font-devanagari' : ''
+                          } ${
+                            signalFilter === code
+                              ? 'bg-[#14532D]/15 font-semibold text-[#14532D] ring-1 ring-[#14532D]/40 dark:bg-[#34A876]/20 dark:text-[#6EE7B7] dark:ring-[#34A876]/40'
+                              : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                          }`}
+                        >
+                          {isHi ? def.labelHi : def.labelEn}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
 
-                            {/* Expanded Deep-Dive Panel */}
-                            {isExpanded && (
-                              <div className="space-y-4 border-t border-white/[0.07] bg-[#090A0D]/60 p-4 sm:p-5">
-                                {/* Timeline */}
-                                {timelineSteps.length > 0 && (
-                                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.07] bg-[#101217] px-3 py-2 font-mono text-[11px] text-[#D1D5DB]">
-                                    <History className="h-3.5 w-3.5 text-amber-400" />
-                                    {timelineSteps.join(' • ')}
-                                  </div>
-                                )}
+                {/* Grouped Error Cards */}
+                {groupedEntries.length === 0 ? (
+                  <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-8 text-center dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+                    <p className="text-sm font-medium text-[#1A1815] dark:text-[#E5DFD3]">
+                      No mistakes match your current filters.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRevisionFilter('ALL');
+                        setSubjectFilter('ALL');
+                        setMistakeFilter('ALL');
+                        setSignalFilter('ALL');
+                        setSearchQuery('');
+                      }}
+                      className="mt-3 rounded-lg border border-[#14532D]/35 bg-[#14532D]/10 px-3 py-1.5 text-xs font-semibold text-[#14532D] hover:bg-[#14532D]/15 dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]"
+                    >
+                      Reset All Filters
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    {groupedEntries.map((group) => (
+                      <section key={group.key} className="space-y-3">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DED5C3] pb-2 dark:border-[#2E2A24]">
+                          <div>
+                            <h3 className="text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] sm:text-base">
+                              {group.title}
+                            </h3>
+                            {group.subtitle && (
+                              <p className="text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+                                {group.subtitle}
+                              </p>
+                            )}
+                          </div>
+                          <span className="rounded-full border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-0.5 font-mono text-[11px] text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]">
+                            {group.items.length} mistake
+                            {group.items.length === 1 ? '' : 's'}
+                          </span>
+                        </div>
 
-                                {/* Statements */}
-                                {question.statements.length > 0 && (
-                                  <div className="space-y-2">
-                                    {question.statements.map((stmt, sIdx) => {
-                                      const hiStmt = useHindiStmts
-                                        ? question.statements_hi!.find(
-                                            (s) => s.id === stmt.id
-                                          ) ?? question.statements_hi![sIdx]
-                                        : null;
-                                      const stmtText =
-                                        hiStmt && hiStmt.text.trim().length > 0
-                                          ? hiStmt.text
-                                          : stmt.text;
-                                      return (
-                                        <div
-                                          key={stmt.id}
-                                          className="flex flex-col gap-1.5 rounded-xl border border-white/[0.07] bg-[#101217] p-3 sm:flex-row sm:items-start sm:justify-between"
-                                        >
-                                          <p
-                                            className={`text-xs leading-relaxed text-[#E5E7EB] ${langFont}`}
-                                          >
-                                            <span className="mr-2 font-mono font-semibold text-emerald-400">
-                                              {stmt.id}.
-                                            </span>
-                                            <TrapHighlighter
-                                              text={stmtText}
-                                              trapKeywords={activeTrapKeywords}
-                                              active={true}
-                                            />
-                                          </p>
-                                          {typeof stmt.is_correct ===
-                                            'boolean' && (
-                                            <span
-                                              className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
-                                                stmt.is_correct
-                                                  ? 'border-emerald-500/30 text-emerald-400'
-                                                  : 'border-rose-500/30 text-rose-400'
-                                              }`}
-                                            >
-                                              {stmt.is_correct
-                                                ? 'TRUE'
-                                                : 'FALSE'}
-                                            </span>
+                        <div className="space-y-3">
+                          {group.items.map((entry) => {
+                            const { question, latestResult } = entry;
+                            const isRevised = Boolean(revisionMap[question.id]);
+                            const isExpanded = Boolean(expandedIds[question.id]);
+                            const mistakeMeta =
+                              MISTAKE_CATEGORY_META[entry.mistakeCategory];
+                            const verdictMeta =
+                              SELECTION_VERDICT_META[
+                                latestResult.selection_verdict
+                              ];
+                            const timelineSteps = formatOptionTimeline(
+                              latestResult.telemetry.option_switch_history,
+                              latestResult.telemetry.first_click_ms
+                            );
+                            const parentPyq = question.parent_pyq_id
+                              ? questionLookup.get(question.parent_pyq_id) ??
+                                null
+                              : null;
+                            const signals = getQuestionSignals(question);
+                            const activeTrapKeywords =
+                              isHi &&
+                              question.trap_keywords_hi &&
+                              question.trap_keywords_hi.length > 0
+                                ? question.trap_keywords_hi
+                                : question.trap_keywords;
+                            const useHindiStmts =
+                              isHi &&
+                              Array.isArray(question.statements_hi) &&
+                              question.statements_hi.length > 0;
+                            const useHindiOpts =
+                              isHi &&
+                              Array.isArray(question.options_hi) &&
+                              question.options_hi.length > 0;
+
+                            return (
+                              <article
+                                key={question.id}
+                                className={`rounded-2xl border shadow-[0_1px_2px_rgba(26,24,21,0.04)] transition ${
+                                  isRevised
+                                    ? 'border-[#14532D]/35 bg-[#FBF8F1] dark:border-[#34A876]/35 dark:bg-[#1D1B18]'
+                                    : 'border-[#DED5C3] bg-[#FBF8F1] hover:border-[#14532D]/40 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:hover:border-[#34A876]/40'
+                                }`}
+                              >
+                                {/* Card Header */}
+                                <div className="p-4 sm:p-5">
+                                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                                    <div className="min-w-0 space-y-2">
+                                      {/* Tag Row */}
+                                      <div className="flex flex-wrap items-center gap-1.5">
+                                        <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6] px-2 py-0.5 text-[11px] font-medium text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
+                                          {question.subject} • {question.topic}
+                                        </span>
+                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#B91C1C]/30 bg-[#B91C1C]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#991B1B] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
+                                          <AlertCircle className="h-3 w-3" />
+                                          {mistakeMeta.label}
+                                        </span>
+                                        <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 font-mono text-[10px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
+                                          {verdictMeta.shortLabel}
+                                        </span>
+                                        {entry.wrongCount > 1 && (
+                                          <span className="rounded-md border border-[#B45309]/35 bg-[#B45309]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#B45309] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+                                            Missed {entry.wrongCount}×
+                                          </span>
+                                        )}
+                                        {signals.map((code) => (
+                                          <SignalPill key={code} code={code} />
+                                        ))}
+                                      </div>
+
+                                      {/* Question Preview Stem */}
+                                      <p
+                                        className={`text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                                      >
+                                        <TrapHighlighter
+                                          text={pickLang(
+                                            lang,
+                                            question.question_text,
+                                            question.question_text_hi
                                           )}
-                                        </div>
-                                      );
-                                    })}
-                                  </div>
-                                )}
+                                          trapKeywords={activeTrapKeywords}
+                                          active={true}
+                                        />
+                                      </p>
 
-                                {/* Options Comparison */}
-                                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                                  {question.options.map((opt, oIdx) => {
-                                    const hiOpt = useHindiOpts
-                                      ? question.options_hi!.find(
-                                          (o) => o.key === opt.key
-                                        ) ?? question.options_hi![oIdx]
-                                      : null;
-                                    const optText =
-                                      hiOpt && hiOpt.text.trim().length > 0
-                                        ? hiOpt.text
-                                        : opt.text;
-                                    const isOfficial =
-                                      opt.key === question.correct_option;
-                                    const isSelected =
-                                      opt.key ===
-                                      latestResult.telemetry.selected_option;
-                                    return (
-                                      <div
-                                        key={opt.key}
-                                        className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs ${
-                                          isOfficial
-                                            ? 'border-emerald-500/45 bg-emerald-500/10 text-emerald-200'
-                                            : isSelected
-                                              ? 'border-rose-500/45 bg-rose-500/10 text-rose-200'
-                                              : 'border-white/[0.07] bg-[#101217] text-[#9CA3AF]'
+                                      {/* Concept Cluster & Meta */}
+                                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+                                        <span>
+                                          Cluster:{' '}
+                                          <strong className="text-[#1A1815] dark:text-[#E5DFD3]">
+                                            {question.concept_cluster}
+                                          </strong>
+                                        </span>
+                                        <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                                          <Clock className="h-3 w-3 text-[#14532D] dark:text-[#34A876]" />
+                                          {(
+                                            latestResult.telemetry
+                                              .time_spent_ms / 1000
+                                          ).toFixed(1)}
+                                          s
+                                        </span>
+                                        <Link
+                                          href={`/report/${entry.lastAttemptId}`}
+                                          className="inline-flex items-center gap-1 font-medium text-[#14532D] hover:underline dark:text-[#34A876]"
+                                        >
+                                          View Attempt Report
+                                          <ExternalLink className="h-3 w-3" />
+                                        </Link>
+                                      </div>
+                                    </div>
+
+                                    {/* Right Action Controls */}
+                                    <div className="flex shrink-0 items-center gap-2">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleToggleRevised(question.id)
+                                        }
+                                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                                          isRevised
+                                            ? 'border-[#14532D]/40 bg-[#14532D]/12 text-[#14532D] hover:bg-[#14532D]/20 dark:border-[#34A876]/45 dark:bg-[#34A876]/18 dark:text-[#6EE7B7]'
+                                            : 'border-[#DED5C3] bg-[#EDE6D6] text-[#1A1815] hover:border-[#14532D]/40 dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]'
                                         }`}
                                       >
-                                        <span className={langFont}>
-                                          <strong className="mr-1.5 font-mono">
-                                            ({opt.key})
-                                          </strong>
-                                          {optText}
-                                        </span>
-                                        {isOfficial && (
-                                          <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                                            Correct
-                                          </span>
+                                        {isRevised ? (
+                                          <>
+                                            <CheckCircle2 className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
+                                            Revised
+                                          </>
+                                        ) : (
+                                          <>
+                                            <Circle className="h-3.5 w-3.5 text-[#5C564C] dark:text-[#A39B8E]" />
+                                            Mark Revised
+                                          </>
                                         )}
-                                        {isSelected && !isOfficial && (
-                                          <span className="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono text-[10px] text-rose-300">
-                                            Your Pick
-                                          </span>
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleToggleExpand(question.id)
+                                        }
+                                        className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-xs font-medium text-[#5C564C] transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                                      >
+                                        {isExpanded ? (
+                                          <>
+                                            Hide
+                                            <ChevronUp className="h-3.5 w-3.5" />
+                                          </>
+                                        ) : (
+                                          <>
+                                            Inspect
+                                            <ChevronDown className="h-3.5 w-3.5" />
+                                          </>
+                                        )}
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                {/* Expanded Deep-Dive Panel */}
+                                {isExpanded && (
+                                  <div className="space-y-4 border-t border-[#DED5C3] bg-[#F6F1E7]/75 p-4 dark:border-[#2E2A24] dark:bg-[#141311]/70 sm:p-5">
+                                    {timelineSteps.length > 0 && (
+                                      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-3 py-2 font-mono text-[11px] text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3]">
+                                        <History className="h-3.5 w-3.5 text-[#B45309] dark:text-[#D99B43]" />
+                                        {timelineSteps.join(' • ')}
+                                      </div>
+                                    )}
+
+                                    {question.statements.length > 0 && (
+                                      <div className="space-y-2">
+                                        {question.statements.map(
+                                          (stmt, sIdx) => {
+                                            const hiStmt = useHindiStmts
+                                              ? question.statements_hi!.find(
+                                                  (s) => s.id === stmt.id
+                                                ) ??
+                                                question.statements_hi![sIdx]
+                                              : null;
+                                            const stmtText =
+                                              hiStmt &&
+                                              hiStmt.text.trim().length > 0
+                                                ? hiStmt.text
+                                                : stmt.text;
+                                            return (
+                                              <div
+                                                key={stmt.id}
+                                                className="flex flex-col gap-1.5 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] p-3 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:flex-row sm:items-start sm:justify-between"
+                                              >
+                                                <p
+                                                  className={`text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
+                                                >
+                                                  <span className="mr-2 font-mono font-semibold text-[#14532D] dark:text-[#34A876]">
+                                                    {stmt.id}.
+                                                  </span>
+                                                  <TrapHighlighter
+                                                    text={stmtText}
+                                                    trapKeywords={
+                                                      activeTrapKeywords
+                                                    }
+                                                    active={true}
+                                                  />
+                                                </p>
+                                                {typeof stmt.is_correct ===
+                                                  'boolean' && (
+                                                  <span
+                                                    className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                                      stmt.is_correct
+                                                        ? 'border-[#14532D]/30 text-[#14532D] dark:border-[#34A876]/35 dark:text-[#34A876]'
+                                                        : 'border-[#B91C1C]/30 text-[#B91C1C] dark:border-[#E06C65]/35 dark:text-[#E06C65]'
+                                                    }`}
+                                                  >
+                                                    {stmt.is_correct
+                                                      ? 'TRUE'
+                                                      : 'FALSE'}
+                                                  </span>
+                                                )}
+                                              </div>
+                                            );
+                                          }
                                         )}
                                       </div>
-                                    );
-                                  })}
-                                </div>
-
-                                {/* Explanation & Remedy */}
-                                <div className="rounded-xl border border-white/[0.07] bg-[#101217] p-3.5">
-                                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
-                                    <BookOpen className="h-3.5 w-3.5" />
-                                    Explanation &amp; Behavioral Fix
-                                  </div>
-                                  <p
-                                    className={`mt-1.5 text-xs leading-relaxed text-[#D1D5DB] ${langFont}`}
-                                  >
-                                    {pickLang(
-                                      lang,
-                                      question.explanation,
-                                      question.explanation_hi
                                     )}
-                                  </p>
-                                  <p className="mt-2 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-200">
-                                    <strong>Fix Rule:</strong>{' '}
-                                    {mistakeMeta.remedy}
-                                  </p>
-                                </div>
 
-                                {parentPyq && (
-                                  <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.04] p-3.5">
-                                    <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
-                                      <GitBranch className="h-3.5 w-3.5" />
-                                      Linked Parent UPSC PYQ (
-                                      {parentPyq.year ?? 'Archive'}) —{' '}
-                                      {parentPyq.topic}
+                                    {/* Options Comparison */}
+                                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                      {question.options.map((opt, oIdx) => {
+                                        const hiOpt = useHindiOpts
+                                          ? question.options_hi!.find(
+                                              (o) => o.key === opt.key
+                                            ) ?? question.options_hi![oIdx]
+                                          : null;
+                                        const optText =
+                                          hiOpt && hiOpt.text.trim().length > 0
+                                            ? hiOpt.text
+                                            : opt.text;
+                                        const isOfficial =
+                                          opt.key === question.correct_option;
+                                        const isSelected =
+                                          opt.key ===
+                                          latestResult.telemetry
+                                            .selected_option;
+                                        return (
+                                          <div
+                                            key={opt.key}
+                                            className={`flex items-center justify-between rounded-xl border px-3 py-2 text-xs ${
+                                              isOfficial
+                                                ? 'border-[#14532D]/45 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/45 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                                                : isSelected
+                                                  ? 'border-[#B91C1C]/45 bg-[#B91C1C]/10 text-[#991B1B] dark:border-[#E06C65]/45 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]'
+                                                  : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]'
+                                            }`}
+                                          >
+                                            <span className={langFont}>
+                                              <strong className="mr-1.5 font-mono">
+                                                ({opt.key})
+                                              </strong>
+                                              {optText}
+                                            </span>
+                                            {isOfficial && (
+                                              <span className="rounded bg-[#14532D]/15 px-1.5 py-0.5 font-mono text-[10px] dark:bg-[#34A876]/20">
+                                                Correct
+                                              </span>
+                                            )}
+                                            {isSelected && !isOfficial && (
+                                              <span className="rounded bg-[#B91C1C]/15 px-1.5 py-0.5 font-mono text-[10px] dark:bg-[#E06C65]/20">
+                                                Your Pick
+                                              </span>
+                                            )}
+                                          </div>
+                                        );
+                                      })}
                                     </div>
-                                    <p className="mt-1 text-xs text-[#D1D5DB]">
-                                      {parentPyq.question_text}
-                                    </p>
+
+                                    {/* Explanation & Remedy */}
+                                    <div className="rounded-xl border border-[#DED5C3] bg-[#FBF8F1] p-3.5 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+                                      <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876]">
+                                        <BookOpen className="h-3.5 w-3.5" />
+                                        Explanation &amp; Behavioral Fix
+                                      </div>
+                                      <p
+                                        className={`mt-1.5 text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
+                                      >
+                                        {pickLang(
+                                          lang,
+                                          question.explanation,
+                                          question.explanation_hi
+                                        )}
+                                      </p>
+                                      <p className="mt-2 rounded-lg border border-[#B45309]/25 bg-[#B45309]/10 px-3 py-2 text-[11px] text-[#92400E] dark:border-[#D99B43]/30 dark:bg-[#D99B43]/12 dark:text-[#F3D19B]">
+                                        <strong>Fix Rule:</strong>{' '}
+                                        {mistakeMeta.remedy}
+                                      </p>
+                                    </div>
+
+                                    {parentPyq && (
+                                      <div className="rounded-xl border border-[#14532D]/25 bg-[#14532D]/[0.05] p-3.5 dark:border-[#34A876]/30 dark:bg-[#34A876]/10">
+                                        <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876]">
+                                          <GitBranch className="h-3.5 w-3.5" />
+                                          Linked Parent UPSC PYQ (
+                                          {parentPyq.year ?? 'Archive'}) —{' '}
+                                          {parentPyq.topic}
+                                        </div>
+                                        <p className="mt-1 text-xs text-[#1A1815] dark:text-[#E5DFD3]">
+                                          {parentPyq.question_text}
+                                        </p>
+                                      </div>
+                                    )}
                                   </div>
                                 )}
-                              </div>
-                            )}
-                          </article>
-                        );
-                      })}
-                    </div>
-                  </section>
-                ))}
-              </div>
+                              </article>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
           </>
-        )}
-        </>
         )}
       </main>
 
