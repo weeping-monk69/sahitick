@@ -20,7 +20,7 @@ export interface LanguageContextValue {
 }
 
 const DEFAULT_CONTEXT: LanguageContextValue = {
-  lang: 'hi',
+  lang: 'en',
   setLang: () => {},
   toggleLang: () => {},
 };
@@ -40,7 +40,7 @@ export function LanguageProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [lang, setLangState] = useState<Language>('hi');
+  const [lang, setLangState] = useState<Language>('en');
 
   useEffect(() => {
     // Priority 1: URL query param override (?lang=en | ?lang=hi)
@@ -73,7 +73,7 @@ export function LanguageProvider({
       return;
     }
 
-    // No saved preference: default stays Hindi unless the user profile says otherwise
+    // No saved preference: default stays English unless the user profile says otherwise
     let active = true;
     void (async () => {
       try {
@@ -92,7 +92,7 @@ export function LanguageProvider({
           ?.preferred_language;
         if (active && (pref === 'en' || pref === 'hi')) setLangState(pref);
       } catch {
-        // Keep Hindi default
+        // Keep English default
       }
     })();
     return () => {
