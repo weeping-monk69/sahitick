@@ -112,11 +112,11 @@ export default function QuizSessionLoader({
           </div>
           <h1 className="mt-4 text-lg font-semibold text-white">
             {access.reason === 'REQUIRES_COMPLETE_PRO'
-              ? 'Complete Founding Seat Required'
+              ? 'Complete Prelims Pass Required'
               : access.reason === 'FREE_FULL_MOCK_EXHAUSTED' ||
                   access.reason === 'FREE_MINI_DRILL_EXHAUSTED'
                 ? 'Free Trial Quota Used'
-                : 'Pro Pass Required'}
+                : 'Prelims Pass Required'}
           </h1>
           <p className="mt-2 text-xs leading-relaxed text-slate-400">
             <strong className="text-slate-200">{quiz.title}</strong> —{' '}
@@ -129,7 +129,7 @@ export default function QuizSessionLoader({
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              Unlock Founding Seat
+              Unlock Prelims Pass
             </button>
             <Link
               href="/#test-hub"

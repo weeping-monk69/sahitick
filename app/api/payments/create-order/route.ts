@@ -159,7 +159,7 @@ export async function POST(request: Request) {
           {
             code: 'ALREADY_SUBSCRIBED',
             error:
-              'You already have the Complete Founding Seat (GS-1 + CSAT) pass active on your account.',
+              'You already have the Complete Prelims Pass (GS-1 + CSAT + Full-Season CA) active on your account.',
           },
           { status: 409 }
         );
@@ -168,7 +168,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             code: 'ALREADY_SUBSCRIBED',
-            error: 'You already have the GS-1 Founding Seat pass active.',
+            error: 'You already have the GS-1 Foundation Pass active.',
           },
           { status: 409 }
         );

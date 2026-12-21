@@ -12,13 +12,13 @@ export const FREE_TRIAL_LIMITS = {
 } as const;
 
 export const PLAN_PRICING_PAISE: Record<PaidPlanTier, number> = {
-  GS_PRO: 39900, // ₹399 Birthday Founding Seat
-  COMPLETE_PRO: 59900, // ₹599 Complete Founding Seat
+  GS_PRO: 39900, // ₹399 GS-1 Foundation Pass
+  COMPLETE_PRO: 69900, // ₹699 Complete Prelims Pass
 };
 
 export const PLAN_MRP_PAISE: Record<PaidPlanTier, number> = {
   GS_PRO: 99900, // ₹999
-  COMPLETE_PRO: 149900, // ₹1,499
+  COMPLETE_PRO: 129600, // ₹1,296 total value stack
 };
 
 export interface PlanCatalogItem {
@@ -38,45 +38,44 @@ export interface PlanCatalogItem {
 export const PLAN_CATALOG: Record<PaidPlanTier, PlanCatalogItem> = {
   GS_PRO: {
     tier: 'GS_PRO',
-    name: 'Birthday Founding Seat — GS-1 Full Pass',
-    shortName: 'GS-1 Founding Seat',
-    badge: 'Founding Offer',
+    name: 'GS-1 Foundation Pass',
+    shortName: 'GS-1 Foundation',
+    badge: 'GS-1 Core',
     pricePaise: PLAN_PRICING_PAISE.GS_PRO,
     priceRupees: 399,
     mrpPaise: PLAN_MRP_PAISE.GS_PRO,
     mrpDisplay: '₹999',
     tagline:
-      'Birthday Founding Seat — GS-1 Full Pass: 15-Year PYQs + 20 Signature Mocks + 8-Signal Diagnostics + Mistake Vault.',
+      'Core GS-1 Prelims toolkit: 15-Year Verbatim PYQs, 20 Calibrated GS-1 Mocks, 8-Signal Negative-Marking Audit, and Mistake Vault.',
     validity: 'Valid till UPSC Prelims 2027',
     features: [
-      '15-Year Verbatim UPSC CSE PYQ Archive Unlocked',
-      '20 Calibrated GS-1 Signature Mocks & Around-PYQ Drills',
-      '8-Signal Behavioral & Elimination Diagnostics',
+      '15-Year Verbatim UPSC CSE GS-1 PYQ Archive Unlocked',
+      '20 Calibrated GS-1 Signature Full-Length Mocks',
+      'GS-1 8-Signal Negative-Marking & Elimination Audit',
       'Personal Mistake Vault Error Notebook & Revision Tracker',
-      'All Subject & Module Deep-Dive Tests + Weekly CA',
       'Unlimited "Fix My Leaks" 15-Q Corrective Retests',
-      'Automated Sunday Root-Cause Coaching Reports',
+      'Automated Sunday Weekly Pulse Coaching Briefs',
     ],
   },
   COMPLETE_PRO: {
     tier: 'COMPLETE_PRO',
-    name: 'Complete Founding Seat — GS-1 + CSAT',
-    shortName: 'Complete Founding Seat',
-    badge: 'Best Value',
+    name: 'Complete Prelims Pass',
+    shortName: 'Complete Prelims',
+    badge: 'MOST POPULAR · BEST VALUE',
     pricePaise: PLAN_PRICING_PAISE.COMPLETE_PRO,
-    priceRupees: 599,
+    priceRupees: 699,
     mrpPaise: PLAN_MRP_PAISE.COMPLETE_PRO,
-    mrpDisplay: '₹1,499',
+    mrpDisplay: '₹1,296',
     tagline:
-      'Complete Founding Seat — GS-1 + CSAT + Upcoming Pattern Vault.',
+      'The complete end-to-end UPSC Prelims system: Full-Season Current Affairs Engine, Complete CSAT Qualifier Vault, Around-PYQ Theme Drills & Dual-Paper Readiness.',
     validity: 'Valid till UPSC Prelims 2027',
     features: [
-      'Everything in the ₹399 Birthday Founding Seat (GS-1 Full Pass)',
-      'CSAT Paper-II Mocks & Behavioral Diagnostics Unlocked',
-      'Upcoming Pattern Vault & 2027 Pre-Prelims Releases',
-      'Reading Comprehension vs Quant vs Reasoning ROI Audit',
-      'Safe-Attempt Calibration for 66.67 Qualifying Cutoff',
-      'CSAT Time-Sinkhole & Passage Trap Detection',
+      'Full-Season Current Affairs Prelims Engine (weekly UPSC-trap drills across Polity, Economy, Environment, IR & Sci-Tech + pre-exam CA revisions)',
+      'Complete CSAT Qualifier Vault (Full-Length CSAT Mocks 160+ Qs, Official 2023–2025 Series A PYQs with pure math/logic explanations & Quant/RC/Reasoning sprints)',
+      'Around-PYQ Theme Drills & Subject-Wise Precision Modules (high-probability peripheral UPSC questions)',
+      'Dual-Paper Readiness (GS-1 8-Signal Negative-Marking Audit + CSAT 66.67% safety tracking)',
+      'Unlimited Re-Attempts & All Upcoming GS-1, CSAT & Weekly CA Drops Free Through Prelims',
+      'Everything in the ₹399 GS-1 Foundation Pass included',
     ],
   },
 };
@@ -188,7 +187,7 @@ export function evaluateQuizAccess(
       reason: 'REQUIRES_COMPLETE_PRO',
       requiredTier: 'COMPLETE_PRO',
       message:
-        'CSAT Paper-II quizzes require the ₹599 Complete Founding Seat Pass.',
+        'CSAT Paper-II quizzes require the ₹699 Complete Prelims Pass.',
     };
   }
 
@@ -307,9 +306,9 @@ export function canAccessCsat(profile: Profile | null | undefined): boolean {
 export function getPlanDisplayLabel(tier: PlanTier | null | undefined): string {
   switch (tier) {
     case 'COMPLETE_PRO':
-      return 'Complete GS-1 + CSAT Pro';
+      return 'Complete Prelims Pass';
     case 'GS_PRO':
-      return 'GS-1 Prelims Pro';
+      return 'GS-1 Foundation Pass';
     default:
       return 'Free Trial';
   }

@@ -33,7 +33,7 @@ const SECTIONS = [
     number: '03',
     title: 'Secure Payment Processing via Razorpay',
     paragraphs: [
-      'All Founding Seat payments are processed securely through Razorpay. SahiTick does NOT collect, process, or store your debit/credit card numbers, CVV, UPI PINs, or net-banking credentials on our servers.',
+      'All one-time season pass payments are processed securely through Razorpay. SahiTick does NOT collect, process, or store your debit/credit card numbers, CVV, UPI PINs, or net-banking credentials on our servers.',
       'We store only payment verification references (such as Razorpay Order ID, Payment ID, plan tier, and verified payment status) strictly to activate your pass and assist with billing support or refunds.',
     ],
   },
@@ -41,7 +41,7 @@ const SECTIONS = [
     number: '04',
     title: 'Weekly Pulse Emails (Resend) & Opt-Out',
     paragraphs: [
-      'For opted-in users, SahiTick delivers automated Sunday Weekly Pulse diagnostic summaries and transactional authentication emails via Resend. You may opt out of Weekly Pulse digests at any time via your account settings or by emailing teamsahitick@gmail.com.',
+      'For opted-in users, SahiTick delivers automated Sunday Weekly Pulse diagnostic summaries and transactional authentication emails via Resend. You may opt out of Weekly Pulse digests at any time via your account settings or by emailing team@sahitick.in.',
     ],
   },
   {
@@ -55,7 +55,7 @@ const SECTIONS = [
     number: '06',
     title: 'Data Retention & Account Deletion Requests',
     paragraphs: [
-      'You retain full control over your account data. To request an export or permanent deletion of your SahiTick account, attempt telemetry, and Mistake Vault records, send an email from your registered address to teamsahitick@gmail.com. Verified deletion requests are processed within 7 business days (subject to statutory billing-record retention requirements).',
+      'You retain full control over your account data. To request an export or permanent deletion of your SahiTick account, attempt telemetry, and Mistake Vault records, send an email from your registered address to team@sahitick.in. Verified deletion requests are processed within 7 business days (subject to statutory billing-record retention requirements).',
     ],
   },
 ] as const;
@@ -123,10 +123,10 @@ export default function PrivacyPage() {
             For any privacy inquiry, email opt-out, or account deletion request,
             write to{' '}
             <a
-              href="mailto:teamsahitick@gmail.com"
+              href="mailto:team@sahitick.in"
               className="font-mono font-medium text-[#14532D] hover:underline dark:text-[#34A876]"
             >
-              teamsahitick@gmail.com
+              team@sahitick.in
             </a>
             .
           </p>

@@ -40,10 +40,10 @@ export default function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5C564C] dark:text-[#A39B8E]">
               <a
-                href="mailto:teamsahitick@gmail.com"
+                href="mailto:team@sahitick.in"
                 className="font-mono text-[11px] font-medium text-[#1A1815] transition hover:text-[#14532D] dark:text-[#E5DFD3] dark:hover:text-[#34A876]"
               >
-                teamsahitick@gmail.com
+                team@sahitick.in
               </a>
               <span aria-hidden="true">·</span>
               <span className="font-mono text-[11px]">sahitick.in</span>

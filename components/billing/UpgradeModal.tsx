@@ -10,6 +10,7 @@ import {
   Flame,
   Loader2,
   Lock,
+  Newspaper,
   ShieldCheck,
   Sparkles,
   Tag,
@@ -17,6 +18,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { TryFreeReassuranceNote } from '@/components/pricing/PricingComparisonTable';
 import {
   calculateDiscountedPricePaise,
   formatPaiseAsRupees,
@@ -58,37 +60,80 @@ export interface UpgradeModalProps {
 
 const FEATURE_HEADLINES: Record<
   UpgradeTriggerFeature,
-  { badge: string; title: string; subtitle: string }
+  {
+    en: { badge: string; title: string; subtitle: string };
+    hi: { badge: string; title: string; subtitle: string };
+  }
 > = {
   QUIZ: {
-    badge: 'SAHITICK FOUNDING SEAT',
-    title: 'Unlock Unlimited UPSC Prelims Diagnostics',
-    subtitle:
-      'Go beyond your free trial with the full 15-Yr PYQ Archive, 20 Signature Mocks, Around-PYQ Satellite Drills, Module Tests, Weekly CA, and Mistake Vault.',
+    en: {
+      badge: 'SAHITICK PRELIMS PASS',
+      title: 'Unlock the Complete UPSC Prelims System',
+      subtitle:
+        'Go beyond your free diagnostic mocks with 15-Yr PYQs, 20 GS-1 Mocks, Full-Season Current Affairs Engine, Around-PYQ Drills, and the Complete CSAT Qualifier Vault.',
+    },
+    hi: {
+      badge: 'SAHITICK प्रीलिम्स पास',
+      title: 'सम्पूर्ण UPSC प्रीलिम्स सिस्टम अनलॉक करें',
+      subtitle:
+        'फ्री डायग्नोस्टिक मॉक के बाद 15-वर्षीय PYQs, 20 GS-1 मॉक्स, फुल-सीज़न करंट अफेयर्स इंजन, अराउंड-PYQ ड्रिल्स और कम्प्लीट CSAT वॉल्ट अनलॉक करें।',
+    },
   },
   FIX_MY_LEAKS: {
-    badge: 'ADAPTIVE REMEDIATION',
-    title: 'Unlock 15-Q "Fix My Leaks" Corrective Drills',
-    subtitle:
-      'Automatically turn your exact wrong answers, 50-50 misses, and adjacent PYQ satellite concepts into a targeted remediation drill.',
+    en: {
+      badge: 'ADAPTIVE REMEDIATION',
+      title: 'Unlock 15-Q "Fix My Leaks" Corrective Drills',
+      subtitle:
+        'Automatically turn your exact wrong answers, 50-50 misses, and adjacent PYQ satellite concepts into a targeted remediation drill.',
+    },
+    hi: {
+      badge: 'अडैप्टिव रीमेडिएशन',
+      title: '15-सवाल वाले "Fix My Leaks" ड्रिल्स अनलॉक करें',
+      subtitle:
+        'अपने गलत सवालों, 50-50 चूक और संबद्ध PYQ कॉन्सेप्ट्स को तुरंत टारगेटेड प्रैक्टिस ड्रिल में बदलें।',
+    },
   },
   MISTAKE_VAULT: {
-    badge: 'PERSONAL ERROR NOTEBOOK',
-    title: 'Unlock Your Auto-Populated Mistake Vault',
-    subtitle:
-      'Every wrong question organized by Subject, PYQ Concept Cluster, and 8-Signal Mistake Trigger—with trap highlights and revision tracking.',
+    en: {
+      badge: 'PERSONAL ERROR NOTEBOOK',
+      title: 'Unlock Your Auto-Populated Mistake Vault',
+      subtitle:
+        'Every wrong question organized by Subject, PYQ Concept Cluster, and 8-Signal Mistake Trigger—with trap highlights and revision tracking.',
+    },
+    hi: {
+      badge: 'पर्सनल एरर नोटबुक',
+      title: 'अपना ऑटो-पॉपुलेटेड मिस्टेक वॉल्ट अनलॉक करें',
+      subtitle:
+        'हर गलत सवाल विषय, PYQ कॉन्सेप्ट क्लस्टर और 8-Signal ट्रैप के अनुसार व्यवस्थित—रिवीज़न ट्रैकिंग के साथ।',
+    },
   },
   CSAT: {
-    badge: 'COMPLETE FOUNDING SEAT',
-    title: 'Unlock CSAT Paper-II Behavioral Diagnostics',
-    subtitle:
-      'CSAT quizzes and Reading Comprehension vs Quant ROI diagnostics are included exclusively in the Complete Founding Seat (GS-1 + CSAT).',
+    en: {
+      badge: 'COMPLETE PRELIMS PASS',
+      title: 'Unlock Complete CSAT Qualifier Vault & CA Engine',
+      subtitle:
+        'Full-Length CSAT Mocks (160+ Qs), Official 2023–2025 Series A PYQs, Full-Season Current Affairs drills, and 66.67% safety tracking are included in the ₹699 Complete Prelims Pass.',
+    },
+    hi: {
+      badge: 'कम्प्लीट प्रीलिम्स पास',
+      title: 'कम्प्लीट CSAT वॉल्ट व फुल-सीज़न CA इंजन अनलॉक करें',
+      subtitle:
+        'फुल-लेंथ CSAT मॉक्स (160+ प्रश्न), आधिकारिक 2023–2025 सीरीज़ A PYQs, फुल-सीज़न करंट अफेयर्स ड्रिल्स और 66.67% सेफ़्टी ट्रैकिंग ₹699 कम्प्लीट प्रीलिम्स पास में शामिल हैं।',
+    },
   },
   GENERAL: {
-    badge: 'SAHITICK FOUNDING SEAT',
-    title: 'Stop Leaking 14–20 Marks Before Prelims Day',
-    subtitle:
-      'Birthday Founding Seat one-time pass through UPSC Prelims 2027 with zero subscriptions. Server-verified instant activation via Razorpay UPI, Cards & NetBanking.',
+    en: {
+      badge: 'SAHITICK PRELIMS 2027',
+      title: 'Stop Leaking 14–20 Marks Before Prelims Day',
+      subtitle:
+        'One-time digital pass through UPSC Prelims 2027 with zero auto-renewal. Instant server-verified activation via Razorpay UPI, Cards & NetBanking.',
+    },
+    hi: {
+      badge: 'SAHITICK प्रीलिम्स 2027',
+      title: 'प्रीलिम्स से पहले 14–20 अंकों का नुकसान रोकें',
+      subtitle:
+        'UPSC Prelims 2027 तक वन-टाइम डिजिटल पास — कोई ऑटो-रिन्यूअल नहीं। Razorpay UPI, कार्ड और नेटबैंकिंग से तुरंत एक्टिवेशन।',
+    },
   },
 };
 
@@ -185,7 +230,7 @@ export default function UpgradeModal({
       ? `You left +${recoverableMarks.toFixed(1)} marks on the table in your free diagnostic test. Fix those exact leaks before Prelims.`
       : autoHook);
 
-  const headline = FEATURE_HEADLINES[triggerFeature];
+  const headline = FEATURE_HEADLINES[triggerFeature][lang];
   const discountPct = appliedCoupon?.discountPercent ?? 0;
   const gsPrice = calculateDiscountedPricePaise('GS_PRO', discountPct);
   const completePrice = calculateDiscountedPricePaise(
@@ -450,27 +495,23 @@ export default function UpgradeModal({
                 )}
               </div>
 
-              {/* Plan Cards: ₹399 GS-1 Founding Seat vs ₹599 Complete Founding Seat */}
+              {/* Plan Cards: ₹399 GS-1 Foundation vs Elevated ₹699 Complete Prelims Pass */}
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {/* GS_PRO Card */}
-                <div
-                  className={`flex flex-col justify-between rounded-2xl border p-5 ${
-                    defaultTier === 'GS_PRO'
-                      ? 'border-[#14532D]/45 bg-[#F6F1E7] dark:border-[#34A876]/45 dark:bg-[#26231E]'
-                      : 'border-[#DED5C3] bg-[#F6F1E7]/75 dark:border-[#2E2A24] dark:bg-[#141311]/70'
-                  }`}
-                >
+                {/* GS_PRO Card (₹399) */}
+                <div className="flex flex-col justify-between rounded-2xl border border-[#DED5C3] bg-[#F6F1E7]/75 p-5 dark:border-[#2E2A24] dark:bg-[#141311]/70">
                   <div>
-                    <div className="flex items-center justify-between">
-                      <span className="rounded border border-[#B45309]/30 bg-[#B45309]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#B45309] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded border border-[#DED5C3] bg-[#EDE6D6]/85 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#5C564C] dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#C5BEB2]">
                         {copy.gsBadge}
                       </span>
                       <span className="font-mono text-[10px] text-[#5C564C] dark:text-[#A39B8E]">
-                        One-time pass
+                        {copy.oneTimeNote}
                       </span>
                     </div>
 
-                    <h4 className="mt-3 text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
+                    <h4
+                      className={`mt-3 text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6] ${bodyLangFont}`}
+                    >
                       {copy.gsName}
                     </h4>
 
@@ -483,7 +524,7 @@ export default function UpgradeModal({
                           ? formatPaiseAsRupees(PLAN_PRICING_PAISE.GS_PRO)
                           : PLAN_CATALOG.GS_PRO.mrpDisplay}
                       </span>
-                      <span className="font-mono text-[10px] font-medium text-[#14532D] dark:text-[#34A876]">
+                      <span className="font-mono text-[10px] font-medium text-[#5C564C] dark:text-[#A39B8E]">
                         {copy.tillPrelims}
                       </span>
                     </div>
@@ -516,7 +557,7 @@ export default function UpgradeModal({
                         isProProfile(authenticatedProfile)
                       }
                       onClick={() => handleCheckout('GS_PRO')}
-                      className={`inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1A1815] py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${bodyLangFont}`}
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1A1815] bg-[#EDE6D6] py-2.5 text-xs font-semibold text-[#1A1815] transition hover:bg-[#1A1815] hover:text-[#FBF8F1] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#F3EFE6]/65 dark:bg-[#1D1B18] dark:text-[#F3EFE6] dark:hover:bg-[#F3EFE6] dark:hover:text-[#141311] ${bodyLangFont}`}
                     >
                       {checkoutLoadingTier === 'GS_PRO' ? (
                         <>
@@ -526,110 +567,154 @@ export default function UpgradeModal({
                       ) : isProProfile(authenticatedProfile) ? (
                         copy.activePlan
                       ) : (
-                        <>
-                          Pay {formatPaiseAsRupees(gsPrice.finalPaise)} — GS-1
-                          Founding Seat
-                        </>
+                        `${copy.gsCtaPrefix} ${formatPaiseAsRupees(
+                          gsPrice.finalPaise
+                        )}`
                       )}
                     </button>
                   </div>
                 </div>
 
-                {/* COMPLETE_PRO Card */}
-                <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#14532D]/40 bg-[#F6F1E7] p-5 dark:border-[#34A876]/40 dark:bg-[#26231E]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#14532D] dark:bg-[#34A876]"
-                  />
-
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1 rounded border border-[#14532D]/30 bg-[#14532D]/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
-                        <Sparkles className="h-3 w-3" />
-                        Best Value
-                      </span>
-                      <span className="font-mono text-[10px] text-[#5C564C] dark:text-[#A39B8E]">
-                        {copy.completeScope}
-                      </span>
-                    </div>
-
-                    <h4 className="mt-3 text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
-                      {copy.completeName}
-                    </h4>
-
-                    <div className="mt-3 flex flex-wrap items-baseline gap-2">
-                      <span className="font-mono text-3xl font-semibold tracking-[-0.03em] text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
-                        {formatPaiseAsRupees(completePrice.finalPaise)}
-                      </span>
-                      <span className="font-mono text-xs text-[#5C564C] line-through tabular-nums dark:text-[#A39B8E]">
-                        {discountPct > 0
-                          ? formatPaiseAsRupees(PLAN_PRICING_PAISE.COMPLETE_PRO)
-                          : PLAN_CATALOG.COMPLETE_PRO.mrpDisplay}
-                      </span>
-                      <span className="font-mono text-[10px] font-medium text-[#14532D] dark:text-[#34A876]">
-                        {copy.tillPrelims}
-                      </span>
-                    </div>
-
-                    <ul className="mt-4 space-y-2 border-t border-[#DED5C3] pt-4 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:text-[#E5DFD3]">
-                      {copy.completeFeatures.map((feat) => (
-                        <li
-                          key={feat}
-                          className={`flex items-start gap-2 ${bodyLangFont}`}
-                        >
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#34A876]" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
+                {/* COMPLETE_PRO Card (₹699) — Visually Elevated */}
+                <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#14532D] bg-[#F6F1E7] shadow-[0_10px_28px_rgba(20,83,45,0.14)] dark:border-[#34A876] dark:bg-[#26231E] dark:shadow-[0_14px_36px_rgba(52,168,118,0.16)]">
+                  {/* MOST POPULAR · BEST VALUE Ribbon */}
+                  <div className="flex items-center justify-center gap-1.5 bg-[#14532D] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]">
+                    <Sparkles className="h-3 w-3 shrink-0" />
+                    <span className={isHi ? 'font-devanagari normal-case tracking-normal text-[11px]' : ''}>
+                      {copy.completeRibbon}
+                    </span>
                   </div>
 
-                  <div className="mt-5 space-y-2">
-                    {activeFeedbackTier === 'COMPLETE_PRO' && checkoutError && (
-                      <div className="flex items-start gap-1.5 rounded-lg border border-[#B91C1C]/35 bg-[#B91C1C]/10 p-2.5 text-[11px] text-[#991B1B] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
-                        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                        <span>{checkoutError}</span>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] font-semibold uppercase text-[#14532D] dark:text-[#6EE7B7]">
+                          {copy.completeScope}
+                        </span>
+                        <span className="rounded-full bg-[#B45309]/12 px-2 py-0.5 font-mono text-[10px] font-bold text-[#B45309] dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+                          {copy.valueStackSavingsBadge}
+                        </span>
                       </div>
-                    )}
 
-                    <button
-                      type="button"
-                      disabled={
-                        checkoutLoadingTier !== null ||
-                        isCompleteProProfile(authenticatedProfile)
-                      }
-                      onClick={() => handleCheckout('COMPLETE_PRO')}
-                      className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1A1815] bg-[#EDE6D6] py-2.5 text-xs font-semibold text-[#1A1815] transition hover:bg-[#1A1815] hover:text-[#FBF8F1] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#F3EFE6]/70 dark:bg-[#1D1B18] dark:text-[#F3EFE6] dark:hover:bg-[#F3EFE6] dark:hover:text-[#141311] ${bodyLangFont}`}
-                    >
-                      {checkoutLoadingTier === 'COMPLETE_PRO' ? (
-                        <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          {copy.openingRazorpay}
-                        </>
-                      ) : isCompleteProProfile(authenticatedProfile) ? (
-                        copy.activePlan
-                      ) : (
-                        <>
-                          Pay {formatPaiseAsRupees(completePrice.finalPaise)} —
-                          Complete Founding Seat
-                        </>
+                      <h4
+                        className={`mt-2.5 text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6] ${bodyLangFont}`}
+                      >
+                        {copy.completeName}
+                      </h4>
+
+                      <div className="mt-2.5 flex flex-wrap items-baseline gap-2">
+                        <span className="font-mono text-3xl font-bold tracking-[-0.03em] text-[#14532D] tabular-nums dark:text-[#6EE7B7]">
+                          {formatPaiseAsRupees(completePrice.finalPaise)}
+                        </span>
+                        <span className="font-mono text-xs text-[#5C564C] line-through tabular-nums dark:text-[#A39B8E]">
+                          {discountPct > 0
+                            ? formatPaiseAsRupees(
+                                PLAN_PRICING_PAISE.COMPLETE_PRO
+                              )
+                            : PLAN_CATALOG.COMPLETE_PRO.mrpDisplay}
+                        </span>
+                        <span className="font-mono text-[10px] font-medium text-[#14532D] dark:text-[#34A876]">
+                          {copy.valueStackTotalLabel} {copy.valueStackTotalValue} →{' '}
+                          {formatPaiseAsRupees(completePrice.finalPaise)}
+                        </span>
+                      </div>
+
+                      {/* Flagship CA Engine Callout */}
+                      <div className="mt-3 rounded-lg border border-[#B45309]/30 bg-[#B45309]/[0.08] p-2.5 dark:border-[#D99B43]/35 dark:bg-[#D99B43]/10">
+                        <div className="flex items-start gap-2">
+                          <Newspaper className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B45309] dark:text-[#D99B43]" />
+                          <div className="min-w-0">
+                            <div
+                              className={`text-[11px] font-bold text-[#1A1815] dark:text-[#F3EFE6] ${bodyLangFont}`}
+                            >
+                              {copy.completeFlagshipTitle}
+                            </div>
+                            <p
+                              className={`mt-0.5 text-[10px] leading-snug text-[#5C564C] dark:text-[#C5BEB2] ${bodyLangFont}`}
+                            >
+                              {copy.completeFlagshipDesc}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <ul className="mt-3.5 space-y-2 border-t border-[#DED5C3] pt-3.5 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:text-[#E5DFD3]">
+                        {copy.completeFeatures.map((feat) => (
+                          <li
+                            key={feat.title}
+                            className={`flex items-start gap-2 ${bodyLangFont}`}
+                          >
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#34A876]" />
+                            <span className="leading-snug">
+                              <strong className="font-semibold">
+                                {feat.title}
+                              </strong>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-5 space-y-2">
+                      {activeFeedbackTier === 'COMPLETE_PRO' && checkoutError && (
+                        <div className="flex items-start gap-1.5 rounded-lg border border-[#B91C1C]/35 bg-[#B91C1C]/10 p-2.5 text-[11px] text-[#991B1B] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
+                          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                          <span>{checkoutError}</span>
+                        </div>
                       )}
-                    </button>
+
+                      <button
+                        type="button"
+                        disabled={
+                          checkoutLoadingTier !== null ||
+                          isCompleteProProfile(authenticatedProfile)
+                        }
+                        onClick={() => handleCheckout('COMPLETE_PRO')}
+                        className={`inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] py-2.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#114526] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#34A876] dark:text-[#141311] dark:hover:bg-[#2E996B] ${bodyLangFont}`}
+                      >
+                        {checkoutLoadingTier === 'COMPLETE_PRO' ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            {copy.openingRazorpay}
+                          </>
+                        ) : isCompleteProProfile(authenticatedProfile) ? (
+                          copy.activePlan
+                        ) : (
+                          `${copy.completeCtaPrefix} ${formatPaiseAsRupees(
+                            completePrice.finalPaise
+                          )}`
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Trust Strip + Local Demo Mode Preview Button */}
-              <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-[#DED5C3] pt-4 dark:border-[#2E2A24] sm:flex-row">
-                <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+              {/* Calm "Try Free First" Reassurance Note */}
+              <div className="mt-4">
+                <TryFreeReassuranceNote compact />
+              </div>
+
+              {/* Trust Strip + Compare Link + Local Demo Mode Preview Button */}
+              <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-[#DED5C3] pt-3.5 dark:border-[#2E2A24] sm:flex-row">
+                <div
+                  className={`flex flex-wrap items-center justify-center gap-4 text-[11px] text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+                >
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
-                    Razorpay HMAC-SHA256 Verified
+                    {copy.trustVerified}
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
-                    UPI, Cards &amp; NetBanking
+                    {copy.trustUpi}
                   </span>
+                  <Link
+                    href="/pricing#compare-plans"
+                    onClick={onClose}
+                    className="font-semibold text-[#14532D] underline underline-offset-2 hover:opacity-80 dark:text-[#34A876]"
+                  >
+                    {copy.fullComparison}
+                  </Link>
                 </div>
 
                 {!isSupabaseConfigured && (

@@ -9,24 +9,32 @@ import { ThemeToggle } from '@/components/theme/ThemeToggle';
 export const metadata: Metadata = {
   title: 'Cancellation & Refund Policy — SahiTick',
   description:
-    'Transparent cancellation and 7-day refund policy for SahiTick one-time digital passes processed via Razorpay.',
+    'Cancellation and refund policy for SahiTick one-time digital passes processed via Razorpay, including free trial access and duplicate debit protection.',
 };
 
-const ELIGIBLE_CASES = [
+const POLICY_PILLARS = [
   {
-    title: 'Duplicate Charges',
-    detail:
-      'If your card, UPI, or bank account was accidentally debited more than once for the same Founding Seat pass, the duplicate payment is refunded in full.',
+    number: '01',
+    title: 'Free Trial Before Purchase',
+    paragraphs: [
+      'Every aspirant can try our free GS-1 & CSAT diagnostic mocks along with unlocked Post-Mortem Reports before upgrading. This lets you experience the bilingual interface, question depth, and 8-Signal negative-marking audit firsthand so you can decide with full confidence.',
+    ],
   },
   {
-    title: 'Payment Debited Without Plan Activation',
-    detail:
-      'If money was deducted during checkout but your SahiTick Pro entitlement did not activate and cannot be reconciled promptly upon verification.',
+    number: '02',
+    title: 'Instant Digital Access & One-Time Pass',
+    paragraphs: [
+      'All passes on SahiTick (₹399 GS-1 Foundation Pass and ₹699 Complete Prelims Pass) are one-time digital purchases with zero auto-renewal or hidden recurring mandates, so no subscription cancellation is ever required.',
+      'Because full digital access to PYQ archives, mocks, Current Affairs drills, CSAT modules, and analytics unlocks immediately upon payment confirmation, completed purchases are final once activated.',
+    ],
   },
   {
-    title: 'Unresolved Technical Access Issues',
-    detail:
-      'If a verified technical issue on SahiTick prevents you from accessing core paid diagnostics and our support team cannot resolve it within 48 business hours.',
+    number: '03',
+    title: 'Duplicate & Failed Debit Protection',
+    paragraphs: [
+      'If your card, UPI, or bank account is accidentally debited more than once for the same pass, or if an amount is deducted during checkout without plan activation and cannot be reconciled promptly, you are protected by a 100% refund.',
+      'Verified duplicate or failed-activation debits are refunded in full via Razorpay back to your original payment method within 5–7 business days, depending on your bank or UPI provider.',
+    ],
   },
 ] as const;
 
@@ -55,7 +63,7 @@ export default function RefundPage() {
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-14 sm:px-6 sm:py-20">
         <div className="border-b border-[#DED5C3] pb-8 dark:border-[#2E2A24]">
           <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14532D] dark:text-[#34A876]">
-            Billing Transparency
+            Billing &amp; Payment Protection
           </div>
           <h1 className="mt-3 font-serif text-3xl font-medium tracking-[-0.02em] leading-[1.08] text-[#1A1815] dark:text-[#F3EFE6] sm:text-4xl">
             Cancellation &amp; Refund Policy
@@ -65,8 +73,28 @@ export default function RefundPage() {
           </p>
         </div>
 
+        {/* Calm Try Free First Summary */}
+        <section className="mt-8 rounded-2xl border border-[#14532D]/25 bg-[#FBF8F1] p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#34A876]/30 dark:bg-[#1D1B18]">
+          <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876]">
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            Try Free First
+          </div>
+          <p className="mt-2 text-sm leading-relaxed text-[#1A1815] dark:text-[#F3EFE6]">
+            Try our free GS-1 &amp; CSAT diagnostic mocks before upgrading.
+            Since full digital access unlocks instantly, completed purchases are
+            final (100% refund within 5–7 business days for any verified
+            duplicate debit).
+          </p>
+          <p className="mt-2 font-devanagari text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
+            अपग्रेड से पहले फ्री GS-1 व CSAT डायग्नोस्टिक मॉक देकर क्वालिटी खुद
+            जाँचें। डिजिटल एक्सेस तुरंत अनलॉक होने के कारण पूर्ण भुगतान अंतिम
+            होता है (किसी तकनीकी डुप्लिकेट कटौती पर 5–7 कार्यदिवसों में 100%
+            रिफंड)।
+          </p>
+        </section>
+
         {/* At-a-Glance Summary Cards */}
-        <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
             <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876]">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -84,97 +112,38 @@ export default function RefundPage() {
           <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
             <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876]">
               <Clock className="h-3.5 w-3.5" />
-              Processing Timeline
+              Duplicate Debit Timeline
             </div>
             <div className="mt-2 font-mono text-sm font-semibold text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
               5–7 Business Days
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
-              Approved refunds are issued back to your original payment method
-              (UPI, card, or bank account) via Razorpay.
+              Verified duplicate or failed-activation debits are refunded 100%
+              back to your original payment method (UPI, card, or bank account)
+              via Razorpay.
             </p>
           </div>
         </section>
 
-        {/* Detailed Sections */}
+        {/* Detailed 3 Calm Points */}
         <div className="mt-10 divide-y divide-[#DED5C3] dark:divide-[#2E2A24]">
-          <section className="pb-7">
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
-                01
-              </span>
-              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
-                No Subscriptions &amp; Cancellation Policy
-              </h2>
-            </div>
-            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
-              All Founding Seat passes on SahiTick (₹399 GS-1 Full Pass and ₹599
-              Complete GS-1 + CSAT Pass) are one-time digital purchases with
-              zero auto-renewal or hidden recurring mandates. Because digital
-              access to the 15-Year PYQ archive, diagnostic reports, and Mistake
-              Vault is unlocked immediately upon payment confirmation, orders
-              cannot be cancelled mid-cycle once active usage has begun—except
-              under the clear refund conditions below.
-            </p>
-          </section>
-
-          <section className="py-7">
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
-                02
-              </span>
-              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
-                7-Day Full Refund Eligibility
-              </h2>
-            </div>
-            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
-              You are eligible for a{' '}
-              <strong className="text-[#1A1815] dark:text-[#F3EFE6]">
-                100% full refund
-              </strong>{' '}
-              when requested within{' '}
-              <span className="font-mono font-medium text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
-                7 days
-              </span>{' '}
-              of your purchase date in any of the following cases:
-            </p>
-            <div className="mt-4 space-y-3 pl-7">
-              {ELIGIBLE_CASES.map((item) => (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-3 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] p-4 dark:border-[#2E2A24] dark:bg-[#1D1B18]"
-                >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D] dark:text-[#34A876]" />
-                  <div>
-                    <div className="text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
-                      {item.title}
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
-                      {item.detail}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="py-7">
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
-                03
-              </span>
-              <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
-                Try Before You Upgrade
-              </h2>
-            </div>
-            <p className="mt-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
-              Every aspirant receives 1 Free Full Diagnostic Mock and 2 Free
-              Around-PYQ Mini Drills with 100% unlocked Post-Mortem Reports
-              before paying anything. Refunds are generally not issued for
-              change-of-mind requests after substantial consumption of paid
-              digital test sets.
-            </p>
-          </section>
+          {POLICY_PILLARS.map((sec) => (
+            <section key={sec.number} className="py-7 first:pt-0">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums dark:text-[#34A876]">
+                  {sec.number}
+                </span>
+                <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
+                  {sec.title}
+                </h2>
+              </div>
+              <div className="mt-3 space-y-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
+                {sec.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </section>
+          ))}
 
           <section className="py-7">
             <div className="flex items-baseline gap-3">
@@ -182,33 +151,33 @@ export default function RefundPage() {
                 04
               </span>
               <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
-                How to Request a Refund
+                How to Report a Duplicate or Failed Debit
               </h2>
             </div>
             <div className="mt-3 space-y-3 pl-7 text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
               <p>
                 Email{' '}
                 <a
-                  href="mailto:teamsahitick@gmail.com"
+                  href="mailto:team@sahitick.in"
                   className="font-mono font-medium text-[#14532D] hover:underline dark:text-[#34A876]"
                 >
-                  teamsahitick@gmail.com
+                  team@sahitick.in
                 </a>{' '}
                 with the subject line{' '}
                 <span className="font-mono text-xs font-medium text-[#1A1815] dark:text-[#F3EFE6]">
-                  Refund Request — [Your Razorpay Order ID]
+                  Payment Verification — [Your Razorpay Order ID]
                 </span>{' '}
-                along with your registered email address and a brief note on the
-                issue.
+                along with your registered email address and transaction
+                reference.
               </p>
               <p>
-                Once verified, approved refunds are initiated immediately via
-                Razorpay and credited back to your original payment method
-                within{' '}
+                Once verified by the SahiTick team, any duplicate or unfulfilled
+                debit is refunded immediately via Razorpay and credited back to
+                your original payment method within{' '}
                 <strong className="font-mono text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
                   5–7 business days
                 </strong>
-                , depending on your bank or UPI provider.
+                .
               </p>
             </div>
           </section>

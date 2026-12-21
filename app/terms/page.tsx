@@ -9,7 +9,7 @@ import { ThemeToggle } from '@/components/theme/ThemeToggle';
 export const metadata: Metadata = {
   title: 'Terms of Service — SahiTick',
   description:
-    'Terms of Service governing account usage, Founding Seat digital access, fair use, and intellectual property on SahiTick (sahitick.in).',
+    'Terms of Service governing account usage, one-time Prelims digital passes, fair use, and intellectual property on SahiTick (sahitick.in).',
 };
 
 const SECTIONS = [
@@ -25,15 +25,15 @@ const SECTIONS = [
     title: 'Account Rules & Eligibility',
     paragraphs: [
       'You are responsible for maintaining the confidentiality of your login credentials and for all activity conducted under your account. Accounts are strictly personal and issued for individual exam preparation.',
-      'Sharing a single paid Founding Seat login across multiple users, automated sessions, or commercial coaching batches is prohibited and may result in suspension of access without refund.',
+      'Sharing a single paid SahiTick pass login across multiple users, automated sessions, or commercial coaching batches is prohibited and may result in suspension of access.',
     ],
   },
   {
     number: '03',
-    title: 'One-Time Founding Seat Digital Access',
+    title: 'One-Time Digital Prelims Access',
     paragraphs: [
-      'SahiTick offers one-time season passes (such as the ₹399 Birthday Founding Seat GS-1 Full Pass and ₹599 Complete Founding Seat GS-1 + CSAT Pass). Purchases are one-time digital payments with zero automatic recurring renewals.',
-      'Your Founding Seat grants access to unlocked diagnostic features, 15-Year PYQ archives, scheduled signature mocks, Mistake Vault, and Weekly Pulse reports for the UPSC CSE Prelims 2027 preparation cycle. New mocks and content modules are rolled out progressively during the season.',
+      'SahiTick offers one-time season passes (such as the ₹399 GS-1 Foundation Pass and ₹699 Complete Prelims Pass). Purchases are one-time digital payments with zero automatic recurring renewals.',
+      'Your pass grants access to unlocked diagnostic features, 15-Year PYQ archives, scheduled signature mocks, Mistake Vault, and Weekly Pulse reports (plus Full-Season Current Affairs Engine, Around-PYQ theme drills, and Complete CSAT Qualifier Vault on the ₹699 Complete Prelims Pass) for the UPSC CSE Prelims 2027 preparation cycle. New mocks and content modules are rolled out progressively during the season.',
     ],
   },
   {
@@ -130,10 +130,10 @@ export default function TermsPage() {
           <p className="mt-1.5 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
             Contact our team at{' '}
             <a
-              href="mailto:teamsahitick@gmail.com"
+              href="mailto:team@sahitick.in"
               className="font-mono font-medium text-[#14532D] hover:underline dark:text-[#34A876]"
             >
-              teamsahitick@gmail.com
+              team@sahitick.in
             </a>{' '}
             or visit our{' '}
             <Link

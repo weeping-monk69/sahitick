@@ -497,7 +497,7 @@ function LoginPageInner() {
                           type="text"
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
-                          placeholder="e.g. Aarav Sharma"
+                          placeholder="e.g. Your Full Name"
                           disabled={!isSupabaseConfigured}
                           className="w-full rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2.5 pl-9 pr-3 text-xs text-[#1A1815] placeholder:text-[#5C564C] focus:border-[#14532D] focus:outline-none disabled:opacity-50 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E] dark:focus:border-[#34A876]"
                         />
@@ -596,7 +596,7 @@ function LoginPageInner() {
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#34A876]" />
               <span>
-                1 Free Diagnostic Mock + 2 Around-PYQ Drills included free
+                Free GS-1 &amp; CSAT diagnostic mocks included before upgrading
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -604,7 +604,7 @@ function LoginPageInner() {
               <span>
                 Razorpay-verified{' '}
                 <span className="font-mono font-medium text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
-                  ₹399 GS-1 &amp; ₹599 Complete Founding Seat
+                  ₹399 GS-1 Foundation &amp; ₹699 Complete Prelims Pass
                 </span>
               </span>
             </div>

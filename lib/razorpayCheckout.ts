@@ -253,8 +253,8 @@ export async function launchRazorpayCheckout(
       name: 'SahiTick',
       description:
         planTier === 'COMPLETE_PRO'
-          ? 'Complete Founding Seat — GS-1 + CSAT + Upcoming Pattern Vault'
-          : 'Birthday Founding Seat — GS-1 Full Pass',
+          ? 'Complete Prelims Pass — GS-1 + CSAT + Full-Season CA Engine'
+          : 'GS-1 Foundation Pass — UPSC Prelims 2027',
       order_id: orderJson.orderId,
       prefill: {
         name: orderJson.userName || undefined,

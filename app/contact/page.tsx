@@ -51,12 +51,12 @@ export default function ContactPage() {
             Contact SahiTick
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
-            Direct, founder-monitored support for aspirants using{' '}
+            Direct support from the SahiTick team for aspirants using{' '}
             <span className="font-mono font-medium text-[#1A1815] dark:text-[#F3EFE6]">
               sahitick.in
             </span>
             . Whether you have a billing question, a question-bank flag, or need
-            help accessing your Founding Seat pass, write to us anytime.
+            help accessing your Prelims pass, write to us anytime.
           </p>
         </div>
 
@@ -70,10 +70,10 @@ export default function ContactPage() {
               Official Support Email
             </div>
             <a
-              href="mailto:teamsahitick@gmail.com"
+              href="mailto:team@sahitick.in"
               className="mt-1.5 block font-mono text-sm font-semibold text-[#1A1815] transition hover:text-[#14532D] dark:text-[#F3EFE6] dark:hover:text-[#34A876]"
             >
-              teamsahitick@gmail.com
+              team@sahitick.in
             </a>
             <p className="mt-2 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
               Primary channel for account access, Razorpay order verification,

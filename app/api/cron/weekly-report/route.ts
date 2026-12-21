@@ -76,7 +76,7 @@ async function handle(request: Request) {
   const resend = new Resend(resendKey);
   const from =
     process.env.RESEND_FROM_EMAIL?.trim() ||
-    'SahiTick <onboarding@resend.dev>';
+    'SahiTick <team@sahitick.in>';
   const baseUrl = getBaseUrl(request);
 
   const result = { processed: 0, sent: 0, skipped: 0, failed: 0 };

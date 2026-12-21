@@ -8,6 +8,7 @@ import {
   Check,
   CheckCircle2,
   Loader2,
+  Newspaper,
   ShieldCheck,
   Sparkles,
   Tag,
@@ -15,6 +16,10 @@ import {
   Zap,
 } from 'lucide-react';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
+import {
+  PricingComparisonTable,
+  TryFreeReassuranceNote,
+} from '@/components/pricing/PricingComparisonTable';
 import {
   calculateDiscountedPricePaise,
   formatPaiseAsRupees,
@@ -342,19 +347,13 @@ export default function PricingSection() {
         )}
       </div>
 
-      {/* Pricing Cards — Executive Membership Pass Aesthetic */}
-      <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Tier 1: ₹399 Birthday Founding Seat — GS-1 Full Pass (Featured Hairline) */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#14532D]/40 bg-[#FBF8F1] p-7 shadow-[0_8px_28px_rgba(26,24,21,0.07)] transition hover:border-[#14532D]/60 dark:border-[#34A876]/40 dark:bg-[#1D1B18] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-9">
-          {/* Crisp Deep Forest / Ochre Hairline Accent */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#14532D] via-[#B45309] to-[#14532D] dark:from-[#34A876] dark:via-[#D99B43] dark:to-[#34A876]"
-          />
-
+      {/* Pricing Cards — ₹399 GS-1 Foundation vs Elevated ₹699 Complete Prelims Pass */}
+      <div className="relative mx-auto mt-12 grid max-w-5xl grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-7">
+        {/* Tier 1: ₹399 GS-1 Foundation Pass */}
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-7 shadow-[0_2px_10px_rgba(26,24,21,0.04)] transition hover:border-[#1A1815]/30 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:hover:border-[#5C564C] sm:p-8">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded-md border border-[#B45309]/30 bg-[#B45309]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#B45309] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+              <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6]/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#5C564C] dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#C5BEB2]">
                 {copy.gsBadge}
               </span>
               <span className="font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
@@ -373,7 +372,7 @@ export default function PricingSection() {
               {copy.gsTagline}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-baseline gap-2.5">
+            <div className="mt-6 flex flex-wrap items-baseline gap-2.5">
               <span className="font-mono text-4xl font-semibold tracking-[-0.03em] text-[#1A1815] tabular-nums dark:text-[#F3EFE6] sm:text-[42px]">
                 {formatPaiseAsRupees(gsPrice.finalPaise)}
               </span>
@@ -382,12 +381,12 @@ export default function PricingSection() {
                   ? formatPaiseAsRupees(PLAN_PRICING_PAISE.GS_PRO)
                   : PLAN_CATALOG.GS_PRO.mrpDisplay}
               </span>
-              <span className="font-mono text-[11px] font-medium text-[#14532D] dark:text-[#34A876]">
+              <span className="font-mono text-[11px] font-medium text-[#5C564C] dark:text-[#A39B8E]">
                 {copy.oneTimeNote}
               </span>
             </div>
 
-            <ul className="mt-7 space-y-3.5 border-t border-[#DED5C3] pt-7 dark:border-[#2E2A24]">
+            <ul className="mt-6 space-y-3 border-t border-[#DED5C3] pt-6 dark:border-[#2E2A24]">
               {copy.gsFeatures.map((feat) => (
                 <li
                   key={feat}
@@ -400,7 +399,7 @@ export default function PricingSection() {
             </ul>
           </div>
 
-          <div className="mt-9 space-y-2.5">
+          <div className="mt-8 space-y-2.5">
             {activeFeedbackTier === 'GS_PRO' && checkoutError && (
               <div className="flex items-start gap-2 rounded-xl border border-[#B91C1C]/35 bg-[#B91C1C]/10 p-3 text-xs text-[#991B1B] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -426,7 +425,7 @@ export default function PricingSection() {
                 isProProfile(authenticatedProfile)
               }
               onClick={() => handleCheckout('GS_PRO')}
-              className={`inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1A1815] py-3.5 text-sm font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${bodyLangFont}`}
+              className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1A1815] bg-[#EDE6D6] py-3.5 text-sm font-semibold text-[#1A1815] transition hover:bg-[#1A1815] hover:text-[#FBF8F1] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#F3EFE6]/65 dark:bg-[#26231E] dark:text-[#F3EFE6] dark:hover:bg-[#F3EFE6] dark:hover:text-[#141311] ${bodyLangFont}`}
             >
               {checkoutLoadingTier === 'GS_PRO' ? (
                 <>
@@ -444,110 +443,182 @@ export default function PricingSection() {
           </div>
         </div>
 
-        {/* Tier 2: ₹599 Complete Founding Seat — Executive Pass */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-7 shadow-[0_1px_2px_rgba(26,24,21,0.05)] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:hover:border-[#34A876]/45 sm:p-9">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#1A1815] dark:bg-[#F3EFE6]"
-          />
-
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
-                <Sparkles className="h-3 w-3" />
-                {copy.completeBadge}
-              </span>
-              <span className="font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
-                {copy.completeScope}
-              </span>
-            </div>
-
-            <h3
-              className={`mt-5 text-2xl text-[#1A1815] dark:text-[#F3EFE6] ${displayHeadingFont}`}
-            >
-              {copy.completeName}
-            </h3>
-            <p
-              className={`mt-2 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] sm:text-sm ${bodyLangFont}`}
-            >
-              {copy.completeTagline}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-baseline gap-2.5">
-              <span className="font-mono text-4xl font-semibold tracking-[-0.03em] text-[#1A1815] tabular-nums dark:text-[#F3EFE6] sm:text-[42px]">
-                {formatPaiseAsRupees(completePrice.finalPaise)}
-              </span>
-              <span className="font-mono text-sm text-[#5C564C] line-through tabular-nums dark:text-[#A39B8E]">
-                {discountPct > 0
-                  ? formatPaiseAsRupees(PLAN_PRICING_PAISE.COMPLETE_PRO)
-                  : PLAN_CATALOG.COMPLETE_PRO.mrpDisplay}
-              </span>
-              <span className="font-mono text-[11px] font-medium text-[#14532D] dark:text-[#34A876]">
-                {copy.oneTimeNote}
-              </span>
-            </div>
-
-            <ul className="mt-7 space-y-3.5 border-t border-[#DED5C3] pt-7 dark:border-[#2E2A24]">
-              {copy.completeFeatures.map((feat) => (
-                <li
-                  key={feat}
-                  className={`flex items-start gap-2.5 text-xs text-[#1A1815] dark:text-[#E5DFD3] sm:text-[13px] ${bodyLangFont}`}
-                >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D] dark:text-[#34A876]" />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
+        {/* Tier 2: ₹699 Complete Prelims Pass — Visually Elevated Hero Card */}
+        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#14532D] bg-[#FBF8F1] shadow-[0_14px_40px_rgba(20,83,45,0.13)] transition dark:border-[#34A876] dark:bg-[#1D1B18] dark:shadow-[0_24px_64px_rgba(52,168,118,0.16)]">
+          {/* MOST POPULAR · BEST VALUE Ribbon */}
+          <div className="flex items-center justify-center gap-2 bg-[#14532D] px-4 py-2 text-center font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]">
+            <Sparkles className="h-3.5 w-3.5 shrink-0" />
+            <span className={isHi ? 'font-devanagari normal-case tracking-normal text-xs' : ''}>
+              {copy.completeRibbon}
+            </span>
           </div>
 
-          <div className="mt-9 space-y-2.5">
-            {activeFeedbackTier === 'COMPLETE_PRO' && checkoutError && (
-              <div className="flex items-start gap-2 rounded-xl border border-[#B91C1C]/35 bg-[#B91C1C]/10 p-3 text-xs text-[#991B1B] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{checkoutError}</span>
+          <div className="flex flex-1 flex-col justify-between p-7 sm:p-8">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                  {copy.completeScope}
+                </span>
+                <span className="rounded-full border border-[#B45309]/35 bg-[#B45309]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#B45309] dark:border-[#D99B43]/40 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+                  {copy.valueStackSavingsBadge}
+                </span>
               </div>
-            )}
-            {activeFeedbackTier === 'COMPLETE_PRO' && authPrompt && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#14532D]/30 bg-[#14532D]/10 p-3 text-xs text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
-                <span>{copy.redirectingSignIn}</span>
-                <Link
-                  href="/login?next=/pricing"
-                  className="font-semibold underline"
-                >
-                  {copy.signInArrow}
-                </Link>
-              </div>
-            )}
 
-            <button
-              type="button"
-              disabled={
-                checkoutLoadingTier !== null ||
-                isCompleteProProfile(authenticatedProfile)
-              }
-              onClick={() => handleCheckout('COMPLETE_PRO')}
-              className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1A1815] bg-[#EDE6D6] py-3.5 text-sm font-semibold text-[#1A1815] transition hover:bg-[#1A1815] hover:text-[#FBF8F1] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#F3EFE6]/70 dark:bg-[#26231E] dark:text-[#F3EFE6] dark:hover:bg-[#F3EFE6] dark:hover:text-[#141311] ${bodyLangFont}`}
-            >
-              {checkoutLoadingTier === 'COMPLETE_PRO' ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  {copy.openingRazorpay}
-                </>
-              ) : isCompleteProProfile(authenticatedProfile) ? (
-                copy.activePlan
-              ) : (
-                `${copy.completeCtaPrefix} ${formatPaiseAsRupees(
-                  completePrice.finalPaise
-                )}`
+              <h3
+                className={`mt-4 text-2xl text-[#1A1815] dark:text-[#F3EFE6] sm:text-[26px] ${displayHeadingFont}`}
+              >
+                {copy.completeName}
+              </h3>
+              <p
+                className={`mt-2 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] sm:text-sm ${bodyLangFont}`}
+              >
+                {copy.completeTagline}
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-baseline gap-2.5">
+                <span className="font-mono text-4xl font-bold tracking-[-0.03em] text-[#14532D] tabular-nums dark:text-[#6EE7B7] sm:text-[44px]">
+                  {formatPaiseAsRupees(completePrice.finalPaise)}
+                </span>
+                <span className="font-mono text-base text-[#5C564C] line-through tabular-nums dark:text-[#A39B8E]">
+                  {discountPct > 0
+                    ? formatPaiseAsRupees(PLAN_PRICING_PAISE.COMPLETE_PRO)
+                    : PLAN_CATALOG.COMPLETE_PRO.mrpDisplay}
+                </span>
+                <span className="font-mono text-[11px] font-medium text-[#14532D] dark:text-[#34A876]">
+                  {copy.oneTimeNote}
+                </span>
+              </div>
+
+              {/* Compact Inline Value-Stack Breakdown */}
+              <div className="mt-4 rounded-xl border border-[#14532D]/20 bg-[#14532D]/[0.05] p-3.5 dark:border-[#34A876]/25 dark:bg-[#34A876]/[0.08]">
+                <div className="space-y-1.5 text-[11px]">
+                  {copy.valueStackItems.map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-baseline justify-between gap-2 text-[#5C564C] dark:text-[#C5BEB2]"
+                    >
+                      <span className={`leading-snug ${bodyLangFont}`}>
+                        {item.label}
+                      </span>
+                      <span className="shrink-0 font-mono font-medium text-[#1A1815] tabular-nums dark:text-[#F3EFE6]">
+                        {item.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#14532D]/20 pt-2.5 font-mono text-xs dark:border-[#34A876]/25">
+                  <span className="text-[#5C564C] dark:text-[#A39B8E]">
+                    {copy.valueStackTotalLabel}:{' '}
+                    <span className="line-through tabular-nums">
+                      {copy.valueStackTotalValue}
+                    </span>{' '}
+                    →{' '}
+                    <strong className="text-[#14532D] tabular-nums dark:text-[#6EE7B7]">
+                      {copy.valueStackTodayLabel}{' '}
+                      {formatPaiseAsRupees(completePrice.finalPaise)}
+                    </strong>
+                  </span>
+                  <span className="rounded bg-[#14532D] px-2 py-0.5 text-[10px] font-bold text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]">
+                    {copy.valueStackSavingsBadge}
+                  </span>
+                </div>
+              </div>
+
+              {/* Flagship Pillar: Full-Season Current Affairs Prelims Engine */}
+              <div className="mt-5 rounded-xl border border-[#B45309]/35 bg-[#B45309]/[0.08] p-3.5 dark:border-[#D99B43]/35 dark:bg-[#D99B43]/[0.11]">
+                <div className="flex items-start gap-2.5">
+                  <Newspaper className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309] dark:text-[#D99B43]" />
+                  <div className="min-w-0">
+                    <span className="inline-block rounded bg-[#B45309]/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.1em] text-[#92400E] dark:bg-[#D99B43]/20 dark:text-[#F3D19B]">
+                      {copy.completeFlagshipBadge}
+                    </span>
+                    <div
+                      className={`mt-1 text-xs font-bold text-[#1A1815] dark:text-[#F3EFE6] sm:text-[13px] ${bodyLangFont}`}
+                    >
+                      {copy.completeFlagshipTitle}
+                    </div>
+                    <p
+                      className={`mt-0.5 text-[11px] leading-relaxed text-[#5C564C] dark:text-[#C5BEB2] sm:text-xs ${bodyLangFont}`}
+                    >
+                      {copy.completeFlagshipDesc}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <ul className="mt-5 space-y-3 border-t border-[#DED5C3] pt-5 dark:border-[#2E2A24]">
+                {copy.completeFeatures.map((feat) => (
+                  <li
+                    key={feat.title}
+                    className={`flex items-start gap-2.5 text-xs sm:text-[13px] ${bodyLangFont}`}
+                  >
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D] dark:text-[#34A876]" />
+                    <span>
+                      <strong className="font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                        {feat.title}
+                      </strong>
+                      <span className="text-[#5C564C] dark:text-[#A39B8E]">
+                        {' '}
+                        — {feat.detail}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8 space-y-2.5">
+              {activeFeedbackTier === 'COMPLETE_PRO' && checkoutError && (
+                <div className="flex items-start gap-2 rounded-xl border border-[#B91C1C]/35 bg-[#B91C1C]/10 p-3 text-xs text-[#991B1B] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{checkoutError}</span>
+                </div>
               )}
-            </button>
+              {activeFeedbackTier === 'COMPLETE_PRO' && authPrompt && (
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-[#14532D]/30 bg-[#14532D]/10 p-3 text-xs text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                  <span>{copy.redirectingSignIn}</span>
+                  <Link
+                    href="/login?next=/pricing"
+                    className="font-semibold underline"
+                  >
+                    {copy.signInArrow}
+                  </Link>
+                </div>
+              )}
+
+              <button
+                type="button"
+                disabled={
+                  checkoutLoadingTier !== null ||
+                  isCompleteProProfile(authenticatedProfile)
+                }
+                onClick={() => handleCheckout('COMPLETE_PRO')}
+                className={`inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14532D] py-3.5 text-sm font-semibold text-[#FBF8F1] shadow-[0_4px_14px_rgba(20,83,45,0.28)] transition hover:bg-[#114526] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#34A876] dark:text-[#141311] dark:hover:bg-[#2E996B] ${bodyLangFont}`}
+              >
+                {checkoutLoadingTier === 'COMPLETE_PRO' ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    {copy.openingRazorpay}
+                  </>
+                ) : isCompleteProProfile(authenticatedProfile) ? (
+                  copy.activePlan
+                ) : (
+                  `${copy.completeCtaPrefix} ${formatPaiseAsRupees(
+                    completePrice.finalPaise
+                  )}`
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Trust Strip + Full Comparison Link */}
+      {/* Calm "Try Free First" Reassurance Note */}
+      <TryFreeReassuranceNote />
+
+      {/* Payment Security Strip */}
       <div
-        className={`relative mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
+        className={`relative mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs text-[#5C564C] dark:text-[#A39B8E] ${bodyLangFont}`}
       >
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="h-4 w-4 text-[#14532D] dark:text-[#34A876]" />
@@ -557,13 +628,17 @@ export default function PricingSection() {
           <ShieldCheck className="h-4 w-4 text-[#14532D] dark:text-[#34A876]" />
           {copy.trustVerified}
         </span>
-        <Link
-          href="/pricing"
-          className="font-semibold text-[#14532D] underline decoration-[#14532D]/35 underline-offset-4 transition hover:opacity-80 dark:text-[#34A876] dark:decoration-[#34A876]/35"
-        >
-          {copy.fullComparison}
-        </Link>
+        <span className="inline-flex items-center gap-1.5">
+          <ShieldCheck className="h-4 w-4 text-[#14532D] dark:text-[#34A876]" />
+          {copy.trustNoRenewal}
+        </span>
       </div>
+
+      {/* Bold Always-Visible Side-by-Side Comparison Table Directly Below Pricing Cards */}
+      <PricingComparisonTable
+        gsPriceDisplay={formatPaiseAsRupees(gsPrice.finalPaise)}
+        completePriceDisplay={formatPaiseAsRupees(completePrice.finalPaise)}
+      />
     </section>
   );
 }

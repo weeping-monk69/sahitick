@@ -73,9 +73,10 @@ const COPY = {
         body: 'किसी भी प्रश्न के अंदर भाषा बदलें।',
       },
     ],
-    seatTitle: 'फाउंडिंग सीट ₹399 — GS-1 + CSAT पूरा एक्सेस',
-    seatBody: 'PYQs + मॉक्स + मिस्टेक वॉल्ट, एक ही सीट में।',
-    seatCta: 'प्राइसिंग देखें',
+    seatTitle: 'कम्प्लीट प्रीलिम्स पास ₹699 · GS-1 फाउंडेशन ₹399',
+    seatBody:
+      'फुल-सीज़न करंट अफेयर्स इंजन + कम्प्लीट CSAT वॉल्ट + अराउंड-PYQ ड्रिल्स + 8-Signal ऑडिट। अपग्रेड से पहले फ्री GS-1 व CSAT डायग्नोस्टिक मॉक देकर क्वालिटी खुद जाँचें।',
+    seatCta: 'प्लान्स की तुलना देखें',
   },
   en: {
     headline:
@@ -123,9 +124,10 @@ const COPY = {
         body: 'Change language inside any question.',
       },
     ],
-    seatTitle: 'Founding Seat ₹399 — Full GS-1 + CSAT access',
-    seatBody: 'PYQs + Mocks + Mistake Vault in one seat.',
-    seatCta: 'View Pricing',
+    seatTitle: 'Complete Prelims Pass ₹699 · GS-1 Foundation ₹399',
+    seatBody:
+      'Full-Season Current Affairs Engine + Complete CSAT Qualifier Vault + Around-PYQ Drills + 8-Signal Audit. Try our free GS-1 & CSAT diagnostic mocks before upgrading.',
+    seatCta: 'Compare Plans',
   },
 } as const;
 

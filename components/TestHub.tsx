@@ -605,7 +605,7 @@ export default function TestHub({
               </h3>
             </div>
             <span className="rounded-full border border-[#DED5C3] bg-[#EDE6D6]/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
-              CSE 2027 · FOUNDING SEAT
+              CSE 2027 · PRELIMS PASS
             </span>
           </div>
 
@@ -678,8 +678,8 @@ export default function TestHub({
             }`}
           >
             {isHi
-              ? '₹399 / ₹599 Founding Seat में सभी 20 मॉक्स अपने-आप अनलॉक होंगे—कोई एक्स्ट्रा चार्ज नहीं।'
-              : 'All 20 mocks unlock automatically inside your ₹399 / ₹599 Founding Seat—zero extra fees.'}
+              ? '₹399 GS-1 फाउंडेशन और ₹699 कम्प्लीट प्रीलिम्स पास में सभी 20 GS-1 मॉक्स अपने-आप अनलॉक होंगे—कोई एक्स्ट्रा चार्ज नहीं।'
+              : 'All 20 GS-1 mocks unlock automatically inside your ₹399 GS-1 Foundation or ₹699 Complete Prelims Pass—zero extra fees.'}
           </p>
           </>
           )}
