@@ -500,8 +500,8 @@ function AtlasInlineLabels({
       const effW = w * Math.cos(rad) + h * Math.sin(rad);
       const effH = h * Math.cos(rad) + w * Math.sin(rad) * 0.45;
 
-      // Offset point labels slightly below the marker icon so they never cover the pin
-      const centerY = item.kind === 'point' ? pt.y + 20 : pt.y;
+      // Offset point labels cleanly below the circular marker icon & pulse ring
+      const centerY = item.kind === 'point' ? pt.y + 30 : pt.y;
       const box = {
         x1: pt.x - effW / 2 - 4,
         y1: centerY - effH / 2 - 3,
@@ -567,7 +567,6 @@ function AtlasInlineLabels({
                 ? 'font-size:10.5px;font-weight:700;letter-spacing:0.015em;'
                 : 'font-size:10px;font-weight:700;letter-spacing:0.01em;';
 
-        const yShift = item.kind === 'point' ? 19 : 0;
         const scale = isHovered || isSelected || isRevealed ? 1.09 : 1;
 
         const pyqMark =
@@ -575,9 +574,20 @@ function AtlasInlineLabels({
             ? `<span style="display:inline-block;width:5px;height:5px;border-radius:9999px;background:#D97706;margin-left:3px;vertical-align:middle;"></span>`
             : '';
 
+        // Use explicit `width:max-content;position:absolute;left:0;top:0;` so `translate(-50%, ...)`
+        // truly centers text around the anchor point (0x0 divIcon otherwise resolves -50% as 0px!).
+        // Point-marker labels anchor 22px cleanly below the pin center so the marker / pulse ring
+        // never covers the opening letters.
+        const labelTransform =
+          item.kind === 'point'
+            ? `translate(-50%, 22px) scale(${scale})`
+            : `translate(-50%, -50%) rotate(${item.angleDeg}deg) scale(${scale})`;
+        const transformOrigin =
+          item.kind === 'point' ? 'top center' : 'center center';
+
         const icon = L.divIcon({
           className: 'sahitick-inline-label',
-          html: `<div class="${haloClass}" style="transform:translate(-50%, calc(-50% + ${yShift}px)) rotate(${item.angleDeg}deg) scale(${scale});color:${textColor};${fontStyle}white-space:nowrap;pointer-events:none;transition:opacity 180ms ease, transform 180ms ease;">${escapeHtml(
+          html: `<div class="${haloClass}" style="position:absolute;left:0;top:0;width:max-content;text-align:center;transform:${labelTransform};transform-origin:${transformOrigin};color:${textColor};${fontStyle}white-space:nowrap;pointer-events:none;transition:opacity 180ms ease, transform 180ms ease;">${escapeHtml(
             item.text
           )}${pyqMark}</div>`,
           iconSize: [0, 0],
@@ -911,6 +921,170 @@ function EditorialTooltipCard({
 }
 
 // ============================================================================
+// Dynamic Edge-Aware Hover Tooltip (Zero Top Clipping + Above Map HUD Controls)
+// ============================================================================
+
+type DynamicTooltipDirection = 'top' | 'bottom' | 'left' | 'right';
+
+interface ActiveHoverTooltipState {
+  loc: MapLocationWithQuestions;
+  rank?: number;
+  point: { x: number; y: number };
+  direction: DynamicTooltipDirection;
+  offset: [number, number];
+  containerWidth: number;
+  containerHeight: number;
+  effectiveRightEdge: number;
+}
+
+function MapInstanceBridge({
+  mapRef,
+  onViewportMove,
+}: {
+  mapRef: React.MutableRefObject<L.Map | null>;
+  onViewportMove: () => void;
+}) {
+  const map = useMap();
+
+  useEffect(() => {
+    mapRef.current = map;
+    return () => {
+      if (mapRef.current === map) {
+        mapRef.current = null;
+      }
+    };
+  }, [map, mapRef]);
+
+  useMapEvents({
+    movestart: onViewportMove,
+    zoomstart: onViewportMove,
+  });
+
+  return null;
+}
+
+function clampNum(val: number, min: number, max: number): number {
+  if (min > max) return val;
+  return Math.max(min, Math.min(max, val));
+}
+
+function EdgeAwareHoverTooltipOverlay({
+  tooltip,
+  isHi,
+}: {
+  tooltip: ActiveHoverTooltipState | null;
+  isHi: boolean;
+}) {
+  if (!tooltip) return null;
+
+  const {
+    loc,
+    rank,
+    point,
+    direction,
+    offset,
+    containerWidth,
+    containerHeight,
+    effectiveRightEdge,
+  } = tooltip;
+
+  const halfCardW = 142;
+  const sideMargin = 12;
+  const maxRight = Math.max(260, effectiveRightEdge);
+
+  let style: React.CSSProperties;
+  let caretStyle: React.CSSProperties;
+  let caretBorderClass = '';
+
+  if (direction === 'bottom') {
+    const x =
+      maxRight > halfCardW * 2 + sideMargin * 2
+        ? clampNum(point.x + offset[0], halfCardW + sideMargin, maxRight - halfCardW - sideMargin)
+        : clampNum(point.x + offset[0], sideMargin + 100, Math.max(sideMargin + 100, containerWidth - 112));
+    const y = point.y + offset[1];
+    const caretDeltaX = clampNum(point.x - x, -96, 96);
+    style = {
+      left: `${x}px`,
+      top: `${y}px`,
+      transform: 'translate(-50%, 0%)',
+    };
+    caretStyle = {
+      left: `calc(50% + ${caretDeltaX}px)`,
+      top: '-5px',
+      transform: 'translateX(-50%) rotate(45deg)',
+    };
+    caretBorderClass = 'border-l border-t';
+  } else if (direction === 'left') {
+    const x = Math.max(sideMargin + 210, point.x + offset[0]);
+    const y = clampNum(point.y + offset[1], 88, Math.max(88, containerHeight - 88));
+    const caretDeltaY = clampNum(point.y - y, -34, 34);
+    style = {
+      left: `${x}px`,
+      top: `${y}px`,
+      transform: 'translate(-100%, -50%)',
+    };
+    caretStyle = {
+      right: '-5px',
+      top: `calc(50% + ${caretDeltaY}px)`,
+      transform: 'translateY(-50%) rotate(45deg)',
+    };
+    caretBorderClass = 'border-r border-t';
+  } else if (direction === 'right') {
+    const x = Math.min(maxRight - 210, point.x + offset[0]);
+    const y = clampNum(point.y + offset[1], 88, Math.max(88, containerHeight - 88));
+    const caretDeltaY = clampNum(point.y - y, -34, 34);
+    style = {
+      left: `${x}px`,
+      top: `${y}px`,
+      transform: 'translate(0%, -50%)',
+    };
+    caretStyle = {
+      left: '-5px',
+      top: `calc(50% + ${caretDeltaY}px)`,
+      transform: 'translateY(-50%) rotate(45deg)',
+    };
+    caretBorderClass = 'border-l border-b';
+  } else {
+    // Default 'top'
+    const x =
+      maxRight > halfCardW * 2 + sideMargin * 2
+        ? clampNum(point.x + offset[0], halfCardW + sideMargin, maxRight - halfCardW - sideMargin)
+        : clampNum(point.x + offset[0], sideMargin + 100, Math.max(sideMargin + 100, containerWidth - 112));
+    const y = point.y + offset[1];
+    const caretDeltaX = clampNum(point.x - x, -96, 96);
+    style = {
+      left: `${x}px`,
+      top: `${y}px`,
+      transform: 'translate(-50%, -100%)',
+    };
+    caretStyle = {
+      left: `calc(50% + ${caretDeltaX}px)`,
+      bottom: '-5px',
+      transform: 'translateX(-50%) rotate(45deg)',
+    };
+    caretBorderClass = 'border-r border-b';
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-[23] overflow-hidden"
+    >
+      <div
+        style={style}
+        className="pointer-events-none absolute rounded-xl border border-[#DED5C3] bg-[#FBF8F1]/[0.97] px-[11px] py-[9px] text-[#1A1815] shadow-[0_12px_30px_rgba(26,24,21,0.16),0_2px_6px_rgba(26,24,21,0.08)] backdrop-blur-md transition-opacity duration-150 dark:border-[#2E2A24] dark:bg-[#1D1B18]/[0.96] dark:text-[#F3EFE6] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+      >
+        <span
+          style={caretStyle}
+          className={`pointer-events-none absolute h-2.5 w-2.5 border-[#DED5C3] bg-[#FBF8F1]/[0.97] dark:border-[#2E2A24] dark:bg-[#1D1B18]/[0.96] ${caretBorderClass}`}
+        />
+        <EditorialTooltipCard loc={loc} isHi={isHi} rank={rank} />
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
 // Main Atlas Map Canvas
 // ============================================================================
 
@@ -936,8 +1110,11 @@ export default function InteractiveMapCanvas({
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
 
+  const mapRef = useRef<L.Map | null>(null);
   const [useTopoOsmFallback, setUseTopoOsmFallback] = useState(false);
   const [hoveredFeatureId, setHoveredFeatureId] = useState<string | null>(null);
+  const [hoverTooltip, setHoverTooltip] =
+    useState<ActiveHoverTooltipState | null>(null);
   const [hoveredStateName, setHoveredStateName] = useState<string | null>(null);
   const [indiaStatesData, setIndiaStatesData] =
     useState<IndiaStatesOverlayData | null>(() => cachedIndiaStates);
@@ -963,6 +1140,7 @@ export default function InteractiveMapCanvas({
   useEffect(() => {
     if (hoveredFeatureId && !locations.some((l) => l.id === hoveredFeatureId)) {
       setHoveredFeatureId(null);
+      setHoverTooltip(null);
     }
   }, [locations, hoveredFeatureId]);
 
@@ -1009,6 +1187,83 @@ export default function InteractiveMapCanvas({
 
   const isRecallActive = Boolean(recallTargetId);
   const suppressTooltips = hideLabelsForQuiz || isRecallActive;
+
+  useEffect(() => {
+    if (suppressTooltips) {
+      setHoverTooltip(null);
+    }
+  }, [suppressTooltips]);
+
+  // Compute edge-aware tooltip placement via `map.latLngToContainerPoint(latlng)`
+  // with `sticky: false` and `interactive: false` so tooltips never flicker, clip, or block clicks.
+  const openFeatureHover = useCallback(
+    (
+      loc: MapLocationWithQuestions,
+      anchorLatLng: LatLngTuple,
+      rank?: number
+    ) => {
+      setHoveredStateName(null);
+      setHoveredFeatureId(loc.id);
+
+      if (suppressTooltips) {
+        setHoverTooltip(null);
+        return;
+      }
+
+      const map = mapRef.current;
+      if (!map) return;
+
+      const point = map.latLngToContainerPoint(
+        L.latLng(anchorLatLng[0], anchorLatLng[1])
+      );
+      const size = map.getSize();
+      const containerWidth = size.x;
+      const containerHeight = size.y;
+      const effectiveRightEdge =
+        hasRightInspector && containerWidth >= 1024
+          ? containerWidth - 408
+          : containerWidth;
+
+      let direction: DynamicTooltipDirection = 'top';
+      let offset: [number, number] = [0, -14];
+
+      if (point.y < 180) {
+        direction = 'bottom';
+        offset = [0, 14];
+      } else if (
+        (point.x > containerWidth - 260 ||
+          point.x > effectiveRightEdge - 260) &&
+        point.x >= 285
+      ) {
+        direction = 'left';
+        offset = [-16, 0];
+      } else if (point.x < 150 && effectiveRightEdge - point.x >= 285) {
+        direction = 'right';
+        offset = [16, 0];
+      }
+
+      setHoverTooltip({
+        loc,
+        rank,
+        point: { x: point.x, y: point.y },
+        direction,
+        offset,
+        containerWidth,
+        containerHeight,
+        effectiveRightEdge,
+      });
+    },
+    [suppressTooltips, hasRightInspector]
+  );
+
+  const closeFeatureHover = useCallback((locId: string) => {
+    setHoveredFeatureId((prev) => (prev === locId ? null : prev));
+    setHoverTooltip((prev) => (prev?.loc.id === locId ? null : prev));
+  }, []);
+
+  const handleViewportMoveClearTooltip = useCallback(() => {
+    setHoverTooltip(null);
+  }, []);
 
   // Spatial Order Ranks (1, 2, 3...) for currently visible locations
   const spatialRanks = useMemo(
@@ -1293,6 +1548,10 @@ export default function InteractiveMapCanvas({
         .leaflet-bottom {
           z-index: 15 !important;
         }
+        .leaflet-tooltip-pane {
+          z-index: 650 !important;
+          pointer-events: none !important;
+        }
         /* SahiTick Editorial Warm Ivory Floating Tooltip */
         .leaflet-tooltip.atlas-editorial-tooltip {
           background: rgba(251, 248, 241, 0.97) !important;
@@ -1328,6 +1587,12 @@ export default function InteractiveMapCanvas({
         }
         .dark .leaflet-tooltip-bottom.atlas-editorial-tooltip::before {
           border-bottom-color: rgba(29, 27, 24, 0.96) !important;
+        }
+        .dark .leaflet-tooltip-left.atlas-editorial-tooltip::before {
+          border-left-color: rgba(29, 27, 24, 0.96) !important;
+        }
+        .dark .leaflet-tooltip-right.atlas-editorial-tooltip::before {
+          border-right-color: rgba(29, 27, 24, 0.96) !important;
         }
         /* Ultra-subtle State Orientation Tooltip */
         .leaflet-tooltip.atlas-state-tooltip {
@@ -1392,6 +1657,11 @@ export default function InteractiveMapCanvas({
           }
         />
 
+        <MapInstanceBridge
+          mapRef={mapRef}
+          onViewportMove={handleViewportMoveClearTooltip}
+        />
+
         <MapViewportController
           region={region}
           filterKey={resolvedFilterKey}
@@ -1452,6 +1722,7 @@ export default function InteractiveMapCanvas({
                   {!suppressTooltips && !hoveredFeatureId && (
                     <Tooltip
                       sticky
+                      interactive={false}
                       direction="top"
                       offset={[0, -6]}
                       opacity={0.92}
@@ -1534,33 +1805,20 @@ export default function InteractiveMapCanvas({
                         : 0.16,
                 }}
                 eventHandlers={{
-                  click: () => onSelectLocation(loc),
-                  mouseover: () => {
-                    setHoveredStateName(null);
-                    setHoveredFeatureId(loc.id);
+                  click: () => {
+                    setHoverTooltip(null);
+                    onSelectLocation(loc);
                   },
-                  mouseout: () =>
-                    setHoveredFeatureId((prev) =>
-                      prev === loc.id ? null : prev
-                    ),
+                  mouseover: (e) => {
+                    openFeatureHover(
+                      loc,
+                      [e.latlng.lat, e.latlng.lng],
+                      spatialRanks.get(loc.id)
+                    );
+                  },
+                  mouseout: () => closeFeatureHover(loc.id),
                 }}
-              >
-                {!suppressTooltips && (
-                  <Tooltip
-                    sticky
-                    direction="top"
-                    offset={[0, -8]}
-                    opacity={1}
-                    className="atlas-editorial-tooltip"
-                  >
-                    <EditorialTooltipCard
-                      loc={loc}
-                      isHi={isHi}
-                      rank={spatialRanks.get(loc.id)}
-                    />
-                  </Tooltip>
-                )}
-              </Polygon>
+              />
             );
           })}
         </Pane>
@@ -1580,33 +1838,20 @@ export default function InteractiveMapCanvas({
                 lineJoin: 'round',
               }}
               eventHandlers={{
-                click: () => onSelectLocation(loc),
-                mouseover: () => {
-                  setHoveredStateName(null);
-                  setHoveredFeatureId(loc.id);
+                click: () => {
+                  setHoverTooltip(null);
+                  onSelectLocation(loc);
                 },
-                mouseout: () =>
-                  setHoveredFeatureId((prev) =>
-                    prev === loc.id ? null : prev
-                  ),
+                mouseover: (e) => {
+                  openFeatureHover(
+                    loc,
+                    [e.latlng.lat, e.latlng.lng],
+                    spatialRanks.get(loc.id)
+                  );
+                },
+                mouseout: () => closeFeatureHover(loc.id),
               }}
-            >
-              {!suppressTooltips && (
-                <Tooltip
-                  sticky
-                  direction="top"
-                  offset={[0, -10]}
-                  opacity={1}
-                  className="atlas-editorial-tooltip"
-                >
-                  <EditorialTooltipCard
-                    loc={loc}
-                    isHi={isHi}
-                    rank={spatialRanks.get(loc.id)}
-                  />
-                </Tooltip>
-              )}
-            </Polyline>
+            />
           ))}
         </Pane>
 
@@ -1757,33 +2002,20 @@ export default function InteractiveMapCanvas({
                     lineJoin: 'round',
                   }}
                   eventHandlers={{
-                    click: () => onSelectLocation(loc),
-                    mouseover: () => {
-                      setHoveredStateName(null);
-                      setHoveredFeatureId(loc.id);
+                    click: () => {
+                      setHoverTooltip(null);
+                      onSelectLocation(loc);
                     },
-                    mouseout: () =>
-                      setHoveredFeatureId((prev) =>
-                        prev === loc.id ? null : prev
-                      ),
+                    mouseover: (e) => {
+                      openFeatureHover(
+                        loc,
+                        [e.latlng.lat, e.latlng.lng],
+                        spatialRanks.get(loc.id)
+                      );
+                    },
+                    mouseout: () => closeFeatureHover(loc.id),
                   }}
-                >
-                  {!suppressTooltips && (
-                    <Tooltip
-                      sticky
-                      direction="top"
-                      offset={[0, -10]}
-                      opacity={1}
-                      className="atlas-editorial-tooltip"
-                    >
-                      <EditorialTooltipCard
-                        loc={loc}
-                        isHi={isHi}
-                        rank={spatialRanks.get(loc.id)}
-                      />
-                    </Tooltip>
-                  )}
-                </Polyline>
+                />
 
                 {(isHovered || isSelected || isRecallTarget) && (
                   <Polyline
@@ -1930,12 +2162,12 @@ export default function InteractiveMapCanvas({
                 opacity={isDimmed ? 0.25 : 1}
                 zIndexOffset={420}
                 eventHandlers={{
-                  click: () => onSelectLocation(loc),
-                  mouseover: () => setHoveredFeatureId(loc.id),
-                  mouseout: () =>
-                    setHoveredFeatureId((prev) =>
-                      prev === loc.id ? null : prev
-                    ),
+                  click: () => {
+                    setHoverTooltip(null);
+                    onSelectLocation(loc);
+                  },
+                  mouseover: () => openFeatureHover(loc, position, rank),
+                  mouseout: () => closeFeatureHover(loc.id),
                 }}
               />
             );
@@ -2000,35 +2232,27 @@ export default function InteractiveMapCanvas({
               opacity={markerOpacity}
               zIndexOffset={zIndexOffset}
               eventHandlers={{
-                click: () => onSelectLocation(loc),
-                mouseover: () => {
-                  setHoveredStateName(null);
-                  setHoveredFeatureId(loc.id);
+                click: () => {
+                  setHoverTooltip(null);
+                  onSelectLocation(loc);
                 },
-                mouseout: () =>
-                  setHoveredFeatureId((prev) =>
-                    prev === loc.id ? null : prev
-                  ),
+                mouseover: () => {
+                  openFeatureHover(loc, [loc.lat, loc.lng], rankNumber);
+                },
+                mouseout: () => closeFeatureHover(loc.id),
               }}
-            >
-              {!suppressTooltips && (
-                <Tooltip
-                  direction="top"
-                  offset={[0, -14]}
-                  opacity={1}
-                  className="atlas-editorial-tooltip"
-                >
-                  <EditorialTooltipCard
-                    loc={loc}
-                    isHi={isHi}
-                    rank={rankNumber}
-                  />
-                </Tooltip>
-              )}
-            </Marker>
+            />
           );
         })}
       </MapContainer>
+
+      {/* ================================================================== */}
+      {/* Dynamic Edge-Aware Hover Tooltip Layer (z-[23] > Top HUD z-[22],   */}
+      {/* strictly below Inspector Drawer z-[25], Navbar z-40 & Modals z-50) */}
+      {/* ================================================================== */}
+      {!suppressTooltips && (
+        <EdgeAwareHoverTooltipOverlay tooltip={hoverTooltip} isHi={isHi} />
+      )}
 
       {/* ================================================================== */}
       {/* Bottom-Left Compact Semantic Legend Pill (Hidden during Recall)    */}
