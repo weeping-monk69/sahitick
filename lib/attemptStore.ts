@@ -268,6 +268,162 @@ export async function submitQuizAttempt(params: {
   };
 }
 
+/**
+ * Persists an inline Micro-Theme or Mapping practice session using the exact
+ * 8-Factor Negative-Marking Diagnostic Engine and syncs wrong/guessed questions
+ * automatically into Mistake Vault (Supabase + localStorage mirror).
+ */
+export async function submitInlinePracticeAttempt(params: {
+  sessionTitle: string;
+  sessionSource: 'MICRO_THEME' | 'MAPPING';
+  microThemeId?: string | null;
+  questions: Question[];
+  liveTelemetryList: LiveQuestionTelemetry[];
+  startedAt: string;
+}): Promise<{
+  attempt: Attempt;
+  telemetryRows: QuestionTelemetry[];
+  diagnostic: ReturnType<typeof analyzeAttemptDiagnostics>;
+  savedTo: 'supabase+local' | 'local';
+}> {
+  const { profile } = await getActiveProfile();
+  const attemptId = generateUuid();
+  const submittedAt = new Date().toISOString();
+
+  const diagnostic = analyzeAttemptDiagnostics({
+    questions: params.questions,
+    telemetryList: params.liveTelemetryList,
+    paperType: 'GS_1',
+  });
+
+  const telemetryRows: QuestionTelemetry[] = diagnostic.question_results.map(
+    (res) => ({
+      id: generateUuid(),
+      attempt_id: attemptId,
+      question_id: res.question.id,
+      question_order: res.telemetry.question_order,
+      time_spent_ms: res.telemetry.time_spent_ms,
+      first_click_ms: res.telemetry.first_click_ms,
+      statement_marks: res.telemetry.statement_marks,
+      eliminated_options: res.telemetry.eliminated_options,
+      option_switch_history: res.telemetry.option_switch_history,
+      confidence_tag: res.telemetry.confidence_tag,
+      selected_option: res.telemetry.selected_option,
+      is_correct: res.is_correct,
+      mistake_category: res.mistake_category,
+      selection_verdict: res.selection_verdict,
+    })
+  );
+
+  const isUuid = (val: string | null | undefined): val is string =>
+    Boolean(
+      val &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          val
+        )
+    );
+
+  const attempt: Attempt = {
+    id: attemptId,
+    user_id: profile.id,
+    quiz_id: null,
+    micro_theme_id: params.microThemeId ?? null,
+    session_source: params.sessionSource,
+    session_title: params.sessionTitle,
+    started_at: params.startedAt,
+    submitted_at: submittedAt,
+    net_score: diagnostic.net_score,
+    potential_score: diagnostic.potential_score,
+    raw_correct: diagnostic.raw_correct,
+    raw_wrong: diagnostic.raw_wrong,
+    skipped_count: diagnostic.skipped_count,
+    diagnostic_summary: diagnostic.summary,
+  };
+
+  // 1. Always mirror locally for instant Mistake Vault & personal mastery sync
+  mirrorToLocalStorage(attempt, telemetryRows);
+
+  // 2. Persist to Supabase when signed in and questions are DB-backed UUIDs
+  const client = getSupabaseBrowserClient();
+  const allUuidQuestions =
+    params.questions.length > 0 &&
+    params.questions.every((q) => isUuid(q.id));
+
+  if (client && allUuidQuestions) {
+    try {
+      const {
+        data: { user },
+      } = await client.auth.getUser();
+
+      if (user) {
+        const dbAttempt = {
+          id: attempt.id,
+          user_id: user.id,
+          quiz_id: null,
+          micro_theme_id: isUuid(params.microThemeId)
+            ? params.microThemeId
+            : null,
+          session_source: params.sessionSource,
+          session_title: params.sessionTitle,
+          started_at: attempt.started_at,
+          submitted_at: attempt.submitted_at,
+          net_score: attempt.net_score,
+          potential_score: attempt.potential_score,
+          raw_correct: attempt.raw_correct,
+          raw_wrong: attempt.raw_wrong,
+          skipped_count: attempt.skipped_count,
+          diagnostic_summary: attempt.diagnostic_summary,
+        };
+
+        const { data: savedAttempt, error: attemptErr } = await client
+          .from('attempts')
+          .upsert(dbAttempt)
+          .select('id')
+          .single();
+
+        if (!attemptErr && savedAttempt) {
+          if (telemetryRows.length > 0) {
+            await client.from('question_telemetry').upsert(
+              telemetryRows.map((row) => ({
+                ...row,
+                attempt_id: savedAttempt.id,
+              })),
+              { onConflict: 'attempt_id,question_id' }
+            );
+          }
+
+          const canonicalAttempt: Attempt = {
+            ...attempt,
+            id: savedAttempt.id,
+            user_id: user.id,
+          };
+          const canonicalTelemetry = telemetryRows.map((r) => ({
+            ...r,
+            attempt_id: savedAttempt.id,
+          }));
+          mirrorToLocalStorage(canonicalAttempt, canonicalTelemetry);
+
+          return {
+            attempt: canonicalAttempt,
+            telemetryRows: canonicalTelemetry,
+            diagnostic,
+            savedTo: 'supabase+local',
+          };
+        }
+      }
+    } catch {
+      // Keep local mirror gracefully without blocking the instant inline report
+    }
+  }
+
+  return {
+    attempt,
+    telemetryRows,
+    diagnostic,
+    savedTo: 'local',
+  };
+}
+
 // ============================================================================
 // Deterministic Sample Demo Attempt (Powers `/report/demo` & Vault Preview)
 // ============================================================================

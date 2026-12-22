@@ -318,7 +318,10 @@ function LoginPageInner() {
                         : 'border border-[#DED5C3] bg-[#EDE6D6] text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]'
                     }`}
                   >
-                    {getPlanDisplayLabel(activeProfile.plan_tier)}
+                    {getPlanDisplayLabel(
+                      activeProfile.plan_tier,
+                      activeProfile.email
+                    )}
                   </span>
                 </div>
 

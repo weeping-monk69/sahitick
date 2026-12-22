@@ -55,6 +55,11 @@ import {
   type SignalCode,
 } from '@/lib/signals';
 import {
+  fetchSyllabusTrends,
+  getAllLocalPracticeQuestions,
+  getLocalMicroThemeLabelMap,
+} from '@/lib/exploreData';
+import {
   getActiveProfile,
   getQuizzesWithMeta,
   isSupabaseConfigured,
@@ -68,7 +73,11 @@ import type {
   Quiz,
 } from '@/types/diagnostic';
 
-type GroupByMode = 'subject' | 'concept_cluster' | 'mistake_category';
+type GroupByMode =
+  | 'subject'
+  | 'micro_theme'
+  | 'concept_cluster'
+  | 'mistake_category';
 type RevisionFilter = 'ALL' | 'UNREVISED' | 'REVISED';
 
 interface MistakeVaultEntry {
@@ -94,7 +103,13 @@ export default function MistakeVaultPage() {
   const [telemetryByAttemptId, setTelemetryByAttemptId] = useState<
     Record<string, QuestionTelemetry[]>
   >({});
-  const [allQuestions, setAllQuestions] = useState<Question[]>(SEED_QUESTIONS);
+  const [allQuestions, setAllQuestions] = useState<Question[]>(() => [
+    ...SEED_QUESTIONS,
+    ...getAllLocalPracticeQuestions(),
+  ]);
+  const [microThemeLabels, setMicroThemeLabels] = useState<
+    Record<string, { name: string; name_hi: string | null; subject: string; theme: string }>
+  >(() => getLocalMicroThemeLabelMap());
   const [allQuizzes, setAllQuizzes] = useState<Quiz[]>(SEED_QUIZZES);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [profileSource, setProfileSource] = useState<'supabase' | 'local'>(
@@ -109,6 +124,7 @@ export default function MistakeVaultPage() {
   const [groupBy, setGroupBy] = useState<GroupByMode>('subject');
   const [revisionFilter, setRevisionFilter] = useState<RevisionFilter>('ALL');
   const [subjectFilter, setSubjectFilter] = useState<string>('ALL');
+  const [microThemeFilter, setMicroThemeFilter] = useState<string>('ALL');
   const [mistakeFilter, setMistakeFilter] = useState<'ALL' | MistakeCategory>(
     'ALL'
   );
@@ -119,12 +135,16 @@ export default function MistakeVaultPage() {
   useEffect(() => {
     let active = true;
     async function load() {
-      const [attemptsRes, catalogRes, profileRes, revisionsRes] =
+      const [attemptsRes, catalogRes, profileRes, revisionsRes, trendsRes] =
         await Promise.all([
           getAllAttemptsWithTelemetry(),
           getQuizzesWithMeta(),
           getActiveProfile(),
           loadMistakeRevisionMap(),
+          fetchSyllabusTrends().catch(() => ({
+            subjects: [],
+            source: 'local' as const,
+          })),
         ]);
       if (!active) return;
 
@@ -134,12 +154,26 @@ export default function MistakeVaultPage() {
       setProfileSource(profileRes.source);
       setRevisionMap(revisionsRes.revisionMap);
 
-      if (catalogRes.questions.length > 0) {
-        const merged = new Map<string, Question>();
-        for (const q of SEED_QUESTIONS) merged.set(q.id, q);
-        for (const q of catalogRes.questions) merged.set(q.id, q);
-        setAllQuestions(Array.from(merged.values()));
+      const labelMap = { ...getLocalMicroThemeLabelMap() };
+      for (const s of trendsRes.subjects) {
+        for (const t of s.themes) {
+          for (const mt of t.micro_themes) {
+            labelMap[mt.id] = {
+              name: mt.name,
+              name_hi: mt.name_hi,
+              subject: s.name,
+              theme: t.name,
+            };
+          }
+        }
       }
+      setMicroThemeLabels(labelMap);
+
+      const merged = new Map<string, Question>();
+      for (const q of SEED_QUESTIONS) merged.set(q.id, q);
+      for (const q of getAllLocalPracticeQuestions()) merged.set(q.id, q);
+      for (const q of catalogRes.questions) merged.set(q.id, q);
+      setAllQuestions(Array.from(merged.values()));
       if (catalogRes.quizzes.length > 0) {
         const mergedQz = new Map<string, Quiz>();
         for (const qz of SEED_QUIZZES) mergedQz.set(qz.id, qz);
@@ -188,7 +222,7 @@ export default function MistakeVaultPage() {
       const rows = sourceTelemetry[att.id] ?? [];
       if (rows.length === 0) continue;
 
-      const quiz = quizLookup.get(att.quiz_id);
+      const quiz = att.quiz_id ? quizLookup.get(att.quiz_id) : undefined;
       const attemptQuestions: Question[] = [];
       const seen = new Set<string>();
       const sortedRows = [...rows].sort(
@@ -225,7 +259,8 @@ export default function MistakeVaultPage() {
             mistakeCategory: category,
             wrongCount: 1,
             lastAttemptId: att.id,
-            lastQuizTitle: quiz?.title ?? 'UPSC Prelims Attempt',
+            lastQuizTitle:
+              att.session_title ?? quiz?.title ?? 'UPSC Prelims Attempt',
             lastTimestamp: att.submitted_at ?? att.started_at,
           });
         }
@@ -252,6 +287,23 @@ export default function MistakeVaultPage() {
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
   }, [vaultEntries]);
 
+  const availableMicroThemes = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const entry of vaultEntries) {
+      const mtId = entry.question.micro_theme_id;
+      if (mtId) {
+        counts.set(mtId, (counts.get(mtId) ?? 0) + 1);
+      }
+    }
+    return Array.from(counts.entries())
+      .map(([id, count]) => ({
+        id,
+        label: microThemeLabels[id]?.name ?? 'Micro-Theme',
+        count,
+      }))
+      .sort((a, b) => b.count - a.count);
+  }, [vaultEntries, microThemeLabels]);
+
   const availableMistakes = useMemo(() => {
     const counts = new Map<MistakeCategory, number>();
     for (const entry of vaultEntries) {
@@ -272,6 +324,12 @@ export default function MistakeVaultPage() {
       if (revisionFilter === 'REVISED' && !isRevised) return false;
       if (revisionFilter === 'UNREVISED' && isRevised) return false;
       if (subjectFilter !== 'ALL' && entry.question.subject !== subjectFilter) {
+        return false;
+      }
+      if (
+        microThemeFilter !== 'ALL' &&
+        entry.question.micro_theme_id !== microThemeFilter
+      ) {
         return false;
       }
       if (
@@ -305,6 +363,7 @@ export default function MistakeVaultPage() {
     revisionMap,
     revisionFilter,
     subjectFilter,
+    microThemeFilter,
     mistakeFilter,
     signalFilter,
     searchQuery,
@@ -330,6 +389,14 @@ export default function MistakeVaultPage() {
         key = entry.question.subject;
         title = entry.question.subject;
         subtitle = 'Grouped by UPSC GS-1 Subject';
+      } else if (groupBy === 'micro_theme') {
+        const mtId = entry.question.micro_theme_id;
+        const meta = mtId ? microThemeLabels[mtId] : null;
+        key = mtId ?? `topic:${entry.question.topic}`;
+        title = meta ? pickLang(lang, meta.name, meta.name_hi) : entry.question.topic;
+        subtitle = meta
+          ? `${meta.subject} • ${meta.theme}`
+          : `${entry.question.subject} • ${entry.question.module_name}`;
       } else if (groupBy === 'concept_cluster') {
         key = entry.question.concept_cluster;
         title = entry.question.concept_cluster;
@@ -360,7 +427,7 @@ export default function MistakeVaultPage() {
       list.sort((a, b) => b.items.length - a.items.length);
     }
     return list;
-  }, [filteredEntries, groupBy]);
+  }, [filteredEntries, groupBy, microThemeLabels, lang]);
 
   const revisedCount = useMemo(
     () => vaultEntries.filter((e) => Boolean(revisionMap[e.question.id])).length,
@@ -650,6 +717,10 @@ export default function MistakeVaultPage() {
                         [
                           { key: 'subject', label: copy.subject },
                           {
+                            key: 'micro_theme',
+                            label: isHi ? 'माइक्रो-थीम' : 'Micro-Theme',
+                          },
+                          {
                             key: 'concept_cluster',
                             label: copy.conceptCluster,
                           },
@@ -749,6 +820,41 @@ export default function MistakeVaultPage() {
                       </button>
                     ))}
                   </div>
+
+                  {/* Row 2b: Micro-Theme Filter Pills (shown when micro-theme mistakes exist) */}
+                  {availableMicroThemes.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 border-t border-[#DED5C3] pt-3 dark:border-[#2E2A24]">
+                      <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E]">
+                        <Layers className="h-3 w-3" />
+                        {isHi ? 'माइक्रो-थीम:' : 'Micro-Theme:'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setMicroThemeFilter('ALL')}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                          microThemeFilter === 'ALL'
+                            ? 'bg-[#14532D]/15 font-semibold text-[#14532D] ring-1 ring-[#14532D]/35 dark:bg-[#34A876]/20 dark:text-[#6EE7B7] dark:ring-[#34A876]/40'
+                            : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                        }`}
+                      >
+                        All
+                      </button>
+                      {availableMicroThemes.map((mt) => (
+                        <button
+                          key={mt.id}
+                          type="button"
+                          onClick={() => setMicroThemeFilter(mt.id)}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                            microThemeFilter === mt.id
+                              ? 'bg-[#14532D]/15 font-semibold text-[#14532D] ring-1 ring-[#14532D]/35 dark:bg-[#34A876]/20 dark:text-[#6EE7B7] dark:ring-[#34A876]/40'
+                              : 'border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                          }`}
+                        >
+                          {mt.label} ({mt.count})
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   {/* Row 3: Mistake Category Filter Pills */}
                   <div className="flex flex-wrap items-center gap-1.5 border-t border-[#DED5C3] pt-3 dark:border-[#2E2A24]">

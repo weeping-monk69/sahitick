@@ -302,15 +302,28 @@ export interface Profile {
 
 export interface Question {
   id: string;
+  slug?: string | null;
   paper_type: PaperType;
   source_type: QuestionSourceType;
+  practice_source?: 'PYQ' | 'MOCK';
   exam_source: ExamSource;
   parent_pyq_id: string | null;
   year: number | null;
+  exam_year?: number | null;
   question_number?: number | null;
   official_key_status?: 'OFFICIAL' | 'DROPPED' | 'PROVISIONAL';
   signal_tags?: string[] | null;
   subject: string;
+  subject_id?: string | null;
+  theme_id?: string | null;
+  micro_theme_id?: string | null;
+  question_format?:
+    | 'standard'
+    | 'how_many_pairs'
+    | 'statement_assertion'
+    | 'chronology_order'
+    | 'mapping';
+  map_location_id?: string | null;
   module_name: string;
   topic: string;
   concept_cluster: string;
@@ -325,6 +338,8 @@ export interface Question {
   correct_option: OptionKey;
   explanation: string;
   explanation_hi?: string | null;
+  step_by_step_logic?: string[] | null;
+  step_by_step_logic_hi?: string[] | null;
   selection_tier: SelectionTier;
   trap_keywords: string[];
   trap_keywords_hi?: string[] | null;
@@ -354,7 +369,10 @@ export interface Quiz {
 export interface Attempt {
   id: string;
   user_id: string;
-  quiz_id: string;
+  quiz_id: string | null;
+  micro_theme_id?: string | null;
+  session_source?: 'QUIZ' | 'MICRO_THEME' | 'MAPPING';
+  session_title?: string | null;
   started_at: string;
   submitted_at: string | null;
   net_score: number | null;

@@ -1,0 +1,3330 @@
+{
+  "version": 3,
+  "region": "india",
+  "pillar": "environment",
+  "locations": [
+    {
+      "slug": "kaziranga-national-park",
+      "name": "Kaziranga National Park & Tiger Reserve",
+      "name_hi": "काजीरंगा राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Assam",
+      "era_or_period": null,
+      "lat": 26.5775,
+      "lng": 93.1711,
+      "zoom_level": 8,
+      "is_free_sample": true,
+      "pyq_years": [
+        2015,
+        2020,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Kaziranga",
+        "short_label_hi": "काजीरंगा",
+        "label_tier": 1,
+        "biome": "Brahmaputra Alluvial Floodplain Grasslands",
+        "flagship_species": [
+          {
+            "name": "Greater One-Horned Rhinoceros",
+            "iucn": "VU"
+          },
+          {
+            "name": "Eastern Swamp Deer (Barasingha)",
+            "iucn": "VU"
+          },
+          {
+            "name": "Wild Water Buffalo",
+            "iucn": "EN"
+          },
+          {
+            "name": "Bengal Florican",
+            "iucn": "CR"
+          }
+        ],
+        "rivers_passing": [
+          "Brahmaputra",
+          "Diphlu",
+          "Mora Diphlu",
+          "Mora Dhansiri"
+        ],
+        "tooltip_hook": "UNESCO World Heritage (1985); ~2/3 of world’s One-Horned Rhinos & \"Big Five\" floodplain megafauna",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (1985); विश्व के लगभग दो-तिहाई एक सींग वाले गैंडों का आवास"
+      },
+      "quick_facts": [
+        "UNESCO Natural World Heritage Site (1985) and Important Bird Area (IBA) along the southern floodplain of the Brahmaputra.",
+        "Harbors ~2/3 of the world’s Greater One-Horned Rhinoceroses (VU) alongside the \"Big Five\": Rhino, Tiger, Elephant, Wild Water Buffalo (EN), and Eastern Swamp Deer.",
+        "Drained by Brahmaputra (north boundary), Diphlu, Mora Diphlu, and Mora Dhansiri; NH-37/715 passes along its southern edge toward Karbi Anglong hills.",
+        "Annual Brahmaputra floods flush invasive weeds and maintain tall elephant-grass ecosystems."
+      ],
+      "quick_facts_hi": [
+        "यूनेस्को विश्व प्राकृतिक धरोहर (1985); ब्रह्मपुत्र के दक्षिणी बाढ़ के मैदान में स्थित।",
+        "विश्व के लगभग दो-तिहाई एक सींग वाले गैंडों (VU), बाघ, हाथी, जंगली भैंसे (EN) और दलदली हिरण का प्रमुख आवास।",
+        "ब्रह्मपुत्र, दिफलू, मोरा दिफलू व मोरा धनसिरी नदियाँ इसके पास/भीतर बहती हैं।"
+      ]
+    },
+    {
+      "slug": "manas-national-park-assam",
+      "name": "Manas National Park & Tiger Reserve",
+      "name_hi": "मानस राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Assam",
+      "era_or_period": null,
+      "lat": 26.6594,
+      "lng": 91.0011,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Manas TR",
+        "short_label_hi": "मानस",
+        "label_tier": 2,
+        "biome": "Eastern Himalayan Foothill Terai–Bhabar Grasslands",
+        "flagship_species": [
+          {
+            "name": "Pygmy Hog",
+            "iucn": "EN"
+          },
+          {
+            "name": "Golden Langur",
+            "iucn": "EN"
+          },
+          {
+            "name": "Hispid Hare",
+            "iucn": "EN"
+          },
+          {
+            "name": "Assam Roofed Turtle",
+            "iucn": "EN"
+          }
+        ],
+        "rivers_passing": [
+          "Manas",
+          "Beki"
+        ],
+        "tooltip_hook": "UNESCO Heritage & Biosphere Reserve contiguous with Royal Manas (Bhutan); Pygmy Hog & Golden Langur",
+        "tooltip_hook_hi": "यूनेस्को धरोहर व भूटान के रॉयल मानस से जुड़ाव; पिग्मी हॉग व गोल्डन लंगूर का आवास"
+      },
+      "quick_facts": [
+        "UNESCO Natural World Heritage Site, Project Tiger Reserve, Elephant Reserve, and Biosphere Reserve at the Himalayan foothills of Assam.",
+        "Contiguous across the border with Royal Manas National Park in Bhutan; drained by the Manas–Beki river system (major tributary of Brahmaputra).",
+        "Flagship refuge for endemic/threatened Terai specialists: Pygmy Hog (EN), Golden Langur (EN), Hispid Hare (EN), and Bengal Florican (CR)."
+      ],
+      "quick_facts_hi": [
+        "यूनेस्को प्राकृतिक धरोहर, टाइगर रिज़र्व व बायोस्फीयर रिज़र्व; भूटान के रॉयल मानस उद्यान से सटा हुआ।",
+        "मानस और बेकी नदियाँ (ब्रह्मपुत्र की सहायक) इससे होकर बहती हैं।",
+        "पिग्मी हॉग (EN), गोल्डन लंगूर (EN) व हिस्पिड हेयर (EN) का प्रमुख आवास।"
+      ]
+    },
+    {
+      "slug": "namdapha-national-park",
+      "name": "Namdapha National Park & Tiger Reserve",
+      "name_hi": "नामदफा राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Arunachal Pradesh",
+      "era_or_period": null,
+      "lat": 27.492,
+      "lng": 96.386,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2019
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Namdapha",
+        "short_label_hi": "नामदफा",
+        "label_tier": 2,
+        "biome": "Tropical Rainforest to Alpine Snow (200 m–4,571 m)",
+        "flagship_species": [
+          {
+            "name": "Hoolock Gibbon",
+            "iucn": "EN"
+          },
+          {
+            "name": "Snow Leopard",
+            "iucn": "VU"
+          },
+          {
+            "name": "Clouded Leopard",
+            "iucn": "VU"
+          },
+          {
+            "name": "Namdapha Flying Squirrel",
+            "iucn": "CR"
+          }
+        ],
+        "rivers_passing": [
+          "Noa-Dihing"
+        ],
+        "tooltip_hook": "India’s ONLY park with 4 big cats (Tiger, Leopard, Snow & Clouded Leopard) & tropical-to-arctic climate (UPSC 2015)",
+        "tooltip_hook_hi": "भारत का एकमात्र उद्यान जहाँ 4 बड़ी बिल्लियाँ व उष्णकटिबंधीय से आर्कटिक तक जलवायु (UPSC 2015)"
+      },
+      "quick_facts": [
+        "UPSC 2015 PYQ: Spans elevation from ~200 m to 4,571 m (Dapha Bum) — exhibiting tropical, subtropical, temperate, AND arctic/alpine climates in one park!",
+        "Nestled between the Dapha Bum ridge (Mishmi Hills) and Patkai Bum range; traversed by the Noa-Dihing River (tributary of Brahmaputra).",
+        "Only protected area in India naturally hosting FOUR big cat species: Royal Bengal Tiger, Common Leopard, Snow Leopard (VU), and Clouded Leopard (VU).",
+        "Also home to India’s only ape (Hoolock Gibbon, EN) and the Critically Endangered Namdapha Flying Squirrel."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2015 PYQ: 200 मी से 4,571 मी ऊँचाई तक फैला — उष्णकटिबंधीय, उपोष्ण, शीतोष्ण और आर्कटिक चारों जलवायु क्षेत्र।",
+        "नोआ-दिहिंग नदी (ब्रह्मपुत्र की सहायक) इससे बहती है; दफा बुम व पटकाई बुम के बीच स्थित।",
+        "चारों बड़ी बिल्लियों (बाघ, तेंदुआ, हिम तेंदुआ, क्लाउडेड लेपर्ड) और हूलॉक गिबन (EN) का आवास।"
+      ]
+    },
+    {
+      "slug": "keibul-lamjao-national-park",
+      "name": "Keibul Lamjao National Park",
+      "name_hi": "केइबुल लामजाओ राष्ट्रीय उद्यान",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Manipur",
+      "era_or_period": null,
+      "lat": 24.4761,
+      "lng": 93.8165,
+      "zoom_level": 8,
+      "is_free_sample": true,
+      "pyq_years": [
+        2015,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Keibul Lamjao",
+        "short_label_hi": "केइबुल लामजाओ",
+        "label_tier": 1,
+        "biome": "Floating Phumdi Freshwater Marsh (Loktak Lake)",
+        "flagship_species": [
+          {
+            "name": "Sangai (Brow-antlered Deer)",
+            "iucn": "EN"
+          },
+          {
+            "name": "Hog Deer",
+            "iucn": "EN"
+          }
+        ],
+        "rivers_passing": [
+          "Manipur (Imphal) River"
+        ],
+        "tooltip_hook": "World’s ONLY floating National Park on Loktak Lake Phumdis; sole natural refuge of Dancing Deer (Sangai, EN)",
+        "tooltip_hook_hi": "लोकटक झील के फुमडी पर विश्व का एकमात्र तैरता राष्ट्रीय उद्यान; संगाई हिरण (EN) का अंतिम प्राकृतिक आवास"
+      },
+      "quick_facts": [
+        "World’s ONLY floating National Park, formed atop buoyant mats of organic vegetation called \"Phumdis\" on the southern shore of Loktak Lake (Manipur).",
+        "Last remaining natural habitat of the Endangered Sangai (Eld’s / Brow-antlered Deer — Manipur’s \"Dancing Deer\").",
+        "Hydrologically linked to the Manipur/Imphal River basin and threatened by water-level alteration from Ithai Barrage."
+      ],
+      "quick_facts_hi": [
+        "लोकटक झील (मणिपुर) पर तैरते \"फुमडी\" जैव-द्वीपों पर स्थित विश्व का एकमात्र तैरता राष्ट्रीय उद्यान।",
+        "लुप्तप्राय संगाई (\"डांसिंग डियर\", EN) का अंतिम प्राकृतिक आवास।",
+        "इथाई बैराज के जलस्तर बदलाव से फुमडी पारिस्थितिकी प्रभावित हो रही है।"
+      ]
+    },
+    {
+      "slug": "dachigam-national-park",
+      "name": "Dachigam National Park",
+      "name_hi": "दाचीगाम राष्ट्रीय उद्यान",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Jammu & Kashmir",
+      "era_or_period": null,
+      "lat": 34.137,
+      "lng": 75.037,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Dachigam",
+        "short_label_hi": "दाचीगाम",
+        "label_tier": 2,
+        "biome": "Western Himalayan Temperate Coniferous & Alpine",
+        "flagship_species": [
+          {
+            "name": "Kashmir Stag (Hangul)",
+            "iucn": "CR"
+          },
+          {
+            "name": "Himalayan Black Bear",
+            "iucn": "VU"
+          },
+          {
+            "name": "Himalayan Brown Bear",
+            "iucn": "LC"
+          }
+        ],
+        "rivers_passing": [
+          "Dagwan (feeds Dal Lake)",
+          "Jhelum Basin"
+        ],
+        "tooltip_hook": "Last viable wild habitat of Critically Endangered Kashmir Stag (Hangul) in Zabarwan Range near Srinagar",
+        "tooltip_hook_hi": "गंभीर रूप से संकटग्रस्त कश्मीरी हिरण (हंगुल, CR) का अंतिम प्रमुख प्राकृतिक आवास (श्रीनगर के पास)"
+      },
+      "quick_facts": [
+        "Situated in the Zabarwan Range just 22 km from Srinagar; name means \"ten villages\" relocated to protect Srinagar’s drinking water catchment (Dagwan stream).",
+        "Last viable natural stronghold of the Critically Endangered Kashmir Stag (Hangul — only surviving subspecies of European Red Deer in the Indian subcontinent).",
+        "Divided into Lower Dachigam (wintering habitat for Hangul) and Upper Dachigam (Marsar Lake alpine meadows)."
+      ],
+      "quick_facts_hi": [
+        "श्रीनगर के पास ज़बरवान पहाड़ियों में स्थित; दगवान धारा यहीं से डल झील का भरण करती है।",
+        "गंभीर रूप से संकटग्रस्त कश्मीरी स्टैग (हंगुल, CR) का अंतिम प्रमुख प्राकृतिक आवास।"
+      ]
+    },
+    {
+      "slug": "hemis-national-park-ladakh",
+      "name": "Hemis National Park",
+      "name_hi": "हेमिस राष्ट्रीय उद्यान",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Ladakh",
+      "era_or_period": null,
+      "lat": 33.972,
+      "lng": 77.314,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Hemis NP",
+        "short_label_hi": "हेमिस",
+        "label_tier": 2,
+        "biome": "Trans-Himalayan Cold Desert Alpine Steppe",
+        "flagship_species": [
+          {
+            "name": "Snow Leopard",
+            "iucn": "VU"
+          },
+          {
+            "name": "Tibetan Wolf",
+            "iucn": "LC"
+          },
+          {
+            "name": "Bharal (Blue Sheep)",
+            "iucn": "LC"
+          },
+          {
+            "name": "Ladakh Urial",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Indus",
+          "Zanskar",
+          "Markha",
+          "Rumbak"
+        ],
+        "tooltip_hook": "India’s LARGEST National Park (~4,400 km²) & highest-altitude park; \"Snow Leopard Capital of the World\"",
+        "tooltip_hook_hi": "भारत का सबसे बड़ा राष्ट्रीय उद्यान (~4,400 वर्ग किमी); \"विश्व की हिम तेंदुआ राजधानी\""
+      },
+      "quick_facts": [
+        "India’s LARGEST National Park by area (~4,400 km²) and ONLY National Park north of the Greater Himalayas (Trans-Himalayan Ladakh).",
+        "Globally renowned as the \"Snow Leopard Capital\" due to the highest recorded density of Snow Leopards (VU) in any protected area.",
+        "Bounded by the Indus River in the north and Zanskar River catchment (Markha, Sumdah & Rumbak valleys) to the south/west."
+      ],
+      "quick_facts_hi": [
+        "क्षेत्रफल के आधार पर भारत का सबसे बड़ा राष्ट्रीय उद्यान (~4,400 वर्ग किमी) और वृहद हिमालय के उत्तर में स्थित एकमात्र राष्ट्रीय उद्यान।",
+        "हिम तेंदुए (Snow Leopard, VU) के सर्वाधिक घनत्व के कारण प्रसिद्ध।",
+        "उत्तर में सिंधु और पश्चिम में जांस्कर (मार्खा घाटी) नदियाँ इसकी सीमा बनाती हैं।"
+      ]
+    },
+    {
+      "slug": "jim-corbett-tiger-reserve",
+      "name": "Jim Corbett National Park & Tiger Reserve",
+      "name_hi": "जिम कॉर्बेट राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 29.53,
+      "lng": 78.7747,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Jim Corbett",
+        "short_label_hi": "जिम कॉर्बेट",
+        "label_tier": 2,
+        "biome": "Himalayan Foothill Sal Forest & Patli Dun Valley",
+        "flagship_species": [
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Asian Elephant",
+            "iucn": "EN"
+          },
+          {
+            "name": "Gharial",
+            "iucn": "CR"
+          }
+        ],
+        "rivers_passing": [
+          "Ramganga",
+          "Kosi",
+          "Sonanadi"
+        ],
+        "tooltip_hook": "India’s 1st National Park (1936 Hailey NP) & birthplace of Project Tiger (1973); highest tiger density (~260 tigers)",
+        "tooltip_hook_hi": "भारत का पहला राष्ट्रीय उद्यान (1936) व प्रोजेक्ट टाइगर (1973) का उद्गम; रामगंगा नदी प्रवाहित"
+      },
+      "quick_facts": [
+        "India’s FIRST National Park (established 1936 as Hailey National Park) and launch site of Project Tiger on 1 April 1973.",
+        "Consistently records the highest tiger population & density among all Indian Tiger Reserves (~260 tigers in 2022 census).",
+        "Drained by the Ramganga River (flowing through Patli Dun valley & Kalagarh reservoir), Sonanadi, and Kosi River along its eastern boundary."
+      ],
+      "quick_facts_hi": [
+        "भारत का पहला राष्ट्रीय उद्यान (1936, हैली नेशनल पार्क) और 1 अप्रैल 1973 को प्रोजेक्ट टाइगर की शुरुआत यहीं से हुई।",
+        "भारत में बाघों की सर्वाधिक संख्या व घनत्व वाला टाइगर रिज़र्व।",
+        "रामगंगा (पाटली दून), सोनानदी और कोसी नदियाँ इसके क्षेत्र से बहती हैं।"
+      ]
+    },
+    {
+      "slug": "dudhwa-tiger-reserve",
+      "name": "Dudhwa National Park & Tiger Reserve",
+      "name_hi": "दुधवा राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Uttar Pradesh",
+      "era_or_period": null,
+      "lat": 28.494,
+      "lng": 80.68,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Dudhwa TR",
+        "short_label_hi": "दुधवा",
+        "label_tier": 2,
+        "biome": "Terai-Duar Savanna & Wet Sal Forests",
+        "flagship_species": [
+          {
+            "name": "Swamp Deer (Barasingha)",
+            "iucn": "VU"
+          },
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Greater One-Horned Rhinoceros (Reintroduced)",
+            "iucn": "VU"
+          },
+          {
+            "name": "Bengal Florican",
+            "iucn": "CR"
+          }
+        ],
+        "rivers_passing": [
+          "Sharda (Mahakali)",
+          "Suheli",
+          "Mohana",
+          "Geruwa"
+        ],
+        "tooltip_hook": "UP’s premier Terai Arc reserve (Dudhwa + Kishanpur + Katarniaghat); Barasingha & reintroduced Rhinos",
+        "tooltip_hook_hi": "उत्तर प्रदेश का प्रमुख तराई रिज़र्व (दुधवा + किशनपुर + कतर्नियाघाट); बारहसिंगा व पुनर्वासित गैंडे"
+      },
+      "quick_facts": [
+        "Comprises Dudhwa NP, Kishanpur WLS, and Katarniaghat WLS along the Indo–Nepal Terai Arc border in Lakhimpur Kheri & Bahraich (UP).",
+        "Hosts over half of the world’s Northern Swamp Deer (Barasingha) population and a successful Rhino reintroduction program.",
+        "Drained by the Mohana (north border), Suheli (south border), Sharda, and Geruwa (Ghaghara/Karnali) rivers — Katarniaghat is a key Gharial (CR) habitat."
+      ],
+      "quick_facts_hi": [
+        "भारत–नेपाल तराई सीमा पर दुधवा, किशनपुर व कतर्नियाघाट को मिलाकर बना उत्तर प्रदेश का प्रमुख टाइगर रिज़र्व।",
+        "बारहसिंगा (दलदली हिरण) और गैंडा पुनर्वास के लिए प्रसिद्ध; कतर्नियाघाट में घड़ियाल (CR) पाए जाते हैं।",
+        "शारदा, मोहाना, सुहेली और गेरुआ नदियाँ प्रवाहित होती हैं।"
+      ]
+    },
+    {
+      "slug": "ranthambore-tiger-reserve",
+      "name": "Ranthambore National Park & Tiger Reserve",
+      "name_hi": "रणथंभौर राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Rajasthan",
+      "era_or_period": null,
+      "lat": 26.0173,
+      "lng": 76.5026,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Ranthambore",
+        "short_label_hi": "रणथंभौर",
+        "label_tier": 2,
+        "biome": "Dry Deciduous Anogeissus pendula (Dhok) Forest",
+        "flagship_species": [
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Caracal",
+            "iucn": "LC"
+          },
+          {
+            "name": "Marsh Mugger Crocodile",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Banas (North)",
+          "Chambal (South)"
+        ],
+        "tooltip_hook": "Bounded by Banas (N) & Chambal (S) at Aravalli–Vindhya junction; UNESCO Hill Fort of Rajasthan inside park",
+        "tooltip_hook_hi": "उत्तर में बनास व दक्षिण में चंबल से घिरा; अरावली–विंध्य संगम व यूनेस्को रणथंभौर दुर्ग"
+      },
+      "quick_facts": [
+        "Positioned at the exact geological junction of the Aravalli and Vindhya hill ranges in Sawai Madhopur, Rajasthan.",
+        "Bounded naturally by the Banas River to the north and the Chambal River to the south.",
+        "Houses the 10th-century Ranthambore Fort (part of UNESCO Hill Forts of Rajasthan) and Padam Talao lake."
+      ],
+      "quick_facts_hi": [
+        "सवाई माधोपुर (राजस्थान) में अरावली और विंध्य श्रेणियों के संगम पर स्थित।",
+        "उत्तर में बनास नदी और दक्षिण में चंबल नदी इसकी प्राकृतिक सीमा बनाती हैं।",
+        "उद्यान के भीतर यूनेस्को विश्व धरोहर रणथंभौर दुर्ग स्थित है।"
+      ]
+    },
+    {
+      "slug": "desert-national-park-rajasthan",
+      "name": "Desert National Park",
+      "name_hi": "मरुभूमि राष्ट्रीय उद्यान (डेज़र्ट नेशनल पार्क)",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Rajasthan (Jaisalmer / Barmer)",
+      "era_or_period": null,
+      "lat": 26.86,
+      "lng": 70.61,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Desert NP",
+        "short_label_hi": "डेज़र्ट NP",
+        "label_tier": 2,
+        "biome": "Thar Desert Sand Dunes & Scrub Grassland",
+        "flagship_species": [
+          {
+            "name": "Great Indian Bustard (Godawan)",
+            "iucn": "CR"
+          },
+          {
+            "name": "Chinkara (Indian Gazelle)",
+            "iucn": "LC"
+          },
+          {
+            "name": "Indian Desert Fox",
+            "iucn": "LC"
+          }
+        ],
+        "rivers_passing": [
+          "Ephemeral desert drainage (No perennial river)"
+        ],
+        "tooltip_hook": "UPSC 2020 PYQ: Spread across Jaisalmer & Barmer; last major stronghold of Critically Endangered Great Indian Bustard",
+        "tooltip_hook_hi": "UPSC 2020 PYQ: जैसलमेर व बाड़मेर में विस्तृत; गंभीर रूप से संकटग्रस्त गोडावण (GIB, CR) का अंतिम प्रमुख आवास"
+      },
+      "quick_facts": [
+        "UPSC 2020 PYQ: Spread across TWO districts (Jaisalmer and Barmer); HAS human habitations inside (statement claiming \"no human habitation\" was FALSE!).",
+        "Primary natural stronghold of the Critically Endangered Great Indian Bustard (Godawan, Rajasthan State Bird — Supreme Court underground powerline orders).",
+        "Contains Akal Wood Fossil Park preserving 180-million-year-old Jurassic tree fossils."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2020 PYQ: जैसलमेर और बाड़मेर दो जिलों में फैला है तथा इसके भीतर मानव बस्तियाँ मौजूद हैं।",
+        "गंभीर रूप से संकटग्रस्त ग्रेट इंडियन बस्टर्ड (गोडावण, CR) का प्रमुख प्राकृतिक आवास।",
+        "यहाँ 18 करोड़ वर्ष पुराने जीवाश्मों वाला आकल वुड फॉसिल पार्क स्थित है।"
+      ]
+    },
+    {
+      "slug": "gir-national-park-gujarat",
+      "name": "Gir National Park & Wildlife Sanctuary",
+      "name_hi": "गिर राष्ट्रीय उद्यान एवं वन्यजीव अभयारण्य",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Gujarat",
+      "era_or_period": null,
+      "lat": 21.1243,
+      "lng": 70.8242,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2019
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Gir NP",
+        "short_label_hi": "गिर NP",
+        "label_tier": 2,
+        "biome": "Kathiawar–Gir Dry Deciduous Teak & Thorn Forest",
+        "flagship_species": [
+          {
+            "name": "Asiatic Lion",
+            "iucn": "EN"
+          },
+          {
+            "name": "Indian Leopard",
+            "iucn": "VU"
+          },
+          {
+            "name": "Four-horned Antelope (Chousingha)",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Hiran",
+          "Shetrunji",
+          "Datardi",
+          "Shingoda",
+          "Machhundri",
+          "Godavari",
+          "Raval"
+        ],
+        "tooltip_hook": "ONLY wild habitat of Asiatic Lions (EN) in the world; drained by 7 perennial rivers including Hiran & Shetrunji",
+        "tooltip_hook_hi": "विश्व में एशियाई शेरों (EN) का एकमात्र प्राकृतिक आवास; हिरन व शेत्रुंजी सहित 7 नदियाँ"
+      },
+      "quick_facts": [
+        "World’s ONLY natural wild habitat of the Endangered Asiatic Lion (Panthera leo persica), coexisting with Maldhari pastoralists.",
+        "Drained by seven perennial rivers: Hiran, Shetrunji, Datardi, Shingoda, Machhundri, Godavari, and Raval (Kamleshwar Dam on Hiran).",
+        "Supreme Court directed translocation of a second wild population to Kuno National Park (MP) to prevent single-site epidemic risk (Barda WLS also developed in Gujarat)."
+      ],
+      "quick_facts_hi": [
+        "विश्व में एशियाई शेरों (EN) का एकमात्र प्राकृतिक आवास; मालधारी चरवाहों के साथ सह-अस्तित्व।",
+        "हिरन, शेत्रुंजी, दतारदी, शिंगोड़ा, मछुंदरी, गोदावरी व रावल सात बारहमासी नदियाँ प्रवाहित होती हैं।"
+      ]
+    },
+    {
+      "slug": "kuno-national-park-mp",
+      "name": "Kuno National Park",
+      "name_hi": "कूनो राष्ट्रीय उद्यान",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Madhya Pradesh (Sheopur)",
+      "era_or_period": null,
+      "lat": 25.63,
+      "lng": 77.15,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Kuno NP",
+        "short_label_hi": "कूनो NP",
+        "label_tier": 2,
+        "biome": "Kardhai Dry Deciduous Forest & Savanna Grasslands",
+        "flagship_species": [
+          {
+            "name": "African Cheetah (Reintroduced — Project Cheetah)",
+            "iucn": "VU"
+          },
+          {
+            "name": "Indian Wolf",
+            "iucn": "LC"
+          },
+          {
+            "name": "Chousingha",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Kuno River (tributary of Chambal)"
+        ],
+        "tooltip_hook": "Project Cheetah (2022–26) site for Namibian/South African cheetahs; bisected by Kuno River (Chambal tributary)",
+        "tooltip_hook_hi": "प्रोजेक्ट चीता (नामीबिया/दक्षिण अफ्रीका से पुनर्वास) का केंद्र; कूनो नदी (चंबल की सहायक) प्रवाहित"
+      },
+      "quick_facts": [
+        "Site of India’s landmark Project Cheetah (reintroducing African Cheetahs from Namibia & South Africa; Gandhi Sagar WLS designated as second site).",
+        "Bisected north–south by the perennial Kuno River, a major tributary of the Chambal River in the Vindhyan hills (Sheopur district, MP).",
+        "Originally prepared as the Supreme Court–mandated second home for Gir’s Asiatic Lions."
+      ],
+      "quick_facts_hi": [
+        "भारत के ऐतिहासिक प्रोजेक्ट चीता (नामीबिया व दक्षिण अफ्रीका से चीता पुनर्वास) का प्रमुख केंद्र।",
+        "चंबल की प्रमुख सहायक कूनो नदी इस उद्यान के मध्य से बहती है।"
+      ]
+    },
+    {
+      "slug": "kanha-tiger-reserve-mp",
+      "name": "Kanha National Park & Tiger Reserve",
+      "name_hi": "कान्हा राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Madhya Pradesh",
+      "era_or_period": null,
+      "lat": 22.3345,
+      "lng": 80.6115,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Kanha TR",
+        "short_label_hi": "कान्हा",
+        "label_tier": 2,
+        "biome": "Maikal Sal Forests & Bamboo Meadows (Dadars)",
+        "flagship_species": [
+          {
+            "name": "Hard-ground Barasingha (Bhoorsingh)",
+            "iucn": "VU"
+          },
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Indian Wild Dog (Dhole)",
+            "iucn": "EN"
+          }
+        ],
+        "rivers_passing": [
+          "Banjar (Narmada tributary)",
+          "Halon"
+        ],
+        "tooltip_hook": "1st Tiger Reserve with an official mascot (\"Bhoorsingh the Barasingha\") — saved Hard-ground Swamp Deer from extinction (UPSC 2020)",
+        "tooltip_hook_hi": "आधिकारिक शुभंकर (\"भूरसिंह बारहसिंगा\") वाला पहला टाइगर रिज़र्व; हार्ड-ग्राउंड बारहसिंगा का संरक्षण (UPSC 2020)"
+      },
+      "quick_facts": [
+        "UPSC 2020 PYQ: Renowned globally for bringing the Hard-ground Swamp Deer (Barasingha — adapted exclusively to hard ground, NOT marsh!) back from <66 individuals to >1,000.",
+        "First Tiger Reserve in India to adopt an official mascot (\"Bhoorsingh the Barasingha\").",
+        "Nestled in the Maikal Hills (Satpura); drained by the Banjar and Halon rivers (Narmada tributaries); home to Baiga & Gond tribes."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2020 PYQ: कठोर भूमि के बारहसिंगा (Hard-ground Barasingha) को विलुप्ति से बचाने के लिए विश्व प्रसिद्ध।",
+        "आधिकारिक शुभंकर (\"भूरसिंह बारहसिंगा\") अपनाने वाला भारत का पहला टाइगर रिज़र्व।",
+        "मैकाल पहाड़ियों में स्थित; बंजर और हेलोन नदियाँ (नर्मदा की सहायक) प्रवाहित होती हैं।"
+      ]
+    },
+    {
+      "slug": "bandhavgarh-tiger-reserve",
+      "name": "Bandhavgarh National Park & Tiger Reserve",
+      "name_hi": "बांधवगढ़ राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Madhya Pradesh",
+      "era_or_period": null,
+      "lat": 23.7225,
+      "lng": 81.0242,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Bandhavgarh",
+        "short_label_hi": "बांधवगढ़",
+        "label_tier": 2,
+        "biome": "Vindhyan Sal Forest & Sandstone Hillocks",
+        "flagship_species": [
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Indian Gaur (Reintroduced)",
+            "iucn": "VU"
+          },
+          {
+            "name": "Sloth Bear",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Charanganga",
+          "Johilla",
+          "Son Basin"
+        ],
+        "tooltip_hook": "Highest tiger density in MP; ancient Bandhavgarh Fort & 10th-century Sheshashayi Vishnu statue inside park",
+        "tooltip_hook_hi": "मध्य प्रदेश में बाघों का सर्वाधिक घनत्व; उद्यान के भीतर प्राचीन बांधवगढ़ किला व शेषशायी विष्णु प्रतिमा"
+      },
+      "quick_facts": [
+        "Situated in the Vindhya Hills (Umaria district, MP) with one of the highest densities of Royal Bengal Tigers in India.",
+        "Historically the origin of the famous Rewa White Tiger (\"Mohan\"); also successfully reintroduced Indian Gaur (Bison) from Kanha.",
+        "Drained by the Charanganga stream (feeding the Son River basin); contains ancient Buddhist caves & 2,000-year-old Bandhavgarh Fort."
+      ],
+      "quick_facts_hi": [
+        "मध्य प्रदेश के उमरिया में विंध्य पहाड़ियों में स्थित; बाघों के उच्चतम घनत्व हेतु प्रसिद्ध।",
+        "सफ़ेद बाघ की ऐतिहासिक भूमि; चरणगंगा धारा (सोन बेसिन) यहीं से बहती है।"
+      ]
+    },
+    {
+      "slug": "panna-tiger-reserve-mp",
+      "name": "Panna National Park & Tiger Reserve",
+      "name_hi": "पन्ना राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Madhya Pradesh",
+      "era_or_period": null,
+      "lat": 24.7215,
+      "lng": 80.015,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2021,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Panna TR",
+        "short_label_hi": "पन्ना TR",
+        "label_tier": 2,
+        "biome": "Bundelkhand Vindhyan Dry Deciduous Plateau",
+        "flagship_species": [
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Gharial (Ken Gharial Sanctuary)",
+            "iucn": "CR"
+          },
+          {
+            "name": "Indian Vulture",
+            "iucn": "CR"
+          }
+        ],
+        "rivers_passing": [
+          "Ken River"
+        ],
+        "tooltip_hook": "UNESCO Biosphere Reserve (2020); traversed by Ken River — focal point of Ken–Betwa River Interlinking Project",
+        "tooltip_hook_hi": "यूनेस्को बायोस्फीयर रिज़र्व (2020); केन नदी प्रवाहित — केन–बेतवा नदी जोड़ो परियोजना का केंद्र बिंदु"
+      },
+      "quick_facts": [
+        "Included in UNESCO’s World Network of Biosphere Reserves (MAB) in 2020 — renowned for its zero-to-80+ tiger revival success story.",
+        "Traversed south-to-north by the Ken River (creating Raneh Falls canyon & Ken Gharial Sanctuary).",
+        "In news due to submergence impact of Daudhan Dam under the Ken–Betwa River Interlinking Project (India’s first National Perspective Plan link)."
+      ],
+      "quick_facts_hi": [
+        "2020 में यूनेस्को बायोस्फीयर रिज़र्व (MAB) में शामिल; बाघों के सफल पुनरुद्धार के लिए विश्व प्रसिद्ध।",
+        "केन नदी इसके मध्य से बहती है — केन–बेतवा नदी जोड़ो परियोजना (दौधन बांध) के कारण चर्चा में।"
+      ]
+    },
+    {
+      "slug": "satpura-tiger-reserve-mp",
+      "name": "Satpura Tiger Reserve (Pachmarhi)",
+      "name_hi": "सतपुड़ा टाइगर रिज़र्व (पचमढ़ी)",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Madhya Pradesh",
+      "era_or_period": null,
+      "lat": 22.517,
+      "lng": 78.268,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2021
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Satpura TR",
+        "short_label_hi": "सतपुड़ा TR",
+        "label_tier": 2,
+        "biome": "Satpura Deccan Highland Moist & Dry Deciduous",
+        "flagship_species": [
+          {
+            "name": "Indian Giant Squirrel",
+            "iucn": "LC"
+          },
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Eurasian Otter",
+            "iucn": "NT"
+          }
+        ],
+        "rivers_passing": [
+          "Denwa",
+          "Tawa (Narmada tributary)"
+        ],
+        "tooltip_hook": "Part of Pachmarhi UNESCO Biosphere Reserve & UNESCO Tentative List (2021); Denwa & Tawa rivers",
+        "tooltip_hook_hi": "पचमढ़ी यूनेस्को बायोस्फीयर का भाग व यूनेस्को संभावित सूची (2021); देनवा व तवा नदियाँ"
+      },
+      "quick_facts": [
+        "Forms the core of the Pachmarhi Biosphere Reserve (Satpura NP + Bori WLS + Pachmarhi WLS) around Dhupgarh peak (1,350 m).",
+        "Added to India’s UNESCO World Heritage Tentative List in 2021; hosts over 50 prehistoric rock shelters with paintings.",
+        "Drained by the Denwa River and bordered by the Tawa Reservoir (Narmada tributary)."
+      ],
+      "quick_facts_hi": [
+        "पचमढ़ी बायोस्फीयर रिज़र्व का कोर क्षेत्र (धूपगढ़ शिखर सहित); 2021 में यूनेस्को की संभावित सूची में शामिल।",
+        "देनवा नदी और तवा जलाशय (नर्मदा की सहायक) इससे संबद्ध हैं।"
+      ]
+    },
+    {
+      "slug": "simlipal-tiger-reserve-odisha",
+      "name": "Simlipal National Park & Tiger Reserve",
+      "name_hi": "सिमलीपाल राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Odisha (Mayurbhanj)",
+      "era_or_period": null,
+      "lat": 21.5931,
+      "lng": 86.2945,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Simlipal",
+        "short_label_hi": "सिमलीपाल",
+        "label_tier": 2,
+        "biome": "Eastern Highlands Tropical Semi-Evergreen & Sal",
+        "flagship_species": [
+          {
+            "name": "Melanistic (Black) Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Asian Elephant",
+            "iucn": "EN"
+          },
+          {
+            "name": "Mugger Crocodile",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Budhabalanga",
+          "Palpala",
+          "Khairi",
+          "Salandi",
+          "Deo"
+        ],
+        "tooltip_hook": "UNESCO Biosphere Reserve; ONLY wild habitat in the world with pseudo-melanistic (\"Black\") Bengal Tigers!",
+        "tooltip_hook_hi": "यूनेस्को बायोस्फीयर रिज़र्व; विश्व में काले (मेलेनिस्टिक) बाघों का एकमात्र प्राकृतिक आवास!"
+      },
+      "quick_facts": [
+        "World’s ONLY wild tiger habitat hosting pseudo-melanistic (\"Black\") Royal Bengal Tigers (caused by a Taqpep gene mutation — UPSC hotspot!).",
+        "Named after red silk cotton trees (\"Simul\"); designated a UNESCO Biosphere Reserve (2009) in Mayurbhanj, Odisha.",
+        "Source of Budhabalanga, Salandi, Khairi & Deo rivers; features Barehipani (India’s 2nd highest waterfall) and Joranda Falls."
+      ],
+      "quick_facts_hi": [
+        "विश्व का एकमात्र प्राकृतिक आवास जहाँ स्यूडो-मेलेनिस्टिक (\"काले\") बंगाल टाइगर पाए जाते हैं।",
+        "यूनेस्को बायोस्फीयर रिज़र्व (2009, मयूरभंज, ओडिशा); लाल सेमल के वृक्षों पर नामकरण।",
+        "बुधबलंगा, सालांदी व खैरी नदियों का उद्गम; बरेहीपानी व जोरांडा जलप्रपात स्थित।"
+      ]
+    },
+    {
+      "slug": "bhitarkanika-national-park",
+      "name": "Bhitarkanika National Park",
+      "name_hi": "भितरकनिका राष्ट्रीय उद्यान",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Odisha (Kendrapara)",
+      "era_or_period": null,
+      "lat": 20.7176,
+      "lng": 86.8669,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Bhitarkanika",
+        "short_label_hi": "भितरकनिका",
+        "label_tier": 2,
+        "biome": "Estuarine Mangrove Forest & Mudflats",
+        "flagship_species": [
+          {
+            "name": "Saltwater (Estuarine) Crocodile",
+            "iucn": "LC"
+          },
+          {
+            "name": "Olive Ridley Sea Turtle (Gahirmatha)",
+            "iucn": "VU"
+          },
+          {
+            "name": "White (Albino) Crocodile",
+            "iucn": "LC"
+          },
+          {
+            "name": "King Cobra",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Brahmani",
+          "Baitarani",
+          "Dhamra",
+          "Pathsala"
+        ],
+        "tooltip_hook": "India’s 2nd largest mangrove ecosystem (Ramsar site); Brahmani–Baitarani estuary, Saltwater Crocs & Gahirmatha Olive Ridleys",
+        "tooltip_hook_hi": "भारत का दूसरा सबसे बड़ा मैंग्रोव वन (रामसर स्थल); ब्राह्मणी–वैतरणी मुहाना, खारे पानी के मगरमच्छ व गहिरमाथा ओलिव रिडले"
+      },
+      "quick_facts": [
+        "India’s second-largest mangrove ecosystem (after Sundarbans) and a Ramsar Wetland (2002) formed in the Brahmani–Baitarani–Dhamra delta.",
+        "Hosts ~70% of India’s Saltwater (Estuarine) Crocodile population (including rare albino/white crocodiles).",
+        "Adjacent Gahirmatha Marine Sanctuary is the world’s LARGEST mass-nesting (\"Arribada\") rookery for Vulnerable Olive Ridley Sea Turtles."
+      ],
+      "quick_facts_hi": [
+        "सुंदरबन के बाद भारत का दूसरा सबसे बड़ा मैंग्रोव पारिस्थितिकी तंत्र व रामसर स्थल (ब्राह्मणी–वैतरणी–धामरा डेल्टा)।",
+        "भारत के ~70% खारे पानी के मगरमच्छों का आवास।",
+        "सटा हुआ गहिरमाथा समुद्री अभयारण्य ओलिव रिडले कछुओं (VU) के सामूहिक प्रजनन (\"अरिबादा\") का विश्व का सबसे बड़ा स्थल है।"
+      ]
+    },
+    {
+      "slug": "sundarbans-tiger-reserve",
+      "name": "Sundarbans National Park & Tiger Reserve",
+      "name_hi": "सुंदरबन राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "West Bengal",
+      "era_or_period": null,
+      "lat": 21.9497,
+      "lng": 88.898,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Sundarbans",
+        "short_label_hi": "सुंदरबन",
+        "label_tier": 2,
+        "biome": "World’s Largest Tidal Halophytic Mangrove Forest",
+        "flagship_species": [
+          {
+            "name": "Royal Bengal Tiger (Mangrove-adapted)",
+            "iucn": "EN"
+          },
+          {
+            "name": "Northern River Terrapin (Batagur baska)",
+            "iucn": "CR"
+          },
+          {
+            "name": "Irrawaddy Dolphin",
+            "iucn": "EN"
+          },
+          {
+            "name": "Fishing Cat",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Ganga–Hooghly–Brahmaputra–Meghna Delta",
+          "Matla",
+          "Gosaba",
+          "Bidyadhari"
+        ],
+        "tooltip_hook": "World’s largest mangrove delta; UNESCO Heritage, Biosphere & India’s LARGEST Ramsar Wetland (2019)",
+        "tooltip_hook_hi": "विश्व का सबसे बड़ा मैंग्रोव डेल्टा; यूनेस्को धरोहर, बायोस्फीयर व भारत का सबसे बड़ा रामसर स्थल"
+      },
+      "quick_facts": [
+        "World’s largest contiguous tidal halophytic mangrove forest (named after Heritiera fomes — \"Sundari\" tree) across the Ganga–Brahmaputra–Meghna delta.",
+        "Holds quadruple global recognition: National Park, Tiger Reserve, UNESCO World Heritage Site (1987), UNESCO Biosphere Reserve, AND India’s LARGEST Ramsar site (4,230 km²).",
+        "Only mangrove forest in the world inhabited by tigers; critical refuge for Critically Endangered Northern River Terrapin (Batagur baska) & Fishing Cat."
+      ],
+      "quick_facts_hi": [
+        "गंगा–ब्रह्मपुत्र–मेघना डेल्टा पर विश्व का सबसे बड़ा मैंग्रोव वन (\"सुंदरी\" वृक्ष पर नामकरण)।",
+        "यूनेस्को विश्व धरोहर (1987), बायोस्फीयर रिज़र्व और क्षेत्रफल के अनुसार भारत का सबसे बड़ा रामसर स्थल (2019)।",
+        "बाघों द्वारा आबाद विश्व का एकमात्र मैंग्रोव वन; नॉर्दर्न रिवर टेरापिन (CR) का प्रमुख आवास।"
+      ]
+    },
+    {
+      "slug": "nagarjunasagar-srisailam-tr",
+      "name": "Nagarjunasagar–Srisailam Tiger Reserve",
+      "name_hi": "नागार्जुनसागर–श्रीशैलम टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Andhra Pradesh / Telangana",
+      "era_or_period": null,
+      "lat": 16.09,
+      "lng": 78.87,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Nagarjunasagar TR",
+        "short_label_hi": "नागार्जुनसागर TR",
+        "label_tier": 2,
+        "biome": "Nallamala Hills Tropical Dry Deciduous & Gorge",
+        "flagship_species": [
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Indian Pangolin",
+            "iucn": "EN"
+          },
+          {
+            "name": "Mouse Deer",
+            "iucn": "LC"
+          }
+        ],
+        "rivers_passing": [
+          "Krishna River"
+        ],
+        "tooltip_hook": "India’s LARGEST Tiger Reserve (~3,296 km²; Amrabad is Telangana part) bisected by Krishna gorge in Nallamala Hills",
+        "tooltip_hook_hi": "भारत का सबसे बड़ा टाइगर रिज़र्व (~3,296 वर्ग किमी); नल्लामाला पहाड़ियों में कृष्णा नदी प्रवाहित"
+      },
+      "quick_facts": [
+        "India’s LARGEST Tiger Reserve by total notified area (located across Nallamala Hills; Telangana portion designated separately as Amrabad Tiger Reserve).",
+        "Krishna River cuts a dramatic ~130 km deep gorge straight through the reserve between Srisailam Dam and Nagarjunasagar Dam.",
+        "Traditional landscape of the Chenchu PVTG tribe."
+      ],
+      "quick_facts_hi": [
+        "क्षेत्रफल के अनुसार भारत का सबसे बड़ा टाइगर रिज़र्व (नल्लामाला पहाड़ियाँ; तेलंगाना भाग अमराबाद TR है)।",
+        "कृष्णा नदी श्रीशैलम व नागार्जुनसागर बांधों के बीच इसके भीतर ~130 किमी लंबा गॉर्ज बनाती है।"
+      ]
+    },
+    {
+      "slug": "papikonda-national-park",
+      "name": "Papikonda National Park",
+      "name_hi": "पापीकोंडा राष्ट्रीय उद्यान",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Andhra Pradesh",
+      "era_or_period": null,
+      "lat": 17.46,
+      "lng": 81.46,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Papikonda",
+        "short_label_hi": "पापीकोंडा",
+        "label_tier": 2,
+        "biome": "Eastern Ghats Moist & Dry Deciduous Gorge",
+        "flagship_species": [
+          {
+            "name": "Indian Gaur",
+            "iucn": "VU"
+          },
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "King Cobra",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Godavari River"
+        ],
+        "tooltip_hook": "UPSC 2020 PYQ Trap: Bisected by GODAVARI River (NOT Kaveri!) in Eastern Ghats near Polavaram",
+        "tooltip_hook_hi": "UPSC 2020 PYQ ट्रैप: पूर्वी घाट में गोदावरी नदी प्रवाहित (कावेरी नहीं!); पोलावरम के निकट"
+      },
+      "quick_facts": [
+        "UPSC 2020 PYQ: Situated in the Papi Hills (Eastern Ghats) of Andhra Pradesh and bisected by the GODAVARI River (UPSC trap falsely paired it with Kaveri!).",
+        "Important Bird and Biodiversity Area (IBA) noted for narrow Bison Gorge where the Godavari cuts through the Eastern Ghats.",
+        "Located directly upstream of the Polavaram multipurpose irrigation project."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2020 PYQ: आंध्र प्रदेश के पूर्वी घाट में स्थित और गोदावरी नदी द्वारा विभक्त (कावेरी नहीं!)।",
+        "पोलावरम परियोजना के ठीक ऊपरी प्रवाह में बाइसन गॉर्ज के लिए प्रसिद्ध।"
+      ]
+    },
+    {
+      "slug": "bandipur-nagarhole-tr",
+      "name": "Bandipur & Nagarhole Tiger Reserves",
+      "name_hi": "बांदीपुर एवं नागरहोल टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Karnataka",
+      "era_or_period": null,
+      "lat": 11.78,
+      "lng": 76.46,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Bandipur–Nagarhole",
+        "short_label_hi": "बांदीपुर–नागरहोल",
+        "label_tier": 2,
+        "biome": "Nilgiri Biosphere Moist & Dry Deciduous Forest",
+        "flagship_species": [
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Asian Elephant",
+            "iucn": "EN"
+          },
+          {
+            "name": "Indian Wild Dog (Dhole)",
+            "iucn": "EN"
+          },
+          {
+            "name": "Slender Loris",
+            "iucn": "EN"
+          }
+        ],
+        "rivers_passing": [
+          "Kabini",
+          "Moyar",
+          "Nugu",
+          "Lakshmana Tirtha"
+        ],
+        "tooltip_hook": "Separated by Kabini Reservoir (Kaveri basin); core of Nilgiri Biosphere Reserve with highest Asian Elephant density",
+        "tooltip_hook_hi": "काबिनी जलाशय द्वारा विभाजित; नीलगिरि बायोस्फीयर का कोर क्षेत्र और एशियाई हाथियों का सर्वाधिक घनत्व"
+      },
+      "quick_facts": [
+        "Bandipur (south) and Nagarhole / Rajiv Gandhi NP (north) are separated by the Kabini River & Reservoir — together forming the core of the Nilgiri Biosphere Reserve.",
+        "Moyar River separates Bandipur (Karnataka) from Mudumalai Tiger Reserve (Tamil Nadu) to the south.",
+        "Together with Mudumalai & Wayanad, they sustain the world’s largest single population of Endangered Asian Elephants and a massive Bengal Tiger metapopulation."
+      ],
+      "quick_facts_hi": [
+        "काबिनी नदी व जलाशय बांदीपुर (दक्षिण) को नागरहोल (उत्तर) से अलग करते हैं — नीलगिरि बायोस्फीयर का हृदय।",
+        "मोयार नदी बांदीपुर को मुदुमलाई (तमिलनाडु) से अलग करती है।",
+        "एशियाई हाथियों (EN) और बाघों की विश्व की सबसे बड़ी एकल आबादी का हिस्सा।"
+      ]
+    },
+    {
+      "slug": "mudumalai-tiger-reserve",
+      "name": "Mudumalai Tiger Reserve",
+      "name_hi": "मुदुमलाई टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Tamil Nadu",
+      "era_or_period": null,
+      "lat": 11.596,
+      "lng": 76.554,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Mudumalai",
+        "short_label_hi": "मुदुमलाई",
+        "label_tier": 2,
+        "biome": "Nilgiri Tri-Junction Tropical Moist & Dry Forest",
+        "flagship_species": [
+          {
+            "name": "Asian Elephant",
+            "iucn": "EN"
+          },
+          {
+            "name": "White-rumped Vulture",
+            "iucn": "CR"
+          },
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          }
+        ],
+        "rivers_passing": [
+          "Moyar River (Bhavani–Kaveri basin)"
+        ],
+        "tooltip_hook": "Tri-junction of TN, Karnataka & Kerala; Theppakadu Elephant Camp (\"The Elephant Whisperers\") & Moyar River",
+        "tooltip_hook_hi": "तमिलनाडु, कर्नाटक व केरल त्रिसंगम; थेप्पाकाडु हाथी शिविर व मोयार नदी"
+      },
+      "quick_facts": [
+        "Positioned at the tri-junction of Tamil Nadu, Karnataka (Bandipur), and Kerala (Wayanad) inside the Nilgiri Biosphere Reserve.",
+        "Drained by the Moyar River (tributary of Bhavani → Kaveri) — Sigur Plateau corridor links Western & Eastern Ghats elephant populations.",
+        "Houses Asia’s oldest elephant camp (Theppakadu, featured in Oscar-winning \"The Elephant Whisperers\") and critical Critically Endangered Vulture nesting sites."
+      ],
+      "quick_facts_hi": [
+        "तमिलनाडु, कर्नाटक व केरल के त्रिसंगम पर नीलगिरि बायोस्फीयर में स्थित।",
+        "मोयार नदी (कावेरी बेसिन) प्रवाहित; सिगुर पठार पश्चिमी व पूर्वी घाट का प्रमुख हाथी गलियारा है।",
+        "एशिया का प्राचीनतम थेप्पाकाडु हाथी शिविर यहीं स्थित है।"
+      ]
+    },
+    {
+      "slug": "silent-valley-national-park",
+      "name": "Silent Valley National Park",
+      "name_hi": "साइलेंट वैली राष्ट्रीय उद्यान",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Kerala (Palakkad)",
+      "era_or_period": null,
+      "lat": 11.13,
+      "lng": 76.43,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Silent Valley",
+        "short_label_hi": "साइलेंट वैली",
+        "label_tier": 2,
+        "biome": "Undisturbed Tropical Wet Evergreen Rainforest",
+        "flagship_species": [
+          {
+            "name": "Lion-tailed Macaque",
+            "iucn": "EN"
+          },
+          {
+            "name": "Malabar Giant Squirrel",
+            "iucn": "LC"
+          },
+          {
+            "name": "Nilgiri Langur",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Kunthipuzha (tributary of Bharathapuzha)"
+        ],
+        "tooltip_hook": "Last undisturbed Western Ghats rainforest; drained by Kunthipuzha & flagship home of Lion-tailed Macaque (EN)",
+        "tooltip_hook_hi": "पश्चिमी घाट का अक्षुण्ण सदाबहार वर्षावन; कुंतीपुझा नदी और लायन-टेल्ड मकाक (EN) का प्रमुख आवास"
+      },
+      "quick_facts": [
+        "Core zone of Nilgiri Biosphere Reserve in the Kundali Hills (Palakkad, Kerala) — famously saved from a hydroelectric dam by the 1970s \"Save Silent Valley\" people’s movement.",
+        "Bisected by the crystal-clear Kunthipuzha River (tributary of Bharathapuzha), descending from 2,000 m down to plains.",
+        "Flagship habitat of the Endangered endemic Lion-tailed Macaque (Macaca silenus) and Nilgiri Langur; named for relative absence of noisy cicadas."
+      ],
+      "quick_facts_hi": [
+        "नीलगिरि बायोस्फीयर का कोर क्षेत्र; 1970 के दशक के ऐतिहासिक \"साइलेंट वैली बचाओ आंदोलन\" से संरक्षित।",
+        "कुंतीपुझा नदी (भरतपुझा की सहायक) इससे होकर बहती है।",
+        "स्थानिक लुप्तप्राय लायन-टेल्ड मकाक (EN) का प्रमुख आवास।"
+      ]
+    },
+    {
+      "slug": "periyar-tiger-reserve-kerala",
+      "name": "Periyar National Park & Tiger Reserve",
+      "name_hi": "पेरियार राष्ट्रीय उद्यान एवं टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Kerala (Idukki / Pathanamthitta)",
+      "era_or_period": null,
+      "lat": 9.4622,
+      "lng": 77.2368,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Periyar TR",
+        "short_label_hi": "पेरियार TR",
+        "label_tier": 2,
+        "biome": "Cardamom & Pandalam Hills Evergreen Forest",
+        "flagship_species": [
+          {
+            "name": "Asian Elephant",
+            "iucn": "EN"
+          },
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Nilgiri Tahr",
+            "iucn": "EN"
+          },
+          {
+            "name": "Lion-tailed Macaque",
+            "iucn": "EN"
+          }
+        ],
+        "rivers_passing": [
+          "Periyar",
+          "Pamba"
+        ],
+        "tooltip_hook": "Ranked #1 in India’s Management Effectiveness Evaluation (MEE 2022) of Tiger Reserves; Periyar & Pamba rivers",
+        "tooltip_hook_hi": "टाइगर रिज़र्व प्रबंधन मूल्यांकन (MEE 2022) में भारत में प्रथम स्थान; पेरियार व पंबा नदियाँ"
+      },
+      "quick_facts": [
+        "Topped India’s 5th Cycle Management Effectiveness Evaluation (MEE) of Tiger Reserves (highest score in the country).",
+        "Located in the Cardamom & Pandalam Hills (Western Ghats) surrounding Mullaperiyar Dam reservoir; drained by the Periyar and Pamba rivers.",
+        "Sabarimala temple lies inside the reserve; strong community-based ecotourism with Mannan & Paliyan tribes."
+      ],
+      "quick_facts_hi": [
+        "भारत के टाइगर रिज़र्व प्रबंधन मूल्यांकन (MEE) में देश में प्रथम स्थान प्राप्त किया।",
+        "इलायची पहाड़ियों में स्थित; पेरियार और पंबा नदियाँ (मुल्लापेरियार जलाशय) इससे संबद्ध हैं।"
+      ]
+    },
+    {
+      "slug": "gulf-of-mannar-marine-np",
+      "name": "Gulf of Mannar Marine National Park & Biosphere",
+      "name_hi": "मन्नार की खाड़ी समुद्री राष्ट्रीय उद्यान एवं बायोस्फीयर",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Tamil Nadu",
+      "era_or_period": null,
+      "lat": 9.13,
+      "lng": 79.1,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Gulf of Mannar",
+        "short_label_hi": "मन्नार की खाड़ी",
+        "label_tier": 2,
+        "biome": "Coral Reefs, Seagrass Beds & 21 Uninhabited Islands",
+        "flagship_species": [
+          {
+            "name": "Dugong (Sea Cow)",
+            "iucn": "VU"
+          },
+          {
+            "name": "Green Sea Turtle",
+            "iucn": "EN"
+          },
+          {
+            "name": "Indo-Pacific Humpback Dolphin",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Thamirabarani",
+          "Vaipar (draining into Gulf)"
+        ],
+        "tooltip_hook": "South Asia’s 1st Marine Biosphere Reserve (21 coral islands); seagrass beds host Vulnerable Dugong (Sea Cow)",
+        "tooltip_hook_hi": "दक्षिण एशिया का पहला समुद्री बायोस्फीयर (21 प्रवाल द्वीप); समुद्री घास में डगोंग (समुद्री गाय, VU)"
+      },
+      "quick_facts": [
+        "South & Southeast Asia’s FIRST Marine Biosphere Reserve (UNESCO MAB), comprising 21 coral-fringed islands between Rameswaram (Pamban) and Thoothukudi.",
+        "Prime habitat in India for the herbivorous marine mammal Dugong (\"Sea Cow\", Vulnerable — UPSC 2015 PYQ) feeding on seagrass meadows.",
+        "Also home to India’s first Dugong Conservation Reserve in adjacent Palk Bay."
+      ],
+      "quick_facts_hi": [
+        "दक्षिण एशिया का पहला समुद्री बायोस्फीयर रिज़र्व (21 प्रवाल द्वीप, रामेश्वरम से तूतीकोरिन तक)।",
+        "समुद्री घास पर निर्भर शाकाहारी स्तनधारी डगोंग (\"समुद्री गाय\", VU — UPSC 2015 PYQ) का प्रमुख आवास।"
+      ]
+    },
+    {
+      "slug": "great-nicobar-biosphere-campbell",
+      "name": "Great Nicobar Biosphere Reserve (Campbell Bay & Galathea)",
+      "name_hi": "ग्रेट निकोबार बायोस्फीयर रिज़र्व (कैंपबेल बे व गैलेथिया)",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "national_parks",
+      "category": "national_parks",
+      "state_or_country": "Andaman & Nicobar Islands",
+      "era_or_period": null,
+      "lat": 7.05,
+      "lng": 93.78,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2021,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Great Nicobar BR",
+        "short_label_hi": "ग्रेट निकोबार BR",
+        "label_tier": 2,
+        "biome": "Insular Tropical Wet Evergreen & Coastal Mangrove",
+        "flagship_species": [
+          {
+            "name": "Nicobar Megapode",
+            "iucn": "VU"
+          },
+          {
+            "name": "Giant Leatherback Sea Turtle",
+            "iucn": "VU"
+          },
+          {
+            "name": "Nicobar Long-tailed Macaque",
+            "iucn": "VU"
+          },
+          {
+            "name": "Saltwater Crocodile",
+            "iucn": "LC"
+          }
+        ],
+        "rivers_passing": [
+          "Galathea",
+          "Alexandra",
+          "Dagmar",
+          "Jubilee"
+        ],
+        "tooltip_hook": "UNESCO MAB Reserve (Campbell Bay + Galathea NP); Galathea Bay Leatherback Turtles & Shompen PVTG",
+        "tooltip_hook_hi": "यूनेस्को MAB रिज़र्व (कैंपबेल बे + गैलेथिया); गैलेथिया खाड़ी में लेदरबैक कछुए व शोम्पेन (PVTG) जनजाति"
+      },
+      "quick_facts": [
+        "Encompasses Campbell Bay National Park (north) and Galathea National Park (south) — designated a UNESCO Biosphere Reserve (2013).",
+        "Galathea Bay is one of the world’s premier nesting beaches for Giant Leatherback Sea Turtles (VU) and endemic Nicobar Megapodes (VU).",
+        "Home to the hunter-gatherer Shompen tribe (PVTG) and Nicobarese; in news for the Great Nicobar Infrastructure & Transshipment Port project."
+      ],
+      "quick_facts_hi": [
+        "कैंपबेल बे और गैलेथिया राष्ट्रीय उद्यानों को मिलाकर बना यूनेस्को बायोस्फीयर रिज़र्व (2013)।",
+        "गैलेथिया खाड़ी जायंट लेदरबैक कछुओं (VU) व निकोबार मेगापोड (VU) का प्रमुख प्रजनन स्थल; शोम्पेन (PVTG) जनजाति का आवास।"
+      ]
+    },
+    {
+      "slug": "tadoba-andhari-tiger-reserve",
+      "name": "Tadoba–Andhari Tiger Reserve",
+      "name_hi": "ताडोबा–अंधारी टाइगर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "tiger_reserves",
+      "category": "tiger_reserves",
+      "state_or_country": "Maharashtra (Chandrapur)",
+      "era_or_period": null,
+      "lat": 20.2484,
+      "lng": 79.3607,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "reserve",
+        "short_label": "Tadoba TR",
+        "short_label_hi": "ताडोबा",
+        "label_tier": 2,
+        "biome": "Southern Tropical Dry Deciduous Teak & Bamboo",
+        "flagship_species": [
+          {
+            "name": "Royal Bengal Tiger",
+            "iucn": "EN"
+          },
+          {
+            "name": "Melanistic Leopard (Black Panther)",
+            "iucn": "VU"
+          },
+          {
+            "name": "Sloth Bear",
+            "iucn": "VU"
+          }
+        ],
+        "rivers_passing": [
+          "Andhari River (Wainganga–Godavari basin)",
+          "Erai"
+        ],
+        "tooltip_hook": "Maharashtra’s oldest & largest National Park (\"Jewel of Vidarbha\"); Andhari River & Chimur Hills",
+        "tooltip_hook_hi": "महाराष्ट्र का सबसे प्राचीन व बड़ा राष्ट्रीय उद्यान (\"विदर्भ का रत्न\"); अंधारी नदी प्रवाहित"
+      },
+      "quick_facts": [
+        "Maharashtra’s oldest (1955) and largest National Park, combining Tadoba NP and Andhari WLS in Chandrapur district (Vidarbha).",
+        "Drained by the Andhari River (part of the Wainganga → Pranahita → Godavari basin) and contains Tadoba Lake & Erai Reservoir.",
+        "Crucial source population in the Central Indian Tiger Landscape connecting Pench, Navegaon–Nagzira, and Indravati."
+      ],
+      "quick_facts_hi": [
+        "महाराष्ट्र का सबसे पुराना (1955) व बड़ा राष्ट्रीय उद्यान (चंद्रपुर, विदर्भ)।",
+        "अंधारी नदी (वैनगंगा–गोदावरी बेसिन) प्रवाहित; मध्य भारतीय बाघ गलियारे का प्रमुख केंद्र।"
+      ]
+    },
+    {
+      "slug": "keoladeo-ghana-national-park",
+      "name": "Keoladeo Ghana National Park (Bharatpur)",
+      "name_hi": "केवलादेव घाना राष्ट्रीय उद्यान (भरतपुर)",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "ramsar_biosphere",
+      "category": "ramsar_biosphere",
+      "state_or_country": "Rajasthan (Bharatpur)",
+      "era_or_period": null,
+      "lat": 27.1593,
+      "lng": 77.5232,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "wetland",
+        "short_label": "Keoladeo Ghana",
+        "short_label_hi": "केवलादेव घाना",
+        "label_tier": 2,
+        "biome": "Man-made Freshwater Marsh & Heronry",
+        "flagship_species": [
+          {
+            "name": "Sarus Crane",
+            "iucn": "VU"
+          },
+          {
+            "name": "Greater Spotted Eagle",
+            "iucn": "VU"
+          },
+          {
+            "name": "Siberian Crane (Historic visitor)",
+            "iucn": "CR"
+          }
+        ],
+        "rivers_passing": [
+          "Gambhir",
+          "Banganga (confluence via Ajan Bund)"
+        ],
+        "tooltip_hook": "India’s 1st Ramsar site (1981) + UNESCO Heritage (1985); man-made wetland on Montreux Record (Gambhir–Banganga)",
+        "tooltip_hook_hi": "भारत का पहला रामसर स्थल (1981) व यूनेस्को धरोहर; मानव-निर्मित आर्द्रभूमि जो मॉन्ट्रेक्स रिकॉर्ड में है"
+      },
+      "quick_facts": [
+        "Man-made and man-managed freshwater wetland fed by Ajan Bund at the confluence of the Gambhir and Banganga rivers.",
+        "UNESCO World Heritage Site (1985) and one of India’s first two Ramsar sites (1981, alongside Chilika).",
+        "Currently ONE OF ONLY TWO Indian sites on the Montreux Record (alongside Loktak Lake, Manipur) due to water scarcity and invasive Paspalum grass."
+      ],
+      "quick_facts_hi": [
+        "गंभीर और बाणगंगा नदियों के संगम (अजान बांध) से पोषित मानव-निर्मित आर्द्रभूमि।",
+        "यूनेस्को विश्व धरोहर (1985) व भारत के प्रथम रामसर स्थलों (1981) में शामिल।",
+        "लोकटक झील के साथ मॉन्ट्रेक्स रिकॉर्ड में सूचीबद्ध भारत के केवल दो स्थलों में से एक।"
+      ]
+    },
+    {
+      "slug": "pong-dam-lake-ramsar",
+      "name": "Pong Dam Lake (Maharana Pratap Sagar)",
+      "name_hi": "पोंग बांध झील (महाराणा प्रताप सागर)",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "ramsar_biosphere",
+      "category": "ramsar_biosphere",
+      "state_or_country": "Himachal Pradesh (Kangra)",
+      "era_or_period": null,
+      "lat": 32.0167,
+      "lng": 76.0833,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "wetland",
+        "short_label": "Pong Dam Lake",
+        "short_label_hi": "पोंग बांध झील",
+        "label_tier": 2,
+        "biome": "Shivalik Foothill Reservoir Wetland",
+        "flagship_species": [
+          {
+            "name": "Bar-headed Goose",
+            "iucn": "LC"
+          },
+          {
+            "name": "Red-necked Grebe",
+            "iucn": "LC"
+          },
+          {
+            "name": "Golden Mahseer",
+            "iucn": "EN"
+          }
+        ],
+        "rivers_passing": [
+          "Beas River"
+        ],
+        "tooltip_hook": "Ramsar Wetland (2002) on Beas River; largest wintering congregation of trans-Himalayan Bar-headed Geese in India",
+        "tooltip_hook_hi": "ब्यास नदी पर रामसर आर्द्रभूमि (2002); बार-हेडेड गूज़ प्रवासी पक्षियों का प्रमुख शीतकालीन स्थल"
+      },
+      "quick_facts": [
+        "Reservoir created in 1975 by building the highest earthfill dam in India across the Beas River in Kangra Valley (Himachal Pradesh).",
+        "Designated a Ramsar Wetland (2002); acts as the first major stopover south of the trans-Himalayas for >1 lakh Bar-headed Geese migrating over the Himalayas.",
+        "Bathu ki Ladi (ancient submerged sandstone temples) emerges during summer drawdown."
+      ],
+      "quick_facts_hi": [
+        "हिमाचल प्रदेश में ब्यास नदी पर निर्मित जलाशय; 2002 में रामसर आर्द्रभूमि घोषित।",
+        "हिमालय पार कर आने वाले बार-हेडेड गूज़ प्रवासी पक्षियों का सबसे बड़ा भारतीय शीतकालीन पड़ाव।"
+      ]
+    },
+    {
+      "slug": "ashtamudi-wetland-kerala",
+      "name": "Ashtamudi Wetland",
+      "name_hi": "अष्टमुडी आर्द्रभूमि",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "ramsar_biosphere",
+      "category": "ramsar_biosphere",
+      "state_or_country": "Kerala (Kollam)",
+      "era_or_period": null,
+      "lat": 8.959,
+      "lng": 76.565,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "wetland",
+        "short_label": "Ashtamudi",
+        "short_label_hi": "अष्टमुडी",
+        "label_tier": 2,
+        "biome": "Palm-shaped Estuarine Lagoon & Mangrove Backwater",
+        "flagship_species": [
+          {
+            "name": "Short-neck Clam (MSC-certified fishery)",
+            "iucn": "LC"
+          },
+          {
+            "name": "Syzygium travancoricum (Endemic tree)",
+            "iucn": "CR"
+          }
+        ],
+        "rivers_passing": [
+          "Kallada River"
+        ],
+        "tooltip_hook": "8-branched (\"Ashta-mudi\") palm-shaped Ramsar estuarine lagoon in Kollam fed by Kallada River (Munroe Island)",
+        "tooltip_hook_hi": "कोल्लम में आठ शाखाओं वाला रामसर लैगून; कल्लाडा नदी से पोषित (मुनरो द्वीप)"
+      },
+      "quick_facts": [
+        "Second-largest estuarine wetland in Kerala (\"Ashta-mudi\" = eight braids/channels), designated a Ramsar site in 2002.",
+        "Fed by the Kallada River originating in the Western Ghats; Munroe Island at its confluence is a famous subsiding mangrove archipelago.",
+        "Hosts India’s first Marine Stewardship Council (MSC)–certified sustainable clam fishery."
+      ],
+      "quick_facts_hi": [
+        "केरल की दूसरी सबसे बड़ी ज्वारनदमुखी आर्द्रभूमि (आठ शाखाओं के कारण \"अष्टमुडी\"), 2002 में रामसर स्थल।",
+        "कल्लाडा नदी द्वारा पोषित; मुनरो द्वीप इसके संगम पर स्थित है।"
+      ]
+    },
+    {
+      "slug": "bhoj-wetland-bhopal",
+      "name": "Bhoj Wetland (Upper & Lower Lakes)",
+      "name_hi": "भोज आर्द्रभूमि (बड़ा व छोटा तालाब, भोपाल)",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "ramsar_biosphere",
+      "category": "ramsar_biosphere",
+      "state_or_country": "Madhya Pradesh (Bhopal)",
+      "era_or_period": null,
+      "lat": 23.25,
+      "lng": 77.34,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "wetland",
+        "short_label": "Bhoj Wetland",
+        "short_label_hi": "भोज आर्द्रभूमि",
+        "label_tier": 2,
+        "biome": "Urban Artificial Freshwater Lake Ecosystem",
+        "flagship_species": [
+          {
+            "name": "Sarus Crane",
+            "iucn": "VU"
+          },
+          {
+            "name": "Black-necked Stork",
+            "iucn": "NT"
+          }
+        ],
+        "rivers_passing": [
+          "Kolans River (Upper Lake catchment)"
+        ],
+        "tooltip_hook": "11th-century Paramara King Bhoja’s artificial Upper Lake (Bhojtal) + Lower Lake; Ramsar Wetland (2002)",
+        "tooltip_hook_hi": "11वीं सदी के परमार राजा भोज द्वारा निर्मित भोजताल (बड़ा तालाब) व छोटा तालाब; रामसर स्थल (2002)"
+      },
+      "quick_facts": [
+        "Consists of two contiguous man-made lakes in Bhopal: Upper Lake (Bhojtal, built in 11th century by Paramara Raja Bhoja by damming the Kolans River) and Lower Lake.",
+        "Designated a Ramsar Wetland in 2002; Van Vihar National Park sits directly along the southern shore of Bhojtal.",
+        "Provides ~40% of Bhopal’s potable water and supports the largest population of Sarus Cranes in central MP."
+      ],
+      "quick_facts_hi": [
+        "भोपाल में 11वीं सदी के परमार शासक राजा भोज द्वारा कोलंस नदी पर निर्मित भोजताल (बड़ा तालाब) व छोटा तालाब।",
+        "2002 में रामसर स्थल घोषित; वन विहार राष्ट्रीय उद्यान इसके दक्षिणी तट पर स्थित है।"
+      ]
+    },
+    {
+      "slug": "point-calimere-ramsar",
+      "name": "Point Calimere Wildlife & Bird Sanctuary",
+      "name_hi": "पॉइंट कैलिमेर वन्यजीव एवं पक्षी अभयारण्य",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "ramsar_biosphere",
+      "category": "ramsar_biosphere",
+      "state_or_country": "Tamil Nadu (Nagapattinam)",
+      "era_or_period": null,
+      "lat": 10.2833,
+      "lng": 79.85,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "wetland",
+        "short_label": "Point Calimere",
+        "short_label_hi": "पॉइंट कैलिमेर",
+        "label_tier": 2,
+        "biome": "Coastal Tropical Dry Evergreen Forest, Mudflats & Salt Pans",
+        "flagship_species": [
+          {
+            "name": "Blackbuck",
+            "iucn": "LC"
+          },
+          {
+            "name": "Spoon-billed Sandpiper",
+            "iucn": "CR"
+          },
+          {
+            "name": "Greater Flamingo",
+            "iucn": "LC"
+          }
+        ],
+        "rivers_passing": [
+          "Kaveri Delta southern coastal fringe (Great Vedaranyam Swamp)"
+        ],
+        "tooltip_hook": "Ramsar Wetland (2002) at Kodiyakkarai cape (Palk Strait–Bay of Bengal apex); Blackbuck & Spoon-billed Sandpiper (CR)",
+        "tooltip_hook_hi": "पाक जलडमरूमध्य व बंगाल की खाड़ी के शीर्ष (कोडियक्करई) पर रामसर स्थल; काला हिरण व स्पून-बिल्ड सैंडपाइपर (CR)"
+      },
+      "quick_facts": [
+        "Located at Cape Calimere (Kodiyakkarai), the low headland marking the sharp 90° bend of Tamil Nadu’s Coromandel Coast into the Palk Strait.",
+        "Designated a Ramsar Wetland (2002) encompassing the Great Vedaranyam Swamp, Muthupet mangroves, and coastal dry evergreen forest.",
+        "Created primarily to protect Blackbuck antelope; key wintering stopover on the Central Asian Flyway for Critically Endangered Spoon-billed Sandpipers & Flamingos."
+      ],
+      "quick_facts_hi": [
+        "तमिलनाडु के कोरोमंडल तट के 90° मोड़ (कोडियक्करई) पर स्थित रामसर स्थल (2002)।",
+        "ग्रेट वेदारण्यम दलदल व मुथुपेट मैंग्रोव शामिल; काला हिरण व स्पून-बिल्ड सैंडपाइपर (CR) का प्रमुख आवास।"
+      ]
+    },
+    {
+      "slug": "rudrasagar-lake-tripura",
+      "name": "Rudrasagar Lake (Neermahal)",
+      "name_hi": "रुद्रसागर झील (नीरमहल)",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "ramsar_biosphere",
+      "category": "ramsar_biosphere",
+      "state_or_country": "Tripura",
+      "era_or_period": null,
+      "lat": 23.495,
+      "lng": 91.315,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "wetland",
+        "short_label": "Rudrasagar",
+        "short_label_hi": "रुद्रसागर",
+        "label_tier": 2,
+        "biome": "Natural Sedimentation Reservoir Freshwater Wetland",
+        "flagship_species": [
+          {
+            "name": "Three-striped Roof Turtle (Batagur dhongoka)",
+            "iucn": "CR"
+          },
+          {
+            "name": "Baer’s Pochard",
+            "iucn": "CR"
+          }
+        ],
+        "rivers_passing": [
+          "Gumti (Gomati) River (via Kachigang)"
+        ],
+        "tooltip_hook": "Tripura’s Ramsar Wetland (2005) fed by Gumti River; hosts iconic 1930 Neermahal water palace & CR Three-striped Roof Turtle",
+        "tooltip_hook_hi": "त्रिपुरा का रामसर स्थल (2005); गोमती नदी से जुड़ाव, प्रसिद्ध नीरमहल जल-प्रासाद व CR कछुआ आवास"
+      },
+      "quick_facts": [
+        "Natural lowland sedimentation reservoir in Melaghar (Tripura), designated a Ramsar Wetland in 2005.",
+        "Fed by three perennial streams (Noacherra, Durlavnarayan, Kemtali) and drains into the Gumti (Gomati) River via Kachigang.",
+        "Hosts the famous Neermahal (\"Water Palace\" built in 1930 by Maharaja Bir Bikram Kishore Manikya) and Critically Endangered Three-striped Roof Turtle."
+      ],
+      "quick_facts_hi": [
+        "त्रिपुरा (मेलाघर) की प्राकृतिक अवसादन झील, 2005 में रामसर आर्द्रभूमि घोषित।",
+        "गोमती (गुमती) नदी तंत्र से जुड़ी; झील के बीच प्रसिद्ध नीरमहल (जल-प्रासाद) स्थित है।"
+      ]
+    },
+    {
+      "slug": "nilgiri-biosphere-reserve",
+      "name": "Nilgiri Biosphere Reserve",
+      "name_hi": "नीलगिरि बायोस्फीयर रिज़र्व",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "ramsar_biosphere",
+      "category": "ramsar_biosphere",
+      "state_or_country": "Tamil Nadu / Kerala / Karnataka",
+      "era_or_period": null,
+      "lat": 11.45,
+      "lng": 76.62,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2013,
+        2020,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "wetland",
+        "short_label": "Nilgiri BR",
+        "short_label_hi": "नीलगिरि BR",
+        "label_tier": 2,
+        "biome": "Western Ghats Montane Shola, Evergreen & Deciduous",
+        "flagship_species": [
+          {
+            "name": "Nilgiri Tahr",
+            "iucn": "EN"
+          },
+          {
+            "name": "Lion-tailed Macaque",
+            "iucn": "EN"
+          },
+          {
+            "name": "Asian Elephant",
+            "iucn": "EN"
+          }
+        ],
+        "rivers_passing": [
+          "Bhavani",
+          "Moyar",
+          "Kabini",
+          "Chaliyar",
+          "Punampuzha"
+        ],
+        "tooltip_hook": "India’s 1st Biosphere Reserve (1986) & 1st UNESCO MAB site (2000); spans Mudumalai, Bandipur, Nagarhole, Wayanad, Silent Valley & Mukurthi",
+        "tooltip_hook_hi": "भारत का पहला बायोस्फीयर रिज़र्व (1986) व पहला यूनेस्को MAB (2000); 3 राज्यों के 6 प्रमुख उद्यान शामिल"
+      },
+      "quick_facts": [
+        "India’s FIRST Biosphere Reserve (1986) and FIRST Indian reserve added to UNESCO’s World Network of Biosphere Reserves (2000).",
+        "Spans 3 states (TN, Kerala, Karnataka) integrating Mudumalai, Mukurthi, Sathyamangalam, Bandipur, Nagarhole, Wayanad, and Silent Valley.",
+        "Drained by Kaveri tributaries (Bhavani, Moyar, Kabini) on the east and west-flowing Chaliyar & Kunthipuzha.",
+        "Traditional home to indigenous Toda, Kota, Irula, Kurumba, and Kattunayakan tribal communities."
+      ],
+      "quick_facts_hi": [
+        "भारत का पहला बायोस्फीयर रिज़र्व (1986) और यूनेस्को MAB (2000) में शामिल होने वाला पहला भारतीय स्थल।",
+        "तीन राज्यों (TN, केरल, कर्नाटक) में विस्तृत — मुदुमलाई, बांदीपुर, नागरहोल, वायनाड, साइलेंट वैली व मुकुर्थी शामिल।",
+        "भवानी, मोयार, काबिनी और चालियार नदियाँ प्रवाहित; टोडा, कोटा, इरुला व कुरुम्बा जनजातियाँ निवासरत।"
+      ]
+    },
+    {
+      "slug": "nanda-devi-biosphere-reserve",
+      "name": "Nanda Devi Biosphere Reserve (Valley of Flowers)",
+      "name_hi": "नंदा देवी बायोस्फीयर रिज़र्व (फूलों की घाटी)",
+      "region": "india",
+      "subject_pillar": "environment",
+      "sub_category": "ramsar_biosphere",
+      "category": "ramsar_biosphere",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.4,
+      "lng": 79.85,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2013,
+        2019
+      ],
+      "metadata": {
+        "feature_type": "wetland",
+        "short_label": "Nanda Devi BR",
+        "short_label_hi": "नंदा देवी BR",
+        "label_tier": 2,
+        "biome": "Western Himalayan Temperate, Sub-Alpine & Glacial Alpine",
+        "flagship_species": [
+          {
+            "name": "Snow Leopard",
+            "iucn": "VU"
+          },
+          {
+            "name": "Himalayan Musk Deer",
+            "iucn": "EN"
+          },
+          {
+            "name": "Himalayan Tahr",
+            "iucn": "NT"
+          },
+          {
+            "name": "Blue Sheep (Bharal)",
+            "iucn": "LC"
+          }
+        ],
+        "rivers_passing": [
+          "Rishi Ganga",
+          "Dhauliganga",
+          "Pushpawati (Alaknanda basin)"
+        ],
+        "tooltip_hook": "UNESCO World Heritage + MAB Biosphere combining Nanda Devi NP & Valley of Flowers NP (Pushpawati & Rishi Ganga)",
+        "tooltip_hook_hi": "यूनेस्को विश्व धरोहर व MAB बायोस्फीयर; नंदा देवी व फूलों की घाटी राष्ट्रीय उद्यान (ऋषिगंगा व पुष्पावती नदी)"
+      },
+      "quick_facts": [
+        "Encompasses two UNESCO World Heritage core zones: Nanda Devi National Park (1988) and Valley of Flowers National Park (2005); UNESCO MAB since 2004.",
+        "Rishi Ganga gorge drains the Nanda Devi sanctuary into Dhauliganga → Alaknanda; Pushpawati River flows through Valley of Flowers.",
+        "Classic UPSC Trap: Valley of Flowers lies purely in the TEMPERATE/ALPINE zone (does NOT have tropical climate, unlike Namdapha!)."
+      ],
+      "quick_facts_hi": [
+        "नंदा देवी राष्ट्रीय उद्यान (1988) व फूलों की घाटी राष्ट्रीय उद्यान (2005) दोनों यूनेस्को विश्व धरोहर कोर क्षेत्र शामिल।",
+        "ऋषिगंगा और पुष्पावती (अलकनंदा बेसिन) नदियाँ प्रवाहित; हिम तेंदुआ (VU) व कस्तूरी मृग (EN) का आवास।"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "env-pyq-2020-desert-national-park",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2020,
+      "question_format": "statement_assertion",
+      "topic": "Protected Areas & Endangered Species",
+      "concept_cluster": "india_national_parks_species",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 48,
+      "signal_tags": [
+        "PYQ_DIRECT",
+        "EXTREME_WORD_TRAP"
+      ],
+      "location_slugs": [
+        "desert-national-park-rajasthan"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "With reference to India’s Desert National Park, which of the following statements are correct (UPSC CSE 2020)?",
+      "question_text_hi": "भारत के मरुभूमि राष्ट्रीय उद्यान के संदर्भ में निम्नलिखित में से कौन-से कथन सही हैं (UPSC CSE 2020)?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It is spread over two districts.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "There is no human habitation inside the Park.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "It is one of the natural habitats of Great Indian Bustard.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह दो जिलों में फैला हुआ है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "उद्यान के अंदर कोई मानव वास स्थल नहीं है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "यह ग्रेट इंडियन बस्टर्ड के प्राकृतिक आवासों में से एक है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "no human habitation"
+      ],
+      "trap_keywords_hi": [
+        "कोई मानव वास स्थल नहीं"
+      ],
+      "explanation": "Desert National Park spans Jaisalmer and Barmer districts (Statement 1 true) and is the prime natural habitat of the Critically Endangered Great Indian Bustard (Statement 3 true). Statement 2 is an extreme-statement trap: dozens of Dhanis (villages/human habitations) exist inside the park.",
+      "explanation_hi": "मरुभूमि राष्ट्रीय उद्यान जैसलमेर और बाड़मेर दो जिलों में फैला है तथा गोडावण (GIB) का प्रमुख आवास है। कथन 2 असत्य है क्योंकि उद्यान के भीतर कई ढाणियाँ/मानव बस्तियाँ स्थित हैं।",
+      "step_by_step_logic": [
+        "Statement 2 contains the extreme claim \"no human habitation\" — Desert NP actually has >70 villages/dhanis inside.",
+        "Eliminating 2 leaves only C (1 and 3 only)."
+      ],
+      "step_by_step_logic_hi": [
+        "कथन 2 (\"कोई मानव वास नहीं\") अतिवादी ट्रैप है — इसे हटाते ही सीधे विकल्प C प्राप्त होता है।"
+      ]
+    },
+    {
+      "slug": "env-pyq-2020-cauvery-basin-protected-areas",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2020,
+      "question_format": "mapping",
+      "topic": "Protected Areas & River Basins",
+      "concept_cluster": "park_river_matching",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 42,
+      "signal_tags": [
+        "PYQ_DIRECT",
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "bandipur-nagarhole-tr",
+        "mudumalai-tiger-reserve",
+        "papikonda-national-park"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following Protected Areas are located in the Cauvery (Kaveri) basin (UPSC CSE 2020)?",
+      "question_text_hi": "निम्नलिखित में से कौन-से संरक्षित क्षेत्र कावेरी बेसिन में स्थित हैं (UPSC CSE 2020)?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Nagarhole National Park",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Papikonda National Park",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Sathyamangalam Tiger Reserve",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Wayanad Wildlife Sanctuary",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "नागरहोल राष्ट्रीय उद्यान",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "पापीकोंडा राष्ट्रीय उद्यान",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "सत्यमंगलम टाइगर रिज़र्व",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "वायनाड वन्यजीव अभयारण्य",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "3 and 4 only"
+        },
+        {
+          "key": "C",
+          "text": "1, 3 and 4 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 and 4"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 3 और 4"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1, 3 और 4"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 और 4"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Papikonda",
+        "Cauvery basin"
+      ],
+      "trap_keywords_hi": [
+        "पापीकोंडा",
+        "कावेरी बेसिन"
+      ],
+      "explanation": "Nagarhole (Kabini), Sathyamangalam (Bhavani/Moyar), and Wayanad (Kabini) all lie inside the Kaveri Basin. Papikonda National Park lies in Andhra Pradesh in the GODAVARI River basin — eliminating 2 directly gives Option C.",
+      "explanation_hi": "नागरहोल, सत्यमंगलम व वायनाड कावेरी बेसिन में हैं, जबकि पापीकोंडा आंध्र प्रदेश में गोदावरी बेसिन में स्थित है। कथन 2 हटाते ही विकल्प C सही है।",
+      "step_by_step_logic": [
+        "Papikonda is on the Godavari gorge in Andhra Pradesh — NOT Kaveri.",
+        "Nagarhole, Wayanad (Kabini) & Sathyamangalam (Bhavani) are Kaveri tributaries → C."
+      ],
+      "step_by_step_logic_hi": [
+        "पापीकोंडा गोदावरी बेसिन में है → 2 को हटाते ही विकल्प C मिलता है।"
+      ]
+    },
+    {
+      "slug": "env-pyq-2015-namdapha-climate-zones",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2015,
+      "question_format": "mapping",
+      "topic": "Protected Areas & Climate Biomes",
+      "concept_cluster": "himalayan_national_parks",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 59,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "namdapha-national-park",
+        "nanda-devi-biosphere-reserve"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which one of the following National Parks has a climate that varies from tropical to subtropical, temperate and arctic (UPSC CSE 2015)?",
+      "question_text_hi": "निम्नलिखित नेशनल पार्कों में से किस एक की जलवायु उष्णकटिबंधीय से उपोष्ण, शीतोष्ण और आर्कटिक तक परिवर्तित होती है (UPSC CSE 2015)?",
+      "statements": [],
+      "statements_hi": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Khangchendzonga National Park"
+        },
+        {
+          "key": "B",
+          "text": "Nanda Devi National Park"
+        },
+        {
+          "key": "C",
+          "text": "Neora Valley National Park"
+        },
+        {
+          "key": "D",
+          "text": "Namdapha National Park"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "कंचनजंघा नेशनल पार्क"
+        },
+        {
+          "key": "B",
+          "text": "नंदा देवी नेशनल पार्क"
+        },
+        {
+          "key": "C",
+          "text": "नेओरा वैली नेशनल पार्क"
+        },
+        {
+          "key": "D",
+          "text": "नामदफा नेशनल पार्क"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "tropical to subtropical, temperate and arctic"
+      ],
+      "trap_keywords_hi": [
+        "उष्णकटिबंधीय से उपोष्ण, शीतोष्ण और आर्कटिक"
+      ],
+      "explanation": "Namdapha National Park (Arunachal Pradesh) rises from ~200 m tropical evergreen rainforest valleys to 4,571 m snow-clad Dapha Bum peaks, covering tropical, subtropical, temperate, and arctic/alpine climate zones.",
+      "explanation_hi": "अरुणाचल प्रदेश का नामदफा राष्ट्रीय उद्यान ~200 मी उष्णकटिबंधीय वर्षावन से 4,571 मी हिम-आच्छादित शिखरों तक फैला है।",
+      "step_by_step_logic": [
+        "Nanda Devi starts above 2,100 m (no tropical zone).",
+        "Namdapha starts at ~200 m and climbs to >4,500 m → D."
+      ],
+      "step_by_step_logic_hi": [
+        "नंदा देवी में उष्णकटिबंधीय क्षेत्र नहीं है; नामदफा 200 मी से 4,571 मी तक फैला है → D।"
+      ]
+    },
+    {
+      "slug": "env-pyq-2020-kanha-hard-ground-barasingha",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2020,
+      "question_format": "mapping",
+      "topic": "Protected Areas & Flagship Species",
+      "concept_cluster": "india_national_parks_species",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 62,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "kanha-tiger-reserve-mp",
+        "manas-national-park-assam"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following Protected Areas is well-known for the conservation of a sub-species of the Indian swamp deer (Barasingha) that thrives well on hard ground and is exclusively graminivorous (UPSC CSE 2020)?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा संरक्षित क्षेत्र भारतीय दलदली हिरण (बारहसिंगा) की उस उप-प्रजाति के संरक्षण के लिए प्रसिद्ध है जो कठोर भूमि पर भली-भाँति फलती-फूलती है (UPSC CSE 2020)?",
+      "statements": [],
+      "statements_hi": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kanha National Park"
+        },
+        {
+          "key": "B",
+          "text": "Manas National Park"
+        },
+        {
+          "key": "C",
+          "text": "Mudumalai Wildlife Sanctuary"
+        },
+        {
+          "key": "D",
+          "text": "Tal Chhapar Wildlife Sanctuary"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "कान्हा राष्ट्रीय उद्यान"
+        },
+        {
+          "key": "B",
+          "text": "मानस राष्ट्रीय उद्यान"
+        },
+        {
+          "key": "C",
+          "text": "मुदुमलाई वन्यजीव अभयारण्य"
+        },
+        {
+          "key": "D",
+          "text": "ताल छापर वन्यजीव अभयारण्य"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "hard ground",
+        "graminivorous"
+      ],
+      "trap_keywords_hi": [
+        "कठोर भूमि",
+        "बारहसिंगा"
+      ],
+      "explanation": "Kanha National Park & Tiger Reserve (MP) is world-famous for saving the Southern / Hard-ground Barasingha (Rucervus duvaucelii branderi — official mascot \"Bhoorsingh\") from near extinction.",
+      "explanation_hi": "कान्हा राष्ट्रीय उद्यान (मध्य प्रदेश) हार्ड-ग्राउंड बारहसिंगा (\"भूरसिंह\") के संरक्षण के लिए विश्व प्रसिद्ध है।",
+      "step_by_step_logic": [
+        "Hard-ground Barasingha = Kanha National Park (MP) → A."
+      ],
+      "step_by_step_logic_hi": [
+        "हार्ड-ग्राउंड बारहसिंगा = कान्हा राष्ट्रीय उद्यान → A।"
+      ]
+    },
+    {
+      "slug": "env-montreux-record-ramsar-india-pair",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "statement_assertion",
+      "topic": "Ramsar Wetlands & Montreux Record",
+      "concept_cluster": "ramsar_montreux_india",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 56,
+      "signal_tags": [
+        "GEO_TRAP",
+        "CURRENT_STATIC"
+      ],
+      "location_slugs": [
+        "keoladeo-ghana-national-park",
+        "keibul-lamjao-national-park"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following Indian Ramsar wetlands are currently listed on the Montreux Record?",
+      "question_text_hi": "निम्नलिखित में से कौन-सी भारतीय रामसर आर्द्रभूमियाँ वर्तमान में मॉन्ट्रेक्स रिकॉर्ड में सूचीबद्ध हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Keoladeo National Park (Rajasthan)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Chilika Lake (Odisha)",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Loktak Lake (Manipur)",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "केवलादेव राष्ट्रीय उद्यान (राजस्थान)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "चिल्का झील (ओडिशा)",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "लोकटक झील (मणिपुर)",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "currently listed",
+        "Chilika Lake"
+      ],
+      "trap_keywords_hi": [
+        "वर्तमान में",
+        "चिल्का झील"
+      ],
+      "explanation": "Only Keoladeo National Park (1990) and Loktak Lake (1993) remain on the Montreux Record. Chilika Lake was placed on the Montreux Record in 1993 for siltation and successfully REMOVED in 2002 after hydrological restoration.",
+      "explanation_hi": "वर्तमान में केवल केवलादेव राष्ट्रीय उद्यान और लोकटक झील मॉन्ट्रेक्स रिकॉर्ड में हैं। चिल्का झील को 2002 में सफलतापूर्वक इससे हटा दिया गया था।",
+      "step_by_step_logic": [
+        "Chilika was removed in 2002 (won Ramsar Conservation Award).",
+        "Active Montreux sites in India = Keoladeo + Loktak → B."
+      ],
+      "step_by_step_logic_hi": [
+        "चिल्का 2002 में हट गई थी; वर्तमान में केवल केवलादेव व लोकटक → B।"
+      ]
+    },
+    {
+      "slug": "env-simlipal-melanistic-tigers-odisha",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "mapping",
+      "topic": "Tiger Reserves & Biodiversity",
+      "concept_cluster": "india_tiger_reserves",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 64,
+      "signal_tags": [
+        "CURRENT_STATIC"
+      ],
+      "location_slugs": [
+        "simlipal-tiger-reserve-odisha",
+        "bhitarkanika-national-park"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following Tiger Reserves is the ONLY wild habitat in the world known for pseudo-melanistic (\"Black\") Royal Bengal Tigers?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा टाइगर रिज़र्व विश्व में स्यूडो-मेलेनिस्टिक (\"काले\") रॉयल बंगाल टाइगर का एकमात्र प्राकृतिक आवास है?",
+      "statements": [],
+      "statements_hi": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sundarbans Tiger Reserve"
+        },
+        {
+          "key": "B",
+          "text": "Simlipal Tiger Reserve"
+        },
+        {
+          "key": "C",
+          "text": "Tadoba–Andhari Tiger Reserve"
+        },
+        {
+          "key": "D",
+          "text": "Satpura Tiger Reserve"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "सुंदरबन टाइगर रिज़र्व"
+        },
+        {
+          "key": "B",
+          "text": "सिमलीपाल टाइगर रिज़र्व"
+        },
+        {
+          "key": "C",
+          "text": "ताडोबा–अंधारी टाइगर रिज़र्व"
+        },
+        {
+          "key": "D",
+          "text": "सतपुड़ा टाइगर रिज़र्व"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "ONLY wild habitat",
+        "pseudo-melanistic"
+      ],
+      "trap_keywords_hi": [
+        "एकमात्र प्राकृतिक आवास",
+        "काले"
+      ],
+      "explanation": "Simlipal Tiger Reserve in Mayurbhanj (Odisha) is the only wild habitat on Earth recording pseudo-melanistic Bengal tigers (due to a genetic mutation in the Taqpep gene).",
+      "explanation_hi": "ओडिशा का सिमलीपाल टाइगर रिज़र्व विश्व का एकमात्र प्राकृतिक आवास है जहाँ काले (स्यूडो-मेलेनिस्टिक) बाघ पाए जाते हैं।",
+      "step_by_step_logic": [
+        "Simlipal (Odisha) = Black/Melanistic Tigers + UNESCO Biosphere → B."
+      ],
+      "step_by_step_logic_hi": [
+        "सिमलीपाल (ओडिशा) = काले बाघ → B।"
+      ]
+    },
+    {
+      "slug": "env-park-river-matching-how-many-pairs",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "how_many_pairs",
+      "topic": "Protected Areas & River Matching",
+      "concept_cluster": "park_river_matching",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 46,
+      "signal_tags": [
+        "HOW_MANY_PAIRS",
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "jim-corbett-tiger-reserve",
+        "silent-valley-national-park",
+        "panna-tiger-reserve-mp",
+        "bhitarkanika-national-park"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of National Parks / Tiger Reserves and the rivers flowing through them:",
+      "question_text_hi": "निम्नलिखित राष्ट्रीय उद्यानों/टाइगर रिज़र्व और उनसे होकर बहने वाली नदियों के युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Jim Corbett National Park — Ramganga River",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Silent Valley National Park — Kunthipuzha River",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Panna Tiger Reserve — Ken River",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Bhitarkanika National Park — Mahanadi River",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "जिम कॉर्बेट राष्ट्रीय उद्यान — रामगंगा नदी",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "साइलेंट वैली राष्ट्रीय उद्यान — कुंतीपुझा नदी",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "पन्ना टाइगर रिज़र्व — केन नदी",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "भितरकनिका राष्ट्रीय उद्यान — महानदी",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Bhitarkanika",
+        "Mahanadi"
+      ],
+      "trap_keywords_hi": [
+        "भितरकनिका",
+        "महानदी"
+      ],
+      "explanation": "Pairs 1, 2, and 3 are correctly matched. Pair 4 is incorrect: Bhitarkanika mangroves lie in the estuary of the BRAHMANI, BAITARANI, and DHAMRA rivers (not Mahanadi).",
+      "explanation_hi": "युग्म 1, 2 व 3 सही हैं। युग्म 4 गलत है क्योंकि भितरकनिका ब्राह्मणी, वैतरणी और धामरा नदियों के मुहाने में स्थित है (महानदी नहीं)।",
+      "step_by_step_logic": [
+        "Corbett = Ramganga ✓; Silent Valley = Kunthipuzha ✓; Panna = Ken ✓.",
+        "Bhitarkanika = Brahmani–Baitarani (NOT Mahanadi) ✗ → Only three pairs (C)."
+      ],
+      "step_by_step_logic_hi": [
+        "कॉर्बेट–रामगंगा, साइलेंट वैली–कुंतीपुझा, पन्ना–केन सही; भितरकनिका ब्राह्मणी–वैतरणी पर है → C।"
+      ]
+    },
+    {
+      "slug": "env-endangered-species-park-matching",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "how_many_pairs",
+      "topic": "IUCN Flagship Species & Sanctuaries",
+      "concept_cluster": "india_national_parks_species",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 58,
+      "signal_tags": [
+        "HOW_MANY_PAIRS"
+      ],
+      "location_slugs": [
+        "dachigam-national-park",
+        "keibul-lamjao-national-park",
+        "gulf-of-mannar-marine-np",
+        "hemis-national-park-ladakh"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of Flagship Species and their key Indian protected habitats:",
+      "question_text_hi": "निम्नलिखित प्रमुख प्रजातियों और उनके मुख्य भारतीय संरक्षित आवासों के युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Kashmir Stag / Hangul (CR) — Dachigam National Park",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Sangai / Brow-antlered Deer (EN) — Keibul Lamjao National Park",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Dugong / Sea Cow (VU) — Gulf of Mannar Marine NP",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Snow Leopard (VU) — Hemis National Park",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "कश्मीरी हंगुल (CR) — दाचीगाम राष्ट्रीय उद्यान",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "संगाई हिरण (EN) — केइबुल लामजाओ राष्ट्रीय उद्यान",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "डगोंग / समुद्री गाय (VU) — मन्नार की खाड़ी समुद्री NP",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "हिम तेंदुआ (VU) — हेमिस राष्ट्रीय उद्यान",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "All four pairs"
+      ],
+      "trap_keywords_hi": [
+        "सभी चार युग्म"
+      ],
+      "explanation": "All four flagship species–habitat pairs are accurately matched along with their IUCN Red List categories (Hangul CR, Sangai EN, Dugong VU, Snow Leopard VU).",
+      "explanation_hi": "चारों प्रमुख प्रजाति–आवास युग्म और उनकी IUCN श्रेणियाँ पूर्णतः सही हैं।",
+      "step_by_step_logic": [
+        "Every pair is an iconic UPSC species-park anchor → D."
+      ],
+      "step_by_step_logic_hi": [
+        "चारों युग्म सही सुमेलित हैं → D।"
+      ]
+    },
+    {
+      "slug": "env-nilgiri-biosphere-constituent-parks",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2020,
+      "question_format": "mapping",
+      "topic": "Biosphere Reserves of India",
+      "concept_cluster": "nilgiri_biosphere_reserves",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 55,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "nilgiri-biosphere-reserve",
+        "mudumalai-tiger-reserve",
+        "bandipur-nagarhole-tr",
+        "silent-valley-national-park"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following protected areas are part of the Nilgiri Biosphere Reserve?",
+      "question_text_hi": "निम्नलिखित में से कौन-से संरक्षित क्षेत्र नीलगिरि बायोस्फीयर रिज़र्व के भाग हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Mudumalai Tiger Reserve",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Bandipur & Nagarhole Tiger Reserves",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Silent Valley National Park",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Periyar Tiger Reserve",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "मुदुमलाई टाइगर रिज़र्व",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "बांदीपुर व नागरहोल टाइगर रिज़र्व",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "साइलेंट वैली राष्ट्रीय उद्यान",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "पेरियार टाइगर रिज़र्व",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "1, 2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "2, 3 and 4 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 and 4"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1, 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2, 3 और 4"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 और 4"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "Periyar",
+        "Nilgiri Biosphere"
+      ],
+      "trap_keywords_hi": [
+        "पेरियार",
+        "नीलगिरि बायोस्फीयर"
+      ],
+      "explanation": "Mudumalai, Bandipur, Nagarhole, Wayanad, Silent Valley, Mukurthi, and Sathyamangalam form Nilgiri Biosphere Reserve (north of Palghat Gap). Periyar lies much further south in the Cardamom Hills (south of Palghat Gap).",
+      "explanation_hi": "मुदुमलाई, बांदीपुर, नागरहोल व साइलेंट वैली नीलगिरि बायोस्फीयर के भाग हैं, जबकि पेरियार पालघाट दर्रे के दक्षिण में इलायची पहाड़ियों में स्थित है।",
+      "step_by_step_logic": [
+        "Periyar is south of Palghat Gap (Cardamom Hills, not Nilgiri BR) → B."
+      ],
+      "step_by_step_logic_hi": [
+        "पेरियार नीलगिरि बायोस्फीयर का हिस्सा नहीं है → B।"
+      ]
+    },
+    {
+      "slug": "env-ramsar-state-matching-pair",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2022,
+      "question_format": "how_many_pairs",
+      "topic": "Ramsar Wetlands of India",
+      "concept_cluster": "ramsar_state_matching",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 47,
+      "signal_tags": [
+        "PYQ_DIRECT",
+        "HOW_MANY_PAIRS"
+      ],
+      "location_slugs": [
+        "pong-dam-lake-ramsar",
+        "rudrasagar-lake-tripura",
+        "ashtamudi-wetland-kerala",
+        "bhoj-wetland-bhopal"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of Ramsar Wetlands and their respective States (based on UPSC CSE 2022):",
+      "question_text_hi": "निम्नलिखित रामसर आर्द्रभूमियों और उनके राज्यों के युग्मों पर विचार कीजिए (UPSC CSE 2022 आधारित):",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Pong Dam Lake — Himachal Pradesh",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Rudrasagar Lake — Tripura",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Ashtamudi Wetland — Tamil Nadu",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Bhoj Wetland — Madhya Pradesh",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "पोंग बांध झील — हिमाचल प्रदेश",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "रुद्रसागर झील — त्रिपुरा",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "अष्टमुडी आर्द्रभूमि — तमिलनाडु",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "भोज आर्द्रभूमि — मध्य प्रदेश",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Ashtamudi",
+        "Tamil Nadu"
+      ],
+      "trap_keywords_hi": [
+        "अष्टमुडी",
+        "तमिलनाडु"
+      ],
+      "explanation": "Pong Dam (HP), Rudrasagar (Tripura), and Bhoj Wetland (MP) are correct. Ashtamudi Wetland is in KERALA (Kollam district), NOT Tamil Nadu.",
+      "explanation_hi": "पोंग बांध (HP), रुद्रसागर (त्रिपुरा) और भोज आर्द्रभूमि (MP) सही हैं; अष्टमुडी केरल (कोल्लम) में स्थित है, तमिलनाडु में नहीं।",
+      "step_by_step_logic": [
+        "Ashtamudi = Kerala (not TN) → Only three pairs (C)."
+      ],
+      "step_by_step_logic_hi": [
+        "अष्टमुडी केरल में है → केवल तीन युग्म (C)।"
+      ]
+    },
+    {
+      "slug": "env-tiger-reserves-north-to-south-sequence",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "chronology_order",
+      "topic": "Tiger Reserves Spatial Order",
+      "concept_cluster": "india_tiger_reserves",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 52,
+      "signal_tags": [
+        "SPATIAL_ORDER"
+      ],
+      "location_slugs": [
+        "dudhwa-tiger-reserve",
+        "panna-tiger-reserve-mp",
+        "tadoba-andhari-tiger-reserve",
+        "nagarjunasagar-srisailam-tr"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Arrange the following Indian Tiger Reserves in the correct North to South order:",
+      "question_text_hi": "निम्नलिखित भारतीय टाइगर रिज़र्व को उत्तर से दक्षिण के सही क्रम में व्यवस्थित कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Panna Tiger Reserve"
+        },
+        {
+          "id": "2",
+          "text": "Tadoba–Andhari Tiger Reserve"
+        },
+        {
+          "id": "3",
+          "text": "Dudhwa Tiger Reserve"
+        },
+        {
+          "id": "4",
+          "text": "Nagarjunasagar–Srisailam Tiger Reserve"
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "पन्ना टाइगर रिज़र्व"
+        },
+        {
+          "id": "2",
+          "text": "ताडोबा–अंधारी टाइगर रिज़र्व"
+        },
+        {
+          "id": "3",
+          "text": "दुधवा टाइगर रिज़र्व"
+        },
+        {
+          "id": "4",
+          "text": "नागार्जुनसागर–श्रीशैलम टाइगर रिज़र्व"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "3 – 1 – 2 – 4"
+        },
+        {
+          "key": "B",
+          "text": "3 – 2 – 1 – 4"
+        },
+        {
+          "key": "C",
+          "text": "1 – 3 – 2 – 4"
+        },
+        {
+          "key": "D",
+          "text": "3 – 1 – 4 – 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "3 – 1 – 2 – 4"
+        },
+        {
+          "key": "B",
+          "text": "3 – 2 – 1 – 4"
+        },
+        {
+          "key": "C",
+          "text": "1 – 3 – 2 – 4"
+        },
+        {
+          "key": "D",
+          "text": "3 – 1 – 4 – 2"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "North to South"
+      ],
+      "trap_keywords_hi": [
+        "उत्तर से दक्षिण"
+      ],
+      "explanation": "North to South latitudes: Dudhwa (UP Terai, ~28.5°N) → Panna (N MP Bundelkhand, ~24.7°N) → Tadoba–Andhari (E Maharashtra, ~20.2°N) → Nagarjunasagar–Srisailam (AP/Telangana, ~16.1°N).",
+      "explanation_hi": "उत्तर से दक्षिण क्रम: दुधवा (~28.5°N) → पन्ना (~24.7°N) → ताडोबा (~20.2°N) → नागार्जुनसागर–श्रीशैलम (~16.1°N)।",
+      "step_by_step_logic": [
+        "UP Terai → MP → Maharashtra → AP/Telangana = 3 – 1 – 2 – 4 (A)."
+      ],
+      "step_by_step_logic_hi": [
+        "उत्तर प्रदेश → मध्य प्रदेश → महाराष्ट्र → आंध्र/तेलंगाना = 3 – 1 – 2 – 4 (A)।"
+      ]
+    },
+    {
+      "slug": "env-great-nicobar-biosphere-shompen-galathea",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "statement_assertion",
+      "topic": "Island Biosphere Reserves & PVTGs",
+      "concept_cluster": "great_nicobar_ecology",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 57,
+      "signal_tags": [
+        "CURRENT_STATIC"
+      ],
+      "location_slugs": [
+        "great-nicobar-biosphere-campbell",
+        "sundarbans-tiger-reserve"
+      ],
+      "subject": "Environment",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following statements regarding the Great Nicobar Biosphere Reserve:",
+      "question_text_hi": "ग्रेट निकोबार बायोस्फीयर रिज़र्व के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It encompasses both Campbell Bay National Park and Galathea National Park.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Galathea Bay is a globally significant nesting ground for the Giant Leatherback Sea Turtle.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "It is the traditional homeland of the Shompen tribe, classified as a PVTG.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "इसमें कैंपबेल बे राष्ट्रीय उद्यान और गैलेथिया राष्ट्रीय उद्यान दोनों शामिल हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "गैलेथिया खाड़ी जायंट लेदरबैक समुद्री कछुए का वैश्विक रूप से महत्वपूर्ण प्रजनन स्थल है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "यह शोम्पेन (PVTG) जनजाति का पारंपरिक आवास है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "Campbell Bay",
+        "Galathea",
+        "Shompen"
+      ],
+      "trap_keywords_hi": [
+        "कैंपबेल बे",
+        "गैलेथिया",
+        "शोम्पेन"
+      ],
+      "explanation": "All three statements are accurate. Great Nicobar Biosphere Reserve (UNESCO MAB) integrates Campbell Bay NP and Galathea NP, hosts Giant Leatherback Turtle nesting at Galathea Bay, and is home to the Shompen PVTG.",
+      "explanation_hi": "तीनों कथन सत्य हैं — कैंपबेल बे व गैलेथिया उद्यान, लेदरबैक कछुओं का प्रजनन और शोम्पेन PVTG जनजाति तीनों ग्रेट निकोबार बायोस्फीयर से संबद्ध हैं।",
+      "step_by_step_logic": [
+        "All 3 are verified high-yield UPSC Current + Environment facts → D."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों कथन सही हैं → D।"
+      ]
+    }
+  ]
+}

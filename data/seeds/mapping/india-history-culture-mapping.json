@@ -1,0 +1,3716 @@
+{
+  "version": 3,
+  "region": "india",
+  "pillar": "history_culture",
+  "locations": [
+    {
+      "slug": "harappa-ivc-ravi",
+      "name": "Harappa",
+      "name_hi": "हड़प्पा",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Punjab (Pakistan — Indus Basin)",
+      "era_or_period": "Mature Harappan (~2600–1900 BCE)",
+      "lat": 30.629,
+      "lng": 72.864,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2013,
+        2019
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Harappa",
+        "short_label_hi": "हड़प्पा",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Indus Valley Civilization",
+        "associated_river": "Ravi River (Left Bank)",
+        "key_findings": [
+          "Six granaries in two rows",
+          "Workmen’s quarters & Cemetery R-37 / H",
+          "Red sandstone male torso & coffin burial"
+        ],
+        "tooltip_hook": "1st excavated IVC site (Daya Ram Sahni, 1921) on Ravi River; 2 rows of 6 granaries & Cemetery R-37",
+        "tooltip_hook_hi": "प्रथम उत्खनित हड़प्पा स्थल (दयाराम साहनी, 1921), रावी नदी के तट पर; 6-6 अन्नागारों की दो पंक्तियाँ"
+      },
+      "quick_facts": [
+        "First Indus Valley Civilization site excavated (1921 by Daya Ram Sahni) on the left bank of the Ravi River.",
+        "Distinctive findings: Two rows of six granaries with circular brick threshing platforms, workmen’s quarters, Cemetery R-37, and a red sandstone male torso.",
+        "Evidence of sandstone lingam/yoni, virgin goddess seal, and bronze ekka (toy cart)."
+      ],
+      "quick_facts_hi": [
+        "रावी नदी के बाएँ तट पर 1921 में दयाराम साहनी द्वारा उत्खनित प्रथम सिंधु घाटी स्थल।",
+        "दो पंक्तियों में 6-6 अन्नागार, श्रमिक आवास, कब्रिस्तान R-37 व लाल बलुआ पत्थर का धड़ प्राप्त हुए।"
+      ]
+    },
+    {
+      "slug": "mohenjodaro-ivc-indus",
+      "name": "Mohenjodaro",
+      "name_hi": "मोहनजोदड़ो",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Sindh (Pakistan — Indus Basin)",
+      "era_or_period": "Mature Harappan (~2500–1900 BCE)",
+      "lat": 27.3292,
+      "lng": 68.1389,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2013,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Mohenjodaro",
+        "short_label_hi": "मोहनजोदड़ो",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Indus Valley Civilization",
+        "associated_river": "Indus River (Right Bank)",
+        "unesco_year": 1980,
+        "key_findings": [
+          "Great Bath & Great Granary",
+          "Bronze \"Dancing Girl\" (lost-wax)",
+          "Steatite \"Priest-King\" & Pashupati Seal"
+        ],
+        "tooltip_hook": "Excavated by R.D. Banerji (1922) on Indus; Great Bath, Bronze Dancing Girl, Priest-King & Pashupati Seal",
+        "tooltip_hook_hi": "राखालदास बनर्जी (1922) द्वारा सिंधु तट पर उत्खनित; विशाल स्नानागार, कांस्य नर्तकी व पशुपति मुहर"
+      },
+      "quick_facts": [
+        "Excavated in 1922 by R.D. Banerji (\"Mound of the Dead\") on the right bank of the Indus River; UNESCO World Heritage Site (1980).",
+        "Iconic discoveries: Great Bath (waterproofed with gypsum/bitumen), Great Granary, Assembly Hall, Bronze Dancing Girl (cire-perdue / lost-wax), Steatite Priest-King, and Pashupati Mahadeva seal.",
+        "Revealed earliest known woven cotton fabric fragment and grid-pattern covered brick drainage."
+      ],
+      "quick_facts_hi": [
+        "1922 में राखालदास बनर्जी द्वारा सिंधु नदी के दाएँ तट पर उत्खनित (\"मृतकों का टीला\")।",
+        "विशाल स्नानागार, अन्नागार, कांस्य नर्तकी (लुप्त मोम विधि), पुजारी-राजा मूर्ति व पशुपति मुहर।"
+      ]
+    },
+    {
+      "slug": "lothal-ivc-gujarat",
+      "name": "Lothal (Ancient Dockyard)",
+      "name_hi": "लोथल (प्राचीन गोदीबाड़ा)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Gujarat",
+      "era_or_period": "Mature Harappan (~2400–1900 BCE)",
+      "lat": 22.5214,
+      "lng": 72.2494,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Lothal",
+        "short_label_hi": "लोथल",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Indus Valley Civilization",
+        "associated_river": "Bhogava River (Sabarmati tributary)",
+        "key_findings": [
+          "World’s earliest tidal brick dockyard",
+          "Bead-making factory & ivory scale",
+          "Rice husk evidence & double burial"
+        ],
+        "tooltip_hook": "Excavated by S.R. Rao on Bhogava River; tidal brick dockyard, Persian Gulf seal & National Maritime Heritage Complex",
+        "tooltip_hook_hi": "भोगवा नदी पर स्थित विश्व का प्राचीनतम ज्वारीय गोदीबाड़ा; मनका कारखाना व चावल की भूसी के साक्ष्य"
+      },
+      "quick_facts": [
+        "Excavated by S.R. Rao (1954) beside the Bhogava River (Gulf of Khambhat); features the world’s earliest known tidal baked-brick dockyard.",
+        "Only Harappan city where houses had front entrances opening directly onto the main street (instead of side lanes).",
+        "Yielded bead-making factory, fire altars, Persian Gulf circular seal, rice husks, terracotta ship model, and double burials; site of upcoming National Maritime Heritage Complex."
+      ],
+      "quick_facts_hi": [
+        "भोगवा नदी के किनारे एस.आर. राव द्वारा उत्खनित; विश्व का प्राचीनतम पक्की ईंटों का ज्वारीय गोदीबाड़ा।",
+        "मनका कारखाना, अग्निवेदियाँ, चावल की भूसी, फारस की खाड़ी की मुहर और युगल शवाधान मिले।"
+      ]
+    },
+    {
+      "slug": "dholavira-ivc-gujarat",
+      "name": "Dholavira (Khadir Bet, Rann of Kutch)",
+      "name_hi": "धोलावीरा (कच्छ का रण)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Gujarat",
+      "era_or_period": "Harappan (~3000–1500 BCE)",
+      "lat": 23.8867,
+      "lng": 70.2136,
+      "zoom_level": 8,
+      "is_free_sample": true,
+      "pyq_years": [
+        2021
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Dholavira",
+        "short_label_hi": "धोलावीरा",
+        "label_tier": 1,
+        "dynasty_or_ruler": "Indus Valley Civilization",
+        "associated_river": "Manhar & Mansar seasonal streams",
+        "unesco_year": 2021,
+        "key_findings": [
+          "Unique 3-tier town plan (Citadel + Middle + Lower)",
+          "Cascading rock-cut water reservoirs (UPSC 2021)",
+          "10-character giant Harappan signboard"
+        ],
+        "tooltip_hook": "UNESCO Heritage (2021) on Tropic of Cancer; ONLY 3-part IVC city & elaborate water-harvesting reservoirs (UPSC 2021)",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (2021); तीन भागों में विभाजित एकमात्र हड़प्पा नगर व उन्नत जल संचयन प्रणाली (UPSC 2021)"
+      },
+      "quick_facts": [
+        "UPSC 2021 Direct PYQ: Celebrated for its ingenious multi-tiered cascading stone water reservoirs & dams harnessing Manhar and Mansar seasonal streams.",
+        "Inscribed as India’s 40th UNESCO World Heritage Site (2021) — ONLY Harappan city divided into THREE parts (Citadel, Middle Town, Lower Town) and built largely of stone.",
+        "Sits directly on the Tropic of Cancer on Khadir Bet island; yielded the famous 10-sign white gypsum \"Harappan Signboard\" and a stadium."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2021 सीधा PYQ: मानहर व मानसर धाराओं पर आधारित उन्नत जल संचयन एवं जलाशय प्रणाली के लिए प्रसिद्ध।",
+        "2021 में यूनेस्को विश्व धरोहर घोषित; तीन भागों (दुर्ग, मध्य नगर, निचला नगर) में विभाजित एकमात्र हड़प्पा स्थल।"
+      ]
+    },
+    {
+      "slug": "rakhigarhi-ivc-haryana",
+      "name": "Rakhigarhi",
+      "name_hi": "राखीगढ़ी",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Haryana (Hisar)",
+      "era_or_period": "Pre-Harappan to Mature Harappan (~4500–1900 BCE)",
+      "lat": 29.29,
+      "lng": 76.112,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Rakhigarhi",
+        "short_label_hi": "राखीगढ़ी",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Indus Valley Civilization",
+        "associated_river": "Drishadvati / Ghaggar–Hakra palaeo-channel",
+        "key_findings": [
+          "Largest Harappan site in the Indian subcontinent (~350+ ha)",
+          "Ancient DNA study (2019 — indigenous South Asian ancestry)",
+          "Copper/gold jewellery workshop & granary"
+        ],
+        "tooltip_hook": "LARGEST IVC site (~350+ ha) in Ghaggar–Drishadvati plain; landmark 2019 aDNA skeletal study & National Museum site",
+        "tooltip_hook_hi": "भारतीय उपमहाद्वीप का सबसे बड़ा हड़प्पा स्थल (~350+ हे.); 2019 प्राचीन DNA अध्ययन हेतु प्रसिद्ध"
+      },
+      "quick_facts": [
+        "Largest known Indus Valley Civilization site in the entire Indian subcontinent (spanning 7 mounds in Hisar, Haryana — larger than Mohenjodaro).",
+        "Landmark 2019 ancient DNA (aDNA) analysis of a female skeleton showed primary ancestry from indigenous South Asian hunter-gatherers + Iranian-related farmers (no Steppe pastoralist DNA).",
+        "Excavated continuously across Early & Mature Harappan phases; selected for an iconic National Museum of Harappan Culture."
+      ],
+      "quick_facts_hi": [
+        "हरियाणा (हिसार) में स्थित भारतीय उपमहाद्वीप का सबसे बड़ा हड़प्पा स्थल।",
+        "2019 के प्राचीन DNA अध्ययन में स्टेपी वंश के बिना स्वदेशी दक्षिण एशियाई वंश की पुष्टि हुई।"
+      ]
+    },
+    {
+      "slug": "kalibangan-ivc-rajasthan",
+      "name": "Kalibangan",
+      "name_hi": "कालीबंगा",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Rajasthan (Hanumangarh)",
+      "era_or_period": "Pre-Harappan & Mature Harappan (~2900–1900 BCE)",
+      "lat": 29.4737,
+      "lng": 74.1306,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Kalibangan",
+        "short_label_hi": "कालीबंगा",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Indus Valley Civilization",
+        "associated_river": "Ghaggar (Ancient Saraswati)",
+        "key_findings": [
+          "World’s earliest ploughed agricultural field (two-crop criss-cross furrows)",
+          "Seven fire altars (citadel) & camel bones",
+          "Earliest archaeological evidence of an earthquake"
+        ],
+        "tooltip_hook": "On Ghaggar River (\"Black Bangles\"); world’s earliest ploughed field, 7 fire altars & mud-brick houses (no burnt-brick street drains)",
+        "tooltip_hook_hi": "घग्गर नदी तट पर (\"काली चूड़ियाँ\"); विश्व का प्राचीनतम जुता हुआ खेत, 7 अग्निवेदियाँ व भूकंप के साक्ष्य"
+      },
+      "quick_facts": [
+        "Located on the southern bank of the Ghaggar River in Rajasthan (\"Black Bangles\"); excavated by A. Ghosh, B.B. Lal & B.K. Thapar.",
+        "Yielded the world’s earliest ploughed agricultural field (criss-cross furrows for mixed mustard + chickpea cropping) and earliest archaeological evidence of an earthquake.",
+        "Notable exceptions: Used mostly SUN-DRIED mud bricks (not baked bricks) and lacked an elaborate street drainage system; featured 7 rectangular fire altars & camel bones."
+      ],
+      "quick_facts_hi": [
+        "राजस्थान में घग्गर (प्राचीन सरस्वती) नदी के तट पर स्थित (\"काली चूड़ियाँ\")।",
+        "विश्व का प्राचीनतम जुता हुआ खेत (दोहरी फसल), 7 अग्निवेदियाँ व भूकंप के प्राचीनतम साक्ष्य मिले।"
+      ]
+    },
+    {
+      "slug": "banawali-ivc-haryana",
+      "name": "Banawali",
+      "name_hi": "बनावली",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Haryana (Fatehabad)",
+      "era_or_period": "Pre-, Mature & Late Harappan",
+      "lat": 29.598,
+      "lng": 75.394,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Banawali",
+        "short_label_hi": "बनावली",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Indus Valley Civilization",
+        "associated_river": "Rangoi / Ancient Saraswati",
+        "key_findings": [
+          "Terracotta model of a plough",
+          "High-quality barley grains & radial street layout",
+          "Oval settlement lacking chess-board grid"
+        ],
+        "tooltip_hook": "All 3 Harappan phases on dried Saraswati; yielded terracotta plough model, fine barley & radial street plan",
+        "tooltip_hook_hi": "सरस्वती तट पर तीनों हड़प्पा चरण; मिट्टी का हल मॉडल, उत्तम जौ और अरीय (रेडियल) सड़क योजना"
+      },
+      "quick_facts": [
+        "Excavated by R.S. Bisht (1974) in Fatehabad, Haryana — preserves all three phases (Pre-Harappan, Mature Harappan, Post-Harappan).",
+        "Famous for the terracotta replica of a plough, abundant high-quality barley grains, and a touchstone bearing gold streaks.",
+        "Unlike classic grid-plan cities, Banawali displays a unique radial street layout and lacked a systematic street drainage network."
+      ],
+      "quick_facts_hi": [
+        "हरियाणा के फतेहाबाद में आर.एस. बिष्ट द्वारा उत्खनित; तीनों हड़प्पा चरण सुरक्षित।",
+        "मिट्टी का हल मॉडल, उच्च गुणवत्ता का जौ और अरीय (radial) सड़क संरचना प्राप्त हुई।"
+      ]
+    },
+    {
+      "slug": "surkotada-ivc-gujarat",
+      "name": "Surkotada",
+      "name_hi": "सुरकोटदा",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Gujarat (Kutch)",
+      "era_or_period": "Mature to Late Harappan (~2300–1700 BCE)",
+      "lat": 23.6114,
+      "lng": 70.9167,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Surkotada",
+        "short_label_hi": "सुरकोटदा",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Indus Valley Civilization",
+        "key_findings": [
+          "ONLY IVC site with confirmed equine/horse bone remains (J.P. Joshi)",
+          "Stone-fortified citadel + residential complex",
+          "Pot-burial practice"
+        ],
+        "tooltip_hook": "Kutch fortified outpost excavated by J.P. Joshi (1964); ONLY Harappan site yielding contested horse bone remains",
+        "tooltip_hook_hi": "कच्छ में जे.पी. जोशी द्वारा उत्खनित दुर्गित स्थल; घोड़े की अस्थियों के साक्ष्य वाला एकमात्र हड़प्पा स्थल"
+      },
+      "quick_facts": [
+        "Excavated by J.P. Joshi in Rapar taluka, Kutch (Gujarat); served as a fortified coastal trade garrison.",
+        "Famous in UPSC Prelims as the ONLY Harappan site where horse bone remains (equid) were reported.",
+        "Both Citadel and Lower Town were enclosed within a single unified stone-rubble fortification wall; pot burials found."
+      ],
+      "quick_facts_hi": [
+        "गुजरात के कच्छ में जे.पी. जोशी द्वारा उत्खनित; एकमात्र हड़प्पा स्थल जहाँ घोड़े की हड्डियों के अवशेष मिले।",
+        "दुर्ग और निचला नगर दोनों एक ही पत्थर की रक्षा-प्राचीर से घिरे थे।"
+      ]
+    },
+    {
+      "slug": "daimabad-ivc-maharashtra",
+      "name": "Daimabad",
+      "name_hi": "दैमाबाद",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Maharashtra (Ahilyanagar / Ahmednagar)",
+      "era_or_period": "Late Harappan & Jorwe Chalcolithic (~2000–1000 BCE)",
+      "lat": 19.514,
+      "lng": 74.668,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Daimabad",
+        "short_label_hi": "दैमाबाद",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Late Harappan / Chalcolithic (Jorwe Culture)",
+        "associated_river": "Pravara River (Godavari tributary)",
+        "key_findings": [
+          "Southernmost site of Indus Valley Civilization",
+          "Iconic 4-piece solid bronze hoard (Chariot, Elephant, Rhino, Buffalo)"
+        ],
+        "tooltip_hook": "SOUTHERNMOST IVC site on Pravara River (Godavari basin); famed for solid bronze Chariot, Rhino, Buffalo & Elephant hoard",
+        "tooltip_hook_hi": "गोदावरी की सहायक प्रवरा नदी पर सिंधु सभ्यता का दक्षिणतम स्थल; कांस्य रथ, गैंडा, भैंसा व हाथी मूर्तियाँ"
+      },
+      "quick_facts": [
+        "Marks the SOUTHERNMOST boundary of the Indus Valley Civilization (4 extremes: Manda N, Daimabad S, Alamgirpur E, Sutkagendor W).",
+        "Located on the left bank of the Pravara River (Godavari tributary) in Maharashtra; showcases Savalda, Late Harappan, Malwa, and Jorwe Chalcolithic cultures.",
+        "World-famous for the Daimabad Bronze Hoard: four heavy solid-cast bronze sculptures — a Chariot driven by a man, Water Buffalo, Elephant, and Rhinoceros."
+      ],
+      "quick_facts_hi": [
+        "सिंधु घाटी सभ्यता की दक्षिणतम सीमा (उत्तर: मांडा, दक्षिण: दैमाबाद, पूर्व: आलमगीरपुर, पश्चिम: सुत्कागेंडोर)।",
+        "प्रवरा नदी के तट पर स्थित; प्रसिद्ध कांस्य रथ, हाथी, गैंडा व भैंसा मूर्तियों का भंडार प्राप्त।"
+      ]
+    },
+    {
+      "slug": "burzahom-neolithic-kashmir",
+      "name": "Burzahom (Neolithic Pit-Dwellings)",
+      "name_hi": "बुर्ज़होम (नवपाषाण गर्तावास)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Jammu & Kashmir (Srinagar)",
+      "era_or_period": "Neolithic (~3000–1000 BCE)",
+      "lat": 34.1725,
+      "lng": 74.878,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2021
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Burzahom",
+        "short_label_hi": "बुर्ज़होम",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Kashmir Neolithic Culture",
+        "associated_river": "Karewa plateau near Dal Lake (Jhelum valley)",
+        "key_findings": [
+          "Subterranean pit-dwellings (winter shelter)",
+          "Domestic dogs buried alongside human masters",
+          "Bone tools & earliest stone hunting-scene engraving"
+        ],
+        "tooltip_hook": "UPSC 2021 PYQ: Kashmir Neolithic site famous for pit-dwellings & dog-with-master burials (NOT rock-cut shrines!)",
+        "tooltip_hook_hi": "UPSC 2021 PYQ: कश्मीर नवपाषाण स्थल — गर्तावास (pit-dwellings) और मालिक के साथ कुत्ते के शवाधान हेतु प्रसिद्ध"
+      },
+      "quick_facts": [
+        "UPSC 2021 PYQ Trap: Famous for subterranean PIT-DWELLINGS dug into Karewa clay (NOT rock-cut shrines!) to survive harsh Kashmir winters.",
+        "Unique burial custom: Domestic dogs were buried alongside their human masters — unmatched anywhere else in Indian Neolithic.",
+        "Yielded abundant polished bone needles/harpoons and a stone slab depicting a hunting scene with two suns (oldest known supernova depiction hypothesis)."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2021 PYQ ट्रैप: करेवा मिट्टी में बने गर्तावास (pit-dwellings) व मालिक के साथ कुत्ते दफ़नाने की प्रथा हेतु प्रसिद्ध (शैलकृत मंदिर नहीं!)।",
+        "हड्डी के औज़ार और शिकार दृश्य उत्कीर्ण शिलापट्ट प्राप्त हुए।"
+      ]
+    },
+    {
+      "slug": "bhimbetka-rock-shelters-mp",
+      "name": "Bhimbetka Rock Shelters",
+      "name_hi": "भीमबेटका शैलाश्रय",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Madhya Pradesh (Raisen)",
+      "era_or_period": "Lower Palaeolithic to Mesolithic & Historic (~30,000+ BCE)",
+      "lat": 22.9395,
+      "lng": 77.6124,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Bhimbetka",
+        "short_label_hi": "भीमबेटका",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Prehistoric Rock Art (Discovered by V.S. Wakankar, 1957)",
+        "unesco_year": 2003,
+        "key_findings": [
+          "Over 750 sandstone rock shelters inside Ratapani WLS (Vindhyas)",
+          "Mesolithic hunting, community dance & animal paintings (red/white ochre)",
+          "Dickinsonia fossil discovery (2021)"
+        ],
+        "tooltip_hook": "UNESCO Heritage (2003) in Vindhyas (Ratapani); continuous Palaeolithic-to-Mesolithic rock paintings discovered by V.S. Wakankar",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (2003), विंध्य पहाड़ियों में; वी.एस. वाकणकर द्वारा खोजे गए प्रागैतिहासिक शैलचित्र"
+      },
+      "quick_facts": [
+        "Discovered in 1957 by V.S. Wakankar in the Vindhya foothills (inside Ratapani Wildlife Sanctuary, MP); UNESCO World Heritage Site (2003).",
+        "Preserves continuous human habitation from Lower Palaeolithic (Acheulian hand-axes) through Mesolithic (richest phase: hunting, dancing, pregnant women, wild animals in red/white ochre) to Medieval times.",
+        "Auditorium Cave and Zoo Rock are the most iconic painted shelters."
+      ],
+      "quick_facts_hi": [
+        "1957 में वी.एस. वाकणकर द्वारा रातापानी अभयारण्य (विंध्य, MP) में खोजा गया यूनेस्को धरोहर स्थल (2003)।",
+        "पुरापाषाण से मध्यपाषाण (सर्वाधिक समृद्ध शिकार व नृत्य शैलचित्र) तक निरंतर मानव निवास के साक्ष्य।"
+      ]
+    },
+    {
+      "slug": "mehrgarh-neolithic-balochistan",
+      "name": "Mehrgarh",
+      "name_hi": "मेहरगढ़",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ivc_prehistoric",
+      "category": "ivc_prehistoric",
+      "state_or_country": "Balochistan (Pakistan — Bolan Pass)",
+      "era_or_period": "Neolithic to Chalcolithic (~7000–2500 BCE)",
+      "lat": 29.3833,
+      "lng": 67.6167,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Mehrgarh",
+        "short_label_hi": "मेहरगढ़",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Pre-Harappan / Earliest South Asian Farming Village",
+        "associated_river": "Bolan River (Kachi Plain)",
+        "key_findings": [
+          "Earliest wheat, barley & cotton cultivation in South Asia (~7000 BCE)",
+          "World’s earliest evidence of dentistry (drilled molar teeth)",
+          "Mud-brick granaries & lapis lazuli beads"
+        ],
+        "tooltip_hook": "Bolan Pass Neolithic cradle (~7000 BCE); earliest agriculture (wheat/barley/cotton) & world’s earliest proto-dentistry",
+        "tooltip_hook_hi": "बोलन दर्रे के पास नवपाषाण स्थल (~7000 ईसा पूर्व); दक्षिण एशिया में कृषि (गेहूँ, जौ, कपास) व दंत चिकित्सा के प्राचीनतम साक्ष्य"
+      },
+      "quick_facts": [
+        "Located on the fertile Kachi Plain near the Bolan Pass (Bolan River) — precursor cultural cradle of the Indus Valley Civilization.",
+        "Provides the earliest evidence of settled farming (wheat, barley), cattle/goat domestication, and earliest known cotton in South Asia (~7000–6000 BCE).",
+        "Yielded the world’s earliest known evidence of in-vivo human dentistry (flint-drilled molar teeth)."
+      ],
+      "quick_facts_hi": [
+        "बोलन दर्रे के निकट कच्छी मैदान में स्थित सिंधु सभ्यता की पूर्ववर्ती नवपाषाण बस्ती (~7000 ईसा पूर्व)।",
+        "दक्षिण एशिया में गेहूँ, जौ, कपास की खेती और विश्व की प्राचीनतम दंत चिकित्सा के साक्ष्य।"
+      ]
+    },
+    {
+      "slug": "maski-ashokan-edict-karnataka",
+      "name": "Maski (Ashokan Minor Rock Edict)",
+      "name_hi": "मास्की (अशोक लघु शिलालेख)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Karnataka (Raichur)",
+      "era_or_period": "Mauryan Empire (~258 BCE)",
+      "lat": 15.9567,
+      "lng": 76.6525,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Maski",
+        "short_label_hi": "मास्की",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan (Emperor Ashoka)",
+        "associated_river": "Maski River (Tungabhadra tributary)",
+        "key_findings": [
+          "FIRST Ashokan edict naming \"Devanampiya Asoka\" explicitly (1915)",
+          "Solved the identity of \"Devanampiya Piyadasi\""
+        ],
+        "tooltip_hook": "1st Ashokan edict discovered (1915) explicitly mentioning the personal name \"Asoka\" (alongside Gujarra, Nittur & Udegolam)",
+        "tooltip_hook_hi": "अशोक का व्यक्तिगत नाम \"अशोक\" स्पष्ट रूप से अंकित करने वाला प्रथम लघु शिलालेख (1915, कर्नाटक)"
+      },
+      "quick_facts": [
+        "Located in Raichur district (Karnataka) along the Maski River (tributary of Tungabhadra).",
+        "Discovered in 1915 by C. Beadon — the FIRST inscription explicitly linking the royal title \"Devanampiya\" to the personal name \"Asoka\".",
+        "Only FOUR Ashokan edicts mention his personal name \"Ashoka\": Maski (KA), Gujarra (MP), Nittur (KA), and Udegolam (KA)."
+      ],
+      "quick_facts_hi": [
+        "कर्नाटक के रायचूर में स्थित वह प्रथम अभिलेख (1915) जिसमें \"देवानांपिय\" के साथ \"अशोक\" नाम स्पष्टतः मिला।",
+        "केवल चार अभिलेखों में \"अशोक\" नाम मिलता है: मास्की, गुजरा, निट्टूर और उडेगोलम।"
+      ]
+    },
+    {
+      "slug": "brahmagiri-ashokan-edict",
+      "name": "Brahmagiri (Ashokan Minor Rock Edict)",
+      "name_hi": "ब्रह्मगिरि (अशोक लघु शिलालेख)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Karnataka (Chitradurga)",
+      "era_or_period": "Megalithic & Mauryan (~3rd c. BCE)",
+      "lat": 14.815,
+      "lng": 76.805,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Brahmagiri",
+        "short_label_hi": "ब्रह्मगिरि",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan (Emperor Ashoka)",
+        "key_findings": [
+          "Minor Rock Edict I & II addressing officials of Isila (Suvarnagiri province)",
+          "Important Megalithic cist-burial stratigraphy (Mortimer Wheeler)"
+        ],
+        "tooltip_hook": "Southern Mauryan provincial outpost \"Isila\" (under Suvarnagiri); Ashokan Minor Rock Edicts I & II + Megalithic burials",
+        "tooltip_hook_hi": "दक्षिणी मौर्य प्रांत सुवर्णगिरि के अधीन \"इसिला\" का लघु शिलालेख व महापाषाण (Megalithic) स्थल"
+      },
+      "quick_facts": [
+        "Located in Chitradurga district (Karnataka); preserves Ashoka’s Minor Rock Edicts I & II inscribed in Brahmi script (Prakrit language) with engraver Chapada’s signature in Kharosthi!",
+        "Addresses the Mahamatras of the Mauryan southern town \"Isila\" on behalf of the Aryaputra (Prince) at Suvarnagiri.",
+        "Also a benchmark South Indian Megalithic–Neolithic archaeological site excavated by Mortimer Wheeler (1947)."
+      ],
+      "quick_facts_hi": [
+        "कर्नाटक के चित्रदुर्ग में स्थित अशोक का लघु शिलालेख I व II (सुवर्णगिरि के अधीन इसिला नगर का उल्लेख)।",
+        "ब्राह्मी लिपि में उत्कीर्ण, जबकि लेखक \"चपड़\" का नाम खरोष्ठी लिपि में अंकित है।"
+      ]
+    },
+    {
+      "slug": "girnar-junagadh-rock-edict",
+      "name": "Girnar / Junagadh Rock Inscription",
+      "name_hi": "गिरनार / जूनागढ़ शिलालेख",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Gujarat (Junagadh)",
+      "era_or_period": "Mauryan, Saka & Gupta (3rd c. BCE – 5th c. CE)",
+      "lat": 21.525,
+      "lng": 70.496,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Girnar Edict",
+        "short_label_hi": "गिरनार अभिलेख",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Ashoka + Rudradaman I (Saka) + Skandagupta (Gupta)",
+        "key_findings": [
+          "Complete 14 Major Rock Edicts of Ashoka",
+          "Rudradaman I’s 150 CE chaste Sanskrit inscription (Sudarshana Lake)",
+          "Skandagupta’s 455 CE dam repair record"
+        ],
+        "tooltip_hook": "Single boulder bearing 3 dynasties: Ashoka’s 14 Major Rock Edicts, Rudradaman’s 1st chaste Sanskrit edict & Skandagupta’s Sudarshana Lake repair",
+        "tooltip_hook_hi": "एक ही शिला पर 3 राजवंश: अशोक के 14 वृहद शिलालेख, रुद्रदामन का प्रथम शुद्ध संस्कृत अभिलेख व स्कंदगुप्त (सुदर्शन झील)"
+      },
+      "quick_facts": [
+        "Extraordinary single granite boulder near Girnar Hills bearing inscriptions of THREE great dynasties across 700 years:",
+        "1) Ashoka’s 14 Major Rock Edicts (Prakrit/Brahmi); 2) Saka ruler Rudradaman I (150 CE) — earliest long inscription in chaste Sanskrit; 3) Gupta Emperor Skandagupta (455–457 CE).",
+        "Documents the full history of the artificial Sudarshana Lake originally built by Pushyagupta (Chandragupta Maurya’s governor) and fitted with canals by Tushaspha (Ashoka’s governor)."
+      ],
+      "quick_facts_hi": [
+        "एक ही चट्टान पर तीन राजवंशों के अभिलेख: अशोक (14 वृहद शिलालेख), शक शासक रुद्रदामन प्रथम (प्रथम विशुद्ध संस्कृत अभिलेख) और गुप्त शासक स्कंदगुप्त।",
+        "चंद्रगुप्त मौर्य के काल में बनी सुदर्शन झील के निर्माण व जीर्णोद्धार का पूर्ण विवरण।"
+      ]
+    },
+    {
+      "slug": "dhauli-ashokan-edict-odisha",
+      "name": "Dhauli (Kalinga Rock Edict & Elephant)",
+      "name_hi": "धौली (कलिंग शिलालेख एवं हाथी मूर्ति)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Odisha (Bhubaneswar)",
+      "era_or_period": "Mauryan Empire (~260 BCE)",
+      "lat": 20.1924,
+      "lng": 85.8395,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Dhauli",
+        "short_label_hi": "धौली",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan (Emperor Ashoka)",
+        "associated_river": "Daya River (Mahanadi distributary)",
+        "key_findings": [
+          "Separate Kalinga Edicts replacing Major Rock Edicts XI–XIII (\"All men are my children\")",
+          "Earliest rock-cut sculpture in India (Dhauli Elephant)"
+        ],
+        "tooltip_hook": "Site of Kalinga War on Daya River; Ashoka’s Separate Kalinga Edicts (\"All men are my children\") & rock-cut Elephant",
+        "tooltip_hook_hi": "दया नदी के तट पर कलिंग युद्ध स्थल; अशोक का पृथक् कलिंग अभिलेख (\"सभी मनुष्य मेरी संतान हैं\") व शैलकृत हाथी"
+      },
+      "quick_facts": [
+        "Overlooks the Daya River near Bhubaneswar — presumed site of the bloody Kalinga War (261 BCE) that transformed Ashoka toward Dhamma.",
+        "UPSC 2022 PYQ: Houses Ashoka’s Major Rock Edicts EXCEPT XI, XII, and XIII (omitted to spare Kalingans war trauma!), replaced by two Separate Kalinga Edicts declaring \"All men are my children\".",
+        "Crowned by the iconic Mauryan rock-cut forepart of an Elephant — earliest surviving rock-cut sculpture in India."
+      ],
+      "quick_facts_hi": [
+        "दया नदी तट पर कलिंग युद्ध स्थल; UPSC 2022 PYQ में शामिल प्रमुख अशोक शिलालेख।",
+        "यहाँ शिलालेख XI–XIII की जगह पृथक् कलिंग अभिलेख हैं (\"सभी मनुष्य मेरी संतान हैं\") और भारत की प्राचीनतम शैलकृत हाथी मूर्ति है।"
+      ]
+    },
+    {
+      "slug": "kalsi-ashokan-edict-uttarakhand",
+      "name": "Kalsi (Ashokan Major Rock Edict)",
+      "name_hi": "कालसी (अशोक वृहद शिलालेख)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Uttarakhand (Dehradun)",
+      "era_or_period": "Mauryan Empire (~257 BCE)",
+      "lat": 30.517,
+      "lng": 77.843,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Kalsi",
+        "short_label_hi": "कालसी",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan (Emperor Ashoka)",
+        "associated_river": "Confluence of Yamuna & Tons Rivers",
+        "key_findings": [
+          "ONLY Ashokan Major Rock Edict in North India (all 14 edicts)",
+          "Engraved elephant labeled \"Gajatame\" (Best Elephant)"
+        ],
+        "tooltip_hook": "ONLY complete 14-edict Major Rock Edict of Ashoka in North India, at Yamuna–Tons confluence (UPSC 2022)",
+        "tooltip_hook_hi": "उत्तर भारत में अशोक के सभी 14 वृहद शिलालेखों वाला एकमात्र स्थल, यमुना–टोंस संगम पर (UPSC 2022)"
+      },
+      "quick_facts": [
+        "Located at the confluence of the Yamuna and Tons rivers in Dehradun district (Uttarakhand) — the ONLY site in North India bearing all 14 Major Rock Edicts of Ashoka.",
+        "Inscribed in Prakrit language using Brahmi script; features a finely incised elephant with the Brahmi caption \"Gajatame\" (the Supreme Elephant).",
+        "Part of UPSC 2022 Ashokan Rock Edict matching question alongside Dhauli, Erragudi & Jaugada."
+      ],
+      "quick_facts_hi": [
+        "उत्तराखंड में यमुना और टोंस नदियों के संगम पर स्थित; उत्तर भारत में अशोक के सभी 14 वृहद शिलालेखों वाला एकमात्र स्थल।",
+        "प्राकृत भाषा व ब्राह्मी लिपि में उत्कीर्ण; हाथी की आकृति पर \"गजतमे\" लिखा है।"
+      ]
+    },
+    {
+      "slug": "sannati-kanaganahalli-karnataka",
+      "name": "Sannati / Kanaganahalli (Ashoka Portrait)",
+      "name_hi": "सन्नति / कनगनहल्ली (अशोक का शैल-चित्र)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Karnataka (Kalaburagi)",
+      "era_or_period": "Mauryan & Satavahana (3rd c. BCE – 2nd c. CE)",
+      "lat": 16.827,
+      "lng": 76.904,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Sannati",
+        "short_label_hi": "सन्नति",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan & Satavahana",
+        "associated_river": "Bhima River",
+        "key_findings": [
+          "ONLY surviving inscribed portrait sculpture of Emperor Ashoka (\"Ranyo Asoka\") — UPSC 2019 Direct PYQ!",
+          "Mahastupa (Adholoka Mahachaitya) & Separate Rock Edicts"
+        ],
+        "tooltip_hook": "UPSC 2019 Direct PYQ: Kanaganahalli Stupa yielded the ONLY inscribed stone portrait of Ashoka (\"Ranyo Asoka\")!",
+        "tooltip_hook_hi": "UPSC 2019 सीधा PYQ: कनगनहल्ली स्तूप में सम्राट अशोक की एकमात्र अभिलेखित पाषाण प्रतिमा (\"राण्यो अशोक\") मिली!"
+      },
+      "quick_facts": [
+        "UPSC 2019 Direct PYQ: Kanaganahalli (3 km from Sannati on the Bhima River) yielded the ONLY surviving inscribed stone portrait relief of Emperor Ashoka with his queens, captioned \"Ranyo Asoka\" (King Ashoka) in Brahmi!",
+        "Also contains Major Rock Edicts XII & XIV plus Separate Kalinga Edicts I & II (proving they weren’t exclusive to Odisha!).",
+        "Major Satavahana-era Buddhist Mahastupa (\"Adholoka Mahachaitya\") with rich limestone relief slabs."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2019 सीधा PYQ: भीमा नदी तट पर कनगनहल्ली (सन्नति) से ब्राह्मी में \"राण्यो अशोक\" अंकित अशोक की एकमात्र पाषाण प्रतिमा प्राप्त हुई।",
+        "सातवाहनकालीन महास्तूप (अधोलोक महाचैत्य) और अशोक के वृहद शिलालेख स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "sarnath-buddhist-site-up",
+      "name": "Sarnath (Deer Park / Dhammachakkappavattana)",
+      "name_hi": "सारनाथ (मृगदाव / धर्मचक्रप्रवर्तन)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Uttar Pradesh (Varanasi)",
+      "era_or_period": "Mauryan to Gupta (5th c. BCE – 6th c. CE)",
+      "lat": 25.3811,
+      "lng": 83.0214,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Sarnath",
+        "short_label_hi": "सारनाथ",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan (Ashoka) & Gupta",
+        "associated_river": "Near Ganga–Varuna confluence",
+        "key_findings": [
+          "Ashokan Lion Capital (National Emblem of India)",
+          "Dhamek Stupa & Chaukhandi Stupa",
+          "Gupta-era seated Preaching Buddha (Dharmachakra Mudra)"
+        ],
+        "tooltip_hook": "Site of Buddha’s 1st Sermon (Dhammachakkappavattana) & founding of Sangha; Ashokan Lion Capital & Dhamek Stupa",
+        "tooltip_hook_hi": "बुद्ध का प्रथम उपदेश (धर्मचक्रप्रवर्तन) स्थल; अशोक का सिंह स्तंभ (राष्ट्रीय प्रतीक) व धमेख स्तूप"
+      },
+      "quick_facts": [
+        "Where Gautama Buddha delivered his FIRST Sermon (Dhammachakkappavattana — Four Noble Truths & Eightfold Path) to five ascetics and established the Buddhist Sangha.",
+        "Houses the Chunar sandstone Ashokan Pillar whose four-lion capital (with Dharma Chakra, Bull, Horse, Lion, Elephant on abacus) is India’s National Emblem.",
+        "Key monuments: Dhamek Stupa (Gupta brick/stone cylinder), Chaukhandi Stupa, and the masterpiece Gupta-school Sarnath Preaching Buddha."
+      ],
+      "quick_facts_hi": [
+        "बुद्ध ने यहाँ पांच भिक्षुओं को प्रथम उपदेश (धर्मचक्रप्रवर्तन) दिया और संघ की स्थापना की।",
+        "चुनार बलुआ पत्थर का अशोक सिंह स्तंभ (भारत का राष्ट्रीय प्रतीक) व धमेख स्तूप स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "sanchi-stupa-mp",
+      "name": "Sanchi Stupa (Great Stupa)",
+      "name_hi": "साँची स्तूप (महास्तूप)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Madhya Pradesh (Raisen)",
+      "era_or_period": "Mauryan, Shunga & Satavahana (3rd c. BCE – 1st c. CE)",
+      "lat": 23.4793,
+      "lng": 77.7398,
+      "zoom_level": 8,
+      "is_free_sample": true,
+      "pyq_years": [
+        2014,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Sanchi Stupa",
+        "short_label_hi": "साँची स्तूप",
+        "label_tier": 1,
+        "dynasty_or_ruler": "Mauryan (Ashoka), Shunga & Satavahana",
+        "architectural_style": "Buddhist Stupa & Torana Sculpture",
+        "associated_river": "Betwa River",
+        "unesco_year": 1989,
+        "key_findings": [
+          "Oldest surviving stone structure in India (Great Stupa)",
+          "Four intricately carved Toranas (Satavahana/ivory-carvers of Vidisha)",
+          "Relics of Sariputta & Mahamoggallana (Stupa 3)"
+        ],
+        "tooltip_hook": "UNESCO Heritage (1989) near Vidisha/Betwa; Ashokan core expanded by Shungas + 4 sculpted Satavahana Toranas (aniconic Buddha)",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (1989), बेतवा नदी के पास; अशोक द्वारा निर्मित व शुंग-सातवाहन काल में चार अलंकृत तोरणद्वार"
+      },
+      "quick_facts": [
+        "UNESCO World Heritage Site (1989) near ancient Vidisha (Betwa River); Buddha NEVER personally visited Sanchi!",
+        "Core brick stupa commissioned by Ashoka (3rd c. BCE), enlarged in stone with Harmika & Vedika under the Shungas, and adorned with four richly carved Toranas (gateways) in the 1st c. BCE (ivory workers of Vidisha / Satavahana patronage).",
+        "Depicts Buddha purely in ANICONIC symbols (empty throne, footprints, Bodhi tree, Stupa, Wheel) — no human image of Buddha on the Toranas."
+      ],
+      "quick_facts_hi": [
+        "यूनेस्को विश्व धरोहर (1989, विदिशा/बेतवा); बुद्ध कभी साँची नहीं गए थे — अशोक ने स्तूप की नींव रखी।",
+        "शुंग काल में पाषाण विस्तार व सातवाहन काल में चार भव्य तोरणद्वार निर्मित; बुद्ध का केवल प्रतीकात्मक (Aniconic) चित्रण।"
+      ]
+    },
+    {
+      "slug": "amaravati-stupa-andhra",
+      "name": "Amaravati / Dhanyakataka Mahachaitya",
+      "name_hi": "अमरावती / धान्यकटक महाचैत्य",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Andhra Pradesh (Guntur)",
+      "era_or_period": "Mauryan, Satavahana & Ikshvaku (3rd c. BCE – 3rd c. CE)",
+      "lat": 16.5731,
+      "lng": 80.3578,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Amaravati",
+        "short_label_hi": "अमरावती",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Satavahana & Ikshvaku",
+        "architectural_style": "Amaravati School of Art (White/Greenish Marble-Limestone)",
+        "associated_river": "Krishna River (South Bank)",
+        "key_findings": [
+          "Dhanyakataka — prominent Mahasanghika / Mahayana Buddhist centre (UPSC 2023)",
+          "Dynamic narrative sculpture in white Palnad marble (both iconic & aniconic)"
+        ],
+        "tooltip_hook": "UPSC 2023 PYQ (\"Dhanyakataka\"): Satavahana capital on Krishna River & crucible of Amaravati School of white marble art",
+        "tooltip_hook_hi": "UPSC 2023 PYQ (\"धान्यकटक\"): कृष्णा तट पर सातवाहन केंद्र व सफ़ेद संगमरमर की अमरावती कला शैली का उद्गम"
+      },
+      "quick_facts": [
+        "UPSC 2023 Direct PYQ: Ancient Dhanyakataka on the southern bank of the Krishna River — flourished as a premier Buddhist centre under the Mahasanghika sect (which evolved toward Mahayana).",
+        "Cradle of the Amaravati School of Art (patronized by Satavahanas & Ikshvakus): used white/greenish Palnad limestone (\"marble\"), dynamic narrative panels, Tribhanga posture, and Ayaka pillars."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2023 सीधा PYQ: कृष्णा तट पर प्राचीन धान्यकटक महासांघिक बौद्ध केंद्र के रूप में प्रसिद्ध हुआ।",
+        "सातवाहन व इक्ष्वाकु संरक्षण में सफ़ेद संगमरमर की अमरावती कला शैली (आयक स्तंभ व गतिशील कथात्मक मूर्तियाँ)।"
+      ]
+    },
+    {
+      "slug": "nagarjunakonda-andhra",
+      "name": "Nagarjunakonda (Vijayapuri)",
+      "name_hi": "नागार्जुनकोंडा (विजयपुरी)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Andhra Pradesh (Palnadu)",
+      "era_or_period": "Ikshvaku Dynasty (3rd–4th c. CE)",
+      "lat": 16.525,
+      "lng": 79.238,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Nagarjunakonda",
+        "short_label_hi": "नागार्जुनकोंडा",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Andhra Ikshvakus",
+        "architectural_style": "Amaravati–Nagarjunakonda Stupa & Island Museum",
+        "associated_river": "Krishna River (Nagarjunasagar Reservoir)",
+        "key_findings": [
+          "Capital Vijayapuri of Ikshvakus; named after Madhyamika philosopher Nagarjuna",
+          "Over 30 Buddhist viharas, Sri Lankan monastery & amphitheatre salvaged onto island"
+        ],
+        "tooltip_hook": "Ikshvaku capital Vijayapuri on Krishna River; linked to Buddhist philosopher Nagarjuna (Shunyavada) & island museum",
+        "tooltip_hook_hi": "इक्ष्वाकु राजधानी विजयपुरी (कृष्णा नदी); माध्यमिक दर्शन के प्रवर्तक नागार्जुन से संबद्ध व द्वीप संग्रहालय"
+      },
+      "quick_facts": [
+        "Ancient Vijayapuri — capital of the 3rd-century Ikshvaku dynasty along the Krishna River, associated with Acharya Nagarjuna (founder of Madhyamika / Shunyavada Mahayana philosophy).",
+        "Unique island museum: over 100 Buddhist stupas, chaityas, a Roman-style amphitheatre, and Brahmanical shrines were painstakingly relocated onto Nagarjunakonda hill-island before Nagarjunasagar Dam flooded the valley.",
+        "Hosted monasteries for monks from Sri Lanka (Simhalavihara), Kashmir, and Gandhara."
+      ],
+      "quick_facts_hi": [
+        "कृष्णा नदी पर तीसरी सदी के इक्ष्वाकु वंश की राजधानी (विजयपुरी) और शून्यवाद के प्रवर्तक आचार्य नागार्जुन से संबद्ध।",
+        "नागार्जुनसागर बांध निर्माण से पूर्व 100+ बौद्ध स्मारकों को द्वीप संग्रहालय पर स्थानांतरित किया गया।"
+      ]
+    },
+    {
+      "slug": "ajanta-caves-maharashtra",
+      "name": "Ajanta Caves",
+      "name_hi": "अजंता की गुफाएँ",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Maharashtra (Chhatrapati Sambhajinagar)",
+      "era_or_period": "Satavahana & Vakataka (2nd c. BCE – 5th c. CE)",
+      "lat": 20.5519,
+      "lng": 75.7033,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2013,
+        2016,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Ajanta Caves",
+        "short_label_hi": "अजंता गुफाएँ",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Satavahana (Hinayana phase) & Vakataka (Mahayana phase)",
+        "architectural_style": "Purely Buddhist Rock-Cut Chaityas, Viharas & Tempera Murals",
+        "associated_river": "Waghora River Gorge (UPSC 2021 PYQ!)",
+        "unesco_year": 1983,
+        "key_findings": [
+          "29 purely Buddhist caves in horseshoe-shaped Waghora gorge",
+          "Padmapani & Vajrapani murals (Cave 1), Dying Princess (Cave 16)",
+          "No courtyards due to steep cliff face"
+        ],
+        "tooltip_hook": "UPSC 2021 PYQ: Lies in WAGHORA River gorge; 29 purely Buddhist caves (Satavahana + Vakataka), Padmapani mural",
+        "tooltip_hook_hi": "UPSC 2021 PYQ: वाघोरा नदी घाटी में स्थित; 29 पूर्णतः बौद्ध गुफाएँ (सातवाहन + वाकाटक), पद्मपाणि भित्तिचित्र"
+      },
+      "quick_facts": [
+        "UPSC 2021 Direct PYQ: Carved into a horseshoe-shaped basalt cliff overlooking the WAGHORA River gorge (UNESCO World Heritage Site, 1983).",
+        "EXCLUSIVELY Buddhist (29 caves: 5 Chaityas + 24 Viharas) — Phase 1 (2nd–1st c. BCE, Satavahana/Hinayana) & Phase 2 (5th c. CE, Vakataka King Harishena / Mahayana).",
+        "World-famous tempera murals (NOT true wet fresco!): Bodhisattva Padmapani & Vajrapani (Cave 1), Dying Princess (Cave 16), and Mahaparinirvana sculpture (Cave 26)."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2021 सीधा PYQ: वाघोरा नदी घाटी में स्थित 29 पूर्णतः बौद्ध गुफाएँ (यूनेस्को 1983)।",
+        "सातवाहन (हीनयान) व वाकाटक शासक हरिषेण (महायान) संरक्षण; गुफा 1 में पद्मपाणि व वज्रपाणि भित्तिचित्र।"
+      ]
+    },
+    {
+      "slug": "ellora-caves-maharashtra",
+      "name": "Ellora Caves (Kailasanatha Temple)",
+      "name_hi": "एलोरा की गुफाएँ (कैलासनाथ मंदिर)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Maharashtra (Chhatrapati Sambhajinagar)",
+      "era_or_period": "Kalachuri, Chalukya, Rashtrakuta & Yadava (6th–10th c. CE)",
+      "lat": 20.0268,
+      "lng": 75.1771,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Ellora Caves",
+        "short_label_hi": "एलोरा गुफाएँ",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Rashtrakuta (Krishna I), Kalachuri, Chalukya & Yadava",
+        "architectural_style": "Tri-Faith Rock-Cut (Buddhist, Brahmanical & Jain)",
+        "unesco_year": 1983,
+        "key_findings": [
+          "34 caves: 1–12 Buddhist, 13–29 Hindu, 30–34 Jain (Indra Sabha)",
+          "Cave 16 Kailasanatha Temple (Rashtrakuta Krishna I — world’s largest monolithic excavation)",
+          "Vishwakarma Cave (Cave 10)"
+        ],
+        "tooltip_hook": "UNESCO Heritage (1983): 34 tri-faith caves (Buddhist + Hindu + Jain) & Rashtrakuta Krishna I’s monolithic Kailasanatha (Cave 16)",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (1983): बौद्ध, हिंदू व जैन तीनों धर्मों की 34 गुफाएँ; राष्ट्रकूट कृष्ण प्रथम का एकाश्म कैलासनाथ मंदिर (गुफा 16)"
+      },
+      "quick_facts": [
+        "UNESCO World Heritage Site (1983) showcasing India’s religious harmony across 34 rock-cut caves: Caves 1–12 Buddhist (Vishwakarma Cave 10), Caves 13–29 Hindu (Dashavatara, Ravan ki Khai), Caves 30–34 Jain (Indra Sabha).",
+        "Cave 16 — Kailasanatha Temple — commissioned by Rashtrakuta King Krishna I (8th c. CE): carved top-down from a single basalt rock, the largest monolithic excavation in the world.",
+        "Unlike steep-cliff Ajanta, Ellora’s gentle basalt slope allowed triple-storeyed caves and open front courtyards."
+      ],
+      "quick_facts_hi": [
+        "यूनेस्को धरोहर (1983): 34 शैलकृत गुफाएँ — 1–12 बौद्ध, 13–29 हिंदू, 30–34 जैन (इंद्र सभा)।",
+        "गुफा 16 (कैलासनाथ मंदिर) राष्ट्रकूट शासक कृष्ण प्रथम द्वारा ऊपर से नीचे एकाश्म चट्टान काटकर निर्मित।"
+      ]
+    },
+    {
+      "slug": "barabar-caves-bihar",
+      "name": "Barabar & Nagarjuni Caves",
+      "name_hi": "बराबर एवं नागार्जुनी गुफाएँ",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Bihar (Jehanabad)",
+      "era_or_period": "Mauryan Empire (3rd c. BCE)",
+      "lat": 25.0056,
+      "lng": 85.063,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2013
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Barabar Caves",
+        "short_label_hi": "बराबर गुफाएँ",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan (Ashoka & Grandson Dasharatha)",
+        "architectural_style": "Earliest Surviving Rock-Cut Architecture (Mirror Mauryan Polish)",
+        "key_findings": [
+          "Oldest surviving rock-cut caves in India (Lomas Rishi, Sudama, Karan Chaupar, Visva Zopri)",
+          "Donated to the AJIVIKA sect (Makkhali Gosala) — UPSC 2013 PYQ!"
+        ],
+        "tooltip_hook": "UPSC 2013 PYQ: Oldest surviving rock-cut caves in India (Lomas Rishi arch & mirror polish), gifted by Ashoka to AJIVIKA sect",
+        "tooltip_hook_hi": "UPSC 2013 PYQ: भारत की प्राचीनतम शैलकृत गुफाएँ (लोमस ऋषि), अशोक द्वारा आजीवक संप्रदाय को दान की गईं"
+      },
+      "quick_facts": [
+        "UPSC 2013 Direct PYQ: Oldest surviving rock-cut caves in India, carved from granite with iconic mirror-like \"Mauryan Polish\".",
+        "Four Barabar caves (Lomas Rishi, Sudama, Karan Chaupar, Visva Zopri) were dedicated by Emperor Ashoka — and three nearby Nagarjuni caves (Gopika, Vadathika, Vapiyaka) by his grandson Dasharatha — specifically to the AJIVIKA ascetic sect (NOT Buddhists!).",
+        "Lomas Rishi Cave features the earliest surviving carved Chaitya-arch facade imitating wooden architecture."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2013 सीधा PYQ: भारत की प्राचीनतम शैलकृत गुफाएँ (मौर्यकालीन दर्पण पॉलिश), अशोक व पौत्र दशरथ द्वारा आजीवक संप्रदाय को समर्पित।",
+        "लोमस ऋषि गुफा का मेहराबदार प्रवेशद्वार काष्ठ वास्तुकला की पाषाण प्रतिकृति का प्राचीनतम उदाहरण है।"
+      ]
+    },
+    {
+      "slug": "udayagiri-khandagiri-odisha",
+      "name": "Udayagiri & Khandagiri Caves (Hathigumpha)",
+      "name_hi": "उदयगिरि एवं खंडगिरि गुफाएँ (हाथीगुम्फा)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Odisha (Bhubaneswar)",
+      "era_or_period": "Chedi / Mahameghavahana Dynasty (1st c. BCE)",
+      "lat": 20.263,
+      "lng": 85.7858,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Udayagiri–Khandagiri",
+        "short_label_hi": "उदयगिरि–खंडगिरि",
+        "label_tier": 2,
+        "dynasty_or_ruler": "King Kharavela of Kalinga (Chedi / Mahameghavahana)",
+        "architectural_style": "Jain Rock-Cut Monastic Caves (Lena)",
+        "key_findings": [
+          "Hathigumpha Inscription (17 lines, Prakrit/Brahmi — career of Jain King Kharavela)",
+          "Rani Gumpha (double-storeyed) & Ganesh Gumpha"
+        ],
+        "tooltip_hook": "Jain rock-cut caves commissioned by Kalinga King Kharavela; Hathigumpha Inscription mentions \"Bharatavarsha\" & Nanda canal",
+        "tooltip_hook_hi": "कलिंग नरेश खारवेल की जैन गुफाएँ; हाथीगुम्फा अभिलेख में \"भारतवर्ष\" व नंदकालीन नहर का उल्लेख"
+      },
+      "quick_facts": [
+        "Carved in the 1st century BCE by Kalinga’s Jain ruler Kharavela (Mahameghavahana / Chedi dynasty) as residential caves for Jain monks.",
+        "Hathigumpha (\"Elephant Cave\") carries a 17-line Prakrit/Brahmi inscription recording Kharavela’s year-by-year reign, the earliest epigraphic mention of \"Bharatavarsha\", and a canal originally dug by the Nanda king.",
+        "Rani Gumpha (largest, double-storeyed) features vibrant friezes of royal processions and dance."
+      ],
+      "quick_facts_hi": [
+        "प्रथम सदी ईसा पूर्व में कलिंग के जैन शासक खारवेल (चेदि वंश) द्वारा जैन मुनियों हेतु निर्मित गुफाएँ।",
+        "हाथीगुम्फा अभिलेख में \"भारतवर्ष\" का प्राचीनतम अभिलेखीय उल्लेख और नंद राजा की नहर का विवरण है।"
+      ]
+    },
+    {
+      "slug": "nalanda-mahavihara-bihar",
+      "name": "Nalanda Mahavihara",
+      "name_hi": "नालंदा महाविहार",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Bihar",
+      "era_or_period": "Gupta to Pala (5th–12th c. CE)",
+      "lat": 25.1357,
+      "lng": 85.4439,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Nalanda",
+        "short_label_hi": "नालंदा",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Founded by Kumaragupta I (Gupta); patronized by Harsha & Palas",
+        "architectural_style": "Brick Monastic University Complex",
+        "unesco_year": 2016,
+        "key_findings": [
+          "World’s premier residential Mahayana university (Dharmaganja library)",
+          "Visited & documented by Xuanzang (Hiuen Tsang) & Yijing",
+          "Sacked by Bakhtiyar Khilji (~1193 CE)"
+        ],
+        "tooltip_hook": "UNESCO Heritage (2016); founded by Kumaragupta I (5th c. CE), visited by Xuanzang & patronized by Harsha/Palas",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (2016); कुमारगुप्त प्रथम द्वारा स्थापित विश्व का प्रथम आवासीय महाविहार, ह्वेनसांग ने अध्ययन किया"
+      },
+      "quick_facts": [
+        "Founded in the 5th century CE by Gupta Emperor Kumaragupta I (\"Shakraditya\"); flourished under Harshavardhana and the Pala rulers; UNESCO World Heritage Site (2016).",
+        "Chinese pilgrims Xuanzang (Hiuen Tsang, under abbot Silabhadra) and Yijing studied here and described its 3-building library \"Dharmaganja\" (Ratnasagara, Ratnodadhi, Ratnaranjaka).",
+        "Taught Mahayana Buddhism, logic (Hetuvidya), grammar, medicine, and astronomy; destroyed ~1193 CE by Bakhtiyar Khilji."
+      ],
+      "quick_facts_hi": [
+        "5वीं सदी में गुप्त शासक कुमारगुप्त प्रथम द्वारा स्थापित; हर्षवर्धन व पाल शासकों का संरक्षण (यूनेस्को 2016)।",
+        "चीनी यात्री ह्वेनसांग व इत्सिंग ने यहाँ अध्ययन किया; प्रसिद्ध पुस्तकालय \"धर्मगंज\" (रत्नसागर, रत्नोदधि, रत्नरंजक)।"
+      ]
+    },
+    {
+      "slug": "vikramshila-mahavihara-bihar",
+      "name": "Vikramshila Mahavihara",
+      "name_hi": "विक्रमशिला महाविहार",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Bihar (Bhagalpur)",
+      "era_or_period": "Pala Dynasty (8th–12th c. CE)",
+      "lat": 25.3239,
+      "lng": 87.287,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Vikramshila",
+        "short_label_hi": "विक्रमशिला",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Pala Dynasty (King Dharmapala)",
+        "architectural_style": "Cruciform Brick Stupa & Tantric Vajrayana University",
+        "associated_river": "Near Ganga River (Antichak)",
+        "key_findings": [
+          "Founded by Pala King Dharmapala (~783–820 CE)",
+          "Premier global centre of Vajrayana (Tantric) Buddhism",
+          "Scholar Atisa Dipankara (spread Buddhism to Tibet)"
+        ],
+        "tooltip_hook": "Founded by Pala King Dharmapala near Bhagalpur; apex centre of Vajrayana Buddhism & home of scholar Atisa Dipankara",
+        "tooltip_hook_hi": "पाल शासक धर्मपाल द्वारा स्थापित; वज्रयान बौद्ध धर्म का प्रमुख केंद्र और विद्वान अतीश दीपंकर की कर्मभूमि"
+      },
+      "quick_facts": [
+        "Founded in the late 8th/early 9th century by Pala Emperor Dharmapala at Antichak (Bhagalpur, Bihar) as a sister university to Nalanda.",
+        "Specialized in VAJRAYANA (Tantric) Buddhism, grammar, and logic; headed by renowned scholar Atisa Dipankara who helped revive Buddhism in Tibet.",
+        "Cruciform central brick stupa surrounded by 208 monastic cells; destroyed by Bakhtiyar Khilji around 1193–1203 CE."
+      ],
+      "quick_facts_hi": [
+        "पाल शासक धर्मपाल द्वारा भागलपुर (अंतीचक) में स्थापित; वज्रयान (तांत्रिक) बौद्ध धर्म का सर्वोच्च केंद्र।",
+        "महान विद्वान अतीश दीपंकर यहाँ के आचार्य थे जिन्होंने तिब्बत में बौद्ध धर्म का पुनरुद्धार किया।"
+      ]
+    },
+    {
+      "slug": "shravanabelagola-jain-karnataka",
+      "name": "Shravanabelagola (Gommateshwara)",
+      "name_hi": "श्रवणबेलगोला (गोमतेश्वर बाहुबली)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ashokan_buddhist_jain",
+      "category": "ashokan_buddhist_jain",
+      "state_or_country": "Karnataka (Hassan)",
+      "era_or_period": "Mauryan & Western Ganga (3rd c. BCE & 981 CE)",
+      "lat": 12.8576,
+      "lng": 76.4867,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Shravanabelagola",
+        "short_label_hi": "श्रवणबेलगोला",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Western Ganga (Minister Chavundaraya) & Chandragupta Maurya",
+        "architectural_style": "Digambara Jain Monolithic Sculpture",
+        "key_findings": [
+          "57-ft monolithic granite statue of Bahubali / Gommateshwara (981 CE, Vindhyagiri)",
+          "Chandragupta Maurya performed Sallekhana here with Bhadrabahu (Chandragiri)",
+          "Mahamastakabhisheka held every 12 years"
+        ],
+        "tooltip_hook": "Digambara Jain epicentre: 57-ft monolithic Bahubali (Chavundaraya, 981 CE) & Chandragupta Maurya’s Sallekhana with Bhadrabahu",
+        "tooltip_hook_hi": "दिगंबर जैन केंद्र: चामुंडराय द्वारा निर्मित 57 फीट एकाश्म बाहुबली प्रतिमा (981 ई.) व चंद्रगुप्त मौर्य की सल्लेखना"
+      },
+      "quick_facts": [
+        "Premier Digambara Jain pilgrimage centre nestled between two granite hills: Vindhyagiri and Chandragiri.",
+        "Vindhyagiri holds the 57-ft (17.3 m) freestanding monolithic granite statue of Lord Bahubali (Gommateshwara), commissioned in 981 CE by Western Ganga minister Chavundaraya (Mahamastakabhisheka every 12 years).",
+        "According to Jain tradition, Emperor Chandragupta Maurya migrated here with Acharya Bhadrabahu (~298 BCE) and attained liberation via Sallekhana on Chandragiri Hill."
+      ],
+      "quick_facts_hi": [
+        "विंध्यगिरि पहाड़ी पर पश्चिमी गंग मंत्री चामुंडराय द्वारा 981 ई. में निर्मित 57 फीट एकाश्म गोमतेश्वर बाहुबली प्रतिमा (12 वर्ष में महामस्तकाभिषेक)।",
+        "जैन परंपरा के अनुसार चंद्रगुप्त मौर्य ने आचार्य भद्रबाहु के साथ चंद्रगिरि पर सल्लेखना द्वारा देहत्याग किया।"
+      ]
+    },
+    {
+      "slug": "hampi-vijayanagara-unesco",
+      "name": "Hampi (Group of Monuments, Vijayanagara)",
+      "name_hi": "हम्पी (विजयनगर स्मारक समूह)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Karnataka (Vijayanagara)",
+      "era_or_period": "Vijayanagara Empire (14th–16th c. CE)",
+      "lat": 15.335,
+      "lng": 76.46,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2019,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Hampi",
+        "short_label_hi": "हम्पी",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Vijayanagara (Sangama, Saluva, Tuluva — Krishnadevaraya)",
+        "architectural_style": "Vijayanagara Dravida (Raya Gopuram, Kalyana Mandapa, Musical Pillars)",
+        "associated_river": "Tungabhadra River (South Bank)",
+        "unesco_year": 1986,
+        "key_findings": [
+          "Vittala Temple (Stone Chariot & 56 musical pillars)",
+          "Virupaksha Temple, Hazara Rama Temple & Lotus Mahal (Indo-Islamic)",
+          "Visited by Nicolo Conti, Abdur Razzaq, Domingo Paes & Fernao Nuniz"
+        ],
+        "tooltip_hook": "UNESCO Heritage (1986) on Tungabhadra; Vijayanagara capital (Krishnadevaraya), Vittala Stone Chariot & Lotus Mahal",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (1986), तुंगभद्रा तट पर विजयनगर राजधानी; विट्ठल मंदिर का पत्थर रथ, संगीत स्तंभ व लोटस महल"
+      },
+      "quick_facts": [
+        "Capital of the Vijayanagara Empire (founded 1336 by Harihara & Bukka; zenith under Krishnadevaraya of Tuluva dynasty) on the south bank of the Tungabhadra River; UNESCO Heritage (1986).",
+        "Architectural hallmarks: Vittala Temple (iconic Stone Chariot & Saregama musical pillars), Virupaksha Temple, Mahanavami Dibba, and Indo-Islamic Lotus Mahal & Elephant Stables.",
+        "Described in glowing accounts by foreign travellers: Nicolo de Conti, Abdur Razzaq (Persia), Domingo Paes, and Fernao Nuniz; sacked after Battle of Talikota (1565)."
+      ],
+      "quick_facts_hi": [
+        "तुंगभद्रा के दक्षिणी तट पर विजयनगर साम्राज्य की राजधानी (1336, हरिहर–बुक्का; कृष्णदेवराय का स्वर्णयुग)।",
+        "विट्ठल मंदिर (पत्थर रथ व संगीतमय स्तंभ), विरुपाक्ष मंदिर, हज़ारा राम मंदिर और लोटस महल प्रमुख स्मारक हैं।"
+      ]
+    },
+    {
+      "slug": "pattadakal-aihole-badami-chalukya",
+      "name": "Pattadakal, Aihole & Badami (Early Chalukyas)",
+      "name_hi": "पट्टदकल, ऐहोल एवं बादामी (प्रारंभिक चालुक्य)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Karnataka (Bagalkot)",
+      "era_or_period": "Badami Chalukyas (6th–8th c. CE)",
+      "lat": 15.9482,
+      "lng": 75.8165,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2014,
+        2019
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Pattadakal–Badami",
+        "short_label_hi": "पट्टदकल–बादामी",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Badami Chalukyas (Pulakeshin I, Pulakeshin II, Vikramaditya II)",
+        "architectural_style": "Vesara Synthesis (Nagara + Dravida side-by-side)",
+        "associated_river": "Malaprabha River (Krishna tributary)",
+        "unesco_year": 1987,
+        "key_findings": [
+          "Aihole: \"Cradle of Indian Temple Architecture\" & Ravikirti’s Aihole Inscription (Pulakeshin II)",
+          "Pattadakal (UNESCO 1987): Virupaksha (Dravida) + Papanatha (Nagara)",
+          "Badami: 4 rock-cut caves (Vaishnava, Shaiva, Jain)"
+        ],
+        "tooltip_hook": "Malaprabha Valley Chalukya triad: Aihole (\"Cradle of Temples\" & Pulakeshin II edict), Badami Caves & UNESCO Pattadakal (Nagara+Dravida)",
+        "tooltip_hook_hi": "मलप्रभा घाटी के चालुक्य केंद्र: ऐहोल (रविकीर्ति प्रशस्ति), बादामी गुफाएँ व यूनेस्को पट्टदकल (नागर + द्रविड़ समन्वय)"
+      },
+      "quick_facts": [
+        "Malaprabha River valley triad of the Badami Chalukyas: Badami (capital, 4 rock-cut Hindu & Jain caves), Aihole (\"Cradle of Indian Temple Architecture\", Durga Temple & Ravikirti’s 634 CE Meguti Inscription praising Pulakeshin II’s victory over Harsha), and Pattadakal (royal coronation site, UNESCO 1987).",
+        "Pattadakal uniquely showcases Nagara (Galaganatha, Kashi Vishwanatha) and Dravida (Virupaksha built by Queen Lokamahadevi, Sangameshvara) temples side-by-side — birthing the hybrid Vesara style."
+      ],
+      "quick_facts_hi": [
+        "मलप्रभा घाटी में बादामी चालुक्यों का त्रिकोण: बादामी गुफाएँ, ऐहोल (रविकीर्ति का पुलकेशिन II प्रशस्ति अभिलेख) व यूनेस्को पट्टदकल (1987)।",
+        "पट्टदकल में नागर और द्रविड़ दोनों शैलियों के मंदिर साथ-साथ मिलते हैं (वेसर शैली का उद्भव)।"
+      ]
+    },
+    {
+      "slug": "mahabalipuram-pallava-unesco",
+      "name": "Mahabalipuram / Mamallapuram",
+      "name_hi": "महाबलीपुरम / मामल्लपुरम",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Tamil Nadu (Chengalpattu)",
+      "era_or_period": "Pallava Dynasty (7th–8th c. CE)",
+      "lat": 12.6169,
+      "lng": 80.1928,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2016
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Mahabalipuram",
+        "short_label_hi": "महाबलीपुरम",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Pallavas (Narasimhavarman I \"Mamalla\" & Narasimhavarman II \"Rajasimha\")",
+        "architectural_style": "Pallava Rock-Cut Rathas & Earliest Structural Dravida",
+        "unesco_year": 1984,
+        "key_findings": [
+          "Pancha Rathas (monolithic rock-cut temples — Narasimhavarman I)",
+          "Shore Temple (structural Dravida — Narasimhavarman II Rajasimha)",
+          "Descent of the Ganges / Arjuna’s Penance bas-relief"
+        ],
+        "tooltip_hook": "UNESCO Heritage (1984): Pallava port featuring monolithic Pancha Rathas (Mamalla), structural Shore Temple (Rajasimha) & Arjuna’s Penance",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (1984): पल्लव बंदरगाह — एकाश्म पंच रथ, शोर मंदिर (प्रथम संरचनात्मक द्रविड़) व गंगावतरण शिलापट्ट"
+      },
+      "quick_facts": [
+        "UNESCO World Heritage Site (1984) on the Coromandel Coast, named after Pallava King Narasimhavarman I (\"Mamalla\" — the Great Wrestler).",
+        "Showcases the complete evolution of Dravida architecture: Mandapas (rock-cut pillared halls) → Monolithic Pancha Rathas (Dharmaraja, Bhima, Arjuna, Nakula-Sahadeva, Draupadi) → Structural Shore Temple (built by Rajasimha / Narasimhavarman II).",
+        "Home to the giant open-air granite bas-relief \"Descent of the Ganges / Arjuna’s Penance\"."
+      ],
+      "quick_facts_hi": [
+        "पल्लव शासक नरसिंहवर्मन प्रथम (\"मामल्ल\") के नाम पर बसा यूनेस्को स्थल (1984)।",
+        "मंडप, एकाश्म पंच रथ, राजसिंह द्वारा निर्मित शोर मंदिर और विशाल गंगावतरण (अर्जुन तपस्या) शिलापट्ट।"
+      ]
+    },
+    {
+      "slug": "brihadeeswarar-thanjavur-chola",
+      "name": "Brihadeeswarar Temple (Thanjavur)",
+      "name_hi": "बृहदीश्वर मंदिर (तंजावुर)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Tamil Nadu (Thanjavur)",
+      "era_or_period": "Imperial Chola Dynasty (1010 CE)",
+      "lat": 10.7828,
+      "lng": 79.1318,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Brihadeeswarar",
+        "short_label_hi": "बृहदीश्वर (तंजावुर)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Imperial Cholas (Rajaraja Chola I)",
+        "architectural_style": "Zenith of Chola Dravida (216-ft Vimana)",
+        "associated_river": "Kaveri Delta",
+        "unesco_year": 1987,
+        "key_findings": [
+          "Built entirely of granite by Rajaraja Chola I (1010 CE)",
+          "66 m hollow pyramidal Vimana crowned by 80-tonne octagonal shikhara",
+          "Part of UNESCO \"Great Living Chola Temples\" (with Gangaikonda Cholapuram & Airavatesvara)"
+        ],
+        "tooltip_hook": "UNESCO Great Living Chola Temple (Rajaraja Chola I, 1010 CE); zenith of Dravida granite Vimana & Chola frescoes",
+        "tooltip_hook_hi": "राजराज चोल प्रथम द्वारा 1010 ई. में निर्मित ग्रेनाइट द्रविड़ शिखर (यूनेस्को ग्रेट लिविंग चोल मंदिर)"
+      },
+      "quick_facts": [
+        "Commissioned by Rajaraja Chola I (completed 1010 CE) as \"Rajarajeshwaram\" in the Kaveri delta — apex of Imperial Chola Dravida architecture.",
+        "Built entirely of interlocking granite without binding mortar; features a towering 66 m (216 ft) pyramidal Vimana (much taller than its Gopuram — classic Chola trait!).",
+        "Together with Gangaikonda Cholapuram (Rajendra I) and Airavatesvara at Darasuram (Rajaraja II), inscribed as UNESCO \"Great Living Chola Temples\"."
+      ],
+      "quick_facts_hi": [
+        "राजराज चोल प्रथम द्वारा 1010 ई. में कावेरी डेल्टा में पूर्णतः ग्रेनाइट से निर्मित (\"राजराजेश्वरम\")।",
+        "66 मी ऊँचा पिरामिडनुमा विमान (गोपुरम से ऊँचा — चोल शैली की पहचान); यूनेस्को \"ग्रेट लिविंग चोल टेंपल्स\" का भाग।"
+      ]
+    },
+    {
+      "slug": "konark-sun-temple-odisha",
+      "name": "Konark Sun Temple (\"Black Pagoda\")",
+      "name_hi": "कोणार्क सूर्य मंदिर (\"ब्लैक पैगोडा\")",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Odisha (Puri)",
+      "era_or_period": "Eastern Ganga Dynasty (~1250 CE)",
+      "lat": 19.8876,
+      "lng": 86.0945,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Konark Temple",
+        "short_label_hi": "कोणार्क सूर्य मंदिर",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Eastern Ganga Dynasty (King Narasimhadeva I)",
+        "architectural_style": "Kalinga Nagara (Rekha Deula + Pidha Jagamohana)",
+        "unesco_year": 1984,
+        "key_findings": [
+          "Conceived as Surya’s colossal chariot with 12 pairs (24) of sundial wheels & 7 horses",
+          "Khondalite stone; nicknamed \"Black Pagoda\" by European sailors (Jagannath Puri = \"White Pagoda\")"
+        ],
+        "tooltip_hook": "UNESCO Heritage (1984): Eastern Ganga King Narasimhadeva I’s Kalinga chariot temple (24 sundial wheels, 7 horses)",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (1984): पूर्वी गंग शासक नरसिंहदेव प्रथम द्वारा निर्मित कलिंग रथ मंदिर (24 पहिए, 7 घोड़े; ब्लैक पैगोडा)"
+      },
+      "quick_facts": [
+        "Built in the mid-13th century (~1250 CE) by Eastern Ganga ruler Narasimhadeva I on the Odisha coast; UNESCO World Heritage Site (1984).",
+        "Masterpiece of Kalinga Nagara style conceived as Surya’s cosmic chariot pulled by 7 horses on 12 pairs (24) of intricately carved stone wheels functioning as precise sundials.",
+        "Called the \"Black Pagoda\" by European mariners (contrasted with Puri’s Jagannath Temple — the \"White Pagoda\"); featured on India’s ₹10 currency note."
+      ],
+      "quick_facts_hi": [
+        "13वीं सदी में पूर्वी गंग शासक नरसिंहदेव प्रथम द्वारा कलिंग नागर शैली में निर्मित यूनेस्को धरोहर (1984)।",
+        "24 धूपघड़ी पहियों व 7 घोड़ों वाले सूर्य रथ के रूप में अभिकल्पित; यूरोपीय नाविकों ने इसे \"ब्लैक पैगोडा\" कहा।"
+      ]
+    },
+    {
+      "slug": "khajuraho-temples-mp",
+      "name": "Khajuraho Group of Monuments",
+      "name_hi": "खजुराहो स्मारक समूह",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Madhya Pradesh (Chhatarpur)",
+      "era_or_period": "Chandela Dynasty (950–1050 CE)",
+      "lat": 24.8318,
+      "lng": 79.9199,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Khajuraho",
+        "short_label_hi": "खजुराहो",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Chandelas of Jejakabhukti (Yashovarman, Dhanga, Vidyadhara)",
+        "architectural_style": "Chandela Nagara (Panchayatana, Urushringa, No Boundary Wall)",
+        "unesco_year": 1986,
+        "key_findings": [
+          "Kandariya Mahadeva (Vidyadhara), Lakshmana Temple (Yashovarman), Chausath Yogini & Jain temples (Parshvanatha)",
+          "Built on high Jagati platform with Sandhara (enclosed ambulatory) & erotic sculptures"
+        ],
+        "tooltip_hook": "UNESCO Heritage (1986): Chandela Nagara temples (Hindu + Jain); Kandariya Mahadeva, Panchayatana plan & high Jagati",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (1986): चंदेल नागर शैली के हिंदू व जैन मंदिर; कंदरिया महादेव व पंचायतन योजना"
+      },
+      "quick_facts": [
+        "Built between 950–1050 CE by the Chandela rulers of Bundelkhand (Jejakabhukti) in sandstone; UNESCO World Heritage Site (1986).",
+        "Encompasses BOTH Hindu (Shaiva & Vaishnava — Kandariya Mahadeva, Lakshmana, Vishwanatha) AND Jain temples (Parshvanatha, Adinatha) — zero Buddhist shrines.",
+        "Hallmarks of Chandela Nagara: Panchayatana layout, soaring clustered Urushringa shikharas, high Jagati terrace, NO enclosing boundary wall, and exquisitely sculpted exterior & interior walls."
+      ],
+      "quick_facts_hi": [
+        "950–1050 ई. के बीच बुंदेलखंड के चंदेल शासकों द्वारा निर्मित हिंदू व जैन मंदिर (यूनेस्को 1986)।",
+        "कंदरिया महादेव (विद्याधर) व लक्ष्मण मंदिर प्रमुख; पंचायतन योजना, ऊँचा जगती चबूतरा व चारदीवारी का अभाव।"
+      ]
+    },
+    {
+      "slug": "modhera-sun-temple-gujarat",
+      "name": "Modhera Sun Temple",
+      "name_hi": "मोढेरा सूर्य मंदिर",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Gujarat (Mehsana)",
+      "era_or_period": "Solanki / Chaulukya Dynasty (1026–27 CE)",
+      "lat": 23.5835,
+      "lng": 72.1328,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Modhera",
+        "short_label_hi": "मोढेरा सूर्य मंदिर",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Solanki / Chaulukyas of Gujarat (King Bhima I)",
+        "architectural_style": "Maru-Gurjara / Solanki Nagara",
+        "associated_river": "Pushpavati River",
+        "key_findings": [
+          "Rectangular stepped Surya Kund (Ramakunda) with 108 miniature shrines",
+          "Sabha Mandapa with 52 carved pillars (weeks of the year)",
+          "Modhera declared India’s 1st 24×7 solar-powered village (2022)"
+        ],
+        "tooltip_hook": "Solanki (Bhima I, 1026 CE) Maru-Gurjara masterpiece on Pushpavati River; 108-shrine stepped Surya Kund & India’s 1st solar village",
+        "tooltip_hook_hi": "सोलंकी शासक भीम प्रथम (1026 ई.) द्वारा पुष्पावती तट पर निर्मित मारु-गुर्जर मंदिर; 108 देवालयों वाला सूर्य कुंड"
+      },
+      "quick_facts": [
+        "Built in 1026–27 CE during the reign of Solanki (Chaulukya) King Bhima I on the banks of the Pushpavati River in Gujarat.",
+        "Textbook example of Maru-Gurjara (Solanki) architecture: features a massive rectangular stepped water tank (Surya Kund) ringed by 108 miniature shrines, an open 52-pillared Sabha Mandapa, and equinox sun-aligned Garbhagriha.",
+        "Modhera village was declared India’s first 24×7 solar-powered village (2022); UNESCO Tentative List."
+      ],
+      "quick_facts_hi": [
+        "सोलंकी शासक भीम प्रथम द्वारा 1026–27 ई. में पुष्पावती नदी के तट पर मारु-गुर्जर शैली में निर्मित।",
+        "108 छोटे मंदिरों से घिरा सीढ़ीदार सूर्य कुंड और 52 स्तंभों वाला सभामंडप; मोढेरा भारत का पहला 24×7 सौर ऊर्जा ग्राम है।"
+      ]
+    },
+    {
+      "slug": "belur-halebidu-hoysala-unesco",
+      "name": "Belur, Halebidu & Somanathapura (Hoysala Temples)",
+      "name_hi": "बेलूर, हलेबिदु एवं सोमनाथपुर (होयसल मंदिर)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Karnataka (Hassan / Mysuru)",
+      "era_or_period": "Hoysala Dynasty (12th–13th c. CE)",
+      "lat": 13.1623,
+      "lng": 75.8648,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Belur–Halebidu",
+        "short_label_hi": "बेलूर–हलेबिदु",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Hoysalas (Vishnuvardhana & Narasimha III)",
+        "architectural_style": "Hoysala Vesara (Stellate / Star-shaped Plan, Chloritic Schist Soapstone)",
+        "unesco_year": 2023,
+        "key_findings": [
+          "Inscribed as India’s 42nd UNESCO World Heritage Site (Sept 2023 — \"Sacred Ensembles of the Hoysalas\")",
+          "Chennakeshava (Belur), Hoysaleswara (Halebidu), Keshava (Somanathapura)",
+          "Stellate (star-shaped) Jagati platform & lathe-turned soapstone pillars"
+        ],
+        "tooltip_hook": "India’s 42nd UNESCO Heritage Site (2023): Hoysala stellate (star-shaped) soapstone temples at Belur, Halebidu & Somanathapura",
+        "tooltip_hook_hi": "भारत का 42वाँ यूनेस्को विश्व धरोहर स्थल (2023): ताराकार (Stellate) सोपस्टोन होयसल मंदिर (बेलूर, हलेबिदु, सोमनाथपुर)"
+      },
+      "quick_facts": [
+        "Inscribed in September 2023 as India’s 42nd UNESCO World Heritage Site (\"Sacred Ensembles of the Hoysalas\"): Chennakeshava Temple (Belur, King Vishnuvardhana), Hoysaleswara Temple (Halebidu / Dwarasamudra), and Keshava Temple (Somanathapura).",
+        "Distinctive Hoysala Vesara traits: Stellate (multi-pointed star-shaped) ground plan on an elevated star-shaped Jagati platform, soft chloritic schist (soapstone) allowing filigree-like carving, and signed sculptures."
+      ],
+      "quick_facts_hi": [
+        "सितंबर 2023 में भारत का 42वाँ यूनेस्को विश्व धरोहर स्थल घोषित (\"होयसलों के पवित्र मंदिर समूह\": बेलूर, हलेबिदु, सोमनाथपुर)।",
+        "ताराकार (Stellate) आधार, मुलायम क्लोरिटिक शिस्ट (सोपस्टोन) पर सूक्ष्म नक्काशी और लेथ-निर्मित स्तंभ प्रमुख विशेषताएँ हैं।"
+      ]
+    },
+    {
+      "slug": "rani-ki-vav-patan-gujarat",
+      "name": "Rani ki Vav (Queen’s Stepwell, Patan)",
+      "name_hi": "रानी की वाव (पाटन, गुजरात)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "temples_unesco",
+      "category": "temples_unesco",
+      "state_or_country": "Gujarat (Patan)",
+      "era_or_period": "Solanki / Chaulukya Dynasty (11th c. CE)",
+      "lat": 23.8589,
+      "lng": 72.1017,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Rani ki Vav",
+        "short_label_hi": "रानी की वाव",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Solanki Dynasty (Queen Udayamati in memory of Bhima I)",
+        "architectural_style": "Maru-Gurjara Inverted Temple Stepwell (7 Storeys)",
+        "associated_river": "Saraswati River (Patan)",
+        "unesco_year": 2014,
+        "key_findings": [
+          "Built by Queen Udayamati (~1063 CE) as an \"inverted temple\" honoring sanctity of water",
+          "7 subterranean terraced pavilions with >500 Vaishnava sculptures (Dashavatara, Sheshashayi Vishnu)",
+          "Featured on India’s ₹100 lavender currency note"
+        ],
+        "tooltip_hook": "UNESCO Heritage (2014): 7-storey Solanki Maru-Gurjara \"inverted temple\" stepwell built by Queen Udayamati (on ₹100 note)",
+        "tooltip_hook_hi": "यूनेस्को धरोहर (2014): रानी उदयमति द्वारा निर्मित 7-मंज़िला \"उल्टा मंदिर\" बावड़ी (₹100 के नोट पर अंकित)"
+      },
+      "quick_facts": [
+        "Commissioned in the 11th century by Queen Udayamati in memory of her husband Solanki King Bhima I on the banks of the Saraswati River in Patan (Anahilavada).",
+        "Inscribed as a UNESCO World Heritage Site (2014); designed in Maru-Gurjara style as an \"inverted temple\" descending 7 subterranean levels with >500 principal sculptures (predominantly Vishnu avatars & Apsaras).",
+        "Depicted on the reverse of the Reserve Bank of India’s ₹100 note."
+      ],
+      "quick_facts_hi": [
+        "11वीं सदी में सोलंकी रानी उदयमति द्वारा भीम प्रथम की स्मृति में सरस्वती तट (पाटन) पर निर्मित (यूनेस्को 2014)।",
+        "मारु-गुर्जर शैली में 7-मंज़िला \"उल्टा मंदिर\" स्थापत्य (वैष्णव मूर्तियाँ) — ₹100 के नोट पर अंकित।"
+      ]
+    },
+    {
+      "slug": "muziris-ancient-port-kerala",
+      "name": "Muziris / Muchiri (Pattanam)",
+      "name_hi": "मुज़िरिस / मुचिरी (पट्टनम)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ancient_ports",
+      "category": "ancient_ports",
+      "state_or_country": "Kerala (Ernakulam / Kodungallur)",
+      "era_or_period": "Sangam Era — Chera Kingdom (1st c. BCE – 4th c. CE)",
+      "lat": 10.156,
+      "lng": 76.203,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Muziris",
+        "short_label_hi": "मुज़िरिस",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Early Cheras (Sangam Age)",
+        "associated_river": "Periyar River Mouth",
+        "key_findings": [
+          "Premier Malabar black pepper (\"Black Gold\") port for Roman trade",
+          "Mentioned in Periplus of the Erythraean Sea, Pliny, Sangam poetry & Vienna Papyrus",
+          "Excavated at Pattanam (Roman amphorae, Terra Sigillata & glass beads)"
+        ],
+        "tooltip_hook": "Premier Sangam Chera port on Periyar mouth (Pattanam); Indo-Roman black pepper hub cited in Periplus & Vienna Papyrus",
+        "tooltip_hook_hi": "संगमकालीन चेर बंदरगाह (पट्टनम, पेरियार मुहाना); भारत–रोम काली मिर्च व्यापार का प्रमुख केंद्र"
+      },
+      "quick_facts": [
+        "Foremost ancient port of the Sangam Chera kingdom (identified with Pattanam near Kodungallur at the Periyar delta).",
+        "Extensively documented in the Periplus of the Erythraean Sea, Pliny’s Natural History (complaining Rome drained gold for Indian pepper), Tabula Peutingeriana, and the 2nd-century Muziris Papyrus (Vienna).",
+        "Pattanam excavations yielded Roman wine amphorae, Mediterranean Terra Sigillata pottery, and a wooden wharf."
+      ],
+      "quick_facts_hi": [
+        "संगमकालीन चेर साम्राज्य का प्रमुख बंदरगाह (पट्टनम, पेरियार मुहाना); पेरिप्लस व प्लिनी के ग्रंथों में वर्णित।",
+        "रोमन व्यापार के बदले भारी मात्रा में स्वर्ण सिक्के भारत आते थे; पट्टनम से रोमन एम्फोरा प्राप्त हुए।"
+      ]
+    },
+    {
+      "slug": "korkai-ancient-port-pandya",
+      "name": "Korkai (Pandya Pearl Port)",
+      "name_hi": "कोरकई (पांड्य मोती बंदरगाह)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ancient_ports",
+      "category": "ancient_ports",
+      "state_or_country": "Tamil Nadu (Thoothukudi)",
+      "era_or_period": "Sangam Era — Pandya Kingdom (3rd c. BCE – 3rd c. CE)",
+      "lat": 8.6378,
+      "lng": 78.0597,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Korkai",
+        "short_label_hi": "कोरकई",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Early Pandyas (Sangam Age)",
+        "associated_river": "Thamirabarani River Mouth",
+        "key_findings": [
+          "UPS 2023 PYQ Direct Anchor: Primary pearl-fishing port & early capital of Pandyas",
+          "Mentioned as \"Kolkhoi\" in Periplus & Ptolemy’s Geographia"
+        ],
+        "tooltip_hook": "UPSC 2023 Direct PYQ: Sangam Pandya capital & world-famous pearl-fishery port at Thamirabarani mouth (\"Kolkhoi\")",
+        "tooltip_hook_hi": "UPSC 2023 सीधा PYQ: ताम्रपर्णी मुहाने पर पांड्य साम्राज्य की प्रारंभिक राजधानी व विश्व प्रसिद्ध मोती बंदरगाह"
+      },
+      "quick_facts": [
+        "UPSC 2023 Direct PYQ: Paired alongside Poompuhar (Puhar) and Muchiri (Muziris) as ancient Sangam ports! Primary port and early capital of the Pandya dynasty.",
+        "Located at the mouth of the Thamirabarani River (Gulf of Mannar) — renowned globally for pearl fisheries (mentioned as \"Kolkhoi\" in the Periplus of the Erythraean Sea).",
+        "Sangam literature (Maduraikanchi, Akananuru) celebrates Korkai pearls exported to Rome and North India (Arthashastra)."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2023 सीधा PYQ: ताम्रपर्णी नदी के मुहाने पर स्थित पांड्य वंश का प्रसिद्ध मोती बंदरगाह व प्रारंभिक राजधानी।",
+        "पेरिप्लस में \"कोलखोई\" के रूप में वर्णित; संगम साहित्य में कोरकई के मोतियों की प्रशंसा।"
+      ]
+    },
+    {
+      "slug": "puhar-kaveripattinam-chola",
+      "name": "Puhar / Kaveripattinam (Poompuhar)",
+      "name_hi": "पुहार / कावेरीपट्टिनम (पूम्पुहार)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ancient_ports",
+      "category": "ancient_ports",
+      "state_or_country": "Tamil Nadu (Mayiladuthurai)",
+      "era_or_period": "Sangam Era — Early Cholas (3rd c. BCE – 3rd c. CE)",
+      "lat": 11.1444,
+      "lng": 79.8569,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Puhar (Poompuhar)",
+        "short_label_hi": "पुहार / कावेरीपट्टिनम",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Early Cholas (King Karikala Chola)",
+        "associated_river": "Kaveri River Mouth (Bay of Bengal)",
+        "key_findings": [
+          "Coastal capital & prime port of Sangam Cholas (twin cities: Maruvurpakkam & Pattinapakkam)",
+          "Immortalized in Tamil epics Silappadikaram & Pattinappalai"
+        ],
+        "tooltip_hook": "UPSC 2023 PYQ: Sangam Chola port-capital at Kaveri mouth (Karikala Chola); setting of Silappadikaram & Pattinappalai",
+        "tooltip_hook_hi": "UPSC 2023 PYQ: कावेरी मुहाने पर संगमकालीन चोल बंदरगाह-राजधानी; शिलप्पादिकारम व पट्टिनप्पालई में वर्णित"
+      },
+      "quick_facts": [
+        "Coastal capital and chief emporium of the Early Cholas (founded/fortified by Karikala Chola) at the exact mouth of the Kaveri River.",
+        "Vividly described in the Tamil epic Silappadikaram (Kannagi–Kovalan) and Pattinappalai (divided into coastal Maruvurpakkam with Yavana/foreign merchant quarters and inland Pattinapakkam).",
+        "Partly submerged by sea erosion; marine archaeology confirmed brick wharves and Buddhist vihara remains."
+      ],
+      "quick_facts_hi": [
+        "कावेरी मुहाने पर प्रारंभिक चोलों (करिकाल चोल) का प्रमुख बंदरगाह व राजधानी।",
+        "तमिल महाकाव्य शिलप्पादिकारम व पट्टिनप्पालई में यवन व्यापारियों व बंदरगाह का विस्तृत वर्णन।"
+      ]
+    },
+    {
+      "slug": "arikamedu-indo-roman-port",
+      "name": "Arikamedu (Poduke)",
+      "name_hi": "अरिकामेडु (पोडुके)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ancient_ports",
+      "category": "ancient_ports",
+      "state_or_country": "Puducherry",
+      "era_or_period": "Sangam / Indo-Roman Trade (2nd c. BCE – 2nd c. CE)",
+      "lat": 11.9016,
+      "lng": 79.8211,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Arikamedu",
+        "short_label_hi": "अरिकामेडु",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Chola / Sangam Indo-Roman Emporium",
+        "associated_river": "Ariyankuppam (Gingee) River",
+        "key_findings": [
+          "Identified as \"Poduke\" in Periplus of the Erythraean Sea",
+          "Roman Arretine ware, wine amphorae, glass/stone bead factory & textile dyeing vats",
+          "Excavated by Sir Mortimer Wheeler (1945)"
+        ],
+        "tooltip_hook": "Iconic Indo-Roman bead & textile port (\"Poduke\") near Puducherry; yielded Roman Arretine ware & amphorae (Wheeler 1945)",
+        "tooltip_hook_hi": "पुडुचेरी के निकट भारत–रोम व्यापार केंद्र (\"पोडुके\"); रोमन एरेटाइन मृदभांड, एम्फोरा व मनका कारखाना"
+      },
+      "quick_facts": [
+        "Identified with \"Poduke\" in the Periplus of the Erythraean Sea, situated along the Ariyankuppam River just south of Puducherry.",
+        "Excavated by Sir Mortimer Wheeler (1945) & Vimala Begley — unearthed authentic Roman Arretine pottery, Mediterranean amphorae, Roman lamps, and an industrial Indo-Pacific glass bead & textile dyeing complex."
+      ],
+      "quick_facts_hi": [
+        "पेरिप्लस में \"पोडुके\" नाम से वर्णित; 1945 में मॉर्टिमर व्हीलर द्वारा उत्खनित।",
+        "रोमन एरेटाइन बर्तन, मदिरा एम्फोरा, काँच के मनके व वस्त्र रंगाई कुंड प्राप्त हुए।"
+      ]
+    },
+    {
+      "slug": "bharuch-barygaza-ancient-port",
+      "name": "Bharuch / Bhrigukachchha (Barygaza)",
+      "name_hi": "भरूच / भृगुकच्छ (बैरीगाज़ा)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ancient_ports",
+      "category": "ancient_ports",
+      "state_or_country": "Gujarat",
+      "era_or_period": "Mauryan, Western Kshatrapa, Satavahana & Gupta",
+      "lat": 21.7051,
+      "lng": 72.9959,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Bharuch (Barygaza)",
+        "short_label_hi": "भरूच (भृगुकच्छ)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Western Kshatrapas (Nahapana), Satavahanas & Guptas",
+        "associated_river": "Narmada River Estuary",
+        "key_findings": [
+          "Greatest western Indian port (\"Barygaza\") in Periplus of the Erythraean Sea",
+          "Connected Ujjain/Pratishthana trade routes to Red Sea & Persian Gulf",
+          "Exported fine cotton, silk, agate/carnelian, spikenard & ivory"
+        ],
+        "tooltip_hook": "Greatest ancient western Indian port (\"Barygaza\") at Narmada estuary; main Arabian Sea gateway for Ujjain, Satavahanas & Guptas",
+        "tooltip_hook_hi": "नर्मदा मुहाने पर पश्चिमी भारत का सबसे बड़ा प्राचीन बंदरगाह (\"बैरीगाज़ा\"); उज्जैन व गुप्त-सातवाहन व्यापार का मुख्य द्वार"
+      },
+      "quick_facts": [
+        "Celebrated in the Periplus of the Erythraean Sea as \"Barygaza\" (Sanskrit: Bhrigukachchha) — western India’s premier maritime emporium at the Narmada estuary.",
+        "Linked inland commercial hubs (Ujjain, Paithan/Pratishthana, Tagara) directly to Roman Egypt (Berenike/Myos Hormos) and Mesopotamia.",
+        "Contested fiercely between Western Kshatrapas (Nahapana) and Satavahanas (Gautamiputra Satakarni) for customs revenue."
+      ],
+      "quick_facts_hi": [
+        "नर्मदा के मुहाने पर स्थित प्राचीन पश्चिमी भारत का सबसे बड़ा बंदरगाह (पेरिप्लस में \"बैरीगाज़ा\")।",
+        "उज्जैन व प्रतिष्ठान (पैठण) को लाल सागर व फारस की खाड़ी के समुद्री व्यापार से जोड़ता था।"
+      ]
+    },
+    {
+      "slug": "sopara-surparaka-ancient-port",
+      "name": "Sopara / Surparaka (Nalasopara)",
+      "name_hi": "सोपारा / शूर्पारक",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ancient_ports",
+      "category": "ancient_ports",
+      "state_or_country": "Maharashtra (Palghar)",
+      "era_or_period": "Mauryan & Satavahana (3rd c. BCE – 3rd c. CE)",
+      "lat": 19.416,
+      "lng": 72.796,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Sopara",
+        "short_label_hi": "सोपारा (शूर्पारक)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan (Ashoka) & Satavahana (Aparanta capital)",
+        "key_findings": [
+          "Capital of ancient Aparanta (Konkan) & major Buddhist/Arabian Sea port",
+          "Ashokan Major Rock Edicts VIII & IX found here",
+          "Buddhist brick stupa with bronze Maitreya/Buddha images"
+        ],
+        "tooltip_hook": "Ancient Aparanta capital & Arabian Sea port north of Mumbai; yielded Ashokan Major Rock Edicts VIII & IX + Buddhist stupa",
+        "tooltip_hook_hi": "प्राचीन अपरांत (कोंकण) की राजधानी व बंदरगाह; अशोक के वृहद शिलालेख VIII व IX तथा बौद्ध स्तूप प्राप्त"
+      },
+      "quick_facts": [
+        "Ancient Surparaka — capital of Aparanta (northern Konkan) and leading western coast port linking the Deccan passes (Naneghat) to Mesopotamia, Arabia, and Sri Lanka.",
+        "Yielded fragments of Ashoka’s Major Rock Edicts VIII & IX (confirming Mauryan direct reach to the western coast) and a Satavahana-era Buddhist stupa.",
+        "Cited in the Periplus (\"Souppara\"), Mahabharata, Jatakas, and Sri Lankan chronicle Mahavamsa (Prince Vijaya’s voyage)."
+      ],
+      "quick_facts_hi": [
+        "प्राचीन अपरांत की राजधानी व प्रमुख पश्चिमी बंदरगाह (नानेघाट व्यापार मार्ग से जुड़ाव)।",
+        "अशोक के वृहद शिलालेख VIII व IX और बौद्ध स्तूप के अवशेष प्राप्त हुए।"
+      ]
+    },
+    {
+      "slug": "tamralipti-tamluk-ancient-port",
+      "name": "Tamralipti (Tamluk)",
+      "name_hi": "ताम्रलिप्ति (तामलुक)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "ancient_ports",
+      "category": "ancient_ports",
+      "state_or_country": "West Bengal (Purba Medinipur)",
+      "era_or_period": "Mauryan, Gupta & Post-Gupta (3rd c. BCE – 8th c. CE)",
+      "lat": 22.295,
+      "lng": 87.921,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Tamralipti",
+        "short_label_hi": "ताम्रलिप्ति",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mauryan, Gupta & Gauda",
+        "associated_river": "Rupnarayan River (Ganga–Hooghly delta)",
+        "key_findings": [
+          "UPSC 2020 PYQ: Premier eastern Indian port for Gupta trade with SE Asia (Suvarnabhumi) & Sri Lanka",
+          "Visited by Fa-Hien (Faxian, stayed 2 years), Xuanzang & Yijing",
+          "Ashoka sent Sanghamitra & Bodhi sapling to Sri Lanka from here"
+        ],
+        "tooltip_hook": "UPSC 2020 PYQ: Premier eastern port of Mauryas & Guptas on Rupnarayan River; gateway to SE Asia & Sri Lanka (Fa-Hien stayed 2 yrs)",
+        "tooltip_hook_hi": "UPSC 2020 PYQ: मौर्य व गुप्त काल का सबसे बड़ा पूर्वी बंदरगाह (रूपनारायण नदी); फाह्यान यहाँ 2 वर्ष रुका था"
+      },
+      "quick_facts": [
+        "UPSC 2020 PYQ: Chief eastern maritime port of the Mauryan and Gupta empires (modern Tamluk on the Rupnarayan River, West Bengal).",
+        "Gateway for Indian cultural & maritime trade with Suvarnabhumi (Southeast Asia), China, and Sri Lanka (Ashoka dispatched Sanghamitra with the Bodhi sapling from here).",
+        "Chinese pilgrim Fa-Hien (Faxian) stayed 2 years copying Buddhist manuscripts before sailing to Sri Lanka; also visited by Xuanzang and Yijing."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2020 PYQ: मौर्य व गुप्त साम्राज्य का प्रमुख पूर्वी बंदरगाह (वर्तमान तामलुक, पश्चिम बंगाल)।",
+        "दक्षिण-पूर्व एशिया (सुवर्णभूमि) व श्रीलंका का मुख्य समुद्री द्वार; फाह्यान यहाँ 2 वर्ष ठहरा था।"
+      ]
+    },
+    {
+      "slug": "plassey-battlefield-1757",
+      "name": "Plassey / Palashi (Battle of 1757)",
+      "name_hi": "प्लासी / पलाशी (1757 का युद्ध)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "modern_history",
+      "category": "modern_history",
+      "state_or_country": "West Bengal (Nadia)",
+      "era_or_period": "1757 CE (British East India Company)",
+      "lat": 23.7989,
+      "lng": 88.2528,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Plassey (1757)",
+        "short_label_hi": "प्लासी (1757)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Nawab Siraj-ud-Daulah vs Robert Clive (EIC)",
+        "associated_river": "Bhagirathi–Hooghly River",
+        "key_findings": [
+          "23 June 1757: Mir Jafar’s betrayal handed Bengal control to Robert Clive",
+          "Marked beginning of British political rule in India (24 Parganas zamindari)"
+        ],
+        "tooltip_hook": "23 June 1757 on Bhagirathi River: Robert Clive defeated Siraj-ud-Daulah via Mir Jafar’s conspiracy — foundation of British rule",
+        "tooltip_hook_hi": "23 जून 1757 (भागीरथी तट): मीर जाफ़र के विश्वासघात से रॉबर्ट क्लाइव ने सिराजुद्दौला को हराया — ब्रिटिश शासन की नींव"
+      },
+      "quick_facts": [
+        "Fought on 23 June 1757 on the banks of the Bhagirathi (Hooghly) River in Nadia district, Bengal.",
+        "Robert Clive’s East India Company force defeated Nawab Siraj-ud-Daulah largely due to secret conspiracy with Mir Jafar, Rai Durlabh, and Jagat Seth (only Mir Madan & Mohan Lal fought loyally).",
+        "Laid the political foundation of British rule in India and initiated the \"Drain of Wealth\" from Bengal."
+      ],
+      "quick_facts_hi": [
+        "23 जून 1757 को भागीरथी नदी के तट पर रॉबर्ट क्लाइव व नवाब सिराजुद्दौला के बीच लड़ा गया।",
+        "मीर जाफ़र, राय दुर्लभ व जगत सेठ के षड्यंत्र से ईस्ट इंडिया कंपनी को बंगाल में राजनीतिक प्रभुत्व मिला।"
+      ]
+    },
+    {
+      "slug": "buxar-battlefield-1764",
+      "name": "Buxar (Battle of 1764 & Treaty of Allahabad)",
+      "name_hi": "बक्सर (1764 का युद्ध)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "modern_history",
+      "category": "modern_history",
+      "state_or_country": "Bihar (Buxar)",
+      "era_or_period": "1764 CE (British East India Company)",
+      "lat": 25.5647,
+      "lng": 83.9777,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Buxar (1764)",
+        "short_label_hi": "बक्सर (1764)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Hector Munro (EIC) vs Mir Qasim + Shuja-ud-Daulah + Shah Alam II",
+        "associated_river": "Ganga River (South Bank)",
+        "key_findings": [
+          "22 October 1764: Decisive military victory establishing real British sovereignty",
+          "Led directly to Treaty of Allahabad (1765) — Diwani of Bengal, Bihar & Orissa"
+        ],
+        "tooltip_hook": "22 Oct 1764 on Ganga: Hector Munro defeated triple alliance (Mir Qasim, Shuja-ud-Daulah, Shah Alam II) → 1765 Diwani rights",
+        "tooltip_hook_hi": "22 अक्टूबर 1764 (गंगा तट): हेक्टर मुनरो ने संयुक्त सेना (मीर क़ासिम, शुजाउद्दौला, शाह आलम II) को हराया → 1765 दीवानी अधिकार"
+      },
+      "quick_facts": [
+        "Fought on 22 October 1764 on the banks of the Ganga in Bihar — Major Hector Munro decisively defeated the triple alliance of Mir Qasim (Bengal), Shuja-ud-Daulah (Awadh), and Mughal Emperor Shah Alam II.",
+        "Unlike Plassey (won by conspiracy), Buxar was an outright military victory confirming Company supremacy over North India.",
+        "Resulted in the Treaty of Allahabad (1765, Robert Clive) granting EIC Diwani (revenue collection) rights over Bengal, Bihar, and Orissa and establishing Dual Government."
+      ],
+      "quick_facts_hi": [
+        "22 अक्टूबर 1764 को मेजर हेक्टर मुनरो ने मीर क़ासिम, अवध के शुजाउद्दौला और मुगल सम्राट शाह आलम द्वितीय की संयुक्त सेना को परास्त किया।",
+        "इसके फलस्वरूप इलाहाबाद की संधि (1765) द्वारा कंपनी को बंगाल, बिहार व उड़ीसा की दीवानी प्राप्त हुई।"
+      ]
+    },
+    {
+      "slug": "champaran-satyagraha-1917",
+      "name": "Champaran (First Civil Disobedience, 1917)",
+      "name_hi": "चंपारण (प्रथम सविनय अवज्ञा, 1917)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "modern_history",
+      "category": "modern_history",
+      "state_or_country": "Bihar (East & West Champaran)",
+      "era_or_period": "1917 CE (Gandhian Era)",
+      "lat": 26.647,
+      "lng": 84.9165,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Champaran (1917)",
+        "short_label_hi": "चंपारण (1917)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mahatma Gandhi, Rajkumar Shukla, Rajendra Prasad, J.B. Kripalani",
+        "associated_river": "Gandak / Burhi Gandak Basin",
+        "key_findings": [
+          "Gandhi’s FIRST Satyagraha & Civil Disobedience in India (against Tinkathia 3/20 indigo system)",
+          "Invited by peasant Rajkumar Shukla; led to Champaran Agrarian Act (1918)"
+        ],
+        "tooltip_hook": "UPSC 2018 PYQ: Gandhi’s 1st Satyagraha in India (1917) against Tinkathia (3/20) indigo system; invited by Rajkumar Shukla",
+        "tooltip_hook_hi": "UPSC 2018 PYQ: भारत में गांधीजी का प्रथम सत्याग्रह (1917) — तिनकठिया (3/20) नील प्रणाली के विरुद्ध"
+      },
+      "quick_facts": [
+        "Gandhi’s FIRST Satyagraha (\"First Civil Disobedience\") in India (1917), triggered by Rajkumar Shukla’s persistent invitation at the 1916 Lucknow Congress.",
+        "Opposed the oppressive Tinkathia system forcing peasants to cultivate indigo on 3/20th of their land and pay illegal cesses (Sharahbeshi / Tawan).",
+        "Joined by Rajendra Prasad, Brajkishore Prasad, Mazhar-ul-Haq, Mahadev Desai, Narhari Parekh, and J.B. Kripalani; abolished Tinkathia via Champaran Agrarian Act (1918) with 25% refund."
+      ],
+      "quick_facts_hi": [
+        "राजकुमार शुक्ल के आग्रह पर 1917 में भारत में गांधीजी का प्रथम सत्याग्रह (प्रथम सविनय अवज्ञा)।",
+        "तिनकठिया प्रणाली (3/20 भाग पर नील की खेती) के विरुद्ध आंदोलन; चंपारण कृषि अधिनियम (1918) द्वारा समाप्त।"
+      ]
+    },
+    {
+      "slug": "kheda-satyagraha-1918",
+      "name": "Kheda (First Non-Cooperation, 1918)",
+      "name_hi": "खेड़ा सत्याग्रह (प्रथम असहयोग, 1918)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "modern_history",
+      "category": "modern_history",
+      "state_or_country": "Gujarat (Kheda)",
+      "era_or_period": "1918 CE (Gandhian Era)",
+      "lat": 22.7505,
+      "lng": 72.6853,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2011,
+        2018
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Kheda (1918)",
+        "short_label_hi": "खेड़ा (1918)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mahatma Gandhi, Sardar Vallabhbhai Patel, Indulal Yagnik",
+        "key_findings": [
+          "Gandhi’s FIRST Non-Cooperation movement (no-tax campaign after crop failure <25% yield)",
+          "Marked Sardar Vallabhbhai Patel’s entry into the Gandhian freedom struggle"
+        ],
+        "tooltip_hook": "1918 Gujarat peasant no-tax Satyagraha (\"First Non-Cooperation\") after famine crop failure; launchpad of Sardar Patel",
+        "tooltip_hook_hi": "1918 का किसान कर-बंदी सत्याग्रह (प्रथम असहयोग); यहीं से सरदार वल्लभभाई पटेल का राष्ट्रीय आंदोलन में प्रवेश"
+      },
+      "quick_facts": [
+        "Gandhi’s \"First Non-Cooperation\" in India (March 1918): Kheda peasants demanded land revenue remission under the Revenue Code after drought/plague reduced yields below 25% of normal.",
+        "Organized locally by Sardar Vallabhbhai Patel (who left his legal practice to join Gandhi), Indulal Yagnik, Narhari Parekh, and Mohanlal Pandya (\"Dungli Chor\").",
+        "Government issued secret instructions to collect revenue ONLY from those who could afford to pay — moral victory for Satyagraha."
+      ],
+      "quick_facts_hi": [
+        "1918 में अकाल के कारण फसल 25% से कम होने पर भू-राजस्व माफ़ी हेतु गांधीजी का \"प्रथम असहयोग\" आंदोलन।",
+        "सरदार वल्लभभाई पटेल व इंदुलाल याज्ञिक ने स्थानीय नेतृत्व किया।"
+      ]
+    },
+    {
+      "slug": "bardoli-satyagraha-1928",
+      "name": "Bardoli (Satyagraha of 1928)",
+      "name_hi": "बारडोली सत्याग्रह (1928)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "modern_history",
+      "category": "modern_history",
+      "state_or_country": "Gujarat (Surat)",
+      "era_or_period": "1928 CE (National Movement)",
+      "lat": 21.1255,
+      "lng": 73.1122,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Bardoli (1928)",
+        "short_label_hi": "बारडोली (1928)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Sardar Vallabhbhai Patel & Women of Bardoli",
+        "key_findings": [
+          "No-tax peasant movement against arbitrary 22%–30% land revenue hike",
+          "Women of Bardoli conferred the title \"Sardar\" on Vallabhbhai Patel",
+          "Maxwell–Broomfield Committee slashed hike down to 6.03%"
+        ],
+        "tooltip_hook": "1928 no-tax peasant triumph led by Vallabhbhai Patel — women of Bardoli gave him the title \"Sardar\"; hike cut to 6.03%",
+        "tooltip_hook_hi": "1928 में 22–30% लगान वृद्धि के विरुद्ध किसान आंदोलन — बारडोली की महिलाओं ने वल्लभभाई पटेल को \"सरदार\" उपाधि दी"
+      },
+      "quick_facts": [
+        "Model no-tax peasant Satyagraha (1928) in Surat district opposing the Bombay Presidency’s arbitrary 22%–30% land revenue increase.",
+        "Led brilliantly by Vallabhbhai Patel (assisted by K.M. Munshi, Mithuben Petit, Bhaktiba, Maniben Patel) — the women of Bardoli conferred upon him the title \"Sardar\".",
+        "Maxwell–Broomfield Inquiry Committee declared the hike unjustified and slashed it to just 6.03%."
+      ],
+      "quick_facts_hi": [
+        "बंबई प्रेसीडेंसी द्वारा 22–30% लगान वृद्धि के विरुद्ध 1928 का सफल किसान सत्याग्रह; महिलाओं ने पटेल को \"सरदार\" उपाधि दी।",
+        "मैक्सवेल–ब्रूमफील्ड समिति ने वृद्धि को घटाकर मात्र 6.03% कर दिया।"
+      ]
+    },
+    {
+      "slug": "dandi-salt-satyagraha-1930",
+      "name": "Dandi (Salt Satyagraha / Civil Disobedience, 1930)",
+      "name_hi": "दांडी (नमक सत्याग्रह / सविनय अवज्ञा, 1930)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "modern_history",
+      "category": "modern_history",
+      "state_or_country": "Gujarat (Navsari)",
+      "era_or_period": "1930 CE (Civil Disobedience Movement)",
+      "lat": 20.8886,
+      "lng": 72.8012,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2019
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Dandi (1930)",
+        "short_label_hi": "दांडी (1930)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Mahatma Gandhi & 78 Sabarmati Satyagrahis",
+        "key_findings": [
+          "12 March – 6 April 1930: 240-mile march from Sabarmati Ashram to Dandi coast",
+          "Breaking British Salt Law sparked nationwide Civil Disobedience (Vedaranyam, Dharasana, Peshawar)"
+        ],
+        "tooltip_hook": "6 April 1930: Culmination of Gandhi’s 240-mile Sabarmati-to-Dandi March breaking the British Salt Monopoly",
+        "tooltip_hook_hi": "6 अप्रैल 1930: साबरमती से 240 मील की ऐतिहासिक दांडी यात्रा का समापन और नमक कानून भंग कर सविनय अवज्ञा की शुरुआत"
+      },
+      "quick_facts": [
+        "Mahatma Gandhi marched 240 miles (385 km) in 24 days (12 March – 6 April 1930) from Sabarmati Ashram with 78 chosen followers to Navsari coast at Dandi.",
+        "Picking up natural salt on 6 April 1930 ignited the nationwide Civil Disobedience Movement (C. Rajagopalachari in Vedaranyam, K. Kelappan in Payyanur, Sarojini Naidu at Dharasana Salt Works).",
+        "National Salt Satyagraha Memorial stands at Dandi."
+      ],
+      "quick_facts_hi": [
+        "12 मार्च से 6 अप्रैल 1930 तक 78 अनुयायियों के साथ साबरमती से दांडी तक 240 मील की पदयात्रा।",
+        "6 अप्रैल 1930 को नमक कानून तोड़कर राष्ट्रव्यापी सविनय अवज्ञा आंदोलन का उद्घोष किया।"
+      ]
+    },
+    {
+      "slug": "chauri-chaura-incident-1922",
+      "name": "Chauri Chaura (1922)",
+      "name_hi": "चौरी-चौरा (1922)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "modern_history",
+      "category": "modern_history",
+      "state_or_country": "Uttar Pradesh (Gorakhpur)",
+      "era_or_period": "1922 CE (Non-Cooperation Movement)",
+      "lat": 26.6487,
+      "lng": 83.5919,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Chauri Chaura",
+        "short_label_hi": "चौरी-चौरा",
+        "label_tier": 2,
+        "dynasty_or_ruler": "Non-Cooperation Movement (Mahatma Gandhi)",
+        "key_findings": [
+          "4 February 1922: Protesters set fire to police station killing 22 policemen after police firing",
+          "Prompted Gandhi to abruptly suspend Non-Cooperation Movement via Bardoli Resolution (12 Feb 1922)"
+        ],
+        "tooltip_hook": "4 Feb 1922 (Gorakhpur): Violent police-station clash caused Gandhi to suspend the Non-Cooperation Movement (Bardoli Resolution)",
+        "tooltip_hook_hi": "4 फ़रवरी 1922 (गोरखपुर): हिंसक घटना के बाद गांधीजी ने बारडोली प्रस्ताव (12 फ़रवरी 1922) द्वारा असहयोग आंदोलन स्थगित किया"
+      },
+      "quick_facts": [
+        "On 4 February 1922 in Gorakhpur district (UP), non-cooperation volunteers protesting liquor/high prices clashed with police who opened fire; the enraged crowd torched the police station killing 22 policemen.",
+        "Horrified by the breach of Ahimsa, Gandhi persuaded the Congress Working Committee to pass the Bardoli Resolution (12 February 1922) suspending the Non-Cooperation Movement.",
+        "Triggered ideological split leading C.R. Das and Motilal Nehru to form the Swaraj Party (1923)."
+      ],
+      "quick_facts_hi": [
+        "4 फ़रवरी 1922 को गोरखपुर में पुलिस गोलीबारी के बाद भीड़ ने थाने में आग लगा दी जिसमें 22 पुलिसकर्मी मारे गए।",
+        "गांधीजी ने 12 फ़रवरी 1922 को बारडोली प्रस्ताव द्वारा असहयोग आंदोलन वापस ले लिया, जिससे स्वराज पार्टी (1923) का गठन हुआ।"
+      ]
+    },
+    {
+      "slug": "vaikom-satyagraha-1924",
+      "name": "Vaikom (Temple Entry Satyagraha, 1924–25)",
+      "name_hi": "वायकोम सत्याग्रह (मंदिर प्रवेश आंदोलन, 1924–25)",
+      "region": "india",
+      "subject_pillar": "history_culture",
+      "sub_category": "modern_history",
+      "category": "modern_history",
+      "state_or_country": "Kerala (Kottayam — Travancore)",
+      "era_or_period": "1924–25 CE (Social Reform & Anti-Untouchability)",
+      "lat": 9.7478,
+      "lng": 76.3955,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2024
+      ],
+      "metadata": {
+        "feature_type": "site",
+        "short_label": "Vaikom (1924)",
+        "short_label_hi": "वायकोम (1924)",
+        "label_tier": 2,
+        "dynasty_or_ruler": "T.K. Madhavan, K. Kelappan, K.P. Kesava Menon, Periyar & Sree Narayana Guru",
+        "key_findings": [
+          "1st organized anti-untouchability Satyagraha in India (30 March 1924 — Centenary in 2024–25!)",
+          "Demanded public road access around Vaikom Mahadeva Temple in Travancore",
+          "Paved the way for Travancore Temple Entry Proclamation (1936)"
+        ],
+        "tooltip_hook": "Centenary (1924–2024): India’s 1st organized anti-caste temple-road Satyagraha (T.K. Madhavan, K. Kelappan, Periyar & Gandhi)",
+        "tooltip_hook_hi": "शताब्दी वर्ष (1924–2024): अस्पृश्यता के विरुद्ध भारत का प्रथम संगठित सत्याग्रह (टी.के. माधवन, के. केलप्पन, पेरियार व गांधी)"
+      },
+      "quick_facts": [
+        "Centenary landmark (March 1924 – Nov 1925): First systematically organized Satyagraha in India against caste untouchability, demanding right of passage for depressed classes on roads around Vaikom Mahadeva Temple (Travancore).",
+        "Led by T.K. Madhavan, K.P. Kesava Menon, K. Kelappan (\"Kerala Gandhi\"), and E.V. Ramasamy \"Periyar\" (earned title \"Vaikom Veerar\"), inspired by Sree Narayana Guru and mediated by Mahatma Gandhi.",
+        "Laid the moral groundwork for the historic Travancore Temple Entry Proclamation of 1936."
+      ],
+      "quick_facts_hi": [
+        "शताब्दी स्मरण (1924–2024): त्रावणकोर के वायकोम महादेव मंदिर मार्ग पर दलितों के प्रवेश हेतु भारत का पहला संगठित अस्पृश्यता-विरोधी सत्याग्रह।",
+        "टी.के. माधवन, के.पी. केशव मेनन, के. केलप्पन व पेरियार (\"वायकोम वीरर\") ने नेतृत्व किया; 1936 की मंदिर प्रवेश उद्घोषणा की नींव रखी।"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "hist-pyq-2021-dholavira-water-harvesting",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2021,
+      "question_format": "mapping",
+      "topic": "Indus Valley Civilization",
+      "concept_cluster": "ivc_site_findings",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 74,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "dholavira-ivc-gujarat",
+        "kalibangan-ivc-rajasthan",
+        "rakhigarhi-ivc-haryana"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which one of the following ancient towns is well-known for its elaborate system of water harvesting and management by building a series of dams and channelizing water into connected reservoirs (UPSC CSE 2021)?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा प्राचीन नगर अपने उन्नत जल संचयन और प्रबंधन प्रणाली के लिए सुप्रसिद्ध है, जहाँ बाँधों की शृंखला का निर्माण किया गया था और संबद्ध जलाशयों में नहर के माध्यम से जल प्रवाहित किया जाता था (UPSC CSE 2021)?",
+      "statements": [],
+      "statements_hi": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Dholavira"
+        },
+        {
+          "key": "B",
+          "text": "Kalibangan"
+        },
+        {
+          "key": "C",
+          "text": "Rakhigarhi"
+        },
+        {
+          "key": "D",
+          "text": "Ropar"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "धोलावीरा"
+        },
+        {
+          "key": "B",
+          "text": "कालीबंगा"
+        },
+        {
+          "key": "C",
+          "text": "राखीगढ़ी"
+        },
+        {
+          "key": "D",
+          "text": "रोपड़"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "water harvesting",
+        "connected reservoirs"
+      ],
+      "trap_keywords_hi": [
+        "जल संचयन",
+        "संबद्ध जलाशयों"
+      ],
+      "explanation": "Dholavira (Khadir Bet, Rann of Kutch, Gujarat — UNESCO 2021) engineered a remarkable cascading system of rock-cut reservoirs and check dams across the seasonal Manhar and Mansar streams.",
+      "explanation_hi": "धोलावीरा (कच्छ का रण, गुजरात — यूनेस्को 2021) मानहर और मानसर धाराओं पर बाँधों व जुड़े जलाशयों की उन्नत प्रणाली के लिए विश्व प्रसिद्ध है।",
+      "step_by_step_logic": [
+        "Arid Kutch island → Dholavira’s signature water reservoirs → A."
+      ],
+      "step_by_step_logic_hi": [
+        "शुष्क कच्छ द्वीप पर उन्नत जल संचयन = धोलावीरा → A।"
+      ]
+    },
+    {
+      "slug": "hist-pyq-2019-sannati-kanaganahalli-ashoka-portrait",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2019,
+      "question_format": "mapping",
+      "topic": "Mauryan Art & Ashokan Sites",
+      "concept_cluster": "ashokan_edicts_sites",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 61,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "sannati-kanaganahalli-karnataka",
+        "sanchi-stupa-mp",
+        "amaravati-stupa-andhra"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "In which of the following relief sculpture inscriptions is \"Ranyo Ashoka\" (King Ashoka) mentioned along with the stone portrait of Ashoka (UPSC CSE 2019)?",
+      "question_text_hi": "निम्नलिखित में से किस उभारदार मूर्तिशिल्प (रिलीफ़ स्कल्पचर) शिलालेख में अशोक के प्रस्तर रूपचित्र के साथ \"राण्यो अशोक\" (राजा अशोक) उल्लिखित है (UPSC CSE 2019)?",
+      "statements": [],
+      "statements_hi": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kanganahalli (Sannati)"
+        },
+        {
+          "key": "B",
+          "text": "Sanchi"
+        },
+        {
+          "key": "C",
+          "text": "Shahbazgarhi"
+        },
+        {
+          "key": "D",
+          "text": "Sohgaura"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "कनगनहल्ली (सन्नति)"
+        },
+        {
+          "key": "B",
+          "text": "साँची"
+        },
+        {
+          "key": "C",
+          "text": "शाहबाज़गढ़ी"
+        },
+        {
+          "key": "D",
+          "text": "सोहगौरा"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Ranyo Ashoka",
+        "stone portrait"
+      ],
+      "trap_keywords_hi": [
+        "राण्यो अशोक",
+        "प्रस्तर रूपचित्र"
+      ],
+      "explanation": "Kanaganahalli (near Sannati on the Bhima River, Karnataka) preserved the ONLY surviving inscribed stone portrait of Emperor Ashoka with the Brahmi label \"Ranyo Asoka\".",
+      "explanation_hi": "कर्नाटक के कनगनहल्ली (सन्नति) से सम्राट अशोक की एकमात्र अभिलेखित पाषाण प्रतिमा (\"राण्यो अशोक\") प्राप्त हुई है।",
+      "step_by_step_logic": [
+        "Only inscribed portrait of Ashoka = Kanaganahalli / Sannati → A."
+      ],
+      "step_by_step_logic_hi": [
+        "अशोक की एकमात्र नामित प्रतिमा = कनगनहल्ली (सन्नति) → A।"
+      ]
+    },
+    {
+      "slug": "hist-pyq-2022-ashokan-rock-edicts-locations",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2022,
+      "question_format": "how_many_pairs",
+      "topic": "Ashokan Major Rock Edicts",
+      "concept_cluster": "ashokan_edicts_sites",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 54,
+      "signal_tags": [
+        "PYQ_DIRECT",
+        "HOW_MANY_PAIRS"
+      ],
+      "location_slugs": [
+        "dhauli-ashokan-edict-odisha",
+        "kalsi-ashokan-edict-uttarakhand",
+        "girnar-junagadh-rock-edict",
+        "maski-ashokan-edict-karnataka"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of Ashokan Rock Edict sites and their States (adapted from UPSC CSE 2022):",
+      "question_text_hi": "अशोक के प्रमुख शिलालेख स्थलों और उनके राज्यों के निम्नलिखित युग्मों पर विचार कीजिए (UPSC CSE 2022 आधारित):",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Dhauli — Odisha",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Kalsi — Uttarakhand",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Girnar — Gujarat",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Maski — Madhya Pradesh",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "धौली — ओडिशा",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "कालसी — उत्तराखंड",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "गिरनार — गुजरात",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "मास्की — मध्य प्रदेश",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Maski",
+        "Madhya Pradesh"
+      ],
+      "trap_keywords_hi": [
+        "मास्की",
+        "मध्य प्रदेश"
+      ],
+      "explanation": "Dhauli (Odisha), Kalsi (Uttarakhand), and Girnar (Gujarat) are correctly matched. Maski is in KARNATAKA (Raichur district) — Gujarra is the \"Ashoka\"-naming edict in Madhya Pradesh.",
+      "explanation_hi": "धौली (ओडिशा), कालसी (उत्तराखंड) और गिरनार (गुजरात) सही हैं; मास्की कर्नाटक के रायचूर में स्थित है (मध्य प्रदेश में गुजरा है)।",
+      "step_by_step_logic": [
+        "Maski = Karnataka (not MP) → Only three pairs (C)."
+      ],
+      "step_by_step_logic_hi": [
+        "मास्की कर्नाटक में है → केवल तीन युग्म (C)।"
+      ]
+    },
+    {
+      "slug": "hist-pyq-2023-korkai-puhar-muchiri-ports",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "mapping",
+      "topic": "Sangam Age Ancient Ports",
+      "concept_cluster": "ancient_indian_ports",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 66,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "korkai-ancient-port-pandya",
+        "puhar-kaveripattinam-chola",
+        "muziris-ancient-port-kerala"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "In the Sangam Age, Korkai, Poompuhar (Puhar), and Muchiri (Muziris) were famous as (UPSC CSE 2023):",
+      "question_text_hi": "संगम युग में कोरकई, पूम्पुहार (पुहार) और मुचिरी (मुज़िरिस) किस रूप में प्रसिद्ध थे (UPSC CSE 2023)?",
+      "statements": [],
+      "statements_hi": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Capital cities of Pallava, Chalukya and Rashtrakuta dynasties"
+        },
+        {
+          "key": "B",
+          "text": "Maritime ports of Pandya, Chola and Chera kingdoms respectively"
+        },
+        {
+          "key": "C",
+          "text": "Centres of iron and steel making"
+        },
+        {
+          "key": "D",
+          "text": "Shrines of Jain Tirthankaras"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "पल्लव, चालुक्य व राष्ट्रकूट राजधानियाँ"
+        },
+        {
+          "key": "B",
+          "text": "क्रमशः पांड्य, चोल व चेर राज्यों के समुद्री बंदरगाह"
+        },
+        {
+          "key": "C",
+          "text": "लौह व इस्पात निर्माण केंद्र"
+        },
+        {
+          "key": "D",
+          "text": "जैन तीर्थंकरों के तीर्थस्थल"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "Korkai",
+        "Poompuhar",
+        "Muchiri"
+      ],
+      "trap_keywords_hi": [
+        "कोरकई",
+        "पूम्पुहार",
+        "मुचिरी"
+      ],
+      "explanation": "Korkai (Pandyas — pearl port), Poompuhar/Kaveripattinam (Cholas — Kaveri mouth), and Muchiri/Muziris (Cheras — Malabar pepper port) were the three celebrated maritime ports of the Sangam Muvendar kingdoms.",
+      "explanation_hi": "कोरकई (पांड्य), पूम्पुहार (चोल) और मुचिरी/मुज़िरिस (चेर) संगमकालीन तीन महान राजवंशों के प्रमुख समुद्री बंदरगाह थे।",
+      "step_by_step_logic": [
+        "Korkai=Pandya, Puhar=Chola, Muziris=Chera → B."
+      ],
+      "step_by_step_logic_hi": [
+        "कोरकई (पांड्य), पुहार (चोल), मुचिरी (चेर) बंदरगाह → B।"
+      ]
+    },
+    {
+      "slug": "hist-pyq-2021-ajanta-waghora-sanchi-chambal-trap",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2021,
+      "question_format": "statement_assertion",
+      "topic": "Art, Architecture & Rivers",
+      "concept_cluster": "heritage_river_matching",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 49,
+      "signal_tags": [
+        "PYQ_DIRECT",
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "ajanta-caves-maharashtra",
+        "sanchi-stupa-mp",
+        "amaravati-stupa-andhra"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following statements are correct regarding Indian heritage monuments and their associated rivers (UPSC CSE 2021)?",
+      "question_text_hi": "भारतीय विरासत स्थलों और उनसे संबद्ध नदियों के संदर्भ में निम्नलिखित में से कौन-से कथन सही हैं (UPSC CSE 2021)?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Ajanta Caves lie in the gorge of Waghora river.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Sanchi Stupa lies in the gorge of Chambal river.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Amaravati Stupa lies in the gorge of Godavari river.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "अजंता की गुफाएँ वाघोरा नदी की घाटी में स्थित हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "साँची स्तूप चंबल नदी की घाटी में स्थित है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "अमरावती स्तूप गोदावरी नदी की घाटी में स्थित है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Chambal river",
+        "Godavari river"
+      ],
+      "trap_keywords_hi": [
+        "चंबल नदी",
+        "गोदावरी नदी"
+      ],
+      "explanation": "Only Statement 1 is correct: Ajanta Caves overlook the Waghora River gorge. Sanchi Stupa sits near the BETWA River (not Chambal), and Amaravati Stupa sits on the KRISHNA River (not Godavari).",
+      "explanation_hi": "केवल कथन 1 सही है: अजंता वाघोरा नदी की घाटी में है। साँची बेतवा नदी (चंबल नहीं) और अमरावती कृष्णा नदी (गोदावरी नहीं) के तट पर है।",
+      "step_by_step_logic": [
+        "Ajanta=Waghora ✓; Sanchi=Betwa ✗; Amaravati=Krishna ✗ → A."
+      ],
+      "step_by_step_logic_hi": [
+        "अजंता–वाघोरा सही; साँची–बेतवा; अमरावती–कृष्णा → A।"
+      ]
+    },
+    {
+      "slug": "hist-pyq-2023-dhanyakataka-mahasanghika-andhra",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "mapping",
+      "topic": "Buddhist Centres of Ancient India",
+      "concept_cluster": "buddhist_centres_india",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 58,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "amaravati-stupa-andhra",
+        "nagarjunakonda-andhra"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "In which one of the following regions was Dhanyakataka, which flourished as a prominent Buddhist centre under the Mahasanghikas, located (UPSC CSE 2023)?",
+      "question_text_hi": "धान्यकटक, जो महासांघिकों के अधीन एक प्रमुख बौद्ध केंद्र के रूप में समृद्ध हुआ, निम्नलिखित में से किस एक क्षेत्र में अवस्थित था (UPSC CSE 2023)?",
+      "statements": [],
+      "statements_hi": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Andhra"
+        },
+        {
+          "key": "B",
+          "text": "Gandhara"
+        },
+        {
+          "key": "C",
+          "text": "Kalinga"
+        },
+        {
+          "key": "D",
+          "text": "Magadha"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "आंध्र"
+        },
+        {
+          "key": "B",
+          "text": "गांधार"
+        },
+        {
+          "key": "C",
+          "text": "कलिंग"
+        },
+        {
+          "key": "D",
+          "text": "मगध"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Dhanyakataka",
+        "Mahasanghikas"
+      ],
+      "trap_keywords_hi": [
+        "धान्यकटक",
+        "महासांघिकों"
+      ],
+      "explanation": "Dhanyakataka (modern Amaravati / Dharanikota in Guntur, Andhra Pradesh) was a renowned Satavahana hub and Mahasanghika Buddhist centre on the Krishna River.",
+      "explanation_hi": "धान्यकटक (आधुनिक अमरावती, आंध्र प्रदेश) कृष्णा नदी तट पर महासांघिक बौद्ध संप्रदाय का प्रमुख केंद्र था।",
+      "step_by_step_logic": [
+        "Dhanyakataka = Amaravati = Andhra → A."
+      ],
+      "step_by_step_logic_hi": [
+        "धान्यकटक = अमरावती = आंध्र → A।"
+      ]
+    },
+    {
+      "slug": "hist-pyq-2013-barabar-caves-ajivikas",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2013,
+      "question_format": "statement_assertion",
+      "topic": "Mauryan Rock-Cut Architecture",
+      "concept_cluster": "rock_cut_caves_india",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 60,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "barabar-caves-bihar",
+        "ellora-caves-maharashtra"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "With reference to the history of Indian rock-cut architecture, consider the following statements (UPSC CSE 2013):",
+      "question_text_hi": "भारतीय शैलकृत वास्तुकला के इतिहास के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए (UPSC CSE 2013):",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Barabar rock-cut caves were originally made for Ajivikas by Emperor Chandragupta Maurya.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "At Ellora, caves were made for different faiths (Buddhist, Hindu, and Jain).",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The caves at Badami are the oldest surviving rock-cut caves in India.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बराबर शैलकृत गुफाएँ सम्राट चंद्रगुप्त मौर्य द्वारा मूलतः आजीवकों के लिए बनवाई गई थीं।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "एलोरा में गुफाएँ विभिन्न धर्मों (बौद्ध, हिंदू, जैन) के लिए बनाई गई थीं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बादामी की गुफाएँ भारत की प्राचीनतम अवशिष्ट शैलकृत गुफाएँ हैं।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "Chandragupta Maurya",
+        "Badami",
+        "oldest surviving"
+      ],
+      "trap_keywords_hi": [
+        "चंद्रगुप्त मौर्य",
+        "बादामी",
+        "प्राचीनतम"
+      ],
+      "explanation": "Barabar caves are the oldest surviving rock-cut caves in India (NOT Badami, which is 6th c. CE), and they were commissioned by Emperor ASHOKA (not Chandragupta Maurya) for the Ajivikas. Only Statement 2 (Ellora’s 34 tri-faith caves) is correct.",
+      "explanation_hi": "बराबर गुफाएँ भारत की प्राचीनतम शैलकृत गुफाएँ हैं (बादामी नहीं) और इन्हें अशोक ने आजीवकों के लिए बनवाया था (चंद्रगुप्त मौर्य ने नहीं)। अतः केवल कथन 2 सही है।",
+      "step_by_step_logic": [
+        "Barabar = Ashoka (not Chandragupta); Oldest = Barabar (not Badami); Ellora = 3 faiths ✓ → B."
+      ],
+      "step_by_step_logic_hi": [
+        "अशोक ने बराबर गुफाएँ बनवाईं; केवल एलोरा वाला कथन 2 सत्य → B।"
+      ]
+    },
+    {
+      "slug": "hist-ivc-site-finding-matching-pairs",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "how_many_pairs",
+      "topic": "Indus Valley Site–Finding Matching",
+      "concept_cluster": "ivc_site_findings",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 57,
+      "signal_tags": [
+        "HOW_MANY_PAIRS"
+      ],
+      "location_slugs": [
+        "lothal-ivc-gujarat",
+        "kalibangan-ivc-rajasthan",
+        "banawali-ivc-haryana",
+        "surkotada-ivc-gujarat"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of Indus Valley Civilization sites and their notable archaeological findings:",
+      "question_text_hi": "सिंधु घाटी सभ्यता के स्थलों और उनसे प्राप्त प्रमुख पुरातात्विक अवशेषों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Lothal — Tidal baked-brick dockyard",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Kalibangan — Ploughed agricultural field & fire altars",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Banawali — Terracotta model of a plough",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Surkotada — Bronze \"Dancing Girl\" sculpture",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "लोथल — ज्वारीय पक्की ईंटों का गोदीबाड़ा",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "कालीबंगा — जुता हुआ खेत व अग्निवेदियाँ",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बनावली — मिट्टी का हल मॉडल",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "सुरकोटदा — कांस्य \"नर्तकी\" मूर्ति",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Surkotada",
+        "Dancing Girl"
+      ],
+      "trap_keywords_hi": [
+        "सुरकोटदा",
+        "नर्तकी"
+      ],
+      "explanation": "Pairs 1, 2, and 3 are correct. The Bronze Dancing Girl came from MOHENJODARO (not Surkotada, which is famous for horse bone remains).",
+      "explanation_hi": "युग्म 1, 2 व 3 सही हैं; कांस्य नर्तकी मोहनजोदड़ो से मिली थी (सुरकोटदा घोड़े की अस्थियों हेतु प्रसिद्ध है)।",
+      "step_by_step_logic": [
+        "Dancing Girl = Mohenjodaro (not Surkotada) → Only three pairs (C)."
+      ],
+      "step_by_step_logic_hi": [
+        "कांस्य नर्तकी मोहनजोदड़ो से मिली → केवल तीन युग्म (C)।"
+      ]
+    },
+    {
+      "slug": "hist-temple-dynasty-architecture-matching",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "how_many_pairs",
+      "topic": "Indian Temple Architecture & Dynasties",
+      "concept_cluster": "indian_temple_dynasties",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 62,
+      "signal_tags": [
+        "HOW_MANY_PAIRS"
+      ],
+      "location_slugs": [
+        "khajuraho-temples-mp",
+        "konark-sun-temple-odisha",
+        "modhera-sun-temple-gujarat",
+        "belur-halebidu-hoysala-unesco"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of iconic Indian temple complexes and their patron dynasties:",
+      "question_text_hi": "भारत के प्रमुख मंदिर समूहों और उनके संरक्षक राजवंशों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Khajuraho Temples — Chandela Dynasty",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Konark Sun Temple — Eastern Ganga Dynasty",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Modhera Sun Temple — Solanki (Chaulukya) Dynasty",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Belur & Halebidu Temples — Hoysala Dynasty",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "खजुराहो मंदिर — चंदेल वंश",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "कोणार्क सूर्य मंदिर — पूर्वी गंग वंश",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "मोढेरा सूर्य मंदिर — सोलंकी (चालुक्य) वंश",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "बेलूर व हलेबिदु मंदिर — होयसल वंश",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "All four pairs"
+      ],
+      "trap_keywords_hi": [
+        "सभी चार युग्म"
+      ],
+      "explanation": "All four pairs are accurately matched: Khajuraho (Chandelas), Konark (Eastern Ganga Narasimhadeva I), Modhera (Solanki Bhima I), and Belur–Halebidu (Hoysalas — UNESCO 2023).",
+      "explanation_hi": "चारों मंदिर–राजवंश युग्म पूर्णतः सही सुमेलित हैं → विकल्प D।",
+      "step_by_step_logic": [
+        "All 4 canonical UPSC Art & Culture anchors are true → D."
+      ],
+      "step_by_step_logic_hi": [
+        "चारों युग्म सही हैं → D।"
+      ]
+    },
+    {
+      "slug": "hist-pyq-2021-burzahom-chandraketugarh-ganeshwar",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2021,
+      "question_format": "how_many_pairs",
+      "topic": "Prehistoric & Ancient Archaeological Sites",
+      "concept_cluster": "prehistoric_sites_india",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 48,
+      "signal_tags": [
+        "PYQ_DIRECT",
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "burzahom-neolithic-kashmir",
+        "bhimbetka-rock-shelters-mp",
+        "mehrgarh-neolithic-balochistan"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following pairs of prehistoric sites and their distinguishing traits are correctly matched?",
+      "question_text_hi": "प्रागैतिहासिक स्थलों और उनकी प्रमुख विशेषताओं के निम्नलिखित में से कौन-से युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Burzahom — Rock-cut Buddhist shrines",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Bhimbetka — Palaeolithic to Mesolithic painted rock shelters",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Mehrgarh — Earliest settled wheat & barley farming in South Asia",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बुर्ज़होम — शैलकृत बौद्ध विहार",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "भीमबेटका — पुरापाषाण से मध्यपाषाण चित्रित शैलाश्रय",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "मेहरगढ़ — दक्षिण एशिया में गेहूँ व जौ की प्राचीनतम स्थायी खेती",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "Burzahom",
+        "Rock-cut"
+      ],
+      "trap_keywords_hi": [
+        "बुर्ज़होम",
+        "शैलकृत"
+      ],
+      "explanation": "UPSC 2021 directly trapped students on Burzahom: it is a Kashmir Neolithic site known for earthen PIT-DWELLINGS and dog burials (NOT rock-cut shrines!). Bhimbetka and Mehrgarh are correctly matched.",
+      "explanation_hi": "बुर्ज़होम गर्तावास (pit-dwellings) व कुत्ते के शवाधान के लिए प्रसिद्ध है (शैलकृत विहार नहीं!)। भीमबेटका व मेहरगढ़ सही हैं → B।",
+      "step_by_step_logic": [
+        "Burzahom = pit dwellings (not rock-cut shrines) → 2 and 3 only (B)."
+      ],
+      "step_by_step_logic_hi": [
+        "बुर्ज़होम = गर्तावास (कथन 1 असत्य) → विकल्प B।"
+      ]
+    },
+    {
+      "slug": "hist-nalanda-vikramshila-patrons-comparison",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "statement_assertion",
+      "topic": "Ancient Indian Universities",
+      "concept_cluster": "buddhist_centres_india",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 63,
+      "signal_tags": [
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "nalanda-mahavihara-bihar",
+        "vikramshila-mahavihara-bihar"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following statements regarding ancient Mahaviharas of Bihar:",
+      "question_text_hi": "बिहार के प्राचीन महाविहारों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Nalanda Mahavihara was founded by Gupta Emperor Kumaragupta I in the 5th century CE.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Vikramshila Mahavihara was founded by Pala King Dharmapala and specialized in Vajrayana Buddhism.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Chinese pilgrim Xuanzang (Hiuen Tsang) studied at both Nalanda and Vikramshila.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "नालंदा महाविहार की स्थापना 5वीं सदी में गुप्त सम्राट कुमारगुप्त प्रथम ने की थी।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "विक्रमशिला की स्थापना पाल राजा धर्मपाल ने की थी और यह वज्रयान बौद्ध धर्म का प्रमुख केंद्र था।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "चीनी यात्री ह्वेनसांग ने नालंदा और विक्रमशिला दोनों में अध्ययन किया था।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Xuanzang",
+        "both Nalanda and Vikramshila"
+      ],
+      "trap_keywords_hi": [
+        "ह्वेनसांग",
+        "दोनों"
+      ],
+      "explanation": "Chronology trap! Xuanzang visited India during Harshavardhana’s reign (630–644 CE) — over 150 years BEFORE Pala King Dharmapala founded Vikramshila (~783–820 CE). He studied at Nalanda, NOT Vikramshila.",
+      "explanation_hi": "कालक्रम ट्रैप! ह्वेनसांग (630–644 ई.) हर्ष के काल में आया था — विक्रमशिला की स्थापना (~800 ई.) से 150 वर्ष पूर्व! अतः केवल 1 और 2 सही हैं।",
+      "step_by_step_logic": [
+        "Xuanzang = 7th c. CE; Vikramshila founded = late 8th/9th c. CE → Statement 3 impossible → A."
+      ],
+      "step_by_step_logic_hi": [
+        "ह्वेनसांग 7वीं सदी में आया और विक्रमशिला 8वीं–9वीं सदी में बना → कथन 3 असत्य → A।"
+      ]
+    },
+    {
+      "slug": "hist-ancient-ports-west-vs-east-coast",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "mapping",
+      "topic": "Ancient Maritime Ports of India",
+      "concept_cluster": "ancient_indian_ports",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 60,
+      "signal_tags": [
+        "SPATIAL_ORDER"
+      ],
+      "location_slugs": [
+        "bharuch-barygaza-ancient-port",
+        "sopara-surparaka-ancient-port",
+        "tamralipti-tamluk-ancient-port",
+        "arikamedu-indo-roman-port"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following ancient Indian ports were situated on the EASTERN coast (Bay of Bengal)?",
+      "question_text_hi": "निम्नलिखित में से कौन-से प्राचीन भारतीय बंदरगाह पूर्वी तट (बंगाल की खाड़ी) पर स्थित थे?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Tamralipti (Tamluk)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Arikamedu (Poduke)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Bharuch (Barygaza)",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Sopara (Surparaka)",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "ताम्रलिप्ति (तामलुक)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अरिकामेडु (पोडुके)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भरूच (बैरीगाज़ा)",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "सोपारा (शूर्पारक)",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "1, 2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "3 and 4 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 4 only"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1, 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 3 और 4"
+        },
+        {
+          "key": "D",
+          "text": "केवल 1, 2 और 4"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "EASTERN coast"
+      ],
+      "trap_keywords_hi": [
+        "पूर्वी तट"
+      ],
+      "explanation": "Tamralipti (West Bengal) and Arikamedu (Puducherry) were eastern coast Bay of Bengal ports. Bharuch (Gujarat) and Sopara (Maharashtra) were western coast Arabian Sea ports.",
+      "explanation_hi": "ताम्रलिप्ति (बंगाल) व अरिकामेडु (पुडुचेरी) पूर्वी तट पर थे, जबकि भरूच (गुजरात) व सोपारा (महाराष्ट्र) पश्चिमी तट (अरब सागर) पर।",
+      "step_by_step_logic": [
+        "East coast = Tamralipti + Arikamedu; West coast = Bharuch + Sopara → A."
+      ],
+      "step_by_step_logic_hi": [
+        "पूर्वी तट = ताम्रलिप्ति व अरिकामेडु → A।"
+      ]
+    },
+    {
+      "slug": "hist-gandhian-satyagrahas-chronology-order",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "chronology_order",
+      "topic": "Modern Indian Freedom Struggle Chronology",
+      "concept_cluster": "gandhian_movements_map",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 67,
+      "signal_tags": [
+        "CHRONOLOGY"
+      ],
+      "location_slugs": [
+        "champaran-satyagraha-1917",
+        "kheda-satyagraha-1918",
+        "chauri-chaura-incident-1922",
+        "vaikom-satyagraha-1924",
+        "bardoli-satyagraha-1928",
+        "dandi-salt-satyagraha-1930"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "Arrange the following Modern Indian landmark events in the correct chronological order (earliest to latest):",
+      "question_text_hi": "आधुनिक भारतीय इतिहास की निम्नलिखित ऐतिहासिक घटनाओं को सही कालानुक्रम में व्यवस्थित कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Vaikom Satyagraha"
+        },
+        {
+          "id": "2",
+          "text": "Champaran Satyagraha"
+        },
+        {
+          "id": "3",
+          "text": "Bardoli Satyagraha"
+        },
+        {
+          "id": "4",
+          "text": "Chauri Chaura Incident"
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "वायकोम सत्याग्रह"
+        },
+        {
+          "id": "2",
+          "text": "चंपारण सत्याग्रह"
+        },
+        {
+          "id": "3",
+          "text": "बारडोली सत्याग्रह"
+        },
+        {
+          "id": "4",
+          "text": "चौरी-चौरा घटना"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "2 – 4 – 1 – 3"
+        },
+        {
+          "key": "B",
+          "text": "2 – 1 – 4 – 3"
+        },
+        {
+          "key": "C",
+          "text": "4 – 2 – 1 – 3"
+        },
+        {
+          "key": "D",
+          "text": "2 – 4 – 3 – 1"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "2 – 4 – 1 – 3"
+        },
+        {
+          "key": "B",
+          "text": "2 – 1 – 4 – 3"
+        },
+        {
+          "key": "C",
+          "text": "4 – 2 – 1 – 3"
+        },
+        {
+          "key": "D",
+          "text": "2 – 4 – 3 – 1"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "chronological order",
+        "Vaikom"
+      ],
+      "trap_keywords_hi": [
+        "कालानुक्रम",
+        "वायकोम"
+      ],
+      "explanation": "Champaran Satyagraha (1917) → Chauri Chaura Incident (Feb 1922) → Vaikom Satyagraha (1924–25, Centenary 2024–25) → Bardoli Satyagraha (1928).",
+      "explanation_hi": "चंपारण (1917) → चौरी-चौरा (1922) → वायकोम सत्याग्रह (1924–25) → बारडोली सत्याग्रह (1928) → विकल्प A।",
+      "step_by_step_logic": [
+        "1917 → 1922 → 1924 → 1928 = 2 – 4 – 1 – 3 (A)."
+      ],
+      "step_by_step_logic_hi": [
+        "1917 → 1922 → 1924 → 1928 = 2 – 4 – 1 – 3 (A)।"
+      ]
+    },
+    {
+      "slug": "hist-vaikom-satyagraha-centenary-kerala",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "statement_assertion",
+      "topic": "Social Reform & Temple Entry Movements",
+      "concept_cluster": "gandhian_movements_map",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 59,
+      "signal_tags": [
+        "CURRENT_STATIC"
+      ],
+      "location_slugs": [
+        "vaikom-satyagraha-1924"
+      ],
+      "subject": "History",
+      "module_name": "Interactive Mapping",
+      "question_text": "With reference to the historic Vaikom Satyagraha (1924–25), consider the following statements:",
+      "question_text_hi": "ऐतिहासिक वायकोम सत्याग्रह (1924–25) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It was launched in the princely state of Travancore to secure right of passage on public roads around the Vaikom Mahadeva Temple.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "T.K. Madhavan, K. Kelappan, and E.V. Ramasamy \"Periyar\" played pivotal roles in the movement.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Mahatma Gandhi opposed the Vaikom Satyagraha as an interference in princely state politics.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह त्रावणकोर रियासत में वायकोम महादेव मंदिर के चारों ओर की सड़कों पर प्रवेश के अधिकार हेतु चलाया गया था।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "टी.के. माधवन, के. केलप्पन और ई.वी. रामास्वामी \"पेरियार\" ने इसमें प्रमुख भूमिका निभाई।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "महात्मा गांधी ने रियासत के मामलों में हस्तक्षेप मानकर वायकोम सत्याग्रह का विरोध किया था।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Mahatma Gandhi opposed"
+      ],
+      "trap_keywords_hi": [
+        "महात्मा गांधी ने विरोध किया"
+      ],
+      "explanation": "Statements 1 and 2 are accurate. Statement 3 is FALSE: Mahatma Gandhi actively supported the Vaikom Satyagraha, visited Vaikom in March 1925, met Sree Narayana Guru at Sivagiri, and helped negotiate the settlement with Travancore authorities.",
+      "explanation_hi": "कथन 1 व 2 सत्य हैं। कथन 3 असत्य है क्योंकि महात्मा गांधी ने वायकोम सत्याग्रह का सक्रिय समर्थन किया और मार्च 1925 में स्वयं वायकोम गए थे।",
+      "step_by_step_logic": [
+        "Gandhi visited Vaikom in 1925 and mediated settlement → Statement 3 false → A."
+      ],
+      "step_by_step_logic_hi": [
+        "गांधीजी ने समर्थन किया था → कथन 3 असत्य → विकल्प A।"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+'use client';
+
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Lightbulb,
+  Loader2,
+  Send,
+  Timer,
+  X,
+} from 'lucide-react';
+import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
+import { LanguageToggle } from '@/components/i18n/LanguageToggle';
+import ConfidenceSelector from '@/components/quiz/ConfidenceSelector';
+import OptionEliminator from '@/components/quiz/OptionEliminator';
+import PracticeRevealPanel from '@/components/quiz/PracticeRevealPanel';
+import StatementTracker from '@/components/quiz/StatementTracker';
+import TrapHighlighter from '@/components/quiz/TrapHighlighter';
+import { useTheme } from '@/components/theme/ThemeProvider';
+import { useQuestionTelemetry } from '@/hooks/useQuestionTelemetry';
+import { submitInlinePracticeAttempt } from '@/lib/attemptStore';
+import type { DiagnosticEngineOutput } from '@/lib/diagnosticEngine';
+import type { Question } from '@/types/diagnostic';
+import type { ExplorePracticeSessionSpec } from '@/types/explore';
+import InlineAuditReport from './InlineAuditReport';
+
+interface InlinePracticeRunnerProps {
+  session: ExplorePracticeSessionSpec;
+  onClose: () => void;
+  onSessionCompleted?: (result: {
+    diagnostic: DiagnosticEngineOutput;
+    savedTo: 'supabase+local' | 'local';
+  }) => void;
+  onNextMicroTheme?: () => void;
+  nextMicroThemeLabel?: string | null;
+  reportFooterSlot?: (diagnostic: DiagnosticEngineOutput) => React.ReactNode;
+}
+
+function formatSec(totalSec: number): string {
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+export default function InlinePracticeRunner({
+  session,
+  onClose,
+  onSessionCompleted,
+  onNextMicroTheme,
+  nextMicroThemeLabel,
+  reportFooterSlot,
+}: InlinePracticeRunnerProps) {
+  const [activeQuestions, setActiveQuestions] = useState<Question[]>(
+    session.questions
+  );
+  const [attemptKey, setAttemptKey] = useState<string>(session.id);
+
+  return (
+    <InlinePracticeRunnerCore
+      key={attemptKey}
+      session={{ ...session, id: attemptKey, questions: activeQuestions }}
+      onClose={onClose}
+      onSessionCompleted={onSessionCompleted}
+      onNextMicroTheme={onNextMicroTheme}
+      nextMicroThemeLabel={nextMicroThemeLabel}
+      reportFooterSlot={reportFooterSlot}
+      onRetryMistakes={(mistakeQs) => {
+        setActiveQuestions(mistakeQs);
+        setAttemptKey(`${session.id}-retry-${Date.now()}`);
+      }}
+    />
+  );
+}
+
+interface InlinePracticeRunnerCoreProps extends InlinePracticeRunnerProps {
+  onRetryMistakes: (mistakeQuestions: Question[]) => void;
+}
+
+function InlinePracticeRunnerCore({
+  session,
+  onClose,
+  onSessionCompleted,
+  onNextMicroTheme,
+  nextMicroThemeLabel,
+  reportFooterSlot,
+  onRetryMistakes,
+}: InlinePracticeRunnerCoreProps) {
+  const { lang } = useLanguage();
+  const { theme } = useTheme();
+  const isHi = lang === 'hi';
+  const isPaper = theme === 'light';
+  const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [reportState, setReportState] = useState<{
+    diagnostic: DiagnosticEngineOutput;
+    submittedAt: string;
+    savedTo: 'supabase+local' | 'local';
+  } | null>(null);
+  const submitLockRef = useRef(false);
+
+  const telemetry = useQuestionTelemetry({
+    quizId: session.id,
+    questions: session.questions,
+    durationSeconds: Math.max(300, session.questions.length * 75),
+    mode: 'practice',
+    isSubmitted: Boolean(reportState),
+  });
+
+  const handleFinishSession = useCallback(async () => {
+    if (submitLockRef.current) return;
+    submitLockRef.current = true;
+    setIsSubmitting(true);
+
+    try {
+      const snapshot = telemetry.finalizeSnapshot();
+      const res = await submitInlinePracticeAttempt({
+        sessionTitle: session.title,
+        sessionSource: session.source,
+        microThemeId: session.microThemeId ?? null,
+        questions: session.questions,
+        liveTelemetryList: snapshot.telemetryList,
+        startedAt: snapshot.startedAt,
+      });
+      telemetry.clearSession();
+      setReportState({
+        diagnostic: res.diagnostic,
+        submittedAt: res.attempt.submitted_at ?? new Date().toISOString(),
+        savedTo: res.savedTo,
+      });
+      onSessionCompleted?.({
+        diagnostic: res.diagnostic,
+        savedTo: res.savedTo,
+      });
+    } finally {
+      setIsSubmitting(false);
+      submitLockRef.current = false;
+    }
+  }, [telemetry, session, onSessionCompleted]);
+
+  const currentQuestion = telemetry.currentQuestion;
+  const currentTelemetry = telemetry.currentTelemetry;
+
+  const activeTrapKeywords = useMemo(() => {
+    if (!currentQuestion) return [];
+    return isHi &&
+      currentQuestion.trap_keywords_hi &&
+      currentQuestion.trap_keywords_hi.length > 0
+      ? currentQuestion.trap_keywords_hi
+      : currentQuestion.trap_keywords;
+  }, [currentQuestion, isHi]);
+
+  const activeLogicSteps = useMemo(() => {
+    if (!currentQuestion) return [];
+    return isHi &&
+      currentQuestion.step_by_step_logic_hi &&
+      currentQuestion.step_by_step_logic_hi.length > 0
+      ? currentQuestion.step_by_step_logic_hi
+      : currentQuestion.step_by_step_logic ?? [];
+  }, [currentQuestion, isHi]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex flex-col bg-[#F6F1E7] text-[#1A1815] dark:bg-[#141311] dark:text-[#F3EFE6]"
+      role="dialog"
+      aria-modal="true"
+      aria-label={session.title}
+    >
+      {/* Top Sticky Compact Runner Bar */}
+      <header className="sticky top-0 z-20 border-b border-[#DED5C3] bg-[#FBF8F1]/95 px-3 py-2.5 backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/95 sm:px-6">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="rounded bg-[#14532D]/12 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#14532D] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                {session.source === 'MAPPING'
+                  ? isHi
+                    ? 'मैप ड्रिल'
+                    : 'MAP DRILL'
+                  : isHi
+                    ? 'माइक्रो-थीम ड्रिल'
+                    : 'MICRO-THEME'}
+              </span>
+              {!reportState && (
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                  <Timer className="h-3 w-3" />
+                  {formatSec(
+                    Math.floor(telemetry.activeQuestionElapsedMs / 1000)
+                  )}
+                </span>
+              )}
+            </div>
+            <h2
+              className={`mt-0.5 truncate text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+            >
+              {pickLang(lang, session.title, session.title_hi)}
+            </h2>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <LanguageToggle compact />
+            {!reportState && (
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => void handleFinishSession()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#114526] disabled:opacity-50 dark:bg-[#34A876] dark:text-[#141311] dark:hover:bg-[#2E996B]"
+              >
+                {isSubmitting ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Send className="h-3.5 w-3.5" />
+                )}
+                <span>{isHi ? 'रिपोर्ट देखें' : 'Submit & Audit'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close practice runner"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Scrollable Area */}
+      <div className="flex-1 overflow-y-auto px-3 py-4 pb-28 sm:px-6 sm:py-6 sm:pb-12">
+        <div className="mx-auto max-w-4xl">
+          {reportState ? (
+            <InlineAuditReport
+              sessionTitle={pickLang(lang, session.title, session.title_hi)}
+              subjectName={session.subjectName}
+              themeName={session.themeName}
+              microThemeName={session.microThemeName}
+              diagnostic={reportState.diagnostic}
+              submittedAt={reportState.submittedAt}
+              savedTo={reportState.savedTo}
+              onRetryMistakes={onRetryMistakes}
+              onNextMicroTheme={onNextMicroTheme}
+              nextMicroThemeLabel={nextMicroThemeLabel}
+              onClose={onClose}
+              footerSlot={reportFooterSlot?.(reportState.diagnostic)}
+            />
+          ) : !currentQuestion || !currentTelemetry ? (
+            <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-8 text-center text-sm text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]">
+              {isHi
+                ? 'इस फ़िल्टर के लिए अभी कोई प्रश्न उपलब्ध नहीं है।'
+                : 'No questions available for this filter yet.'}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {/* Compact Question Stepper Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                {session.questions.map((q, idx) => {
+                  const t = telemetry.telemetryByQuestionId[q.id];
+                  const isCurrent = idx === telemetry.currentIndex;
+                  const isAnswered = Boolean(t?.selected_option);
+                  const isChecked = Boolean(t?.practice_checked);
+                  const isRight =
+                    isChecked && t?.selected_option === q.correct_option;
+                  const isWrong =
+                    isChecked &&
+                    t?.selected_option !== null &&
+                    t?.selected_option !== q.correct_option;
+
+                  let pillClass =
+                    'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]';
+                  if (isRight) {
+                    pillClass =
+                      'border-[#14532D] bg-[#14532D]/15 text-[#14532D] dark:border-[#34A876] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]';
+                  } else if (isWrong) {
+                    pillClass =
+                      'border-[#B91C1C] bg-[#B91C1C]/15 text-[#B91C1C] dark:border-[#E06C65] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]';
+                  } else if (isAnswered) {
+                    pillClass =
+                      'border-[#B45309]/45 bg-[#B45309]/12 text-[#B45309] dark:border-[#D99B43]/50 dark:bg-[#D99B43]/15 dark:text-[#D99B43]';
+                  }
+
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => telemetry.goToQuestion(idx)}
+                      className={`inline-flex h-8 min-w-[34px] shrink-0 items-center justify-center rounded-lg border px-2 font-mono text-xs font-semibold tabular-nums transition ${pillClass} ${
+                        isCurrent
+                          ? 'ring-2 ring-[#14532D] ring-offset-1 ring-offset-[#F6F1E7] dark:ring-[#34A876] dark:ring-offset-[#141311]'
+                          : ''
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Question Card */}
+              <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 shadow-sm dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-6">
+                {/* Metadata Strip */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C3] pb-3 dark:border-[#2E2A24]">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-md border border-[#14532D]/30 bg-[#14532D]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#14532D] tabular-nums dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                      Q {telemetry.currentIndex + 1} / {session.questions.length}
+                    </span>
+                    {currentQuestion.source_type === 'PYQ_15YR' ? (
+                      <span className="rounded-md border border-[#B45309]/40 bg-[#B45309]/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[#B45309] dark:border-[#D99B43]/45 dark:bg-[#D99B43]/18 dark:text-[#D99B43]">
+                        UPSC {currentQuestion.exam_year ?? currentQuestion.year ?? 'PYQ'}
+                      </span>
+                    ) : (
+                      <span className="rounded-md border border-[#14532D]/30 bg-[#EDE6D6] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[#1A1815] dark:border-[#34A876]/35 dark:bg-[#26231E] dark:text-[#E5DFD3]">
+                        SAHITICK MOCK
+                      </span>
+                    )}
+                    <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
+                      {currentQuestion.topic}
+                    </span>
+                  </div>
+
+                  <span className="font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                    {telemetry.summaryCounts.answered}/{session.questions.length}{' '}
+                    {isHi ? 'उत्तरित' : 'answered'}
+                  </span>
+                </div>
+
+                {/* Question Stem with Trap Highlighting on Reveal */}
+                <div
+                  className={`mt-4 whitespace-pre-line text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${langFont}`}
+                >
+                  <TrapHighlighter
+                    text={pickLang(
+                      lang,
+                      currentQuestion.question_text,
+                      currentQuestion.question_text_hi
+                    )}
+                    trapKeywords={activeTrapKeywords}
+                    active={currentTelemetry.practice_checked}
+                    lightSurface={isPaper}
+                  />
+                </div>
+
+                {/* Statement Tracker */}
+                <StatementTracker
+                  statements={currentQuestion.statements}
+                  statementsHi={currentQuestion.statements_hi}
+                  statementMarks={currentTelemetry.statement_marks}
+                  trapKeywords={activeTrapKeywords}
+                  isRevealed={currentTelemetry.practice_checked}
+                  isPaper={isPaper}
+                  onToggleMark={(stmtNum, mark) =>
+                    telemetry.toggleStatementMark(
+                      currentQuestion.id,
+                      stmtNum,
+                      mark
+                    )
+                  }
+                />
+
+                {/* 50-50 Option Eliminator */}
+                <OptionEliminator
+                  options={currentQuestion.options}
+                  optionsHi={currentQuestion.options_hi}
+                  paperType={currentQuestion.paper_type}
+                  selectedOption={currentTelemetry.selected_option}
+                  eliminatedOptions={currentTelemetry.eliminated_options}
+                  correctOption={currentQuestion.correct_option}
+                  isRevealed={currentTelemetry.practice_checked}
+                  isPaper={isPaper}
+                  onSelectOption={(opt) =>
+                    telemetry.selectOption(currentQuestion.id, opt)
+                  }
+                  onToggleEliminate={(opt) =>
+                    telemetry.toggleEliminateOption(currentQuestion.id, opt)
+                  }
+                  onClearSelection={() =>
+                    telemetry.clearSelectedOption(currentQuestion.id)
+                  }
+                />
+
+                {/* Confidence Calibration */}
+                <ConfidenceSelector
+                  confidenceTag={currentTelemetry.confidence_tag}
+                  isFiftyFiftyAutoActive={
+                    currentTelemetry.eliminated_options.length === 2
+                  }
+                  disabled={currentTelemetry.practice_checked}
+                  onSelect={(tag) =>
+                    telemetry.setConfidenceTag(currentQuestion.id, tag)
+                  }
+                />
+
+                {/* Instant Check / Reveal CTA */}
+                {!currentTelemetry.practice_checked && (
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#DED5C3] pt-4 dark:border-[#2E2A24]">
+                    <p className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
+                      {isHi
+                        ? 'ट्रैप शब्द और स्टेप-बाय-स्टेप लॉजिक देखने के लिए उत्तर जाँचें।'
+                        : 'Reveal yellow/red trap keywords and step-by-step elimination logic.'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        telemetry.markPracticeChecked(currentQuestion.id)
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#14532D] bg-[#14532D]/10 px-4 py-2 text-xs font-semibold text-[#14532D] transition hover:bg-[#14532D] hover:text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876] dark:hover:text-[#141311]"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      {isHi ? 'उत्तर व लॉजिक देखें' : 'Check Answer & Logic'}
+                    </button>
+                  </div>
+                )}
+
+                {/* Revealed Diagnostic Panel + Step-by-Step Logic */}
+                {currentTelemetry.practice_checked && (
+                  <>
+                    {activeLogicSteps.length > 0 && (
+                      <div className="mt-5 rounded-xl border border-amber-500/35 bg-amber-500/[0.08] p-3.5 dark:border-amber-400/35 dark:bg-amber-400/10">
+                        <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                          <Lightbulb className="h-3.5 w-3.5" />
+                          {isHi
+                            ? 'स्टेप-बाय-स्टेप एलिमिनेशन लॉजिक'
+                            : 'Step-by-Step Elimination Logic'}
+                        </div>
+                        <ol
+                          className={`mt-2 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                        >
+                          {activeLogicSteps.map((step, idx) => (
+                            <li key={idx}>{step}</li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+
+                    <PracticeRevealPanel
+                      question={currentQuestion}
+                      paperType={currentQuestion.paper_type}
+                      selectedOption={currentTelemetry.selected_option}
+                      parentPyq={null}
+                      timeSpentMs={currentTelemetry.time_spent_ms}
+                      isPaper={isPaper}
+                    />
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom Sticky Mobile-First Navigation Bar (while solving) */}
+      {!reportState && currentQuestion && (
+        <footer className="sticky bottom-0 z-20 border-t border-[#DED5C3] bg-[#FBF8F1]/95 px-3 py-3 backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/95 sm:px-6">
+          <div className="mx-auto flex max-w-4xl items-center justify-between gap-2">
+            <button
+              type="button"
+              disabled={telemetry.currentIndex === 0}
+              onClick={() =>
+                telemetry.goToQuestion(telemetry.currentIndex - 1)
+              }
+              className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3.5 py-2.5 text-xs font-semibold text-[#1A1815] transition hover:bg-[#EDE6D6] disabled:opacity-40 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              {isHi ? 'पिछला' : 'Prev'}
+            </button>
+
+            <div className="flex items-center gap-2">
+              {telemetry.currentIndex < session.questions.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    telemetry.goToQuestion(telemetry.currentIndex + 1)
+                  }
+                  className="inline-flex items-center gap-1 rounded-xl bg-[#1A1815] px-5 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311]"
+                >
+                  {isHi ? 'अगला प्रश्न' : 'Next'}
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => void handleFinishSession()}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#14532D] px-5 py-2.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#114526] disabled:opacity-50 dark:bg-[#34A876] dark:text-[#141311]"
+                >
+                  {isSubmitting ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  )}
+                  {isHi ? 'सबमिट करें व ऑडिट देखें' : 'Finish & View Audit'}
+                </button>
+              )}
+            </div>
+          </div>
+        </footer>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,3491 @@
+{
+  "version": 3,
+  "region": "mixed",
+  "pillar": "mixed",
+  "locations": [
+    {
+      "slug": "red-sea-suez-corridor",
+      "name": "Red Sea",
+      "name_hi": "लाल सागर",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Africa / Arabian Peninsula (DESSEY)",
+      "era_or_period": null,
+      "lat": 20.5,
+      "lng": 38.5,
+      "zoom_level": 5,
+      "is_free_sample": true,
+      "pyq_years": [
+        2019,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "sea",
+        "short_label": "Red Sea",
+        "short_label_hi": "लाल सागर",
+        "label_tier": 1,
+        "bordering": [
+          "Djibouti",
+          "Eritrea",
+          "Saudi Arabia",
+          "Sudan",
+          "Egypt",
+          "Yemen"
+        ],
+        "tooltip_hook": "DESSEY littoral states (Ethiopia & Jordan do NOT border Red Sea proper!); zero perennial rivers, divergent rift",
+        "tooltip_hook_hi": "DESSEY तटीय देश (इथियोपिया स्थलबद्ध है!); कोई बारहमासी नदी नहीं, अपसारी भ्रंश घाटी"
+      },
+      "quick_facts": [
+        "UPSC 2024 Direct PYQ: Receives virtually ZERO perennial river inflow and low precipitation — making it one of the world’s saltiest open seas.",
+        "Memory code DESSEY for the 6 bordering states: Djibouti, Eritrea, Saudi Arabia, Sudan, Egypt, Yemen (Jordan & Israel touch only Gulf of Aqaba; Ethiopia is landlocked!).",
+        "Divergent plate boundary (African–Arabian rift); links Suez Canal (north) to Bab-el-Mandeb (south)."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2024 सीधा PYQ: किसी भी बारहमासी नदी से जल प्राप्त नहीं करता — अत्यधिक लवणता वाला अपसारी भ्रंश सागर।",
+        "6 तटीय देश (DESSEY): जिबूती, इरिट्रिया, सऊदी अरब, सूडान, मिस्र, यमन।"
+      ]
+    },
+    {
+      "slug": "bab-el-mandeb-strait",
+      "name": "Bab-el-Mandeb Strait",
+      "name_hi": "बाब-अल-मंदेब जलडमरूमध्य",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Yemen / Djibouti / Eritrea",
+      "era_or_period": null,
+      "lat": 12.58,
+      "lng": 43.33,
+      "zoom_level": 6,
+      "is_free_sample": true,
+      "pyq_years": [
+        2019,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Bab-el-Mandeb",
+        "short_label_hi": "बाब-अल-मंदेब",
+        "label_tier": 1,
+        "bordering": [
+          "Yemen (Arabian Peninsula)",
+          "Djibouti & Eritrea (Horn of Africa)",
+          "Connects Red Sea ↔ Gulf of Aden"
+        ],
+        "tooltip_hook": "\"Gate of Grief\" linking Red Sea to Gulf of Aden (~30 km wide, Perim Island); Houthi shipping crisis chokepoint",
+        "tooltip_hook_hi": "लाल सागर को अदन की खाड़ी से जोड़ने वाला सामरिक जलडमरूमध्य (यमन–जिबूती); वैश्विक शिपिंग चोकपॉइंट"
+      },
+      "quick_facts": [
+        "Strategic maritime chokepoint (\"Gate of Tears\") connecting the Red Sea to the Gulf of Aden and Indian Ocean.",
+        "Separates Yemen (Asia) from Djibouti & Eritrea (Africa); divided by Yemen’s Perim (Mayyun) Island.",
+        "In global news (2023–26) due to Houthi drone/missile attacks forcing ships to reroute around Cape of Good Hope."
+      ],
+      "quick_facts_hi": [
+        "लाल सागर को अदन की खाड़ी (हिंद महासागर) से जोड़ता है; यमन (एशिया) को जिबूती–इरिट्रिया (अफ्रीका) से अलग करता है।",
+        "हूती हमलों के कारण वैश्विक समुद्री व्यापार का संवेदनशील चोकपॉइंट।"
+      ]
+    },
+    {
+      "slug": "strait-of-hormuz",
+      "name": "Strait of Hormuz",
+      "name_hi": "होर्मुज़ जलडमरूमध्य",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Iran / Oman (Musandam) / UAE",
+      "era_or_period": null,
+      "lat": 26.56,
+      "lng": 56.25,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Strait of Hormuz",
+        "short_label_hi": "होर्मुज़ जलडमरूमध्य",
+        "label_tier": 1,
+        "bordering": [
+          "Iran (North)",
+          "Oman Musandam Exclave & UAE (South)",
+          "Connects Persian Gulf ↔ Gulf of Oman"
+        ],
+        "tooltip_hook": "World’s #1 oil & LNG chokepoint (~20% global petroleum) linking Persian Gulf to Gulf of Oman (Iran vs Oman/UAE)",
+        "tooltip_hook_hi": "फारस की खाड़ी को ओमान की खाड़ी से जोड़ता है (ईरान बनाम ओमान/UAE); विश्व का ~20% तेल व्यापार यहीं से"
+      },
+      "quick_facts": [
+        "World’s most vital energy chokepoint (~20% of global seaborne petroleum & Qatari LNG) linking the Persian Gulf to the Gulf of Oman.",
+        "North shore: Iran (Qeshm, Hormuz & Abu Musa islands); South shore: Oman’s Musandam exclave and UAE.",
+        "Crucial for India’s energy security (>60% of India’s crude & LNG imports from Iraq, Saudi, UAE & Qatar transit here)."
+      ],
+      "quick_facts_hi": [
+        "फारस की खाड़ी को ओमान की खाड़ी से जोड़ता है; विश्व के ~20% पेट्रोलियम और कतर LNG का पारगमन मार्ग।",
+        "उत्तर में ईरान तथा दक्षिण में ओमान (मुसंदम) व UAE स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "strait-of-malacca",
+      "name": "Strait of Malacca",
+      "name_hi": "मलक्का जलडमरूमध्य",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Malaysia / Indonesia (Sumatra) / Singapore",
+      "era_or_period": null,
+      "lat": 2.5,
+      "lng": 101.2,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Malacca Strait",
+        "short_label_hi": "मलक्का जलडमरूमध्य",
+        "label_tier": 1,
+        "bordering": [
+          "Malay Peninsula (Malaysia/Singapore)",
+          "Sumatra Island (Indonesia)",
+          "Connects Andaman Sea ↔ South China Sea"
+        ],
+        "tooltip_hook": "Busiest Indo-Pacific SLOC between Malay Peninsula & Sumatra; India’s Andaman & Nicobar Command sits at its western mouth",
+        "tooltip_hook_hi": "अंडमान सागर को दक्षिण चीन सागर से जोड़ता है (मलय प्रायद्वीप व सुमात्रा के बीच); भारत का ग्रेट निकोबार इसके पश्चिमी मुहाने पर"
+      },
+      "quick_facts": [
+        "Longest strait in global shipping (~900 km) connecting the Andaman Sea (Indian Ocean) with the South China Sea (Pacific Ocean) between Malaysia/Singapore and Sumatra (Indonesia).",
+        "Carries ~25% of global traded goods and >75% of China’s oil imports (\"Malacca Dilemma\").",
+        "India’s Great Nicobar Island & Tri-Service Andaman–Nicobar Command lie right beside its western approach (Six Degree / Great Channel)."
+      ],
+      "quick_facts_hi": [
+        "मलय प्रायद्वीप और सुमात्रा (इंडोनेशिया) के बीच अंडमान सागर को दक्षिण चीन सागर से जोड़ता है।",
+        "भारत का ग्रेट निकोबार द्वीप इसके पश्चिमी मुहाने पर रणनीतिक स्थिति रखता है।"
+      ]
+    },
+    {
+      "slug": "suez-canal-egypt",
+      "name": "Suez Canal",
+      "name_hi": "स्वेज़ नहर",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Egypt (Sinai / Isthmus of Suez)",
+      "era_or_period": null,
+      "lat": 30.58,
+      "lng": 32.35,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2021
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Suez Canal",
+        "short_label_hi": "स्वेज़ नहर",
+        "label_tier": 2,
+        "bordering": [
+          "Egypt (Port Said N → Port Tewfik/Suez S)",
+          "Connects Mediterranean Sea ↔ Red Sea (Gulf of Suez)"
+        ],
+        "tooltip_hook": "193 km sea-level lock-free canal (1869) separating Africa & Asia (Sinai); passes Great Bitter Lake & Lake Timsah",
+        "tooltip_hook_hi": "भूमध्य सागर को लाल सागर से जोड़ने वाली 193 किमी लॉक-मुक्त नहर (1869); पोर्ट सईद (उ.) से स्वेज़ (द.)"
+      },
+      "quick_facts": [
+        "Opened in 1869 (~193 km long, sea-level canal with ZERO locks — unlike Panama Canal!) connecting Port Said (Mediterranean) to Port Suez (Red Sea).",
+        "N→S lakes along canal: Lake Manzala → Lake Timsah → Great Bitter Lake → Little Bitter Lake.",
+        "Cuts Europe–India maritime distance by ~7,000 km (~12% of world trade); separates mainland Africa from Egypt’s Asian Sinai Peninsula."
+      ],
+      "quick_facts_hi": [
+        "1869 में खुली 193 किमी लंबी लॉक-मुक्त नहर जो पोर्ट सईद (भूमध्य सागर) को स्वेज़ (लाल सागर) से जोड़ती है।",
+        "उत्तर→दक्षिण झीलें: मंज़ाला → तिम्सा → ग्रेट बिटर लेक → लिटिल बिटर लेक।"
+      ]
+    },
+    {
+      "slug": "bosporus-dardanelles-straits",
+      "name": "Bosphorus & Dardanelles (Turkish Straits)",
+      "name_hi": "बोस्पोरस एवं डार्डानेल्स (तुर्की जलडमरूमध्य)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Türkiye",
+      "era_or_period": null,
+      "lat": 41.12,
+      "lng": 29.07,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Turkish Straits",
+        "short_label_hi": "बोस्पोरस–डार्डानेल्स",
+        "label_tier": 2,
+        "bordering": [
+          "Türkiye (Europe–Asia divide)",
+          "Black Sea ↔ Bosphorus ↔ Sea of Marmara ↔ Dardanelles ↔ Aegean/Mediterranean"
+        ],
+        "tooltip_hook": "Governed by 1936 Montreux Convention; Black Sea → Bosphorus (Istanbul) → Sea of Marmara → Dardanelles → Aegean Sea",
+        "tooltip_hook_hi": "1936 मॉन्ट्रेक्स कन्वेंशन द्वारा शासित; काला सागर → बोस्पोरस → मरमरा सागर → डार्डानेल्स → एजियन सागर"
+      },
+      "quick_facts": [
+        "Exact N→S water chain: Black Sea → Bosphorus Strait (bisecting Istanbul) → Sea of Marmara → Dardanelles Strait → Aegean / Mediterranean Sea.",
+        "Governed by the 1936 Montreux Convention empowering Türkiye to restrict warship transit during wartime (invoked during Russia–Ukraine war).",
+        "Separates European Thrace from Asian Anatolia."
+      ],
+      "quick_facts_hi": [
+        "काला सागर → बोस्पोरस (इस्तांबुल) → मरमरा सागर → डार्डानेल्स → एजियन/भूमध्य सागर को जोड़ता है।",
+        "1936 के मॉन्ट्रेक्स कन्वेंशन के तहत तुर्किये युद्धकाल में युद्धपोतों का मार्ग नियंत्रित करता है।"
+      ]
+    },
+    {
+      "slug": "kerch-strait-crimea",
+      "name": "Kerch Strait",
+      "name_hi": "केर्च जलडमरूमध्य",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Crimea / Russia–Ukraine",
+      "era_or_period": null,
+      "lat": 45.3,
+      "lng": 36.55,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Kerch Strait",
+        "short_label_hi": "केर्च जलडमरूमध्य",
+        "label_tier": 2,
+        "bordering": [
+          "Kerch Peninsula (Crimea)",
+          "Taman Peninsula (Russia)",
+          "Connects Sea of Azov ↔ Black Sea"
+        ],
+        "tooltip_hook": "Connects shallow Sea of Azov to Black Sea between Crimea & Taman Peninsula; site of strategic Crimean Bridge",
+        "tooltip_hook_hi": "अज़ोव सागर को काला सागर से जोड़ता है (क्रीमिया व तमन प्रायद्वीप के बीच); सामरिक क्रीमिया ब्रिज यहीं स्थित"
+      },
+      "quick_facts": [
+        "Narrow strait (~3–15 km wide) connecting the shallow Sea of Azov (north) to the Black Sea (south).",
+        "Separates the Kerch Peninsula of Crimea (west) from Russia’s Taman Peninsula (east).",
+        "Spanned by the strategic Crimean (Kerch) Bridge — frequent flashpoint in the Russia–Ukraine conflict."
+      ],
+      "quick_facts_hi": [
+        "अज़ोव सागर (उत्तर) को काला सागर (दक्षिण) से जोड़ता है तथा क्रीमिया को रूस के तमन प्रायद्वीप से अलग करता है।"
+      ]
+    },
+    {
+      "slug": "strait-of-gibraltar",
+      "name": "Strait of Gibraltar",
+      "name_hi": "जिब्राल्टर जलडमरूमध्य",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Spain / Gibraltar (UK) / Morocco",
+      "era_or_period": null,
+      "lat": 35.97,
+      "lng": -5.5,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Gibraltar Strait",
+        "short_label_hi": "जिब्राल्टर",
+        "label_tier": 1,
+        "bordering": [
+          "Spain & Gibraltar (Europe, North)",
+          "Morocco & Ceuta (Africa, South)",
+          "Connects Atlantic Ocean ↔ Mediterranean Sea"
+        ],
+        "tooltip_hook": "\"Key to the Mediterranean\" (~14 km wide) separating Spain (Europe) from Morocco (Africa) between Atlantic & Mediterranean",
+        "tooltip_hook_hi": "\"भूमध्य सागर की कुंजी\" (~14 किमी); स्पेन (यूरोप) को मोरक्को (अफ्रीका) से अलग करता है"
+      },
+      "quick_facts": [
+        "Only ~14 km wide at its narrowest point — separates Spain & British Overseas Territory of Gibraltar (Europe) from Morocco (Africa).",
+        "Connects the Atlantic Ocean to the Mediterranean Sea (\"Key to the Mediterranean\" / Pillars of Hercules).",
+        "Surface Atlantic water flows eastward into the Mediterranean while denser salty Mediterranean water exits westward along the bottom."
+      ],
+      "quick_facts_hi": [
+        "अटलांटिक महासागर को भूमध्य सागर से जोड़ता है और स्पेन (यूरोप) को मोरक्को (अफ्रीका) से अलग करता है।"
+      ]
+    },
+    {
+      "slug": "taiwan-strait-pacific",
+      "name": "Taiwan Strait (Formosa Strait)",
+      "name_hi": "ताइवान जलडमरूमध्य",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Taiwan / Mainland China (Fujian)",
+      "era_or_period": null,
+      "lat": 24.45,
+      "lng": 119.55,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Taiwan Strait",
+        "short_label_hi": "ताइवान जलडमरूमध्य",
+        "label_tier": 1,
+        "bordering": [
+          "Mainland China (Fujian, West)",
+          "Taiwan (East)",
+          "Connects East China Sea ↔ South China Sea"
+        ],
+        "tooltip_hook": "~180 km Indo-Pacific flashpoint linking East China Sea & South China Sea; ~50% global container fleet & semiconductor lifeline",
+        "tooltip_hook_hi": "पूर्वी चीन सागर व दक्षिण चीन सागर को जोड़ता है (चीन व ताइवान के बीच); वैश्विक सेमीकंडक्टर व शिपिंग मार्ग"
+      },
+      "quick_facts": [
+        "~180 km wide strait separating Fujian (Mainland China) from Taiwan, linking the East China Sea (north) to the South China Sea (south).",
+        "Transits nearly half of the world’s container fleet and sits at the epicentre of global advanced semiconductor supply chains (TSMC) & First Island Chain geopolitics.",
+        "Contains Penghu (Pescadores), Kinmen, and Matsu islands."
+      ],
+      "quick_facts_hi": [
+        "पूर्वी चीन सागर को दक्षिण चीन सागर से जोड़ता है; ताइवान व मुख्यभूमि चीन के बीच सामरिक जलडमरूमध्य।"
+      ]
+    },
+    {
+      "slug": "bering-strait-arctic",
+      "name": "Bering Strait",
+      "name_hi": "बेरिंग जलडमरूमध्य",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Russia (Chukotka) / USA (Alaska)",
+      "era_or_period": null,
+      "lat": 65.75,
+      "lng": -168.9,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Bering Strait",
+        "short_label_hi": "बेरिंग जलडमरूमध्य",
+        "label_tier": 1,
+        "bordering": [
+          "Russia — Cape Dezhnev (Asia)",
+          "USA — Cape Prince of Wales, Alaska (N. America)",
+          "Connects Chukchi Sea (Arctic) ↔ Bering Sea (Pacific)"
+        ],
+        "tooltip_hook": "International Date Line passes straight through it (~85 km wide); separates Asia (Russia) & N. America (Alaska) via Diomede Islands",
+        "tooltip_hook_hi": "अंतर्राष्ट्रीय तिथि रेखा यहीं से गुजरती है; एशिया (रूस) व उत्तरी अमेरिका (अलास्का) के बीच आर्कटिक–प्रशांत कड़ी"
+      },
+      "quick_facts": [
+        "~85 km wide strait connecting the Chukchi Sea (Arctic Ocean) with the Bering Sea (Pacific Ocean) between Russia and Alaska (USA).",
+        "The International Date Line (180° meridian) runs right between Big Diomede (Russia — \"Tomorrow Island\") and Little Diomede (USA — \"Yesterday Island\"), only 3.8 km apart!",
+        "Western gateway of the melting Arctic Northern Sea Route."
+      ],
+      "quick_facts_hi": [
+        "चुक्ची सागर (आर्कटिक) को बेरिंग सागर (प्रशांत) से जोड़ता है; अंतर्राष्ट्रीय तिथि रेखा बिग व लिटिल डायोमीड द्वीपों के बीच से गुजरती है।"
+      ]
+    },
+    {
+      "slug": "panama-canal-americas",
+      "name": "Panama Canal",
+      "name_hi": "पनामा नहर",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Panama (Central America)",
+      "era_or_period": null,
+      "lat": 9.08,
+      "lng": -79.68,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2024
+      ],
+      "metadata": {
+        "feature_type": "strait",
+        "short_label": "Panama Canal",
+        "short_label_hi": "पनामा नहर",
+        "label_tier": 1,
+        "bordering": [
+          "Panama (Colón on Caribbean ↔ Panama City on Pacific)",
+          "Connects Atlantic (Caribbean) ↔ Pacific Ocean"
+        ],
+        "tooltip_hook": "82 km lock-system canal powered by freshwater Lake Gatun (2023–25 El Niño drought cut ship transits!); Atlantic ↔ Pacific",
+        "tooltip_hook_hi": "लॉक-प्रणाली नहर (82 किमी) जो अटलांटिक को प्रशांत से जोड़ती है; गैटुन झील में सूखे के कारण 2024–25 में चर्चा में"
+      },
+      "quick_facts": [
+        "82 km artificial waterway (opened 1914) connecting the Atlantic (Caribbean Sea) to the Pacific Ocean across the Isthmus of Panama.",
+        "Unlike lock-free Suez, Panama uses a LOCK SYSTEM lifting ships 26 m above sea level into freshwater Lake Gatun — making it vulnerable to El Niño droughts (severe transit curbs in 2023–25!).",
+        "Transfers ~5% of global maritime trade (especially US Gulf LNG & grain to Asia)."
+      ],
+      "quick_facts_hi": [
+        "अटलांटिक (कैरेबियन सागर) को प्रशांत महासागर से जोड़ने वाली 82 किमी लॉक-प्रणाली नहर; मीठे पानी की गैटुन झील पर निर्भर।"
+      ]
+    },
+    {
+      "slug": "black-sea-littoral",
+      "name": "Black Sea",
+      "name_hi": "काला सागर",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Eurasia (GURT-BR)",
+      "era_or_period": null,
+      "lat": 43.3,
+      "lng": 34,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "sea",
+        "short_label": "Black Sea",
+        "short_label_hi": "काला सागर",
+        "label_tier": 1,
+        "bordering": [
+          "Georgia",
+          "Ukraine",
+          "Russia",
+          "Türkiye",
+          "Bulgaria",
+          "Romania"
+        ],
+        "tooltip_hook": "6 GURT-BR littoral states (Moldova & Greece do NOT border it!); world’s largest anoxic meromictic water body",
+        "tooltip_hook_hi": "6 GURT-BR तटीय देश (जॉर्जिया, यूक्रेन, रूस, तुर्किये, बुल्गारिया, रोमानिया); मोल्दोवा तटवर्ती नहीं है!"
+      },
+      "quick_facts": [
+        "Memory code GURT-BR for the 6 bordering states: Georgia, Ukraine, Russia, Türkiye, Bulgaria, Romania (UPSC trap: Moldova, Armenia & Greece do NOT border the Black Sea!).",
+        "Fed by major European rivers: Danube, Dnieper, Dniester, and Don (via Sea of Azov); drains only through the Turkish Straits.",
+        "World’s largest meromictic/anoxic basin (deep waters rich in hydrogen sulfide, devoid of oxygen); crucial Black Sea Grain Corridor."
+      ],
+      "quick_facts_hi": [
+        "6 तटीय देश (GURT-BR): जॉर्जिया, यूक्रेन, रूस, तुर्किये, बुल्गारिया, रोमानिया (मोल्दोवा तटवर्ती नहीं है)।",
+        "डेन्यूब, नीपर व नीस्टर नदियाँ इसमें गिरती हैं; विश्व का सबसे बड़ा ऑक्सीजन-रहित (Anoxic) बेसिन।"
+      ]
+    },
+    {
+      "slug": "caspian-sea-five-states",
+      "name": "Caspian Sea",
+      "name_hi": "कैस्पियन सागर",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Eurasia / Central Asia (TARIK)",
+      "era_or_period": null,
+      "lat": 41.7,
+      "lng": 50.8,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "sea",
+        "short_label": "Caspian Sea",
+        "short_label_hi": "कैस्पियन सागर",
+        "label_tier": 1,
+        "bordering": [
+          "Turkmenistan",
+          "Azerbaijan",
+          "Russia",
+          "Iran",
+          "Kazakhstan"
+        ],
+        "tooltip_hook": "World’s largest inland water body; 5 TARIK states (Uzbekistan does NOT border it!); INSTC corridor hub (Volga inflow)",
+        "tooltip_hook_hi": "विश्व का सबसे बड़ा अंतर्देशीय जलाशय; 5 TARIK देश (उज़्बेकिस्तान सीमा नहीं बनाता!); INSTC कॉरिडोर का केंद्र"
+      },
+      "quick_facts": [
+        "World’s largest inland water body (~371,000 km², endorheic brackish sea); ~80% of its water comes from Europe’s longest river, the Volga.",
+        "Memory code TARIK for the 5 littoral states: Turkmenistan, Azerbaijan, Russia, Iran, Kazakhstan (UPSC trap: Uzbekistan & Armenia do NOT touch the Caspian!).",
+        "Core maritime spine of the International North–South Transport Corridor (INSTC: Mumbai → Bandar Abbas → Caspian → Astrakhan/Moscow)."
+      ],
+      "quick_facts_hi": [
+        "विश्व का सबसे बड़ा अंतर्देशीय जलाशय; 5 TARIK देश (तुर्कमेनिस्तान, अज़रबैजान, रूस, ईरान, कज़ाखस्तान)।",
+        "वोल्गा नदी इसका ~80% जल लाती है; भारत के INSTC कॉरिडोर का प्रमुख केंद्र।"
+      ]
+    },
+    {
+      "slug": "aral-sea-central-asia",
+      "name": "Aral Sea",
+      "name_hi": "अरल सागर",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Kazakhstan / Uzbekistan",
+      "era_or_period": null,
+      "lat": 45,
+      "lng": 59.6,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "sea",
+        "short_label": "Aral Sea",
+        "short_label_hi": "अरल सागर",
+        "label_tier": 1,
+        "bordering": [
+          "Kazakhstan (North)",
+          "Uzbekistan (South)",
+          "Fed by Amu Darya & Syr Darya"
+        ],
+        "tooltip_hook": "UPSC PYQ Classic: Shrunk >90% into Aralkum Desert due to Soviet cotton diversion of Amu Darya & Syr Darya (Kazakhstan–Uzbekistan)",
+        "tooltip_hook_hi": "UPSC PYQ: अमू दरिया व सिर दरिया के जल मोड़ने से >90% सूखकर अरलकुम मरुस्थल बना (कज़ाखस्तान–उज़्बेकिस्तान)"
+      },
+      "quick_facts": [
+        "Once the world’s 4th-largest lake, straddling ONLY Kazakhstan (north) and Uzbekistan (south).",
+        "Desiccated by >90% since the 1960s (leaving the toxic Aralkum Desert) after Soviet irrigation projects diverted the Amu Darya and Syr Darya rivers for cotton.",
+        "Kok-Aral Dam built by Kazakhstan has partially revived the Northern (Small) Aral Sea."
+      ],
+      "quick_facts_hi": [
+        "कज़ाखस्तान व उज़्बेकिस्तान सीमा पर स्थित; अमू दरिया व सिर दरिया के जल के कपास सिंचाई हेतु उपयोग से >90% सूख गया।"
+      ]
+    },
+    {
+      "slug": "dead-sea-levant",
+      "name": "Dead Sea",
+      "name_hi": "मृत सागर (डेड सी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Israel / West Bank (Palestine) / Jordan",
+      "era_or_period": null,
+      "lat": 31.55,
+      "lng": 35.48,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "sea",
+        "short_label": "Dead Sea",
+        "short_label_hi": "मृत सागर",
+        "label_tier": 2,
+        "bordering": [
+          "Jordan (East)",
+          "Israel & West Bank/Palestine (West)",
+          "Fed by Jordan River"
+        ],
+        "tooltip_hook": "Earth’s lowest land elevation (~430 m below sea level); hypersaline (~34%) Jordan Rift lake bordered by Jordan, Israel & West Bank",
+        "tooltip_hook_hi": "पृथ्वी का सबसे निचला स्थलीय बिंदु (~430 मी समुद्र तल से नीचे); जॉर्डन, इज़राइल व वेस्ट बैंक से घिरा अति-लवणीय सागर"
+      },
+      "quick_facts": [
+        "Earth’s lowest exposed land elevation (~430 m below sea level), occupying the Jordan Rift Valley (Dead Sea Transform fault).",
+        "Bordered by Jordan (east) and Israel + West Bank (west) — UPSC trap: Syria & Lebanon do NOT touch the Dead Sea!",
+        "Fed by the Jordan River; extreme salinity (~34%, ~9.6× ocean) prevents macroscopic aquatic life; shrinking ~1 m/year causing sinkholes."
+      ],
+      "quick_facts_hi": [
+        "जॉर्डन भ्रंश घाटी में समुद्र तल से ~430 मी नीचे स्थित पृथ्वी का सबसे निचला स्थलीय भाग; जॉर्डन, इज़राइल व वेस्ट बैंक से घिरा।"
+      ]
+    },
+    {
+      "slug": "south-china-sea-indo-pacific",
+      "name": "South China Sea (Spratly & Paracel)",
+      "name_hi": "दक्षिण चीन सागर (स्प्रैटली व पारासेल)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "straits_seas",
+      "category": "straits_seas",
+      "state_or_country": "Indo-Pacific (ASEAN + China + Taiwan)",
+      "era_or_period": null,
+      "lat": 12.5,
+      "lng": 114,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "sea",
+        "short_label": "South China Sea",
+        "short_label_hi": "दक्षिण चीन सागर",
+        "label_tier": 1,
+        "bordering": [
+          "China",
+          "Taiwan",
+          "Philippines",
+          "Vietnam",
+          "Malaysia",
+          "Brunei",
+          "Indonesia (Natuna)",
+          "Singapore"
+        ],
+        "tooltip_hook": "Carries ~1/3 global maritime trade; Spratly, Paracel & Scarborough Shoal disputes (UNCLOS 2016 PCA ruling rejected Nine-Dash Line)",
+        "tooltip_hook_hi": "वैश्विक समुद्री व्यापार का ~1/3 हिस्सा; स्प्रैटली, पारासेल व स्कारबोरो शोल विवाद (UNCLOS 2016)"
+      },
+      "quick_facts": [
+        "Marginal sea of the Western Pacific carrying ~$3.4 trillion (~1/3 of global shipping), linked to Indian Ocean via Malacca Strait.",
+        "Flashpoints: Spratly Islands (Second Thomas Shoal), Paracel Islands, and Scarborough Shoal — contested between China (\"Nine/Ten-Dash Line\") and ASEAN claimants (Philippines, Vietnam, Malaysia, Brunei).",
+        "2016 PCA (UNCLOS) Tribunal ruling invalidated China’s historic Nine-Dash Line claim; India advocates UNCLOS freedom of navigation."
+      ],
+      "quick_facts_hi": [
+        "वैश्विक समुद्री व्यापार का ~1/3 भाग; स्प्रैटली, पारासेल व स्कारबोरो शोल द्वीप विवाद (2016 UNCLOS पंचाट)।"
+      ]
+    },
+    {
+      "slug": "nile-river-africa",
+      "name": "Nile River (White & Blue Nile)",
+      "name_hi": "नील नदी (श्वेत व नीली नील)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "East & North Africa (11 Basin States)",
+      "era_or_period": null,
+      "lat": 15.6,
+      "lng": 32.53,
+      "zoom_level": 4,
+      "is_free_sample": true,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "river",
+        "short_label": "Nile River",
+        "short_label_hi": "नील नदी",
+        "label_tier": 1,
+        "origin": "White Nile (Lake Victoria) & Blue Nile (Lake Tana, Ethiopia)",
+        "mouth": "Mediterranean Sea (Nile Delta, Egypt)",
+        "length_km": 6650,
+        "bordering": [
+          "Uganda",
+          "South Sudan",
+          "Ethiopia",
+          "Sudan (Khartoum confluence)",
+          "Egypt"
+        ],
+        "tooltip_hook": "World’s longest river (~6,650 km); White Nile (Lake Victoria) & Blue Nile (Lake Tana / GERD Dam) meet at Khartoum",
+        "tooltip_hook_hi": "विश्व की सबसे लंबी नदी (~6,650 किमी); श्वेत नील (विक्टोरिया झील) व नीली नील (ताना झील / GERD बांध) का खार्तूम में संगम"
+      },
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            33.2,
+            0.44
+          ],
+          [
+            32.35,
+            1.65
+          ],
+          [
+            31.42,
+            2.28
+          ],
+          [
+            31.58,
+            4.85
+          ],
+          [
+            30.95,
+            7.8
+          ],
+          [
+            31.65,
+            9.55
+          ],
+          [
+            32.45,
+            12.1
+          ],
+          [
+            32.53,
+            15.6
+          ],
+          [
+            33.96,
+            17.68
+          ],
+          [
+            33.32,
+            19.52
+          ],
+          [
+            30.52,
+            18.2
+          ],
+          [
+            31.18,
+            20.65
+          ],
+          [
+            32.89,
+            24.09
+          ],
+          [
+            32.64,
+            25.69
+          ],
+          [
+            31.18,
+            27.18
+          ],
+          [
+            31.23,
+            30.05
+          ],
+          [
+            31.15,
+            31.48
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Flows NORTHWARD (~6,650 km) into the Mediterranean Sea across 11 African nations.",
+        "Formed at Khartoum (Sudan) by the confluence of the White Nile (rising from Lake Victoria) and the Blue Nile (rising from Lake Tana, Ethiopia — supplies ~85% of Nile water!).",
+        "Grand Ethiopian Renaissance Dam (GERD) on the Blue Nile is a major hydro-geopolitical dispute between Ethiopia, Sudan, and Egypt (Aswan High Dam)."
+      ],
+      "quick_facts_hi": [
+        "विश्व की सबसे लंबी उत्तरगामी नदी (~6,650 किमी); खार्तूम (सूडान) में श्वेत नील (विक्टोरिया झील) व नीली नील (ताना झील) का संगम।",
+        "इथियोपिया का GERD बांध (नीली नील पर) इथियोपिया, सूडान व मिस्र के बीच प्रमुख जल विवाद है।"
+      ]
+    },
+    {
+      "slug": "amazon-river-south-america",
+      "name": "Amazon River",
+      "name_hi": "अमेज़न नदी",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Peru / Colombia / Brazil",
+      "era_or_period": null,
+      "lat": -3.12,
+      "lng": -60.02,
+      "zoom_level": 4,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "river",
+        "short_label": "Amazon River",
+        "short_label_hi": "अमेज़न नदी",
+        "label_tier": 1,
+        "origin": "Andes Mountains (Apurímac / Mantaro, Peru)",
+        "mouth": "Atlantic Ocean (at Equator, Brazil)",
+        "length_km": 6400,
+        "bordering": [
+          "Peru",
+          "Colombia",
+          "Brazil",
+          "Andes → Atlantic"
+        ],
+        "tooltip_hook": "World’s largest river by water discharge (~20% of global river flow to oceans); Rio Negro & Solimões meet at Manaus",
+        "tooltip_hook_hi": "जल-प्रवाह (discharge) के आधार पर विश्व की सबसे बड़ी नदी; रियो नीग्रो व सोलिमोएस का मनौस में संगम"
+      },
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.75,
+            -15.52
+          ],
+          [
+            -73.65,
+            -12.15
+          ],
+          [
+            -74.52,
+            -8.38
+          ],
+          [
+            -73.25,
+            -3.75
+          ],
+          [
+            -69.94,
+            -4.21
+          ],
+          [
+            -67.15,
+            -3.15
+          ],
+          [
+            -64.7,
+            -3.35
+          ],
+          [
+            -60.02,
+            -3.12
+          ],
+          [
+            -56.73,
+            -2.63
+          ],
+          [
+            -54.71,
+            -2.44
+          ],
+          [
+            -52.2,
+            -1.65
+          ],
+          [
+            -49.85,
+            -0.55
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Largest river in the world by water discharge (~20% of all riverine freshwater entering Earth’s oceans) and drainage basin (~7 million km²).",
+        "Rises in the Peruvian Andes and flows eastward across equatorial Brazil into the Atlantic Ocean right at the Equator (NO delta, massive tidal bore estuary — Pororoca).",
+        "Supports the Amazon Rainforest (\"Lungs of the Planet\") & Amazon River Dolphin (Boto, EN); severe drought hit basin in 2023–25."
+      ],
+      "quick_facts_hi": [
+        "जल प्रवाह और बेसिन क्षेत्रफल के आधार पर विश्व की सबसे बड़ी नदी; पेरू के एंडीज़ से निकलकर विषुवत रेखा पर अटलांटिक में गिरती है।"
+      ]
+    },
+    {
+      "slug": "danube-river-europe",
+      "name": "Danube River",
+      "name_hi": "डेन्यूब नदी",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Central & Eastern Europe (10 Countries)",
+      "era_or_period": null,
+      "lat": 47.5,
+      "lng": 19.04,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2022
+      ],
+      "metadata": {
+        "feature_type": "river",
+        "short_label": "Danube River",
+        "short_label_hi": "डेन्यूब नदी",
+        "label_tier": 1,
+        "origin": "Black Forest (Germany)",
+        "mouth": "Black Sea (Danube Delta, Romania/Ukraine)",
+        "length_km": 2850,
+        "bordering": [
+          "10 Countries: Germany, Austria, Slovakia, Hungary, Croatia, Serbia, Romania, Bulgaria, Moldova, Ukraine"
+        ],
+        "tooltip_hook": "Flows through MORE countries (10) & national capitals (Vienna, Bratislava, Budapest, Belgrade) than any river on Earth → Black Sea",
+        "tooltip_hook_hi": "विश्व के सर्वाधिक देशों (10) व 4 राजधानियों (वियना, ब्रातिस्लावा, बुडापेस्ट, बेलग्रेड) से बहती हुई काला सागर में गिरती है"
+      },
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.2,
+            48.05
+          ],
+          [
+            10,
+            48.4
+          ],
+          [
+            12.1,
+            49.02
+          ],
+          [
+            13.46,
+            48.57
+          ],
+          [
+            16.37,
+            48.21
+          ],
+          [
+            17.11,
+            48.14
+          ],
+          [
+            19.04,
+            47.5
+          ],
+          [
+            18.96,
+            45.78
+          ],
+          [
+            20.46,
+            44.82
+          ],
+          [
+            22.52,
+            44.68
+          ],
+          [
+            24.48,
+            43.72
+          ],
+          [
+            26.62,
+            44.08
+          ],
+          [
+            28.05,
+            45.44
+          ],
+          [
+            29.65,
+            45.22
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Flows through MORE countries (10) than any other river on Earth and passes through 4 national capitals: Vienna, Bratislava, Budapest, and Belgrade.",
+        "Rises in Germany’s Black Forest and empties into the Black Sea via the UNESCO Danube Delta (Romania/Ukraine).",
+        "Linked to the Rhine via the Rhine–Main–Danube Canal, creating a continuous North Sea–to–Black Sea waterway."
+      ],
+      "quick_facts_hi": [
+        "जर्मनी के ब्लैक फॉरेस्ट से निकलकर 10 देशों व 4 राजधानियों से गुजरती हुई काला सागर में गिरती है।"
+      ]
+    },
+    {
+      "slug": "mekong-river-se-asia",
+      "name": "Mekong River",
+      "name_hi": "मेकांग नदी",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "China / Myanmar / Laos / Thailand / Cambodia / Vietnam",
+      "era_or_period": null,
+      "lat": 15.12,
+      "lng": 105.8,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "river",
+        "short_label": "Mekong River",
+        "short_label_hi": "मेकांग नदी",
+        "label_tier": 1,
+        "origin": "Tibetan Plateau (Qinghai, China — Lancang River)",
+        "mouth": "South China Sea (Mekong Delta, Vietnam)",
+        "length_km": 4350,
+        "bordering": [
+          "China",
+          "Myanmar",
+          "Laos",
+          "Thailand",
+          "Cambodia",
+          "Vietnam (Mekong–Ganga Cooperation)"
+        ],
+        "tooltip_hook": "6 countries (China as Lancang + 5 ASEAN Mekong–Ganga Cooperation partners); drains into South China Sea (UPSC 2020)",
+        "tooltip_hook_hi": "6 देशों (चीन + 5 आसियान मेकांग–गंगा सहयोग देश) से बहकर दक्षिण चीन सागर में गिरती है (UPSC 2020)"
+      },
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            94.7,
+            33.25
+          ],
+          [
+            97.18,
+            31.14
+          ],
+          [
+            98.95,
+            28.45
+          ],
+          [
+            99.2,
+            25.6
+          ],
+          [
+            100.8,
+            22
+          ],
+          [
+            100.08,
+            20.35
+          ],
+          [
+            102.13,
+            19.89
+          ],
+          [
+            102.63,
+            17.97
+          ],
+          [
+            104.78,
+            17.4
+          ],
+          [
+            105.8,
+            15.12
+          ],
+          [
+            105.97,
+            13.52
+          ],
+          [
+            104.92,
+            11.56
+          ],
+          [
+            105.78,
+            10.04
+          ],
+          [
+            106.72,
+            9.85
+          ]
+        ]
+      },
+      "quick_facts": [
+        "UPSC 2020 Direct PYQ: Rises on the Tibetan Plateau (called Lancang in China) and flows through 6 nations (China, Myanmar, Laos, Thailand, Cambodia, Vietnam) into the SOUTH CHINA SEA (NOT Andaman Sea!).",
+        "India’s Mekong–Ganga Cooperation (MGC, 2000) partners with the 5 Lower Mekong ASEAN nations (Myanmar, Thailand, Laos, Cambodia, Vietnam).",
+        "Tonle Sap Lake (Cambodia) uniquely reverses flow seasonally with the Mekong monsoon pulse."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2020 PYQ: तिब्बत से निकलकर 6 देशों से बहती हुई दक्षिण चीन सागर में गिरती है (अंडमान सागर नहीं!)।",
+        "भारत का मेकांग–गंगा सहयोग (MGC) 5 निचले मेकांग देशों के साथ है।"
+      ]
+    },
+    {
+      "slug": "tigris-euphrates-mesopotamia",
+      "name": "Tigris & Euphrates Rivers (Shatt al-Arab)",
+      "name_hi": "दजला एवं फ़रात नदियाँ (शत्त-अल-अरब)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Türkiye / Syria / Iraq / Iran",
+      "era_or_period": null,
+      "lat": 33.3,
+      "lng": 44.36,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "river",
+        "short_label": "Tigris–Euphrates",
+        "short_label_hi": "दजला–फ़रात",
+        "label_tier": 2,
+        "origin": "Taurus Mountains (Eastern Türkiye)",
+        "mouth": "Persian Gulf (via Shatt al-Arab)",
+        "bordering": [
+          "Türkiye",
+          "Syria",
+          "Iraq",
+          "Iran (Shatt al-Arab border)"
+        ],
+        "tooltip_hook": "Cradle of Mesopotamia rising in Türkiye’s Taurus Mts; unite as Shatt al-Arab into Persian Gulf (GAP dams dispute)",
+        "tooltip_hook_hi": "मेसोपोटामिया की नदियाँ (तुर्किये के टॉरस पर्वत से उद्गम); शत्त-अल-अरब बनकर फारस की खाड़ी में गिरती हैं"
+      },
+      "geojson_path": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              39.8,
+              38.42
+            ],
+            [
+              40.23,
+              37.91
+            ],
+            [
+              42.36,
+              37.1
+            ],
+            [
+              43.13,
+              36.34
+            ],
+            [
+              43.68,
+              34.6
+            ],
+            [
+              44.36,
+              33.31
+            ],
+            [
+              45.82,
+              32.51
+            ],
+            [
+              47.15,
+              31.84
+            ],
+            [
+              47.44,
+              31.01
+            ],
+            [
+              48.56,
+              29.95
+            ]
+          ],
+          [
+            [
+              39.5,
+              39.65
+            ],
+            [
+              38.8,
+              38.2
+            ],
+            [
+              38.01,
+              36.82
+            ],
+            [
+              39.01,
+              35.95
+            ],
+            [
+              40.14,
+              35.33
+            ],
+            [
+              41,
+              34.4
+            ],
+            [
+              43.3,
+              33.42
+            ],
+            [
+              44.42,
+              32.46
+            ],
+            [
+              45.28,
+              31.32
+            ],
+            [
+              46.26,
+              31.05
+            ],
+            [
+              47.44,
+              31.01
+            ]
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Both rise in the Taurus Mountains of eastern Türkiye, enclose ancient Mesopotamia (Iraq), unite at Al-Qurnah to form the Shatt al-Arab, and empty into the Persian Gulf.",
+        "Türkiye’s Southeastern Anatolia Project (GAP — Atatürk & Ilisu dams) severely reduced downstream water flows into Syria and Iraq."
+      ],
+      "quick_facts_hi": [
+        "दोनों तुर्किये के टॉरस पर्वत से निकलकर इराक़ में शत्त-अल-अरब बनाती हैं और फारस की खाड़ी में गिरती हैं।"
+      ]
+    },
+    {
+      "slug": "andes-mountains-south-america",
+      "name": "Andes Mountains",
+      "name_hi": "एंडीज़ पर्वत शृंखला",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "South America (7 Andean Nations)",
+      "era_or_period": null,
+      "lat": -18.5,
+      "lng": -69.5,
+      "zoom_level": 3,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "mountain_range",
+        "short_label": "Andes Mountains",
+        "short_label_hi": "एंडीज़ पर्वत",
+        "label_tier": 1,
+        "highest_peak": "Mt. Aconcagua (6,961 m — highest outside Asia)",
+        "bordering": [
+          "Venezuela, Colombia, Ecuador, Peru, Bolivia, Chile, Argentina"
+        ],
+        "tooltip_hook": "World’s longest continental mountain range (~7,000 km; Nazca–South American subduction); Aconcagua & Altiplano Lithium",
+        "tooltip_hook_hi": "विश्व की सबसे लंबी महाद्वीपीय पर्वत शृंखला (~7,000 किमी); एकांकागुआ शिखर व बोलिवियाई अल्टीप्लानो"
+      },
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.2,
+            8.6
+          ],
+          [
+            -75.5,
+            4.5
+          ],
+          [
+            -78.5,
+            -0.5
+          ],
+          [
+            -78.2,
+            -5.5
+          ],
+          [
+            -76.5,
+            -10.5
+          ],
+          [
+            -72,
+            -15.5
+          ],
+          [
+            -68.8,
+            -19.5
+          ],
+          [
+            -68.5,
+            -24.5
+          ],
+          [
+            -70,
+            -32.6
+          ],
+          [
+            -71.2,
+            -39.5
+          ],
+          [
+            -73.2,
+            -47.5
+          ],
+          [
+            -71.5,
+            -53.8
+          ]
+        ]
+      },
+      "quick_facts": [
+        "World’s longest continental mountain range (~7,000 km) formed by ocean–continent subduction of the Nazca Plate beneath the South American Plate.",
+        "Highest peak: Mt. Aconcagua (6,961 m, Argentina) — highest peak in both the Western and Southern Hemispheres.",
+        "Contains the Altiplano plateau (Lake Titicaca — highest navigable lake) and the Lithium Triangle salt flats."
+      ],
+      "quick_facts_hi": [
+        "विश्व की सबसे लंबी पर्वत शृंखला (~7,000 किमी), नाज़्का व दक्षिण अमेरिकी प्लेटों के अभिसरण से निर्मित; सर्वोच्च शिखर एकांकागुआ।"
+      ]
+    },
+    {
+      "slug": "alps-mountains-europe",
+      "name": "Alps Mountains",
+      "name_hi": "आल्प्स पर्वत शृंखला",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Western & Central Europe (8 Nations)",
+      "era_or_period": null,
+      "lat": 46.55,
+      "lng": 9.85,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016
+      ],
+      "metadata": {
+        "feature_type": "mountain_range",
+        "short_label": "Alps",
+        "short_label_hi": "आल्प्स पर्वत",
+        "label_tier": 1,
+        "highest_peak": "Mont Blanc (4,808 m — France/Italy)",
+        "bordering": [
+          "France, Switzerland, Italy, Monaco, Liechtenstein, Austria, Germany, Slovenia"
+        ],
+        "tooltip_hook": "Young fold arc (African–Eurasian collision); Mont Blanc, Foehn warm wind & source of Rhine, Rhone & Po rivers",
+        "tooltip_hook_hi": "नवीन वलित पर्वत (माउंट ब्लैंक शिखर); फॉन गर्म पवन तथा राइन, रोन व पो नदियों का उद्गम"
+      },
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.8,
+            44.1
+          ],
+          [
+            6.86,
+            45.83
+          ],
+          [
+            7.95,
+            46.54
+          ],
+          [
+            9.85,
+            46.55
+          ],
+          [
+            11.4,
+            47.05
+          ],
+          [
+            13.05,
+            47.15
+          ],
+          [
+            14.85,
+            47.25
+          ],
+          [
+            15.8,
+            47.7
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Young Alpine fold mountains (~1,200 km across 8 nations) formed by collision of the African and Eurasian tectonic plates.",
+        "Source of Europe’s vital rivers (Rhine, Rhone, Po, Inn); famed for the warm downslope Foehn wind on its northern slopes."
+      ],
+      "quick_facts_hi": [
+        "अफ्रीकी व यूरेशियाई प्लेटों की टक्कर से बने नवीन वलित पर्वत; माउंट ब्लैंक सर्वोच्च शिखर, फॉन पवन व राइन-रोन नदियों का उद्गम।"
+      ]
+    },
+    {
+      "slug": "rocky-mountains-north-america",
+      "name": "Rocky Mountains (Rockies)",
+      "name_hi": "रॉकी पर्वत शृंखला",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Canada / USA",
+      "era_or_period": null,
+      "lat": 44.5,
+      "lng": -110.5,
+      "zoom_level": 4,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "mountain_range",
+        "short_label": "Rocky Mountains",
+        "short_label_hi": "रॉकी पर्वत",
+        "label_tier": 1,
+        "highest_peak": "Mt. Elbert (4,401 m, Colorado)",
+        "bordering": [
+          "British Columbia & Alberta (Canada)",
+          "Montana, Wyoming, Colorado, New Mexico (USA)"
+        ],
+        "tooltip_hook": "4,800 km Continental Divide of North America; Chinook (\"Snow-Eater\") warm dry wind on eastern Great Plains slopes",
+        "tooltip_hook_hi": "उत्तरी अमेरिका का महाद्वीपीय जल-विभाजक (~4,800 किमी); पूर्वी ढाल पर गर्म चिनूक (\"हिम-भक्षी\") पवन"
+      },
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -125.5,
+            58.8
+          ],
+          [
+            -121,
+            54.5
+          ],
+          [
+            -117.5,
+            51.5
+          ],
+          [
+            -114.2,
+            48.5
+          ],
+          [
+            -110.8,
+            44.6
+          ],
+          [
+            -107.8,
+            41.2
+          ],
+          [
+            -106.4,
+            39.1
+          ],
+          [
+            -105.6,
+            35.8
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Major North American Cordillera range (~4,800 km) forming the Continental Divide separating Pacific and Atlantic/Arctic drainage (Missouri, Colorado, Columbia, Rio Grande).",
+        "Famous for the warm dry adiabatic Chinook (\"Snow-Eater\") wind descending its eastern leeward flank onto the Prairies."
+      ],
+      "quick_facts_hi": [
+        "उत्तरी अमेरिका का प्रमुख जल-विभाजक; पूर्वी ढाल पर चिनूक (\"स्नो-ईटर\") गर्म पवन चलती है।"
+      ]
+    },
+    {
+      "slug": "sahel-region-west-africa",
+      "name": "Sahel Belt (West & Central Africa)",
+      "name_hi": "साहेल पट्टी (पश्चिम व मध्य अफ्रीका)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_physical",
+      "category": "world_physical",
+      "state_or_country": "Senegal to Sudan / Eritrea (10+ States)",
+      "era_or_period": null,
+      "lat": 14.8,
+      "lng": 2.5,
+      "zoom_level": 4,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "plateau",
+        "short_label": "Sahel Belt",
+        "short_label_hi": "साहेल पट्टी",
+        "label_tier": 1,
+        "bordering": [
+          "Sahara Desert (North)",
+          "Sudanian Savanna (South)",
+          "Atlantic Ocean (W) → Red Sea (E)"
+        ],
+        "tooltip_hook": "Semi-arid ecotone south of Sahara (Great Green Wall); Alliance of Sahel States (Mali, Niger, Burkina Faso) exited ECOWAS (2025)",
+        "tooltip_hook_hi": "सहारा के दक्षिण अर्ध-शुष्क पट्टी (ग्रेट ग्रीन वॉल); माली, नाइजर व बुर्किना फासो का AES गठबंधन ECOWAS से बाहर"
+      },
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -16.5,
+              16.5
+            ],
+            [
+              -6,
+              17.8
+            ],
+            [
+              6,
+              17.5
+            ],
+            [
+              18,
+              16.8
+            ],
+            [
+              32.5,
+              16.2
+            ],
+            [
+              38.5,
+              15.2
+            ],
+            [
+              37,
+              12.2
+            ],
+            [
+              22,
+              11.8
+            ],
+            [
+              6,
+              12.5
+            ],
+            [
+              -8,
+              12.6
+            ],
+            [
+              -16.2,
+              13.5
+            ],
+            [
+              -16.5,
+              16.5
+            ]
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Semi-arid transitional ecotone stretching 5,900 km from Senegal (Atlantic) to Eritrea (Red Sea) strictly south of the Sahara Desert — site of the UN/AU Great Green Wall anti-desertification project.",
+        "UPSC Current Affairs Hotspot (2023–26): Mali, Niger, and Burkina Faso formed the Alliance of Sahel States (AES) and formally withdrew from ECOWAS in January 2025."
+      ],
+      "quick_facts_hi": [
+        "सहारा के दक्षिण सेनेगल से इरिट्रिया तक फैली अर्ध-शुष्क पट्टी (ग्रेट ग्रीन वॉल परियोजना)।",
+        "माली, नाइजर व बुर्किना फासो ने AES गठबंधन बनाकर 2025 में ECOWAS छोड़ दिया।"
+      ]
+    },
+    {
+      "slug": "atacama-desert-chile",
+      "name": "Atacama Desert",
+      "name_hi": "अटाकामा मरुस्थल",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_physical",
+      "category": "world_physical",
+      "state_or_country": "Northern Chile / Southern Peru",
+      "era_or_period": null,
+      "lat": -23.5,
+      "lng": -69.4,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "plateau",
+        "short_label": "Atacama Desert",
+        "short_label_hi": "अटाकामा मरुस्थल",
+        "label_tier": 2,
+        "bordering": [
+          "Pacific Ocean / Cold Humboldt (Peru) Current (W)",
+          "Andes Rain-Shadow (E)"
+        ],
+        "tooltip_hook": "Earth’s driest non-polar desert (cold Humboldt Current + Andes rain shadow); world’s richest copper & lithium brine reserves",
+        "tooltip_hook_hi": "पृथ्वी का सबसे शुष्क गैर-ध्रुवीय मरुस्थल (ठंडी हम्बोल्ट धारा + एंडीज़ वृष्टि-छाया); ताँबा व लिथियम भंडार"
+      },
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -70.8,
+              -18.2
+            ],
+            [
+              -68.6,
+              -18.5
+            ],
+            [
+              -68,
+              -23.5
+            ],
+            [
+              -69.2,
+              -27.5
+            ],
+            [
+              -70.9,
+              -27.2
+            ],
+            [
+              -70.6,
+              -22.5
+            ],
+            [
+              -70.8,
+              -18.2
+            ]
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Driest non-polar desert on Earth — caused by double aridity: Cold Humboldt (Peru) Current offshore + Andean double rain-shadow + subtropical high pressure.",
+        "World’s richest deposits of copper (Chuquicamata), nitrates, and lithium brines (Salar de Atacama); hosts ALMA radio telescope array."
+      ],
+      "quick_facts_hi": [
+        "ठंडी हम्बोल्ट (पेरू) जलधारा और एंडीज़ वृष्टि-छाया से निर्मित पृथ्वी का सबसे शुष्क गैर-ध्रुवीय मरुस्थल; ताँबा व लिथियम का भंडार।"
+      ]
+    },
+    {
+      "slug": "gobi-desert-asia",
+      "name": "Gobi Desert",
+      "name_hi": "गोबी मरुस्थल",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_physical",
+      "category": "world_physical",
+      "state_or_country": "Southern Mongolia / Northern China",
+      "era_or_period": null,
+      "lat": 42.5,
+      "lng": 104.5,
+      "zoom_level": 4,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "plateau",
+        "short_label": "Gobi Desert",
+        "short_label_hi": "गोबी मरुस्थल",
+        "label_tier": 1,
+        "bordering": [
+          "Mongolia (North)",
+          "China / Inner Mongolia (South)",
+          "Himalayan–Tibetan Rain Shadow"
+        ],
+        "tooltip_hook": "Asia’s largest cold rain-shadow desert (Mongolia–China); Silk Road corridor & habitat of Bactrian Camel (CR)",
+        "tooltip_hook_hi": "एशिया का सबसे बड़ा शीत वृष्टि-छाया मरुस्थल (मंगोलिया–चीन); रेशम मार्ग व दो-कूबड़ वाला बैक्ट्रियन ऊँट (CR)"
+      },
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              94.5,
+              44.8
+            ],
+            [
+              104,
+              46.2
+            ],
+            [
+              113.5,
+              45.2
+            ],
+            [
+              114.8,
+              41.5
+            ],
+            [
+              106,
+              39.6
+            ],
+            [
+              96.5,
+              40.2
+            ],
+            [
+              94.5,
+              44.8
+            ]
+          ]
+        ]
+      },
+      "quick_facts": [
+        "Cold mid-latitude rain-shadow desert spanning southern Mongolia and northern China — blocked from Indian Ocean moisture by the Himalayas & Tibetan Plateau.",
+        "Predominantly rocky gravel plains (\"reg\"), NOT sandy dunes; home to Critically Endangered Wild Bactrian Camel and rare Gobi Bear."
+      ],
+      "quick_facts_hi": [
+        "हिमालय–तिब्बत वृष्टि-छाया से निर्मित शीत मरुस्थल (मंगोलिया–चीन); गंभीर रूप से संकटग्रस्त बैक्ट्रियन ऊँट का आवास।"
+      ]
+    },
+    {
+      "slug": "golan-heights-levant",
+      "name": "Gaza, Golan Heights & Litani River (Levant)",
+      "name_hi": "गाज़ा, गोलान हाइट्स एवं लितानी नदी (लेवेंट)",
+      "region": "world",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_world",
+      "category": "places_in_news_world",
+      "state_or_country": "Syria / Lebanon / Israel / Palestine",
+      "era_or_period": null,
+      "lat": 33.15,
+      "lng": 35.75,
+      "zoom_level": 7,
+      "is_free_sample": true,
+      "pyq_years": [
+        2015,
+        2023,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Golan / Litani / Gaza",
+        "short_label_hi": "गोलान / लितानी / गाज़ा",
+        "label_tier": 1,
+        "year_tag": "2025–26",
+        "bordering": [
+          "Golan Heights (Syria/Israel)",
+          "Litani River & Blue Line (South Lebanon)",
+          "Gaza Strip (Philadelphi & Netzarim Corridors)"
+        ],
+        "why_in_news": "Israel–Lebanon Blue Line / Litani River UNSC 1701 buffer, post-Assad Mt. Hermon Golan buffer expansion, and Gaza Philadelphi Corridor ceasefires (2024–26).",
+        "strategic_significance": "Controls headwaters of the Jordan River & Sea of Galilee; Philadelphi Corridor forms the 14 km Gaza–Egypt border (Rafah Crossing).",
+        "tooltip_hook": "2025–26 West Asia flashpoints: Golan Heights (Mt. Hermon), Litani River (UNSC 1701 Lebanon) & Gaza Philadelphi Corridor",
+        "tooltip_hook_hi": "2025–26 पश्चिम एशिया हॉटस्पॉट: गोलान हाइट्स (माउंट हरमन), लितानी नदी (लेबनान) व गाज़ा फिलाडेल्फी कॉरिडोर"
+      },
+      "quick_facts": [
+        "Litani River lies wholly inside southern Lebanon (~30 km north of the UN-demarcated \"Blue Line\") — designated the Hezbollah withdrawal line under UNSC Resolution 1701.",
+        "Golan Heights (basaltic plateau in SW Syria overlooking Sea of Galilee) saw Israeli troops enter the UNDOF Mt. Hermon buffer zone after December 2024 regime change in Syria.",
+        "Philadelphi Corridor is the narrow 14 km border strip between Gaza Strip and Egypt’s Sinai Peninsula (Rafah Crossing)."
+      ],
+      "quick_facts_hi": [
+        "लितानी नदी दक्षिणी लेबनान में स्थित है (UNSC प्रस्ताव 1701 के तहत ब्लू लाइन बफ़र सीमा)।",
+        "गोलान हाइट्स (सीरिया–इज़राइल) और गाज़ा का फिलाडेल्फी कॉरिडोर (मिस्र सीमा, रफ़ा क्रॉसिंग) 2025–26 में चर्चा में रहे।"
+      ]
+    },
+    {
+      "slug": "sudan-darfur-khartoum-news",
+      "name": "Sudan (Khartoum, Darfur & Port Sudan)",
+      "name_hi": "सूडान (खार्तूम, दारफुर एवं पोर्ट सूडान)",
+      "region": "world",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_world",
+      "category": "places_in_news_world",
+      "state_or_country": "Sudan (NE Africa)",
+      "era_or_period": null,
+      "lat": 15.5,
+      "lng": 32.55,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2024
+      ],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Sudan / Darfur",
+        "short_label_hi": "सूडान / दारफुर",
+        "label_tier": 1,
+        "year_tag": "2025–26",
+        "bordering": [
+          "Egypt, Libya, Chad, Central African Republic, South Sudan, Ethiopia, Eritrea, Red Sea"
+        ],
+        "why_in_news": "Prolonged SAF vs RSF civil war, world’s largest internal displacement crisis, El Fasher siege in Darfur & Operation Kaveri evacuation legacy (2024–26).",
+        "strategic_significance": "Controls ~850 km of Red Sea coastline (Port Sudan) and the White–Blue Nile confluence at Khartoum.",
+        "tooltip_hook": "SAF vs RSF conflict in Khartoum & Darfur (El Fasher); Port Sudan on Red Sea (India’s Operation Kaveri)",
+        "tooltip_hook_hi": "खार्तूम व दारफुर (एल फाशेर) में गृहयुद्ध; लाल सागर पर पोर्ट सूडान (भारत का ऑपरेशन कावेरी)"
+      },
+      "quick_facts": [
+        "Civil war between the Sudanese Armed Forces (SAF) and Rapid Support Forces (RSF) devastated Khartoum (White–Blue Nile confluence) and Darfur (El Fasher siege), creating the world’s largest displacement crisis.",
+        "India evacuated >3,800 citizens via Port Sudan (Red Sea) under Operation Kaveri.",
+        "Borders 7 nations (Egypt, Libya, Chad, CAR, South Sudan, Ethiopia, Eritrea) + Red Sea."
+      ],
+      "quick_facts_hi": [
+        "खार्तूम (श्वेत–नीली नील संगम) व दारफुर (एल फाशेर) में SAF–RSF संघर्ष; भारत ने पोर्ट सूडान से ऑपरेशन कावेरी चलाया।"
+      ]
+    },
+    {
+      "slug": "horn-of-africa-somaliland-djibouti",
+      "name": "Horn of Africa (Somaliland, Berbera & Djibouti)",
+      "name_hi": "हॉर्न ऑफ़ अफ्रीका (सोमालीलैंड, बरबेरा व जिबूती)",
+      "region": "world",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_world",
+      "category": "places_in_news_world",
+      "state_or_country": "Djibouti / Somalia / Somaliland / Ethiopia / Eritrea",
+      "era_or_period": null,
+      "lat": 10.45,
+      "lng": 45.01,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Horn of Africa",
+        "short_label_hi": "हॉर्न ऑफ़ अफ्रीका",
+        "label_tier": 1,
+        "year_tag": "2025–26",
+        "bordering": [
+          "SEED mnemonic: Somalia, Ethiopia, Eritrea, Djibouti"
+        ],
+        "why_in_news": "Ethiopia–Somaliland Red Sea/Berbera port MoU tensions, Türkiye-mediated Ankara Declaration (Dec 2024–25) & Djibouti foreign military bases overlooking Bab-el-Mandeb.",
+        "strategic_significance": "Landlocked Ethiopia seeks direct maritime access on the Gulf of Aden; Djibouti hosts US, China (first overseas base), France & Japan bases.",
+        "tooltip_hook": "SEED states (Somalia, Ethiopia, Eritrea, Djibouti); Ethiopia–Somaliland Berbera port deal & Djibouti naval bases",
+        "tooltip_hook_hi": "SEED देश (सोमालिया, इथियोपिया, इरिट्रिया, जिबूती); इथियोपिया–सोमालीलैंड बरबेरा बंदरगाह समझौता व जिबूती सैन्य अड्डे"
+      },
+      "quick_facts": [
+        "Classic UPSC mnemonic SEED: Somalia, Ethiopia, Eritrea, Djibouti (Kenya & Sudan are NOT strictly part of the 4 core Horn of Africa countries).",
+        "2024–26 News: Landlocked Ethiopia’s controversial MoU with breakaway Somaliland for a 20 km sea-access corridor near Berbera Port sparked crisis with Somalia (mediated via Ankara Declaration).",
+        "Djibouti guards Bab-el-Mandeb and uniquely hosts simultaneous military bases of the US, China, France, Italy, and Japan."
+      ],
+      "quick_facts_hi": [
+        "SEED देश: सोमालिया, इथियोपिया, इरिट्रिया, जिबूती; स्थलबद्ध इथियोपिया का सोमालीलैंड (बरबेरा पोर्ट) समझौता चर्चा में।"
+      ]
+    },
+    {
+      "slug": "greenland-arctic-passage",
+      "name": "Greenland & Arctic Sea Routes (GIUK Gap)",
+      "name_hi": "ग्रीनलैंड एवं आर्कटिक समुद्री मार्ग",
+      "region": "world",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_world",
+      "category": "places_in_news_world",
+      "state_or_country": "Greenland (Autonomous Territory of Denmark)",
+      "era_or_period": null,
+      "lat": 72,
+      "lng": -42,
+      "zoom_level": 3,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Greenland & Arctic",
+        "short_label_hi": "ग्रीनलैंड व आर्कटिक",
+        "label_tier": 1,
+        "year_tag": "2025–26",
+        "bordering": [
+          "Arctic Ocean (N)",
+          "Baffin Bay / Davis Strait (W)",
+          "Denmark Strait / Iceland (E)"
+        ],
+        "why_in_news": "2025–26 geopolitical spotlight over US strategic interest in Greenland, rare earth / critical mineral deposits, Pituffik (Thule) Space Base & melting Northwest/Northern Sea Routes.",
+        "strategic_significance": "World’s largest island; guards the NATO GIUK (Greenland–Iceland–UK) naval choke-gap and holds vast untapped Rare Earth Elements (Kvanefjeld/Tanbreez).",
+        "tooltip_hook": "2025–26 Arctic hotspot: Autonomous Danish territory, Rare Earths, GIUK Gap & melting Northwest Passage",
+        "tooltip_hook_hi": "2025–26 आर्कटिक हॉटस्पॉट: डेनमार्क का स्वायत्त क्षेत्र, दुर्लभ मृदा खनिज, GIUK गैप व पिघलता आर्कटिक मार्ग"
+      },
+      "quick_facts": [
+        "World’s largest non-continental island — an autonomous territory within the Kingdom of Denmark (geographically North America, politically linked to Europe).",
+        "2025–26 Global News: Geopolitical tussle over Greenland’s critical minerals (Rare Earths, graphite, zinc), US Pituffik Space Base, and control of emerging ice-free Arctic sea lanes.",
+        "India is an Observer in the Arctic Council and operates the Himadri research station at Ny-Ålesund (Svalbard, Norway)."
+      ],
+      "quick_facts_hi": [
+        "डेनमार्क का स्वायत्त क्षेत्र (विश्व का सबसे बड़ा द्वीप); 2025–26 में दुर्लभ मृदा खनिज, GIUK गैप व आर्कटिक मार्गों हेतु चर्चा में।"
+      ]
+    },
+    {
+      "slug": "lithium-triangle-andes",
+      "name": "Lithium Triangle (ABC Salt Flats)",
+      "name_hi": "लिथियम त्रिभुज (चिली–अर्जेंटीना–बोलीविया)",
+      "region": "world",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_world",
+      "category": "places_in_news_world",
+      "state_or_country": "Argentina / Bolivia / Chile",
+      "era_or_period": null,
+      "lat": -22.2,
+      "lng": -67.3,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2023
+      ],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Lithium Triangle",
+        "short_label_hi": "लिथियम त्रिभुज",
+        "label_tier": 1,
+        "year_tag": "2025–26",
+        "bordering": [
+          "Argentina (Salar del Hombre Muerto)",
+          "Bolivia (Salar de Uyuni)",
+          "Chile (Salar de Atacama)"
+        ],
+        "why_in_news": "India’s KABIL signed historic ₹200 Cr lithium brine exploration agreement in Catamarca (Argentina, 2024–25) under National Critical Mineral Mission.",
+        "strategic_significance": "Holds >55% of global lithium brine reserves (\"White Gold\") vital for EV batteries and grid-scale renewable storage.",
+        "tooltip_hook": "Argentina–Bolivia–Chile (ABC) salars holding >55% global lithium; India’s KABIL acquired 5 lithium blocks in Catamarca (Argentina)",
+        "tooltip_hook_hi": "अर्जेंटीना–बोलीविया–चिली (ABC) में विश्व का >55% लिथियम; भारत के KABIL ने अर्जेंटीना में 5 लिथियम ब्लॉक लिए"
+      },
+      "quick_facts": [
+        "Andean salt-flat triad — Salar de Uyuni (Bolivia), Salar de Atacama (Chile), and Salar del Hombre Muerto (Argentina) — holding >55% of Earth’s known lithium reserves.",
+        "India’s Khanij Bidesh India Ltd (KABIL) inked its first overseas lithium exploration deal for 5 brine blocks in Catamarca province, Argentina (2024–25)."
+      ],
+      "quick_facts_hi": [
+        "बोलिविया (सालार दे उयूनी), चिली (अटाकामा) व अर्जेंटीना के नमक मैदानों में विश्व का >55% लिथियम भंडार; भारत के KABIL का अर्जेंटीना से समझौता।"
+      ]
+    },
+    {
+      "slug": "chabahar-port-imec-corridor",
+      "name": "Chabahar Port & IMEC Corridor Hub",
+      "name_hi": "चाबहार बंदरगाह एवं IMEC कॉरिडोर",
+      "region": "world",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_world",
+      "category": "places_in_news_world",
+      "state_or_country": "Iran (Sistan-Baluchestan) / Gulf of Oman",
+      "era_or_period": null,
+      "lat": 25.2919,
+      "lng": 60.643,
+      "zoom_level": 6,
+      "is_free_sample": true,
+      "pyq_years": [
+        2017,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Chabahar & IMEC",
+        "short_label_hi": "चाबहार व IMEC",
+        "label_tier": 1,
+        "year_tag": "2025–26",
+        "bordering": [
+          "Gulf of Oman (outside Strait of Hormuz!)",
+          "~72 km west of Gwadar (Pakistan)",
+          "IMEC: India → UAE → Saudi → Jordan → Haifa → Europe"
+        ],
+        "why_in_news": "India signed landmark 10-year long-term contract (May 2024–25) via IPGL to operate Shahid Beheshti Terminal; parallel India–UAE–EU push to operationalize IMEC.",
+        "strategic_significance": "Iran’s ONLY oceanic deep-water port outside the Strait of Hormuz — bypasses Pakistan to connect India with Afghanistan, Central Asia & INSTC.",
+        "tooltip_hook": "India’s 10-yr Shahid Beheshti contract (Gulf of Oman, outside Hormuz) + parallel IMEC (Mumbai–Fujairah–Haifa–Piraeus) push",
+        "tooltip_hook_hi": "ओमान की खाड़ी में भारत का 10-वर्षीय चाबहार (शाहिद बेहेश्ती) समझौता व समानांतर IMEC कॉरिडोर पहल"
+      },
+      "quick_facts": [
+        "Located on the Makran Coast (Gulf of Oman) OUTSIDE the Strait of Hormuz, ~72 km west of China-backed Gwadar Port (Pakistan).",
+        "In May 2024, India Ports Global Ltd (IPGL) signed a landmark 10-year contract to equip and operate the Shahid Beheshti Terminal (connecting to INSTC & Central Asia).",
+        "Parallel IMEC (India–Middle East–Europe Economic Corridor) links Indian west coast ports → UAE → Saudi Arabia → Jordan → Haifa (Israel) → Europe via rail, clean hydrogen pipeline & submarine optical cables."
+      ],
+      "quick_facts_hi": [
+        "होर्मुज़ जलडमरूमध्य के बाहर ओमान की खाड़ी में ईरान का एकमात्र महासागरीय बंदरगाह; भारत (IPGL) का 10-वर्षीय शाहिद बेहेश्ती समझौता।",
+        "समानांतर IMEC कॉरिडोर भारत को UAE, सऊदी अरब, जॉर्डन व हाइफ़ा के रास्ते यूरोप से जोड़ता है।"
+      ]
+    },
+    {
+      "slug": "great-nicobar-transshipment-port-news",
+      "name": "Great Nicobar Transshipment Port (Galathea Bay)",
+      "name_hi": "ग्रेट निकोबार ट्रांसशिपमेंट पोर्ट (गैलेथिया खाड़ी)",
+      "region": "india",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_india",
+      "category": "places_in_news_india",
+      "state_or_country": "Andaman & Nicobar Islands",
+      "era_or_period": null,
+      "lat": 6.818,
+      "lng": 93.868,
+      "zoom_level": 8,
+      "is_free_sample": true,
+      "pyq_years": [
+        2024
+      ],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Galathea Bay Port",
+        "short_label_hi": "गैलेथिया खाड़ी पोर्ट",
+        "label_tier": 1,
+        "year_tag": "2025–26",
+        "why_in_news": "Notified as India’s 13th Major Port (Sept 2024–25) — ₹72,000+ Cr International Container Transshipment Port (ICTP) ~40 nautical miles from Malacca East–West shipping lane.",
+        "strategic_significance": "Captures Indian transshipment cargo currently routed via Colombo, Singapore & Port Klang while strengthening Indo-Pacific maritime domain awareness.",
+        "tooltip_hook": "2025–26 News: Galathea Bay notified as India’s 13th Major Port (ICTP) just 40 nm from Malacca shipping lane; NGT/ecology debate",
+        "tooltip_hook_hi": "2025–26 चर्चा: गैलेथिया खाड़ी को भारत का 13वाँ प्रमुख बंदरगाह (ICTP) अधिसूचित; मलक्का मार्ग से मात्र 40 नॉटिकल मील दूर"
+      },
+      "quick_facts": [
+        "Galathea Bay on Great Nicobar Island was officially notified as India’s 13th Major Port to host a 16-million-TEU International Container Transshipment Port (ICTP).",
+        "Natural 20 m deep draft located just ~40 nautical miles from the main East–West international shipping lane entering the Malacca Strait.",
+        "Debated in NGT/Parliament over tropical forest diversion, coral translocation, Giant Leatherback Turtle nesting, and Shompen PVTG rights."
+      ],
+      "quick_facts_hi": [
+        "गैलेथिया खाड़ी को भारत का 13वाँ प्रमुख बंदरगाह अधिसूचित किया गया (मलक्का अंतर्राष्ट्रीय शिपिंग मार्ग के निकट 20 मी प्राकृतिक गहराई)।",
+        "लेदरबैक कछुओं, प्रवाल भित्तियों व शोम्पेन जनजाति के संरक्षण को लेकर पर्यावरणीय चर्चा में।"
+      ]
+    },
+    {
+      "slug": "z-morh-zojila-tunnel-corridor-news",
+      "name": "Z-Morh (Sonamarg) & Zoji La Tunnel Corridor",
+      "name_hi": "ज़ेड-मोड़ (सोनमर्ग) एवं ज़ोजिला सुरंग कॉरिडोर",
+      "region": "india",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_india",
+      "category": "places_in_news_india",
+      "state_or_country": "Jammu & Kashmir / Ladakh (NH-1)",
+      "era_or_period": null,
+      "lat": 34.3025,
+      "lng": 75.2915,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Z-Morh & Zoji La Tunnel",
+        "short_label_hi": "ज़ेड-मोड़ / ज़ोजिला सुरंग",
+        "label_tier": 2,
+        "year_tag": "2025–26",
+        "why_in_news": "6.5 km Z-Morh (Sonamarg) Tunnel inaugurated in Jan 2025 giving Sonamarg all-weather connectivity; paired with Asia’s longest bi-directional 13.1 km Zoji La Tunnel.",
+        "strategic_significance": "Guarantees 365-day strategic military & civilian access along NH-1 from Srinagar Valley to Kargil, Dras, and Leh (Ladakh).",
+        "tooltip_hook": "Jan 2025: 6.5 km Z-Morh (Sonamarg) Tunnel inaugurated on NH-1; pairs with 13.1 km Zoji La Tunnel for all-weather Ladakh access",
+        "tooltip_hook_hi": "जनवरी 2025: NH-1 पर 6.5 किमी ज़ेड-मोड़ (सोनमर्ग) सुरंग का उद्घाटन; ज़ोजिला सुरंग के साथ लद्दाख को बारहमासी संपर्क"
+      },
+      "quick_facts": [
+        "The 6.5 km Z-Morh (Sonamarg) Tunnel between Gagangir and Sonamarg on NH-1 was inaugurated in January 2025, eliminating winter avalanche cutoffs.",
+        "Pairs with the upcoming 13.1 km Zoji La Tunnel (~3,528 m elevation — Asia’s longest bi-directional high-altitude tunnel) to ensure 24×7 all-weather Srinagar–Kargil–Leh connectivity."
+      ],
+      "quick_facts_hi": [
+        "जनवरी 2025 में NH-1 पर 6.5 किमी ज़ेड-मोड़ (सोनमर्ग) सुरंग उद्घाटित; 13.1 किमी ज़ोजिला सुरंग के साथ श्रीनगर–कारगिल–लेह को बारहमासी संपर्क।"
+      ]
+    },
+    {
+      "slug": "reasi-lithium-belt-jk-news",
+      "name": "Reasi Lithium Belt (Salal–Haimana) & Chenab Rail Bridge",
+      "name_hi": "रियासी लिथियम पट्टी (सलाल–हैमाना) एवं चिनाब रेल पुल",
+      "region": "india",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_india",
+      "category": "places_in_news_india",
+      "state_or_country": "Jammu & Kashmir (Reasi)",
+      "era_or_period": null,
+      "lat": 33.148,
+      "lng": 74.835,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2024
+      ],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Reasi (Lithium / Chenab)",
+        "short_label_hi": "रियासी (लिथियम / चिनाब)",
+        "label_tier": 2,
+        "year_tag": "2025–26",
+        "why_in_news": "GSI’s 5.9 million tonnes inferred (G3) lithium deposit in Salal–Haimana (bauxite-hosted claystone) under National Critical Mineral Mission + USBRL Chenab Arch Bridge trials (2024–26).",
+        "strategic_significance": "Boosts India’s EV battery mineral self-reliance alongside the world’s highest railway arch bridge (359 m above Chenab River) completing Kashmir rail connectivity.",
+        "tooltip_hook": "Salal–Haimana (Reasi): 5.9 MT inferred lithium deposit + world’s highest Chenab Railway Arch Bridge (359 m, USBRL 2025)",
+        "tooltip_hook_hi": "सलाल–हैमाना (रियासी): 5.9 मिलियन टन अनुमानित लिथियम भंडार व विश्व का सबसे ऊँचा चिनाब रेलवे आर्च ब्रिज (359 मी)"
+      },
+      "quick_facts": [
+        "Geological Survey of India (GSI) established 5.9 million tonnes of G3 inferred lithium resources in Salal–Haimana (Reasi district, J&K) — hosted in bauxitic claystone (unlike South American brines or Australian pegmatites).",
+        "Reasi also hosts the 359-m high Chenab Railway Arch Bridge (world’s highest railway bridge, part of Udhampur–Srinagar–Baramulla Rail Link — USBRL) completing full Kashmir Valley rail link in 2025."
+      ],
+      "quick_facts_hi": [
+        "रियासी (सलाल–हैमाना) में GSI द्वारा 5.9 मिलियन टन अनुमानित लिथियम भंडार की खोज और चिनाब नदी पर विश्व का सबसे ऊँचा (359 मी) रेलवे आर्च ब्रिज।"
+      ]
+    },
+    {
+      "slug": "ratapani-tiger-reserve-57th-news",
+      "name": "Ratapani Tiger Reserve (India’s 57th TR)",
+      "name_hi": "रातापानी टाइगर रिज़र्व (भारत का 57वाँ TR)",
+      "region": "india",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_india",
+      "category": "places_in_news_india",
+      "state_or_country": "Madhya Pradesh (Raisen / Sehore)",
+      "era_or_period": null,
+      "lat": 22.92,
+      "lng": 77.65,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Ratapani (57th TR)",
+        "short_label_hi": "रातापानी (57वाँ TR)",
+        "label_tier": 2,
+        "year_tag": "2025–26",
+        "why_in_news": "Notified in December 2024 as India’s 57th Tiger Reserve (8th in Madhya Pradesh) — right on the outskirts of Bhopal enclosing UNESCO Bhimbetka Rock Shelters!",
+        "strategic_significance": "Protects urban-fringe Vindhyan teak forests and the Kolar River catchment along with UNESCO prehistoric rock art.",
+        "tooltip_hook": "Notified Dec 2024 as India’s 57th Tiger Reserve (MP’s 8th); encloses UNESCO Bhimbetka Rock Shelters & Kolar River",
+        "tooltip_hook_hi": "दिसंबर 2024 में भारत का 57वाँ टाइगर रिज़र्व घोषित (MP का 8वाँ); यूनेस्को भीमबेटका शैलाश्रय इसके भीतर स्थित"
+      },
+      "quick_facts": [
+        "Officially notified in December 2024 as India’s 57th Tiger Reserve (after Guru Ghasidas–Tamor Pingla in Chhattisgarh became 56th).",
+        "Located in the Vindhya Hills spanning Raisen & Sehore districts right beside Bhopal — uniquely encloses the UNESCO World Heritage Bhimbetka Rock Shelters.",
+        "Drained by the Kolar River (tributary of Narmada) and forms a crucial tiger corridor with Satpura."
+      ],
+      "quick_facts_hi": [
+        "दिसंबर 2024 में भारत का 57वाँ (और मध्य प्रदेश का 8वाँ) टाइगर रिज़र्व अधिसूचित; भीमबेटका शैलाश्रय इसी के भीतर स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "madhav-tiger-reserve-58th-news",
+      "name": "Madhav National Park Tiger Reserve (India’s 58th TR)",
+      "name_hi": "माधव राष्ट्रीय उद्यान टाइगर रिज़र्व (भारत का 58वाँ TR)",
+      "region": "india",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_india",
+      "category": "places_in_news_india",
+      "state_or_country": "Madhya Pradesh (Shivpuri)",
+      "era_or_period": null,
+      "lat": 25.43,
+      "lng": 77.7,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Madhav (58th TR)",
+        "short_label_hi": "माधव (58वाँ TR)",
+        "label_tier": 2,
+        "year_tag": "2025–26",
+        "why_in_news": "Notified in March 2025 as India’s 58th Tiger Reserve (Madhya Pradesh’s 9th — highest in India!), linking Kuno National Park & Ranthambore landscape.",
+        "strategic_significance": "Contains Sakhya Sagar (Ramsar Wetland) and Madhav Sagar lakes; strengthens the Chambal–Vindhyan predator corridor.",
+        "tooltip_hook": "March 2025: India’s 58th Tiger Reserve (MP’s 9th!); houses Sakhya Sagar Ramsar site & bridges Kuno–Ranthambore corridor",
+        "tooltip_hook_hi": "मार्च 2025: भारत का 58वाँ टाइगर रिज़र्व (MP का 9वाँ!); साख्य सागर रामसर स्थल यहीं स्थित"
+      },
+      "quick_facts": [
+        "Notified in March 2025 as India’s 58th Tiger Reserve (making Madhya Pradesh home to 9 Tiger Reserves — the highest in India).",
+        "Located in the northern Vindhyan hills of Shivpuri district — includes Sakhya Sagar Lake (a designated Ramsar Wetland) and George Castle.",
+        "Forms a strategic wildlife corridor connecting Kuno National Park (Project Cheetah) with Ranthambore Tiger Reserve."
+      ],
+      "quick_facts_hi": [
+        "मार्च 2025 में भारत का 58वाँ टाइगर रिज़र्व अधिसूचित (मध्य प्रदेश में सर्वाधिक 9 टाइगर रिज़र्व); साख्य सागर रामसर झील यहीं स्थित है।"
+      ]
+    },
+    {
+      "slug": "khecheopalri-udhwa-new-ramsar-2025",
+      "name": "Khecheopalri Wetland (Sikkim’s 1st Ramsar Site, 2025)",
+      "name_hi": "खेचियोपालरी आर्द्रभूमि (सिक्किम का प्रथम रामसर स्थल, 2025)",
+      "region": "india",
+      "subject_pillar": "current_affairs",
+      "sub_category": "places_in_news_india",
+      "category": "places_in_news_india",
+      "state_or_country": "Sikkim (with Udhwa Lake Jharkhand & Sakkarakottai TN)",
+      "era_or_period": null,
+      "lat": 27.349,
+      "lng": 88.188,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "hotspot",
+        "short_label": "Khecheopalri (Ramsar 2025)",
+        "short_label_hi": "खेचियोपालरी (रामसर 2025)",
+        "label_tier": 2,
+        "year_tag": "2025–26",
+        "why_in_news": "February 2025 (World Wetlands Day): Khecheopalri became Sikkim’s FIRST Ramsar site alongside Udhwa Lake (Jharkhand’s 1st) and Sakkarakottai & Therthangal (Tamil Nadu), taking India to 89+ Ramsar sites (highest in Asia!).",
+        "strategic_significance": "Sacred peatland-rimmed wishing lake revered by both Buddhists and Hindus; marks India’s rapid Ramsar expansion across Himalayan & eastern states.",
+        "tooltip_hook": "Feb 2025: Sikkim’s 1st Ramsar site (alongside Jharkhand’s 1st Udhwa Lake & TN’s Sakkarakottai/Therthangal → 89+ Indian Ramsar sites)",
+        "tooltip_hook_hi": "फ़रवरी 2025: सिक्किम का पहला रामसर स्थल (झारखंड के पहले उधवा झील व TN के साक्कराकोट्टई के साथ भारत में 89+ रामसर स्थल)"
+      },
+      "quick_facts": [
+        "Designated in February 2025 as SIKKIM’s FIRST Ramsar Wetland (alongside Udhwa Lake Bird Sanctuary — JHARKHAND’s FIRST Ramsar site, and Sakkarakottai & Therthangal in Tamil Nadu).",
+        "India leads all of Asia with 89+ Ramsar Wetlands (Tamil Nadu has the highest state count at 20).",
+        "Sacred Himalayan peatland \"Wishing Lake\" revered by both Buddhists (Padmasambhava) and Hindus in West Sikkim (Gyalshing)."
+      ],
+      "quick_facts_hi": [
+        "फ़रवरी 2025 में सिक्किम का पहला रामसर स्थल घोषित (साथ ही उधवा झील झारखंड का पहला रामसर स्थल बना; तमिलनाडु में सर्वाधिक 20 रामसर स्थल)।"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "world-pyq-2024-red-sea-salinity-river-inflow",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2024,
+      "question_format": "statement_assertion",
+      "topic": "World Seas & Hydrology",
+      "concept_cluster": "world_seas_bordering",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 61,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "red-sea-suez-corridor",
+        "bab-el-mandeb-strait"
+      ],
+      "subject": "Geography",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following statements with reference to the Red Sea (UPSC CSE 2024):",
+      "question_text_hi": "लाल सागर के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए (UPSC CSE 2024):",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Red Sea receives very little precipitation in any form.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "No water enters the Red Sea from rivers.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "लाल सागर में किसी भी रूप में बहुत कम वर्षण होता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "लाल सागर में नदियों से जल प्रवेश नहीं करता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "No water enters",
+        "Red Sea"
+      ],
+      "trap_keywords_hi": [
+        "नदियों से जल प्रवेश नहीं करता"
+      ],
+      "explanation": "Both statements are TRUE (UPSC 2024 official key). Flanked by hyper-arid Arabian and Nubian deserts, the Red Sea receives almost negligible rainfall and has ZERO perennial rivers flowing into it.",
+      "explanation_hi": "दोनों कथन सत्य हैं (UPSC 2024 आधिकारिक कुंजी): शुष्क मरुस्थलों से घिरे लाल सागर में अत्यल्प वर्षा होती है और कोई बारहमासी नदी इसमें नहीं गिरती।",
+      "step_by_step_logic": [
+        "Hyper-arid divergent rift sea → negligible rain + zero perennial rivers → C."
+      ],
+      "step_by_step_logic_hi": [
+        "दोनों कथन सत्य हैं → विकल्प C।"
+      ]
+    },
+    {
+      "slug": "world-pyq-2019-seas-bordering-countries-matching",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2019,
+      "question_format": "how_many_pairs",
+      "topic": "World Seas & Bordering Countries",
+      "concept_cluster": "world_seas_bordering",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 52,
+      "signal_tags": [
+        "PYQ_DIRECT",
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "black-sea-littoral",
+        "caspian-sea-five-states",
+        "red-sea-suez-corridor",
+        "dead-sea-levant"
+      ],
+      "subject": "Geography",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of Seas and Bordering Countries (adapted from UPSC CSE 2019):",
+      "question_text_hi": "सागरों और उनसे सीमा साझा करने वाले देशों के निम्नलिखित युग्मों पर विचार कीजिए (UPSC CSE 2019 आधारित):",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Black Sea — Croatia",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Caspian Sea — Kazakhstan",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Red Sea — Syria",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Dead Sea — Jordan",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "काला सागर — क्रोएशिया",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "कैस्पियन सागर — कज़ाखस्तान",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "लाल सागर — सीरिया",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "मृत सागर — जॉर्डन",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "Croatia",
+        "Syria"
+      ],
+      "trap_keywords_hi": [
+        "क्रोएशिया",
+        "सीरिया"
+      ],
+      "explanation": "Caspian Sea–Kazakhstan (TARIK) and Dead Sea–Jordan are correct. Croatia borders the ADRIATIC Sea (not Black Sea — GURT-BR), and Syria borders the MEDITERRANEAN Sea (not Red Sea — DESSEY).",
+      "explanation_hi": "कैस्पियन–कज़ाखस्तान व मृत सागर–जॉर्डन सही हैं; क्रोएशिया एड्रियाटिक सागर से और सीरिया भूमध्य सागर से सीमा बनाता है → केवल दो युग्म (B)।",
+      "step_by_step_logic": [
+        "GURT-BR (no Croatia), TARIK (Kazakhstan ✓), DESSEY (no Syria), Dead Sea (Jordan ✓) → B."
+      ],
+      "step_by_step_logic_hi": [
+        "केवल युग्म 2 व 4 सही → B।"
+      ]
+    },
+    {
+      "slug": "world-pyq-2020-mekong-danube-outflow-seas",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2020,
+      "question_format": "how_many_pairs",
+      "topic": "World Major Rivers & Outflow Seas",
+      "concept_cluster": "world_rivers_outflow",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 50,
+      "signal_tags": [
+        "PYQ_DIRECT",
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "mekong-river-se-asia",
+        "danube-river-europe",
+        "nile-river-africa",
+        "tigris-euphrates-mesopotamia"
+      ],
+      "subject": "Geography",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of major World Rivers and the seas they flow into (adapted from UPSC CSE 2020):",
+      "question_text_hi": "विश्व की प्रमुख नदियों और उनके मुहाने (सागर) के निम्नलिखित युग्मों पर विचार कीजिए (UPSC CSE 2020 आधारित):",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Mekong — Andaman Sea",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Danube — Black Sea",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Nile — Mediterranean Sea",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Tigris–Euphrates — Persian Gulf",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "मेकांग — अंडमान सागर",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "डेन्यूब — काला सागर",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "नील — भूमध्य सागर",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "दजला–फ़रात — फारस की खाड़ी",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Mekong",
+        "Andaman Sea"
+      ],
+      "trap_keywords_hi": [
+        "मेकांग",
+        "अंडमान सागर"
+      ],
+      "explanation": "UPSC 2020 classic trap: Mekong flows into the SOUTH CHINA SEA (Vietnam delta), NOT the Andaman Sea (Salween & Irrawaddy enter Andaman Sea). Danube→Black Sea, Nile→Mediterranean, Tigris–Euphrates→Persian Gulf are all correct.",
+      "explanation_hi": "मेकांग दक्षिण चीन सागर में गिरती है (अंडमान सागर में साल्वीन/इरावदी गिरती हैं)। शेष तीनों युग्म सही हैं → विकल्प C।",
+      "step_by_step_logic": [
+        "Mekong = South China Sea (not Andaman Sea) → Only three pairs (C)."
+      ],
+      "step_by_step_logic_hi": [
+        "मेकांग दक्षिण चीन सागर में गिरती है → केवल तीन युग्म (C)।"
+      ]
+    },
+    {
+      "slug": "world-straits-chokepoints-water-bodies-matching",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "how_many_pairs",
+      "topic": "Global Maritime Straits & Chokepoints",
+      "concept_cluster": "world_chokepoints",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 63,
+      "signal_tags": [
+        "HOW_MANY_PAIRS"
+      ],
+      "location_slugs": [
+        "bab-el-mandeb-strait",
+        "strait-of-hormuz",
+        "kerch-strait-crimea",
+        "strait-of-gibraltar"
+      ],
+      "subject": "Geography",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of Strategic Straits and the water bodies they connect:",
+      "question_text_hi": "सामरिक जलडमरूमध्यों और उनके द्वारा जोड़े जाने वाले जल निकायों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Bab-el-Mandeb — Red Sea and Gulf of Aden",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Strait of Hormuz — Persian Gulf and Gulf of Oman",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Kerch Strait — Sea of Azov and Black Sea",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Strait of Gibraltar — Atlantic Ocean and Black Sea",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बाब-अल-मंदेब — लाल सागर और अदन की खाड़ी",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "होर्मुज़ — फारस की खाड़ी और ओमान की खाड़ी",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "केर्च — अज़ोव सागर और काला सागर",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "जिब्राल्टर — अटलांटिक महासागर और काला सागर",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Gibraltar",
+        "Black Sea"
+      ],
+      "trap_keywords_hi": [
+        "जिब्राल्टर",
+        "काला सागर"
+      ],
+      "explanation": "Pairs 1, 2, and 3 are correct. Strait of Gibraltar connects the Atlantic Ocean to the MEDITERRANEAN Sea (not Black Sea).",
+      "explanation_hi": "युग्म 1, 2 व 3 सही हैं; जिब्राल्टर अटलांटिक को भूमध्य सागर से जोड़ता है → विकल्प C।",
+      "step_by_step_logic": [
+        "Gibraltar = Atlantic ↔ Mediterranean → Only three pairs (C)."
+      ],
+      "step_by_step_logic_hi": [
+        "जिब्राल्टर = अटलांटिक–भूमध्य सागर → केवल तीन युग्म (C)।"
+      ]
+    },
+    {
+      "slug": "world-suez-vs-panama-canal-comparison",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": null,
+      "question_format": "statement_assertion",
+      "topic": "Global Maritime Canals",
+      "concept_cluster": "world_chokepoints",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 58,
+      "signal_tags": [
+        "CURRENT_STATIC",
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "suez-canal-egypt",
+        "panama-canal-americas"
+      ],
+      "subject": "Geography",
+      "module_name": "Interactive Mapping",
+      "question_text": "With reference to the Suez Canal and the Panama Canal, consider the following statements:",
+      "question_text_hi": "स्वेज़ नहर और पनामा नहर के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Suez Canal is a sea-level waterway with no locks, whereas the Panama Canal relies on freshwater locks fed by Lake Gatun.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "El Niño–induced droughts in Central America directly restrict daily vessel transits through the Panama Canal.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Both canals lie entirely in the Eastern Hemisphere.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "स्वेज़ नहर समुद्र-तल पर लॉक-मुक्त जलमार्ग है, जबकि पनामा नहर गैटुन झील से पोषित मीठे पानी की लॉक प्रणाली पर निर्भर है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "मध्य अमेरिका में अल-नीनो जनित सूखे से पनामा नहर में जहाजों का पारगमन सीधे प्रभावित होता है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "दोनों नहरें पूर्णतः पूर्वी गोलार्ध में स्थित हैं।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Eastern Hemisphere"
+      ],
+      "trap_keywords_hi": [
+        "पूर्वी गोलार्ध"
+      ],
+      "explanation": "Statements 1 and 2 are accurate (Panama’s Lake Gatun drought was major 2023–25 global supply-chain news). Statement 3 is false: Panama (~79°W) lies in the Western Hemisphere.",
+      "explanation_hi": "कथन 1 व 2 सत्य हैं; पनामा नहर पश्चिमी गोलार्ध (~79°W) में स्थित है → विकल्प A।",
+      "step_by_step_logic": [
+        "Panama = Western Hemisphere → Statement 3 false → A."
+      ],
+      "step_by_step_logic_hi": [
+        "पनामा पश्चिमी गोलार्ध में है → विकल्प A।"
+      ]
+    },
+    {
+      "slug": "world-aral-sea-desiccation-central-asia",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2018,
+      "question_format": "mapping",
+      "topic": "Shrinking Lakes & Central Asia",
+      "concept_cluster": "world_seas_bordering",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 67,
+      "signal_tags": [
+        "PYQ_DIRECT"
+      ],
+      "location_slugs": [
+        "aral-sea-central-asia",
+        "caspian-sea-five-states"
+      ],
+      "subject": "Geography",
+      "module_name": "Interactive Mapping",
+      "question_text": "Which of the following water bodies, straddling Kazakhstan and Uzbekistan and fed by the Amu Darya and Syr Darya, shrank by over 90% into the Aralkum Desert (UPSC CSE 2018 theme)?",
+      "question_text_hi": "कज़ाखस्तान व उज़्बेकिस्तान की सीमा पर स्थित कौन-सा जलाशय अमू दरिया व सिर दरिया के जल मोड़ने से >90% सूखकर अरलकुम मरुस्थल बन गया?",
+      "statements": [],
+      "statements_hi": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Aral Sea"
+        },
+        {
+          "key": "B",
+          "text": "Lake Balkhash"
+        },
+        {
+          "key": "C",
+          "text": "Lake Baikal"
+        },
+        {
+          "key": "D",
+          "text": "Caspian Sea"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "अरल सागर"
+        },
+        {
+          "key": "B",
+          "text": "बाल्खश झील"
+        },
+        {
+          "key": "C",
+          "text": "बैकाल झील"
+        },
+        {
+          "key": "D",
+          "text": "कैस्पियन सागर"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Kazakhstan and Uzbekistan",
+        "Amu Darya"
+      ],
+      "trap_keywords_hi": [
+        "कज़ाखस्तान व उज़्बेकिस्तान",
+        "अमू दरिया"
+      ],
+      "explanation": "The Aral Sea (between Kazakhstan and Uzbekistan) lost >90% of its volume due to massive Soviet cotton irrigation diversions from the Amu Darya and Syr Darya.",
+      "explanation_hi": "अरल सागर (कज़ाखस्तान–उज़्बेकिस्तान) अमू दरिया व सिर दरिया के जल के सिंचाई उपयोग से >90% सूख गया → A।",
+      "step_by_step_logic": [
+        "Amu Darya + Syr Darya + Kazakhstan/Uzbekistan = Aral Sea → A."
+      ],
+      "step_by_step_logic_hi": [
+        "अमू दरिया + सिर दरिया = अरल सागर → A।"
+      ]
+    },
+    {
+      "slug": "world-ca-2025-places-in-news-pairs-west-asia-africa",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "CSE",
+      "exam_year": 2025,
+      "question_format": "how_many_pairs",
+      "topic": "Places in News 2025–26 (World)",
+      "concept_cluster": "places_in_news_2025_26",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 54,
+      "signal_tags": [
+        "HOW_MANY_PAIRS",
+        "CURRENT_STATIC"
+      ],
+      "location_slugs": [
+        "golan-heights-levant",
+        "sudan-darfur-khartoum-news",
+        "horn-of-africa-somaliland-djibouti",
+        "sahel-region-west-africa"
+      ],
+      "subject": "Current Affairs",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of Regions / Landmarks frequently in the news (2024–26) and their Countries:",
+      "question_text_hi": "2024–26 में प्रायः समाचारों में रहे निम्नलिखित क्षेत्रों/स्थलों और उनके देशों के युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Litani River — Lebanon",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "El Fasher (Darfur) — Sudan",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Berbera Port — Somaliland / Somalia",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Philadelphi Corridor — Israel–Jordan Border",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "लितानी नदी — लेबनान",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "एल फाशेर (दारफुर) — सूडान",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बरबेरा बंदरगाह — सोमालीलैंड / सोमालिया",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "फिलाडेल्फी कॉरिडोर — इज़राइल–जॉर्डन सीमा",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Philadelphi Corridor",
+        "Israel–Jordan"
+      ],
+      "trap_keywords_hi": [
+        "फिलाडेल्फी कॉरिडोर",
+        "इज़राइल–जॉर्डन"
+      ],
+      "explanation": "Pairs 1, 2, and 3 are correctly matched. Pair 4 is FALSE: the Philadelphi Corridor is the 14 km border strip between the GAZA STRIP and EGYPT (not Israel–Jordan!).",
+      "explanation_hi": "युग्म 1, 2 व 3 सही हैं; फिलाडेल्फी कॉरिडोर गाज़ा पट्टी और मिस्र की सीमा पर स्थित है (इज़राइल–जॉर्डन नहीं!) → C।",
+      "step_by_step_logic": [
+        "Philadelphi Corridor = Gaza–Egypt border → Only three pairs (C)."
+      ],
+      "step_by_step_logic_hi": [
+        "फिलाडेल्फी कॉरिडोर = गाज़ा–मिस्र सीमा → केवल तीन युग्म (C)।"
+      ]
+    },
+    {
+      "slug": "world-ca-2025-chabahar-imec-strategic-corridors",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "CSE",
+      "exam_year": 2025,
+      "question_format": "statement_assertion",
+      "topic": "India Connectivity Corridors (Chabahar & IMEC)",
+      "concept_cluster": "places_in_news_2025_26",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 60,
+      "signal_tags": [
+        "CURRENT_STATIC",
+        "GEO_TRAP"
+      ],
+      "location_slugs": [
+        "chabahar-port-imec-corridor",
+        "strait-of-hormuz"
+      ],
+      "subject": "Current Affairs",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following statements regarding Chabahar Port and India’s West Asia connectivity:",
+      "question_text_hi": "चाबहार बंदरगाह और भारत की पश्चिम एशिया कनेक्टिविटी के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Chabahar Port is situated on the Gulf of Oman outside the Strait of Hormuz.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "India signed a 10-year long-term contract to operate the Shahid Beheshti Terminal at Chabahar.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Chabahar lies inside the Persian Gulf directly opposite Qatar.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "चाबहार बंदरगाह होर्मुज़ जलडमरूमध्य के बाहर ओमान की खाड़ी में स्थित है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "भारत ने चाबहार के शाहिद बेहेश्ती टर्मिनल के संचालन हेतु 10-वर्षीय दीर्घकालिक समझौता किया है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "चाबहार फारस की खाड़ी के भीतर कतर के ठीक सामने स्थित है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "inside the Persian Gulf"
+      ],
+      "trap_keywords_hi": [
+        "फारस की खाड़ी के भीतर"
+      ],
+      "explanation": "Statements 1 and 2 are TRUE. Chabahar’s biggest strategic advantage is that it sits on the open Gulf of Oman OUTSIDE the Strait of Hormuz (unlike Bandar Abbas inside the Strait).",
+      "explanation_hi": "कथन 1 व 2 सत्य हैं; चाबहार होर्मुज़ के बाहर खुले ओमान की खाड़ी तट पर स्थित है (फारस की खाड़ी के भीतर नहीं) → A।",
+      "step_by_step_logic": [
+        "Chabahar = Gulf of Oman (outside Hormuz) → 1 and 2 only (A)."
+      ],
+      "step_by_step_logic_hi": [
+        "चाबहार ओमान की खाड़ी में है → केवल 1 और 2 (A)।"
+      ]
+    },
+    {
+      "slug": "world-ca-2025-lithium-triangle-reasi-kabil",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "CSE",
+      "exam_year": 2025,
+      "question_format": "statement_assertion",
+      "topic": "Critical Minerals & Lithium Geopolitics",
+      "concept_cluster": "places_in_news_2025_26",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 64,
+      "signal_tags": [
+        "CURRENT_STATIC"
+      ],
+      "location_slugs": [
+        "lithium-triangle-andes",
+        "reasi-lithium-belt-jk-news",
+        "atacama-desert-chile"
+      ],
+      "subject": "Current Affairs",
+      "module_name": "Interactive Mapping",
+      "question_text": "With reference to global and Indian Lithium reserves frequently in the news, consider the following statements:",
+      "question_text_hi": "समाचारों में रहे वैश्विक और भारतीय लिथियम भंडारों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The South American \"Lithium Triangle\" consists of Argentina, Bolivia, and Chile.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "India’s Khanij Bidesh India Ltd (KABIL) signed a lithium exploration pact for blocks in Catamarca province, Argentina.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "In India, GSI discovered inferred lithium resources in Salal–Haimana of Reasi district (Jammu & Kashmir).",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "दक्षिण अमेरिकी \"लिथियम त्रिभुज\" में अर्जेंटीना, बोलीविया और चिली शामिल हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "भारत की KABIL ने अर्जेंटीना के कैटामार्का प्रांत में लिथियम अन्वेषण समझौता किया है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भारत में GSI ने जम्मू-कश्मीर के रियासी (सलाल–हैमाना) में अनुमानित लिथियम भंडार खोजे हैं।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "Lithium Triangle",
+        "KABIL",
+        "Reasi"
+      ],
+      "trap_keywords_hi": [
+        "लिथियम त्रिभुज",
+        "KABIL",
+        "रियासी"
+      ],
+      "explanation": "All three statements are accurate: ABC Lithium Triangle (>55% global reserves), KABIL’s 5 Catamarca brine blocks in Argentina, and GSI’s 5.9 MT G3 inferred deposit in Salal–Haimana (Reasi, J&K).",
+      "explanation_hi": "तीनों कथन पूर्णतः सही हैं → विकल्प D।",
+      "step_by_step_logic": [
+        "ABC = Argentina/Bolivia/Chile; KABIL = Catamarca; India = Reasi (J&K) → D."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों कथन सही हैं → D।"
+      ]
+    },
+    {
+      "slug": "india-ca-2025-new-tiger-reserves-ratapani-madhav",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "CSE",
+      "exam_year": 2025,
+      "question_format": "statement_assertion",
+      "topic": "Places in News 2025–26 (India Environment)",
+      "concept_cluster": "places_in_news_2025_26",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 58,
+      "signal_tags": [
+        "CURRENT_STATIC"
+      ],
+      "location_slugs": [
+        "ratapani-tiger-reserve-57th-news",
+        "madhav-tiger-reserve-58th-news",
+        "khecheopalri-udhwa-new-ramsar-2025"
+      ],
+      "subject": "Current Affairs",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following statements regarding newly notified Indian conservation hotspots (2024–25):",
+      "question_text_hi": "2024–25 में नव-अधिसूचित भारतीय संरक्षण स्थलों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Ratapani (57th) and Madhav National Park (58th) were notified as new Tiger Reserves in Madhya Pradesh.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Ratapani Tiger Reserve encloses the UNESCO World Heritage Bhimbetka Rock Shelters.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Khecheopalri Wetland became Sikkim’s first Ramsar site in February 2025.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "रातापानी (57वाँ) और माधव राष्ट्रीय उद्यान (58वाँ) मध्य प्रदेश में नए टाइगर रिज़र्व अधिसूचित हुए।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "रातापानी टाइगर रिज़र्व के भीतर यूनेस्को विश्व धरोहर भीमबेटका शैलाश्रय स्थित हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "फ़रवरी 2025 में खेचियोपालरी आर्द्रभूमि सिक्किम का पहला रामसर स्थल बना।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "57th",
+        "58th",
+        "Khecheopalri"
+      ],
+      "trap_keywords_hi": [
+        "57वाँ",
+        "58वाँ",
+        "खेचियोपालरी"
+      ],
+      "explanation": "All three 2024–25 conservation milestones are correct: Ratapani (57th TR, Dec 2024, enclosing Bhimbetka), Madhav NP (58th TR, March 2025), and Khecheopalri (Sikkim’s 1st Ramsar site, Feb 2025).",
+      "explanation_hi": "तीनों 2024–25 संरक्षण अद्यतन पूर्णतः सत्य हैं → विकल्प D।",
+      "step_by_step_logic": [
+        "57th=Ratapani (MP), 58th=Madhav (MP), Sikkim 1st Ramsar=Khecheopalri → D."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों कथन सही हैं → D।"
+      ]
+    },
+    {
+      "slug": "india-ca-2025-zmorph-great-nicobar-infrastructure",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "CSE",
+      "exam_year": 2025,
+      "question_format": "how_many_pairs",
+      "topic": "Places in News 2025–26 (India Infrastructure)",
+      "concept_cluster": "places_in_news_2025_26",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 62,
+      "signal_tags": [
+        "CURRENT_STATIC",
+        "HOW_MANY_PAIRS"
+      ],
+      "location_slugs": [
+        "z-morh-zojila-tunnel-corridor-news",
+        "great-nicobar-transshipment-port-news",
+        "reasi-lithium-belt-jk-news"
+      ],
+      "subject": "Current Affairs",
+      "module_name": "Interactive Mapping",
+      "question_text": "Consider the following pairs of Strategic Indian Infrastructure Projects in the news (2025–26) and their locations:",
+      "question_text_hi": "2025–26 में चर्चा में रहीं भारत की सामरिक अवसंरचना परियोजनाओं और उनके स्थानों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Z-Morh (Sonamarg) Tunnel — NH-1 (Jammu & Kashmir)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Galathea Bay International Container Transshipment Port — Great Nicobar",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Chenab Railway Arch Bridge (359 m) — Reasi (Jammu & Kashmir)",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "ज़ेड-मोड़ (सोनमर्ग) सुरंग — NH-1 (जम्मू-कश्मीर)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "गैलेथिया खाड़ी ट्रांसशिपमेंट पोर्ट — ग्रेट निकोबार",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "चिनाब रेलवे आर्च ब्रिज (359 मी) — रियासी (जम्मू-कश्मीर)",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "All three pairs"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "कोई नहीं"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "All three pairs"
+      ],
+      "trap_keywords_hi": [
+        "सभी तीन युग्म"
+      ],
+      "explanation": "All three strategic Indian projects are accurately paired with their locations: Z-Morh Tunnel (Sonamarg, NH-1), Galathea Bay ICTP (Great Nicobar — India’s 13th Major Port), and Chenab Arch Bridge (Reasi, J&K).",
+      "explanation_hi": "तीनों सामरिक परियोजना–स्थान युग्म सही सुमेलित हैं → विकल्प C।",
+      "step_by_step_logic": [
+        "All 3 high-priority 2025–26 Indian infrastructure anchors match → C."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों युग्म सही हैं → C।"
+      ]
+    },
+    {
+      "slug": "world-ca-2025-greenland-arctic-giuk-bering",
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "CSE",
+      "exam_year": 2025,
+      "question_format": "statement_assertion",
+      "topic": "Arctic Geopolitics & Greenland (2025–26)",
+      "concept_cluster": "places_in_news_2025_26",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 55,
+      "signal_tags": [
+        "CURRENT_STATIC"
+      ],
+      "location_slugs": [
+        "greenland-arctic-passage",
+        "bering-strait-arctic"
+      ],
+      "subject": "Current Affairs",
+      "module_name": "Interactive Mapping",
+      "question_text": "With reference to Arctic Geopolitics and Greenland frequently in the news (2025–26), consider the following statements:",
+      "question_text_hi": "2025–26 में चर्चा में रहे आर्कटिक भू-राजनीति व ग्रीनलैंड के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Greenland is an autonomous territory within the Kingdom of Denmark.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The International Date Line passes through the Bering Strait between Russia and Alaska.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "India’s Arctic research station \"Himadri\" is located in Greenland.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "ग्रीनलैंड डेनमार्क राजशाही के अंतर्गत एक स्वायत्त क्षेत्र है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अंतर्राष्ट्रीय तिथि रेखा रूस और अलास्का के बीच बेरिंग जलडमरूमध्य से गुजरती है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भारत का आर्कटिक अनुसंधान केंद्र \"हिमाद्री\" ग्रीनलैंड में स्थित है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Himadri",
+        "Greenland"
+      ],
+      "trap_keywords_hi": [
+        "हिमाद्री",
+        "ग्रीनलैंड"
+      ],
+      "explanation": "Statements 1 and 2 are TRUE. Statement 3 is a classic UPSC trap: India’s Arctic station \"Himadri\" is located at Ny-Ålesund in SVALBARD (Norway), NOT Greenland.",
+      "explanation_hi": "कथन 1 व 2 सत्य हैं; भारत का आर्कटिक अनुसंधान केंद्र \"हिमाद्री\" नॉर्वे के स्वालबार्ड (Ny-Ålesund) में स्थित है, ग्रीनलैंड में नहीं → A।",
+      "step_by_step_logic": [
+        "Himadri = Svalbard (Norway), not Greenland → 1 and 2 only (A)."
+      ],
+      "step_by_step_logic_hi": [
+        "हिमाद्री स्वालबार्ड (नॉर्वे) में है → केवल 1 और 2 (A)।"
+      ]
+    }
+  ]
+}

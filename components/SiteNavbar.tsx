@@ -18,6 +18,8 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { href: '/', en: 'Home', hi: 'होम' },
+  { href: '/explore', en: 'Explore', hi: 'सिलेबस ट्रेंड्स' },
+  { href: '/mapping', en: 'Mapping', hi: 'मैपिंग हब' },
   { href: '/tests', en: 'Tests', hi: 'टेस्ट लाइब्रेरी' },
   { href: '/mistake-vault', en: 'Mistake Vault', hi: 'मिस्टेक वॉल्ट' },
   { href: '/pricing', en: 'Pricing', hi: 'प्राइसिंग' },
@@ -45,7 +47,7 @@ export default function SiteNavbar() {
 
         <nav
           aria-label="Primary"
-          className={`hidden items-center gap-7 text-sm font-medium md:flex ${
+          className={`hidden items-center gap-5 text-sm font-medium md:flex lg:gap-7 ${
             isHi ? 'font-devanagari' : ''
           }`}
         >

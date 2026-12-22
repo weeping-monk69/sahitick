@@ -1,6 +1,10 @@
 import { createServerClient } from '@supabase/ssr';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
+import {
+  applySuperAdminOverride,
+  isSuperAdminEmail,
+} from '@/lib/accessControl';
 import type { Profile } from '@/types/diagnostic';
 
 // ============================================================================
@@ -151,9 +155,30 @@ export async function getServerAuthContext(): Promise<ServerAuthContext> {
     .eq('id', user.id)
     .maybeSingle();
 
+  let resolvedProfile = (profileData as Profile | null) ?? null;
+  if (resolvedProfile) {
+    resolvedProfile = applySuperAdminOverride({
+      ...resolvedProfile,
+      email: resolvedProfile.email || user.email || '',
+    });
+  } else if (isSuperAdminEmail(user.email)) {
+    resolvedProfile = {
+      id: user.id,
+      email: user.email ?? '',
+      full_name:
+        (user.user_metadata?.full_name as string | undefined) ?? 'Founder',
+      plan_tier: 'COMPLETE_PRO',
+      is_pro: true,
+      free_full_mocks_used: 0,
+      free_mini_drills_used: 0,
+      email_opt_in: true,
+      created_at: user.created_at ?? new Date().toISOString(),
+    };
+  }
+
   return {
     user,
-    profile: (profileData as Profile | null) ?? null,
+    profile: resolvedProfile,
     supabase,
   };
 }

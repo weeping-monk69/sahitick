@@ -6,7 +6,11 @@ import {
   SEED_QUESTIONS,
   SEED_QUIZZES,
 } from '@/data/seed_data';
-import { canAccessQuiz as checkQuizEntitlement } from '@/lib/accessControl';
+import {
+  applySuperAdminOverride,
+  canAccessQuiz as checkQuizEntitlement,
+  isSuperAdminEmail,
+} from '@/lib/accessControl';
 import type {
   Attempt,
   Profile,
@@ -232,7 +236,30 @@ export async function getActiveProfile(): Promise<{
           .single();
 
         if (!error && data) {
-          return { profile: data as Profile, source: 'supabase' };
+          const hydrated = applySuperAdminOverride({
+            ...(data as Profile),
+            email: (data as Profile).email || user.email || '',
+          });
+          return { profile: hydrated, source: 'supabase' };
+        }
+
+        if (isSuperAdminEmail(user.email)) {
+          return {
+            profile: {
+              id: user.id,
+              email: user.email ?? '',
+              full_name:
+                (user.user_metadata?.full_name as string | undefined) ??
+                'Founder',
+              plan_tier: 'COMPLETE_PRO',
+              is_pro: true,
+              free_full_mocks_used: 0,
+              free_mini_drills_used: 0,
+              email_opt_in: true,
+              created_at: user.created_at ?? new Date().toISOString(),
+            },
+            source: 'supabase',
+          };
         }
       }
     } catch {

@@ -414,7 +414,13 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
               {copy.shareCard}
             </a>
             <Link
-              href={`/quiz/${attempt.quiz_id}?mode=practice`}
+              href={
+                attempt.quiz_id
+                  ? `/quiz/${attempt.quiz_id}?mode=practice`
+                  : attempt.session_source === 'MAPPING'
+                    ? '/mapping'
+                    : '/explore'
+              }
               className={`inline-flex items-center gap-1.5 rounded-lg bg-[#1A1815] px-3 py-1.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2] ${bodyLangFont}`}
             >
               <RotateCcw className="h-3.5 w-3.5" />

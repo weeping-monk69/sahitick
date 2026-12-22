@@ -133,8 +133,49 @@ export interface RemainingFreeTrials {
   miniDrillsLimit: number;
 }
 
+// ============================================================================
+// Founder / Super Admin Override (Case-Insensitive, Env + Built-In)
+// ============================================================================
+
+const BUILTIN_SUPER_ADMIN_EMAILS = ['anmoly72@gmail.com'] as const;
+
+function getSuperAdminEmailSet(): Set<string> {
+  const set = new Set<string>(BUILTIN_SUPER_ADMIN_EMAILS);
+  const envRaw = process.env.NEXT_PUBLIC_SUPER_ADMIN_EMAILS ?? '';
+  for (const part of envRaw.split(/[,;\s]+/)) {
+    const cleaned = part.trim().toLowerCase();
+    if (cleaned) set.add(cleaned);
+  }
+  return set;
+}
+
+export function isSuperAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  return getSuperAdminEmailSet().has(email.trim().toLowerCase());
+}
+
+export function isSuperAdminProfile(
+  profile: Profile | null | undefined
+): boolean {
+  return isSuperAdminEmail(profile?.email);
+}
+
+/**
+ * Elevates a Super Admin profile cleanly to lifetime COMPLETE_PRO in memory
+ * so downstream code paths always observe `is_pro: true` and `plan_tier: 'COMPLETE_PRO'`.
+ */
+export function applySuperAdminOverride(profile: Profile): Profile {
+  if (!isSuperAdminProfile(profile)) return profile;
+  return {
+    ...profile,
+    is_pro: true,
+    plan_tier: 'COMPLETE_PRO',
+  };
+}
+
 export function isProProfile(profile: Profile | null | undefined): boolean {
   if (!profile) return false;
+  if (isSuperAdminProfile(profile)) return true;
   return (
     profile.is_pro === true &&
     (profile.plan_tier === 'GS_PRO' || profile.plan_tier === 'COMPLETE_PRO')
@@ -145,7 +186,24 @@ export function isCompleteProProfile(
   profile: Profile | null | undefined
 ): boolean {
   if (!profile) return false;
+  if (isSuperAdminProfile(profile)) return true;
   return profile.is_pro === true && profile.plan_tier === 'COMPLETE_PRO';
+}
+
+export function hasFullAccess(profile: Profile | null | undefined): boolean {
+  return isCompleteProProfile(profile);
+}
+
+export function canAccessAllExplore(
+  profile: Profile | null | undefined
+): boolean {
+  return isProProfile(profile);
+}
+
+export function canAccessAllMapping(
+  profile: Profile | null | undefined
+): boolean {
+  return isProProfile(profile);
 }
 
 export function getRemainingFreeTrials(
@@ -303,7 +361,44 @@ export function canAccessCsat(profile: Profile | null | undefined): boolean {
   return isCompleteProProfile(profile);
 }
 
-export function getPlanDisplayLabel(tier: PlanTier | null | undefined): string {
+/**
+ * Year-Wise PYQ Trend Heatmap is ALWAYS 100% open (high-value SEO & sharing hook).
+ * Practicing a micro-theme is free if `is_free_sample` is true; otherwise requires GS_PRO or COMPLETE_PRO.
+ */
+export function canAccessMicroTheme(
+  profile: Profile | null | undefined,
+  microTheme: { is_free_sample?: boolean }
+): boolean {
+  if (microTheme.is_free_sample) return true;
+  return isProProfile(profile);
+}
+
+/**
+ * Free users get the 1 Free Sample Interactive Map Layer (`is_free_sample === true`, e.g. India Rivers).
+ * All additional India & World map layers require GS_PRO or COMPLETE_PRO.
+ */
+export function canAccessMapLocation(
+  profile: Profile | null | undefined,
+  location: { is_free_sample?: boolean }
+): boolean {
+  if (location.is_free_sample) return true;
+  return isProProfile(profile);
+}
+
+/** Active Recall Map Quiz Mode (Pin-Drop ID & Spatial Order Drills) requires GS_PRO or COMPLETE_PRO. */
+export function canAccessMapQuizMode(
+  profile: Profile | null | undefined
+): boolean {
+  return isProProfile(profile);
+}
+
+export function getPlanDisplayLabel(
+  tier: PlanTier | null | undefined,
+  email?: string | null
+): string {
+  if (isSuperAdminEmail(email)) {
+    return 'FOUNDER / PRO';
+  }
   switch (tier) {
     case 'COMPLETE_PRO':
       return 'Complete Prelims Pass';

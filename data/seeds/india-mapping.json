@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "region": "india",
+  "locations": [
+    {
+      "slug": "indus-shyok-nubra",
+      "name": "Indus & Shyok–Nubra Confluence",
+      "name_hi": "सिंधु एवं श्योक-नुब्रा संगम",
+      "region": "india",
+      "category": "rivers",
+      "lat": 34.1526,
+      "lng": 77.5771,
+      "zoom_level": 7,
+      "is_free_sample": true,
+      "pyq_years": [2021, 2022],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [79.1, 32.7],
+          [78.4, 33.4],
+          [77.6, 34.15],
+          [76.8, 34.55],
+          [75.6, 35.3]
+        ]
+      },
+      "quick_facts": [
+        "Originates near Bokhar Chu glacier (Kailash Range, Tibet) as 'Singi Khamban'.",
+        "Flows northwest between the Ladakh Range (north) and Zanskar Range (south) before cutting deep gorge near Nanga Parbat.",
+        "Right-bank tributaries in Ladakh: Shyok (fed by Nubra from Siachen), Gilgit, Hunza; Left-bank: Zanskar, Suru, Dras.",
+        "N→S Indus system order in Punjab plains: Indus → Jhelum → Chenab → Ravi → Beas → Sutlej."
+      ],
+      "quick_facts_hi": [
+        "तिब्बत में कैलाश पर्वत के बोखर चू ग्लेशियर से 'सिंगी खंबन' के रूप में उद्गम।",
+        "लद्दाख श्रेणी (उत्तर) और जांस्कर श्रेणी (दक्षिण) के बीच उत्तर-पश्चिम दिशा में बहती है।",
+        "लद्दाख में दायाँ तट सहायक नदियाँ: श्योक (नुब्रा द्वारा पोषित), गिलगित; बायाँ तट: जांस्कर, सुरू।",
+        "उत्तर से दक्षिण क्रम: सिंधु → झेलम → चिनाब → रावी → ब्यास → सतलज।"
+      ]
+    },
+    {
+      "slug": "jhelum-wular-lake",
+      "name": "Jhelum River & Wular Lake",
+      "name_hi": "झेलम नदी एवं वुलर झील",
+      "region": "india",
+      "category": "rivers",
+      "lat": 34.35,
+      "lng": 74.55,
+      "zoom_level": 8,
+      "is_free_sample": true,
+      "pyq_years": [2023],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [75.25, 33.54],
+          [74.8, 34.08],
+          [74.55, 34.35],
+          [74.0, 34.15]
+        ]
+      },
+      "quick_facts": [
+        "Rises from Verinag spring at the foot of the Pir Panjal range in Kashmir Valley.",
+        "Directly feeds Wular Lake (India's largest freshwater lake, a Ramsar Wetland & tectonic basin).",
+        "Forms natural meanders in its youth stage due to the ancient Karewa lake-bed deposits of Kashmir Valley.",
+        "Joins Chenab at Trimmu (Pakistan); Kishanganga (Neelum) is a major right-bank tributary."
+      ],
+      "quick_facts_hi": [
+        "कश्मीर घाटी में पीर पंजाल के पाद पर स्थित वेरीनाग झरने से उद्गम।",
+        "भारत की सबसे बड़ी मीठे पानी की झील 'वुलर झील' (रामसर स्थल) को प्रत्यक्ष रूप से पोषित करती है।",
+        "युवावस्था में भी करेवा निक्षेपों के कारण कश्मीर घाटी में विसर्प (meanders) बनाती है।",
+        "किशनगंगा (नीलम) इसकी प्रमुख सहायक नदी है; यह पाकिस्तान में चिनाब से मिलती है।"
+      ]
+    },
+    {
+      "slug": "chenab-river-basin",
+      "name": "Chenab (Chandra–Bhaga) River",
+      "name_hi": "चिनाब (चंद्रा-भागा) नदी",
+      "region": "india",
+      "category": "rivers",
+      "lat": 33.15,
+      "lng": 75.2,
+      "zoom_level": 7,
+      "is_free_sample": true,
+      "pyq_years": [2021],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [77.4, 32.75],
+          [76.4, 32.9],
+          [75.6, 33.2],
+          [74.7, 32.9]
+        ]
+      },
+      "quick_facts": [
+        "Largest tributary of the Indus in terms of water volume; formed by Chandra and Bhaga streams joining at Tandi (Himachal Pradesh).",
+        "Rises near Bara Lacha La pass in the Zanskar/Lahaul-Spiti region.",
+        "Key hydro projects frequently tested: Dul Hasti, Baglihar, Salal, and Ratle.",
+        "Directly joins the Indus (via Panjnad after receiving Jhelum, Ravi, Sutlej)—UPSC 2021 tested which rivers directly meet the Indus!"
+      ],
+      "quick_facts_hi": [
+        "जल आयतन के संदर्भ में सिंधु की सबसे बड़ी सहायक नदी; हिमाचल के टांडी में चंद्रा व भागा के संगम से बनती है।",
+        "बारा लाचा ला दर्रे के निकट उद्गम।",
+        "प्रमुख जलविद्युत परियोजनाएँ: दुलहस्ती, बगलिहार, सलाल और रतले।",
+        "झेलम, रावी और सतलज का जल ग्रहण करके पंचनद के रूप में सिंधु में मिलती है।"
+      ]
+    },
+    {
+      "slug": "sutlej-shipki-la",
+      "name": "Sutlej River & Shipki La Gorge",
+      "name_hi": "सतलज नदी एवं शिपकी ला गॉर्ज",
+      "region": "india",
+      "category": "rivers",
+      "lat": 31.81,
+      "lng": 78.73,
+      "zoom_level": 7,
+      "is_free_sample": true,
+      "pyq_years": [2021],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [79.0, 31.82],
+          [78.2, 31.5],
+          [77.0, 31.3],
+          [75.5, 31.1]
+        ]
+      },
+      "quick_facts": [
+        "Antecedent trans-Himalayan river originating from Rakshastal Lake near Mansarovar in Tibet (known as Langchen Khambab).",
+        "Enters India through Shipki La pass in Kinnaur (Himachal Pradesh).",
+        "Receives Beas at Harike Wetland (Punjab)—Harike Barrage feeds the Indira Gandhi Canal.",
+        "Beas is the ONLY Indus-system tributary that flows entirely within India before joining Sutlej."
+      ],
+      "quick_facts_hi": [
+        "तिब्बत में मानसरोवर के निकट राक्षसताल से उद्गम (पूर्ववर्ती नदी)।",
+        "हिमाचल प्रदेश के किन्नौर में शिपकी ला दर्रे से भारत में प्रवेश करती है।",
+        "पंजाब के हरिके आर्द्रभूमि में ब्यास नदी से मिलती है, जहाँ से इंदिरा गांधी नहर निकलती है।",
+        "ब्यास सिंधु प्रणाली की एकमात्र नदी है जो पूर्णतः भारत के भीतर बहती है।"
+      ]
+    },
+    {
+      "slug": "teesta-rangeet-river",
+      "name": "Teesta River System (Sikkim–WB)",
+      "name_hi": "तीस्ता नदी प्रणाली (सिक्किम–प. बंगाल)",
+      "region": "india",
+      "category": "rivers",
+      "lat": 27.33,
+      "lng": 88.51,
+      "zoom_level": 7,
+      "is_free_sample": true,
+      "pyq_years": [2017, 2024],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [88.78, 27.95],
+          [88.55, 27.45],
+          [88.46, 26.88],
+          [88.72, 26.52],
+          [89.65, 25.55]
+        ]
+      },
+      "quick_facts": [
+        "Originates from Tso Lhamo (Pahunri/Zemu glacial basin) in North Sikkim—NOT the same source as Brahmaputra (UPSC 2017 trap!).",
+        "Rangeet River originates in Sikkim and is a major right-bank tributary of Teesta.",
+        "Joins the Brahmaputra (Jamuna) in Bangladesh—does NOT flow directly into the Bay of Bengal on its own.",
+        "South Lhonak glacial lake outburst flood (GLOF) in 2023 impacted the Teesta basin in Sikkim."
+      ],
+      "quick_facts_hi": [
+        "उत्तरी सिक्किम में त्सो ल्हामो (जेमू ग्लेशियर क्षेत्र) से उद्गम — ब्रह्मपुत्र के समान स्रोत नहीं है (UPSC 2017 ट्रैप)।",
+        "रंगीत नदी सिक्किम से निकलकर तीस्ता की प्रमुख सहायक नदी बनती है।",
+        "बांग्लादेश में ब्रह्मपुत्र (जमुना) से मिलती है — सीधे बंगाल की खाड़ी में नहीं गिरती।",
+        "2023 की साउथ ल्होनक झील GLOF आपदा तीस्ता बेसिन से जुड़ी थी।"
+      ]
+    },
+    {
+      "slug": "brahmaputra-siang-lohit",
+      "name": "Brahmaputra (Siang–Dibang–Lohit)",
+      "name_hi": "ब्रह्मपुत्र (सियांग–दिबांग–लोहित)",
+      "region": "india",
+      "category": "rivers",
+      "lat": 27.78,
+      "lng": 95.32,
+      "zoom_level": 6,
+      "is_free_sample": true,
+      "pyq_years": [2016, 2022],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [94.9, 29.5],
+          [95.32, 28.05],
+          [95.1, 27.55],
+          [93.9, 26.85],
+          [91.7, 26.18],
+          [89.9, 26.0]
+        ]
+      },
+      "quick_facts": [
+        "Originates from Chemayungdung Glacier (Tibet) as Yarlung Tsangpo; makes a U-turn around Namcha Barwa to enter Arunachal Pradesh as Siang/Dihang.",
+        "Dibang and Lohit join Siang near Sadiya to form the Brahmaputra.",
+        "Right-bank tributaries (North): Subansiri, Kameng, Manas, Sankosh, Teesta; Left-bank (South): Dibang, Lohit, Dhansiri, Kopili.",
+        "Forms Majuli (largest river island) in Assam; Kaziranga National Park lies on its southern floodplain."
+      ],
+      "quick_facts_hi": [
+        "तिब्बत के चेमायुंगडुंग ग्लेशियर से यारलुंग त्सांगपो के रूप में उद्गम; नामचा बरवा पर यू-टर्न लेकर अरुणाचल में सियांग के रूप में प्रवेश।",
+        "सदिया के पास दिबांग और लोहित के मिलने से ब्रह्मपुत्र बनती है।",
+        "दाएँ तट सहायक नदियाँ: सुबनसिरी, कामेंग, मानस, संकोश, तीस्ता; बाएँ तट: दिबांग, लोहित, धनसिरी, कोपिली।",
+        "असम में माजुली नदी द्वीप और काजीरंगा राष्ट्रीय उद्यान इसके बाढ़ के मैदान में स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "godavari-pranahita-indravati",
+      "name": "Godavari (Pranahita–Indravati) Basin",
+      "name_hi": "गोदावरी (प्राणहिता–इंद्रावती) बेसिन",
+      "region": "india",
+      "category": "rivers",
+      "lat": 18.85,
+      "lng": 79.92,
+      "zoom_level": 6,
+      "is_free_sample": true,
+      "pyq_years": [2015, 2023],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [73.53, 19.93],
+          [75.5, 19.45],
+          [77.8, 19.0],
+          [79.92, 18.85],
+          [81.77, 17.0]
+        ]
+      },
+      "quick_facts": [
+        "Largest peninsular river ('Dakshin Ganga'), rising at Trimbakeshwar (Nashik, Maharashtra).",
+        "UPSC 2015 PYQ favorite tributaries: Indravati and Pranahita (formed by Penganga, Wardha, Wainganga) are Left-bank tributaries; Manjira is a Right-bank tributary.",
+        "Trap alert: Vamsadhara and Pennar are independent east-flowing rivers—NOT tributaries of Godavari!",
+        "Flows through Papikonda National Park before forming the Coringa mangrove delta."
+      ],
+      "quick_facts_hi": [
+        "प्रायद्वीपीय भारत की सबसे बड़ी नदी ('दक्षिण गंगा'), महाराष्ट्र के त्र्यंबकेश्वर से उद्गम।",
+        "बाएँ तट की प्रमुख सहायक नदियाँ: प्राणहिता (पैनगंगा, वर्धा, वैनगंगा), इंद्रावती, सबरी; दायाँ तट: मंजीरा।",
+        "ट्रैप अलर्ट: वंशधारा और पेन्नार स्वतंत्र नदियाँ हैं — गोदावरी की सहायक नदियाँ नहीं हैं!",
+        "पापिकोंडा राष्ट्रीय उद्यान से होकर बहती है और कोरिंगा मैंग्रोव डेल्टा बनाती है।"
+      ]
+    },
+    {
+      "slug": "krishna-tungabhadra-bhima",
+      "name": "Krishna & Tungabhadra Basin",
+      "name_hi": "कृष्णा एवं तुंगभद्रा बेसिन",
+      "region": "india",
+      "category": "rivers",
+      "lat": 16.05,
+      "lng": 78.35,
+      "zoom_level": 6,
+      "is_free_sample": true,
+      "pyq_years": [2019, 2023],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [73.65, 17.92],
+          [75.5, 16.7],
+          [77.4, 16.25],
+          [78.9, 16.1],
+          [80.85, 15.8]
+        ]
+      },
+      "quick_facts": [
+        "Second-largest east-flowing peninsular river; originates near Mahabaleshwar (Western Ghats, Maharashtra).",
+        "Major Left-bank tributaries: Bhima, Musi (Hyderabad), Munneru; Major Right-bank: Koyna, Ghataprabha, Malaprabha, Tungabhadra.",
+        "Kolleru Lake (Ramsar site) lies in the inter-deltaic depression between Krishna and Godavari deltas.",
+        "Nagarjunasagar–Srisailam Tiger Reserve (India's largest TR) straddles the Krishna River gorge."
+      ],
+      "quick_facts_hi": [
+        "दूसरी सबसे बड़ी पूर्व-प्रवाही प्रायद्वीपीय नदी; महाराष्ट्र के महाबलेश्वर से उद्गम।",
+        "बाएँ तट सहायक नदियाँ: भीमा, मूसी (हैदराबाद), मुन्नेरू; दायाँ तट: कोयना, घाटप्रभा, मालप्रभा, तुंगभद्रा।",
+        "कोल्लेरू झील कृष्णा और गोदावरी डेल्टा के बीच स्थित है।",
+        "नागार्जुनसागर–श्रीशैलम टाइगर रिज़र्व कृष्णा नदी के गॉर्ज में फैला है।"
+      ]
+    },
+    {
+      "slug": "kaveri-kabini-basin",
+      "name": "Kaveri & Kabini River Basin",
+      "name_hi": "कावेरी एवं काबिनी नदी बेसिन",
+      "region": "india",
+      "category": "rivers",
+      "lat": 12.25,
+      "lng": 77.15,
+      "zoom_level": 7,
+      "is_free_sample": true,
+      "pyq_years": [2022, 2024],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [75.49, 12.39],
+          [76.6, 12.42],
+          [77.7, 12.1],
+          [78.7, 10.85],
+          [79.85, 11.15]
+        ]
+      },
+      "quick_facts": [
+        "Rises at Talakaveri in the Brahmagiri Hills (Kodagu, Karnataka); receives rainfall from BOTH SW monsoon (upper basin) and NE monsoon (lower basin).",
+        "Left-bank tributaries: Harangi, Hemavati, Shimsha, Arkavathi; Right-bank: Kabini, Bhavani, Noyyal, Amaravati.",
+        "Protected areas along the basin: Nagarhole, Bandipur, BRT Hills, Sathyamangalam, Cauvery Wildlife Sanctuary.",
+        "Forms Sivasamudram and Hogenakkal falls before entering the Grand Anicut (Kallanai) delta."
+      ],
+      "quick_facts_hi": [
+        "कर्नाटक के कोडागु में ब्रह्मगिरि पहाड़ियों के तालकावेरी से उद्गम; दक्षिण-पश्चिम और उत्तर-पूर्वी दोनों मानसून से जल प्राप्त करती है।",
+        "बाएँ तट सहायक नदियाँ: हेमावती, शिमशा, अर्कावती; दायाँ तट: काबिनी, भवानी, अमरावती।",
+        "बेसिन में स्थित अभयारण्य: नागरहोल, बांदीपुर, सत्यमंगलम, कावेरी वन्यजीव अभयारण्य।",
+        "शिवसमुद्रम और होगेनक्कल जलप्रपात बनाती है।"
+      ]
+    },
+    {
+      "slug": "narmada-rift-valley",
+      "name": "Narmada Rift Valley & Estuary",
+      "name_hi": "नर्मदा भ्रंश घाटी एवं ज्वारनदमुख",
+      "region": "india",
+      "category": "rivers",
+      "lat": 22.15,
+      "lng": 75.95,
+      "zoom_level": 6,
+      "is_free_sample": true,
+      "pyq_years": [2019, 2023],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [81.75, 22.67],
+          [79.9, 23.13],
+          [77.7, 22.75],
+          [75.5, 22.15],
+          [72.65, 21.65]
+        ]
+      },
+      "quick_facts": [
+        "Largest west-flowing peninsular river; originates from Amarkantak Plateau (Maikal Hills, MP) exhibiting radial drainage alongside Son.",
+        "Flows westward through a structural rift valley strictly between Vindhya Range (North) and Satpura Range (South).",
+        "Forms Dhuandhar Falls (Bhedaghat marble rocks, Jabalpur) and empties into Gulf of Khambhat via an estuary (NOT a delta).",
+        "Key tributaries: Tawa (longest), Hiran, Barna, Shakkar, Kolar."
+      ],
+      "quick_facts_hi": [
+        "सबसे बड़ी पश्चिम-प्रवाही प्रायद्वीपीय नदी; मध्य प्रदेश के अमरकंटक पठार (मैकाल पहाड़ी) से उद्गम।",
+        "विंध्य श्रेणी (उत्तर) और सतपुड़ा श्रेणी (दक्षिण) के बीच भ्रंश घाटी में बहती है।",
+        "जबलपुर में धुआँधार जलप्रपात बनाती है और खंभात की खाड़ी में ज्वारनदमुख (एश्चुअरी) बनाती है।",
+        "प्रमुख सहायक नदियाँ: तवा (सबसे लंबी), हिरन, बर्ना, शक्कर।"
+      ]
+    },
+    {
+      "slug": "zoji-la-pass",
+      "name": "Zoji La Pass (Greater Himalayas)",
+      "name_hi": "ज़ोजी ला दर्रा (वृहत् हिमालय)",
+      "region": "india",
+      "category": "mountains_passes",
+      "lat": 34.282,
+      "lng": 75.471,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [2020],
+      "geojson_path": null,
+      "quick_facts": [
+        "Strategic high mountain pass in the Greater Himalayan/Zanskar axis connecting Srinagar Valley (J&K) to Dras, Kargil & Leh (Ladakh) on NH-1.",
+        "Zoji La Tunnel (all-weather single-tube bi-directional tunnel) is being built to ensure year-round Ladakh connectivity.",
+        "West-to-East order in NW Himalayas: Banihal → Zoji La → Bara Lacha La → Rohtang → Shipki La."
+      ],
+      "quick_facts_hi": [
+        "NH-1 पर श्रीनगर घाटी को द्रास, कारगिल और लेह (लद्दाख) से जोड़ने वाला सामरिक दर्रा।",
+        "ज़ोजी ला सुरंग लद्दाख को बारहमासी संपर्क प्रदान करने हेतु निर्माणाधीन है।",
+        "उत्तर-पश्चिम हिमालय में क्रम: बनिहाल → ज़ोजी ला → बारा लाचा ला → रोहतांग → शिपकी ला।"
+      ]
+    },
+    {
+      "slug": "khardung-la-nubra",
+      "name": "Khardung La & Nubra Valley Pass",
+      "name_hi": "खारदुंग ला एवं नुब्रा घाटी दर्रा",
+      "region": "india",
+      "category": "mountains_passes",
+      "lat": 34.2787,
+      "lng": 77.6047,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [2022],
+      "geojson_path": null,
+      "quick_facts": [
+        "Located in the Ladakh Range immediately north of Leh; gateway connecting Indus Valley (Leh) to Shyok and Nubra Valleys.",
+        "Critical logistical supply route leading northwards toward Siachen Glacier.",
+        "Note: Umling La (eastern Ladakh) surpassed Khardung La as the world's highest motorable pass."
+      ],
+      "quick_facts_hi": [
+        "लेह के ठीक उत्तर में लद्दाख श्रेणी में स्थित; सिंधु घाटी (लेह) को श्योक और नुब्रा घाटियों से जोड़ता है।",
+        "सियाचिन ग्लेशियर की ओर जाने वाला प्रमुख सामरिक मार्ग।",
+        "उमलिंग ला (पूर्वी लद्दाख) ने खारदुंग ला को दुनिया के सबसे ऊँचे मोटर योग्य दर्रे के रूप में पीछे छोड़ दिया है।"
+      ]
+    },
+    {
+      "slug": "lipulekh-pass-tri-junction",
+      "name": "Lipulekh Pass (India–Nepal–China)",
+      "name_hi": "लिपुलेख दर्रा (भारत–नेपाल–चीन त्रिसंगम)",
+      "region": "india",
+      "category": "mountains_passes",
+      "lat": 30.233,
+      "lng": 81.017,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [2020, 2024],
+      "geojson_path": null,
+      "quick_facts": [
+        "Located in Pithoragarh district (Kumaon, Uttarakhand) near the Kalapani–Limpiyadhura–Lipulekh tri-junction.",
+        "Traditional route for Kailash Mansarovar Yatra and Indo-Tibetan border trade.",
+        "West-to-East Uttarakhand passes: Mana → Niti → Lipulekh."
+      ],
+      "quick_facts_hi": [
+        "उत्तराखंड के पिथौरागढ़ जिले में कालापानी–लिंपियाधुरा–लिपुलेख त्रिसंगम के पास स्थित।",
+        "कैलाश मानसरोवर यात्रा और भारत-तिब्बत सीमा व्यापार का पारंपरिक मार्ग।",
+        "उत्तराखंड के दर्रों का पश्चिम से पूर्व क्रम: माना → नीति → लिपुलेख।"
+      ]
+    },
+    {
+      "slug": "nathu-la-jelep-la",
+      "name": "Nathu La & Jelep La (Sikkim)",
+      "name_hi": "नाथू ला एवं जेलेप ला (सिक्किम)",
+      "region": "india",
+      "category": "mountains_passes",
+      "lat": 27.3866,
+      "lng": 88.8309,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [2018],
+      "geojson_path": null,
+      "quick_facts": [
+        "Both passes connect Sikkim to Tibet's Chumbi Valley (adjacent to Doklam plateau and Siliguri Corridor).",
+        "Nathu La lies on the ancient Silk Route branch and is one of the designated Indo-China border trade posts.",
+        "Jelep La lies slightly south of Nathu La, passing through the Chumbi Valley toward Lhasa."
+      ],
+      "quick_facts_hi": [
+        "दोनों दर्रे सिक्किम को तिब्बत की चुंबी घाटी (डोकलाम पठार के निकट) से जोड़ते हैं।",
+        "नाथू ला प्राचीन रेशम मार्ग पर स्थित भारत-चीन सीमा व्यापार चौकी है।",
+        "जेलेप ला नाथू ला के दक्षिण में स्थित है।"
+      ]
+    },
+    {
+      "slug": "sela-pass-bomdi-la",
+      "name": "Sela Pass & Bomdi La (Arunachal)",
+      "name_hi": "सेला दर्रा एवं बोमडिला (अरुणाचल प्रदेश)",
+      "region": "india",
+      "category": "mountains_passes",
+      "lat": 27.503,
+      "lng": 92.104,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [2024],
+      "geojson_path": null,
+      "quick_facts": [
+        "Connects Tawang district (bordering Tibet/LAC) to West Kameng and Tezpur (Assam).",
+        "Sela Tunnel (inaugurated 2024) is the world's longest bi-lane tunnel above 13,000 feet, ensuring all-weather access to Tawang.",
+        "West-to-East Arunachal passes: Bomdi La → Sela → Bum La → Diphu Pass (India–China–Myanmar tri-junction)."
+      ],
+      "quick_facts_hi": [
+        "अरुणाचल प्रदेश में तवांग को पश्चिम कामेंग और असम के तेजपुर से जोड़ता है।",
+        "सेला सुरंग (2024 में उद्घाटित) 13,000 फीट से ऊपर विश्व की सबसे लंबी द्वि-लेन सुरंग है।",
+        "अरुणाचल के दर्रे (पश्चिम से पूर्व): बोमडिला → सेला → बुम ला → दिफू दर्रा।"
+      ]
+    },
+    {
+      "slug": "palghat-palakkad-gap",
+      "name": "Palghat (Palakkad) Gap",
+      "name_hi": "पालघाट (पलक्कड़) दर्रा",
+      "region": "india",
+      "category": "mountains_passes",
+      "lat": 10.77,
+      "lng": 76.65,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [2022],
+      "geojson_path": null,
+      "quick_facts": [
+        "Major ~30 km wide low mountain pass in the Western Ghats separating Nilgiri Hills (North) from Anaimalai Hills (South).",
+        "Connects Palakkad (Kerala) to Coimbatore (Tamil Nadu) and channels SW monsoon winds eastward into interior Tamil Nadu.",
+        "N→S Western Ghats passes: Thal Ghat (Mumbai–Nashik) → Bhor Ghat (Mumbai–Pune) → Palghat (Kochi–Coimbatore) → Shencottah Gap (Kollam–Madurai)."
+      ],
+      "quick_facts_hi": [
+        "पश्चिमी घाट का प्रमुख दर्रा जो नीलगिरि पहाड़ियों (उत्तर) को अन्नामलाई पहाड़ियों (दक्षिण) से अलग करता है।",
+        "केरल (पलक्कड़) को तमिलनाडु (कोयंबटूर) से जोड़ता है।",
+        "पश्चिमी घाट दर्रों का उत्तर से दक्षिण क्रम: थाल घाट → भोर घाट → पालघाट → शेनकोट्टा दर्रा।"
+      ]
+    },
+    {
+      "slug": "namcha-barwa-syntaxial-bend",
+      "name": "Namcha Barwa Syntaxial Bend",
+      "name_hi": "नामचा बरवा अक्षसंघीय मोड़",
+      "region": "india",
+      "category": "mountains_passes",
+      "lat": 29.628,
+      "lng": 95.056,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [2022],
+      "geojson_path": null,
+      "quick_facts": [
+        "Eastern anchor peak of the Greater Himalayas (7,782 m) in southeastern Tibet—NOT in Garhwal/Uttarakhand (UPSC 2022 trap!).",
+        "Marks the sharp eastern syntaxial bend where the Himalayas swing southward into the Purvanchal Hills.",
+        "Yarlung Tsangpo carves the world's deepest canyon around Namcha Barwa before entering Arunachal Pradesh as Siang."
+      ],
+      "quick_facts_hi": [
+        "दक्षिण-पूर्वी तिब्बत में वृहत् हिमालय का पूर्वी छोर शिखर — गढ़वाल/उत्तराखंड में नहीं (UPSC 2022 ट्रैप)।",
+        "यहाँ से हिमालय तीखे अक्षसंघीय मोड़ के साथ दक्षिण की ओर पूर्वांचल पहाड़ियों में मुड़ता है।",
+        "यारलुंग त्सांगपो इसके चारों ओर गहरा महाखड्ड बनाकर भारत में प्रवेश करती है।"
+      ]
+    },
+    {
+      "slug": "siachen-glacier-nubra",
+      "name": "Siachen Glacier & Saltoro Ridge",
+      "name_hi": "सियाचिन ग्लेशियर एवं साल्टोरो कटक",
+      "region": "india",
+      "category": "mountains_passes",
+      "lat": 35.421,
+      "lng": 77.109,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [2020],
+      "geojson_path": null,
+      "quick_facts": [
+        "Located in the eastern Karakoram Range immediately NORTH of Nubra Valley (UPSC 2020 PYQ exact answer!).",
+        "Second-longest glacier in the world's non-polar regions (~76 km); feeds the Nubra River (tributary of Shyok -> Indus).",
+        "Separated from Pakistan-controlled areas by the Actual Ground Position Line (AGPL) running along Saltoro Ridge."
+      ],
+      "quick_facts_hi": [
+        "पूर्वी काराकोरम श्रेणी में नुब्रा घाटी के ठीक उत्तर में स्थित (UPSC 2020 PYQ)।",
+        "गैर-ध्रुवीय क्षेत्रों में विश्व का दूसरा सबसे लंबा ग्लेशियर (~76 किमी); नुब्रा नदी का स्रोत।",
+        "साल्टोरो कटक के साथ वास्तविक भू-स्थिति रेखा (AGPL) स्थित है।"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "pyq-2021-map-indus-four-rivers-chenab",
+      "location_slugs": ["indus-shyok-nubra", "chenab-river-basin", "jhelum-wular-lake", "sutlej-shipki-la"],
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2021,
+      "question_format": "mapping",
+      "subject": "Geography",
+      "module_name": "Indian Drainage & Mapping",
+      "topic": "Indus River System Confluence",
+      "concept_cluster": "Himalayan River Systems",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 49,
+      "signal_tags": ["EXTREME_WORD"],
+      "question_text": "With reference to the Indus river system, of the following four rivers, three of them pour into one of them which joins the Indus directly. Among the following, which one is such river that joins the Indus directly?",
+      "question_text_hi": "सिंधु नदी प्रणाली के संदर्भ में, निम्नलिखित चार नदियों में से तीन नदियाँ इनमें से किसी एक नदी में मिलती हैं जो सीधे सिंधु से मिलती है। निम्नलिखित में से वह नदी कौन-सी है जो सिंधु से सीधे मिलती है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        { "key": "A", "text": "Chenab" },
+        { "key": "B", "text": "Jhelum" },
+        { "key": "C", "text": "Ravi" },
+        { "key": "D", "text": "Sutlej" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "चिनाब" },
+        { "key": "B", "text": "झेलम" },
+        { "key": "C", "text": "रावी" },
+        { "key": "D", "text": "सतलज" }
+      ],
+      "correct_option": "D",
+      "trap_keywords": ["joins the Indus directly"],
+      "trap_keywords_hi": ["सीधे सिंधु से मिलती है"],
+      "explanation": "UPSC's official 2021 key marked (D) Sutlej (based on NCERT Class XI India Physical Environment, where Jhelum & Ravi join Chenab, and Chenab joins Sutlej before Panjnad meets Indus at Mithankot). Note the NCERT phrasing carefully—this is a classic NCERT vs Atlas trap!",
+      "explanation_hi": "UPSC की आधिकारिक 2021 उत्तर कुंजी के अनुसार (D) सतलज सही है (NCERT कक्षा 11 के अनुसार झेलम और रावी चिनाब में मिलती हैं, और चिनाब आगे सतलज में मिलकर मिठानकोट के पास सिंधु से मिलती है)।",
+      "step_by_step_logic": [
+        "Eliminate Jhelum (joins Chenab at Trimmu) and Ravi (joins Chenab at Ahmadpur Sial).",
+        "Between Chenab and Sutlej, follow NCERT Class XI exact drainage wording -> Sutlej receives combined waters before Mithankot."
+      ],
+      "step_by_step_logic_hi": [
+        "झेलम और रावी सीधे चिनाब में मिलती हैं -> B और C हट जाते हैं।",
+        "NCERT कक्षा 11 की शब्दावली के अनुसार सतलज को आधिकारिक उत्तर माना गया -> D।"
+      ]
+    },
+    {
+      "slug": "pyq-2017-map-teesta-river-statements",
+      "location_slugs": ["teesta-rangeet-river", "brahmaputra-siang-lohit"],
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2017,
+      "question_format": "mapping",
+      "subject": "Geography",
+      "module_name": "Indian Drainage & Mapping",
+      "topic": "Teesta River Origin & Confluence",
+      "concept_cluster": "Eastern Himalayan Drainage",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 58,
+      "signal_tags": ["SCOPE_SWAP"],
+      "question_text": "With reference to river Teesta, consider the following statements:",
+      "question_text_hi": "तीस्ता नदी के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        { "id": "1", "text": "The source of river Teesta is the same as that of Brahmaputra but it flows through Sikkim.", "is_correct": false },
+        { "id": "2", "text": "River Rangeet originates in Sikkim and it is a tributary of river Teesta.", "is_correct": true },
+        { "id": "3", "text": "River Teesta flows into Bay of Bengal on the border of India and Bangladesh.", "is_correct": false }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "तीस्ता नदी का उद्गम वही है जो ब्रह्मपुत्र का है लेकिन यह सिक्किम से होकर बहती है।", "is_correct": false },
+        { "id": "2", "text": "रंगीत नदी की उत्पत्ति सिक्किम में होती है और यह तीस्ता नदी की एक सहायक नदी है।", "is_correct": true },
+        { "id": "3", "text": "तीस्ता नदी, भारत एवं बांग्लादेश की सीमा पर बंगाल की खाड़ी में जा मिलती है।", "is_correct": false }
+      ],
+      "options": [
+        { "key": "A", "text": "1 and 3 only" },
+        { "key": "B", "text": "2 only" },
+        { "key": "C", "text": "2 and 3 only" },
+        { "key": "D", "text": "1, 2 and 3" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "केवल 1 और 3" },
+        { "key": "B", "text": "केवल 2" },
+        { "key": "C", "text": "केवल 2 और 3" },
+        { "key": "D", "text": "1, 2 और 3" }
+      ],
+      "correct_option": "B",
+      "trap_keywords": ["same as that of Brahmaputra", "flows into Bay of Bengal"],
+      "trap_keywords_hi": ["वही है जो ब्रह्मपुत्र का है", "बंगाल की खाड़ी में जा मिलती है"],
+      "explanation": "Statement 1 is false: Teesta rises in North Sikkim (Tso Lhamo/Pahunri glacier), whereas Brahmaputra rises near Mansarovar in Tibet. Statement 2 is true: Rangeet rises in Sikkim and joins Teesta at Tribeni. Statement 3 is false: Teesta merges into the Jamuna (Brahmaputra) inside Bangladesh—never directly reaching the Bay of Bengal.",
+      "explanation_hi": "कथन 1 गलत है: तीस्ता का उद्गम उत्तरी सिक्किम में है, तिब्बत में नहीं। कथन 2 सही है। कथन 3 गलत है: तीस्ता बांग्लादेश में ब्रह्मपुत्र (जमुना) से मिलती है, सीधे बंगाल की खाड़ी में नहीं।",
+      "step_by_step_logic": [
+        "Statement 1 fails instantly: Brahmaputra = Tibet (Mansarovar); Teesta = Sikkim.",
+        "Statement 3 fails: Teesta is a tributary of Brahmaputra, not an independent coastal river -> 2 only."
+      ],
+      "step_by_step_logic_hi": [
+        "कथन 1 गलत (स्रोत अलग हैं) और कथन 3 गलत (तीस्ता ब्रह्मपुत्र की सहायक है) -> केवल 2।"
+      ]
+    },
+    {
+      "slug": "pyq-2023-map-jhelum-wular-krishna-kolleru",
+      "location_slugs": ["jhelum-wular-lake", "krishna-tungabhadra-bhima", "godavari-pranahita-indravati"],
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "how_many_pairs",
+      "subject": "Geography",
+      "module_name": "Indian Drainage & Mapping",
+      "topic": "Rivers & Wetlands Linkage",
+      "concept_cluster": "Indian Lakes & Drainage",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 43,
+      "signal_tags": ["EXTREME_WORD", "PAIR_SWAP"],
+      "question_text": "Consider the following statements regarding rivers and wetlands in India:",
+      "question_text_hi": "भारत में नदियों और आर्द्रभूमियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        { "id": "1", "text": "Jhelum River passes through Wular Lake.", "is_correct": true },
+        { "id": "2", "text": "Krishna River directly feeds Kolleru Lake.", "is_correct": false },
+        { "id": "3", "text": "Meandering of Gandak River formed Kanwar Lake.", "is_correct": false }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "झेलम नदी वुलर झील से होकर गुज़रती है।", "is_correct": true },
+        { "id": "2", "text": "कृष्णा नदी सीधे कोल्लेरू झील का भरण करती है।", "is_correct": false },
+        { "id": "3", "text": "गंडक नदी के विसर्पण से काँवर झील निर्मित हुई।", "is_correct": false }
+      ],
+      "options": [
+        { "key": "A", "text": "Only one" },
+        { "key": "B", "text": "Only two" },
+        { "key": "C", "text": "All three" },
+        { "key": "D", "text": "None" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "केवल एक" },
+        { "key": "B", "text": "केवल दो" },
+        { "key": "C", "text": "सभी तीन" },
+        { "key": "D", "text": "कोई नहीं" }
+      ],
+      "correct_option": "A",
+      "trap_keywords": ["directly feeds", "Gandak River"],
+      "trap_keywords_hi": ["सीधे भरण करती है", "गंडक नदी"],
+      "explanation": "Statement 1 is true: Jhelum flows directly through Wular Lake. Statement 2 is false: Kolleru lies between Krishna & Godavari deltas and is fed directly by seasonal streams Budameru and Tammileru, NOT directly by Krishna. Statement 3 is false: Kanwar (Kabar) Taal oxbow lake in Bihar was formed by the Burhi Gandak, not the main Gandak.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है: कोल्लेरू झील को बुडामेरु और तम्मिलेरु नदियाँ सीधे पोषित करती हैं, कृष्णा नहीं। कथन 3 गलत है: काँवर ताल बिहार में बूढ़ी गंडक के विसर्पण से बना है।",
+      "step_by_step_logic": [
+        "Flag 'directly feeds' in Statement 2 — Kolleru is inter-deltaic (fed by Budameru/Tammileru).",
+        "Distinguish Burhi Gandak vs Gandak in Statement 3 -> Only one."
+      ],
+      "step_by_step_logic_hi": [
+        "कथन 2 में 'सीधे भरण' और कथन 3 में 'गंडक बनाम बूढ़ी गंडक' सूक्ष्म ट्रैप हैं -> केवल एक।"
+      ]
+    },
+    {
+      "slug": "mock-map-peninsular-rivers-north-to-south",
+      "location_slugs": ["narmada-rift-valley", "godavari-pranahita-indravati", "krishna-tungabhadra-bhima", "kaveri-kabini-basin"],
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "exam_year": null,
+      "question_format": "chronology_order",
+      "subject": "Geography",
+      "module_name": "Indian Drainage & Mapping",
+      "topic": "North-to-South Peninsular River Order",
+      "concept_cluster": "Peninsular Drainage Spatial Order",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 66,
+      "signal_tags": ["SPATIAL_ORDER"],
+      "question_text": "Arrange the following major peninsular rivers in the correct order from NORTH to SOUTH based on the latitude of their primary basins:",
+      "question_text_hi": "निम्नलिखित प्रमुख प्रायद्वीपीय नदियों को उनके मुख्य बेसिन के अक्षांश के आधार पर उत्तर से दक्षिण के सही क्रम में व्यवस्थित कीजिए:",
+      "statements": [
+        { "id": "1", "text": "Godavari", "is_correct": true },
+        { "id": "2", "text": "Narmada", "is_correct": true },
+        { "id": "3", "text": "Kaveri", "is_correct": true },
+        { "id": "4", "text": "Krishna", "is_correct": true }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "गोदावरी", "is_correct": true },
+        { "id": "2", "text": "नर्मदा", "is_correct": true },
+        { "id": "3", "text": "कावेरी", "is_correct": true },
+        { "id": "4", "text": "कृष्णा", "is_correct": true }
+      ],
+      "options": [
+        { "key": "A", "text": "2 - 1 - 4 - 3" },
+        { "key": "B", "text": "1 - 2 - 4 - 3" },
+        { "key": "C", "text": "2 - 4 - 1 - 3" },
+        { "key": "D", "text": "2 - 1 - 3 - 4" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "2 - 1 - 4 - 3" },
+        { "key": "B", "text": "1 - 2 - 4 - 3" },
+        { "key": "C", "text": "2 - 4 - 1 - 3" },
+        { "key": "D", "text": "2 - 1 - 3 - 4" }
+      ],
+      "correct_option": "A",
+      "trap_keywords": ["NORTH to SOUTH"],
+      "trap_keywords_hi": ["उत्तर से दक्षिण"],
+      "explanation": "Moving strictly North to South: Narmada (~22°N, MP/Gujarat) → Godavari (~19°N, Maharashtra/Telangana/AP) → Krishna (~16°N, Maharashtra/Karnataka/AP) → Kaveri (~11°–12°N, Karnataka/Tamil Nadu). Order: 2 - 1 - 4 - 3.",
+      "explanation_hi": "उत्तर से दक्षिण क्रम: नर्मदा (~22°N) → गोदावरी (~19°N) → कृष्णा (~16°N) → कावेरी (~11°–12°N)। सही क्रम: 2 - 1 - 4 - 3।",
+      "step_by_step_logic": [
+        "Anchor northernmost: Narmada (MP rift valley ~22°N) starts the sequence -> eliminates B.",
+        "Anchor southernmost: Kaveri (Karnataka/TN ~11°N) ends -> eliminates D.",
+        "Godavari (North Deccan) is strictly north of Krishna (Central Deccan) -> A."
+      ],
+      "step_by_step_logic_hi": [
+        "सबसे उत्तर में नर्मदा और सबसे दक्षिण में कावेरी; गोदावरी कृष्णा के उत्तर में है -> A।"
+      ]
+    },
+    {
+      "slug": "pyq-2020-map-siachen-nubra-valley",
+      "location_slugs": ["siachen-glacier-nubra", "khardung-la-nubra"],
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2020,
+      "question_format": "mapping",
+      "subject": "Geography",
+      "module_name": "Indian Physiography & Passes",
+      "topic": "Siachen Glacier Spatial Location",
+      "concept_cluster": "Trans-Himalayan Glaciers & Valleys",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 61,
+      "signal_tags": ["SPATIAL_ORDER"],
+      "question_text": "Siachen Glacier is situated to the:",
+      "question_text_hi": "सियाचिन हिमनद कहाँ स्थित है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        { "key": "A", "text": "East of Aksai Chin" },
+        { "key": "B", "text": "East of Leh" },
+        { "key": "C", "text": "North of Gilgit" },
+        { "key": "D", "text": "North of Nubra Valley" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "अक्साई चिन के पूर्व में" },
+        { "key": "B", "text": "लेह के पूर्व में" },
+        { "key": "C", "text": "गिलगित के उत्तर में" },
+        { "key": "D", "text": "नुब्रा घाटी के उत्तर में" }
+      ],
+      "correct_option": "D",
+      "trap_keywords": ["East of Aksai Chin", "North of Nubra Valley"],
+      "trap_keywords_hi": ["अक्साई चिन के पूर्व में", "नुब्रा घाटी के उत्तर में"],
+      "explanation": "Siachen Glacier lies in the eastern Karakoram Range directly NORTH of the Nubra Valley (the Nubra River originates from Siachen's snout). Aksai Chin lies to the east of Siachen, Leh to the south, and Gilgit to the west.",
+      "explanation_hi": "सियाचिन ग्लेशियर पूर्वी काराकोरम में नुब्रा घाटी के ठीक उत्तर में स्थित है। नुब्रा नदी सियाचिन के मुहाने से ही निकलती है।",
+      "step_by_step_logic": [
+        "Trace water flow: Nubra River flows southward out of Siachen -> Siachen MUST be North of Nubra Valley."
+      ],
+      "step_by_step_logic_hi": [
+        "जल प्रवाह देखें: नुब्रा नदी सियाचिन से निकलकर दक्षिण बहती है -> सियाचिन नुब्रा घाटी के उत्तर में है।"
+      ]
+    },
+    {
+      "slug": "pyq-2022-map-namcha-barwa-peaks-pairs",
+      "location_slugs": ["namcha-barwa-syntaxial-bend", "sela-pass-bomdi-la", "lipulekh-pass-tri-junction", "nathu-la-jelep-la"],
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2022,
+      "question_format": "how_many_pairs",
+      "subject": "Geography",
+      "module_name": "Indian Physiography & Passes",
+      "topic": "Himalayan Peaks & Mountain Ranges",
+      "concept_cluster": "Himalayan Syntaxial Bends & Passes",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 54,
+      "signal_tags": ["PAIR_SWAP"],
+      "question_text": "Consider the following pairs of Himalayan Peaks and their Mountains/Regions:",
+      "question_text_hi": "हिमालयी शिखरों और उनसे संबंधित पर्वतों/क्षेत्रों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        { "id": "1", "text": "Namcha Barwa — Garhwal Himalaya", "is_correct": false },
+        { "id": "2", "text": "Nanda Devi — Kumaon Himalaya", "is_correct": true },
+        { "id": "3", "text": "Nokrek — Sikkim Himalaya", "is_correct": false }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "नामचा बरवा — गढ़वाल हिमालय", "is_correct": false },
+        { "id": "2", "text": "नंदा देवी — कुमाऊँ हिमालय", "is_correct": true },
+        { "id": "3", "text": "नोकरेक — सिक्किम हिमालय", "is_correct": false }
+      ],
+      "options": [
+        { "key": "A", "text": "1 and 2 only" },
+        { "key": "B", "text": "2 only" },
+        { "key": "C", "text": "1 and 3 only" },
+        { "key": "D", "text": "3 only" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "केवल 1 और 2" },
+        { "key": "B", "text": "केवल 2" },
+        { "key": "C", "text": "केवल 1 और 3" },
+        { "key": "D", "text": "केवल 3" }
+      ],
+      "correct_option": "B",
+      "trap_keywords": ["Garhwal Himalaya", "Sikkim Himalaya"],
+      "trap_keywords_hi": ["गढ़वाल हिमालय", "सिक्किम हिमालय"],
+      "explanation": "Only Pair 2 is correct: Nanda Devi is in Uttarakhand's Kumaon/Garhwal Himalaya (historically classified in Kumaon Himalaya between Sutlej & Kali). Pair 1 is wrong: Namcha Barwa is at the easternmost bend in Tibet/Arunachal border. Pair 3 is wrong: Nokrek is the highest peak of the Garo Hills in Meghalaya (Peninsular Plateau extension), not Sikkim.",
+      "explanation_hi": "केवल युग्म 2 सही है। नामचा बरवा अरुणाचल-तिब्बत सीमा पर पूर्वी छोर पर है (गढ़वाल में नहीं), और नोकरेक मेघालय की गारो पहाड़ियों की सर्वोच्च चोटी है (सिक्किम में नहीं)।",
+      "step_by_step_logic": [
+        "Namcha Barwa = Eastern syntaxial bend (Brahmaputra U-turn) -> Pair 1 FALSE.",
+        "Nokrek = Garo Hills, Meghalaya (UNESCO Biosphere Reserve) -> Pair 3 FALSE -> 2 only."
+      ],
+      "step_by_step_logic_hi": [
+        "नामचा बरवा (पूर्वी छोर) और नोकरेक (मेघालय गारो पहाड़ी) गलत सुमेलित हैं -> केवल 2।"
+      ]
+    },
+    {
+      "slug": "mock-map-himalayan-passes-west-to-east",
+      "location_slugs": ["zoji-la-pass", "lipulekh-pass-tri-junction", "nathu-la-jelep-la", "sela-pass-bomdi-la"],
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "exam_year": null,
+      "question_format": "chronology_order",
+      "subject": "Geography",
+      "module_name": "Indian Physiography & Passes",
+      "topic": "West-to-East Himalayan Passes",
+      "concept_cluster": "Himalayan Syntaxial Bends & Passes",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 68,
+      "signal_tags": ["SPATIAL_ORDER"],
+      "question_text": "Arrange the following strategic Himalayan passes in the correct sequence from WEST to EAST:",
+      "question_text_hi": "निम्नलिखित सामरिक हिमालयी दर्रों को पश्चिम से पूर्व के सही क्रम में व्यवस्थित कीजिए:",
+      "statements": [
+        { "id": "1", "text": "Nathu La", "is_correct": true },
+        { "id": "2", "text": "Zoji La", "is_correct": true },
+        { "id": "3", "text": "Sela Pass", "is_correct": true },
+        { "id": "4", "text": "Lipulekh Pass", "is_correct": true }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "नाथू ला", "is_correct": true },
+        { "id": "2", "text": "ज़ोजी ला", "is_correct": true },
+        { "id": "3", "text": "सेला दर्रा", "is_correct": true },
+        { "id": "4", "text": "लिपुलेख दर्रा", "is_correct": true }
+      ],
+      "options": [
+        { "key": "A", "text": "2 - 4 - 1 - 3" },
+        { "key": "B", "text": "4 - 2 - 1 - 3" },
+        { "key": "C", "text": "2 - 1 - 4 - 3" },
+        { "key": "D", "text": "2 - 4 - 3 - 1" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "2 - 4 - 1 - 3" },
+        { "key": "B", "text": "4 - 2 - 1 - 3" },
+        { "key": "C", "text": "2 - 1 - 4 - 3" },
+        { "key": "D", "text": "2 - 4 - 3 - 1" }
+      ],
+      "correct_option": "A",
+      "trap_keywords": ["WEST to EAST"],
+      "trap_keywords_hi": ["पश्चिम से पूर्व"],
+      "explanation": "Moving strictly West to East along the Himalayan arc: Zoji La (J&K/Ladakh ~75.5°E) → Lipulekh (Uttarakhand ~81°E) → Nathu La (Sikkim ~88.8°E) → Sela Pass (Arunachal Pradesh ~92.1°E). Sequence: 2 - 4 - 1 - 3.",
+      "explanation_hi": "पश्चिम से पूर्व क्रम: ज़ोजी ला (लद्दाख) → लिपुलेख (उत्तराखंड) → नाथू ला (सिक्किम) → सेला दर्रा (अरुणाचल प्रदेश) = 2 - 4 - 1 - 3।",
+      "step_by_step_logic": [
+        "Map each pass to its state: Zoji La (Ladakh) -> Lipulekh (Uttarakhand) -> Nathu La (Sikkim) -> Sela (Arunachal) -> 2-4-1-3."
+      ],
+      "step_by_step_logic_hi": [
+        "राज्यवार क्रम देखें: लद्दाख (2) → उत्तराखंड (4) → सिक्किम (1) → अरुणाचल (3) -> A।"
+      ]
+    },
+    {
+      "slug": "mock-map-palghat-western-ghats-passes",
+      "location_slugs": ["palghat-palakkad-gap", "kaveri-kabini-basin"],
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "exam_year": null,
+      "question_format": "mapping",
+      "subject": "Geography",
+      "module_name": "Indian Physiography & Passes",
+      "topic": "Palghat Gap & Nilgiri–Anaimalai Divide",
+      "concept_cluster": "Western Ghats Geomorphology",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 64,
+      "signal_tags": ["SCOPE_SWAP"],
+      "question_text": "The Palghat (Palakkad) Gap in the Western Ghats separates which two hill ranges?",
+      "question_text_hi": "पश्चिमी घाट में स्थित पालघाट (पलक्कड़) दर्रा किन दो पर्वत श्रेणियों को अलग करता है?",
+      "statements": [],
+      "statements_hi": [],
+      "options": [
+        { "key": "A", "text": "Nilgiri Hills and Anaimalai Hills" },
+        { "key": "B", "text": "Cardamom Hills and Palni Hills" },
+        { "key": "C", "text": "Sahyadri and Satmala Hills" },
+        { "key": "D", "text": "Nallamala Hills and Javadi Hills" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "नीलगिरि पहाड़ियाँ और अन्नामलाई पहाड़ियाँ" },
+        { "key": "B", "text": "इलायची (कार्डमम) पहाड़ियाँ और पलनी पहाड़ियाँ" },
+        { "key": "C", "text": "सह्याद्री और सतमाला पहाड़ियाँ" },
+        { "key": "D", "text": "नल्लामाला पहाड़ियाँ और जवादी पहाड़ियाँ" }
+      ],
+      "correct_option": "A",
+      "trap_keywords": ["separates which two hill ranges"],
+      "trap_keywords_hi": ["किन दो पर्वत श्रेणियों को अलग करता है"],
+      "explanation": "Palghat Gap (~30 km wide) is the major break in the Western Ghats separating the Nilgiri Hills (to the north) from the Anaimalai Hills (to the south), connecting Kerala with Tamil Nadu.",
+      "explanation_hi": "पालघाट दर्रा उत्तर में नीलगिरि पहाड़ियों और दक्षिण में अन्नामलाई पहाड़ियों को अलग करता है।",
+      "step_by_step_logic": [
+        "Visualize Southern Western Ghats N→S: Nilgiris → [Palghat Gap] → Anaimalai → Cardamom → [Shencottah Gap] → Agasthyamalai."
+      ],
+      "step_by_step_logic_hi": [
+        "उत्तर से दक्षिण क्रम: नीलगिरि → [पालघाट] → अन्नामलाई → कार्डमम -> A।"
+      ]
+    }
+  ]
+}

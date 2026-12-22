@@ -13,6 +13,8 @@ export default function Footer() {
   const langFont = isHi ? 'font-devanagari' : '';
 
   const productLinks = [
+    { href: '/explore', label: isHi ? 'सिलेबस ट्रेंड्स' : 'Explore Trends' },
+    { href: '/mapping', label: isHi ? 'मैपिंग हब' : 'Mapping Hub' },
     { href: '/pricing', label: copy.pricing },
     { href: '/weekly-reports', label: copy.weeklyPulse },
     { href: '/contact', label: copy.contact },

@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "region": "world",
+  "locations": [
+    {
+      "slug": "bab-el-mandeb-strait",
+      "name": "Bab-el-Mandeb Strait",
+      "name_hi": "बाब-अल-मंदेब जलडमरूमध्य",
+      "region": "world",
+      "category": "straits_chokepoints",
+      "lat": 12.58,
+      "lng": 43.33,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [2023, 2024],
+      "geojson_path": null,
+      "quick_facts": [
+        "Strategic maritime chokepoint connecting the Red Sea to the Gulf of Aden (Indian Ocean).",
+        "Separates Yemen (Arabian Peninsula) from Djibouti and Eritrea (Horn of Africa).",
+        "Perim Island divides the strait into two channels; heavily impacted by Red Sea shipping disruptions in 2023–2025.",
+        "N→S Maritime Corridor: Mediterranean → Suez Canal → Red Sea → Bab-el-Mandeb → Gulf of Aden."
+      ],
+      "quick_facts_hi": [
+        "लाल सागर को अदन की खाड़ी (हिंद महासागर) से जोड़ने वाला प्रमुख सामरिक जलडमरूमध्य।",
+        "यमन (अरब प्रायद्वीप) को जिबूती और इरिट्रिया (हॉर्न ऑफ अफ्रीका) से अलग करता है।",
+        "पेरिम द्वीप इस जलडमरूमध्य को दो चैनलों में विभाजित करता है।",
+        "उत्तर से दक्षिण मार्ग: भूमध्य सागर → स्वेज नहर → लाल सागर → बाब-अल-मंदेब → अदन की खाड़ी।"
+      ]
+    },
+    {
+      "slug": "strait-of-hormuz",
+      "name": "Strait of Hormuz",
+      "name_hi": "होर्मुज़ जलडमरूमध्य",
+      "region": "world",
+      "category": "straits_chokepoints",
+      "lat": 26.56,
+      "lng": 56.25,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [2022],
+      "geojson_path": null,
+      "quick_facts": [
+        "Connects the Persian Gulf to the Gulf of Oman and the Arabian Sea.",
+        "Bordered by Iran (north) and Oman's Musandam exclave + UAE (south).",
+        "Carries ~20% of global petroleum liquids and ~20% of global LNG trade (Qatar exports).",
+        "Qeshm and Hormuz islands (Iran) sit directly inside the strait."
+      ],
+      "quick_facts_hi": [
+        "फारस की खाड़ी को ओमान की खाड़ी और अरब सागर से जोड़ता है।",
+        "उत्तर में ईरान और दक्षिण में ओमान (मुसंदम) तथा यूएई स्थित हैं।",
+        "विश्व के लगभग 20% कच्चे तेल और LNG व्यापार का प्रमुख समुद्री मार्ग।",
+        "ईरान के क़ेश्म और होर्मुज़ द्वीप इसी जलडमरूमध्य में स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "strait-of-malacca",
+      "name": "Strait of Malacca",
+      "name_hi": "मलक्का जलडमरूमध्य",
+      "region": "world",
+      "category": "straits_chokepoints",
+      "lat": 2.5,
+      "lng": 101.2,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [2019, 2023],
+      "geojson_path": null,
+      "quick_facts": [
+        "Narrow ~800 km shipping channel between the Malay Peninsula (Malaysia/Singapore) and Sumatra Island (Indonesia).",
+        "Connects the Andaman Sea (Indian Ocean) to the South China Sea (Pacific Ocean).",
+        "Great Nicobar Island (Indira Point) sits right at the western mouth of the Malacca Strait—basis of India's Great Nicobar transshipment port project.",
+        "N→S SE Asian Straits: Malacca → Singapore → Sunda (Java–Sumatra) → Lombok (Bali–Lombok)."
+      ],
+      "quick_facts_hi": [
+        "मलय प्रायद्वीप (मलेशिया/सिंगापुर) और सुमात्रा द्वीप (इंडोनेशिया) के बीच प्रमुख समुद्री मार्ग।",
+        "अंडमान सागर (हिंद महासागर) को दक्षिण चीन सागर (प्रशांत महासागर) से जोड़ता है।",
+        "भारत का ग्रेट निकोबार द्वीप इसके पश्चिमी मुहाने पर स्थित है।",
+        "दक्षिण-पूर्व एशियाई जलडमरूमध्य क्रम: मलक्का → सिंगापुर → सुंडा → लोम्बोक।"
+      ]
+    },
+    {
+      "slug": "bosporus-dardanelles-straits",
+      "name": "Bosporus & Dardanelles (Turkish Straits)",
+      "name_hi": "बॉस्फोरस एवं डार्डानेल्स जलडमरूमध्य",
+      "region": "world",
+      "category": "straits_chokepoints",
+      "lat": 41.12,
+      "lng": 29.08,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [2022],
+      "geojson_path": null,
+      "quick_facts": [
+        "Bosporus connects Black Sea to Sea of Marmara; Dardanelles connects Sea of Marmara to Aegean Sea (Mediterranean).",
+        "Governed by the Montreux Convention (1936), granting Türkiye control over warship transit during wartime.",
+        "Separates European Türkiye (East Thrace) from Asian Türkiye (Anatolia)."
+      ],
+      "quick_facts_hi": [
+        "बॉस्फोरस काला सागर को मरमरा सागर से, तथा डार्डानेल्स मरमरा सागर को एजियन सागर (भूमध्य सागर) से जोड़ता है।",
+        "मॉन्ट्रेक्स कन्वेंशन (1936) के तहत तुर्किये को युद्धकाल में युद्धपोतों के पारगमन पर नियंत्रण प्राप्त है।",
+        "यूरोपीय तुर्किये को एशियाई तुर्किये (अनातोलिया) से अलग करता है।"
+      ]
+    },
+    {
+      "slug": "strait-of-gibraltar",
+      "name": "Strait of Gibraltar",
+      "name_hi": "जिब्राल्टर जलडमरूमध्य",
+      "region": "world",
+      "category": "straits_chokepoints",
+      "lat": 35.97,
+      "lng": -5.5,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [2021],
+      "geojson_path": null,
+      "quick_facts": [
+        "Connects the Atlantic Ocean to the Mediterranean Sea—only natural marine gateway between them.",
+        "Separates Spain/Gibraltar (Europe) to the north from Morocco (Africa) to the south (~14 km wide at narrowest).",
+        "High evaporation in Mediterranean causes surface inflow from Atlantic and denser saline outflow at depth."
+      ],
+      "quick_facts_hi": [
+        "अटलांटिक महासागर को भूमध्य सागर से जोड़ने वाला एकमात्र प्राकृतिक समुद्री प्रवेश द्वार।",
+        "उत्तर में स्पेन/जिब्राल्टर (यूरोप) को दक्षिण में मोरक्को (अफ्रीका) से अलग करता है।",
+        "लवणता अंतर के कारण सतह पर अटलांटिक से प्रवाह अंदर और गहराई में बाहर की ओर जाता है।"
+      ]
+    },
+    {
+      "slug": "black-sea-littoral",
+      "name": "Black Sea & Littoral States",
+      "name_hi": "काला सागर एवं तटवर्ती देश",
+      "region": "world",
+      "category": "seas_borders",
+      "lat": 43.3,
+      "lng": 34.0,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [2019, 2023],
+      "geojson_path": null,
+      "quick_facts": [
+        "Mnemonic 'GURT-BR' (6 bordering states): Georgia, Ukraine, Russia, Türkiye, Bulgaria, Romania.",
+        "Trap alert: Moldova and Belarus do NOT border the Black Sea!",
+        "Connected to Sea of Azov via Kerch Strait (Crimean Bridge) and to Mediterranean via Turkish Straits."
+      ],
+      "quick_facts_hi": [
+        "6 तटवर्ती देश (GURT-BR): जॉर्जिया, यूक्रेन, रूस, तुर्किये, बुल्गारिया, रोमानिया।",
+        "ट्रैप अलर्ट: मोल्दोवा और बेलारूस काला सागर से सीमा नहीं बनाते!",
+        "केर्च जलडमरूमध्य द्वारा आज़ोव सागर से जुड़ा है।"
+      ]
+    },
+    {
+      "slug": "caspian-sea-five-states",
+      "name": "Caspian Sea (World's Largest Inland Body)",
+      "name_hi": "कैस्पियन सागर (विश्व की सबसे बड़ी अंतर्देशीय झील)",
+      "region": "world",
+      "category": "seas_borders",
+      "lat": 41.7,
+      "lng": 50.6,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [2019, 2022],
+      "geojson_path": null,
+      "quick_facts": [
+        "Mnemonic 'TARIK' (5 littoral states): Turkmenistan, Azerbaijan, Russia, Iran, Kazakhstan.",
+        "Trap alert: Uzbekistan and Armenia do NOT border the Caspian Sea (Uzbekistan borders Aral Sea).",
+        "Fed primarily by the Volga and Ural rivers; key node of India's INSTC (International North-South Transport Corridor)."
+      ],
+      "quick_facts_hi": [
+        "5 तटवर्ती देश (TARIK): तुर्कमेनिस्तान, अज़रबैजान, रूस, ईरान, कजाकिस्तान।",
+        "ट्रैप अलर्ट: उज्बेकिस्तान और आर्मेनिया कैस्पियन सागर की सीमा पर नहीं हैं।",
+        "वोल्गा और यूराल नदियाँ इसमें गिरती हैं; भारत के INSTC कॉरिडोर का प्रमुख केंद्र।"
+      ]
+    },
+    {
+      "slug": "red-sea-suez-corridor",
+      "name": "Red Sea & Suez Canal Corridor",
+      "name_hi": "लाल सागर एवं स्वेज नहर गलियारा",
+      "region": "world",
+      "category": "seas_borders",
+      "lat": 22.0,
+      "lng": 38.0,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [2024],
+      "geojson_path": null,
+      "quick_facts": [
+        "6 main bordering nations ('DESSEY'): Djibouti, Eritrea, Saudi Arabia, Sudan, Egypt, Yemen (plus Israel & Jordan via Gulf of Aqaba).",
+        "Trap alert: Ethiopia and Somalia do NOT border the Red Sea (Somalia borders Gulf of Aden & Indian Ocean).",
+        "Formed by divergent plate boundary splitting the Arabian Plate from the African (Nubian) Plate."
+      ],
+      "quick_facts_hi": [
+        "6 प्रमुख तटवर्ती देश (DESSEY): जिबूती, इरिट्रिया, सऊदी अरब, सूडान, मिस्र, यमन (अकाबा की खाड़ी पर इज़राइल व जॉर्डन)।",
+        "ट्रैप अलर्ट: इथियोपिया और सोमालिया लाल सागर की सीमा पर नहीं हैं।",
+        "अरब और अफ्रीकी प्लेटों के अपसारी सीमांत (divergent boundary) से निर्मित।"
+      ]
+    },
+    {
+      "slug": "golan-heights-levant",
+      "name": "Golan Heights & Levant",
+      "name_hi": "गोलान हाइट्स एवं लेवंत क्षेत्र",
+      "region": "world",
+      "category": "places_in_news",
+      "lat": 33.0,
+      "lng": 35.75,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [2015, 2024],
+      "geojson_path": null,
+      "quick_facts": [
+        "Rocky basaltic plateau in southwestern Syria overlooking the Sea of Galilee and Jordan River basin.",
+        "Captured by Israel from Syria in the 1967 Six-Day War; borders Syria, Israel, Lebanon, and Jordan.",
+        "Levant region (UPSC 2022 PYQ) broadly covers the Eastern Mediterranean coastal lands (Syria, Lebanon, Jordan, Israel, Palestine)."
+      ],
+      "quick_facts_hi": [
+        "दक्षिण-पश्चिमी सीरिया में बेसाल्टिक पठार जो गैलिली सागर और जॉर्डन नदी बेसिन के ऊपर स्थित है।",
+        "1967 के युद्ध के बाद इज़राइल के नियंत्रण में; सीरिया, इज़राइल, लेबनान और जॉर्डन की सीमाओं के निकट।",
+        "लेवंत क्षेत्र पूर्वी भूमध्य सागरीय तटीय देशों को संदर्भित करता है (UPSC 2022 PYQ)।"
+      ]
+    },
+    {
+      "slug": "nagorno-karabakh-caucasus",
+      "name": "Nagorno-Karabakh (South Caucasus)",
+      "name_hi": "नागोर्नो-काराबाख (दक्षिण कॉकेशस)",
+      "region": "world",
+      "category": "places_in_news",
+      "lat": 39.82,
+      "lng": 46.75,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [2023],
+      "geojson_path": null,
+      "quick_facts": [
+        "Landlocked mountainous region in the South Caucasus internationally recognized as part of Azerbaijan (historically ethnic Armenian majority).",
+        "Lachin Corridor linked Nagorno-Karabakh to Armenia; Zangezur Corridor links mainland Azerbaijan to Nakhchivan exclave.",
+        "Frequently tested in UPSC 'Regions in News — Country' pair questions."
+      ],
+      "quick_facts_hi": [
+        "दक्षिण कॉकेशस में स्थित स्थलरुद्ध पर्वतीय क्षेत्र, जिसे अंतर्राष्ट्रीय स्तर पर अज़रबैजान का भाग माना जाता है।",
+        "लाचिन कॉरिडोर और ज़ंगेज़ुर कॉरिडोर हाल ही में चर्चा में रहे।",
+        "UPSC के 'चर्चा में क्षेत्र — देश' युग्म प्रश्नों में अत्यंत महत्वपूर्ण।"
+      ]
+    },
+    {
+      "slug": "sahel-region-west-africa",
+      "name": "Sahel Region (West Africa)",
+      "name_hi": "साहेल क्षेत्र (पश्चिम अफ्रीका)",
+      "region": "world",
+      "category": "places_in_news",
+      "lat": 14.5,
+      "lng": -2.0,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [2024],
+      "geojson_path": null,
+      "quick_facts": [
+        "Semi-arid ecoclimatic transition belt stretching W→E between the Sahara Desert (north) and Sudanian Savanna (south).",
+        "Core Alliance of Sahel States (AES) formed by military governments of Mali, Niger, and Burkina Faso (withdrew from ECOWAS).",
+        "Lake Chad Basin lies on the eastern Sahel margin and has shrunk dramatically due to climate change and irrigation."
+      ],
+      "quick_facts_hi": [
+        "उत्तर में सहारा मरुस्थल और दक्षिण में सूडानी सवाना के बीच अर्ध-शुष्क संक्रमण पट्टी।",
+        "माली, नाइजर और बुर्किना फासो ने 'अलायंस ऑफ साहेल स्टेट्स (AES)' बनाया और ECOWAS से अलग हुए।",
+        "चाड झील बेसिन इसके पूर्वी किनारे पर स्थित है।"
+      ]
+    },
+    {
+      "slug": "lithium-triangle-andes",
+      "name": "Lithium Triangle (ABC Andes)",
+      "name_hi": "लिथियम त्रिभुज (एंडीज़ पठार)",
+      "region": "world",
+      "category": "places_in_news",
+      "lat": -21.5,
+      "lng": -67.5,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [2023, 2024],
+      "geojson_path": null,
+      "quick_facts": [
+        "Andean salt flats ('salars') shared by Argentina, Bolivia, and Chile ('ABC' nations)—holds >50% of world's known lithium reserves.",
+        "Key salt flats: Salar de Uyuni (Bolivia), Salar de Atacama (Chile), Salar del Hombre Muerto (Argentina).",
+        "India's KABIL (Khanij Bidesh India Ltd) signed lithium exploration agreements in Catamarca province, Argentina."
+      ],
+      "quick_facts_hi": [
+        "अर्जेंटीना, बोलीविया और चिली ('ABC') में फैले एंडीज़ लवण मैदान — विश्व के 50% से अधिक लिथियम भंडार।",
+        "प्रमुख लवण मैदान: सलार दे उयुनी (बोलीविया), अटाकामा (चिली), होम्ब्रे मुएर्तो (अर्जेंटीना)।",
+        "भारत की KABIL कंपनी ने अर्जेंटीना में लिथियम अन्वेषण समझौते किए हैं।"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "pyq-2019-map-black-sea-caspian-pairs",
+      "location_slugs": ["black-sea-littoral", "caspian-sea-five-states", "red-sea-suez-corridor"],
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2019,
+      "question_format": "mapping",
+      "subject": "Geography",
+      "module_name": "World Mapping & Seas",
+      "topic": "Bordering Countries of Seas",
+      "concept_cluster": "Eurasian & West Asian Seas",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 57,
+      "signal_tags": ["PAIR_SWAP"],
+      "question_text": "Consider the following pairs of Seas and their bordering countries:",
+      "question_text_hi": "सागरों और उनके सीमावर्ती देशों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        { "id": "1", "text": "Adriatic Sea — Albania", "is_correct": true },
+        { "id": "2", "text": "Black Sea — Croatia", "is_correct": false },
+        { "id": "3", "text": "Caspian Sea — Kazakhstan", "is_correct": true },
+        { "id": "4", "text": "Red Sea — Syria", "is_correct": false }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "एड्रियाटिक सागर — अल्बानिया", "is_correct": true },
+        { "id": "2", "text": "काला सागर — क्रोएशिया", "is_correct": false },
+        { "id": "3", "text": "कैस्पियन सागर — कजाकिस्तान", "is_correct": true },
+        { "id": "4", "text": "लाल सागर — सीरिया", "is_correct": false }
+      ],
+      "options": [
+        { "key": "A", "text": "1 and 3 only" },
+        { "key": "B", "text": "1, 2 and 3 only" },
+        { "key": "C", "text": "2 and 4 only" },
+        { "key": "D", "text": "1, 3 and 4 only" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "केवल 1 और 3" },
+        { "key": "B", "text": "केवल 1, 2 और 3" },
+        { "key": "C", "text": "केवल 2 और 4" },
+        { "key": "D", "text": "केवल 1, 3 और 4" }
+      ],
+      "correct_option": "A",
+      "trap_keywords": ["Black Sea — Croatia", "Red Sea — Syria"],
+      "trap_keywords_hi": ["काला सागर — क्रोएशिया", "लाल सागर — सीरिया"],
+      "explanation": "Pairs 1 and 3 are correctly matched. Croatia borders the Adriatic Sea (NOT Black Sea—mnemonic GURT-BR). Syria borders the Mediterranean Sea (NOT Red Sea—mnemonic DESSEY).",
+      "explanation_hi": "युग्म 1 और 3 सही हैं। क्रोएशिया एड्रियाटिक सागर पर है (काला सागर पर नहीं) और सीरिया भूमध्य सागर पर है (लाल सागर पर नहीं)।",
+      "step_by_step_logic": [
+        "Apply Black Sea mnemonic GURT-BR -> Croatia is absent -> Pair 2 FALSE.",
+        "Apply Red Sea mnemonic DESSEY -> Syria is on Mediterranean -> Pair 4 FALSE -> 1 and 3 only."
+      ],
+      "step_by_step_logic_hi": [
+        "काला सागर (GURT-BR) में क्रोएशिया नहीं और लाल सागर (DESSEY) में सीरिया नहीं -> केवल 1 और 3।"
+      ]
+    },
+    {
+      "slug": "pyq-2024-map-red-sea-bab-el-mandeb",
+      "location_slugs": ["bab-el-mandeb-strait", "red-sea-suez-corridor"],
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2024,
+      "question_format": "standard",
+      "subject": "Geography",
+      "module_name": "World Mapping & Seas",
+      "topic": "Red Sea Hydrology & Chokepoints",
+      "concept_cluster": "West Asian Chokepoints",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 53,
+      "signal_tags": ["EXTREME_WORD"],
+      "question_text": "With reference to the Red Sea, consider the following statements:",
+      "question_text_hi": "लाल सागर के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        { "id": "1", "text": "The Red Sea receives very little precipitation in any form.", "is_correct": true },
+        { "id": "2", "text": "No water enters the Red Sea from rivers.", "is_correct": true }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "लाल सागर में किसी भी रूप में बहुत कम वर्षण होता है।", "is_correct": true },
+        { "id": "2", "text": "लाल सागर में नदियों से जल प्रवेश नहीं करता है।", "is_correct": true }
+      ],
+      "options": [
+        { "key": "A", "text": "1 only" },
+        { "key": "B", "text": "2 only" },
+        { "key": "C", "text": "Both 1 and 2" },
+        { "key": "D", "text": "Neither 1 nor 2" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "केवल 1" },
+        { "key": "B", "text": "केवल 2" },
+        { "key": "C", "text": "1 और 2 दोनों" },
+        { "key": "D", "text": "न तो 1, न ही 2" }
+      ],
+      "correct_option": "C",
+      "trap_keywords": ["No water enters the Red Sea from rivers"],
+      "trap_keywords_hi": ["नदियों से जल प्रवेश नहीं करता है"],
+      "explanation": "Both statements are correct! Flanked by the Sahara and Arabian deserts, the Red Sea is one of the saltiest marine bodies precisely because it receives minimal rainfall and has ZERO perennial rivers flowing into it.",
+      "explanation_hi": "दोनों कथन सही हैं! सहारा और अरब मरुस्थलों से घिरे लाल सागर में बहुत कम वर्षा होती है और कोई भी बारहमासी नदी इसमें नहीं गिरती।",
+      "step_by_step_logic": [
+        "Beware over-applying the 'extreme word = false' heuristic blindly: 'No river enters Red Sea' is a verified NCERT/Britannica oceanographic fact!"
+      ],
+      "step_by_step_logic_hi": [
+        "सावधानी: यहाँ 'कोई नदी नहीं' एक प्रमाणित भौगोलिक तथ्य है, इसलिए दोनों कथन सही हैं -> C।"
+      ]
+    },
+    {
+      "slug": "mock-map-chokepoints-west-to-east",
+      "location_slugs": ["strait-of-gibraltar", "bosporus-dardanelles-straits", "bab-el-mandeb-strait", "strait-of-hormuz", "strait-of-malacca"],
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "exam_year": null,
+      "question_format": "chronology_order",
+      "subject": "Geography",
+      "module_name": "World Mapping & Seas",
+      "topic": "Global Maritime Chokepoints West-to-East",
+      "concept_cluster": "Strategic Straits",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 71,
+      "signal_tags": ["SPATIAL_ORDER"],
+      "question_text": "Arrange the following global maritime chokepoints in the correct order from WEST to EAST:",
+      "question_text_hi": "निम्नलिखित वैश्विक समुद्री चोकपॉइंट्स (जलडमरूमध्यों) को पश्चिम से पूर्व के सही क्रम में व्यवस्थित कीजिए:",
+      "statements": [
+        { "id": "1", "text": "Strait of Hormuz", "is_correct": true },
+        { "id": "2", "text": "Strait of Gibraltar", "is_correct": true },
+        { "id": "3", "text": "Bab-el-Mandeb Strait", "is_correct": true },
+        { "id": "4", "text": "Strait of Malacca", "is_correct": true }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "होर्मुज़ जलडमरूमध्य", "is_correct": true },
+        { "id": "2", "text": "जिब्राल्टर जलडमरूमध्य", "is_correct": true },
+        { "id": "3", "text": "बाब-अल-मंदेब जलडमरूमध्य", "is_correct": true },
+        { "id": "4", "text": "मलक्का जलडमरूमध्य", "is_correct": true }
+      ],
+      "options": [
+        { "key": "A", "text": "2 - 3 - 1 - 4" },
+        { "key": "B", "text": "2 - 1 - 3 - 4" },
+        { "key": "C", "text": "3 - 2 - 1 - 4" },
+        { "key": "D", "text": "2 - 3 - 4 - 1" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "2 - 3 - 1 - 4" },
+        { "key": "B", "text": "2 - 1 - 3 - 4" },
+        { "key": "C", "text": "3 - 2 - 1 - 4" },
+        { "key": "D", "text": "2 - 3 - 4 - 1" }
+      ],
+      "correct_option": "A",
+      "trap_keywords": ["WEST to EAST"],
+      "trap_keywords_hi": ["पश्चिम से पूर्व"],
+      "explanation": "Longitudes West→East: Gibraltar (~5.5°W) → Bab-el-Mandeb (~43.3°E) → Hormuz (~56.2°E) → Malacca (~101.2°E). Order: 2 - 3 - 1 - 4.",
+      "explanation_hi": "देशांतर (पश्चिम से पूर्व): जिब्राल्टर (5.5°W) → बाब-अल-मंदेब (43.3°E) → होर्मुज़ (56.2°E) → मलक्का (101.2°E) = 2 - 3 - 1 - 4।",
+      "step_by_step_logic": [
+        "Trace a tanker sailing from Atlantic to Singapore: Gibraltar (2) -> Red Sea / Bab-el-Mandeb (3) -> Persian Gulf / Hormuz (1) -> Malacca (4)."
+      ],
+      "step_by_step_logic_hi": [
+        "अटलांटिक से सिंगापुर की समुद्री यात्रा देखें: जिब्राल्टर (2) → बाब-अल-मंदेब (3) → होर्मुज़ (1) → मलक्का (4)।"
+      ]
+    },
+    {
+      "slug": "mock-map-places-in-news-pairs-2024",
+      "location_slugs": ["golan-heights-levant", "nagorno-karabakh-caucasus", "sahel-region-west-africa", "lithium-triangle-andes"],
+      "paper_type": "GS_1",
+      "source_type": "WEEKLY_CA",
+      "exam_source": "GENERATED",
+      "exam_year": null,
+      "question_format": "how_many_pairs",
+      "subject": "Geography",
+      "module_name": "World Places in News",
+      "topic": "Conflict Zones & Critical Mineral Regions",
+      "concept_cluster": "Places in News Matching",
+      "selection_tier": "FIFTY_FIFTY",
+      "peer_accuracy": 56,
+      "signal_tags": ["PAIR_SWAP"],
+      "question_text": "Consider the following pairs of regions frequently mentioned in news and the countries/regions they are primarily associated with:",
+      "question_text_hi": "समाचारों में अक्सर उल्लिखित क्षेत्रों और उनसे संबंधित देशों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        { "id": "1", "text": "Nagorno-Karabakh — Azerbaijan", "is_correct": true },
+        { "id": "2", "text": "Salar de Uyuni (Lithium Triangle) — Peru", "is_correct": false },
+        { "id": "3", "text": "Alliance of Sahel States (AES) — Mali, Niger and Burkina Faso", "is_correct": true },
+        { "id": "4", "text": "Golan Heights — South-western Syria", "is_correct": true }
+      ],
+      "statements_hi": [
+        { "id": "1", "text": "नागोर्नो-काराबाख — अज़रबैजान", "is_correct": true },
+        { "id": "2", "text": "सलार दे उयुनी (लिथियम त्रिभुज) — पेरू", "is_correct": false },
+        { "id": "3", "text": "अलायंस ऑफ साहेल स्टेट्स (AES) — माली, नाइजर और बुर्किना फासो", "is_correct": true },
+        { "id": "4", "text": "गोलान हाइट्स — दक्षिण-पश्चिमी सीरिया", "is_correct": true }
+      ],
+      "options": [
+        { "key": "A", "text": "Only one pair" },
+        { "key": "B", "text": "Only two pairs" },
+        { "key": "C", "text": "Only three pairs" },
+        { "key": "D", "text": "All four pairs" }
+      ],
+      "options_hi": [
+        { "key": "A", "text": "केवल एक युग्म" },
+        { "key": "B", "text": "केवल दो युग्म" },
+        { "key": "C", "text": "केवल तीन युग्म" },
+        { "key": "D", "text": "सभी चार युग्म" }
+      ],
+      "correct_option": "C",
+      "trap_keywords": ["Peru"],
+      "trap_keywords_hi": ["पेरू"],
+      "explanation": "Pairs 1, 3, and 4 are correctly matched. Pair 2 is incorrect: Salar de Uyuni (world's largest salt flat) is in BOLIVIA—the Lithium Triangle comprises Argentina, Bolivia, and Chile ('ABC'), NOT Peru.",
+      "explanation_hi": "युग्म 1, 3 और 4 सही हैं। युग्म 2 गलत है: सलार दे उयुनी बोलीविया में स्थित है (लिथियम त्रिभुज = अर्जेंटीना, बोलीविया, चिली — पेरू नहीं)।",
+      "step_by_step_logic": [
+        "Check Lithium Triangle mnemonic ABC (Argentina–Bolivia–Chile) -> Peru is a distractor -> Pair 2 FALSE -> Only three pairs."
+      ],
+      "step_by_step_logic_hi": [
+        "लिथियम त्रिभुज (ABC: अर्जेंटीना, बोलीविया, चिली) में पेरू नहीं है -> केवल तीन युग्म।"
+      ]
+    }
+  ]
+}

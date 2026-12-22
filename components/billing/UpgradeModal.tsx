@@ -45,6 +45,8 @@ export type UpgradeTriggerFeature =
   | 'FIX_MY_LEAKS'
   | 'MISTAKE_VAULT'
   | 'CSAT'
+  | 'EXPLORE'
+  | 'MAPPING'
   | 'GENERAL';
 
 export interface UpgradeModalProps {
@@ -119,6 +121,34 @@ const FEATURE_HEADLINES: Record<
       title: 'कम्प्लीट CSAT वॉल्ट व फुल-सीज़न CA इंजन अनलॉक करें',
       subtitle:
         'फुल-लेंथ CSAT मॉक्स (160+ प्रश्न), आधिकारिक 2023–2025 सीरीज़ A PYQs, फुल-सीज़न करंट अफेयर्स ड्रिल्स और 66.67% सेफ़्टी ट्रैकिंग ₹699 कम्प्लीट प्रीलिम्स पास में शामिल हैं।',
+    },
+  },
+  EXPLORE: {
+    en: {
+      badge: 'MICRO-THEME PRACTICE ENGINE',
+      title: 'Unlock All Micro-Theme PYQ & Trap-Mock Drills',
+      subtitle:
+        'Move beyond the free sample micro-theme: drill every high-yield UPSC micro-theme with instant 8-Factor Negative-Marking Audits and auto-synced Mistake Vault tracking.',
+    },
+    hi: {
+      badge: 'माइक्रो-थीम प्रैक्टिस इंजन',
+      title: 'सभी माइक्रो-थीम PYQ व ट्रैप-मॉक ड्रिल्स अनलॉक करें',
+      subtitle:
+        'फ्री सैंपल से आगे बढ़ें — हर हाई-यील्ड UPSC माइक्रो-थीम पर तुरंत 8-Signal ऑडिट और मिस्टेक वॉल्ट सिंक के साथ अभ्यास करें।',
+    },
+  },
+  MAPPING: {
+    en: {
+      badge: 'INTERACTIVE MAPPING HUB',
+      title: 'Unlock Full India & World Mapping + Active Recall Quiz',
+      subtitle:
+        'Unlock Himalayan Passes, World Straits, Seas & Places in News, all PYQ-linked drills, and Pin-Drop / Spatial Order Active Recall quizzes.',
+    },
+    hi: {
+      badge: 'इंटरैक्टिव मैपिंग हब',
+      title: 'सम्पूर्ण भारत व विश्व मैपिंग + एक्टिव रिकॉल क्विज़ अनलॉक करें',
+      subtitle:
+        'हिमालयी दर्रे, विश्व जलडमरूमध्य, सागर, चर्चा में स्थान और पिन-ड्रॉप / क्रम-आधारित मैप क्विज़ मोड अनलॉक करें।',
     },
   },
   GENERAL: {
