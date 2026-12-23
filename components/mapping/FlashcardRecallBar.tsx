@@ -33,6 +33,10 @@ export interface FlashcardRecallBarProps {
   onLaunchLinkedPyq: (loc: MapLocationWithQuestions) => void;
   onRetrySubset?: (missedLocations: MapLocationWithQuestions[]) => void;
   onWeakListMutated?: () => void;
+  /** Persist mastery when the learner taps "Knew It (✓)" */
+  onMarkMastered?: (loc: MapLocationWithQuestions) => void;
+  /** Persist weak location when the learner taps "Missed It (✗)" */
+  onMarkWeak?: (loc: MapLocationWithQuestions) => void;
   /** Notify map canvas when the current card's answer is revealed so only that label appears */
   onRevealStateChange?: (revealedLocationId: string | null) => void;
   /** Disable keyboard shortcuts when a modal or inline practice runner is open */
@@ -48,6 +52,8 @@ export default function FlashcardRecallBar({
   onLaunchLinkedPyq,
   onRetrySubset,
   onWeakListMutated,
+  onMarkMastered,
+  onMarkWeak,
   onRevealStateChange,
   shortcutsDisabled = false,
 }: FlashcardRecallBarProps) {
@@ -82,6 +88,9 @@ export default function FlashcardRecallBar({
     } else {
       onRevealStateChange?.(null);
     }
+    return () => {
+      onRevealStateChange?.(null);
+    };
   }, [revealed, finished, currentCard, onRevealStateChange]);
 
   // Reset card reveal/hint state whenever index or deck changes
@@ -116,9 +125,10 @@ export default function FlashcardRecallBar({
     );
     setMissedIds((prev) => prev.filter((id) => id !== currentCard.id));
     removeAtlasWeakLocationLocal(currentCard.id);
+    onMarkMastered?.(currentCard);
     onWeakListMutated?.();
     advanceCard();
-  }, [currentCard, advanceCard, onWeakListMutated]);
+  }, [currentCard, advanceCard, onMarkMastered, onWeakListMutated]);
 
   const handleMarkMissed = useCallback(async () => {
     if (!currentCard || savingVault) return;
@@ -128,6 +138,7 @@ export default function FlashcardRecallBar({
     );
     setKnewIds((prev) => prev.filter((id) => id !== currentCard.id));
 
+    onMarkWeak?.(currentCard);
     const { syncedVaultQuestions } =
       await saveMissedRecallToMistakeVault(currentCard);
     onWeakListMutated?.();
@@ -136,17 +147,17 @@ export default function FlashcardRecallBar({
     setVaultToast(
       syncedVaultQuestions > 0
         ? isHi
-          ? `मिस्टेक वॉल्ट में ${syncedVaultQuestions} प्रश्न सेव हुए`
-          : `Saved to Weak List + ${syncedVaultQuestions} Q${syncedVaultQuestions === 1 ? '' : 's'} synced to Mistake Vault`
+          ? `कमज़ोर डेक + मिस्टेक वॉल्ट में ${syncedVaultQuestions} प्रश्न सेव हुए`
+          : `Saved to Weak Map Deck + ${syncedVaultQuestions} Q${syncedVaultQuestions === 1 ? '' : 's'} synced to Mistake Vault`
         : isHi
-          ? 'कमज़ोर स्थान सूची में सेव किया गया'
-          : 'Saved to Atlas Weak-List for revision'
+          ? 'कमज़ोर मैप डेक में सेव किया गया'
+          : 'Saved to Weak Map Deck for spaced revision'
     );
 
     window.setTimeout(() => {
       advanceCard();
     }, 450);
-  }, [currentCard, savingVault, isHi, advanceCard, onWeakListMutated]);
+  }, [currentCard, savingVault, isHi, advanceCard, onMarkWeak, onWeakListMutated]);
 
   const handleRestart = () => {
     setKnewIds([]);

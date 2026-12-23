@@ -1,0 +1,3397 @@
+{
+  "version": 4,
+  "region": "world",
+  "pillar": "geography",
+  "locations": [
+    {
+      "slug": "mount-everest-peak-himalaya",
+      "name": "Mount Everest (Sagarmatha / Chomolungma)",
+      "name_hi": "माउंट एवरेस्ट (सागरमाथा / चोमोलुंगमा)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Nepal & China (Tibet)",
+      "era_or_period": null,
+      "lat": 27.9881,
+      "lng": 86.925,
+      "zoom_level": 6,
+      "is_free_sample": true,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "asia",
+        "elevation_m": 8849,
+        "mountain_type": "Young Fold Mountain Peak (Seven Summits — Asia)",
+        "short_label": "Mt Everest (8,849m)",
+        "short_label_hi": "माउंट एवरेस्ट",
+        "label_tier": 2,
+        "tooltip_hook": "Earth’s highest peak above sea level (8,848.86 m — joint Nepal–China 2020 measurement) in Mahalangur Himal",
+        "tooltip_hook_hi": "समुद्र तल से पृथ्वी का सर्वोच्च शिखर (8,848.86 मी); नेपाल में सागरमाथा और तिब्बत में चोमोलुंगमा"
+      },
+      "quick_facts": [
+        "Official elevation revised to 8,848.86 m (8,849 m) in December 2020 by joint Nepal–China GNSS survey; still rising ~4 mm/year due to Indian–Eurasian plate convergence.",
+        "Known as Sagarmatha in Nepal and Chomolungma in Tibet; highest of the Seven Summits (Asia)."
+      ],
+      "quick_facts_hi": [
+        "नेपाल–चीन संयुक्त सर्वेक्षण (2020) के अनुसार ऊँचाई 8,848.86 मीटर; भारतीय–यूरेशियन प्लेट अभिसरण से निर्मित विश्व की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "mount-aconcagua-peak-andes",
+      "name": "Mount Aconcagua (Highest Outside Asia — 6,961 m)",
+      "name_hi": "माउंट एकॉनकागुआ (एशिया के बाहर सर्वोच्च — 6,961 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Argentina (Andes — Mendoza)",
+      "era_or_period": null,
+      "lat": -32.6532,
+      "lng": -70.0109,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "south_america",
+        "elevation_m": 6961,
+        "mountain_type": "Andean Fold Mountain Peak (Seven Summits — S. America)",
+        "short_label": "Aconcagua (6,961m)",
+        "short_label_hi": "एकॉनकागुआ",
+        "label_tier": 2,
+        "tooltip_hook": "Highest peak in South America, Western & Southern Hemispheres, and outside Asia (6,961 m) — NOT an active volcano!",
+        "tooltip_hook_hi": "दक्षिण अमेरिका व एशिया के बाहर विश्व की सर्वोच्च चोटी (6,961 मी, अर्जेंटीना); सक्रिय ज्वालामुखी नहीं"
+      },
+      "quick_facts": [
+        "At 6,961 m in Mendoza province (Argentina, near Chile border), Aconcagua is the highest peak in the Americas and the entire Western & Southern Hemispheres.",
+        "UPSC Trap: Although in the volcanic Andes, Aconcagua itself is of tectonic uplift/sedimentary-volcanic non-active origin (Ojos del Salado is the highest active volcano)."
+      ],
+      "quick_facts_hi": [
+        "अर्जेंटीना (एंडीज़) में 6,961 मी ऊँची एशिया के बाहर विश्व की सर्वोच्च चोटी (दक्षिणी व पश्चिमी गोलार्ध की सर्वोच्च चोटी)।"
+      ]
+    },
+    {
+      "slug": "denali-peak-alaska",
+      "name": "Denali (Mount McKinley — 6,190 m)",
+      "name_hi": "डेनाली (माउंट मैकिनले — 6,190 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "USA (Alaska — Alaska Range)",
+      "era_or_period": null,
+      "lat": 63.0692,
+      "lng": -151.007,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "north_america",
+        "elevation_m": 6190,
+        "mountain_type": "Granite Pluton Fold Peak (Seven Summits — N. America)",
+        "short_label": "Denali (6,190m)",
+        "short_label_hi": "डेनाली (6,190 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "Highest peak in North America (6,190 m, Alaska Range); world’s tallest mountain from base-to-peak on land (~5,500 m vertical relief!)",
+        "tooltip_hook_hi": "उत्तरी अमेरिका की सर्वोच्च चोटी (6,190 मी, अलास्का श्रेणी); स्थल पर आधार से शिखर तक सर्वाधिक ऊर्ध्वाधर उभार"
+      },
+      "quick_facts": [
+        "Highest peak of North America (6,190 m) rising in the Alaska Range along the Pacific–North American subduction margin.",
+        "Boasts the largest base-to-peak vertical rise (~5,500 m) of any mountain entirely above sea level."
+      ],
+      "quick_facts_hi": [
+        "अलास्का श्रेणी (USA) में स्थित 6,190 मी ऊँची उत्तरी अमेरिका की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "mount-elbrus-peak-russia",
+      "name": "Mount Elbrus (Europe’s Highest Peak — 5,642 m)",
+      "name_hi": "माउंट एल्ब्रस (यूरोप की सर्वोच्च चोटी — 5,642 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Russia (Caucasus Mountains)",
+      "era_or_period": null,
+      "lat": 43.3499,
+      "lng": 42.4453,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "europe",
+        "elevation_m": 5642,
+        "mountain_type": "Dormant Twin-Cone Stratovolcano (Seven Summits — Europe)",
+        "short_label": "Mt Elbrus (5,642m)",
+        "short_label_hi": "माउंट एल्ब्रस",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of Europe & Russia (5,642 m) in the Greater Caucasus (higher than Mont Blanc 4,806 m in the Alps!)",
+        "tooltip_hook_hi": "काकेशस पर्वत (रूस) में स्थित यूरोप की सर्वोच्च चोटी (5,642 मी — आल्प्स के मॉन्ट ब्लांक से ऊँची!)"
+      },
+      "quick_facts": [
+        "Dormant twin-cone stratovolcano in the Greater Caucasus (Russia, north of Georgia border) — at 5,642 m, the HIGHEST peak of Europe (Seven Summits).",
+        "UPSC Trap: Elbrus (Caucasus, 5,642 m) > Mont Blanc (Alps, 4,806 m — highest in Western Europe/EU)."
+      ],
+      "quick_facts_hi": [
+        "रूस के काकेशस पर्वत में 5,642 मी ऊँची यूरोप की सर्वोच्च चोटी (प्रसुप्त ज्वालामुखी)।"
+      ]
+    },
+    {
+      "slug": "vinson-massif-peak-antarctica",
+      "name": "Vinson Massif (Antarctica’s Highest Peak — 4,892 m)",
+      "name_hi": "विन्सन मैसिफ़ (अंटार्कटिका की सर्वोच्च चोटी — 4,892 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Antarctica (Ellsworth Mountains)",
+      "era_or_period": null,
+      "lat": -78.5255,
+      "lng": -85.6171,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "oceania",
+        "elevation_m": 4892,
+        "mountain_type": "Quartzite Block Massif (Seven Summits — Antarctica)",
+        "short_label": "Vinson Massif (4,892m)",
+        "short_label_hi": "विन्सन मैसिफ़",
+        "label_tier": 2,
+        "tooltip_hook": "Highest peak of Antarctica (4,892 m) in the Sentinel Range of the Ellsworth Mountains overlooking Ronne Ice Shelf",
+        "tooltip_hook_hi": "अंटार्कटिका की सर्वोच्च चोटी (4,892 मी, एल्सवर्थ पर्वत श्रेणी); सेवन समिट्स का अंटार्कटिक शिखर"
+      },
+      "quick_facts": [
+        "At 4,892 m in the Sentinel Range of the Ellsworth Mountains (West Antarctica), Mount Vinson is the highest peak of Antarctica (Seven Summits).",
+        "Lies ~1,200 km from the South Pole overlooking the Ronne Ice Shelf."
+      ],
+      "quick_facts_hi": [
+        "पश्चिमी अंटार्कटिका की एल्सवर्थ पर्वत श्रेणी में स्थित 4,892 मी ऊँची अंटार्कटिका की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "puncak-jaya-carstensz-pyramid",
+      "name": "Puncak Jaya / Carstensz Pyramid (4,884 m)",
+      "name_hi": "पुंकाक जया / कार्सटेंज़ पिरामिड (4,884 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Indonesia (Papua — New Guinea / Oceania)",
+      "era_or_period": null,
+      "lat": -4.0833,
+      "lng": 137.1833,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "oceania",
+        "elevation_m": 4884,
+        "mountain_type": "Limestone Fold Peak (Seven Summits — Oceania)",
+        "short_label": "Puncak Jaya (4,884m)",
+        "short_label_hi": "पुंकाक जया",
+        "label_tier": 2,
+        "tooltip_hook": "Highest peak of Oceania & world’s HIGHEST ISLAND PEAK (4,884 m, New Guinea); home to Earth’s last vanishing tropical equatorial glaciers (Grasberg mine nearby)",
+        "tooltip_hook_hi": "ओशिनिया व विश्व के किसी द्वीप की सर्वोच्च चोटी (4,884 मी, न्यू गिनी); विषुवतरेखीय हिमनद व ग्रासबर्ग ताँबा-सोना खदान"
+      },
+      "quick_facts": [
+        "At 4,884 m in the Sudirman Range of Papua (New Guinea, Indonesia), Puncak Jaya is the highest peak of Oceania (Messner Seven Summits) AND the world’s highest mountain on an island.",
+        "Noted in climate-change news for hosting the world’s last equatorial tropical glaciers (rapidly vanishing) and bordering the giant Grasberg copper–gold mine."
+      ],
+      "quick_facts_hi": [
+        "न्यू गिनी द्वीप (इंडोनेशिया) पर स्थित 4,884 मी ऊँची ओशिनिया व किसी द्वीप की सर्वोच्च चोटी; विषुवतरेखीय हिमनदों के पिघलने हेतु चर्चित।"
+      ]
+    },
+    {
+      "slug": "mount-kosciuszko-australia",
+      "name": "Mount Kosciuszko (Mainland Australia Highest — 2,228 m)",
+      "name_hi": "माउंट कोसिउस्को (मुख्यभूमि ऑस्ट्रेलिया सर्वोच्च — 2,228 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Australia (New South Wales — Snowy Mountains)",
+      "era_or_period": null,
+      "lat": -36.4559,
+      "lng": 148.2636,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "oceania",
+        "elevation_m": 2228,
+        "mountain_type": "Ancient Eroded Fold Peak (Great Dividing Range)",
+        "short_label": "Mt Kosciuszko (2,228m)",
+        "short_label_hi": "माउंट कोसिउस्को",
+        "label_tier": 2,
+        "tooltip_hook": "Highest peak of Mainland Australia (2,228 m) in the Snowy Mountains (Australian Alps / Great Dividing Range); source of Murray River",
+        "tooltip_hook_hi": "मुख्यभूमि ऑस्ट्रेलिया की सर्वोच्च चोटी (2,228 मी, ग्रेट डिवाइडिंग रेंज / स्नोई माउंटेन्स); मरे नदी का उद्गम क्षेत्र"
+      },
+      "quick_facts": [
+        "At 2,228 m in the Snowy Mountains (southern Great Dividing Range, NSW), Mount Kosciuszko is the highest peak of Mainland Australia (Bass Seven Summits).",
+        "Its snowmelt feeds the headwaters of the Murray–Murrumbidgee river system (Australia’s agricultural heartland)."
+      ],
+      "quick_facts_hi": [
+        "ग्रेट डिवाइडिंग रेंज (स्नोई माउंटेन्स, NSW) में 2,228 मी ऊँची मुख्यभूमि ऑस्ट्रेलिया की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "mont-blanc-peak-alps",
+      "name": "Mont Blanc (Highest Peak of the Alps — 4,806 m)",
+      "name_hi": "मॉन्ट ब्लांक (आल्प्स की सर्वोच्च चोटी — 4,806 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "France & Italy (Alps)",
+      "era_or_period": null,
+      "lat": 45.8326,
+      "lng": 6.8652,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "europe",
+        "elevation_m": 4806,
+        "mountain_type": "Alpine Young Fold Peak",
+        "short_label": "Mont Blanc (4,806m)",
+        "short_label_hi": "मॉन्ट ब्लांक",
+        "label_tier": 2,
+        "tooltip_hook": "Highest peak of the Alps & Western Europe (4,806 m, France–Italy border); pierced by the Mont Blanc Road Tunnel",
+        "tooltip_hook_hi": "आल्प्स व पश्चिमी यूरोप की सर्वोच्च चोटी (4,806 मी, फ्रांस–इटली सीमा); मॉन्ट ब्लांक सुरंग इसके नीचे से गुजरती है"
+      },
+      "quick_facts": [
+        "At 4,806 m straddling the France–Italy border (near Switzerland), Mont Blanc (\"White Mountain\") is the highest peak of the Alps and Western Europe.",
+        "Pierced by the 11.6-km Mont Blanc Tunnel linking Chamonix (France) to Courmayeur (Italy)."
+      ],
+      "quick_facts_hi": [
+        "फ्रांस–इटली सीमा पर 4,806 मी ऊँची आल्प्स और पश्चिमी यूरोप की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "matterhorn-peak-alps",
+      "name": "Matterhorn (Classic Pyramidal Glacial Horn — 4,478 m)",
+      "name_hi": "मैटरहॉर्न (हिमनदीय हॉर्न शिखर — 4,478 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Switzerland & Italy (Pennine Alps)",
+      "era_or_period": null,
+      "lat": 45.9766,
+      "lng": 7.6586,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "europe",
+        "elevation_m": 4478,
+        "mountain_type": "Glacial Pyramidal Horn (Fold Peak)",
+        "short_label": "Matterhorn (4,478m)",
+        "short_label_hi": "मैटरहॉर्न",
+        "label_tier": 2,
+        "tooltip_hook": "Textbook NCERT Geomorphology example of a GLACIAL HORN (pyramidal peak carved by 3+ converging cirque glaciers) on the Swiss–Italian border",
+        "tooltip_hook_hi": "NCERT भू-आकृति विज्ञान में हिमनदीय \"हॉर्न\" (सर्क हिमनदों से बना पिरामिड शिखर) का पाठ्यपुस्तक उदाहरण (स्विट्जरलैंड–इटली)"
+      },
+      "quick_facts": [
+        "Iconic 4,478 m four-faced pyramidal peak in the Pennine Alps straddling Switzerland (Zermatt) and Italy.",
+        "NCERT Physical Geography Benchmark: The classic textbook example of a Glacial Horn formed by headward erosion of multiple cirques (corries) and knife-edge arêtes."
+      ],
+      "quick_facts_hi": [
+        "स्विट्जरलैंड–इटली सीमा पर 4,478 मी ऊँचा शिखर — अनेक सर्क हिमनदों के अपरदन से बने \"हॉर्न\" (Horn) का आदर्श उदाहरण।"
+      ]
+    },
+    {
+      "slug": "mount-fuji-peak-japan",
+      "name": "Mount Fuji (Japan’s Highest Stratovolcano — 3,776 m)",
+      "name_hi": "माउंट फ़ूजी (जापान की सर्वोच्च चोटी — 3,776 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Japan (Honshu Island)",
+      "era_or_period": null,
+      "lat": 35.3606,
+      "lng": 138.7274,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "asia",
+        "elevation_m": 3776,
+        "mountain_type": "Active Dormant Composite Stratovolcano",
+        "short_label": "Mt Fuji (3,776m)",
+        "short_label_hi": "माउंट फ़ूजी",
+        "label_tier": 2,
+        "tooltip_hook": "Japan’s highest peak (3,776 m, Honshu); textbook symmetrical composite stratovolcano formed at a rare TRIPLE PLATE JUNCTION (Amurian–Okhotsk–Philippine Sea)",
+        "tooltip_hook_hi": "होंशू द्वीप पर जापान की सर्वोच्च चोटी (3,776 मी); त्रिकोणीय प्लेट संगम पर बना आदर्श स्तरित ज्वालामुखी"
+      },
+      "quick_facts": [
+        "At 3,776 m southwest of Tokyo on Honshu Island, Mount Fuji is Japan’s highest peak and a UNESCO Cultural Heritage icon (last erupted 1707).",
+        "Tectonic Gem: Sits at the triple tectonic junction where the Philippine Sea Plate subducts under the Amurian & Okhotsk plates (Ring of Fire)."
+      ],
+      "quick_facts_hi": [
+        "होंशू द्वीप (जापान) पर 3,776 मी ऊँचा आदर्श सममित स्तरित ज्वालामुखी और जापान की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "mount-damavand-peak-iran",
+      "name": "Mount Damavand (Iran & West Asia Highest Volcano — 5,610 m)",
+      "name_hi": "माउंट दमावंद (ईरान की सर्वोच्च चोटी — 5,610 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Iran (Alborz / Elburz Mountains)",
+      "era_or_period": null,
+      "lat": 35.9519,
+      "lng": 52.1094,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "west_asia",
+        "elevation_m": 5610,
+        "mountain_type": "Potentially Active Stratovolcano (Highest Volcano in Asia)",
+        "short_label": "Mt Damavand (5,610m)",
+        "short_label_hi": "माउंट दमावंद",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of Iran & the ENTIRE Middle East (5,610 m) AND the highest volcano in Asia! Rises in the Alborz Mountains just south of Caspian Sea",
+        "tooltip_hook_hi": "ईरान व पूरे पश्चिम एशिया की सर्वोच्च चोटी (5,610 मी) तथा एशिया का सबसे ऊँचा ज्वालामुखी (एल्बुर्ज़ पर्वत, कैस्पियन के दक्षिण)"
+      },
+      "quick_facts": [
+        "At 5,610 m in the central Alborz (Elburz) Mountains northeast of Tehran, Mount Damavand is the HIGHEST peak of Iran, the highest peak in West Asia, AND the highest volcano in all of Asia!",
+        "Still emits sulfurous fumaroles; stands between Tehran and the southern shore of the Caspian Sea."
+      ],
+      "quick_facts_hi": [
+        "एल्बुर्ज़ पर्वत (कैस्पियन सागर के दक्षिण) में 5,610 मी ऊँची ईरान व पश्चिम एशिया की सर्वोच्च चोटी और एशिया का सबसे ऊँचा ज्वालामुखी।"
+      ]
+    },
+    {
+      "slug": "mount-ararat-peak-turkey",
+      "name": "Mount Ararat (Turkey’s Highest Peak — 5,137 m)",
+      "name_hi": "माउंट अरारात (तुर्की की सर्वोच्च चोटी — 5,137 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Turkey (Eastern Anatolia — Armenia/Iran Border)",
+      "era_or_period": null,
+      "lat": 39.7019,
+      "lng": 44.2983,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "west_asia",
+        "elevation_m": 5137,
+        "mountain_type": "Dormant Snow-Capped Stratovolcano",
+        "short_label": "Mt Ararat (5,137m)",
+        "short_label_hi": "माउंट अरारात",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of Turkey (5,137 m) near Armenia & Iran trijunction; Armenian Highlands volcanic massif overlooking the Aras River",
+        "tooltip_hook_hi": "तुर्की की सर्वोच्च चोटी (5,137 मी); आर्मेनिया–ईरान सीमा के पास अरास नदी के निकट प्रसुप्त ज्वालामुखी"
+      },
+      "quick_facts": [
+        "Twin-coned dormant volcanic massif (Greater Ararat 5,137 m & Little Ararat) in extreme eastern Turkey right near the borders of Armenia, Iran, and Azerbaijan’s Nakhchivan exclave.",
+        "Overlooks the Aras River valley and the Armenian Plateau; traditional biblical resting site of Noah’s Ark."
+      ],
+      "quick_facts_hi": [
+        "पूर्वी तुर्की (आर्मेनिया व ईरान सीमा के पास) में स्थित 5,137 मी ऊँची तुर्की की सर्वोच्च चोटी (प्रसुप्त ज्वालामुखी)।"
+      ]
+    },
+    {
+      "slug": "mount-toubkal-peak-atlas",
+      "name": "Mount Toubkal (Highest Peak of Atlas Mountains — 4,167 m)",
+      "name_hi": "माउंट टूबकल (एटलस पर्वत की सर्वोच्च चोटी — 4,167 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Morocco (High Atlas — North Africa)",
+      "era_or_period": null,
+      "lat": 31.0592,
+      "lng": -7.9158,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "africa",
+        "elevation_m": 4167,
+        "mountain_type": "Young Fold Mountain Peak (Alpine–Atlas Belt)",
+        "short_label": "Mt Toubkal (4,167m)",
+        "short_label_hi": "माउंट टूबकल",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of the Atlas Mountains, Morocco, and ALL of North Africa (4,167 m); near Marrakech (2023 Al Haouz earthquake zone)",
+        "tooltip_hook_hi": "एटलस पर्वत, मोरक्को और पूरे उत्तरी अफ्रीका की सर्वोच्च चोटी (4,167 मी); माराकेश के निकट"
+      },
+      "quick_facts": [
+        "At 4,167 m in Toubkal National Park (High Atlas, Morocco), Jebel Toubkal is the HIGHEST peak of the Atlas Mountains and all of North Africa.",
+        "Formed by African–Eurasian continental collision; lies near the epicenter of the devastating Sept 2023 Al Haouz (Marrakech) earthquake."
+      ],
+      "quick_facts_hi": [
+        "मोरक्को के हाई एटलस में 4,167 मी ऊँची एटलस पर्वतमाला और उत्तरी अफ्रीका की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "mount-kenya-peak-africa",
+      "name": "Mount Kenya (Africa’s 2nd Highest Peak — 5,199 m)",
+      "name_hi": "माउंट केन्या (अफ्रीका की दूसरी सर्वोच्च चोटी — 5,199 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Kenya (Right on the Equator!)",
+      "era_or_period": null,
+      "lat": -0.1521,
+      "lng": 37.3084,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "africa",
+        "elevation_m": 5199,
+        "mountain_type": "Extinct Rift-Shoulder Stratovolcano",
+        "short_label": "Mt Kenya (5,199m)",
+        "short_label_hi": "माउंट केन्या",
+        "label_tier": 2,
+        "tooltip_hook": "Africa’s 2nd highest peak (5,199 m, after Kilimanjaro) sitting virtually ON THE EQUATOR (0°09′S); UNESCO equatorial glacier mountain",
+        "tooltip_hook_hi": "किलिमंजारो के बाद अफ्रीका की दूसरी सर्वोच्च चोटी (5,199 मी); ठीक भूमध्य रेखा पर स्थित यूनेस्को हिमनद पर्वत"
+      },
+      "quick_facts": [
+        "Extinct stratovolcano (Batian Peak, 5,199 m) along the Eastern Rift Valley of Kenya — Africa’s 2nd highest mountain after Kilimanjaro (5,895 m).",
+        "Located just ~16 km south of the Equator yet retains shrinking equatorial glaciers (UNESCO Natural World Heritage Site); source of the Tana River."
+      ],
+      "quick_facts_hi": [
+        "केन्या में लगभग भूमध्य रेखा पर स्थित 5,199 मी ऊँची अफ्रीका की दूसरी सर्वोच्च चोटी (विलुप्त ज्वालामुखी व यूनेस्को स्थल)।"
+      ]
+    },
+    {
+      "slug": "mount-cotopaxi-peak-ecuador",
+      "name": "Mount Cotopaxi (Andean Active Stratovolcano — 5,897 m)",
+      "name_hi": "माउंट कोटोपैक्सी (एंडीज़ सक्रिय ज्वालामुखी — 5,897 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Ecuador (Andes — Ring of Fire)",
+      "era_or_period": null,
+      "lat": -0.6838,
+      "lng": -78.4372,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "south_america",
+        "elevation_m": 5897,
+        "mountain_type": "Active Andean Stratovolcano",
+        "short_label": "Cotopaxi (5,897m)",
+        "short_label_hi": "कोटोपैक्सी",
+        "label_tier": 2,
+        "tooltip_hook": "One of Earth’s highest & most iconic symmetrical active stratovolcanoes (5,897 m, near Quito, Ecuador — Nazca Plate subduction)",
+        "tooltip_hook_hi": "इक्वाडोर (एंडीज़) का विश्व-प्रसिद्ध सममित सक्रिय स्तरित ज्वालामुखी (5,897 मी); नाज़्का प्लेट क्षेपण से निर्मित"
+      },
+      "quick_facts": [
+        "At 5,897 m just south of Quito (Ecuador), Cotopaxi is one of the world’s highest frequently active snow-capped stratovolcanoes (Nazca Plate subducting under South American Plate).",
+        "Note UPSC Distinction: Chimborazo (6,263 m, Ecuador) is the point on Earth’s surface FARTHEST from Earth’s center (equatorial bulge), while Ojos del Salado (6,893 m) is the highest active volcano."
+      ],
+      "quick_facts_hi": [
+        "इक्वाडोर के एंडीज़ में 5,897 मी ऊँचा प्रमुख सक्रिय स्तरित ज्वालामुखी (प्रशांत अग्नि वलय)।"
+      ]
+    },
+    {
+      "slug": "ojos-del-salado-peak-andes",
+      "name": "Ojos del Salado (World’s Highest Active Volcano — 6,893 m)",
+      "name_hi": "ओजोस डेल सलाडो (विश्व का सबसे ऊँचा सक्रिय ज्वालामुखी — 6,893 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Chile & Argentina (Atacama–Andes Border)",
+      "era_or_period": null,
+      "lat": -27.1092,
+      "lng": -68.5414,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "south_america",
+        "elevation_m": 6893,
+        "mountain_type": "Active Stratovolcano (World’s Highest Volcano)",
+        "short_label": "Ojos del Salado (6,893m)",
+        "short_label_hi": "ओजोस डेल सलाडो",
+        "label_tier": 2,
+        "tooltip_hook": "WORLD’S HIGHEST ACTIVE VOLCANO (6,893 m) & 2nd highest peak in South America (Chile–Argentina border near Atacama Desert)",
+        "tooltip_hook_hi": "विश्व का सबसे ऊँचा सक्रिय ज्वालामुखी (6,893 मी) और दक्षिण अमेरिका की दूसरी सर्वोच्च चोटी (चिली–अर्जेंटीना सीमा)"
+      },
+      "quick_facts": [
+        "At 6,893 m on the Chile–Argentina border adjacent to the Atacama Desert, Nevado Ojos del Salado is the WORLD’S HIGHEST ACTIVE VOLCANO and Chile’s highest peak.",
+        "Houses the world’s highest permanent crater lake (~6,390 m) on its eastern flank; arid Atacama air keeps it largely snow-free except in winter."
+      ],
+      "quick_facts_hi": [
+        "चिली–अर्जेंटीना सीमा (अटाकामा के पास) पर स्थित 6,893 मी ऊँचा विश्व का सबसे ऊँचा सक्रिय ज्वालामुखी।"
+      ]
+    },
+    {
+      "slug": "mauna-kea-mauna-loa-hawaii",
+      "name": "Mauna Kea & Mauna Loa (World’s Tallest & Largest Shield Volcanoes)",
+      "name_hi": "मौना की एवं मौना लोआ (विश्व के सबसे विशाल शील्ड ज्वालामुखी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "USA (Hawaii — Central Pacific Hotspot)",
+      "era_or_period": null,
+      "lat": 19.8207,
+      "lng": -155.4681,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "oceania",
+        "elevation_m": 4207,
+        "mountain_type": "Hotspot Basaltic Shield Volcanoes",
+        "short_label": "Mauna Kea / Loa",
+        "short_label_hi": "मौना की / लोआ",
+        "label_tier": 2,
+        "tooltip_hook": "Mauna Kea = TALLEST mountain from ocean floor (~10,210 m!); Mauna Loa = LARGEST active shield volcano by volume (Hawaiian mantle plume hotspot)",
+        "tooltip_hook_hi": "मौना की = महासागर तल से विश्व का सबसे ऊँचा पर्वत (~10,210 मी); मौना लोआ = आयतन में सबसे बड़ा सक्रिय शील्ड ज्वालामुखी"
+      },
+      "quick_facts": [
+        "NCERT Volcanism Textbook Classics: Formed over a stationary intra-plate MANTLE PLUME (Hotspot) in the middle of the Pacific Plate — NOT at a plate boundary!",
+        "Mauna Kea (4,207 m above sea level, ~10,210 m from ocean floor) is Earth’s tallest mountain from base to summit and hosts premier astronomical observatories (Thirty Meter Telescope partner India).",
+        "Mauna Loa (4,169 m; erupted 2022) is Earth’s largest active subaerial shield volcano by volume (fluid basaltic lava) and site of the iconic Keeling Curve CO₂ observatory."
+      ],
+      "quick_facts_hi": [
+        "प्रशांत महासागर के मध्य हॉटस्पॉट (मैंटल प्लूम) से निर्मित शील्ड ज्वालामुखी; मौना की समुद्र तल से (~10,210 मी) विश्व का सबसे ऊँचा पर्वत है व मौना लोआ पर कीलिंग कर्व CO₂ वेधशाला है।"
+      ]
+    },
+    {
+      "slug": "mount-etna-volcano-italy",
+      "name": "Mount Etna (Europe’s Tallest & Most Active Volcano — 3,357 m)",
+      "name_hi": "माउंट एटना (यूरोप का सबसे ऊँचा सक्रिय ज्वालामुखी — 3,357 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Italy (Sicily — Mediterranean)",
+      "era_or_period": null,
+      "lat": 37.751,
+      "lng": 14.9934,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2024
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "europe",
+        "elevation_m": 3357,
+        "mountain_type": "Active Stratovolcano (UNESCO)",
+        "short_label": "Mt Etna (3,357m)",
+        "short_label_hi": "माउंट एटना",
+        "label_tier": 2,
+        "tooltip_hook": "Europe’s TALLEST active volcano (~3,357 m) on Sicily Island (Italy); UNESCO site continuously erupting along African–Eurasian convergence",
+        "tooltip_hook_hi": "सिसिली द्वीप (इटली) पर यूरोप का सबसे ऊँचा व सर्वाधिक सक्रिय ज्वालामुखी (~3,357 मी); यूनेस्को धरोहर"
+      },
+      "quick_facts": [
+        "Located on the eastern coast of Sicily (Italy) near the Strait of Messina — Europe’s tallest and one of the world’s most continuously active stratovolcanoes (frequent 2024–26 lava fountains & volcanic vortex rings).",
+        "Driven by complex African–Eurasian plate convergence in the central Mediterranean."
+      ],
+      "quick_facts_hi": [
+        "इटली के सिसिली द्वीप पर स्थित यूरोप का सबसे ऊँचा और सर्वाधिक सक्रिय ज्वालामुखी (यूनेस्को स्थल)।"
+      ]
+    },
+    {
+      "slug": "mount-vesuvius-volcano-italy",
+      "name": "Mount Vesuvius (Pompeii — Mainland Europe’s Active Volcano)",
+      "name_hi": "माउंट विसुवियस (इटली — मुख्यभूमि यूरोप का सक्रिय ज्वालामुखी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Italy (Bay of Naples)",
+      "era_or_period": null,
+      "lat": 40.8224,
+      "lng": 14.4289,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "europe",
+        "elevation_m": 1281,
+        "mountain_type": "Active Somma-Stratovolcano",
+        "short_label": "Mt Vesuvius (1,281m)",
+        "short_label_hi": "माउंट विसुवियस",
+        "label_tier": 2,
+        "tooltip_hook": "ONLY active volcano on MAINLAND Europe (overlooking Naples); famous for catastrophic 79 CE Plinian eruption burying Pompeii & Herculaneum",
+        "tooltip_hook_hi": "मुख्यभूमि यूरोप का एकमात्र सक्रिय ज्वालामुखी (नेपल्स की खाड़ी); 79 ई. के विस्फोट में पोम्पेई शहर दब गया था"
+      },
+      "quick_facts": [
+        "Located on the Gulf of Naples (Campania, Italy) — the ONLY volcano on the European MAINLAND to have erupted within the last century (1944).",
+        "Its explosive 79 CE eruption buried Roman cities Pompeii and Herculaneum, giving rise to the volcanological term \"Plinian eruption\" (described by Pliny the Younger)."
+      ],
+      "quick_facts_hi": [
+        "नेपल्स की खाड़ी (इटली) पर मुख्यभूमि यूरोप का एकमात्र सक्रिय ज्वालामुखी; 79 ई. के प्लीनियन विस्फोट ने पोम्पेई को दफन किया था।"
+      ]
+    },
+    {
+      "slug": "mount-stromboli-volcano-italy",
+      "name": "Mount Stromboli (\"Lighthouse of the Mediterranean\")",
+      "name_hi": "माउंट स्ट्रॉम्बोली (\"भूमध्य सागर का प्रकाश स्तंभ\")",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Italy (Aeolian Islands — Tyrrhenian Sea)",
+      "era_or_period": null,
+      "lat": 38.7891,
+      "lng": 15.2131,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "europe",
+        "elevation_m": 924,
+        "mountain_type": "Continuously Active Island Stratovolcano",
+        "short_label": "Stromboli (924m)",
+        "short_label_hi": "स्ट्रॉम्बोली",
+        "label_tier": 2,
+        "tooltip_hook": "Classic UPSC Alias: \"Lighthouse of the Mediterranean\" — erupting almost continuously for ~2,000+ years in the Tyrrhenian Sea (Aeolian Islands, north of Sicily)",
+        "tooltip_hook_hi": "\"भूमध्य सागर का प्रकाश स्तंभ\" — टिरहेनियन सागर (एओलियन द्वीप, इटली) में पिछले ~2,000 वर्षों से निरंतर सक्रिय ज्वालामुखी"
+      },
+      "quick_facts": [
+        "Small volcanic island in the Aeolian Archipelago (Tyrrhenian Sea, off northern Sicily) famous as the \"Lighthouse of the Mediterranean\" due to rhythmic glowing incandescent bursts visible from afar at night.",
+        "Gives its name to \"Strombolian eruptions\" (mild-to-moderate rhythmic explosions of basaltic magma)."
+      ],
+      "quick_facts_hi": [
+        "सिसिली के उत्तर में टिरहेनियन सागर में स्थित \"भूमध्य सागर का प्रकाश स्तंभ\", जो ~2,000 वर्षों से लगातार सक्रिय है।"
+      ]
+    },
+    {
+      "slug": "mount-rainier-peak-usa",
+      "name": "Mount Rainier (Cascade Volcanic Arc — 4,392 m)",
+      "name_hi": "माउंट रेनियर (कैस्केड ज्वालामुखी चाप — 4,392 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "USA (Washington — Cascade Range)",
+      "era_or_period": null,
+      "lat": 46.8523,
+      "lng": -121.7603,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "north_america",
+        "elevation_m": 4392,
+        "mountain_type": "Glaciated Active Stratovolcano (Decade Volcano)",
+        "short_label": "Mt Rainier (4,392m)",
+        "short_label_hi": "माउंट रेनियर",
+        "label_tier": 2,
+        "tooltip_hook": "Highest & most heavily glaciated stratovolcano of the Cascade Range (Juan de Fuca Plate subduction); high lahar hazard near Seattle",
+        "tooltip_hook_hi": "कैस्केड श्रेणी (USA) का सर्वोच्च हिमनद-आच्छादित सक्रिय ज्वालामुखी (4,392 मी); जुआन डे फुका प्लेट क्षेपण"
+      },
+      "quick_facts": [
+        "At 4,392 m southeast of Seattle (Washington), Mount Rainier is the tallest peak of the Cascade Volcanic Arc (created by subduction of the Juan de Fuca Plate beneath North America).",
+        "Designated a \"Decade Volcano\" due to its huge glacier ice cap creating severe mudflow (lahar) risk."
+      ],
+      "quick_facts_hi": [
+        "वाशिंगटन (USA) की कैस्केड श्रेणी का सर्वोच्च (4,392 मी) सक्रिय स्तरित ज्वालामुखी (जुआन डे फुका प्लेट क्षेपण)।"
+      ]
+    },
+    {
+      "slug": "mount-logan-peak-canada",
+      "name": "Mount Logan (Canada’s Highest Peak — 5,959 m)",
+      "name_hi": "माउंट लोगन (कनाडा की सर्वोच्च चोटी — 5,959 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Canada (Yukon — Saint Elias Mountains)",
+      "era_or_period": null,
+      "lat": 60.5672,
+      "lng": -140.4055,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "north_america",
+        "elevation_m": 5959,
+        "mountain_type": "Tectonic Uplift Massif (Largest Base Circumference)",
+        "short_label": "Mt Logan (5,959m)",
+        "short_label_hi": "माउंट लोगन",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of Canada & 2nd highest in North America (5,959 m, Saint Elias Mts, Yukon); largest base circumference of any non-volcanic mountain",
+        "tooltip_hook_hi": "कनाडा की सर्वोच्च और उत्तरी अमेरिका की दूसरी सर्वोच्च चोटी (5,959 मी, सेंट एलियास पर्वत, युकोन)"
+      },
+      "quick_facts": [
+        "At 5,959 m in Kluane National Park (Yukon, Saint Elias Mountains), Mount Logan is Canada’s highest mountain and North America’s 2nd highest (after Denali).",
+        "Possesses the largest base circumference of any non-volcanic mountain on Earth; actively rising via tectonic uplift."
+      ],
+      "quick_facts_hi": [
+        "युकोन (सेंट एलियास पर्वत) में स्थित 5,959 मी ऊँची कनाडा की सर्वोच्च तथा उत्तरी अमेरिका की दूसरी सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "aoraki-mount-cook-nz",
+      "name": "Aoraki / Mount Cook (New Zealand’s Highest Peak — 3,724 m)",
+      "name_hi": "ओराकी / माउंट कुक (न्यूज़ीलैंड की सर्वोच्च चोटी — 3,724 मी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "New Zealand (South Island — Southern Alps)",
+      "era_or_period": null,
+      "lat": -43.595,
+      "lng": 170.1419,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "continent": "oceania",
+        "elevation_m": 3724,
+        "mountain_type": "Transpressive Fold Mountain Peak (Alpine Fault)",
+        "short_label": "Mt Cook (3,724m)",
+        "short_label_hi": "माउंट कुक (NZ)",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of New Zealand (3,724 m) in the Southern Alps (South Island); flanks Tasman Glacier & Canterbury Plains",
+        "tooltip_hook_hi": "न्यूज़ीलैंड (दक्षिणी द्वीप — दक्षिणी आल्प्स) की सर्वोच्च चोटी (3,724 मी); तस्मान हिमनद व कैंटरबरी घास मैदान के निकट"
+      },
+      "quick_facts": [
+        "At 3,724 m in the Southern Alps of New Zealand’s South Island, Aoraki / Mount Cook is New Zealand’s highest mountain (formed along the active Alpine Fault between Pacific & Australian plates).",
+        "Flanked by the Tasman Glacier (NZ’s longest glacier) and towers west of the rain-shadow Canterbury Plains."
+      ],
+      "quick_facts_hi": [
+        "न्यूज़ीलैंड के दक्षिणी द्वीप (दक्षिणी आल्प्स) में 3,724 मी ऊँची न्यूज़ीलैंड की सर्वोच्च चोटी; तस्मान हिमनद यहीं है।"
+      ]
+    },
+    {
+      "slug": "hindu-kush-mountains",
+      "name": "Hindu Kush Mountains",
+      "name_hi": "हिंदू कुश पर्वतमाला",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Afghanistan & Pakistan (extends from Pamir Knot)",
+      "era_or_period": null,
+      "lat": 35.52,
+      "lng": 70,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.5,
+            36.8
+          ],
+          [
+            71.8,
+            36.2
+          ],
+          [
+            70,
+            35.5
+          ],
+          [
+            68.2,
+            34.8
+          ],
+          [
+            66.5,
+            34.3
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "asia",
+        "elevation_m": 7708,
+        "mountain_type": "Young Fold Mountain Range",
+        "highest_peak": "Tirich Mir (7,708 m)",
+        "short_label": "Hindu Kush",
+        "short_label_hi": "हिंदू कुश",
+        "label_tier": 2,
+        "tooltip_hook": "Radiates southwest from Pamir Knot across Afghanistan–Pakistan; Tirich Mir (7,708 m); Khyber & Salang passes",
+        "tooltip_hook_hi": "पामीर गाँठ से दक्षिण-पश्चिम की ओर अफगानिस्तान–पाकिस्तान में विस्तृत; तिरिच मीर (7,708 मी) व खैबर दर्रा"
+      },
+      "quick_facts": [
+        "Radiates ~800 km southwestward from the Pamir Knot separating the Amu Darya (Central Asia) and Indus (South Asia) watersheds.",
+        "Highest peak: Tirich Mir (7,708 m, Chitral); historic passes include Khyber Pass, Salang Pass, and Wakhan Corridor."
+      ],
+      "quick_facts_hi": [
+        "पामीर गाँठ से निकलकर अफ़ग़ानिस्तान व पाकिस्तान में फैली युवा वलित पर्वत श्रेणी; तिरिच मीर (7,708 मी) सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "sulaiman-range-pakistan",
+      "name": "Sulaiman Range (Indus–Iranian Plateau Rim)",
+      "name_hi": "सुलेमान पर्वत श्रेणी",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Pakistan & Afghanistan",
+      "era_or_period": null,
+      "lat": 31.075,
+      "lng": 69.575,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            69.8,
+            32.8
+          ],
+          [
+            69.9,
+            31.6
+          ],
+          [
+            69.6,
+            30.4
+          ],
+          [
+            69,
+            29.5
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "asia",
+        "elevation_m": 3487,
+        "mountain_type": "Fold Mountain Range",
+        "highest_peak": "Takht-e-Sulaiman (3,487 m)",
+        "short_label": "Sulaiman Range",
+        "short_label_hi": "सुलेमान श्रेणी",
+        "label_tier": 2,
+        "tooltip_hook": "Western edge of Indus Plain; ancient Neolithic agriculture (wheat/barley, Mehrgarh) flourished near Sulaiman & Kirthar foothills (NCERT Class 6!)",
+        "tooltip_hook_hi": "सिंधु मैदान की पश्चिमी सीमा; सुलेमान व किरथार की पहाड़ियों में गेहूँ–जौ की प्राचीनतम नवपाषाण खेती (मेहरगढ़, NCERT)"
+      },
+      "quick_facts": [
+        "Forms the eastern rim of the Iranian Plateau west of the Indus River; Bolan Pass and Gomal Pass cut across it.",
+        "NCERT History Classic: Sulaiman & Kirthar Hills are highlighted as the cradle where early humans first grew wheat and barley (~8,000 years ago, Mehrgarh)."
+      ],
+      "quick_facts_hi": [
+        "सिंधु नदी के पश्चिम में स्थित वलित श्रेणी; बोलन दर्रा यहीं है; सुलेमान–किरथार क्षेत्र प्राचीनतम कृषि (मेहरगढ़) का केंद्र था।"
+      ]
+    },
+    {
+      "slug": "kirthar-range-pakistan",
+      "name": "Kirthar Range (Sindh–Balochistan Divide)",
+      "name_hi": "किरथार पर्वत श्रेणी",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Pakistan (Sindh / Balochistan)",
+      "era_or_period": null,
+      "lat": 26.5,
+      "lng": 67.2,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            67.6,
+            28.2
+          ],
+          [
+            67.3,
+            27
+          ],
+          [
+            67.1,
+            25.8
+          ],
+          [
+            66.8,
+            25
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "asia",
+        "elevation_m": 2237,
+        "mountain_type": "Fold Mountain Range",
+        "highest_peak": "Zardak Peak (2,237 m)",
+        "short_label": "Kirthar Range",
+        "short_label_hi": "किरथार श्रेणी",
+        "label_tier": 2,
+        "tooltip_hook": "Southern continuation of Sulaiman Range down to Arabian Sea near Karachi; separates lower Indus Plain (Sindh) from Balochistan Plateau",
+        "tooltip_hook_hi": "सुलेमान श्रेणी का दक्षिणी विस्तार (कराची तक); निचले सिंधु मैदान को बलूचिस्तान पठार से अलग करती है"
+      },
+      "quick_facts": [
+        "Runs ~300 km north–south separating the fertile Indus plains of Sindh from the arid Balochistan Plateau down to Cape Monze (Arabian Sea).",
+        "Paired with Sulaiman Range in NCERT Ancient History (earliest Neolithic wheat/barley farming)."
+      ],
+      "quick_facts_hi": [
+        "सिंधु मैदान को बलूचिस्तान पठार से अलग करने वाली उत्तर–दक्षिण पर्वत श्रेणी।"
+      ]
+    },
+    {
+      "slug": "elburz-alborz-mountains-iran",
+      "name": "Alborz (Elburz) Mountains (Iran)",
+      "name_hi": "एल्बुर्ज़ पर्वतमाला (ईरान)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Iran (South Rim of Caspian Sea)",
+      "era_or_period": null,
+      "lat": 36.7,
+      "lng": 52.44,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            48.8,
+            37.4
+          ],
+          [
+            50.8,
+            36.4
+          ],
+          [
+            52.2,
+            35.9
+          ],
+          [
+            54.2,
+            36.6
+          ],
+          [
+            56.2,
+            37.2
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "west_asia",
+        "elevation_m": 5610,
+        "mountain_type": "Alpine–Himalayan Fold Range",
+        "highest_peak": "Mount Damavand (5,610 m)",
+        "short_label": "Alborz Mts",
+        "short_label_hi": "एल्बुर्ज़ पर्वत",
+        "label_tier": 2,
+        "tooltip_hook": "Crescent range along the southern rim of the Caspian Sea (Iran); hosts Mount Damavand (5,610 m) & UNESCO Hyrcanian lush forests on its wet northern flank!",
+        "tooltip_hook_hi": "कैस्पियन सागर के दक्षिणी किनारे पर ईरान की वलित पर्वतमाला; माउंट दमावंद (5,610 मी) व हर्कैनियन वन यहीं स्थित"
+      },
+      "quick_facts": [
+        "Narrow, steep mountain arc separating the humid Caspian Sea littoral (lush Hyrcanian temperate rainforests) from the arid Iranian Plateau & Dasht-e-Kavir desert (rain-shadow!).",
+        "Contains Mount Damavand (5,610 m — highest peak of Iran & West Asia); distinct from Mount Elbrus in Russia’s Caucasus!"
+      ],
+      "quick_facts_hi": [
+        "कैस्पियन सागर के दक्षिणी तट और ईरानी पठार के बीच स्थित पर्वत श्रेणी; माउंट दमावंद इसका सर्वोच्च शिखर है।"
+      ]
+    },
+    {
+      "slug": "pontic-mountains-turkey",
+      "name": "Pontic Mountains (Northern Turkey)",
+      "name_hi": "पॉन्टिक पर्वतमाला (उत्तरी तुर्की)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Turkey (South Rim of Black Sea)",
+      "era_or_period": null,
+      "lat": 40.975,
+      "lng": 36.85,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.2,
+            41.3
+          ],
+          [
+            35.5,
+            41.1
+          ],
+          [
+            38.5,
+            40.7
+          ],
+          [
+            41.2,
+            40.8
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "west_asia",
+        "elevation_m": 3937,
+        "mountain_type": "Alpine Fold Range",
+        "highest_peak": "Kaçkar Dağı (3,937 m)",
+        "short_label": "Pontic Mts",
+        "short_label_hi": "पॉन्टिक पर्वत",
+        "label_tier": 2,
+        "tooltip_hook": "Borders the southern Black Sea coast of Turkey — paired with Taurus Mountains (south) to enclose the intermontane Anatolian Plateau!",
+        "tooltip_hook_hi": "तुर्की में काला सागर के दक्षिणी किनारे पर स्थित; टॉरस पर्वत (दक्षिण) संग मिलकर अनातोलिया पठार को घेरती है"
+      },
+      "quick_facts": [
+        "Runs east–west along Turkey’s Black Sea coast; together with the Taurus Mountains in the south, it encloses the intermontane Anatolian Plateau (classic NCERT example of an intermontane plateau).",
+        "Traps Black Sea moisture creating Turkey’s wettest tea-growing coast (Rize/Trabzon)."
+      ],
+      "quick_facts_hi": [
+        "काला सागर के किनारे स्थित वलित पर्वतमाला, जो दक्षिणी टॉरस पर्वत के साथ अनातोलिया के अंतरापर्वतीय पठार को घेरती है।"
+      ]
+    },
+    {
+      "slug": "barisan-mountains-sumatra",
+      "name": "Barisan Mountains (Bukit Barisan — Sumatra)",
+      "name_hi": "बारिसन पर्वतमाला (सुमात्रा, इंडोनेशिया)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Indonesia (Sumatra)",
+      "era_or_period": null,
+      "lat": -0.38,
+      "lng": 100.58,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            96.2,
+            4.8
+          ],
+          [
+            98.8,
+            2.2
+          ],
+          [
+            100.8,
+            -0.5
+          ],
+          [
+            102.6,
+            -3.2
+          ],
+          [
+            104.5,
+            -5.2
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "asia",
+        "elevation_m": 3805,
+        "mountain_type": "Subduction Volcanic Fold Arc",
+        "highest_peak": "Mount Kerinci (3,805 m)",
+        "short_label": "Barisan Mts",
+        "short_label_hi": "बारिसन पर्वत",
+        "label_tier": 2,
+        "tooltip_hook": "1,700-km volcanic spine running along Sumatra’s west coast (Sunda Trench); contains Lake Toba supervolcano caldera & Mount Kerinci (3,805 m)",
+        "tooltip_hook_hi": "सुमात्रा के पश्चिमी तट पर 1,700 किमी लंबी ज्वालामुखी पर्वत श्रेणी; टोबा झील सुपरवोल्केनो व माउंट केरिंची (3,805 मी)"
+      },
+      "quick_facts": [
+        "Runs the entire ~1,700 km length of western Sumatra along the Sunda subduction margin; contains ~35 active volcanoes led by Mount Kerinci (3,805 m — Indonesia’s highest volcano).",
+        "Encloses Lake Toba (world’s largest volcanic caldera lake) and Tropical Rainforest Heritage of Sumatra (Sumatran Orangutan, Tiger, Rhino)."
+      ],
+      "quick_facts_hi": [
+        "सुमात्रा की 1,700 किमी लंबी ज्वालामुखी रीढ़; टोबा झील काल्डेरा व इंडोनेशिया का सबसे ऊँचा ज्वालामुखी माउंट केरिंची यहीं हैं।"
+      ]
+    },
+    {
+      "slug": "annamite-range-indochina",
+      "name": "Annamite Range (Truong Son — Vietnam/Laos)",
+      "name_hi": "अन्नामाइट श्रेणी (वियतनाम–लाओस)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Vietnam, Laos & Cambodia",
+      "era_or_period": null,
+      "lat": 15.95,
+      "lng": 106.55,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.2,
+            19.2
+          ],
+          [
+            106,
+            17.2
+          ],
+          [
+            107.6,
+            15.2
+          ],
+          [
+            108.4,
+            12.2
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "asia",
+        "elevation_m": 2819,
+        "mountain_type": "Fold / Crystalline Mountain Chain",
+        "highest_peak": "Phou Bia (2,819 m)",
+        "short_label": "Annamite Range",
+        "short_label_hi": "अन्नामाइट श्रेणी",
+        "label_tier": 2,
+        "tooltip_hook": "Spine of Indochina separating the Mekong River Basin (Laos) from Vietnam’s South China Sea coast; home to critically endangered Saola (\"Asian Unicorn\")",
+        "tooltip_hook_hi": "इंडोचाइना की पर्वतीय रीढ़ जो मेकांग बेसिन (लाओस) को वियतनाम तट से अलग करती है; दुर्लभ साओला का आवास"
+      },
+      "quick_facts": [
+        "Extends ~1,100 km through Laos, Vietnam, and NE Cambodia separating the Mekong Basin from the narrow South China Sea coastal plain.",
+        "Global biodiversity hotspot harboring the Critically Endangered Saola (\"Asian Unicorn\") and Son Doong Cave (world’s largest cave passage)."
+      ],
+      "quick_facts_hi": [
+        "लाओस व वियतनाम के बीच मेकांग बेसिन और दक्षिण चीन सागर तट को अलग करने वाली पर्वत श्रेणी।"
+      ]
+    },
+    {
+      "slug": "shan-plateau-myanmar",
+      "name": "Shan Plateau (Myanmar)",
+      "name_hi": "शान पठार (म्यांमार)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Myanmar (Eastern Myanmar)",
+      "era_or_period": null,
+      "lat": 21.96,
+      "lng": 98.08,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              96.6,
+              23.2
+            ],
+            [
+              99.6,
+              23.2
+            ],
+            [
+              100.2,
+              20.4
+            ],
+            [
+              97.4,
+              19.8
+            ],
+            [
+              96.6,
+              23.2
+            ]
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "plateau",
+        "feature_kind": "range",
+        "continent": "asia",
+        "elevation_m": 2563,
+        "mountain_type": "Limestone Karst & Crystalline Plateau",
+        "short_label": "Shan Plateau",
+        "short_label_hi": "शान पठार",
+        "label_tier": 2,
+        "tooltip_hook": "Eastern Myanmar plateau bisected by the Salween (Thanlwin) River; famed for Mogok rubies, Inle Lake & Bawdwin lead-silver-zinc ores",
+        "tooltip_hook_hi": "पूर्वी म्यांमार का पठार जिसे साल्वीन नदी काटती है; मोगोक माणिक, इनले झील व सीसा-जस्ता भंडार हेतु प्रसिद्ध"
+      },
+      "quick_facts": [
+        "Extensive eastern highland of Myanmar adjoining China’s Yunnan Plateau and northern Thailand; deeply incised by the Salween River.",
+        "Known for Mogok (\"Valley of Rubies\"), Bawdwin lead–zinc–silver mines, and Inle Lake (UNESCO Biosphere)."
+      ],
+      "quick_facts_hi": [
+        "पूर्वी म्यांमार का पठार (साल्वीन नदी द्वारा विच्छेदित); इनले झील व माणिक (रूबी) भंडार हेतु प्रसिद्ध।"
+      ]
+    },
+    {
+      "slug": "yunnan-guizhou-plateau-china",
+      "name": "Yunnan–Guizhou (Yungui) Plateau (China)",
+      "name_hi": "युन्नान–गुइझोऊ पठार (चीन)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "China (Southwest)",
+      "era_or_period": null,
+      "lat": 25.72,
+      "lng": 102.64,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              99.2,
+              27.6
+            ],
+            [
+              107.8,
+              27.4
+            ],
+            [
+              107.2,
+              23.2
+            ],
+            [
+              99.8,
+              22.8
+            ],
+            [
+              99.2,
+              27.6
+            ]
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "plateau",
+        "feature_kind": "range",
+        "continent": "asia",
+        "elevation_m": 2000,
+        "mountain_type": "Spectacular Limestone Karst Plateau",
+        "short_label": "Yunnan Plateau",
+        "short_label_hi": "युन्नान पठार",
+        "label_tier": 2,
+        "tooltip_hook": "World-famous limestone KARST topography (Guilin / Stone Forest); dissected by upper Yangtze, Mekong, Salween & Pearl rivers",
+        "tooltip_hook_hi": "विश्व-प्रसिद्ध चूना-पत्थर कार्स्ट स्थलाकृति (स्टोन फॉरेस्ट); यांग्त्ज़ी, मेकांग व साल्वीन नदियों से विच्छेदित"
+      },
+      "quick_facts": [
+        "One of China’s four great plateaus (southeast of Tibetan Plateau), globally renowned for classic tropical/subtropical limestone KARST landforms (sinkholes, towers, underground rivers — South China Karst UNESCO site).",
+        "Transversed by the Three Parallel Rivers (Yangtze, Mekong, Salween) in western Yunnan."
+      ],
+      "quick_facts_hi": [
+        "दक्षिण-पश्चिम चीन का प्रमुख चूना-पत्थर कार्स्ट पठार; यांग्त्ज़ी, मेकांग व साल्वीन की ऊपरी घाटियाँ यहीं से गुजरती हैं।"
+      ]
+    },
+    {
+      "slug": "loess-plateau-china",
+      "name": "Loess Plateau (Huangtu — Yellow River)",
+      "name_hi": "लोएस पठार (पीली नदी — चीन)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "China (Upper–Middle Huang He Basin)",
+      "era_or_period": null,
+      "lat": 37.36,
+      "lng": 107.54,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104.2,
+              39.2
+            ],
+            [
+              112.5,
+              39.4
+            ],
+            [
+              112.2,
+              34.4
+            ],
+            [
+              104.6,
+              34.6
+            ],
+            [
+              104.2,
+              39.2
+            ]
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "plateau",
+        "feature_kind": "range",
+        "continent": "asia",
+        "elevation_m": 1200,
+        "mountain_type": "Aeolian (Wind-Deposited Silt) Plateau",
+        "short_label": "Loess Plateau",
+        "short_label_hi": "लोएस पठार",
+        "label_tier": 2,
+        "tooltip_hook": "Textbook NCERT Aeolian Landform: World’s largest wind-blown yellow silt deposit (from Gobi/Ordos deserts), giving the Huang He (Yellow River) its yellow color!",
+        "tooltip_hook_hi": "NCERT पवन-निक्षेपित भू-आकृति का आदर्श उदाहरण: गोबी से उड़ी पीली गाद का विशाल पठार, जिससे हवांग हो को \"पीली नदी\" नाम मिला"
+      },
+      "quick_facts": [
+        "Covering ~640,000 sq km in north-central China, it is the world’s largest and deepest deposit of wind-blown calcareous silt (loess) transported from the Gobi & Taklamakan deserts.",
+        "Severe gully erosion washes vast yellow silt into the Huang He (Yellow River); landmark 21st-century terracing & afforestation made it a global land-restoration case study."
+      ],
+      "quick_facts_hi": [
+        "गोबी मरुस्थल से पवन द्वारा लाए गए पीले गाद (लोएस) से बना विश्व का सबसे बड़ा लोएस पठार; पीली नदी का रंग इसी के अपरदन से आता है।"
+      ]
+    },
+    {
+      "slug": "vosges-mountains-block-france",
+      "name": "Vosges Mountains (Classic Block Mountain — France)",
+      "name_hi": "वोसजेस पर्वत (ब्लॉक पर्वत / हॉर्स्ट — फ्रांस)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "France (West Bank of Rhine Rift Valley)",
+      "era_or_period": null,
+      "lat": 48.3633,
+      "lng": 7.1833,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.82,
+            47.82
+          ],
+          [
+            7.18,
+            48.35
+          ],
+          [
+            7.55,
+            48.92
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 1424,
+        "mountain_type": "Block Mountain (Horst)",
+        "highest_peak": "Grand Ballon (1,424 m)",
+        "short_label": "Vosges (Block)",
+        "short_label_hi": "वोसजेस (ब्लॉक)",
+        "label_tier": 2,
+        "tooltip_hook": "NCERT CLASSIC: Textbook BLOCK MOUNTAIN (Horst) in eastern France flanking the western rim of the Rhine Rift Valley (Graben), opposite Germany’s Black Forest!",
+        "tooltip_hook_hi": "NCERT क्लासिक: राइन भ्रंश घाटी (ग्राबेन) के पश्चिमी किनारे पर स्थित आदर्श ब्लॉक पर्वत (हॉर्स्ट), जर्मनी के ब्लैक फॉरेस्ट के ठीक सामने"
+      },
+      "quick_facts": [
+        "NCERT Class 6 & 11 Textbook Classic: The Vosges (France, west) and Black Forest / Schwarzwald (Germany, east) are twin BLOCK MOUNTAINS (Horsts) uplifted on either side of the subsided Rhine Rift Valley (Graben)!",
+        "Ancient Hercynian crystalline massif separating the Alsace plain from Lorraine."
+      ],
+      "quick_facts_hi": [
+        "पूर्वी फ्रांस में राइन भ्रंश घाटी (ग्राबेन) के पश्चिम में स्थित आदर्श ब्लॉक पर्वत (हॉर्स्ट) — इसके पूर्व में जर्मनी का ब्लैक फॉरेस्ट है।"
+      ]
+    },
+    {
+      "slug": "black-forest-schwarzwald-block",
+      "name": "Black Forest / Schwarzwald (Classic Block Mountain — Germany)",
+      "name_hi": "ब्लैक फॉरेस्ट / श्वार्ज़वाल्ड (ब्लॉक पर्वत — जर्मनी)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Germany (East Bank of Rhine Rift Valley)",
+      "era_or_period": null,
+      "lat": 48.3033,
+      "lng": 8.15,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.85,
+            47.78
+          ],
+          [
+            8.18,
+            48.28
+          ],
+          [
+            8.42,
+            48.85
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 1493,
+        "mountain_type": "Block Mountain (Horst)",
+        "highest_peak": "Feldberg (1,493 m)",
+        "short_label": "Black Forest (Block)",
+        "short_label_hi": "ब्लैक फॉरेस्ट (ब्लॉक)",
+        "label_tier": 2,
+        "tooltip_hook": "NCERT CLASSIC: Twin BLOCK MOUNTAIN (Horst) east of the Rhine Graben (opposite Vosges); source of the DANUBE River (Donaueschingen)!",
+        "tooltip_hook_hi": "NCERT क्लासिक: राइन भ्रंश घाटी के पूर्व में स्थित ब्लॉक पर्वत (हॉर्स्ट); डेन्यूब नदी का उद्गम स्थल!"
+      },
+      "quick_facts": [
+        "Textbook Block Mountain (Horst) in southwestern Germany flanking the eastern wall of the Rhine Rift Valley opposite France’s Vosges Mountains.",
+        "UPSC River Fact: Source of the DANUBE River (Europe’s 2nd longest river, flowing east to the Black Sea), while the Rhine flows north along its western base!"
+      ],
+      "quick_facts_hi": [
+        "दक्षिण-पश्चिम जर्मनी में राइन भ्रंश घाटी के पूर्वी किनारे पर स्थित ब्लॉक पर्वत (हॉर्स्ट); डेन्यूब नदी यहीं से निकलती है।"
+      ]
+    },
+    {
+      "slug": "cantabrian-mountains-spain",
+      "name": "Cantabrian Mountains (Northern Spain)",
+      "name_hi": "कैंटाब्रियन पर्वतमाला (उत्तरी स्पेन)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Spain (Bay of Biscay Coast)",
+      "era_or_period": null,
+      "lat": 43.0667,
+      "lng": -4.8,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.8,
+            43
+          ],
+          [
+            -4.8,
+            43.15
+          ],
+          [
+            -2.8,
+            43.05
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 2650,
+        "mountain_type": "Alpine Fold Range",
+        "highest_peak": "Torre de Cerredo (2,650 m)",
+        "short_label": "Cantabrian Mts",
+        "short_label_hi": "कैंटाब्रियन पर्वत",
+        "label_tier": 2,
+        "tooltip_hook": "Runs parallel to northern Spain’s Bay of Biscay coast (west of Pyrenees); divides humid \"Green Spain\" from arid Meseta Central",
+        "tooltip_hook_hi": "उत्तरी स्पेन में बिस्के की खाड़ी के समानांतर विस्तृत; आर्द्र \"ग्रीन स्पेन\" को शुष्क मेसेटा पठार से अलग करती है"
+      },
+      "quick_facts": [
+        "Stretches ~300 km along northern Spain from Galicia to the western Pyrenees (Picos de Europa massif), rich in Asturias coal & Bilbao iron-ore history.",
+        "Creates a sharp rain-shadow separating wet Atlantic \"Green Spain\" from the semi-arid Meseta Central."
+      ],
+      "quick_facts_hi": [
+        "बिस्के की खाड़ी के समानांतर उत्तरी स्पेन की पर्वत श्रेणी, जो आर्द्र तटीय स्पेन को मेसेटा पठार से अलग करती है।"
+      ]
+    },
+    {
+      "slug": "jura-mountains-europe",
+      "name": "Jura Mountains (France–Switzerland — \"Jurassic\")",
+      "name_hi": "जूरा पर्वत (फ्रांस–स्विट्जरलैंड — जुरासिक काल)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "France & Switzerland",
+      "era_or_period": null,
+      "lat": 46.7667,
+      "lng": 6.4667,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.8,
+            46.2
+          ],
+          [
+            6.4,
+            46.8
+          ],
+          [
+            7.2,
+            47.3
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 1720,
+        "mountain_type": "Simple Symmetric Fold Range (Limestone)",
+        "highest_peak": "Crêt de la Neige (1,720 m)",
+        "short_label": "Jura Mts",
+        "short_label_hi": "जूरा पर्वत",
+        "label_tier": 2,
+        "tooltip_hook": "Gave its name to the JURASSIC geological period! Classic symmetrical limestone folds separating Rhine & Rhone basins",
+        "tooltip_hook_hi": "इसी पर्वत के नाम पर \"जुरासिक\" भूवैज्ञानिक काल पड़ा; फ्रांस–स्विट्जरलैंड सीमा पर सममित वलित चूना-पत्थर पर्वत"
+      },
+      "quick_facts": [
+        "Arcuate sub-alpine limestone fold range straddling the France–Switzerland border north of the Western Alps — famously gave its name to the JURASSIC geological period!",
+        "Forms the watershed between the Rhine (North Sea) and Rhone (Mediterranean) basins."
+      ],
+      "quick_facts_hi": [
+        "फ्रांस–स्विट्जरलैंड सीमा पर स्थित चूना-पत्थर की वलित श्रेणी, जिसके नाम पर जुरासिक काल का नामकरण हुआ।"
+      ]
+    },
+    {
+      "slug": "pennines-mountains-uk",
+      "name": "Pennines (\"Backbone of England\")",
+      "name_hi": "पेनाइन पर्वत (\"इंग्लैंड की रीढ़\")",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "United Kingdom (Northern England)",
+      "era_or_period": null,
+      "lat": 54.2667,
+      "lng": -2.1,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -2.4,
+            55.1
+          ],
+          [
+            -2.1,
+            54.3
+          ],
+          [
+            -1.8,
+            53.4
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 893,
+        "mountain_type": "Ancient Hercynian Fold / Limestone Spine",
+        "highest_peak": "Cross Fell (893 m)",
+        "short_label": "Pennines (UK)",
+        "short_label_hi": "पेनाइन पर्वत",
+        "label_tier": 2,
+        "tooltip_hook": "\"Backbone of England\" running N–S across northern England; its flanking coal seams & soft-water streams sparked the British Industrial Revolution (Lancashire–Yorkshire)",
+        "tooltip_hook_hi": "\"इंग्लैंड की रीढ़\"; इसके पूर्वी व पश्चिमी ढालों के कोयला व जल संसाधनों ने ब्रिटिश औद्योगिक क्रांति (लंकाशायर–यॉर्कशायर) को जन्म दिया"
+      },
+      "quick_facts": [
+        "Low north–south upland spine (~400 km) dividing northwest England (Lancashire cotton textiles) from northeast England (Yorkshire woollens & Sheffield steel).",
+        "Economic Geography Classic: Coal seams on its flanks and fast soft-water streams catalyzed the 18th-century Industrial Revolution."
+      ],
+      "quick_facts_hi": [
+        "उत्तरी इंग्लैंड की उत्तर–दक्षिण पर्वत रीढ़, जिसके कोयले व नदियों ने लंकाशायर व यॉर्कशायर में औद्योगिक क्रांति को बढ़ावा दिया।"
+      ]
+    },
+    {
+      "slug": "dinaric-alps-balkans",
+      "name": "Dinaric Alps (Birthplace of \"Karst\" Topography)",
+      "name_hi": "दिनारिक आल्प्स (\"कार्स्ट\" स्थलाकृति की जन्मभूमि)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Croatia, Bosnia, Montenegro, Slovenia & Albania",
+      "era_or_period": null,
+      "lat": 43.65,
+      "lng": 17.325,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            14.5,
+            45.6
+          ],
+          [
+            16.5,
+            44
+          ],
+          [
+            18.5,
+            42.8
+          ],
+          [
+            19.8,
+            42.2
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 2694,
+        "mountain_type": "Alpine Fold & Karst Limestone Range",
+        "highest_peak": "Maja Jezercë (2,694 m)",
+        "short_label": "Dinaric Alps",
+        "short_label_hi": "दिनारिक आल्प्स",
+        "label_tier": 2,
+        "tooltip_hook": "Runs parallel to the Adriatic Sea (Dalmatian coast); Slovenian Kras/Karst plateau here gave its name to global KARST limestone topography!",
+        "tooltip_hook_hi": "एड्रियाटिक सागर (डाल्मेशियन तट) के समानांतर; यहीं के क्रास पठार से विश्व की \"कार्स्ट\" स्थलाकृति को नाम मिला"
+      },
+      "quick_facts": [
+        "Stretches ~645 km along the eastern Adriatic Sea forming the classic concordant \"Dalmatian Coastline\" (submerged parallel ridges & islands).",
+        "Geomorphology Classic: The limestone Kras (Karst) region at its northern end gave its name to KARST topography (sinkholes, poljes, dolines, stalactites) and feeds the cold katabatic Bora wind."
+      ],
+      "quick_facts_hi": [
+        "एड्रियाटिक सागर के किनारे स्थित वलित चूना-पत्थर श्रेणी, जहाँ से \"कार्स्ट\" स्थलाकृति व डाल्मेशियन तट का नामकरण हुआ।"
+      ]
+    },
+    {
+      "slug": "balkan-mountains-europe",
+      "name": "Balkan Mountains (Stara Planina)",
+      "name_hi": "बाल्कन पर्वतमाला (स्टारा प्लैनिना)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Bulgaria & Serbia",
+      "era_or_period": null,
+      "lat": 42.9333,
+      "lng": 25.0667,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            22.6,
+            43.4
+          ],
+          [
+            24.8,
+            42.7
+          ],
+          [
+            27.8,
+            42.7
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 2376,
+        "mountain_type": "Alpine Fold Range",
+        "highest_peak": "Botev Peak (2,376 m)",
+        "short_label": "Balkan Mts",
+        "short_label_hi": "बाल्कन पर्वत",
+        "label_tier": 2,
+        "tooltip_hook": "East–west range running across Bulgaria to the Black Sea (giving the entire Balkan Peninsula its name!); divides Danube Plain from Thrace",
+        "tooltip_hook_hi": "बुल्गारिया में पूर्व–पश्चिम (काला सागर तक) विस्तृत पर्वतमाला, जिससे संपूर्ण बाल्कन प्रायद्वीप को नाम मिला"
+      },
+      "quick_facts": [
+        "Runs ~557 km east–west from the Serbia–Bulgaria border straight to Cape Emine on the Black Sea — gave its name to the entire Balkan Peninsula.",
+        "Separates the Lower Danube Basin (north) from the Maritsa/Thracian valley & Aegean drainage (south)."
+      ],
+      "quick_facts_hi": [
+        "सर्बिया–बुल्गारिया से काला सागर तक फैली वलित श्रेणी, जिसने बाल्कन प्रायद्वीप को अपना नाम दिया।"
+      ]
+    },
+    {
+      "slug": "massif-central-france",
+      "name": "Massif Central (France)",
+      "name_hi": "मैसिफ़ सेंट्रल (फ्रांस)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "France (South-Central)",
+      "era_or_period": null,
+      "lat": 45.24,
+      "lng": 2.86,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1.8,
+              46.2
+            ],
+            [
+              4.4,
+              46
+            ],
+            [
+              4.3,
+              43.8
+            ],
+            [
+              2,
+              44
+            ],
+            [
+              1.8,
+              46.2
+            ]
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "plateau",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 1885,
+        "mountain_type": "Ancient Hercynian Volcanic-Crystalline Plateau",
+        "highest_peak": "Puy de Sancy (1,885 m)",
+        "short_label": "Massif Central",
+        "short_label_hi": "मैसिफ़ सेंट्रल",
+        "label_tier": 2,
+        "tooltip_hook": "South-central French crystalline plateau dotted with extinct volcanic cones (Chaîne des Puys UNESCO); separated from Alps by the Rhone Valley (Mistral wind corridor!)",
+        "tooltip_hook_hi": "मध्य-दक्षिण फ्रांस का प्राचीन पठार; रोन घाटी (मिस्ट्रल पवन गलियारा) इसे आल्प्स से अलग करती है"
+      },
+      "quick_facts": [
+        "Ancient Hercynian highland covering ~15% of mainland France, crowned by ~80 extinct volcanic domes (Chaîne des Puys — UNESCO World Heritage).",
+        "Separated from the Alps by the narrow north–south Rhone Valley, which funnels the cold Mistral wind straight into the Mediterranean."
+      ],
+      "quick_facts_hi": [
+        "दक्षिण-मध्य फ्रांस का प्राचीन पठार, जो रोन घाटी के साथ मिलकर ठंडी मिस्ट्रल पवन के लिए संकरा गलियारा बनाता है।"
+      ]
+    },
+    {
+      "slug": "meseta-central-iberia",
+      "name": "Meseta Central (Iberian Plateau — Spain)",
+      "name_hi": "मेसेटा सेंट्रल (इबेरियाई पठार — स्पेन)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Spain & Portugal (Iberian Peninsula)",
+      "era_or_period": null,
+      "lat": 40.72,
+      "lng": -4.6,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.2,
+              42.4
+            ],
+            [
+              -1.8,
+              41.8
+            ],
+            [
+              -2.2,
+              38.4
+            ],
+            [
+              -6.6,
+              38.6
+            ],
+            [
+              -6.2,
+              42.4
+            ]
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "plateau",
+        "feature_kind": "range",
+        "continent": "europe",
+        "elevation_m": 650,
+        "mountain_type": "Ancient Hercynian Intermontane Plateau",
+        "short_label": "Meseta Central",
+        "short_label_hi": "मेसेटा पठार",
+        "label_tier": 2,
+        "tooltip_hook": "Vast tilted tableland forming the core of Spain (Madrid sits atop it); drained westward into the Atlantic by Douro, Tagus & Guadiana rivers",
+        "tooltip_hook_hi": "स्पेन का केंद्रीय प्राचीन पठार (मैड्रिड यहीं स्थित); टैगस, डौरो व ग्वाडियाना नदियाँ पश्चिम की ओर अटलांटिक में बहती हैं"
+      },
+      "quick_facts": [
+        "Extensive (~400,000 sq km) ancient Hercynian plateau ringed by Cantabrian, Iberian, and Sierra Morena ranges; Madrid sits near its center (~650 m).",
+        "Gently tilted westward, sending major Iberian rivers — Douro, Tagus (Lisbon), and Guadiana — into the Atlantic Ocean (only the Ebro flows east to the Mediterranean)."
+      ],
+      "quick_facts_hi": [
+        "स्पेन के केंद्र में स्थित प्राचीन पठार (मैड्रिड स्थित); पश्चिम की ओर ढाल होने से टैगस व डौरो नदियाँ अटलांटिक में गिरती हैं।"
+      ]
+    },
+    {
+      "slug": "brooks-range-alaska",
+      "name": "Brooks Range (Arctic Alaska)",
+      "name_hi": "ब्रुक्स पर्वत श्रेणी (आर्कटिक अलास्का)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "USA (Alaska) & Canada (Yukon)",
+      "era_or_period": null,
+      "lat": 68.5,
+      "lng": -151.375,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -163,
+            68.5
+          ],
+          [
+            -155,
+            68.2
+          ],
+          [
+            -147,
+            68.4
+          ],
+          [
+            -140.5,
+            68.9
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "north_america",
+        "elevation_m": 2736,
+        "mountain_type": "Northernmost Rocky Mountain Fold Arc",
+        "highest_peak": "Mount Isto (2,736 m)",
+        "short_label": "Brooks Range",
+        "short_label_hi": "ब्रुक्स श्रेणी",
+        "label_tier": 2,
+        "tooltip_hook": "Northernmost major range of North America (inside Arctic Circle); separates Yukon River Basin from Prudhoe Bay Arctic oilfields (Trans-Alaska Pipeline)",
+        "tooltip_hook_hi": "आर्कटिक वृत्त में उत्तरी अमेरिका की सबसे उत्तरी पर्वत श्रेणी; युकोन बेसिन को प्रूडहो बे तेल क्षेत्र से अलग करती है"
+      },
+      "quick_facts": [
+        "Stretches ~1,100 km west–east across northern Alaska well above the Arctic Circle, separating Arctic Ocean drainage (Prudhoe Bay oilfields) from the Yukon River basin.",
+        "Crossed via Atigun Pass by the Dalton Highway and the Trans-Alaska Oil Pipeline."
+      ],
+      "quick_facts_hi": [
+        "आर्कटिक वृत्त के उत्तर में अलास्का की सबसे उत्तरी श्रेणी; ट्रांस-अलास्का तेल पाइपलाइन इसे पार करती है।"
+      ]
+    },
+    {
+      "slug": "mackenzie-mountains-canada",
+      "name": "Mackenzie Mountains (Northwest Canada)",
+      "name_hi": "मैकेंज़ी पर्वत श्रेणी (कनाडा)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Canada (Yukon / Northwest Territories)",
+      "era_or_period": null,
+      "lat": 63.3333,
+      "lng": -130,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -134,
+            65
+          ],
+          [
+            -129.5,
+            63.5
+          ],
+          [
+            -126.5,
+            61.5
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "north_america",
+        "elevation_m": 2972,
+        "mountain_type": "Cordilleran Fold Range",
+        "highest_peak": "Keele Peak (2,972 m)",
+        "short_label": "Mackenzie Mts",
+        "short_label_hi": "मैकेंज़ी पर्वत",
+        "label_tier": 2,
+        "tooltip_hook": "Forms the Yukon–Northwest Territories border separating the Yukon River (Bering Sea) from the Mackenzie River (Beaufort Sea / Arctic)",
+        "tooltip_hook_hi": "कनाडा में युकोन नदी (प्रशांत) और मैकेंज़ी नदी (आर्कटिक महासागर) के बीच जल-विभाजक पर्वत श्रेणी"
+      },
+      "quick_facts": [
+        "Northern Cordilleran fold range forming the continental watershed between the Yukon River (west) and Canada’s longest river, the Mackenzie (east); home to UNESCO Nahanni National Park."
+      ],
+      "quick_facts_hi": [
+        "युकोन और कनाडा की सबसे लंबी मैकेंज़ी नदी के मध्य स्थित उत्तरी कॉर्डिलेरा की वलित श्रेणी।"
+      ]
+    },
+    {
+      "slug": "sierra-madre-occidental-mexico",
+      "name": "Sierra Madre Occidental (Western Mexico)",
+      "name_hi": "सिएरा माद्रे ऑक्सिडेंटल (पश्चिमी मेक्सिको)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Mexico (Pacific Rim)",
+      "era_or_period": null,
+      "lat": 25.7,
+      "lng": -106.6,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -109.2,
+            30.2
+          ],
+          [
+            -107.4,
+            27.2
+          ],
+          [
+            -105.6,
+            24.2
+          ],
+          [
+            -104.2,
+            21.2
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "north_america",
+        "elevation_m": 3311,
+        "mountain_type": "Volcanic Cordilleran Range",
+        "highest_peak": "Cerro Mohinora (3,311 m)",
+        "short_label": "Sierra Madre Occ.",
+        "short_label_hi": "सिएरा माद्रे पश्चिम",
+        "label_tier": 2,
+        "tooltip_hook": "Western volcanic wall enclosing the intermontane Mexican Plateau; houses Copper Canyon (deeper than Grand Canyon!) & rich silver–gold belts",
+        "tooltip_hook_hi": "मेक्सिकन पठार की पश्चिमी ज्वालामुखी दीवार; कॉपर कैन्यन व चाँदी-सोना भंडार हेतु प्रसिद्ध"
+      },
+      "quick_facts": [
+        "Extends ~1,500 km parallel to Mexico’s Pacific/Gulf of California coast; forms the western flank enclosing the intermontane Mexican Plateau (world’s #1 silver province).",
+        "Incised by Copper Canyon (Barranca del Cobre — a canyon network larger & deeper than the Grand Canyon)."
+      ],
+      "quick_facts_hi": [
+        "मेक्सिको के पश्चिमी तट के समानांतर विस्तृत ज्वालामुखी पर्वत श्रेणी, जो मेक्सिकन पठार को पश्चिम से घेरती है।"
+      ]
+    },
+    {
+      "slug": "sierra-madre-oriental-mexico",
+      "name": "Sierra Madre Oriental (Eastern Mexico)",
+      "name_hi": "सिएरा माद्रे ओरिएंटल (पूर्वी मेक्सिको)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Mexico (Gulf of Mexico Rim)",
+      "era_or_period": null,
+      "lat": 23.95,
+      "lng": -99.55,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -101.2,
+            28.4
+          ],
+          [
+            -100,
+            25.4
+          ],
+          [
+            -99.2,
+            22.4
+          ],
+          [
+            -97.8,
+            19.6
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "north_america",
+        "elevation_m": 3721,
+        "mountain_type": "Folded Limestone Cordilleran Range",
+        "highest_peak": "Cerro San Rafael (3,721 m)",
+        "short_label": "Sierra Madre Ori.",
+        "short_label_hi": "सिएरा माद्रे पूर्व",
+        "label_tier": 2,
+        "tooltip_hook": "Eastern limestone fold wall facing the Gulf of Mexico — paired with Sierra Madre Occidental to frame the Mexican Plateau (Monterrey industrial hub)",
+        "tooltip_hook_hi": "मेक्सिको की खाड़ी की ओर पूर्वी वलित पर्वतमाला; सिएरा माद्रे ऑक्सिडेंटल संग मेक्सिकन पठार को घेरती है"
+      },
+      "quick_facts": [
+        "Runs ~1,000 km parallel to the Gulf of Mexico coast (from Rio Grande south to Puebla/Veracruz), enclosing the eastern side of the Mexican Plateau.",
+        "Creates a sharp rain-shadow drying the interior Chihuahuan Desert."
+      ],
+      "quick_facts_hi": [
+        "मेक्सिको की खाड़ी के समानांतर पूर्वी वलित श्रेणी, जिसके वृष्टि-छाया प्रभाव से चिहुआहुआन मरुस्थल शुष्क रहता है।"
+      ]
+    },
+    {
+      "slug": "southern-alps-new-zealand",
+      "name": "Southern Alps (South Island, New Zealand)",
+      "name_hi": "दक्षिणी आल्प्स (न्यूज़ीलैंड)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "New Zealand (South Island)",
+      "era_or_period": null,
+      "lat": -43.9,
+      "lng": 169.825,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            172.6,
+            -42
+          ],
+          [
+            170.5,
+            -43.4
+          ],
+          [
+            168.8,
+            -44.6
+          ],
+          [
+            167.4,
+            -45.6
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "continent": "oceania",
+        "elevation_m": 3724,
+        "mountain_type": "Active Alpine Fault Fold Range",
+        "highest_peak": "Aoraki / Mount Cook (3,724 m)",
+        "short_label": "Southern Alps (NZ)",
+        "short_label_hi": "दक्षिणी आल्प्स",
+        "label_tier": 2,
+        "tooltip_hook": "Backbone of NZ’s South Island along the active Alpine Fault; traps Roaring Forties westerlies (creating wet Fiordland west & dry Canterbury Plains east!)",
+        "tooltip_hook_hi": "न्यूज़ीलैंड के दक्षिणी द्वीप की पर्वत श्रेणी; पछुआ पवनों से पश्चिम में भारी वर्षा और पूर्व में शुष्क कैंटरबरी घास मैदान बनाती है"
+      },
+      "quick_facts": [
+        "Runs ~500 km along the length of New Zealand’s South Island along the Pacific–Australian plate boundary (Alpine Fault), crowned by Aoraki / Mount Cook (3,724 m).",
+        "Textbook Orographic Rain-Shadow: Intercepts moist Roaring Forties westerlies (>6,000 mm rain on Westland/Fiordland) while casting a dry warm Foehn/Nor’wester rain-shadow over the Canterbury Plains!"
+      ],
+      "quick_facts_hi": [
+        "दक्षिणी द्वीप की 500 किमी लंबी वलित श्रेणी (माउंट कुक 3,724 मी); पछुआ पवनों के वृष्टि-छाया से कैंटरबरी मैदान बनता है।"
+      ]
+    },
+    {
+      "slug": "kimberley-plateau-australia",
+      "name": "Kimberley Plateau (Northwestern Australia)",
+      "name_hi": "किम्बरले पठार (उत्तर-पश्चिमी ऑस्ट्रेलिया)",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Australia (Western Australia)",
+      "era_or_period": null,
+      "lat": -16.16,
+      "lng": 125.46,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              123.5,
+              -14.8
+            ],
+            [
+              128.5,
+              -15.2
+            ],
+            [
+              128.2,
+              -18.2
+            ],
+            [
+              123.6,
+              -17.8
+            ],
+            [
+              123.5,
+              -14.8
+            ]
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "plateau",
+        "feature_kind": "range",
+        "continent": "oceania",
+        "elevation_m": 936,
+        "mountain_type": "Precambrian Sandstone Shield Plateau",
+        "short_label": "Kimberley Plateau",
+        "short_label_hi": "किम्बरले पठार",
+        "label_tier": 2,
+        "tooltip_hook": "UPSC Name Trap: Kimberley PLATEAU = Northwestern AUSTRALIA (iron, Argyle pink diamonds, bauxite) — distinct from Kimberley CITY in South Africa (diamond mines)!",
+        "tooltip_hook_hi": "यूपीएससी नाम ट्रैप: किम्बरले पठार = उत्तर-पश्चिमी ऑस्ट्रेलिया (आर्गिल हीरा, लौह अयस्क) — दक्षिण अफ्रीका के किम्बरले शहर से भिन्न!"
+      },
+      "quick_facts": [
+        "CLASSIC UPSC NAME TRAP: Kimberley PLATEAU lies in Western AUSTRALIA (famous for the historic Argyle pink-diamond mine, iron ore & bauxite), whereas Kimberley CITY (the \"Big Hole\" kimberlite pipe) is in SOUTH AFRICA!",
+        "Ancient Precambrian sandstone shield plateau north of the Great Sandy Desert & Pilbara iron-ore belt."
+      ],
+      "quick_facts_hi": [
+        "पश्चिमी ऑस्ट्रेलिया में स्थित प्राचीन पठार (आर्गिल हीरा व लौह-अयस्क) — इसे दक्षिण अफ्रीका के किम्बरले शहर से भ्रमित न करें!"
+      ]
+    },
+    {
+      "slug": "canadian-laurentian-shield",
+      "name": "Canadian (Laurentian) Shield",
+      "name_hi": "कैनेडियन (लॉरेंशियन) शील्ड",
+      "region": "world",
+      "subject_pillar": "geography",
+      "sub_category": "world_mountains_plateaus",
+      "category": "world_mountains_plateaus",
+      "state_or_country": "Canada (Surrounds Hudson Bay)",
+      "era_or_period": null,
+      "lat": 56.1429,
+      "lng": -89,
+      "zoom_level": 5,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -106,
+              62
+            ],
+            [
+              -92,
+              63
+            ],
+            [
+              -74,
+              58
+            ],
+            [
+              -65,
+              50
+            ],
+            [
+              -82,
+              47
+            ],
+            [
+              -98,
+              51
+            ],
+            [
+              -106,
+              62
+            ]
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "plateau",
+        "feature_kind": "range",
+        "continent": "north_america",
+        "elevation_m": 500,
+        "mountain_type": "Precambrian Craton Shield (Glaciated)",
+        "short_label": "Canadian Shield",
+        "short_label_hi": "कैनेडियन शील्ड",
+        "label_tier": 2,
+        "tooltip_hook": "Horseshoe-shaped ancient Precambrian craton ringing Hudson Bay (~4 billion yr old rocks!); Earth’s mineral treasure-house (Sudbury Nickel, Athabasca Uranium, Gold, Iron)",
+        "tooltip_hook_hi": "हडसन की खाड़ी को घेरे हुए प्राचीनतम प्रीकैंब्रियन शील्ड; सडबरी निकेल, अथाबास्का यूरेनियम, सोना व लौह अयस्क का विशाल भंडार"
+      },
+      "quick_facts": [
+        "Massive horseshoe-shaped Precambrian igneous/metamorphic shield surrounding Hudson Bay — scoured clean of topsoil by Pleistocene ice sheets leaving thousands of glacial lakes.",
+        "Economic Geography Giant: Houses Sudbury Basin (Nickel–Copper), Athabasca Basin (world’s richest high-grade Uranium), Labrador Trough (Iron Ore), and Timmins/Kirkland Lake (Gold)."
+      ],
+      "quick_facts_hi": [
+        "हडसन की खाड़ी के चारों ओर फैली प्राचीनतम प्रीकैंब्रियन शील्ड; सडबरी (निकेल), अथाबास्का (यूरेनियम) व लैब्राडोर (लौह अयस्क) हेतु विश्व-प्रसिद्ध।"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "map-b5-wmtn-q1-block-vs-fold-mountains",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "statement_assertion",
+      "topic": "Block Mountains vs Fold Mountains",
+      "concept_cluster": "Vosges, Black Forest & Rhine Rift Valley (Horst–Graben)",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 64,
+      "signal_tags": [
+        "GEOMORPHOLOGY",
+        "BLOCK_MOUNTAINS"
+      ],
+      "subject": "Geography",
+      "module_name": "World Physical Geography",
+      "question_text": "Consider the following statements regarding European mountain systems:\n1. The Vosges Mountains (France) and the Black Forest (Germany) are classic examples of Block Mountains (Horsts) flanking the Rhine Rift Valley (Graben).\n2. The Danube River originates in the Black Forest mountains of southwestern Germany.\n3. Mount Elbrus in the Caucasus Mountains is higher than Mont Blanc in the Alps.\n\nWhich of the statements given above are correct?",
+      "question_text_hi": "यूरोपीय पर्वत प्रणालियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. वोसजेस पर्वत (फ्रांस) और ब्लैक फॉरेस्ट (जर्मनी) राइन भ्रंश घाटी (ग्राबेन) के दोनों ओर स्थित ब्लॉक पर्वतों (हॉर्स्ट) के आदर्श उदाहरण हैं।\n2. डेन्यूब नदी दक्षिण-पश्चिम जर्मनी के ब्लैक फॉरेस्ट पर्वत से निकलती है।\n3. काकेशस पर्वत में स्थित माउंट एल्ब्रस आल्प्स के मॉन्ट ब्लांक से अधिक ऊँचा है।\n\nउपर्युक्त में से कौन-से कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Vosges & Black Forest are Block Mountains (Horsts) flanking the Rhine Graben.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The Danube River originates in the Black Forest (Germany).",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Mount Elbrus (5,642 m) is higher than Mont Blanc (4,806 m).",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "वोसजेस व ब्लैक फॉरेस्ट राइन भ्रंश घाटी के दोनों ओर स्थित ब्लॉक पर्वत हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "डेन्यूब नदी ब्लैक फॉरेस्ट से निकलती है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "माउंट एल्ब्रस मॉन्ट ब्लांक से ऊँचा है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "Block Mountain",
+        "Horst-Graben",
+        "Elbrus vs Mont Blanc"
+      ],
+      "trap_keywords_hi": [
+        "ब्लॉक पर्वत",
+        "एल्ब्रस बनाम मॉन्ट ब्लांक"
+      ],
+      "explanation": "All three statements are classic NCERT Physical Geography facts: Vosges & Black Forest = textbook Horsts flanking the Rhine Rift Valley; Danube rises in the Black Forest; Mount Elbrus (5,642 m, Caucasus) is Europe’s highest peak, well above Mont Blanc (4,806 m, Alps).",
+      "explanation_hi": "तीनों कथन सही हैं: वोसजेस और ब्लैक फॉरेस्ट राइन भ्रंश घाटी के दोनों ओर ब्लॉक पर्वत हैं, डेन्यूब ब्लैक फॉरेस्ट से निकलती है और माउंट एल्ब्रस (5,642 मी) मॉन्ट ब्लांक (4,806 मी) से ऊँचा है।",
+      "step_by_step_logic": [
+        "All three statements are textbook NCERT Geography facts -> Option D."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों कथन पूर्णतः सही हैं -> विकल्प D।"
+      ],
+      "location_slugs": [
+        "vosges-mountains-block-france",
+        "black-forest-schwarzwald-block",
+        "mount-elbrus-peak-russia",
+        "mont-blanc-peak-alps"
+      ]
+    },
+    {
+      "slug": "map-b5-wmtn-q2-world-peaks-country-matching",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2024,
+      "question_format": "how_many_pairs",
+      "topic": "Major World Peaks & Ranges",
+      "concept_cluster": "Damavand, Toubkal, Ojos del Salado & Puncak Jaya",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 46,
+      "signal_tags": [
+        "WORLD_PEAKS",
+        "HOW_MANY_PAIRS"
+      ],
+      "subject": "Geography",
+      "module_name": "World Physical Geography",
+      "question_text": "Consider the following pairs of major mountain peaks and their respective mountain ranges/countries:\n1. Mount Damavand : Alborz Mountains (Iran)\n2. Mount Toubkal : Atlas Mountains (Morocco)\n3. Ojos del Salado : Highest active volcano (Chile–Argentina)\n4. Puncak Jaya (Carstensz Pyramid) : New Zealand\n\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "विश्व की प्रमुख पर्वत चोटियों और उनके संबंधित पर्वत श्रेणियों/देशों के निम्नलिखित युग्मों पर विचार कीजिए:\n1. माउंट दमावंद : एल्बुर्ज़ पर्वत (ईरान)\n2. माउंट टूबकल : एटलस पर्वत (मोरक्को)\n3. ओजोस डेल सलाडो : विश्व का सबसे ऊँचा सक्रिय ज्वालामुखी (चिली–अर्जेंटीना)\n4. पुंकाक जया (कार्सटेंज़ पिरामिड) : न्यूज़ीलैंड\n\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Mount Damavand : Alborz Mountains (Iran)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Mount Toubkal : Atlas Mountains (Morocco)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Ojos del Salado : World’s highest active volcano (Chile–Argentina)",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Puncak Jaya (Carstensz Pyramid) : New Zealand",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "माउंट दमावंद : एल्बुर्ज़ पर्वत (ईरान)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "माउंट टूबकल : एटलस पर्वत (मोरक्को)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "ओजोस डेल सलाडो : सबसे ऊँचा सक्रिय ज्वालामुखी (चिली–अर्जेंटीना)",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "पुंकाक जया : न्यूज़ीलैंड",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Puncak Jaya",
+        "Indonesia/New Guinea vs New Zealand"
+      ],
+      "trap_keywords_hi": [
+        "पुंकाक जया",
+        "इंडोनेशिया बनाम न्यूज़ीलैंड"
+      ],
+      "explanation": "Three pairs (1, 2, and 3) are correctly matched. Pair 4 is incorrect: Puncak Jaya / Carstensz Pyramid (4,884 m — Oceania’s highest peak) is located on NEW GUINEA Island (Papua, INDONESIA), NOT New Zealand (NZ’s highest peak is Aoraki / Mount Cook, 3,724 m).",
+      "explanation_hi": "तीन युग्म (1, 2 और 3) सही हैं। युग्म 4 गलत है क्योंकि पुंकाक जया न्यूज़ीलैंड में नहीं बल्कि इंडोनेशिया (न्यू गिनी द्वीप) में स्थित है (न्यूज़ीलैंड की सर्वोच्च चोटी माउंट कुक है)।",
+      "step_by_step_logic": [
+        "Damavand = Iran (Alborz); Toubkal = Morocco (Atlas); Ojos del Salado = Chile–Argentina (6,893 m) -> 3 Correct.",
+        "Puncak Jaya = Papua, INDONESIA (New Zealand’s highest is Mt Cook) -> Incorrect -> Option C."
+      ],
+      "step_by_step_logic_hi": [
+        "पुंकाक जया इंडोनेशिया (न्यू गिनी) में है, न्यूज़ीलैंड में माउंट कुक है -> विकल्प C।"
+      ],
+      "location_slugs": [
+        "mount-damavand-peak-iran",
+        "mount-toubkal-peak-atlas",
+        "ojos-del-salado-peak-andes",
+        "puncak-jaya-carstensz-pyramid",
+        "aoraki-mount-cook-nz",
+        "elburz-alborz-mountains-iran"
+      ]
+    },
+    {
+      "slug": "map-b5-wmtn-q3-mediterranean-volcanoes-stromboli-etna-vesuvius",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2022,
+      "question_format": "statement_assertion",
+      "topic": "Volcanoes of the Mediterranean & Pacific",
+      "concept_cluster": "Stromboli, Etna, Vesuvius & Mauna Kea/Loa",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 61,
+      "signal_tags": [
+        "VOLCANISM",
+        "MEDITERRANEAN"
+      ],
+      "subject": "Geography",
+      "module_name": "World Physical Geography",
+      "question_text": "Consider the following statements regarding active volcanoes of the world:\n1. Mount Stromboli in the Tyrrhenian Sea (Italy) is famously called the \"Lighthouse of the Mediterranean\".\n2. Mount Vesuvius is the only active volcano on mainland Europe, whereas Mount Etna lies on Sicily Island.\n3. Mauna Loa and Mauna Kea in Hawaii are shield volcanoes formed along a convergent plate subduction boundary.\n\nWhich of the statements given above are correct?",
+      "question_text_hi": "विश्व के सक्रिय ज्वालामुखियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. टिरहेनियन सागर (इटली) में स्थित माउंट स्ट्रॉम्बोली को \"भूमध्य सागर का प्रकाश स्तंभ\" कहा जाता है।\n2. माउंट विसुवियस मुख्यभूमि यूरोप का एकमात्र सक्रिय ज्वालामुखी है, जबकि माउंट एटना सिसिली द्वीप पर स्थित है।\n3. हवाई के मौना लोआ और मौना की अभिसारी प्लेट क्षेपण सीमा (convergent boundary) पर बने शील्ड ज्वालामुखी हैं।\n\nउपर्युक्त में से कौन-से कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Stromboli is called the \"Lighthouse of the Mediterranean\".",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Vesuvius is on mainland Europe while Etna lies on Sicily Island.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Mauna Loa & Mauna Kea are formed along a convergent subduction boundary.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "स्ट्रॉम्बोली \"भूमध्य सागर का प्रकाश स्तंभ\" कहलाता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "विसुवियस मुख्यभूमि यूरोप पर और एटना सिसिली द्वीप पर है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "मौना लोआ व मौना की अभिसारी प्लेट सीमा पर बने हैं।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Hotspot vs Subduction",
+        "Hawaii"
+      ],
+      "trap_keywords_hi": [
+        "हॉटस्पॉट बनाम क्षेपण सीमा"
+      ],
+      "explanation": "Statements 1 and 2 are correct. Statement 3 is FALSE: Hawaiian shield volcanoes (Mauna Loa, Mauna Kea, Kilauea) are classic INTRA-PLATE HOTSPOT (mantle plume) volcanoes in the middle of the Pacific Plate, NOT formed at a convergent plate boundary.",
+      "explanation_hi": "कथन 1 और 2 सही हैं। कथन 3 गलत है क्योंकि हवाई के शील्ड ज्वालामुखी (मौना लोआ, मौना की) अभिसारी सीमा पर नहीं बल्कि प्रशांत प्लेट के मध्य स्थित हॉटस्पॉट (मैंटल प्लूम) से बने हैं।",
+      "step_by_step_logic": [
+        "Stromboli = Lighthouse of Mediterranean -> True.",
+        "Vesuvius = mainland Europe (Naples); Etna = Sicily Island -> True.",
+        "Hawaii (Mauna Loa/Kea) = Intra-plate Hotspot (NOT subduction boundary) -> False -> Option A."
+      ],
+      "step_by_step_logic_hi": [
+        "हवाई ज्वालामुखी हॉटस्पॉट (मैंटल प्लूम) से बने हैं, प्लेट क्षेपण सीमा पर नहीं -> विकल्प A।"
+      ],
+      "location_slugs": [
+        "mount-stromboli-volcano-italy",
+        "mount-vesuvius-volcano-italy",
+        "mount-etna-volcano-italy",
+        "mauna-kea-mauna-loa-hawaii"
+      ]
+    },
+    {
+      "slug": "map-b5-wmtn-q4-world-plateaus-geomorphology-pairs",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "how_many_pairs",
+      "topic": "World Plateaus & Landform Types",
+      "concept_cluster": "Loess, Yunnan Karst, Kimberley Australia Trap & Canadian Shield",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 49,
+      "signal_tags": [
+        "WORLD_PLATEAUS",
+        "HOW_MANY_PAIRS"
+      ],
+      "subject": "Geography",
+      "module_name": "World Physical Geography",
+      "question_text": "Consider the following pairs of major plateaus/shields of the world and their geographical locations:\n1. Kimberley Plateau : Northwestern Australia\n2. Meseta Central : Iberian Peninsula (Spain)\n3. Shan Plateau : Thailand\n4. Loess Plateau : Yellow River Basin (China)\n\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "विश्व के प्रमुख पठारों और उनकी भौगोलिक अवस्थिति के निम्नलिखित युग्मों पर विचार कीजिए:\n1. किम्बरले पठार : उत्तर-पश्चिमी ऑस्ट्रेलिया\n2. मेसेटा सेंट्रल : इबेरियाई प्रायद्वीप (स्पेन)\n3. शान पठार : थाईलैंड\n4. लोएस पठार : पीली नदी बेसिन (चीन)\n\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Kimberley Plateau : Northwestern Australia",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Meseta Central : Iberian Peninsula (Spain)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Shan Plateau : Thailand",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Loess Plateau : Yellow River Basin (China)",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "किम्बरले पठार : उत्तर-पश्चिमी ऑस्ट्रेलिया",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "मेसेटा सेंट्रल : इबेरियाई प्रायद्वीप (स्पेन)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "शान पठार : थाईलैंड",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "लोएस पठार : पीली नदी बेसिन (चीन)",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Shan Plateau",
+        "Myanmar vs Thailand",
+        "Kimberley Plateau"
+      ],
+      "trap_keywords_hi": [
+        "शान पठार",
+        "म्यांमार बनाम थाईलैंड"
+      ],
+      "explanation": "Three pairs (1, 2, and 4) are correctly matched. Pair 3 is incorrect: the Shan Plateau lies in eastern MYANMAR (bisected by the Salween River), whereas Thailand’s major plateau is the Khorat Plateau.",
+      "explanation_hi": "तीन युग्म (1, 2 और 4) सही हैं। युग्म 3 गलत है क्योंकि शान पठार थाईलैंड में नहीं बल्कि पूर्वी म्यांमार में स्थित है (थाईलैंड में खोरात पठार है)।",
+      "step_by_step_logic": [
+        "Kimberley Plateau = NW Australia (not South Africa city!) -> Correct.",
+        "Meseta Central = Spain -> Correct.",
+        "Shan Plateau = MYANMAR (Thailand = Khorat Plateau) -> Incorrect.",
+        "Loess Plateau = Huang He (Yellow River) Basin, China -> Correct -> Option C."
+      ],
+      "step_by_step_logic_hi": [
+        "शान पठार म्यांमार में स्थित है (थाईलैंड नहीं) -> विकल्प C।"
+      ],
+      "location_slugs": [
+        "kimberley-plateau-australia",
+        "meseta-central-iberia",
+        "shan-plateau-myanmar",
+        "loess-plateau-china",
+        "yunnan-guizhou-plateau-china",
+        "canadian-laurentian-shield",
+        "massif-central-france"
+      ]
+    },
+    {
+      "slug": "map-b5-wmtn-q5-seven-summits-continents",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2021,
+      "question_format": "how_many_pairs",
+      "topic": "Continental Highest Peaks (Seven Summits)",
+      "concept_cluster": "Aconcagua, Denali, Vinson Massif & Mount Kosciuszko",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 66,
+      "signal_tags": [
+        "SEVEN_SUMMITS",
+        "HOW_MANY_PAIRS"
+      ],
+      "subject": "Geography",
+      "module_name": "World Physical Geography",
+      "question_text": "Consider the following pairs of continents/regions and their highest mountain peaks:\n1. South America : Mount Aconcagua (Argentina)\n2. North America : Denali (Alaska, USA)\n3. Antarctica : Vinson Massif\n4. Mainland Australia : Mount Kosciuszko\n\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "महाद्वीपों और उनकी सर्वोच्च पर्वत चोटियों के निम्नलिखित युग्मों पर विचार कीजिए:\n1. दक्षिण अमेरिका : माउंट एकॉनकागुआ (अर्जेंटीना)\n2. उत्तरी अमेरिका : डेनाली (अलास्का, USA)\n3. अंटार्कटिका : विन्सन मैसिफ़\n4. मुख्यभूमि ऑस्ट्रेलिया : माउंट कोसिउस्को\n\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "South America : Mount Aconcagua (6,961 m)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "North America : Denali (6,190 m)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Antarctica : Vinson Massif (4,892 m)",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Mainland Australia : Mount Kosciuszko (2,228 m)",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "दक्षिण अमेरिका : माउंट एकॉनकागुआ",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "उत्तरी अमेरिका : डेनाली",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "अंटार्कटिका : विन्सन मैसिफ़",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "मुख्यभूमि ऑस्ट्रेलिया : माउंट कोसिउस्को",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "Seven Summits",
+        "Kosciuszko vs Puncak Jaya"
+      ],
+      "trap_keywords_hi": [
+        "सेवन समिट्स",
+        "कोसिउस्को"
+      ],
+      "explanation": "All four pairs are 100% correctly matched! Together with Mount Everest (Asia), Mount Kilimanjaro (Africa), and Mount Elbrus (Europe), they complete the classic Seven Summits (with Puncak Jaya as Oceania’s broader highest peak).",
+      "explanation_hi": "सभी चार युग्म पूर्णतः सही हैं! माउंट एवरेस्ट (एशिया), किलिमंजारो (अफ्रीका) और एल्ब्रस (यूरोप) के साथ ये विश्व के \"सेवन समिट्स\" बनाते हैं।",
+      "step_by_step_logic": [
+        "All four continental highest peaks are exact -> Option D."
+      ],
+      "step_by_step_logic_hi": [
+        "सभी चार युग्म सही हैं -> विकल्प D।"
+      ],
+      "location_slugs": [
+        "mount-everest-peak-himalaya",
+        "mount-aconcagua-peak-andes",
+        "denali-peak-alaska",
+        "vinson-massif-peak-antarctica",
+        "mount-kosciuszko-australia"
+      ]
+    },
+    {
+      "slug": "map-b5-wmtn-q6-intermontane-plateaus-framing-ranges",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2022,
+      "question_format": "how_many_pairs",
+      "topic": "Intermontane Plateaus & Flanking Ranges",
+      "concept_cluster": "Pontic–Taurus (Anatolia), Alborz–Zagros (Iran) & Sierra Madre (Mexico)",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 54,
+      "signal_tags": [
+        "INTERMONTANE_PLATEAUS",
+        "HOW_MANY_PAIRS"
+      ],
+      "subject": "Geography",
+      "module_name": "World Physical Geography",
+      "question_text": "Consider the following pairs of intermontane plateaus and the mountain ranges framing them:\n1. Anatolian Plateau (Turkey) : Pontic Mountains (north) & Taurus Mountains (south)\n2. Mexican Plateau : Sierra Madre Occidental (west) & Sierra Madre Oriental (east)\n3. Iranian Plateau : Alborz Mountains (north) & Zagros Mountains (west/southwest)\n\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "निम्नलिखित अंतरापर्वतीय पठारों और उन्हें घेरने वाली पर्वत श्रेणियों के युग्मों पर विचार कीजिए:\n1. अनातोलिया पठार (तुर्की) : पॉन्टिक पर्वत (उत्तर) व टॉरस पर्वत (दक्षिण)\n2. मेक्सिकन पठार : सिएरा माद्रे ऑक्सिडेंटल (पश्चिम) व सिएरा माद्रे ओरिएंटल (पूर्व)\n3. ईरानी पठार : एल्बुर्ज़ पर्वत (उत्तर) व ज़ैग्रोस पर्वत (पश्चिम/दक्षिण-पश्चिम)\n\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Anatolian Plateau : Pontic (N) & Taurus (S)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Mexican Plateau : Sierra Madre Occidental (W) & Oriental (E)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Iranian Plateau : Alborz (N) & Zagros (W/SW)",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "अनातोलिया पठार : पॉन्टिक व टॉरस पर्वत",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "मेक्सिकन पठार : सिएरा माद्रे ऑक्सिडेंटल व ओरिएंटल",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "ईरानी पठार : एल्बुर्ज़ व ज़ैग्रोस पर्वत",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "All three pairs"
+        },
+        {
+          "key": "D",
+          "text": "None of the pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी युग्म नहीं"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Pontic",
+        "Sierra Madre",
+        "Alborz"
+      ],
+      "trap_keywords_hi": [
+        "पॉन्टिक",
+        "सिएरा माद्रे",
+        "एल्बुर्ज़"
+      ],
+      "explanation": "All three are classic NCERT intermontane plateau pairings! Pontic + Taurus frame Anatolia; Sierra Madre Occidental + Oriental frame the Mexican Plateau; Alborz + Zagros frame the Iranian Plateau.",
+      "explanation_hi": "तीनों युग्म सही हैं — अनातोलिया (पॉन्टिक–टॉरस), मेक्सिकन पठार (सिएरा माद्रे पश्चिम–पूर्व) और ईरानी पठार (एल्बुर्ज़–ज़ैग्रोस) अंतरापर्वतीय पठारों के प्रमुख उदाहरण हैं।",
+      "step_by_step_logic": [
+        "All three intermontane plateau pairs are exact -> Option C."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों युग्म पूर्णतः सही हैं -> विकल्प C।"
+      ],
+      "location_slugs": [
+        "pontic-mountains-turkey",
+        "elburz-alborz-mountains-iran",
+        "sierra-madre-occidental-mexico",
+        "sierra-madre-oriental-mexico",
+        "mount-ararat-peak-turkey"
+      ]
+    },
+    {
+      "slug": "map-b5-wmtn-q7-dinaric-jura-matterhorn-geomorphology",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "how_many_pairs",
+      "topic": "Geomorphology Landform Type-Localities",
+      "concept_cluster": "Dinaric Karst, Jura Jurassic, Matterhorn Horn & Southern Alps Rain-Shadow",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 52,
+      "signal_tags": [
+        "GEOMORPHOLOGY",
+        "HOW_MANY_PAIRS"
+      ],
+      "subject": "Geography",
+      "module_name": "World Physical Geography",
+      "question_text": "Consider the following pairs of mountain systems and their textbook geomorphological significance:\n1. Dinaric Alps (Adriatic Coast) : Type region of Karst topography & Dalmatian coast\n2. Jura Mountains (France–Switzerland) : Origin of the \"Jurassic\" geological period name\n3. Matterhorn (Alps) : Classic pyramidal Glacial Horn carved by converging cirques\n4. Southern Alps (New Zealand) : Rain-shadow barrier creating the Canterbury Plains\n\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "निम्नलिखित पर्वत प्रणालियों और उनके भू-आकृति वैज्ञानिक महत्व के युग्मों पर विचार कीजिए:\n1. दिनारिक आल्प्स (एड्रियाटिक तट) : कार्स्ट स्थलाकृति और डाल्मेशियन तट का आदर्श क्षेत्र\n2. जूरा पर्वत (फ्रांस–स्विट्जरलैंड) : \"जुरासिक\" भूवैज्ञानिक काल के नामकरण का स्रोत\n3. मैटरहॉर्न (आल्प्स) : अभिसारी सर्क हिमनदों से बना पिरामिड हिमनदीय हॉर्न\n4. दक्षिणी आल्प्स (न्यूज़ीलैंड) : वृष्टि-छाया अवरोध जिससे कैंटरबरी मैदान बनता है\n\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Dinaric Alps : Karst topography & Dalmatian coast",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Jura Mountains : Origin of \"Jurassic\" period name",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Matterhorn : Classic Glacial Horn",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Southern Alps (NZ) : Rain-shadow creating Canterbury Plains",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "दिनारिक आल्प्स : कार्स्ट व डाल्मेशियन तट",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "जूरा पर्वत : जुरासिक काल का नामकरण",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "मैटरहॉर्न : हिमनदीय हॉर्न",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "दक्षिणी आल्प्स : कैंटरबरी मैदान का वृष्टि-छाया अवरोध",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "Karst",
+        "Dalmatian coast",
+        "Glacial Horn"
+      ],
+      "trap_keywords_hi": [
+        "कार्स्ट",
+        "हिमनदीय हॉर्न"
+      ],
+      "explanation": "All four pairs are textbook Physical Geography & Geomorphology anchors!",
+      "explanation_hi": "सभी चार युग्म भू-आकृति विज्ञान के आदर्श पाठ्यपुस्तक उदाहरण हैं -> विकल्प D।",
+      "step_by_step_logic": [
+        "All four geomorphology pairs are 100% accurate -> Option D."
+      ],
+      "step_by_step_logic_hi": [
+        "सभी चार युग्म सही हैं -> विकल्प D।"
+      ],
+      "location_slugs": [
+        "dinaric-alps-balkans",
+        "jura-mountains-europe",
+        "matterhorn-peak-alps",
+        "southern-alps-new-zealand",
+        "cantabrian-mountains-spain",
+        "pennines-mountains-uk",
+        "balkan-mountains-europe"
+      ]
+    },
+    {
+      "slug": "map-b5-wmtn-q8-asia-americas-ranges-matching",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2024,
+      "question_format": "how_many_pairs",
+      "topic": "Global Mountain Ranges Matching",
+      "concept_cluster": "Barisan, Annamite, Brooks & Hindu Kush",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 50,
+      "signal_tags": [
+        "WORLD_MOUNTAINS",
+        "HOW_MANY_PAIRS"
+      ],
+      "subject": "Geography",
+      "module_name": "World Physical Geography",
+      "question_text": "Consider the following pairs of mountain ranges and the countries/regions in which they are located:\n1. Barisan Mountains : Sumatra (Indonesia)\n2. Annamite Range : Vietnam & Laos\n3. Brooks Range : Alaska (USA)\n4. Sulaiman & Kirthar Ranges : Iran\n\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "विश्व की निम्नलिखित पर्वत श्रेणियों और उनसे संबंधित देशों/क्षेत्रों के युग्मों पर विचार कीजिए:\n1. बारिसन पर्वतमाला : सुमात्रा (इंडोनेशिया)\n2. अन्नामाइट श्रेणी : वियतनाम और लाओस\n3. ब्रुक्स श्रेणी : अलास्का (USA)\n4. सुलेमान और किरथार श्रेणियाँ : ईरान\n\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Barisan Mountains : Sumatra (Indonesia)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Annamite Range : Vietnam & Laos",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Brooks Range : Alaska (USA)",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Sulaiman & Kirthar Ranges : Iran",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बारिसन पर्वत : सुमात्रा (इंडोनेशिया)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अन्नामाइट श्रेणी : वियतनाम व लाओस",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "ब्रुक्स श्रेणी : अलास्का (USA)",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "सुलेमान व किरथार : ईरान",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Sulaiman & Kirthar",
+        "Pakistan vs Iran"
+      ],
+      "trap_keywords_hi": [
+        "सुलेमान व किरथार",
+        "पाकिस्तान बनाम ईरान"
+      ],
+      "explanation": "Three pairs (1, 2, and 3) are correctly matched. Pair 4 is incorrect: the Sulaiman and Kirthar ranges lie primarily in PAKISTAN (flanking the western Indus Basin), NOT Iran (Iran’s main ranges are Zagros & Alborz).",
+      "explanation_hi": "तीन युग्म (1, 2 और 3) सही हैं। युग्म 4 गलत है क्योंकि सुलेमान और किरथार पर्वत श्रेणियाँ ईरान में नहीं बल्कि पाकिस्तान में स्थित हैं।",
+      "step_by_step_logic": [
+        "Barisan = Sumatra; Annamite = Vietnam–Laos; Brooks = Alaska -> 3 Correct.",
+        "Sulaiman & Kirthar = PAKISTAN (not Iran) -> Incorrect -> Option C."
+      ],
+      "step_by_step_logic_hi": [
+        "सुलेमान व किरथार पाकिस्तान में हैं (ईरान में ज़ैग्रोस व एल्बुर्ज़ हैं) -> विकल्प C।"
+      ],
+      "location_slugs": [
+        "barisan-mountains-sumatra",
+        "annamite-range-indochina",
+        "brooks-range-alaska",
+        "sulaiman-range-pakistan",
+        "kirthar-range-pakistan",
+        "hindu-kush-mountains",
+        "mackenzie-mountains-canada",
+        "mount-fuji-peak-japan",
+        "mount-kenya-peak-africa",
+        "mount-cotopaxi-peak-ecuador",
+        "mount-rainier-peak-usa",
+        "mount-logan-peak-canada"
+      ]
+    }
+  ]
+}

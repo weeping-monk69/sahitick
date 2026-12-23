@@ -1,0 +1,3294 @@
+{
+  "version": 4,
+  "region": "india",
+  "pillar": "geography",
+  "locations": [
+    {
+      "slug": "karakoram-range-trans-himalaya",
+      "name": "Karakoram Range (\"Krishnagiri\")",
+      "name_hi": "काराकोरम श्रेणी (\"कृष्णगिरि\")",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Ladakh (UT) — Trans-Himalaya",
+      "era_or_period": null,
+      "lat": 35.65,
+      "lng": 76.95,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2020
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.45,
+            36.45
+          ],
+          [
+            75.85,
+            36.12
+          ],
+          [
+            76.95,
+            35.65
+          ],
+          [
+            77.88,
+            35.12
+          ],
+          [
+            78.42,
+            34.62
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 8611,
+        "mountain_type": "Trans-Himalayan Fold Range",
+        "highest_peak": "K2 / Godwin-Austen (8,611 m)",
+        "short_label": "Karakoram Range",
+        "short_label_hi": "काराकोरम श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "Northernmost Trans-Himalayan range (\"Backbone of High Asia\"); hosts K2 (8,611 m) & world’s largest non-polar glaciers (Siachen, Biafo, Baltoro)",
+        "tooltip_hook_hi": "भारत की सबसे उत्तरी ट्रांस-हिमालयी श्रेणी; K2 (8,611 मी) व सियाचिन, बियाफो, बाल्टोरो हिमनद यहीं स्थित"
+      },
+      "quick_facts": [
+        "Ancient Sanskrit \"Krishnagiri\" (Black Mountains) — northernmost mountain range of India forming the Trans-Himalayan spine north of the Shyok River.",
+        "Contains K2 (8,611 m) and Earth’s largest non-polar valley glaciers (Siachen, Biafo, Baltoro, Hispar); Karakoram Pass links Ladakh to Xinjiang.",
+        "UPSC North→South Sequence: Karakoram → Ladakh → Zanskar → Greater Himalaya → Pir Panjal → Dhauladhar → Shivalik."
+      ],
+      "quick_facts_hi": [
+        "प्राचीन नाम \"कृष्णगिरि\"; श्योक नदी के उत्तर में भारत की सबसे उत्तरी ट्रांस-हिमालयी श्रेणी; K2 व सियाचिन हिमनद यहीं स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "k2-godwin-austen-peak",
+      "name": "K2 (Mount Godwin-Austen)",
+      "name_hi": "K2 (माउंट गॉडविन-ऑस्टिन)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Ladakh (UT — Karakoram / PoK)",
+      "era_or_period": null,
+      "lat": 35.8808,
+      "lng": 76.5155,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 8611,
+        "mountain_type": "Trans-Himalayan Peak",
+        "short_label": "K2 (8,611m)",
+        "short_label_hi": "K2 (8,611 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "World’s 2nd highest & India’s highest peak (8,611 m) in the Karakoram Range (Trans-Himalaya — NOT Greater Himalayas!)",
+        "tooltip_hook_hi": "विश्व की दूसरी व भारत की सर्वोच्च चोटी (8,611 मी); काराकोरम (ट्रांस-हिमालय) में स्थित"
+      },
+      "quick_facts": [
+        "At 8,611 m, K2 (Mount Godwin-Austen / Chhogori) is the world’s 2nd highest mountain (after Mt Everest) and India’s highest peak (located in Karakoram / Gilgit-Baltistan).",
+        "UPSC Range Trap: K2 lies in the KARAKORAM Range (Trans-Himalaya), NOT the Greater Himalayas (Kanchenjunga is the highest Himalayan peak in India)."
+      ],
+      "quick_facts_hi": [
+        "8,611 मीटर ऊँची विश्व की दूसरी व भारत की सर्वोच्च चोटी — काराकोरम श्रेणी (ट्रांस-हिमालय) में स्थित।"
+      ]
+    },
+    {
+      "slug": "ladakh-range-trans-himalaya",
+      "name": "Ladakh Range (Indus–Shyok Divide)",
+      "name_hi": "लद्दाख श्रेणी (सिंधु–श्योक जल-विभाजक)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Ladakh (UT)",
+      "era_or_period": null,
+      "lat": 34.28,
+      "lng": 77.62,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.85,
+            35.12
+          ],
+          [
+            76.92,
+            34.62
+          ],
+          [
+            77.62,
+            34.28
+          ],
+          [
+            78.48,
+            33.75
+          ],
+          [
+            79.15,
+            33.25
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 6010,
+        "mountain_type": "Trans-Himalayan Granite Batholith",
+        "highest_peak": "Stok Kangri (adjacent) / Mount Kailash (Tibetan extension)",
+        "short_label": "Ladakh Range",
+        "short_label_hi": "लद्दाख श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "Lies strictly between Shyok River (north) and Indus River (south); crossed by Khardung La & Chang La; extends into Tibet as Kailash Range!",
+        "tooltip_hook_hi": "श्योक (उत्तर) और सिंधु (दक्षिण) नदियों के बीच स्थित; खारदुंग ला व चांग ला दर्रे यहीं हैं; तिब्बत में कैलाश श्रेणी कहलाती है"
+      },
+      "quick_facts": [
+        "Trans-Himalayan granite range sandwiched strictly between the Shyok River (north) and the Indus River (south); extends southeast into Tibet as the Kailash Range.",
+        "Crossed by Khardung La (linking Leh to Nubra Valley) and Chang La (linking Leh to Pangong Tso)."
+      ],
+      "quick_facts_hi": [
+        "उत्तर में श्योक और दक्षिण में सिंधु नदी के मध्य स्थित; तिब्बत में इसका विस्तार कैलाश श्रेणी कहलाता है।"
+      ]
+    },
+    {
+      "slug": "zanskar-range-trans-himalaya",
+      "name": "Zanskar Range (South of Indus)",
+      "name_hi": "ज़ांस्कर श्रेणी (सिंधु के दक्षिण में)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Ladakh (UT) & Himachal Pradesh",
+      "era_or_period": null,
+      "lat": 33.22,
+      "lng": 77.38,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2020
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.65,
+            34.55
+          ],
+          [
+            76.55,
+            33.85
+          ],
+          [
+            77.38,
+            33.22
+          ],
+          [
+            78.25,
+            32.55
+          ],
+          [
+            79.22,
+            31.42
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 7756,
+        "mountain_type": "Trans-Himalayan / Tethyan Fold Range",
+        "highest_peak": "Kamet (7,756 m) / Nun-Kun (adjacent)",
+        "short_label": "Zanskar Range",
+        "short_label_hi": "ज़ांस्कर श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "Separates Indus Valley (Ladakh) from Kashmir & Spiti; crossed by Fotu La, Pensi La & Shinku La (NPD road); extends to Kamet in Uttarakhand",
+        "tooltip_hook_hi": "सिंधु घाटी को कश्मीर व स्पीति से अलग करती है; फोटू ला, पेंजी ला व शिंकू ला दर्रे यहीं स्थित"
+      },
+      "quick_facts": [
+        "Lies south of the Indus River and Ladakh Range, forming the drainage divide between the Indus and Chenab/Sutlej basins; Kamet (7,756 m) is its highest peak.",
+        "Crossed by Fotu La (Srinagar–Leh highway), Pensi La (Kargil–Zanskar), and Shinku La (upcoming world’s highest tunnel linking Manali–Darcha to Padum–Nimmu)."
+      ],
+      "quick_facts_hi": [
+        "सिंधु नदी के दक्षिण में स्थित; फोटू ला, पेंजी ला और शिंकू ला दर्रे (निर्माणाधीन विश्व की सबसे ऊँची सुरंग) इसी श्रेणी में हैं।"
+      ]
+    },
+    {
+      "slug": "pir-panjal-range-lesser-himalaya",
+      "name": "Pir Panjal Range (Longest Lesser Himalayan Range)",
+      "name_hi": "पीर पंजाल श्रेणी (लघु हिमालय की सबसे लंबी श्रेणी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Jammu & Kashmir & Himachal Pradesh",
+      "era_or_period": null,
+      "lat": 33.25,
+      "lng": 75.35,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2020
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.15,
+            34.12
+          ],
+          [
+            74.82,
+            33.62
+          ],
+          [
+            75.35,
+            33.25
+          ],
+          [
+            76.25,
+            32.92
+          ],
+          [
+            77.22,
+            32.38
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 6221,
+        "mountain_type": "Lesser (Middle) Himalayan Fold Range",
+        "highest_peak": "Indrasan (6,221 m) / Deo Tibba",
+        "short_label": "Pir Panjal",
+        "short_label_hi": "पीर पंजाल",
+        "label_tier": 1,
+        "tooltip_hook": "LONGEST & most important Lesser Himalayan range; forms Kashmir Valley’s southern rim; pierced by Banihal–Qazigund & Atal (Rohtang) Tunnels",
+        "tooltip_hook_hi": "लघु हिमालय की सबसे लंबी श्रेणी; कश्मीर घाटी की दक्षिणी सीमा बनाती है; बनिहाल व अटल (रोहतांग) सुरंगें इसी को पार करती हैं"
+      },
+      "quick_facts": [
+        "Longest range of the Lesser (Himachal) Himalayas (~300+ km), stretching from the Jhelum River to the upper Beas River.",
+        "Forms the southern wall of the Kashmir Valley (between Greater Himalayas & Pir Panjal); pierced by Jawahar Tunnel / Banihal-Qazigund Rail Tunnel and Atal Tunnel (Rohtang Pass)."
+      ],
+      "quick_facts_hi": [
+        "लघु हिमालय की सबसे लंबी श्रेणी, जो वृहद हिमालय संग कश्मीर घाटी को घेरती है; अटल सुरंग (रोहतांग) व बनिहाल सुरंग इसी में बनी हैं।"
+      ]
+    },
+    {
+      "slug": "dhauladhar-range-himachal",
+      "name": "Dhauladhar Range (\"White Range\" — Himachal)",
+      "name_hi": "धौलाधार श्रेणी (\"श्वेत श्रेणी\" — हिमाचल)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Himachal Pradesh",
+      "era_or_period": null,
+      "lat": 32.02,
+      "lng": 76.92,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.02,
+            32.52
+          ],
+          [
+            76.48,
+            32.28
+          ],
+          [
+            76.92,
+            32.02
+          ],
+          [
+            77.38,
+            31.68
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 5639,
+        "mountain_type": "Lesser Himalayan Fold Range",
+        "highest_peak": "Hanuman Tibba (5,639 m)",
+        "short_label": "Dhauladhar",
+        "short_label_hi": "धौलाधार",
+        "label_tier": 1,
+        "tooltip_hook": "Southern branch of Lesser Himalayas towering dramatically over Kangra Valley (Dharamshala/McLeod Ganj) & Dalhousie",
+        "tooltip_hook_hi": "काँगड़ा घाटी (धर्मशाला) के ऊपर स्थित लघु हिमालय की दक्षिणी श्रेणी; रावी नदी पीर पंजाल व धौलाधार के बीच बहती है"
+      },
+      "quick_facts": [
+        "Lesser Himalayan range rising abruptly ~3,500 m directly above the Kangra plains (Dharamshala — seat of the Dalai Lama), separated from Pir Panjal by the Ravi River (Chamba Valley).",
+        "Note UPSC Distinction: Dhauladhar = Lesser Himalayan range in Himachal Pradesh; Dhaulagiri = 8,167 m Greater Himalayan peak in Nepal!"
+      ],
+      "quick_facts_hi": [
+        "काँगड़ा घाटी (धर्मशाला) के उत्तर में स्थित लघु हिमालय की श्रेणी (नेपाल के धौलागिरि शिखर से भिन्न)।"
+      ]
+    },
+    {
+      "slug": "shivalik-range-outer-himalayas",
+      "name": "Shivalik (Siwalik) Range — Outer Himalayas",
+      "name_hi": "शिवालिक श्रेणी — बाह्य हिमालय",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "J&K, Himachal, Uttarakhand, UP & Bihar Foothills",
+      "era_or_period": null,
+      "lat": 29.75,
+      "lng": 78.65,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.85,
+            32.78
+          ],
+          [
+            76.25,
+            31.65
+          ],
+          [
+            77.45,
+            30.55
+          ],
+          [
+            78.65,
+            29.75
+          ],
+          [
+            80.15,
+            29.05
+          ],
+          [
+            84.18,
+            27.38
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1500,
+        "mountain_type": "Youngest Outer Himalayan Fold Range (Miocene–Pleistocene)",
+        "highest_peak": "Churia / Someshwar Hills (~900–1,500 m)",
+        "short_label": "Shivalik Range",
+        "short_label_hi": "शिवालिक श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "Youngest, southernmost unconsolidated sedimentary Himalayan range; encloses longitudinal \"Duns\" (Dehra Dun) & \"Duars\" (east)",
+        "tooltip_hook_hi": "हिमालय की सबसे नवीन व दक्षिणी श्रेणी; लघु हिमालय संग \"दून\" घाटियाँ (देहरादून) और पूर्व में \"डुआर्स\" बनाती है"
+      },
+      "quick_facts": [
+        "Youngest and outermost Himalayan range (900–1,200 m), composed of unconsolidated riverine gravels/conglomerates brought down from the rising main Himalayas.",
+        "Longitudinal valleys between Shivaliks and Lesser Himalayas are called \"Duns\" in the west (Dehra Dun, Kotli Dun, Patli Dun) and \"Duars\" in the east; known as Jammu Hills (J&K), Churia (Nepal), and Dafla–Miri–Abor–Mishmi (Arunachal)."
+      ],
+      "quick_facts_hi": [
+        "हिमालय की सबसे नवीन बाह्य श्रेणी; पश्चिम में \"दून\" (देहरादून) व पूर्व में \"डुआर्स\" बनाती है; अरुणाचल में डफला–मिरी–अबोर–मिश्मी कहलाती है।"
+      ]
+    },
+    {
+      "slug": "kanchenjunga-peak-sikkim",
+      "name": "Mount Kanchenjunga (India’s Highest Himalayan Peak)",
+      "name_hi": "कंचनजंगा शिखर (हिमालय में भारत की सर्वोच्च चोटी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Sikkim (India–Nepal Border)",
+      "era_or_period": null,
+      "lat": 27.7025,
+      "lng": 88.1475,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 8586,
+        "mountain_type": "Greater Himalayan Peak",
+        "short_label": "Kanchenjunga (8,586m)",
+        "short_label_hi": "कंचनजंगा (8,586 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "World’s 3rd highest & India’s highest peak in the Greater Himalayas (8,586 m); Kanchenjunga NP = India’s ONLY Mixed UNESCO WHS!",
+        "tooltip_hook_hi": "विश्व की तीसरी व वृहद हिमालय में भारत की सर्वोच्च चोटी (8,586 मी); कंचनजंगा NP भारत का एकमात्र मिश्रित यूनेस्को स्थल"
+      },
+      "quick_facts": [
+        "At 8,586 m on the Sikkim–Nepal border, Kanchenjunga (\"Five Treasures of Snow\") is the world’s 3rd highest peak and India’s highest peak in the Greater Himalayas (and highest peak under active Indian administration).",
+        "Khangchendzonga National Park (Sikkim) is INDIA’S ONLY MIXED (Natural + Cultural) UNESCO World Heritage Site (2016) and feeds the Zemu Glacier (Teesta origin)."
+      ],
+      "quick_facts_hi": [
+        "सिक्किम–नेपाल सीमा पर 8,586 मी ऊँची विश्व की तीसरी सर्वोच्च चोटी; कंचनजंगा राष्ट्रीय उद्यान भारत का एकमात्र मिश्रित यूनेस्को धरोहर स्थल है।"
+      ]
+    },
+    {
+      "slug": "nanda-devi-peak-uttarakhand",
+      "name": "Nanda Devi Peak (Highest Peak Wholly Within India)",
+      "name_hi": "नंदा देवी शिखर (पूर्णतः भारत में स्थित सर्वोच्च चोटी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Uttarakhand (Chamoli — Garhwal Himalaya)",
+      "era_or_period": null,
+      "lat": 30.3758,
+      "lng": 79.9708,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 7816,
+        "mountain_type": "Greater Himalayan Peak",
+        "short_label": "Nanda Devi (7,816m)",
+        "short_label_hi": "नंदा देवी (7,816 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "Highest peak lying WHOLLY within Indian territory (7,816 m, not on an international border!); encircled by Rishi Ganga Sanctuary & UNESCO NP",
+        "tooltip_hook_hi": "पूर्णतः भारत के भीतर स्थित सर्वोच्च चोटी (7,816 मी); ऋषिगंगा व यूनेस्को नंदा देवी राष्ट्रीय उद्यान द्वारा संरक्षित"
+      },
+      "quick_facts": [
+        "At 7,816 m in Chamoli district (Uttarakhand), Nanda Devi is the HIGHEST mountain peak situated ENTIRELY within India (Kanchenjunga straddles the India–Nepal border).",
+        "Ringed by a dramatic glacial sanctuary drained by the Rishi Ganga (Alaknanda tributary); Nanda Devi & Valley of Flowers NPs form a UNESCO World Heritage Site & MAB Biosphere Reserve."
+      ],
+      "quick_facts_hi": [
+        "उत्तराखंड (चमोली) में 7,816 मी ऊँची चोटी — पूर्णतः भारतीय भूभाग में स्थित सर्वोच्च शिखर (कंचनजंगा भारत–नेपाल सीमा पर है)।"
+      ]
+    },
+    {
+      "slug": "kamet-peak-uttarakhand",
+      "name": "Kamet Peak (Zanskar Range Highest)",
+      "name_hi": "कामेत शिखर (ज़ांस्कर श्रेणी की सर्वोच्च चोटी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Uttarakhand (Chamoli — Zanskar Range)",
+      "era_or_period": null,
+      "lat": 30.9203,
+      "lng": 79.5931,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 7756,
+        "mountain_type": "Zanskar / Trans-Himalayan Peak",
+        "short_label": "Kamet (7,756m)",
+        "short_label_hi": "कामेत (7,756 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "Second-highest peak in Uttarakhand (7,756 m) & highest peak of the Zanskar Range; lies north of Mana Pass near Tibet border",
+        "tooltip_hook_hi": "उत्तराखंड की दूसरी सबसे ऊँची व ज़ांस्कर श्रेणी की सर्वोच्च चोटी (7,756 मी); माना दर्रे के निकट"
+      },
+      "quick_facts": [
+        "At 7,756 m in Chamoli (Garhwal), Kamet is Uttarakhand’s 2nd highest peak (after Nanda Devi) and the highest peak of the Zanskar Range.",
+        "Rises near Mana Pass overlooking the Tibetan Plateau and feeds headstreams of the Dhauliganga / Saraswati (Alaknanda basin)."
+      ],
+      "quick_facts_hi": [
+        "चमोली (उत्तराखंड) में 7,756 मी ऊँची ज़ांस्कर श्रेणी की सर्वोच्च चोटी और उत्तराखंड की दूसरी सबसे ऊँची चोटी।"
+      ]
+    },
+    {
+      "slug": "kangto-peak-arunachal",
+      "name": "Kangto (Kanggardo Rize) Peak",
+      "name_hi": "कांगटो शिखर (अरुणाचल की सर्वोच्च चोटी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Arunachal Pradesh (East Kameng / Tibet Border)",
+      "era_or_period": null,
+      "lat": 27.865,
+      "lng": 92.5317,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2021
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 7060,
+        "mountain_type": "Eastern Himalayan Peak",
+        "short_label": "Kangto (7,060m)",
+        "short_label_hi": "कांगटो (7,060 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of Arunachal Pradesh (7,060 m) in the Eastern Himalayas; source glacier zone of the Kameng & Subansiri rivers",
+        "tooltip_hook_hi": "अरुणाचल प्रदेश की सर्वोच्च चोटी (7,060 मी); पूर्वी हिमालय में कामेंग व सुबनसिरी नदियों का हिमनद स्रोत"
+      },
+      "quick_facts": [
+        "At 7,060 m along the Arunachal Pradesh–Tibet border (East Kameng), Kangto is the HIGHEST peak of Arunachal Pradesh and one of the tallest summits of the Eastern Himalayas.",
+        "Its glaciers feed the Pachuk/Kameng river system to the south and Subansiri headwaters to the east."
+      ],
+      "quick_facts_hi": [
+        "अरुणाचल प्रदेश–तिब्बत सीमा पर स्थित 7,060 मी ऊँची अरुणाचल प्रदेश की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "dafla-hills-arunachal",
+      "name": "Dafla Hills (Western Arunachal Shivaliks)",
+      "name_hi": "डफला पहाड़ियाँ (अरुणाचल प्रदेश)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Arunachal Pradesh (West of Subansiri)",
+      "era_or_period": null,
+      "lat": 27.26,
+      "lng": 93.15,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            92.75,
+            27.18
+          ],
+          [
+            93.15,
+            27.26
+          ],
+          [
+            93.62,
+            27.35
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Eastern Shivalik / Sub-Himalayan Foothills",
+        "short_label": "Dafla Hills",
+        "short_label_hi": "डफला पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Westernmost of the 4 Arunachal Shivalik hills (W→E: Dafla → Miri → Abor → Mishmi); inhabited by Nyishi (Dafla) tribe",
+        "tooltip_hook_hi": "अरुणाचल शिवालिक क्रम (पश्चिम→पूर्व: डफला → मिरी → अबोर → मिश्मी) की सबसे पश्चिमी पहाड़ी; न्यिशी जनजाति आवास"
+      },
+      "quick_facts": [
+        "Westernmost of the four famous Arunachal Pradesh foothill ranges named after indigenous tribes — UPSC West→East Order: Dafla → Miri → Abor → Mishmi!",
+        "Situated east of Kameng River / Pakke TR and west of Subansiri River; inhabited by the Nyishi community."
+      ],
+      "quick_facts_hi": [
+        "अरुणाचल की चार प्रमुख पहाड़ियों (पश्चिम→पूर्व: डफला → मिरी → अबोर → मिश्मी) में सबसे पश्चिमी पहाड़ी।"
+      ]
+    },
+    {
+      "slug": "miri-hills-arunachal",
+      "name": "Miri Hills (Arunachal Pradesh)",
+      "name_hi": "मिरी पहाड़ियाँ (अरुणाचल प्रदेश)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Arunachal Pradesh",
+      "era_or_period": null,
+      "lat": 27.68,
+      "lng": 94.08,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            93.75,
+            27.52
+          ],
+          [
+            94.08,
+            27.68
+          ],
+          [
+            94.35,
+            27.82
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Eastern Shivalik / Sub-Himalayan Foothills",
+        "short_label": "Miri Hills",
+        "short_label_hi": "मिरी पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "2nd from west in Arunachal hill chain (between Dafla & Abor hills along Subansiri River); homeland of Mishing/Miri tribe",
+        "tooltip_hook_hi": "डफला और अबोर पहाड़ियों के मध्य (सुबनसिरी नदी घाटी में) स्थित; मिरी/मिशिंग जनजाति का निवास"
+      },
+      "quick_facts": [
+        "Lies immediately northeast of Dafla Hills and west of Abor Hills along the Subansiri River basin in central Arunachal Pradesh.",
+        "Second range in the classic UPSC West→East Arunachal hill sequence: Dafla → Miri → Abor → Mishmi."
+      ],
+      "quick_facts_hi": [
+        "डफला के पूर्व और अबोर के पश्चिम में सुबनसिरी घाटी के किनारे स्थित अरुणाचल की पहाड़ियाँ।"
+      ]
+    },
+    {
+      "slug": "abor-hills-arunachal",
+      "name": "Abor Hills (Siang Valley, Arunachal)",
+      "name_hi": "अबोर पहाड़ियाँ (सियांग घाटी, अरुणाचल)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Arunachal Pradesh (Siang)",
+      "era_or_period": null,
+      "lat": 28.28,
+      "lng": 94.98,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            94.55,
+            28.12
+          ],
+          [
+            94.98,
+            28.28
+          ],
+          [
+            95.32,
+            28.18
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Eastern Sub-Himalayan Range",
+        "short_label": "Abor Hills",
+        "short_label_hi": "अबोर पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "3rd from west in Arunachal hill chain (between Subansiri & Dibang); bisected by Siang (Brahmaputra) River; Adi tribe homeland",
+        "tooltip_hook_hi": "सुबनसिरी व दिबांग के मध्य सियांग (ब्रह्मपुत्र) नदी द्वारा विभाजित; आदि (अबोर) जनजाति का आवास"
+      },
+      "quick_facts": [
+        "Situated in central-east Arunachal Pradesh between the Miri Hills (west) and Mishmi Hills (east); bisected by the mighty Siang (Dihang) River.",
+        "Home to the Adi tribe and Mouling National Park; 3rd in the classic West→East order (Dafla → Miri → Abor → Mishmi)."
+      ],
+      "quick_facts_hi": [
+        "मिरी व मिश्मी पहाड़ियों के मध्य स्थित; सियांग (ब्रह्मपुत्र) नदी इन्हें काटती है; आदि जनजाति व मौलिंग NP यहीं स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "mishmi-hills-arunachal",
+      "name": "Mishmi Hills (Easternmost Himalayan Syntaxial Bend)",
+      "name_hi": "मिश्मी पहाड़ियाँ (अरुणाचल का सबसे पूर्वी सिरा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Arunachal Pradesh (Dibang & Lohit)",
+      "era_or_period": null,
+      "lat": 28.25,
+      "lng": 96.22,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            95.65,
+            28.45
+          ],
+          [
+            96.22,
+            28.25
+          ],
+          [
+            96.88,
+            27.95
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Eastern Himalayan Syntaxial Junction",
+        "short_label": "Mishmi Hills",
+        "short_label_hi": "मिश्मी पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Easternmost of the 4 Arunachal hills where Himalayas bend sharply south into Purvanchal; home to Mishmi Takin, Glaw Lake & Kamlang TR",
+        "tooltip_hook_hi": "अरुणाचल की सबसे पूर्वी पहाड़ियाँ जहाँ हिमालय दक्षिण की ओर मुड़ता है; मिश्मी ताकिन, कामलांग TR व ग्लॉ झील यहीं स्थित"
+      },
+      "quick_facts": [
+        "Easternmost of the four Arunachal hill ranges (Dafla → Miri → Abor → Mishmi), sitting right at the Eastern Syntaxial Bend where the Himalayas turn sharply south into the Purvanchal Hills.",
+        "Drained by the Dibang and Lohit rivers; harbors Mishmi Takin (VU), Red Panda, and Kamlang WLS (containing Glaw Lake — Arunachal’s 1st Ramsar site, Aug 2026)."
+      ],
+      "quick_facts_hi": [
+        "पूर्वी अक्षसंघीय मोड़ (Syntaxial Bend) पर स्थित अरुणाचल की सबसे पूर्वी पहाड़ियाँ; दिबांग–लोहित बेसिन व मिश्मी ताकिन का आवास।"
+      ]
+    },
+    {
+      "slug": "patkai-bum-purvanchal",
+      "name": "Patkai Bum Range (India–Myanmar Border)",
+      "name_hi": "पटकाई बूम श्रेणी (भारत–म्यांमार सीमा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Arunachal Pradesh & Nagaland",
+      "era_or_period": null,
+      "lat": 27.15,
+      "lng": 96.12,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            96.85,
+            27.55
+          ],
+          [
+            96.12,
+            27.15
+          ],
+          [
+            95.48,
+            26.85
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Purvanchal Fold Range (Tertiary Sandstone)",
+        "short_label": "Patkai Bum",
+        "short_label_hi": "पटकाई बूम",
+        "label_tier": 1,
+        "tooltip_hook": "Northernmost Purvanchal range along India–Myanmar border (Arunachal–Nagaland); crossed by historic Pangsau Pass (Stilwell Road) & Namdapha NP",
+        "tooltip_hook_hi": "भारत–म्यांमार सीमा पर पूर्वांचल की सबसे उत्तरी श्रेणी; पांगसाऊ दर्रा (स्टिलवेल रोड) व नामदफा NP यहीं स्थित"
+      },
+      "quick_facts": [
+        "Northernmost arc of the Purvanchal Hills forming the watershed and international border between Arunachal Pradesh/Nagaland and Myanmar.",
+        "UPSC Purvanchal North→South Order: Patkai Bum → Naga Hills → Manipur Hills → Mizo (Lushai) Hills; contains Namdapha NP and Pangsau Pass."
+      ],
+      "quick_facts_hi": [
+        "भारत–म्यांमार सीमा पर पूर्वांचल का सबसे उत्तरी खंड (उत्तर→दक्षिण क्रम: पटकाई बूम → नागा → मणिपुर → मिज़ो पहाड़ियाँ)।"
+      ]
+    },
+    {
+      "slug": "naga-hills-mount-saramati",
+      "name": "Naga Hills & Mount Saramati (3,826 m)",
+      "name_hi": "नागा पहाड़ियाँ एवं माउंट सारामती (3,826 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Nagaland (India–Myanmar Border)",
+      "era_or_period": null,
+      "lat": 25.7419,
+      "lng": 95.0325,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            95.25,
+            26.55
+          ],
+          [
+            95.03,
+            25.74
+          ],
+          [
+            94.55,
+            25.35
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 3826,
+        "mountain_type": "Purvanchal Fold Range",
+        "highest_peak": "Mount Saramati (3,826 m)",
+        "short_label": "Mt Saramati (3,826m)",
+        "short_label_hi": "माउंट सारामती (3,826 मी)",
+        "label_tier": 1,
+        "tooltip_hook": "Mount Saramati (3,826 m) is the HIGHEST peak of Nagaland & the entire Purvanchal Hills (along the Nagaland–Myanmar border)",
+        "tooltip_hook_hi": "माउंट सारामती (3,826 मी) नागालैंड और संपूर्ण पूर्वांचल पहाड़ियों की सर्वोच्च चोटी है"
+      },
+      "quick_facts": [
+        "Forms the steep north-south Purvanchal spine along the Nagaland–Myanmar frontier separating the Brahmaputra and Chindwin–Irrawaddy river basins.",
+        "Mount Saramati (3,826 m, Kiphire district) is the HIGHEST peak of Nagaland and the tallest peak in the entire Purvanchal range."
+      ],
+      "quick_facts_hi": [
+        "नागालैंड–म्यांमार सीमा पर ब्रह्मपुत्र व चिंदविन बेसिन का जल-विभाजक; माउंट सारामती (3,826 मी) नागालैंड व पूर्वांचल की सर्वोच्च चोटी है।"
+      ]
+    },
+    {
+      "slug": "barail-range-ne-india",
+      "name": "Barail Range (Assam–Nagaland–Manipur Divide)",
+      "name_hi": "बरैल श्रेणी (असम–नागालैंड–मणिपुर जल-विभाजक)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Assam, Nagaland & Manipur",
+      "era_or_period": null,
+      "lat": 25.32,
+      "lng": 93.35,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            92.85,
+            25.18
+          ],
+          [
+            93.35,
+            25.32
+          ],
+          [
+            93.92,
+            25.55
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1959,
+        "mountain_type": "Tertiary Fold Range",
+        "highest_peak": "Laike / Japvo (adjacent)",
+        "short_label": "Barail Range",
+        "short_label_hi": "बरैल श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "HIGHEST hill range of Assam (Dima Hasao); forms the crucial watershed separating the Brahmaputra Basin (north) from Barak Basin (south)!",
+        "tooltip_hook_hi": "असम की सबसे ऊँची पर्वत श्रेणी; उत्तर में ब्रह्मपुत्र बेसिन को दक्षिण में बराक बेसिन से अलग करने वाला प्रमुख जल-विभाजक"
+      },
+      "quick_facts": [
+        "Southwest-trending fold range linking the Naga/Manipur Hills to the Meghalaya (Jaintia) Plateau across Dima Hasao (Assam).",
+        "UPSC Drainage Fact: Forms the sharp watershed separating the Brahmaputra basin (north) from the Barak–Meghna basin (south); highest hill range of Assam."
+      ],
+      "quick_facts_hi": [
+        "असम (दीमा हसाओ), नागालैंड व मणिपुर में विस्तृत; ब्रह्मपुत्र बेसिन (उत्तर) को बराक बेसिन (दक्षिण) से अलग करती है।"
+      ]
+    },
+    {
+      "slug": "mizo-lushai-hills-phawngpui",
+      "name": "Mizo (Lushai) Hills & Phawngpui / Blue Mountain (2,157 m)",
+      "name_hi": "मिज़ो (लुशाई) पहाड़ियाँ एवं फावंगपुई / ब्लू माउंटेन (2,157 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Mizoram",
+      "era_or_period": null,
+      "lat": 22.6319,
+      "lng": 93.0389,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            92.82,
+            24.12
+          ],
+          [
+            92.95,
+            23.35
+          ],
+          [
+            93.04,
+            22.63
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 2157,
+        "mountain_type": "Purvanchal Molassis Basin Fold Range",
+        "highest_peak": "Phawngpui / Blue Mountain (2,157 m)",
+        "short_label": "Blue Mtn / Mizo Hills",
+        "short_label_hi": "मिज़ो पहाड़ियाँ (2,157 मी)",
+        "label_tier": 1,
+        "tooltip_hook": "NCERT \"Molassis Basin\" (soft unconsolidated deposits); Phawngpui (Blue Mountain, 2,157 m) is Mizoram’s highest peak!",
+        "tooltip_hook_hi": "NCERT \"मोलासिस बेसिन\" (असंगठित अवसाद); फावंगपुई / ब्लू माउंटेन (2,157 मी) मिजोरम की सर्वोच्च चोटी है"
+      },
+      "quick_facts": [
+        "NCERT Class 11 Exact Term: Mizoram is known as the \"Molassis Basin\" because the Mizo (Lushai) Hills are built of soft, unconsolidated Tertiary sedimentary deposits.",
+        "Phawngpui (Blue Mountain, 2,157 m, Phawngpui National Park overlooking the Kaladan/Chhimtuipui River) is the HIGHEST peak of Mizoram; Dampa TR lies in its western flank."
+      ],
+      "quick_facts_hi": [
+        "NCERT में मिजोरम को असंगठित अवसादों से बने होने के कारण \"मोलासिस बेसिन\" कहा जाता है; फावंगपुई (ब्लू माउंटेन, 2,157 मी) मिजोरम की सर्वोच्च चोटी है।"
+      ]
+    },
+    {
+      "slug": "mikir-karbi-anglong-hills",
+      "name": "Mikir (Karbi Anglong) & Rengma Hills",
+      "name_hi": "मिकिर (कार्बी आंगलोंग) पहाड़ियाँ",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Assam (South of Kaziranga)",
+      "era_or_period": null,
+      "lat": 26.42,
+      "lng": 93.35,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            92.95,
+            26.25
+          ],
+          [
+            93.35,
+            26.42
+          ],
+          [
+            93.68,
+            26.35
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1360,
+        "mountain_type": "Peninsular Plateau Extension (Precambrian)",
+        "highest_peak": "Dambuchko (1,360 m)",
+        "short_label": "Mikir Hills",
+        "short_label_hi": "मिकिर पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "UPSC Geology Trap: Geologically part of the PENINSULAR PLATEAU (separated by Malda Gap), NOT Himalayas! High-ground flood refuge for Kaziranga wildlife",
+        "tooltip_hook_hi": "भूवैज्ञानिक रूप से प्रायद्वीपीय पठार का विस्तार (हिमालय नहीं!); बाढ़ के दौरान काजीरंगा के वन्यजीवों का उच्च शरणस्थल"
+      },
+      "quick_facts": [
+        "UPSC Geological Trap: Along with Garo–Khasi–Jaintia Hills, the Mikir (Karbi Anglong) Hills are an outlier of the ancient PENINSULAR INDIAN PLATEAU (separated from Rajmahal Hills by the Malda/Garo-Rajmahal Gap), NOT the Himalayas!",
+        "Ecological Lifeline: During annual Brahmaputra floods, Kaziranga’s rhinos, elephants, and tigers migrate across NH-715 into the elevated Mikir (Karbi Anglong) Hills for refuge."
+      ],
+      "quick_facts_hi": [
+        "भूवैज्ञानिक दृष्टि से हिमालय नहीं बल्कि प्रायद्वीपीय पठार का उत्तर-पूर्वी विस्तार; ब्रह्मपुत्र की बाढ़ में काजीरंगा के गैंडों का प्राकृतिक शरणस्थल।"
+      ]
+    },
+    {
+      "slug": "girnar-hills-gujarat",
+      "name": "Girnar Hills (Gorakhnath Peak — 1,117 m)",
+      "name_hi": "गिरनार पहाड़ियाँ (गोरखनाथ शिखर — 1,117 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Gujarat (Junagadh — Saurashtra)",
+      "era_or_period": null,
+      "lat": 21.5284,
+      "lng": 70.5276,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1117,
+        "mountain_type": "Volcanic Plutonic Massif (Deccan Traps)",
+        "short_label": "Girnar Hills (1,117m)",
+        "short_label_hi": "गिरनार पहाड़ियाँ",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of Gujarat (Gorakhnath, 1,117 m); older than Himalayas; Girnar Wildlife Sanctuary (Asiatic Lions) & Ashoka’s 14 Major Rock Edicts",
+        "tooltip_hook_hi": "गुजरात की सर्वोच्च चोटी (गोरखनाथ, 1,117 मी); एशियाई शेर आवास व सम्राट अशोक के 14 वृहद शिलालेख (जूनागढ़)"
+      },
+      "quick_facts": [
+        "Volcanic-plutonic dome in Junagadh (Saurashtra); Gorakhnath Peak (1,117 m) is the HIGHEST elevation in Gujarat.",
+        "Hosts Girnar Wildlife Sanctuary (second major natural habitat of Asiatic Lions after Gir NP), sacred Hindu–Jain temples, and Emperor Ashoka’s Girnar Rock Edict & Rudradaman’s Junagadh inscription."
+      ],
+      "quick_facts_hi": [
+        "जूनागढ़ (सौराष्ट्र) में स्थित गुजरात की सर्वोच्च पहाड़ी (गोरखनाथ शिखर, 1,117 मी); एशियाई शेर व अशोक के शिलालेखों हेतु प्रसिद्ध।"
+      ]
+    },
+    {
+      "slug": "mandav-hills-gujarat",
+      "name": "Mandav Hills (Saurashtra Radial Drainage)",
+      "name_hi": "मांडव पहाड़ियाँ (सौराष्ट्र अरीय अपवाह)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Gujarat (Surendranagar / Rajkot)",
+      "era_or_period": null,
+      "lat": 22.22,
+      "lng": 71.25,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            70.95,
+            22.38
+          ],
+          [
+            71.25,
+            22.22
+          ],
+          [
+            71.55,
+            22.15
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 340,
+        "mountain_type": "Deccan Trap Basalt Upland",
+        "short_label": "Mandav Hills",
+        "short_label_hi": "मांडव पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Central Saurashtra Deccan basalt upland generating classic RADIAL drainage (source of Bhadar, Machchhu & Bhogavo rivers)",
+        "tooltip_hook_hi": "मध्य सौराष्ट्र की बेसाल्ट पहाड़ियाँ जो अरीय (Radial) अपवाह बनाती हैं; भादर, मच्छू व भोगावो नदियों का उद्गम"
+      },
+      "quick_facts": [
+        "Central basaltic upland of the Kathiawar (Saurashtra) Peninsula alongside Barda and Gir Hills — a classic NCERT example of radial drainage.",
+        "Source region of Bhadar (west), Machchhu (north), and Bhogavo (east — Lothal basin) rivers."
+      ],
+      "quick_facts_hi": [
+        "सौराष्ट्र प्रायद्वीप के मध्य में स्थित बेसाल्ट पहाड़ियाँ, जहाँ से भादर, मच्छू व भोगावो नदियाँ अरीय प्रतिरूप में निकलती हैं।"
+      ]
+    },
+    {
+      "slug": "guru-shikhar-mount-abu-peak",
+      "name": "Guru Shikhar (Mount Abu — Aravalli Highest Peak)",
+      "name_hi": "गुरु शिखर (माउंट आबू — अरावली की सर्वोच्च चोटी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Rajasthan (Sirohi — Aravalli Range)",
+      "era_or_period": null,
+      "lat": 24.6499,
+      "lng": 72.7763,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1722,
+        "mountain_type": "Relict Fold Mountain Peak (Precambrian)",
+        "short_label": "Guru Shikhar (1,722m)",
+        "short_label_hi": "गुरु शिखर (1,722 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of the Aravalli Range & Rajasthan (1,722 m) atop Mount Abu; Dilwara Jain Temples & Mount Abu Infrared Observatory",
+        "tooltip_hook_hi": "अरावली श्रेणी व राजस्थान की सर्वोच्च चोटी (1,722 मी); माउंट आबू पर दिलवाड़ा जैन मंदिर व इन्फ्रारेड वेधशाला"
+      },
+      "quick_facts": [
+        "At 1,722 m in the Arbuda Mountains (Mount Abu, Sirohi), Guru Shikhar is the HIGHEST point of the Aravalli Range (one of the world’s oldest Precambrian fold mountains).",
+        "Famous for the exquisite marble Dilwara Jain Temples (Solanki/Maru-Gurjara style), Nakki Lake, and PRL’s Mount Abu Infrared Observatory."
+      ],
+      "quick_facts_hi": [
+        "माउंट आबू (सिरोही, राजस्थान) में 1,722 मी ऊँची अरावली की सर्वोच्च चोटी; दिलवाड़ा जैन मंदिर व नक्की झील यहीं हैं।"
+      ]
+    },
+    {
+      "slug": "kaimur-range-vindhya",
+      "name": "Kaimur Range (Eastern Vindhyas)",
+      "name_hi": "कैमूर श्रेणी (पूर्वी विंध्य)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Madhya Pradesh, UP & Bihar",
+      "era_or_period": null,
+      "lat": 24.68,
+      "lng": 82.75,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.25,
+            23.85
+          ],
+          [
+            81.45,
+            24.42
+          ],
+          [
+            82.75,
+            24.68
+          ],
+          [
+            83.88,
+            24.88
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 650,
+        "mountain_type": "Vindhyan Sandstone Escarpment",
+        "short_label": "Kaimur Range",
+        "short_label_hi": "कैमूर श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "Easternmost extension of the Vindhya Range stretching from Katni (MP) through Sonbhadra (UP) to Sasaram (Bihar); forms northern cliff of Son Valley",
+        "tooltip_hook_hi": "विंध्य पर्वतमाला का सबसे पूर्वी विस्तार (कटनी से सासाराम, बिहार तक); सोन घाटी के उत्तरी कगार व केन नदी का उद्गम"
+      },
+      "quick_facts": [
+        "Eastern continuation of the Vindhyan escarpment (~483 km) running parallel to and north of the Son River from Jabalpur/Katni (MP) through Mirzapur–Sonbhadra (UP) to Rohtas/Sasaram (Bihar).",
+        "Source of the Ken and Tons (MP) rivers; Bihar’s Kaimur Wildlife Sanctuary is proposed as Bihar’s 2nd Tiger Reserve."
+      ],
+      "quick_facts_hi": [
+        "सोन नदी के उत्तर में कटनी (MP) से सासाराम (बिहार) तक फैला विंध्य का पूर्वी कगार; केन नदी यहीं से निकलती है।"
+      ]
+    },
+    {
+      "slug": "mahadeo-hills-dhupgarh-peak",
+      "name": "Mahadeo Hills & Dhupgarh Peak (Satpura Highest — 1,350 m)",
+      "name_hi": "महादेव पहाड़ियाँ एवं धूपगढ़ शिखर (सतपुड़ा सर्वोच्च — 1,350 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Madhya Pradesh (Pachmarhi — Satpura Range)",
+      "era_or_period": null,
+      "lat": 22.4488,
+      "lng": 78.3721,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2020
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.95,
+            22.38
+          ],
+          [
+            78.37,
+            22.45
+          ],
+          [
+            78.85,
+            22.52
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1350,
+        "mountain_type": "Block Mountain Peak (Satpura Horst)",
+        "short_label": "Dhupgarh (1,350m)",
+        "short_label_hi": "धूपगढ़ (1,350 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "Dhupgarh (1,350 m) near Pachmarhi is the HIGHEST peak of the Satpura Range & Madhya Pradesh! (W→E Satpura: Rajpipla → Gawilgarh → Mahadeo → Maikal)",
+        "tooltip_hook_hi": "पचमढ़ी के पास धूपगढ़ (1,350 मी) सतपुड़ा श्रेणी व मध्य प्रदेश की सर्वोच्च चोटी है (क्रम: राजपीपला → महादेव → मैकाल)"
+      },
+      "quick_facts": [
+        "Dhupgarh (1,350 m) in the Mahadeo Hills near Pachmarhi Biosphere Reserve is the HIGHEST peak of the entire Satpura Block Mountain Range and Madhya Pradesh.",
+        "UPSC West→East Satpura Sub-Ranges Order: Rajpipla Hills (Gujarat/MH) → Gawilgarh Hills → Mahadeo Hills (Dhupgarh) → Maikal Range (Amarkantak)."
+      ],
+      "quick_facts_hi": [
+        "पचमढ़ी बायोस्फीयर रिज़र्व में महादेव पहाड़ियों का धूपगढ़ (1,350 मी) सतपुड़ा व मध्य प्रदेश की सर्वोच्च चोटी है।"
+      ]
+    },
+    {
+      "slug": "gawilgarh-hills-satpura",
+      "name": "Gawilgarh Hills (Melghat — Satpura)",
+      "name_hi": "गविलगढ़ पहाड़ियाँ (मेलघाट — सतपुड़ा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Maharashtra & Madhya Pradesh",
+      "era_or_period": null,
+      "lat": 21.42,
+      "lng": 77.28,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76.85,
+            21.32
+          ],
+          [
+            77.28,
+            21.42
+          ],
+          [
+            77.72,
+            21.48
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1177,
+        "mountain_type": "Block Mountain Spur (Satpura)",
+        "highest_peak": "Vairat (1,177 m)",
+        "short_label": "Gawilgarh Hills",
+        "short_label_hi": "गविलगढ़ पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Southern Satpura spur between Tapi (north) & Purna (south); encloses Melghat Tiger Reserve & historic Gawilgarh Fort (1803 Second Anglo-Maratha War)",
+        "tooltip_hook_hi": "ताप्ती व पूर्णा के बीच सतपुड़ा की दक्षिणी शाखा; मेलघाट टाइगर रिज़र्व व ऐतिहासिक गविलगढ़ दुर्ग यहीं स्थित"
+      },
+      "quick_facts": [
+        "Southern volcanic-trap offshoot of the Satpura Range lying between the Tapi River (north) and the Purna River (south) in Amravati/Betul.",
+        "Houses Melghat Tiger Reserve (Gugamal NP, Chikhaldara hill station) and historic Gawilgarh Fort (captured by Arthur Wellesley in 1803)."
+      ],
+      "quick_facts_hi": [
+        "ताप्ती और पूर्णा नदियों के मध्य स्थित सतपुड़ा की दक्षिणी शाखा; मेलघाट टाइगर रिज़र्व यहीं स्थित है।"
+      ]
+    },
+    {
+      "slug": "parasnath-hill-jharkhand",
+      "name": "Parasnath Hill / Shikharji (1,365 m)",
+      "name_hi": "पारसनाथ पहाड़ी / सम्मेद शिखरजी (1,365 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Jharkhand (Giridih — Chota Nagpur Plateau)",
+      "era_or_period": null,
+      "lat": 23.9636,
+      "lng": 86.1292,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1365,
+        "mountain_type": "Residual Plateau Monadnock",
+        "short_label": "Parasnath (1,365m)",
+        "short_label_hi": "पारसनाथ (1,365 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of Jharkhand & Chota Nagpur Plateau (1,365 m); Sammed Shikharji — supreme Jain Tirtha where 20 of 24 Tirthankaras attained Moksha",
+        "tooltip_hook_hi": "झारखंड व छोटानागपुर पठार की सर्वोच्च चोटी (1,365 मी); सम्मेद शिखरजी — 24 में से 20 जैन तीर्थंकरों का निर्वाण स्थल"
+      },
+      "quick_facts": [
+        "At 1,365 m in Giridih district, Parasnath Hill (Marang Buru for Santhals) is the HIGHEST peak of Jharkhand and the Chota Nagpur Plateau.",
+        "Revered as Sammed Shikharji — the holiest Jain pilgrimage site where 20 of the 24 Tirthankaras (including 23rd Tirthankara Parshvanatha) attained nirvana; overlooks the Barakar River."
+      ],
+      "quick_facts_hi": [
+        "गिरिडीह (झारखंड) में 1,365 मी ऊँची छोटानागपुर पठार की सर्वोच्च चोटी; 20 जैन तीर्थंकरों (पार्श्वनाथ सहित) की निर्वाण भूमि सम्मेद शिखरजी।"
+      ]
+    },
+    {
+      "slug": "ajanta-range-maharashtra",
+      "name": "Ajanta Range (Wholly Within Maharashtra)",
+      "name_hi": "अजंता श्रेणी (पूर्णतः महाराष्ट्र में स्थित)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Maharashtra (ONLY ONE STATE!)",
+      "era_or_period": null,
+      "lat": 20.42,
+      "lng": 76.15,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2014,
+        2019
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            75.35,
+            20.52
+          ],
+          [
+            76.15,
+            20.42
+          ],
+          [
+            76.85,
+            20.15
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Deccan Trap Plateau Spur",
+        "short_label": "Ajanta Range",
+        "short_label_hi": "अजंता श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "UPSC PYQ Classic: Spread over ONLY ONE STATE (Maharashtra)! Divides Tapi–Purna & Godavari basins; UNESCO Ajanta Caves carved in Waghora gorge",
+        "tooltip_hook_hi": "यूपीएससी पीवाईक्यू: केवल एक राज्य (महाराष्ट्र) में विस्तृत पर्वत श्रेणी; यूनेस्को अजंता गुफाएँ (वाघोरा नदी) यहीं स्थित"
+      },
+      "quick_facts": [
+        "CLASSIC UPSC PYQ: Among Satpura, Aravalli, Sahyadri, and Ajanta, the AJANTA RANGE is spread over ONLY ONE STATE (Maharashtra)!",
+        "Extends eastward from the Satmala Hills, forming the watershed between Tapi/Purna (north) and Godavari/Penganga (south); houses the UNESCO Buddhist Ajanta Caves in the horseshoe Waghora gorge."
+      ],
+      "quick_facts_hi": [
+        "यूपीएससी पीवाईक्यू: केवल एक राज्य (महाराष्ट्र) में फैली पर्वत श्रेणी; यूनेस्को अजंता गुफाएँ व पैनगंगा नदी का उद्गम यहीं स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "satmala-hills-maharashtra",
+      "name": "Satmala Hills (Nashik — Northern Maharashtra)",
+      "name_hi": "सतमाला पहाड़ियाँ (नासिक — महाराष्ट्र)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Maharashtra (Nashik)",
+      "era_or_period": null,
+      "lat": 20.36,
+      "lng": 74.35,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.78,
+            20.38
+          ],
+          [
+            74.35,
+            20.36
+          ],
+          [
+            74.98,
+            20.35
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1472,
+        "mountain_type": "Sahyadri Eastward Basalt Spur",
+        "highest_peak": "Dhodap (1,472 m)",
+        "short_label": "Satmala Hills",
+        "short_label_hi": "सतमाला पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Northernmost east-trending Sahyadri spur in Maharashtra (N→S: Satmala/Ajanta → Harishchandra/Balaghat → Mahadeo); divides Tapi & Godavari",
+        "tooltip_hook_hi": "महाराष्ट्र में सह्याद्रि की सबसे उत्तरी पूर्वी शाखा (उत्तर→दक्षिण: सतमाला–अजंता → हरिश्चंद्र–बालाघाट → महादेव)"
+      },
+      "quick_facts": [
+        "East-trending Sahyadri spur in Nashik district linking west-to-east into the Ajanta Range; forms the sharp Tapi–Godavari water divide.",
+        "UPSC Maharashtra N→S Hill Order: Satpura (Gawilgarh) → Satmala & Ajanta → Harishchandra & Balaghat → Shambhu Mahadeo."
+      ],
+      "quick_facts_hi": [
+        "नासिक से पूर्व की ओर अजंता श्रेणी से जुड़ने वाली सह्याद्रि की शाखा; ताप्ती और गोदावरी का जल-विभाजक बनाती है।"
+      ]
+    },
+    {
+      "slug": "balaghat-range-maharashtra",
+      "name": "Balaghat Range (Godavari–Bhima Divide)",
+      "name_hi": "बालाघाट श्रेणी (गोदावरी–भीमा जल-विभाजक)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Maharashtra & Karnataka Border",
+      "era_or_period": null,
+      "lat": 18.78,
+      "lng": 75.85,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.85,
+            19.12
+          ],
+          [
+            75.85,
+            18.78
+          ],
+          [
+            76.85,
+            18.25
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Deccan Trap Plateau Range",
+        "short_label": "Balaghat Range",
+        "short_label_hi": "बालाघाट श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "Forms the major Deccan watershed separating Godavari Basin (north) from Bhima–Krishna Basin (south); origin of Manjira River",
+        "tooltip_hook_hi": "दक्कन में गोदावरी बेसिन (उत्तर) को भीमा–कृष्णा बेसिन (दक्षिण) से अलग करने वाला जल-विभाजक; मंजीरा नदी का उद्गम"
+      },
+      "quick_facts": [
+        "Southeast-trending Deccan basalt range extending from the Harishchandra Range across Ahmednagar, Beed, Latur, and Dharashiv to the Karnataka border.",
+        "Acts as the primary water divide between the Godavari River (north) and the Bhima/Krishna River (south); source of the Manjira River (Godavari’s sole major right-bank tributary)."
+      ],
+      "quick_facts_hi": [
+        "हरिश्चंद्र श्रेणी से दक्षिण-पूर्व की ओर विस्तृत; उत्तर में गोदावरी व दक्षिण में भीमा–कृष्णा बेसिन को अलग करती है।"
+      ]
+    },
+    {
+      "slug": "harishchandra-range-kalsubai-peak",
+      "name": "Harishchandra Range & Kalsubai Peak (1,646 m)",
+      "name_hi": "हरिश्चंद्र श्रेणी एवं कलसूबाई शिखर (1,646 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Maharashtra (Sahyadri / Ahmednagar–Nashik)",
+      "era_or_period": null,
+      "lat": 19.6012,
+      "lng": 73.7092,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            73.71,
+            19.6
+          ],
+          [
+            74.12,
+            19.32
+          ],
+          [
+            74.65,
+            19.15
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1646,
+        "mountain_type": "Western Ghats (Sahyadri) Basalt Peak",
+        "short_label": "Kalsubai (1,646m)",
+        "short_label_hi": "कलसूबाई (1,646 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "Kalsubai (1,646 m, \"Everest of Maharashtra\") is the HIGHEST peak of Maharashtra & Northern Sahyadris; Harishchandra Range separates Godavari & Bhima",
+        "tooltip_hook_hi": "कलसूबाई (1,646 मी) महाराष्ट्र और उत्तरी सह्याद्रि की सर्वोच्च चोटी है; हरिश्चंद्र श्रेणी गोदावरी व भीमा को अलग करती है"
+      },
+      "quick_facts": [
+        "Kalsubai (1,646 m) in the Kalsubai–Harishchandragad Wildlife Sanctuary is the HIGHEST peak of Maharashtra and the northern Western Ghats (Sahyadris).",
+        "Harishchandra Range extends southeastward into the Balaghat Range, dividing the Godavari and Bhima river basins."
+      ],
+      "quick_facts_hi": [
+        "कलसूबाई (1,646 मी) महाराष्ट्र की सर्वोच्च चोटी है; हरिश्चंद्र श्रेणी आगे बालाघाट श्रेणी से जुड़कर गोदावरी–भीमा जल-विभाजक बनाती है।"
+      ]
+    },
+    {
+      "slug": "baba-budan-hills-mullayanagiri",
+      "name": "Baba Budan Hills & Mullayanagiri Peak (1,930 m)",
+      "name_hi": "बाबा बूदन पहाड़ियाँ एवं मुल्लयानगिरि शिखर (1,930 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Karnataka (Chikkamagaluru — Western Ghats)",
+      "era_or_period": null,
+      "lat": 13.3909,
+      "lng": 75.7213,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1930,
+        "mountain_type": "Western Ghats Crystalline Peak",
+        "short_label": "Mullayanagiri (1,930m)",
+        "short_label_hi": "मुल्लयानगिरि (1,930 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "Mullayanagiri (1,930 m) is KARNATAKA’S HIGHEST peak; Baba Budan Hills = birthplace of Indian Coffee (7 seeds from Yemen) & iron-ore belt",
+        "tooltip_hook_hi": "मुल्लयानगिरि (1,930 मी) कर्नाटक की सर्वोच्च चोटी है; बाबा बूदन पहाड़ियाँ भारतीय कॉफ़ी की जन्मस्थली व लौह-अयस्क क्षेत्र"
+      },
+      "quick_facts": [
+        "Mullayanagiri (1,930 m) in the Chandra Drona (Baba Budan) Range is the HIGHEST peak of Karnataka (and tallest peak between the Himalayas and the Nilgiris).",
+        "Historical & Economic Geography: Baba Budan Hills are celebrated as the birthplace of Indian Arabica Coffee (brought from Mocha, Yemen by Sufi saint Baba Budan in the 17th century) and rich Kemmangundi iron-ore deposits."
+      ],
+      "quick_facts_hi": [
+        "चिकमगलूर (कर्नाटक) की बाबा बूदन पहाड़ियों में स्थित मुल्लयानगिरि (1,930 मी) कर्नाटक की सर्वोच्च चोटी है; यहीं से भारत में कॉफ़ी की शुरुआत हुई।"
+      ]
+    },
+    {
+      "slug": "kudremukh-peak-karnataka",
+      "name": "Kudremukh Peak (1,894 m — Western Ghats)",
+      "name_hi": "कुद्रेमुख शिखर (1,894 मी — पश्चिमी घाट)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Karnataka (Chikkamagaluru)",
+      "era_or_period": null,
+      "lat": 13.1292,
+      "lng": 75.2683,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1894,
+        "mountain_type": "Western Ghats Magnetite Peak",
+        "short_label": "Kudremukh (1,894m)",
+        "short_label_hi": "कुद्रेमुख (1,894 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "Horse-face shaped 2nd highest peak of Karnataka (1,894 m); Gangamoola inside Kudremukh NP is the triple source of Tunga, Bhadra & Netravati rivers!",
+        "tooltip_hook_hi": "घोड़े के मुख के आकार वाली कर्नाटक की दूसरी सबसे ऊँची चोटी (1,894 मी); तुंगा, भद्रा व नेत्रावती नदियों का उद्गम (गंगामूला)"
+      },
+      "quick_facts": [
+        "Named \"Horse-Face\" in Kannada (1,894 m — 2nd highest in Karnataka after Mullayanagiri), located in Kudremukh National Park (UNESCO Western Ghats site).",
+        "Hydrology Gem: Gangamoola inside Kudremukh is the simultaneous origin of three major rivers — east-flowing Tunga & Bhadra (Krishna basin) and west-flowing Netravati!"
+      ],
+      "quick_facts_hi": [
+        "कर्नाटक की दूसरी सबसे ऊँची चोटी (1,894 मी); यहाँ का गंगामूला स्थल तुंगा, भद्रा और नेत्रावती तीन नदियों का उद्गम है।"
+      ]
+    },
+    {
+      "slug": "biligirirangan-brt-hills",
+      "name": "Biligirirangan (BRT) Hills (Eastern–Western Ghats Bridge)",
+      "name_hi": "बिलिगिरिरंगन (BRT) पहाड़ियाँ",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Karnataka (Chamarajanagar)",
+      "era_or_period": null,
+      "lat": 11.98,
+      "lng": 77.14,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.12,
+            12.15
+          ],
+          [
+            77.14,
+            11.98
+          ],
+          [
+            77.18,
+            11.78
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1800,
+        "mountain_type": "Ghats Convergence Hill Chain",
+        "highest_peak": "Kattari Betta (~1,800 m)",
+        "short_label": "BRT Hills",
+        "short_label_hi": "BRT पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Live biogeographical bridge uniting the Western Ghats & Eastern Ghats; home to BRT Tiger Reserve & Soliga tribe",
+        "tooltip_hook_hi": "पश्चिमी घाट और पूर्वी घाट को जोड़ने वाली पर्वत श्रृंखला; BRT टाइगर रिज़र्व व सोलिगा जनजाति का आवास"
+      },
+      "quick_facts": [
+        "North-south hill range (\"White-Cliffs Hills\") in southeastern Karnataka forming the crucial ecological corridor linking the Western Ghats and Eastern Ghats.",
+        "Forms the core of Biligiri Ranganatha Temple (BRT) Tiger Reserve, home to the indigenous Soliga tribe."
+      ],
+      "quick_facts_hi": [
+        "दक्षिण-पूर्वी कर्नाटक में पश्चिमी और पूर्वी घाट को जोड़ने वाली श्रृंखला; BRT टाइगर रिज़र्व व सोलिगा जनजाति यहीं स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "agasthyamalai-peak-western-ghats",
+      "name": "Agasthyamalai / Agasthyakoodam Peak (1,868 m)",
+      "name_hi": "अगस्त्यमलाई / अगस्त्यकूडम शिखर (1,868 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Kerala & Tamil Nadu Border",
+      "era_or_period": null,
+      "lat": 8.6181,
+      "lng": 77.2467,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1868,
+        "mountain_type": "Southern Western Ghats Peak",
+        "short_label": "Agasthyamalai (1,868m)",
+        "short_label_hi": "अगस्त्यमलाई (1,868 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "Iconic southern Western Ghats peak (1,868 m) anchoring Agasthyamalai UNESCO Biosphere Reserve; origin of Tamiraparani & Neyyar rivers",
+        "tooltip_hook_hi": "दक्षिणी पश्चिमी घाट का शिखर (1,868 मी); अगस्त्यमलाई यूनेस्को BR का केंद्र व ताम्रपर्णी तथा नेय्यार नदियों का उद्गम"
+      },
+      "quick_facts": [
+        "At 1,868 m in the Ashambu/Cardamom Hills on the Kerala–Tamil Nadu border, Agasthyakoodam is the focal peak of the UNESCO MAB Agasthyamalai Biosphere Reserve.",
+        "Source of the perennial Tamiraparani River (east to TN) and Neyyar/Karamana rivers (west to Kerala); famed for endemic medicinal flora (Arogyapacha)."
+      ],
+      "quick_facts_hi": [
+        "केरल–तमिलनाडु सीमा पर 1,868 मी ऊँची चोटी; अगस्त्यमलाई यूनेस्को बायोस्फीयर रिज़र्व और ताम्रपर्णी नदी का उद्गम स्थल।"
+      ]
+    },
+    {
+      "slug": "anamudi-peak-kerala",
+      "name": "Anamudi Peak (Highest Peak of Peninsular India — 2,695 m)",
+      "name_hi": "अनामुडी शिखर (प्रायद्वीपीय भारत की सर्वोच्च चोटी — 2,695 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Kerala (Idukki — Anamalai Hills / Eravikulam NP)",
+      "era_or_period": null,
+      "lat": 10.1695,
+      "lng": 77.0604,
+      "zoom_level": 8,
+      "is_free_sample": true,
+      "pyq_years": [
+        2015,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 2695,
+        "mountain_type": "Western Ghats Crystalline Peak",
+        "short_label": "Anamudi (2,695m)",
+        "short_label_hi": "अनामुडी (2,695 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of the Western Ghats & entire Peninsular India (2,695 m, \"Elephant’s Forehead\"); inside Eravikulam NP at Anamalai–Palani–Cardamom knot!",
+        "tooltip_hook_hi": "पश्चिमी घाट और संपूर्ण प्रायद्वीपीय भारत की सर्वोच्च चोटी (2,695 मी); एराविकुलम NP (अनामलाई–पालनी–इलायची गाँठ)"
+      },
+      "quick_facts": [
+        "At 2,695 m inside Eravikulam National Park (Idukki, Kerala), Anamudi (\"Elephant’s Forehead\") is the HIGHEST peak of the Western Ghats, Kerala, and ALL of Peninsular India!",
+        "Forms a striking tri-radial mountain knot where the Anamalai Hills (north), Palani Hills (northeast), and Cardamom Hills (south) converge."
+      ],
+      "quick_facts_hi": [
+        "एराविकुलम राष्ट्रीय उद्यान (केरल) में स्थित 2,695 मी ऊँची पश्चिमी घाट व संपूर्ण प्रायद्वीपीय भारत की सर्वोच्च चोटी।"
+      ]
+    },
+    {
+      "slug": "doddabetta-peak-nilgiris",
+      "name": "Doddabetta Peak (Highest Peak of Nilgiris — 2,637 m)",
+      "name_hi": "डोडाबेट्टा शिखर (नीलगिरि की सर्वोच्च चोटी — 2,637 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Tamil Nadu (Nilgiris — Ooty)",
+      "era_or_period": null,
+      "lat": 11.4008,
+      "lng": 76.7358,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2020
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 2637,
+        "mountain_type": "Western–Eastern Ghats Knot Peak",
+        "short_label": "Doddabetta (2,637m)",
+        "short_label_hi": "डोडाबेट्टा (2,637 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "HIGHEST peak of the Nilgiri Hills & Tamil Nadu (2,637 m); 2nd highest peak in South India (after Anamudi 2,695 m)",
+        "tooltip_hook_hi": "नीलगिरि पहाड़ियों व तमिलनाडु की सर्वोच्च चोटी (2,637 मी); दक्षिण भारत की दूसरी सबसे ऊँची चोटी (अनामुडी के बाद)"
+      },
+      "quick_facts": [
+        "At 2,637 m near Ooty (Udhagamandalam), Doddabetta (\"Big Mountain\") is the HIGHEST peak of the Nilgiri Hills and Tamil Nadu, and the 2nd highest peak in Peninsular India (after Anamudi).",
+        "Rises right at the grand junction where the Western Ghats and Eastern Ghats meet; surrounded by Montane Shola–Grassland forests."
+      ],
+      "quick_facts_hi": [
+        "ऊटी के निकट 2,637 मी ऊँची नीलगिरि व तमिलनाडु की सर्वोच्च तथा दक्षिण भारत की दूसरी सबसे ऊँची चोटी।"
+      ]
+    },
+    {
+      "slug": "garhjat-hills-odisha",
+      "name": "Garhjat Hills (Odisha Highlands)",
+      "name_hi": "गढ़जात पहाड़ियाँ (ओडिशा उच्चभूमि)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Odisha (Northern Eastern Ghats)",
+      "era_or_period": null,
+      "lat": 21.68,
+      "lng": 85.15,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            84.35,
+            21.55
+          ],
+          [
+            85.15,
+            21.68
+          ],
+          [
+            86.05,
+            21.75
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1187,
+        "mountain_type": "Northern Eastern Ghats / Precambrian Upland",
+        "highest_peak": "Malayagiri (1,187 m)",
+        "short_label": "Garhjat Hills",
+        "short_label_hi": "गढ़जात पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Northern Odisha highlands (between Mahanadi & Brahmani/Subarnarekha); mineral-rich (Keonjhar–Mayurbhanj iron ore) & Similipal core",
+        "tooltip_hook_hi": "उत्तरी ओडिशा उच्चभूमि (महानदी व ब्राह्मणी के मध्य); लौह-अयस्क समृद्ध (क्योंझर–मयूरभंज) व सिमलीपाल क्षेत्र"
+      },
+      "quick_facts": [
+        "Formed by ancient Precambrian crystalline uplands across northern Odisha (Keonjhar, Sundargarh, Mayurbhanj, Angul) — transitional between Chota Nagpur Plateau and Eastern Ghats.",
+        "Contains Malayagiri (1,187 m), Meghasani (Similipal), and India’s richest hematite iron-ore belt."
+      ],
+      "quick_facts_hi": [
+        "उत्तरी ओडिशा (क्योंझर, मयूरभंज) की प्राचीन पहाड़ियाँ; मलयगिरि (1,187 मी) और समृद्ध लौह-अयस्क भंडार यहीं हैं।"
+      ]
+    },
+    {
+      "slug": "mahendragiri-peak-odisha",
+      "name": "Mahendragiri Peak (Odisha — 1,501 m)",
+      "name_hi": "महेंद्रगिरि शिखर (ओडिशा — 1,501 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Odisha (Gajapati — Eastern Ghats)",
+      "era_or_period": null,
+      "lat": 18.9675,
+      "lng": 84.3672,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1501,
+        "mountain_type": "Eastern Ghats Peak",
+        "short_label": "Mahendragiri OD (1,501m)",
+        "short_label_hi": "महेंद्रगिरि ओडिशा (1,501 मी)",
+        "label_tier": 2,
+        "tooltip_hook": "CRITICAL UPSC TRAP: Mahendragiri (1,501 m, Odisha) is NOT the highest Eastern Ghats peak (Jindhagada/Arma Konda is ~1,690 m) — ALSO distinct from Mahendragiri in Tamil Nadu (ISRO IPRC)!",
+        "tooltip_hook_hi": "यूपीएससी ट्रैप: महेंद्रगिरि (1,501 मी, ओडिशा) पूर्वी घाट की सर्वोच्च चोटी नहीं है (जिंधागड़ा/अरमाकोंडा ~1,690 मी है); तमिलनाडु के महेंद्रगिरि (ISRO केंद्र) से भिन्न!"
+      },
+      "quick_facts": [
+        "CLASSIC UPSC DOUBLE TRAP: (1) Old textbooks misnamed Mahendragiri (1,501 m, Gajapati, Odisha) as the Eastern Ghats’ highest peak — the true highest is Jindhagada / Arma Konda (~1,680–1,690 m, AP), and even Deomali (1,672 m) is higher in Odisha!",
+        "(2) Do NOT confuse Odisha’s Mahendragiri (Eastern Ghats, proposed Odisha’s 2nd Biosphere Reserve) with Tamil Nadu’s Mahendragiri Hills (Tirunelveli, southern Western Ghats — site of ISRO Propulsion Complex, IPRC)!"
+      ],
+      "quick_facts_hi": [
+        "दोहरा यूपीएससी ट्रैप: (1) ओडिशा का महेंद्रगिरि (1,501 मी) पूर्वी घाट की सर्वोच्च चोटी नहीं है (जिंधागड़ा/अरमाकोंडा ~1,690 मी सर्वोच्च है); (2) यह तमिलनाडु के महेंद्रगिरि (ISRO प्रोपल्शन कॉम्प्लेक्स) से अलग है।"
+      ]
+    },
+    {
+      "slug": "jindhagada-arma-konda-eastern-ghats-peak",
+      "name": "Jindhagada / Arma Konda (Highest Peak of Eastern Ghats — 1,690 m)",
+      "name_hi": "जिंधागड़ा / अरमा कोंडा (पूर्वी घाट की सर्वोच्च चोटी — 1,690 मी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Andhra Pradesh (Araku Valley / Alluri Sitharama Raju)",
+      "era_or_period": null,
+      "lat": 18.2286,
+      "lng": 82.7244,
+      "zoom_level": 8,
+      "is_free_sample": true,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "peak",
+        "feature_kind": "peak",
+        "elevation_m": 1690,
+        "mountain_type": "Eastern Ghats Charnockite Peak",
+        "short_label": "Jindhagada / Arma Konda",
+        "short_label_hi": "जिंधागड़ा / अरमा कोंडा",
+        "label_tier": 2,
+        "tooltip_hook": "TRUE HIGHEST PEAK of the Eastern Ghats (~1,690 m Jindhagada / 1,680 m Arma Konda in Araku–Chintapalli, Andhra Pradesh — NOT Mahendragiri!)",
+        "tooltip_hook_hi": "पूर्वी घाट की वास्तविक सर्वोच्च चोटी (~1,690 मी जिंधागड़ा / 1,680 मी अरमा कोंडा, आंध्र प्रदेश — महेंद्रगिरि नहीं!)"
+      },
+      "quick_facts": [
+        "Survey of India & UPSC Precision Fact: Jindhagada Peak (1,690 m, Araku Valley) and nearby Arma Konda / Sitamma Konda (1,680 m, Chintapalli) in Andhra Pradesh are the TRUE HIGHEST PEAKS of the Eastern Ghats (surpassing Odisha’s Deomali 1,672 m & Mahendragiri 1,501 m)!",
+        "Located in the Madugula Konda sub-range of the northern Eastern Ghats amidst bauxite-capped plateaus and Araku Arabica coffee plantations."
+      ],
+      "quick_facts_hi": [
+        "आंध्र प्रदेश (अराकू घाटी) में स्थित जिंधागड़ा (1,690 मी) / अरमा कोंडा (1,680 मी) पूर्वी घाट की वास्तविक सर्वोच्च चोटी हैं (ओडिशा की देवमाली 1,672 मी और महेंद्रगिरि 1,501 मी से ऊँची)।"
+      ]
+    },
+    {
+      "slug": "velikonda-range-andhra",
+      "name": "Velikonda Range (Eastern Ghats, Andhra Pradesh)",
+      "name_hi": "वेलिकोंडा श्रेणी (पूर्वी घाट, आंध्र प्रदेश)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Andhra Pradesh (Prakasam / Nellore / Kadapa)",
+      "era_or_period": null,
+      "lat": 14.95,
+      "lng": 79.15,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.05,
+            15.55
+          ],
+          [
+            79.15,
+            14.95
+          ],
+          [
+            79.35,
+            14.32
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Eastern Ghats Cuddapah Quartzite Range",
+        "short_label": "Velikonda Range",
+        "short_label_hi": "वेलिकोंडा श्रेणी",
+        "label_tier": 1,
+        "tooltip_hook": "Eastern outer flank of Cuddapah Basin parallel to Nallamala Hills (east of Nallamala); forms Pennar Gorge boundary",
+        "tooltip_hook_hi": "नल्लामाला पहाड़ियों के पूर्व में कडप्पा बेसिन की बाहरी पूर्वी घाट श्रेणी; आंध्र के उत्तर→दक्षिण क्रम का प्रमुख घटक"
+      },
+      "quick_facts": [
+        "Runs parallel to and EAST of the Nallamala Hills along the eastern edge of the Cuddapah Basin in southern Andhra Pradesh.",
+        "UPSC Andhra–TN Eastern Ghats N→S Order: Nallamala → Erramala → Velikonda & Palkonda → Seshachalam → Javadi → Shevaroy → Panchamalai → Sirumalai."
+      ],
+      "quick_facts_hi": [
+        "दक्षिणी आंध्र प्रदेश में नल्लामाला पहाड़ियों के समानांतर पूर्व की ओर विस्तृत पूर्वी घाट श्रृंखला।"
+      ]
+    },
+    {
+      "slug": "palkonda-range-andhra",
+      "name": "Palkonda Hills (Southern Andhra Pradesh)",
+      "name_hi": "पालकोंडा पहाड़ियाँ (आंध्र प्रदेश)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Andhra Pradesh (Kadapa / Annamayya)",
+      "era_or_period": null,
+      "lat": 14.12,
+      "lng": 78.98,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.75,
+            14.48
+          ],
+          [
+            78.98,
+            14.12
+          ],
+          [
+            79.22,
+            13.78
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Eastern Ghats Structural Range",
+        "short_label": "Palkonda Hills",
+        "short_label_hi": "पालकोंडा पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Arcuate southern Eastern Ghats range south of Pennar River transitioning directly into Seshachalam (Tirumala) Hills",
+        "tooltip_hook_hi": "पेन्नार नदी के दक्षिण में स्थित पूर्वी घाट की श्रेणी, जो सीधे शेषाचलम (तिरुमला) पहाड़ियों से जुड़ती है"
+      },
+      "quick_facts": [
+        "Extends northwest-to-southeast across Kadapa and Annamayya districts south of the Pennar River, merging seamlessly into the Seshachalam Hills.",
+        "Frequently tested in UPSC North→South Eastern Ghats ordering alongside Nallamala, Velikonda, and Javadi."
+      ],
+      "quick_facts_hi": [
+        "पेन्नार नदी के दक्षिण में कडप्पा जिले में स्थित पूर्वी घाट श्रृंखला, जो शेषाचलम पहाड़ियों से जुड़ती है।"
+      ]
+    },
+    {
+      "slug": "seshachalam-hills-red-sanders",
+      "name": "Seshachalam Hills (Biosphere Reserve & Red Sanders)",
+      "name_hi": "शेषाचलम पहाड़ियाँ (बायोस्फीयर रिज़र्व एवं लाल चंदन)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Andhra Pradesh (Tirupati / Kadapa)",
+      "era_or_period": null,
+      "lat": 13.68,
+      "lng": 79.35,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.05,
+            13.85
+          ],
+          [
+            79.35,
+            13.68
+          ],
+          [
+            79.58,
+            13.52
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "mountain_type": "Eastern Ghats Seven-Hill Massif",
+        "short_label": "Seshachalam Hills",
+        "short_label_hi": "शेषाचलम पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "ONLY natural habitat of Endemic Red Sanders (Pterocarpus santalinus — EN); hosts Tirumala Shrine, Sri Venkateswara NP & AP’s 1st Biosphere Reserve",
+        "tooltip_hook_hi": "संकटग्रस्त लाल चंदन (Red Sanders) का एकमात्र प्राकृतिक आवास; तिरुमला मंदिर, श्री वेंकटेश्वर NP व आंध्र का पहला बायोस्फीयर रिज़र्व"
+      },
+      "quick_facts": [
+        "UPSC PYQ Classic (2016): Endemic stronghold of Red Sanders / Red Sandalwood (Pterocarpus santalinus — IUCN Endangered, CITES Appendix II) restricted to the Seshachalam–Palakonda–Velikonda hills!",
+        "Andhra Pradesh’s first Biosphere Reserve (2010), encompassing Sri Venkateswara National Park and the sacred seven hills of Tirumala (Tirupati)."
+      ],
+      "quick_facts_hi": [
+        "यूपीएससी पीवाईक्यू: संकटग्रस्त लाल चंदन का प्राकृतिक आवास; श्री वेंकटेश्वर राष्ट्रीय उद्यान, तिरुमला मंदिर और आंध्र का पहला बायोस्फीयर रिज़र्व यहीं हैं।"
+      ]
+    },
+    {
+      "slug": "javadi-hills-tamil-nadu",
+      "name": "Javadi (Jawadhu) Hills (Northern Tamil Nadu)",
+      "name_hi": "जावड़ी पहाड़ियाँ (उत्तरी तमिलनाडु)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Tamil Nadu (Tirupattur / Vellore / Tiruvannamalai)",
+      "era_or_period": null,
+      "lat": 12.55,
+      "lng": 78.88,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.72,
+            12.68
+          ],
+          [
+            78.88,
+            12.55
+          ],
+          [
+            79.02,
+            12.42
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1160,
+        "mountain_type": "Southern Eastern Ghats Charnockite Hills",
+        "short_label": "Javadi Hills",
+        "short_label_hi": "जावड़ी पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Northernmost major Tamil Nadu Eastern Ghats hill (between Palar & Ponnaiyar rivers); houses Vainu Bappu Observatory (Kavalur) & sandalwood forests",
+        "tooltip_hook_hi": "तमिलनाडु में पूर्वी घाट की उत्तरी श्रृंखला (पालार व पोन्नैयार नदियों के मध्य); कवलूर में वैनू बप्पू वेधशाला स्थित"
+      },
+      "quick_facts": [
+        "Bisects Tirupattur and Tiruvannamalai districts of northern Tamil Nadu between the Palar and Ponnaiyar rivers.",
+        "Houses the Vainu Bappu Astronomical Observatory (Kavalur — IIA) and ranks NORTH of Shevaroy Hills in the classic Tamil Nadu Eastern Ghats sequence."
+      ],
+      "quick_facts_hi": [
+        "उत्तरी तमिलनाडु में पालार व पोन्नैयार नदियों के बीच स्थित; वैनू बप्पू खगोलीय वेधशाला (कवलूर) यहीं है।"
+      ]
+    },
+    {
+      "slug": "shevaroy-hills-yercaud-tn",
+      "name": "Shevaroy (Servarayan) Hills (Yercaud, Tamil Nadu)",
+      "name_hi": "शेवरॉय (सेर्वरयन) पहाड़ियाँ (यरकौड, तमिलनाडु)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Tamil Nadu (Salem)",
+      "era_or_period": null,
+      "lat": 11.8215,
+      "lng": 78.2218,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2014,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.12,
+            11.88
+          ],
+          [
+            78.22,
+            11.82
+          ],
+          [
+            78.34,
+            11.76
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1620,
+        "mountain_type": "Southern Eastern Ghats Plateau Hills",
+        "highest_peak": "Solaikaradu (1,620 m)",
+        "short_label": "Shevaroy Hills",
+        "short_label_hi": "शेवरॉय पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Highest peak of Tamil Nadu’s Eastern Ghats (Solaikaradu, 1,620 m); Yercaud hill station (\"Poor Man’s Ooty\"), bauxite & coffee estates",
+        "tooltip_hook_hi": "तमिलनाडु के पूर्वी घाट की सर्वोच्च श्रेणी (1,620 मी); यरकौड हिल स्टेशन, बॉक्साइट व कॉफ़ी बागानों हेतु प्रसिद्ध"
+      },
+      "quick_facts": [
+        "UPSC PYQ Anchor: Located near Salem (Tamil Nadu) south of Javadi Hills and north of Panchamalai/Kolli Hills.",
+        "Solaikaradu (1,620 m) is the highest point in the southern Eastern Ghats; home to Yercaud hill station, coffee plantations, and bauxite deposits."
+      ],
+      "quick_facts_hi": [
+        "सेलम (तमिलनाडु) के पास जावड़ी के दक्षिण में स्थित; यरकौड हिल स्टेशन व सोलाईकराडु चोटी (1,620 मी) यहीं स्थित हैं।"
+      ]
+    },
+    {
+      "slug": "panchamalai-hills-tamil-nadu",
+      "name": "Panchamalai Hills (Eastern Ghats, Tamil Nadu)",
+      "name_hi": "पंचमलाई पहाड़ियाँ (पूर्वी घाट, तमिलनाडु)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Tamil Nadu (Tiruchirappalli / Salem)",
+      "era_or_period": null,
+      "lat": 11.3185,
+      "lng": 78.6182,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1000,
+        "mountain_type": "Southern Eastern Ghats Green Hills",
+        "short_label": "Panchamalai Hills",
+        "short_label_hi": "पंचमलाई पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "\"Five Hills\" north of the Kaveri River (Tiruchirappalli–Salem); sits south of Shevaroy & Kolli Hills in the Tamil Nadu Eastern Ghats chain",
+        "tooltip_hook_hi": "कावेरी नदी के उत्तर (तिरुचिरापल्ली–सेलम) में शेवरॉय के दक्षिण में स्थित पूर्वी घाट की पहाड़ियाँ"
+      },
+      "quick_facts": [
+        "Located between Tiruchirappalli and Salem districts just north of the Kaveri plains; named \"Panchamalai\" (Green / Five Hills).",
+        "Sits between Shevaroy Hills (north) and Sirumalai Hills (south) in the classic UPSC North→South Tamil Nadu hill sequence."
+      ],
+      "quick_facts_hi": [
+        "शेवरॉय पहाड़ियों के दक्षिण और कावेरी नदी के उत्तर में तिरुचिरापल्ली–सेलम सीमा पर स्थित पूर्वी घाट की पहाड़ियाँ।"
+      ]
+    },
+    {
+      "slug": "sirumalai-hills-tamil-nadu",
+      "name": "Sirumalai Hills (Southernmost Eastern Ghats Outlier)",
+      "name_hi": "सिरुमलाई पहाड़ियाँ (पूर्वी घाट का दक्षिणी छोर)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Tamil Nadu (Dindigul / Madurai)",
+      "era_or_period": null,
+      "lat": 10.1945,
+      "lng": 77.9942,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020
+      ],
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1600,
+        "mountain_type": "Southernmost Eastern Ghats Outlier",
+        "short_label": "Sirumalai Hills",
+        "short_label_hi": "सिरुमलाई पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Southernmost residual outlier of the Eastern Ghats (Dindigul, north of Madurai); famed for GI-tagged Sirumalai Hill Banana & slender loris",
+        "tooltip_hook_hi": "मदुरै के उत्तर (डिंडीगुल) में पूर्वी घाट का सबसे दक्षिणी विस्तार; GI-टैग सिरुमलाई पहाड़ी केला व स्लेंडर लोरिस आवास"
+      },
+      "quick_facts": [
+        "Considered the southernmost outlier of the Eastern Ghats in Dindigul district (just north of Madurai and east of Palani Hills).",
+        "Famous for GI-tagged Sirumalai Hill Bananas and adjoins India’s first Kadavur Slender Loris Sanctuary region."
+      ],
+      "quick_facts_hi": [
+        "डिंडीगुल (मदुरै के उत्तर) में पूर्वी घाट का सबसे दक्षिणी छोर; GI-टैग सिरुमलाई पहाड़ी केले हेतु प्रसिद्ध।"
+      ]
+    },
+    {
+      "slug": "varushanad-hills-tamil-nadu",
+      "name": "Varushanad & Andipatti Hills (Vaigai Origin)",
+      "name_hi": "वरुशनाद एवं अंडिपट्टी पहाड़ियाँ (वैगई उद्गम)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "mountains_passes",
+      "category": "mountains_passes",
+      "state_or_country": "Tamil Nadu (Theni / Virudhunagar)",
+      "era_or_period": null,
+      "lat": 9.6512,
+      "lng": 77.3815,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2021
+      ],
+      "metadata": {
+        "feature_type": "mountain_range",
+        "feature_kind": "range",
+        "elevation_m": 1850,
+        "mountain_type": "Eastern Spur of Cardamom / Western Ghats",
+        "short_label": "Varushanad Hills",
+        "short_label_hi": "वरुशनाद पहाड़ियाँ",
+        "label_tier": 1,
+        "tooltip_hook": "Eastern spur of the Cardamom Hills (Western Ghats) enclosing Srivilliputhur–Megamalai TR (51st TR) & origin of the Vaigai River",
+        "tooltip_hook_hi": "इलायची पहाड़ियों की पूर्वी शाखा; श्रीविल्लिपुथुर–मेगमलाई टाइगर रिज़र्व (51वाँ TR) व वैगई नदी का उद्गम यहीं स्थित"
+      },
+      "quick_facts": [
+        "Projects northeastward from the Cardamom Hills (Western Ghats) in Theni/Virudhunagar districts of Tamil Nadu.",
+        "Source of the Vaigai River and forms the core terrain of Srivilliputhur–Megamalai Tiger Reserve (India’s 51st TR, Grizzled Giant Squirrel habitat)."
+      ],
+      "quick_facts_hi": [
+        "तमिलनाडु (थेनी) में इलायची पहाड़ियों की पूर्वी शाखा; वैगई नदी का उद्गम व श्रीविल्लिपुथुर–मेगमलाई टाइगर रिज़र्व (51वाँ TR) यहीं हैं।"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "map-b5-mtn-q1-eastern-ghats-highest-mahendragiri-trap",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2024,
+      "question_format": "statement_assertion",
+      "topic": "Peaks of Peninsular India",
+      "concept_cluster": "Jindhagada/Arma Konda vs Mahendragiri & Anamudi vs Doddabetta",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 47,
+      "signal_tags": [
+        "PENINSULAR_PEAKS",
+        "FACTUAL_TRAP"
+      ],
+      "subject": "Geography",
+      "module_name": "Indian Physiography",
+      "question_text": "Consider the following statements regarding the mountain peaks of Peninsular India:\n1. Jindhagada / Arma Konda in Andhra Pradesh is the highest peak of the Eastern Ghats, surpassing Mahendragiri in Odisha.\n2. Anamudi in the Anamalai Hills (Kerala) is the highest peak of the Western Ghats as well as all of Peninsular India.\n3. Mullayanagiri in the Baba Budan Hills is the highest peak of Karnataka.\n\nWhich of the statements given above are correct?",
+      "question_text_hi": "प्रायद्वीपीय भारत की पर्वत चोटियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. आंध्र प्रदेश में स्थित जिंधागड़ा / अरमा कोंडा पूर्वी घाट की सर्वोच्च चोटी है, जो ओडिशा के महेंद्रगिरि से ऊँची है।\n2. अनामलाई पहाड़ियों (केरल) में स्थित अनामुडी पश्चिमी घाट के साथ-साथ संपूर्ण प्रायद्वीपीय भारत की सर्वोच्च चोटी है।\n3. बाबा बूदन पहाड़ियों में स्थित मुल्लयानगिरि कर्नाटक की सर्वोच्च चोटी है।\n\nउपर्युक्त में से कौन-से कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Jindhagada / Arma Konda (AP) is the highest peak of the Eastern Ghats.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Anamudi (2,695 m) is the highest peak of Peninsular India.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Mullayanagiri (1,930 m, Baba Budan Hills) is Karnataka’s highest peak.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "जिंधागड़ा / अरमा कोंडा पूर्वी घाट की सर्वोच्च चोटी है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अनामुडी प्रायद्वीपीय भारत की सर्वोच्च चोटी है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "मुल्लयानगिरि कर्नाटक की सर्वोच्च चोटी है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "Arma Konda vs Mahendragiri",
+        "Anamudi vs Doddabetta"
+      ],
+      "trap_keywords_hi": [
+        "अरमा कोंडा बनाम महेंद्रगिरि",
+        "अनामुडी"
+      ],
+      "explanation": "All three statements are accurate! Jindhagada (1,690 m) / Arma Konda (1,680 m) in Andhra Pradesh is the true highest peak of the Eastern Ghats (Mahendragiri in Odisha is 1,501 m); Anamudi (2,695 m) is the highest Peninsular peak (above Doddabetta 2,637 m); Mullayanagiri (1,930 m) is Karnataka’s highest peak.",
+      "explanation_hi": "तीनों कथन सही हैं! जिंधागड़ा (1,690 मी) / अरमा कोंडा (1,680 मी) पूर्वी घाट की वास्तविक सर्वोच्च चोटी है; अनामुडी (2,695 मी) प्रायद्वीपीय भारत की सर्वोच्च तथा मुल्लयानगिरि (1,930 मी) कर्नाटक की सर्वोच्च चोटी है।",
+      "step_by_step_logic": [
+        "Jindhagada (1,690 m) / Arma Konda (1,680 m) > Deomali (1,672 m) > Mahendragiri (1,501 m) -> True.",
+        "Anamudi (2,695 m) > Doddabetta (2,637 m) -> True.",
+        "Mullayanagiri (1,930 m) > Kudremukh (1,894 m) -> True."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों कथन पूर्णतः सही हैं -> विकल्प D।"
+      ],
+      "location_slugs": [
+        "jindhagada-arma-konda-eastern-ghats-peak",
+        "mahendragiri-peak-odisha",
+        "anamudi-peak-kerala",
+        "doddabetta-peak-nilgiris",
+        "baba-budan-hills-mullayanagiri",
+        "kudremukh-peak-karnataka"
+      ]
+    },
+    {
+      "slug": "map-b5-mtn-q2-arunachal-hills-west-to-east",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2022,
+      "question_format": "chronology_order",
+      "topic": "Northeast Indian Hills Spatial Order",
+      "concept_cluster": "Arunachal Shivaliks West-to-East Sequence",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 60,
+      "signal_tags": [
+        "SPATIAL_ORDER_W_TO_E",
+        "NE_HILLS"
+      ],
+      "subject": "Geography",
+      "module_name": "Indian Physiography",
+      "question_text": "Arrange the following hill ranges of Arunachal Pradesh in the correct geographical order from WEST to EAST:\n1. Abor Hills\n2. Dafla Hills\n3. Mishmi Hills\n4. Miri Hills\n\nSelect the correct answer using the code given below:",
+      "question_text_hi": "अरुणाचल प्रदेश की निम्नलिखित पर्वत श्रेणियों को पश्चिम से पूर्व (WEST to EAST) के सही भौगोलिक क्रम में व्यवस्थित कीजिए:\n1. अबोर पहाड़ियाँ\n2. डफला पहाड़ियाँ\n3. मिश्मी पहाड़ियाँ\n4. मिरी पहाड़ियाँ\n\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Abor Hills"
+        },
+        {
+          "id": "2",
+          "text": "Dafla Hills"
+        },
+        {
+          "id": "3",
+          "text": "Mishmi Hills"
+        },
+        {
+          "id": "4",
+          "text": "Miri Hills"
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "अबोर पहाड़ियाँ"
+        },
+        {
+          "id": "2",
+          "text": "डफला पहाड़ियाँ"
+        },
+        {
+          "id": "3",
+          "text": "मिश्मी पहाड़ियाँ"
+        },
+        {
+          "id": "4",
+          "text": "मिरी पहाड़ियाँ"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "2 – 4 – 1 – 3"
+        },
+        {
+          "key": "B",
+          "text": "2 – 1 – 4 – 3"
+        },
+        {
+          "key": "C",
+          "text": "4 – 2 – 1 – 3"
+        },
+        {
+          "key": "D",
+          "text": "2 – 4 – 3 – 1"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "2 – 4 – 1 – 3"
+        },
+        {
+          "key": "B",
+          "text": "2 – 1 – 4 – 3"
+        },
+        {
+          "key": "C",
+          "text": "4 – 2 – 1 – 3"
+        },
+        {
+          "key": "D",
+          "text": "2 – 4 – 3 – 1"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Dafla-Miri-Abor-Mishmi",
+        "West to East"
+      ],
+      "trap_keywords_hi": [
+        "डफला–मिरी–अबोर–मिश्मी"
+      ],
+      "explanation": "Classic NCERT West→East Arunachal hill mnemonic (\"D-M-A-M\"): Dafla (2) → Miri (4) → Abor (1) → Mishmi (3).",
+      "explanation_hi": "अरुणाचल की पहाड़ियों का पश्चिम से पूर्व सही क्रम: डफला (2) → मिरी (4) → अबोर (1) → मिश्मी (3)।",
+      "step_by_step_logic": [
+        "Dafla (west) -> Miri -> Abor -> Mishmi (east, syntaxial bend) = 2 – 4 – 1 – 3."
+      ],
+      "step_by_step_logic_hi": [
+        "डफला (2) → मिरी (4) → अबोर (1) → मिश्मी (3) -> विकल्प A।"
+      ],
+      "location_slugs": [
+        "dafla-hills-arunachal",
+        "miri-hills-arunachal",
+        "abor-hills-arunachal",
+        "mishmi-hills-arunachal"
+      ]
+    },
+    {
+      "slug": "map-b5-mtn-q3-eastern-ghats-north-to-south",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2022,
+      "question_format": "chronology_order",
+      "topic": "Eastern Ghats Spatial Ordering",
+      "concept_cluster": "North-to-South Hills of Andhra & Tamil Nadu",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 49,
+      "signal_tags": [
+        "SPATIAL_ORDER_N_TO_S",
+        "EASTERN_GHATS"
+      ],
+      "subject": "Geography",
+      "module_name": "Indian Physiography",
+      "question_text": "Arrange the following hill ranges of the Eastern Ghats in the correct geographical order from NORTH to SOUTH:\n1. Shevaroy Hills\n2. Velikonda Range\n3. Javadi Hills\n4. Sirumalai Hills\n\nSelect the correct answer using the code given below:",
+      "question_text_hi": "पूर्वी घाट की निम्नलिखित पर्वत श्रेणियों को उत्तर से दक्षिण (NORTH to SOUTH) के सही भौगोलिक क्रम में व्यवस्थित कीजिए:\n1. शेवरॉय पहाड़ियाँ\n2. वेलिकोंडा श्रेणी\n3. जावड़ी पहाड़ियाँ\n4. सिरुमलाई पहाड़ियाँ\n\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Shevaroy Hills (Salem, TN — ~11.8°N)"
+        },
+        {
+          "id": "2",
+          "text": "Velikonda Range (Andhra Pradesh — ~15.0°N)"
+        },
+        {
+          "id": "3",
+          "text": "Javadi Hills (Northern TN — ~12.5°N)"
+        },
+        {
+          "id": "4",
+          "text": "Sirumalai Hills (Dindigul, TN — ~10.2°N)"
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "शेवरॉय पहाड़ियाँ (सेलम)"
+        },
+        {
+          "id": "2",
+          "text": "वेलिकोंडा श्रेणी (आंध्र प्रदेश)"
+        },
+        {
+          "id": "3",
+          "text": "जावड़ी पहाड़ियाँ (उत्तरी तमिलनाडु)"
+        },
+        {
+          "id": "4",
+          "text": "सिरुमलाई पहाड़ियाँ (डिंडीगुल)"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "2 – 3 – 1 – 4"
+        },
+        {
+          "key": "B",
+          "text": "2 – 1 – 3 – 4"
+        },
+        {
+          "key": "C",
+          "text": "3 – 2 – 1 – 4"
+        },
+        {
+          "key": "D",
+          "text": "2 – 3 – 4 – 1"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "2 – 3 – 1 – 4"
+        },
+        {
+          "key": "B",
+          "text": "2 – 1 – 3 – 4"
+        },
+        {
+          "key": "C",
+          "text": "3 – 2 – 1 – 4"
+        },
+        {
+          "key": "D",
+          "text": "2 – 3 – 4 – 1"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Javadi vs Shevaroy",
+        "North to South"
+      ],
+      "trap_keywords_hi": [
+        "जावड़ी बनाम शेवरॉय"
+      ],
+      "explanation": "Moving North to South along the Eastern Ghats: Nallamala → Velikonda (2, AP) → Palkonda/Seshachalam → Javadi (3, north TN) → Shevaroy (1, Salem) → Panchamalai → Sirumalai (4, Dindigul). Thus 2 – 3 – 1 – 4.",
+      "explanation_hi": "पूर्वी घाट में उत्तर से दक्षिण का सही क्रम: वेलिकोंडा (2, आंध्र) → जावड़ी (3) → शेवरॉय (1) → पंचमलाई → सिरुमलाई (4)।",
+      "step_by_step_logic": [
+        "Velikonda (AP, 15°N) = 2 -> Javadi (12.5°N) = 3 -> Shevaroy (11.8°N) = 1 -> Sirumalai (10.2°N) = 4."
+      ],
+      "step_by_step_logic_hi": [
+        "वेलिकोंडा (2) → जावड़ी (3) → शेवरॉय (1) → सिरुमलाई (4) -> विकल्प A।"
+      ],
+      "location_slugs": [
+        "velikonda-range-andhra",
+        "palkonda-range-andhra",
+        "seshachalam-hills-red-sanders",
+        "javadi-hills-tamil-nadu",
+        "shevaroy-hills-yercaud-tn",
+        "panchamalai-hills-tamil-nadu",
+        "sirumalai-hills-tamil-nadu"
+      ]
+    },
+    {
+      "slug": "map-b5-mtn-q4-himalayas-north-to-south-ranges",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2020,
+      "question_format": "chronology_order",
+      "topic": "Trans-Himalayan & Himalayan Ranges",
+      "concept_cluster": "North-to-South Himalayan Belt Sequence",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 68,
+      "signal_tags": [
+        "SPATIAL_ORDER_N_TO_S",
+        "HIMALAYAS"
+      ],
+      "subject": "Geography",
+      "module_name": "Indian Physiography",
+      "question_text": "Arrange the following Himalayan & Trans-Himalayan mountain ranges in the correct order from NORTH to SOUTH:\n1. Zanskar Range\n2. Karakoram Range\n3. Pir Panjal Range\n4. Ladakh Range\n5. Shivalik Range\n\nSelect the correct answer using the code given below:",
+      "question_text_hi": "निम्नलिखित हिमालयी और ट्रांस-हिमालयी पर्वत श्रेणियों को उत्तर से दक्षिण (NORTH to SOUTH) के सही क्रम में व्यवस्थित कीजिए:\n1. ज़ांस्कर श्रेणी\n2. काराकोरम श्रेणी\n3. पीर पंजाल श्रेणी\n4. लद्दाख श्रेणी\n5. शिवालिक श्रेणी\n\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Zanskar Range"
+        },
+        {
+          "id": "2",
+          "text": "Karakoram Range"
+        },
+        {
+          "id": "3",
+          "text": "Pir Panjal Range"
+        },
+        {
+          "id": "4",
+          "text": "Ladakh Range"
+        },
+        {
+          "id": "5",
+          "text": "Shivalik Range"
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "ज़ांस्कर श्रेणी"
+        },
+        {
+          "id": "2",
+          "text": "काराकोरम श्रेणी"
+        },
+        {
+          "id": "3",
+          "text": "पीर पंजाल श्रेणी"
+        },
+        {
+          "id": "4",
+          "text": "लद्दाख श्रेणी"
+        },
+        {
+          "id": "5",
+          "text": "शिवालिक श्रेणी"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "2 – 4 – 1 – 3 – 5"
+        },
+        {
+          "key": "B",
+          "text": "2 – 1 – 4 – 3 – 5"
+        },
+        {
+          "key": "C",
+          "text": "4 – 2 – 1 – 3 – 5"
+        },
+        {
+          "key": "D",
+          "text": "2 – 4 – 3 – 1 – 5"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "2 – 4 – 1 – 3 – 5"
+        },
+        {
+          "key": "B",
+          "text": "2 – 1 – 4 – 3 – 5"
+        },
+        {
+          "key": "C",
+          "text": "4 – 2 – 1 – 3 – 5"
+        },
+        {
+          "key": "D",
+          "text": "2 – 4 – 3 – 1 – 5"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Ladakh vs Zanskar",
+        "K-L-Z-P-S"
+      ],
+      "trap_keywords_hi": [
+        "लद्दाख बनाम ज़ांस्कर"
+      ],
+      "explanation": "Classic NW India North-to-South mnemonic (\"Ka-La-Ja-Pi-Dha-Shi\"): Karakoram (2) → Ladakh (4) → Zanskar (1) → Pir Panjal (3) → Dhauladhar → Shivalik (5).",
+      "explanation_hi": "उत्तर-पश्चिम भारत में उत्तर से दक्षिण का क्रम (\"क-ल-ज़ा-पी-ध-शि\"): काराकोरम (2) → लद्दाख (4) → ज़ांस्कर (1) → पीर पंजाल (3) → धौलाधार → शिवालिक (5)।",
+      "step_by_step_logic": [
+        "Karakoram (north of Shyok) -> Ladakh (between Shyok & Indus) -> Zanskar (south of Indus) -> Pir Panjal -> Shivalik = 2 – 4 – 1 – 3 – 5."
+      ],
+      "step_by_step_logic_hi": [
+        "काराकोरम (2) → लद्दाख (4) → ज़ांस्कर (1) → पीर पंजाल (3) → शिवालिक (5) -> विकल्प A।"
+      ],
+      "location_slugs": [
+        "karakoram-range-trans-himalaya",
+        "ladakh-range-trans-himalaya",
+        "zanskar-range-trans-himalaya",
+        "pir-panjal-range-lesser-himalaya",
+        "dhauladhar-range-himachal",
+        "shivalik-range-outer-himalayas"
+      ]
+    },
+    {
+      "slug": "map-b5-mtn-q5-deccan-maharashtra-hills-ajanta-trap",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2017,
+      "question_format": "statement_assertion",
+      "topic": "Deccan & Central Indian Hill Ranges",
+      "concept_cluster": "Ajanta One-State Trap, Dhupgarh & Balaghat Divide",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 58,
+      "signal_tags": [
+        "PYQ_CLASSIC",
+        "DECCAN_HILLS"
+      ],
+      "subject": "Geography",
+      "module_name": "Indian Physiography",
+      "question_text": "Consider the following statements:\n1. The Ajanta Range is spread exclusively within the State of Maharashtra.\n2. Dhupgarh in the Mahadeo Hills is the highest peak of the Satpura Range.\n3. The Balaghat Range forms the water divide between the Godavari Basin to the north and the Bhima–Krishna Basin to the south.\n\nWhich of the statements given above are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\n1. अजंता पर्वत श्रेणी विशेष रूप से केवल महाराष्ट्र राज्य में विस्तृत है।\n2. महादेव पहाड़ियों में स्थित धूपगढ़ सतपुड़ा श्रेणी की सर्वोच्च चोटी है।\n3. बालाघाट श्रेणी उत्तर में गोदावरी बेसिन और दक्षिण में भीमा–कृष्णा बेसिन के बीच जल-विभाजक बनाती है।\n\nउपर्युक्त में से कौन-से कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Ajanta Range is spread exclusively within Maharashtra.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Dhupgarh (Mahadeo Hills) is the highest peak of the Satpura Range.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Balaghat Range divides Godavari (north) from Bhima–Krishna (south).",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "अजंता श्रेणी केवल महाराष्ट्र राज्य में स्थित है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "धूपगढ़ (महादेव पहाड़ियाँ) सतपुड़ा की सर्वोच्च चोटी है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बालाघाट श्रेणी गोदावरी व भीमा–कृष्णा का जल-विभाजक है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "Ajanta exclusively Maharashtra",
+        "Dhupgarh",
+        "Balaghat"
+      ],
+      "trap_keywords_hi": [
+        "अजंता केवल महाराष्ट्र",
+        "धूपगढ़"
+      ],
+      "explanation": "All three statements are classic NCERT & UPSC PYQ facts: Ajanta Range lies wholly within Maharashtra; Dhupgarh (1,350 m, Mahadeo Hills) tops the Satpura Range; Balaghat Range divides Godavari (north) from Bhima–Krishna (south).",
+      "explanation_hi": "तीनों कथन सही हैं: अजंता श्रेणी केवल महाराष्ट्र में है, धूपगढ़ (महादेव पहाड़ी) सतपुड़ा की सर्वोच्च चोटी है और बालाघाट श्रेणी गोदावरी व भीमा–कृष्णा का जल-विभाजक है।",
+      "step_by_step_logic": [
+        "All three statements are textbook NCERT facts -> Option D."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों कथन सही हैं -> विकल्प D।"
+      ],
+      "location_slugs": [
+        "ajanta-range-maharashtra",
+        "mahadeo-hills-dhupgarh-peak",
+        "balaghat-range-maharashtra",
+        "satmala-hills-maharashtra",
+        "harishchandra-range-kalsubai-peak",
+        "gawilgarh-hills-satpura"
+      ]
+    },
+    {
+      "slug": "map-b5-mtn-q6-purvanchal-peaks-state-matching",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "how_many_pairs",
+      "topic": "Highest Peaks of Indian States",
+      "concept_cluster": "State Highest Peaks Matching",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 52,
+      "signal_tags": [
+        "STATE_PEAKS",
+        "HOW_MANY_PAIRS"
+      ],
+      "subject": "Geography",
+      "module_name": "Indian Physiography",
+      "question_text": "Consider the following pairs of mountain peaks and the States in which they are the highest point:\n1. Mount Saramati : Nagaland\n2. Phawngpui (Blue Mountain) : Mizoram\n3. Parasnath Hill : Jharkhand\n4. Kalsubai : Gujarat\n\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "निम्नलिखित पर्वत चोटियों और उन राज्यों (जिनकी वे सर्वोच्च चोटी हैं) के युग्मों पर विचार कीजिए:\n1. माउंट सारामती : नागालैंड\n2. फावंगपुई (ब्लू माउंटेन) : मिजोरम\n3. पारसनाथ पहाड़ी : झारखंड\n4. कलसूबाई : गुजरात\n\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Mount Saramati (3,826 m) : Nagaland",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Phawngpui / Blue Mountain (2,157 m) : Mizoram",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Parasnath Hill (1,365 m) : Jharkhand",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Kalsubai (1,646 m) : Gujarat",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "माउंट सारामती : नागालैंड",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "फावंगपुई (ब्लू माउंटेन) : मिजोरम",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "पारसनाथ पहाड़ी : झारखंड",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "कलसूबाई : गुजरात",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Kalsubai",
+        "Maharashtra vs Gujarat",
+        "Girnar"
+      ],
+      "trap_keywords_hi": [
+        "कलसूबाई",
+        "महाराष्ट्र बनाम गुजरात"
+      ],
+      "explanation": "Three pairs (1, 2, and 3) are correctly matched. Pair 4 is incorrect: Kalsubai (1,646 m) is the highest peak of MAHARASHTRA (Gujarat’s highest peak is Gorakhnath in Girnar Hills, 1,117 m).",
+      "explanation_hi": "तीन युग्म (1, 2 और 3) सही हैं। युग्म 4 गलत है क्योंकि कलसूबाई महाराष्ट्र की सर्वोच्च चोटी है (गुजरात की सर्वोच्च चोटी गिरनार में गोरखनाथ, 1,117 मी है)।",
+      "step_by_step_logic": [
+        "Saramati = Nagaland; Phawngpui = Mizoram; Parasnath = Jharkhand -> 3 Correct.",
+        "Kalsubai = MAHARASHTRA (Gujarat = Girnar/Gorakhnath) -> Incorrect -> Option C."
+      ],
+      "step_by_step_logic_hi": [
+        "कलसूबाई महाराष्ट्र की सर्वोच्च चोटी है (गुजरात की गिरनार है) -> विकल्प C।"
+      ],
+      "location_slugs": [
+        "naga-hills-mount-saramati",
+        "mizo-lushai-hills-phawngpui",
+        "parasnath-hill-jharkhand",
+        "harishchandra-range-kalsubai-peak",
+        "girnar-hills-gujarat"
+      ]
+    },
+    {
+      "slug": "map-b5-mtn-q7-nanda-devi-k2-kanchenjunga-trap",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "statement_assertion",
+      "topic": "Himalayan Peaks Precision",
+      "concept_cluster": "K2 vs Kanchenjunga vs Nanda Devi Distinctions",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 56,
+      "signal_tags": [
+        "HIMALAYAN_PEAKS",
+        "SUPERLATIVES"
+      ],
+      "subject": "Geography",
+      "module_name": "Indian Physiography",
+      "question_text": "Consider the following statements:\n1. K2 (Godwin-Austen) lies in the Karakoram Range of the Trans-Himalayas rather than the Greater Himalayas.\n2. Nanda Devi in Uttarakhand is the highest peak located entirely within Indian territory.\n3. Kangto is the highest mountain peak in Arunachal Pradesh.\n\nWhich of the statements given above are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\n1. K2 (गॉडविन-ऑस्टिन) वृहद हिमालय के बजाय ट्रांस-हिमालय की काराकोरम श्रेणी में स्थित है।\n2. उत्तराखंड में स्थित नंदा देवी पूर्णतः भारतीय क्षेत्र के भीतर स्थित सर्वोच्च चोटी है।\n3. कांगटो अरुणाचल प्रदेश की सर्वोच्च पर्वत चोटी है।\n\nउपर्युक्त में से कौन-से कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "K2 lies in the Karakoram Range (Trans-Himalayas).",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Nanda Devi is the highest peak wholly within Indian territory.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Kangto (7,060 m) is the highest peak of Arunachal Pradesh.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "K2 काराकोरम (ट्रांस-हिमालय) में स्थित है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "नंदा देवी पूर्णतः भारत के भीतर स्थित सर्वोच्च चोटी है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "कांगटो अरुणाचल प्रदेश की सर्वोच्च चोटी है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "D",
+      "trap_keywords": [
+        "wholly within India",
+        "Karakoram vs Greater Himalaya"
+      ],
+      "trap_keywords_hi": [
+        "पूर्णतः भारत में",
+        "काराकोरम बनाम वृहद हिमालय"
+      ],
+      "explanation": "All three statements are precise UPSC geography facts: K2 = Karakoram (Trans-Himalaya); Nanda Devi (7,816 m) = highest peak wholly inside India (Kanchenjunga sits on India–Nepal border); Kangto (7,060 m) = Arunachal Pradesh’s highest peak.",
+      "explanation_hi": "तीनों कथन सही हैं: K2 काराकोरम में है, नंदा देवी पूर्णतः भारतीय क्षेत्र में सर्वोच्च चोटी है (कंचनजंगा भारत–नेपाल सीमा पर है) और कांगटो अरुणाचल की सर्वोच्च चोटी है।",
+      "step_by_step_logic": [
+        "All three distinctions are 100% accurate -> Option D."
+      ],
+      "step_by_step_logic_hi": [
+        "तीनों कथन सही हैं -> विकल्प D।"
+      ],
+      "location_slugs": [
+        "k2-godwin-austen-peak",
+        "kanchenjunga-peak-sikkim",
+        "nanda-devi-peak-uttarakhand",
+        "kamet-peak-uttarakhand",
+        "kangto-peak-arunachal"
+      ]
+    },
+    {
+      "slug": "map-b5-mtn-q8-mikir-barail-seshachalam-guru-shikhar",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "how_many_pairs",
+      "topic": "Special Physiographic Features of Indian Hills",
+      "concept_cluster": "Mikir Peninsular Outlier, Barail Divide, Seshachalam Red Sanders & Mandav Radial Drainage",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 51,
+      "signal_tags": [
+        "GEOLOGY_TRAP",
+        "HOW_MANY_PAIRS"
+      ],
+      "subject": "Geography",
+      "module_name": "Indian Physiography",
+      "question_text": "Consider the following pairs of Indian hill ranges and their distinctive geological/ecological attributes:\n1. Mikir (Karbi Anglong) Hills : Geologically an extension of the Peninsular Indian Plateau\n2. Barail Range : Watershed separating the Brahmaputra and Barak basins\n3. Seshachalam Hills : Natural endemic habitat of Red Sanders\n4. Kaimur Range : Westernmost section of the Vindhya Range\n\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "भारत की निम्नलिखित पर्वत श्रेणियों और उनकी विशिष्ट भूवैज्ञानिक/पारिस्थितिक विशेषताओं के युग्मों पर विचार कीजिए:\n1. मिकिर (कार्बी आंगलोंग) पहाड़ियाँ : भूवैज्ञानिक रूप से प्रायद्वीपीय भारतीय पठार का विस्तार\n2. बरैल श्रेणी : ब्रह्मपुत्र और बराक बेसिन को अलग करने वाला जल-विभाजक\n3. शेषाचलम पहाड़ियाँ : लाल चंदन का प्राकृतिक स्थानिक आवास\n4. कैमूर श्रेणी : विंध्य पर्वतमाला का सबसे पश्चिमी खंड\n\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Mikir Hills : Extension of Peninsular Indian Plateau",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Barail Range : Watershed between Brahmaputra & Barak basins",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Seshachalam Hills : Natural habitat of Red Sanders",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Kaimur Range : Westernmost section of Vindhya Range",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "मिकिर पहाड़ियाँ : प्रायद्वीपीय पठार का विस्तार",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "बरैल श्रेणी : ब्रह्मपुत्र व बराक का जल-विभाजक",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "शेषाचलम पहाड़ियाँ : लाल चंदन का आवास",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "कैमूर श्रेणी : विंध्य का सबसे पश्चिमी खंड",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Kaimur easternmost vs westernmost"
+      ],
+      "trap_keywords_hi": [
+        "कैमूर सबसे पूर्वी बनाम पश्चिमी"
+      ],
+      "explanation": "Three pairs (1, 2, and 3) are correctly matched. Pair 4 is incorrect: Kaimur Range (MP–UP–Bihar) is the EASTERNMOST section of the Vindhya Range, not the westernmost.",
+      "explanation_hi": "तीन युग्म (1, 2 और 3) सही हैं। युग्म 4 गलत है क्योंकि कैमूर श्रेणी विंध्य पर्वतमाला का सबसे पश्चिमी नहीं बल्कि सबसे पूर्वी खंड है।",
+      "step_by_step_logic": [
+        "Mikir = Peninsular Plateau outlier -> Correct.",
+        "Barail = Brahmaputra–Barak divide -> Correct.",
+        "Seshachalam = Red Sanders endemic habitat -> Correct.",
+        "Kaimur = EASTERNMOST Vindhyas (not westernmost) -> Incorrect -> Option C."
+      ],
+      "step_by_step_logic_hi": [
+        "कैमूर विंध्य का सबसे पूर्वी खंड है (पश्चिमी नहीं) -> विकल्प C।"
+      ],
+      "location_slugs": [
+        "mikir-karbi-anglong-hills",
+        "barail-range-ne-india",
+        "seshachalam-hills-red-sanders",
+        "kaimur-range-vindhya",
+        "guru-shikhar-mount-abu-peak",
+        "mandav-hills-gujarat",
+        "garhjat-hills-odisha",
+        "biligirirangan-brt-hills",
+        "agasthyamalai-peak-western-ghats",
+        "varushanad-hills-tamil-nadu"
+      ]
+    }
+  ]
+}

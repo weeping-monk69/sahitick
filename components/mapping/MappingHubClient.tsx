@@ -3,21 +3,21 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import {
-  ArrowDown,
-  ArrowRight,
+  BookOpen,
   Check,
+  ChevronDown,
   Crosshair,
   Flame,
   Layers,
+  ListOrdered,
   Loader2,
   Lock,
-  Map as MapIcon,
   MapPin,
   Mountain,
   PanelLeftOpen,
   Satellite,
+  SlidersHorizontal,
   Sparkles,
-  Tag,
   X,
   Zap,
 } from 'lucide-react';
@@ -31,15 +31,38 @@ import {
   isProProfile,
 } from '@/lib/accessControl';
 import {
-  getSubCategorySwatchColor,
-  loadAtlasWeakLocations,
-} from '@/lib/atlasPalette';
+  findLinkedRiversForLocation,
+  isMustMemorizeLocation,
+} from '@/lib/atlasMnemonics';
+import { getSubCategorySwatchColor } from '@/lib/atlasPalette';
+import {
+  extractStatesForLocation,
+  getAtlasSystemById,
+  resolveFeatureXRayCorridor,
+  resolveSystemLocations,
+} from '@/lib/atlasSystems';
+import {
+  ATLAS_STORY_TOURS,
+  resolveTourStops,
+  type AtlasStoryTour,
+} from '@/lib/atlasTours';
 import { type DiagnosticEngineOutput } from '@/lib/diagnosticEngine';
 import {
   computeSpatialOrderRanks,
   fetchMapCatalog,
   matchesAtlasSearch,
+  matchesWorldContinent,
 } from '@/lib/mappingData';
+import {
+  computeRoadmapSummary,
+  getAtlasUserScopeKey,
+  loadAtlasMastery,
+  recordAtlasMasteredLocations,
+  recordAtlasTourCompleted,
+  recordAtlasWeakLocations,
+  type AtlasMasteryState,
+  type MappingRoadmapDay,
+} from '@/lib/mappingRoadmap';
 import { getActiveProfile, isSupabaseConfigured } from '@/lib/supabaseClient';
 import type { Profile, Question } from '@/types/diagnostic';
 import type { ExplorePracticeSessionSpec } from '@/types/explore';
@@ -52,14 +75,29 @@ import {
   type MapSubCategory,
   type SpatialOrderMode,
   type SubjectPillar,
+  type WorldContinent,
 } from '@/types/mapping';
-import AtlasSidebar, { type AtlasTab } from './AtlasSidebar';
+import AtlasSidebar, {
+  INDIA_DOMAIN_TABS,
+  TAB_LAYERS,
+  type AtlasSidebarProps,
+  type AtlasTab,
+  type NewsRegionFilter,
+  type WorkspaceTab,
+} from './AtlasSidebar';
 import FlashcardRecallBar from './FlashcardRecallBar';
-import type { BasemapStyle, MapFocusTarget } from './InteractiveMapCanvas';
+import GuidedTourPlayer from './GuidedTourPlayer';
+import type {
+  BasemapStyle,
+  MapFocusTarget,
+  OrderDrillMapOverlay,
+} from './InteractiveMapCanvas';
 import LocationDetailDrawer from './LocationDetailDrawer';
 import MapQuizEngine, {
+  SpatialOrderDrillBar,
   type QuizPillarFilter,
 } from './MapQuizEngine';
+import SystemXRayRibbon from './SystemXRayRibbon';
 
 const InteractiveMapCanvas = dynamic(() => import('./InteractiveMapCanvas'), {
   ssr: false,
@@ -74,7 +112,7 @@ const InteractiveMapCanvas = dynamic(() => import('./InteractiveMapCanvas'), {
 });
 
 type WorkspaceMode = 'EXPLORE' | 'RECALL';
-type RecallSubTab = 'FLASHCARD' | 'PYQ_QUIZ';
+type RecallSubTab = 'FLASHCARD' | 'ORDER_DRILL' | 'PYQ_QUIZ';
 
 function getPopulatedSubCategories(
   locs: MapLocationWithQuestions[]
@@ -86,20 +124,59 @@ function getPopulatedSubCategories(
   return set;
 }
 
+function getLocationsForTab(
+  tab: AtlasTab,
+  locs: MapLocationWithQuestions[],
+  worldContinent: WorldContinent,
+  newsScope: NewsRegionFilter
+): MapLocationWithQuestions[] {
+  switch (tab) {
+    case 'india_geo':
+      return locs.filter(
+        (l) => l.region === 'india' && l.subject_pillar === 'geography'
+      );
+    case 'human_econ':
+      return locs.filter((l) => l.subject_pillar === 'human_economic');
+    case 'environment':
+      return locs.filter((l) => l.subject_pillar === 'environment');
+    case 'history':
+      return locs.filter((l) => l.subject_pillar === 'history_culture');
+    case 'world':
+      return locs.filter(
+        (l) =>
+          l.region === 'world' &&
+          l.subject_pillar === 'geography' &&
+          matchesWorldContinent(l, worldContinent)
+      );
+    case 'news':
+      return locs.filter((l) => {
+        if (l.subject_pillar !== 'current_affairs') return false;
+        if (newsScope === 'india') return l.region === 'india';
+        if (newsScope === 'world') return l.region === 'world';
+        return true;
+      });
+  }
+}
+
 function getDefaultLayersForTab(
   tab: AtlasTab,
   locs: MapLocationWithQuestions[]
 ): Set<MapSubCategory> {
   const populated = getPopulatedSubCategories(locs);
-  const preferred: MapSubCategory[] =
-    tab === 'india'
-      ? ['rivers', 'mountains_passes', 'plateaus']
-      : tab === 'world'
-        ? ['straits_seas', 'world_physical']
-        : ['places_in_news_india', 'places_in_news_world'];
+  const preferredByTab: Record<AtlasTab, MapSubCategory[]> = {
+    india_geo: ['rivers'],
+    human_econ: ['minerals_belts'],
+    environment: ['tiger_reserves'],
+    history: ['ivc_prehistoric'],
+    world: ['straits_seas', 'ocean_currents_winds'],
+    news: ['places_in_news_india', 'places_in_news_world'],
+  };
+  // Calm first-load state: ONE hero layer per tab (In News keeps its 2 CA layers)
   const picked = new Set<MapSubCategory>();
-  for (const sc of preferred) {
-    if (populated.has(sc)) picked.add(sc);
+  for (const sc of preferredByTab[tab]) {
+    if (!populated.has(sc)) continue;
+    picked.add(sc);
+    if (tab !== 'news') break;
   }
   return picked.size > 0 ? picked : populated;
 }
@@ -120,7 +197,17 @@ export default function MappingHubClient() {
     'local'
   );
   const [loading, setLoading] = useState(true);
-  const [weakIdsVersion, setWeakIdsVersion] = useState(0);
+  const [mastery, setMastery] = useState<AtlasMasteryState>({
+    masteredSlugs: [],
+    weakSlugs: [],
+    completedTours: [],
+    streakDays: 0,
+    lastActiveDate: null,
+  });
+  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('explore');
+  const [hudPopover, setHudPopover] = useState<
+    null | 'layers' | 'filter' | 'controls'
+  >(null);
 
   // Paywall & Inline Practice Runner Modals
   const [upgradeModal, setUpgradeModal] = useState<{
@@ -133,22 +220,40 @@ export default function MappingHubClient() {
     useState<ExplorePracticeSessionSpec | null>(null);
 
   // Editorial Atlas Workspace Layout & Navigation State
-  const [atlasTab, setAtlasTab] = useState<AtlasTab>('india');
+  const [atlasTab, setAtlasTab] = useState<AtlasTab>('india_geo');
+  const [worldContinent, setWorldContinent] = useState<WorldContinent>('all');
+  const [newsScope, setNewsScope] = useState<NewsRegionFilter>('all');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [activeLayers, setActiveLayers] = useState<Set<MapSubCategory>>(
-    () => new Set<MapSubCategory>(['rivers', 'mountains_passes', 'plateaus'])
+    () => new Set<MapSubCategory>(['rivers'])
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [pyqOnly, setPyqOnly] = useState(false);
+  const [mustMemorizeOnly, setMustMemorizeOnly] = useState(false);
   const [spatialOrder, setSpatialOrder] = useState<SpatialOrderMode>('off');
-  const [mapStyle, setMapStyle] = useState<BasemapStyle>('relief');
+  const [mapStyle, setMapStyle] = useState<BasemapStyle>('parchment');
   const [showInlineLabels, setShowInlineLabels] = useState(true);
   const [showStateBorders, setShowStateBorders] = useState(true);
+  const [showReferenceLines, setShowReferenceLines] = useState(false);
+  const [stateXRayEnabled, setStateXRayEnabled] = useState(true);
 
-  // Selection & Camera Choreography State
+  // System X-Ray & Smart Basin Isolation Engine State
+  const [activeSystemId, setActiveSystemId] = useState<string | null>(null);
+  const [systemBasinScope, setSystemBasinScope] = useState<'main' | 'full'>(
+    'main'
+  );
+  const [showSystemBasinExtras, setShowSystemBasinExtras] = useState(false);
+  const [hoveredXRayState, setHoveredXRayState] = useState<string | null>(null);
+
+  // Guided Story Tours Engine State
+  const [activeTourId, setActiveTourId] = useState<string | null>(null);
+  const [tourStopIndex, setTourStopIndex] = useState(0);
+
+  // Selection, Live Linked Rivers & Camera Choreography State
   const [selectedLocation, setSelectedLocation] =
     useState<MapLocationWithQuestions | null>(null);
+  const [highlightLinkedRivers, setHighlightLinkedRivers] = useState(true);
   const [focusTarget, setFocusTarget] = useState<MapFocusTarget | null>(null);
 
   // Recall Mode State (Flashcard Recall + Secondary PYQ Map Quiz tab)
@@ -169,11 +274,22 @@ export default function MappingHubClient() {
     loc: MapLocationWithQuestions;
     seq: number;
   } | null>(null);
+  const [orderDrillOverlay, setOrderDrillOverlay] =
+    useState<OrderDrillMapOverlay | null>(null);
 
   const authenticatedProfile: Profile | null =
     !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
   const userIsPro = isProProfile(authenticatedProfile);
   const quizModeUnlocked = canAccessMapQuizMode(authenticatedProfile);
+  const userScopeKey = useMemo(
+    () => getAtlasUserScopeKey(authenticatedProfile),
+    [authenticatedProfile]
+  );
+
+  // Sync per-user mastery & weak deck cleanly whenever active user changes
+  useEffect(() => {
+    setMastery(loadAtlasMastery(userScopeKey));
+  }, [userScopeKey]);
 
   const loadCatalog = useCallback(async () => {
     const [res, profRes] = await Promise.all([
@@ -201,91 +317,292 @@ export default function MappingHubClient() {
     return set;
   }, [locations, authenticatedProfile]);
 
-  // Locations scoped to the active top tab: India | World | Places in News
-  const tabLocations = useMemo(() => {
-    if (atlasTab === 'news') {
-      return locations.filter((l) => l.subject_pillar === 'current_affairs');
+  // Locations scoped to the active sidebar tab (for sidebar layer counts & topic recall)
+  const tabLocations = useMemo(
+    () => getLocationsForTab(atlasTab, locations, worldContinent, newsScope),
+    [locations, atlasTab, worldContinent, newsScope]
+  );
+
+  // Cross-tab overlay pool for the map canvas:
+  // - Across all 4 India domain tabs, allow any toggled India layer across tabs to overlay simultaneously!
+  // - In World Atlas, show world geography layers filtered by selected continent (`all` includes all world geography rows).
+  // - In In News, show current_affairs filtered by All / India CA / World CA.
+  const overlayPoolLocations = useMemo(() => {
+    if (INDIA_DOMAIN_TABS.has(atlasTab)) {
+      return locations.filter((l) => l.region === 'india');
     }
-    return locations.filter((l) => l.region === atlasTab);
-  }, [locations, atlasTab]);
+    return tabLocations;
+  }, [atlasTab, locations, tabLocations]);
 
-  // Keep active layers synchronized with populated sub-categories whenever catalog loads or tab changes
-  useEffect(() => {
-    if (tabLocations.length === 0) return;
-    const populated = getPopulatedSubCategories(tabLocations);
-    setActiveLayers((prev) => {
-      const stillValid = new Set<MapSubCategory>();
-      prev.forEach((sc) => {
-        if (populated.has(sc)) stillValid.add(sc);
-      });
-      if (stillValid.size > 0) return stillValid;
-      return getDefaultLayersForTab(atlasTab, tabLocations);
-    });
-  }, [atlasTab, tabLocations]);
+  // Guided Story Tour Resolution
+  const activeTour = useMemo(
+    () => ATLAS_STORY_TOURS.find((t) => t.id === activeTourId) ?? null,
+    [activeTourId]
+  );
 
-  // Resolve MapRegion for viewport centering
+  const resolvedTourStops = useMemo(
+    () => (activeTour ? resolveTourStops(activeTour, locations) : []),
+    [activeTour, locations]
+  );
+
+  const isTourActive =
+    workspaceMode === 'EXPLORE' &&
+    Boolean(activeTour) &&
+    resolvedTourStops.length > 0;
+
+  const activeTourStop = isTourActive
+    ? resolvedTourStops[
+        Math.max(0, Math.min(tourStopIndex, resolvedTourStops.length - 1))
+      ] ?? null
+    : null;
+
+  // System X-Ray & Smart Basin Isolation Resolution
+  const activeSystem = useMemo(
+    () => getAtlasSystemById(activeSystemId),
+    [activeSystemId]
+  );
+
+  const isSystemActive =
+    workspaceMode === 'EXPLORE' && !isTourActive && Boolean(activeSystem);
+
+  const resolvedSystem = useMemo(
+    () =>
+      activeSystem
+        ? resolveSystemLocations(activeSystem, locations, showSystemBasinExtras)
+        : null,
+    [activeSystem, locations, showSystemBasinExtras]
+  );
+
+  const activeSystemStates = useMemo(() => {
+    if (!activeSystem) return [];
+    if (
+      systemBasinScope === 'full' &&
+      activeSystem.extendedStates &&
+      activeSystem.extendedStates.length > 0
+    ) {
+      return activeSystem.extendedStates;
+    }
+    return activeSystem.mainStates;
+  }, [activeSystem, systemBasinScope]);
+
+  // Resolve MapRegion for viewport centering & official India state borders
   const mapRegion: MapRegion = useMemo(() => {
+    if (isSystemActive) return 'india';
+    if (isTourActive && activeTourStop) {
+      return activeTourStop.location.region;
+    }
     if (atlasTab === 'world') return 'world';
     if (atlasTab === 'news') {
+      if (newsScope === 'india') return 'india';
+      if (newsScope === 'world') return 'world';
       const hasWorldNews = tabLocations.some((l) => l.region === 'world');
-      const hasIndiaNews = tabLocations.some((l) => l.region === 'india');
-      if (hasWorldNews && !hasIndiaNews) return 'world';
       return hasWorldNews ? 'world' : 'india';
     }
     return 'india';
-  }, [atlasTab, tabLocations]);
+  }, [isSystemActive, isTourActive, activeTourStop, atlasTab, newsScope, tabLocations]);
+
+  // Must-Memorize count for active pool
+  const mustMemorizePoolCount = useMemo(
+    () => overlayPoolLocations.filter((l) => isMustMemorizeLocation(l)).length,
+    [overlayPoolLocations]
+  );
+
+  // Single-Feature Corridor X-Ray (States + Linked Mountains + Linked Rivers)
+  const selectedCorridor = useMemo(
+    () => resolveFeatureXRayCorridor(selectedLocation, locations),
+    [selectedLocation, locations]
+  );
+
+  const selectedLinkedRivers = selectedCorridor.linkedRivers;
+
+  // Recall Mode Reveal X-Ray (STRICT GUARDRAIL: ONLY illuminates AFTER Reveal Answer!)
+  const revealedRecallLocation = useMemo(() => {
+    if (workspaceMode !== 'RECALL' || !recallRevealedId) return null;
+    return locations.find((l) => l.id === recallRevealedId) ?? null;
+  }, [workspaceMode, recallRevealedId, locations]);
+
+  const revealedRecallCorridor = useMemo(
+    () => resolveFeatureXRayCorridor(revealedRecallLocation, locations),
+    [revealedRecallLocation, locations]
+  );
+
+  const effectiveXRayStates = useMemo(() => {
+    if (workspaceMode === 'RECALL') {
+      return recallRevealedId ? revealedRecallCorridor.states : [];
+    }
+    if (!stateXRayEnabled) return [];
+    if (isSystemActive) return activeSystemStates;
+    if (selectedLocation) return selectedCorridor.states;
+    if (isTourActive && activeTourStop) {
+      return extractStatesForLocation(activeTourStop.location);
+    }
+    return [];
+  }, [
+    workspaceMode,
+    recallRevealedId,
+    revealedRecallCorridor.states,
+    stateXRayEnabled,
+    isSystemActive,
+    activeSystemStates,
+    selectedLocation,
+    selectedCorridor.states,
+    isTourActive,
+    activeTourStop,
+  ]);
+
+  const effectiveHighlightedMountains = useMemo(() => {
+    if (workspaceMode === 'RECALL') {
+      return recallRevealedId ? revealedRecallCorridor.linkedMountains : [];
+    }
+    if (!stateXRayEnabled) return [];
+    if (isSystemActive && resolvedSystem) {
+      return resolvedSystem.mountains;
+    }
+    if (selectedLocation) {
+      return selectedCorridor.linkedMountains;
+    }
+    return [];
+  }, [
+    workspaceMode,
+    recallRevealedId,
+    revealedRecallCorridor.linkedMountains,
+    stateXRayEnabled,
+    isSystemActive,
+    resolvedSystem,
+    selectedLocation,
+    selectedCorridor.linkedMountains,
+  ]);
+
+  const activeHighlightedLinkedRivers = useMemo(() => {
+    if (workspaceMode === 'RECALL') {
+      return recallRevealedId ? revealedRecallCorridor.linkedRivers : [];
+    }
+    if (
+      selectedLocation &&
+      highlightLinkedRivers &&
+      selectedLinkedRivers.length > 0
+    ) {
+      return selectedLinkedRivers;
+    }
+    if (isTourActive && activeTourStop) {
+      return findLinkedRiversForLocation(activeTourStop.location, locations);
+    }
+    return [];
+  }, [
+    workspaceMode,
+    recallRevealedId,
+    revealedRecallCorridor.linkedRivers,
+    selectedLocation,
+    highlightLinkedRivers,
+    selectedLinkedRivers,
+    isTourActive,
+    activeTourStop,
+    locations,
+  ]);
 
   // Available pillars for PYQ Map Quiz selector
   const availablePillars = useMemo(() => {
     const counts = new Map<SubjectPillar, number>();
-    for (const loc of tabLocations) {
+    for (const loc of overlayPoolLocations) {
       counts.set(loc.subject_pillar, (counts.get(loc.subject_pillar) ?? 0) + 1);
     }
     return SUBJECT_PILLAR_ORDER.filter((p) => (counts.get(p) ?? 0) > 0);
-  }, [tabLocations]);
+  }, [overlayPoolLocations]);
 
-  // Weak-list entries saved locally for current tab
+  // Persistent Mastery & 14-Day Roadmap Summary
+  const masteredSlugSet = useMemo(
+    () => new Set(mastery.masteredSlugs),
+    [mastery.masteredSlugs]
+  );
+
+  const weakSlugSet = useMemo(
+    () => new Set(mastery.weakSlugs),
+    [mastery.weakSlugs]
+  );
+
+  const roadmapSummary = useMemo(
+    () => computeRoadmapSummary(locations, mastery),
+    [locations, mastery]
+  );
+
+  // Weak-list locations across full unlocked Atlas (for targeted Spaced Repetition)
+  const weakAllLocations = useMemo(
+    () =>
+      locations.filter(
+        (loc) => weakSlugSet.has(loc.slug) && !lockedLocationIds.has(loc.id)
+      ),
+    [locations, weakSlugSet, lockedLocationIds]
+  );
+
+  // Weak-list locations scoped to current pool (falls back to all unlocked weak spots)
   const weakTabLocations = useMemo(() => {
-    void weakIdsVersion;
-    const weakMap = loadAtlasWeakLocations();
-    return tabLocations.filter(
-      (loc) => Boolean(weakMap[loc.id]) && !lockedLocationIds.has(loc.id)
+    const inPool = overlayPoolLocations.filter(
+      (loc) => weakSlugSet.has(loc.slug) && !lockedLocationIds.has(loc.id)
     );
-  }, [tabLocations, lockedLocationIds, weakIdsVersion]);
+    return inPool.length > 0 ? inPool : weakAllLocations;
+  }, [overlayPoolLocations, weakSlugSet, lockedLocationIds, weakAllLocations]);
 
-  // Visible locations for Explore vs Flashcard Recall vs PYQ Map Quiz
+  // Pool scoped for Order Drill & PYQ Map Quiz
+  const quizScopedLocations = useMemo(() => {
+    return overlayPoolLocations.filter((loc) => {
+      if (quizPillar !== 'MIXED' && loc.subject_pillar !== quizPillar) {
+        return false;
+      }
+      if (pyqOnly && loc.pyq_years.length === 0) return false;
+      if (mustMemorizeOnly && !isMustMemorizeLocation(loc)) return false;
+      return true;
+    });
+  }, [overlayPoolLocations, quizPillar, pyqOnly, mustMemorizeOnly]);
+
+  // Visible locations for System X-Ray vs Guided Tour vs Explore vs Recall Modes
   const visibleLocations = useMemo(() => {
+    if (isSystemActive && resolvedSystem) {
+      return resolvedSystem.visible;
+    }
+
+    if (isTourActive) {
+      return resolvedTourStops.map((s) => s.location);
+    }
+
     if (workspaceMode === 'RECALL' && recallSubTab === 'FLASHCARD') {
       return recallDeck;
     }
 
-    if (workspaceMode === 'RECALL' && recallSubTab === 'PYQ_QUIZ') {
-      return tabLocations.filter((loc) => {
-        if (quizPillar !== 'MIXED' && loc.subject_pillar !== quizPillar) {
-          return false;
-        }
-        if (pyqOnly && loc.pyq_years.length === 0) return false;
-        return true;
-      });
+    if (workspaceMode === 'RECALL' && recallSubTab === 'ORDER_DRILL') {
+      if (orderDrillOverlay && orderDrillOverlay.candidates.length > 0) {
+        return orderDrillOverlay.candidates.map((c) => c.loc);
+      }
+      return quizScopedLocations;
     }
 
-    // Explore mode: Multi-Layer Overlay + PYQ filter + instant search
-    return tabLocations.filter((loc) => {
+    if (workspaceMode === 'RECALL' && recallSubTab === 'PYQ_QUIZ') {
+      return quizScopedLocations;
+    }
+
+    // Explore mode: Cross-Tab Multi-Layer Overlay + PYQ / Must-Memorize filters + instant search
+    return overlayPoolLocations.filter((loc) => {
       if (activeLayers.size === 0) return false;
       if (!activeLayers.has(loc.sub_category)) return false;
       if (pyqOnly && loc.pyq_years.length === 0) return false;
+      if (mustMemorizeOnly && !isMustMemorizeLocation(loc)) return false;
       if (searchQuery.trim() && !matchesAtlasSearch(loc, searchQuery)) {
         return false;
       }
       return true;
     });
   }, [
+    isSystemActive,
+    resolvedSystem,
+    isTourActive,
+    resolvedTourStops,
     workspaceMode,
     recallSubTab,
     recallDeck,
-    tabLocations,
-    quizPillar,
+    orderDrillOverlay,
+    quizScopedLocations,
+    overlayPoolLocations,
     pyqOnly,
+    mustMemorizeOnly,
     activeLayers,
     searchQuery,
   ]);
@@ -324,6 +641,41 @@ export default function MappingHubClient() {
       seq: Date.now(),
     });
   }, [activeRecallCard]);
+
+  // Active Guided Story Tour Stop -> smooth cinematic flyTo / fitBounds (duration: 0.9s)
+  useEffect(() => {
+    if (!isTourActive || !activeTourStop) return;
+    const loc = activeTourStop.location;
+    setFocusTarget({
+      lat: loc.lat,
+      lng: loc.lng,
+      zoom: Math.max(loc.zoom_level, 6),
+      location: loc,
+      duration: 0.9,
+      seq: Date.now(),
+    });
+    if (
+      activeTour &&
+      resolvedTourStops.length > 0 &&
+      tourStopIndex >= resolvedTourStops.length - 1
+    ) {
+      setMastery(recordAtlasTourCompleted(userScopeKey, activeTour.id));
+    }
+  }, [
+    isTourActive,
+    activeTourStop,
+    activeTour,
+    resolvedTourStops.length,
+    tourStopIndex,
+    userScopeKey,
+  ]);
+
+  // Auto-highlight linked rivers whenever user selects a new location
+  useEffect(() => {
+    if (selectedLocation) {
+      setHighlightLinkedRivers(true);
+    }
+  }, [selectedLocation]);
 
   // Auto-focus when instant search narrows to exactly 1 location in Explore mode
   useEffect(() => {
@@ -391,47 +743,14 @@ export default function MappingHubClient() {
   );
 
   // Handlers
-  const handleAtlasTabChange = (nextTab: AtlasTab) => {
-    setAtlasTab(nextTab);
-    setSearchQuery('');
-    setSelectedLocation(null);
-    setFocusTarget(null);
-    setQuizHighlight({});
-    setQuizPillar('MIXED');
-    setWorkspaceMode('EXPLORE');
-
-    const nextTabLocs =
-      nextTab === 'news'
-        ? locations.filter((l) => l.subject_pillar === 'current_affairs')
-        : locations.filter((l) => l.region === nextTab);
-    setActiveLayers(getDefaultLayersForTab(nextTab, nextTabLocs));
-  };
-
-  const handleToggleLayer = (subCat: MapSubCategory) => {
-    setWorkspaceMode('EXPLORE');
-    setFocusTarget(null);
-    setActiveLayers((prev) => {
-      const next = new Set(prev);
-      if (next.has(subCat)) next.delete(subCat);
-      else next.add(subCat);
-      return next;
-    });
-  };
-
-  const handleClearLayers = () => {
-    setActiveLayers(new Set());
-    setSelectedLocation(null);
-    setFocusTarget(null);
-  };
-
-  const handleSelectAllLayers = () => {
-    setActiveLayers(getPopulatedSubCategories(tabLocations));
-    setFocusTarget(null);
-  };
-
   const startFlashcardDeck = useCallback(
     (deckLocs: MapLocationWithQuestions[], label: string) => {
+      setActiveSystemId(null);
+      setHoveredXRayState(null);
+      setActiveTourId(null);
+      setTourStopIndex(0);
       setSelectedLocation(null);
+      setRecallRevealedId(null);
       setQuizHighlight({});
       setSpatialOrder('off');
       setRecallDeck(deckLocs);
@@ -444,6 +763,224 @@ export default function MappingHubClient() {
     },
     []
   );
+
+  const handleSelectSystem = useCallback((systemId: string | null) => {
+    setActiveTourId(null);
+    setTourStopIndex(0);
+    setWorkspaceMode('EXPLORE');
+    setSelectedLocation(null);
+    setHoveredXRayState(null);
+    setSearchQuery('');
+    setSpatialOrder('off');
+    setFocusTarget(null);
+    setSystemBasinScope('main');
+    setShowSystemBasinExtras(false);
+    setActiveSystemId(systemId);
+    if (systemId) {
+      setStateXRayEnabled(true);
+      setAtlasTab('india_geo');
+    }
+  }, []);
+
+  const handleLaunchSystemRecall = useCallback(() => {
+    if (!activeSystem || !resolvedSystem) return;
+    const unlocked = resolvedSystem.visible.filter(
+      (l) => !lockedLocationIds.has(l.id)
+    );
+    if (unlocked.length === 0) {
+      setUpgradeModal({
+        open: true,
+        lockedTitle: `System X-Ray Recall: ${activeSystem.name}`,
+        hook: `Unlock Quick Recall for ${activeSystem.name} (${resolvedSystem.visible.length} linked rivers, mountains & plateaus) + all 10 Basin X-Ray Systems.`,
+      });
+      return;
+    }
+    setActiveSystemId(null);
+    setHoveredXRayState(null);
+    startFlashcardDeck(
+      unlocked,
+      isHi ? activeSystem.nameHi : activeSystem.name
+    );
+  }, [activeSystem, resolvedSystem, lockedLocationIds, isHi, startFlashcardDeck]);
+
+  const handleStartTour = (tour: AtlasStoryTour) => {
+    if (!tour.isFree && !userIsPro) {
+      setUpgradeModal({
+        open: true,
+        lockedTitle: `Guided Story Tour: ${tour.title}`,
+        hook: `Unlock all ${ATLAS_STORY_TOURS.length} curated 3-minute UPSC Prelims Story Tours across India Geo, Human & Econ, Environment, History, World Atlas & In News + full Atlas layers.`,
+      });
+      return;
+    }
+
+    setActiveSystemId(null);
+    setHoveredXRayState(null);
+    setWorkspaceMode('EXPLORE');
+    setSelectedLocation(null);
+    setQuizHighlight({});
+    setSearchQuery('');
+    setPyqOnly(false);
+    setMustMemorizeOnly(false);
+    setSpatialOrder('off');
+    setAtlasTab(tour.targetTab);
+    if (tour.targetTab === 'world') {
+      setWorldContinent('all');
+    }
+    if (tour.targetTab === 'news') {
+      setNewsScope('all');
+    }
+    setActiveLayers(new Set(tour.requiredLayers));
+    setActiveTourId(tour.id);
+    setTourStopIndex(0);
+    setSidebarOpen(false);
+    setMobileSidebarOpen(false);
+  };
+
+  const handleExitTour = useCallback(() => {
+    setActiveTourId(null);
+    setTourStopIndex(0);
+    setSelectedLocation(null);
+    setFocusTarget(null);
+    setActiveLayers(getDefaultLayersForTab(atlasTab, tabLocations));
+    setSidebarOpen(true);
+  }, [atlasTab, tabLocations]);
+
+  const handleAtlasTabChange = (nextTab: AtlasTab) => {
+    const prevWasIndia = INDIA_DOMAIN_TABS.has(atlasTab);
+    const nextIsIndia = INDIA_DOMAIN_TABS.has(nextTab);
+
+    setActiveSystemId(null);
+    setHoveredXRayState(null);
+    setActiveTourId(null);
+    setTourStopIndex(0);
+    setAtlasTab(nextTab);
+    setSearchQuery('');
+    setSelectedLocation(null);
+    setFocusTarget(null);
+    setQuizHighlight({});
+    setQuizPillar('MIXED');
+    setWorkspaceMode('EXPLORE');
+
+    // Guardrail #2: Switching across India tabs (India Geo, Human & Econ, Environment, History)
+    // preserves already-toggled Active Layers so aspirants can overlay Rivers + Dams + Minerals/Reserves!
+    if (prevWasIndia && nextIsIndia) {
+      return;
+    }
+
+    const nextTabLocs = getLocationsForTab(
+      nextTab,
+      locations,
+      nextTab === 'world' ? worldContinent : 'all',
+      nextTab === 'news' ? newsScope : 'all'
+    );
+    setActiveLayers(getDefaultLayersForTab(nextTab, nextTabLocs));
+  };
+
+  const handleWorldContinentChange = (nextContinent: WorldContinent) => {
+    setWorldContinent(nextContinent);
+    setSelectedLocation(null);
+    setFocusTarget(null);
+    const scoped = getLocationsForTab('world', locations, nextContinent, newsScope);
+    const populated = getPopulatedSubCategories(scoped);
+    setActiveLayers((prev) => {
+      const stillValid = new Set<MapSubCategory>();
+      prev.forEach((sc) => {
+        if (populated.has(sc)) stillValid.add(sc);
+      });
+      if (stillValid.size > 0) return stillValid;
+      return populated.size > 0 ? populated : new Set(TAB_LAYERS.world);
+    });
+  };
+
+  const handleNewsScopeChange = (nextScope: NewsRegionFilter) => {
+    setNewsScope(nextScope);
+    setSelectedLocation(null);
+    setFocusTarget(null);
+    if (nextScope === 'india') {
+      setActiveLayers(new Set<MapSubCategory>(['places_in_news_india']));
+    } else if (nextScope === 'world') {
+      setActiveLayers(new Set<MapSubCategory>(['places_in_news_world']));
+    } else {
+      setActiveLayers(
+        new Set<MapSubCategory>(['places_in_news_india', 'places_in_news_world'])
+      );
+    }
+  };
+
+  const handleToggleLayer = (subCat: MapSubCategory) => {
+    setActiveSystemId(null);
+    setHoveredXRayState(null);
+    setActiveTourId(null);
+    setWorkspaceMode('EXPLORE');
+    setFocusTarget(null);
+    setActiveLayers((prev) => {
+      const next = new Set(prev);
+      if (next.has(subCat)) next.delete(subCat);
+      else next.add(subCat);
+      return next;
+    });
+  };
+
+  const handleJumpToLocation = useCallback((targetLoc: MapLocationWithQuestions) => {
+    setActiveTourId(null);
+    setWorkspaceMode('EXPLORE');
+    setSearchQuery('');
+    if (targetLoc.pyq_years.length === 0) {
+      setPyqOnly(false);
+    }
+    if (!isMustMemorizeLocation(targetLoc)) {
+      setMustMemorizeOnly(false);
+    }
+    if (targetLoc.region === 'world') {
+      if (targetLoc.subject_pillar === 'current_affairs') {
+        setAtlasTab('news');
+        setNewsScope('all');
+      } else {
+        setAtlasTab('world');
+        setWorldContinent('all');
+      }
+    } else if (targetLoc.subject_pillar === 'current_affairs') {
+      setAtlasTab('news');
+    } else if (targetLoc.subject_pillar === 'environment') {
+      setAtlasTab('environment');
+    } else if (targetLoc.subject_pillar === 'history_culture') {
+      setAtlasTab('history');
+    } else if (targetLoc.subject_pillar === 'human_economic') {
+      setAtlasTab('human_econ');
+    } else {
+      setAtlasTab('india_geo');
+    }
+    setActiveLayers((prev) => {
+      const next = new Set(prev);
+      next.add(targetLoc.sub_category);
+      return next;
+    });
+    setSelectedLocation(targetLoc);
+    setFocusTarget({
+      lat: targetLoc.lat,
+      lng: targetLoc.lng,
+      zoom: Math.max(targetLoc.zoom_level, 6),
+      location: targetLoc,
+      duration: 0.85,
+      seq: Date.now(),
+    });
+  }, []);
+
+  const handleClearLayers = () => {
+    setActiveLayers(new Set());
+    setSelectedLocation(null);
+    setFocusTarget(null);
+  };
+
+  const handleSelectTabLayers = () => {
+    const populated = getPopulatedSubCategories(tabLocations);
+    setActiveLayers((prev) => {
+      const next = new Set(prev);
+      populated.forEach((sc) => next.add(sc));
+      return next;
+    });
+    setFocusTarget(null);
+  };
 
   const handleLaunchTopicRecall = (subCat: MapSubCategory) => {
     const meta = SUB_CATEGORY_META[subCat];
@@ -498,9 +1035,114 @@ export default function MappingHubClient() {
     );
   };
 
+  const handleMarkLocationMastered = useCallback(
+    (loc: MapLocationWithQuestions) => {
+      setMastery(recordAtlasMasteredLocations(userScopeKey, [loc]));
+    },
+    [userScopeKey]
+  );
+
+  const handleMarkLocationWeak = useCallback(
+    (loc: MapLocationWithQuestions) => {
+      setMastery(recordAtlasWeakLocations(userScopeKey, [loc]));
+    },
+    [userScopeKey]
+  );
+
+  const handleRecordSequenceResults = useCallback(
+    ({
+      mastered,
+      weak,
+    }: {
+      mastered: MapLocationWithQuestions[];
+      weak: MapLocationWithQuestions[];
+    }) => {
+      if (mastered.length > 0) {
+        setMastery(recordAtlasMasteredLocations(userScopeKey, mastered));
+      }
+      if (weak.length > 0) {
+        setMastery(recordAtlasWeakLocations(userScopeKey, weak));
+      }
+    },
+    [userScopeKey]
+  );
+
+  const handleExploreRoadmapDay = (day: MappingRoadmapDay) => {
+    if (!day.isFreePreview && !userIsPro) {
+      setUpgradeModal({
+        open: true,
+        lockedTitle: `14-Day UPSC Mapping Plan — Day ${day.day}`,
+        hook: `Day 1 (Himalayan Rivers) is free to preview. Upgrade to SahiTick Pro to unlock all 14 structured daily Atlas modules across 6 subjects, N→S / W→E Order Drills & all ${ATLAS_STORY_TOURS.length} Guided Story Tours.`,
+      });
+      return;
+    }
+
+    setActiveTourId(null);
+    setWorkspaceMode('EXPLORE');
+    setSelectedLocation(null);
+    setSearchQuery('');
+    setPyqOnly(false);
+    setMustMemorizeOnly(false);
+    setAtlasTab(day.targetTab);
+    if (day.targetTab === 'world') {
+      setWorldContinent(day.worldContinent ?? 'all');
+    }
+    if (day.targetTab === 'news') {
+      setNewsScope('all');
+    }
+    setActiveLayers(new Set(day.layers));
+    setFocusTarget(null);
+  };
+
+  const handleLaunchRoadmapDayTour = (
+    tour: AtlasStoryTour,
+    day: MappingRoadmapDay
+  ) => {
+    if (!tour.isFree && !day.isFreePreview && !userIsPro) {
+      setUpgradeModal({
+        open: true,
+        lockedTitle: `Day ${day.day} Guided Tour: ${tour.title}`,
+        hook: `Unlock all ${ATLAS_STORY_TOURS.length} curated UPSC Story Tours and the full 14-Day Mapping Master Plan with SahiTick Pro.`,
+      });
+      return;
+    }
+    handleStartTour(tour);
+  };
+
+  const handleLaunchRoadmapDayRecall = (
+    day: MappingRoadmapDay,
+    dayLocations: MapLocationWithQuestions[]
+  ) => {
+    if (!day.isFreePreview && !userIsPro) {
+      setUpgradeModal({
+        open: true,
+        lockedTitle: `Day ${day.day} Quick Recall: ${day.title}`,
+        hook: `Unlock Day ${day.day} Quick Recall (${dayLocations.length} UPSC locations) + full 14-Day Mastery Tracking with SahiTick Pro.`,
+      });
+      return;
+    }
+
+    const eligible = dayLocations.filter(
+      (loc) => day.isFreePreview || !lockedLocationIds.has(loc.id)
+    );
+    const unmastered = eligible.filter((loc) => !masteredSlugSet.has(loc.slug));
+    const deck = unmastered.length > 0 ? unmastered : eligible;
+    if (deck.length === 0) return;
+
+    setAtlasTab(day.targetTab);
+    if (day.targetTab === 'world') {
+      setWorldContinent(day.worldContinent ?? 'all');
+    }
+    startFlashcardDeck(
+      deck,
+      isHi ? `दिन ${day.day}: ${day.titleHi}` : `Day ${day.day}: ${day.title}`
+    );
+  };
+
   const handleExitRecall = useCallback(() => {
     setWorkspaceMode('EXPLORE');
     setRecallRevealedId(null);
+    setOrderDrillOverlay(null);
     setQuizHighlight({});
     setFocusTarget(null);
     setSidebarOpen(true);
@@ -509,13 +1151,24 @@ export default function MappingHubClient() {
   const handleMapSelectLocation = useCallback(
     (loc: MapLocationWithQuestions) => {
       if (workspaceMode === 'RECALL') {
-        if (recallSubTab === 'PYQ_QUIZ') {
+        if (recallSubTab === 'PYQ_QUIZ' || recallSubTab === 'ORDER_DRILL') {
           setQuizPinTapEvent((prev) => ({
             loc,
             seq: (prev?.seq ?? 0) + 1,
           }));
         }
         return;
+      }
+
+      if (isTourActive) {
+        const stopIdx = resolvedTourStops.findIndex(
+          (s) => s.location.id === loc.id
+        );
+        if (stopIdx >= 0) {
+          setSelectedLocation(null);
+          setTourStopIndex(stopIdx);
+          return;
+        }
       }
 
       setSelectedLocation(loc);
@@ -527,7 +1180,7 @@ export default function MappingHubClient() {
         seq: Date.now(),
       });
     },
-    [workspaceMode, recallSubTab]
+    [workspaceMode, recallSubTab, isTourActive, resolvedTourStops]
   );
 
   const handleFocusLocation = useCallback((loc: MapLocationWithQuestions) => {
@@ -562,17 +1215,134 @@ export default function MappingHubClient() {
     [activeLayers]
   );
 
-  const activeFilterKey =
-    workspaceMode === 'RECALL'
-      ? `recall:${recallSubTab}:${atlasTab}:${quizPillar}:${pyqOnly}:${recallDeck.length}`
-      : `explore:${atlasTab}:${[...activeLayerArray].sort().join(',')}:${pyqOnly}:${searchQuery.trim().toLowerCase()}`;
+  const activeFilterKey = isSystemActive && resolvedSystem
+    ? `system:${activeSystemId}:${showSystemBasinExtras}:${resolvedSystem.visible.length}`
+    : isTourActive
+      ? `tour:${activeTourId}:${resolvedTourStops.length}`
+      : workspaceMode === 'RECALL'
+        ? recallSubTab === 'ORDER_DRILL' && orderDrillOverlay
+          ? `order:${orderDrillOverlay.axis}:${orderDrillOverlay.candidates.map((c) => c.loc.id).join(',')}`
+          : `recall:${recallSubTab}:${atlasTab}:${worldContinent}:${newsScope}:${quizPillar}:${pyqOnly}:${mustMemorizeOnly}:${recallDeck.length}`
+        : `explore:${mapRegion}:${atlasTab === 'world' ? worldContinent : atlasTab === 'news' ? newsScope : 'india'}:${[...activeLayerArray].sort().join(',')}:${pyqOnly}:${mustMemorizeOnly}:${searchQuery.trim().toLowerCase()}`;
 
   const isFlashcardActive =
     workspaceMode === 'RECALL' && recallSubTab === 'FLASHCARD';
+  const isOrderDrillActive =
+    workspaceMode === 'RECALL' && recallSubTab === 'ORDER_DRILL';
   const isPyqQuizActive =
     workspaceMode === 'RECALL' && recallSubTab === 'PYQ_QUIZ';
   const showRightInspector =
     workspaceMode === 'EXPLORE' && Boolean(selectedLocation);
+
+  const completedTourIdSet = useMemo(
+    () => new Set(mastery.completedTours),
+    [mastery.completedTours]
+  );
+
+  const handleStartOrderDrill = useCallback(() => {
+    setActiveSystemId(null);
+    setHoveredXRayState(null);
+    setActiveTourId(null);
+    setTourStopIndex(0);
+    setSelectedLocation(null);
+    setRecallRevealedId(null);
+    setQuizHighlight({});
+    setSpatialOrder('off');
+    setFocusTarget(null);
+    setRecallSubTab('ORDER_DRILL');
+    setWorkspaceMode('RECALL');
+    setSidebarOpen(false);
+    setHudPopover(null);
+  }, []);
+
+  const handleStartPyqQuiz = useCallback(() => {
+    setActiveSystemId(null);
+    setHoveredXRayState(null);
+    setActiveTourId(null);
+    setTourStopIndex(0);
+    setSelectedLocation(null);
+    setRecallRevealedId(null);
+    setOrderDrillOverlay(null);
+    setQuizHighlight({});
+    setSpatialOrder('off');
+    setFocusTarget(null);
+    setRecallSubTab('PYQ_QUIZ');
+    setWorkspaceMode('RECALL');
+    setSidebarOpen(false);
+    setHudPopover(null);
+  }, []);
+
+  useEffect(() => {
+    if (!hudPopover) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setHudPopover(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [hudPopover]);
+
+  const sharedSidebarProps: Omit<
+    AtlasSidebarProps,
+    'onCollapseDesktop' | 'onCloseMobile' | 'isMobileSheet'
+  > = {
+    workspaceTab,
+    onWorkspaceTabChange: setWorkspaceTab,
+    atlasTab,
+    onAtlasTabChange: handleAtlasTabChange,
+    worldContinent,
+    onWorldContinentChange: handleWorldContinentChange,
+    newsScope,
+    onNewsScopeChange: handleNewsScopeChange,
+    tabLocations,
+    visibleLocations,
+    activeLayers,
+    onToggleLayer: handleToggleLayer,
+    onLaunchTopicRecall: handleLaunchTopicRecall,
+    searchQuery,
+    onSearchQueryChange: setSearchQuery,
+    spatialOrder,
+    spatialRanks,
+    selectedLocationId: selectedLocation?.id ?? null,
+    lockedLocationIds,
+    onSelectLocation: handleMapSelectLocation,
+    weakCount: weakAllLocations.length,
+    onRecallWeakList: handleRecallWeakList,
+    masteredSlugs: masteredSlugSet,
+    activeSystemId,
+    onSelectSystem: handleSelectSystem,
+    userIsPro,
+    activeTourId,
+    completedTourIds: completedTourIdSet,
+    onStartTour: handleStartTour,
+    roadmapSummary,
+    onExploreRoadmapDay: handleExploreRoadmapDay,
+    onLaunchRoadmapDayTour: handleLaunchRoadmapDayTour,
+    onLaunchRoadmapDayRecall: handleLaunchRoadmapDayRecall,
+    quizModeUnlocked,
+    onStartFlashcards: handleLaunchActiveRecall,
+    onStartOrderDrill: handleStartOrderDrill,
+    onStartPyqQuiz: handleStartPyqQuiz,
+  };
+
+  const hasActiveFilter = mustMemorizeOnly || pyqOnly;
+  const activeFilterLabel = mustMemorizeOnly
+    ? isHi
+      ? 'रटना है'
+      : 'Must-Memorize'
+    : pyqOnly
+      ? isHi
+        ? 'PYQ'
+        : 'PYQ Hotspots'
+      : isHi
+        ? 'फ़िल्टर'
+        : 'Filter';
+
+  const firstActiveLayerMeta =
+    activeLayerArray.length > 0
+      ? SUB_CATEGORY_META[activeLayerArray[0]]
+      : null;
 
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#F6F1E7] text-[#1A1815] dark:bg-[#141311] dark:text-[#F3EFE6]">
@@ -590,25 +1360,8 @@ export default function MappingHubClient() {
         >
           <div className="h-full w-[310px]">
             <AtlasSidebar
-              atlasTab={atlasTab}
-              onAtlasTabChange={handleAtlasTabChange}
-              tabLocations={tabLocations}
-              visibleLocations={visibleLocations}
-              activeLayers={activeLayers}
-              onToggleLayer={handleToggleLayer}
-              onClearLayers={handleClearLayers}
-              onSelectAllLayers={handleSelectAllLayers}
-              onLaunchTopicRecall={handleLaunchTopicRecall}
-              searchQuery={searchQuery}
-              onSearchQueryChange={setSearchQuery}
-              spatialOrder={spatialOrder}
-              spatialRanks={spatialRanks}
-              selectedLocationId={selectedLocation?.id ?? null}
-              lockedLocationIds={lockedLocationIds}
-              onSelectLocation={handleMapSelectLocation}
+              {...sharedSidebarProps}
               onCollapseDesktop={() => setSidebarOpen(false)}
-              weakCount={weakTabLocations.length}
-              onRecallWeakList={handleRecallWeakList}
             />
           </div>
         </div>
@@ -623,27 +1376,10 @@ export default function MappingHubClient() {
             />
             <div className="relative z-10 h-full w-[86vw] max-w-[320px] shadow-2xl">
               <AtlasSidebar
-                atlasTab={atlasTab}
-                onAtlasTabChange={handleAtlasTabChange}
-                tabLocations={tabLocations}
-                visibleLocations={visibleLocations}
-                activeLayers={activeLayers}
-                onToggleLayer={handleToggleLayer}
-                onClearLayers={handleClearLayers}
-                onSelectAllLayers={handleSelectAllLayers}
-                onLaunchTopicRecall={handleLaunchTopicRecall}
-                searchQuery={searchQuery}
-                onSearchQueryChange={setSearchQuery}
-                spatialOrder={spatialOrder}
-                spatialRanks={spatialRanks}
-                selectedLocationId={selectedLocation?.id ?? null}
-                lockedLocationIds={lockedLocationIds}
-                onSelectLocation={handleMapSelectLocation}
+                {...sharedSidebarProps}
                 onCollapseDesktop={() => setMobileSidebarOpen(false)}
                 onCloseMobile={() => setMobileSidebarOpen(false)}
                 isMobileSheet
-                weakCount={weakTabLocations.length}
-                onRecallWeakList={handleRecallWeakList}
               />
             </div>
           </div>
@@ -665,6 +1401,11 @@ export default function MappingHubClient() {
           ) : (
             <InteractiveMapCanvas
               region={mapRegion}
+              worldContinent={
+                !isTourActive && atlasTab === 'world'
+                  ? worldContinent
+                  : undefined
+              }
               filterKey={activeFilterKey}
               locations={visibleLocations}
               selectedLocationId={
@@ -676,6 +1417,7 @@ export default function MappingHubClient() {
               mapStyle={mapStyle}
               showInlineLabels={showInlineLabels}
               showStateBorders={showStateBorders}
+              showReferenceLines={showReferenceLines}
               hideLabelsForQuiz={workspaceMode === 'RECALL'}
               recallTargetId={activeRecallCard?.id ?? null}
               recallRevealedId={
@@ -685,20 +1427,53 @@ export default function MappingHubClient() {
                     ? (quizHighlight.correctLocationId ?? null)
                     : null
               }
-              hasBottomRecallBar={isFlashcardActive}
+              activeTourStopId={activeTourStop?.location.id ?? null}
+              highlightedLinkedRivers={activeHighlightedLinkedRivers}
+              stateXRayEnabled={
+                workspaceMode === 'RECALL'
+                  ? Boolean(recallRevealedId)
+                  : stateXRayEnabled
+              }
+              highlightedStates={effectiveXRayStates}
+              pulsedStateName={hoveredXRayState}
+              highlightedMountains={effectiveHighlightedMountains}
+              orderDrillOverlay={
+                isOrderDrillActive && quizModeUnlocked
+                  ? orderDrillOverlay
+                  : null
+              }
+              hasBottomRecallBar={
+                isFlashcardActive ||
+                isTourActive ||
+                isOrderDrillActive ||
+                isSystemActive
+              }
               hasRightInspector={showRightInspector || isPyqQuizActive}
               quizHighlight={quizHighlight}
               lockedLocationIds={lockedLocationIds}
-              spatialOrder={workspaceMode === 'EXPLORE' ? spatialOrder : 'off'}
+              spatialOrder={
+                workspaceMode === 'EXPLORE' && !isTourActive
+                  ? spatialOrder
+                  : 'off'
+              }
               onSelectLocation={handleMapSelectLocation}
             />
           )}
 
+          {/* Dismiss open HUD popover on outside click */}
+          {hudPopover && (
+            <div
+              aria-hidden="true"
+              onClick={() => setHudPopover(null)}
+              className="fixed inset-0 z-[21]"
+            />
+          )}
+
           {/* ============================================================== */}
-          {/* Floating Translucent Ivory / Frosted-Glass Top HUD Bar         */}
+          {/* Ultra-Minimal Floating Map Controls (2 Clean Popovers + Chip)  */}
           {/* ============================================================== */}
-          <div className="pointer-events-none absolute inset-x-3 top-3 z-[22] flex flex-wrap items-center justify-between gap-2">
-            {/* Left Cluster: Sidebar Toggle + Active Layers OR Recall Switcher */}
+          <div className="pointer-events-none absolute inset-x-3 top-3 z-[22] flex items-start justify-between gap-2">
+            {/* Top-Left: Sidebar Trigger + Single Slim Active Layers Chip OR Recall Switcher */}
             <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
               {/* Mobile Sidebar Trigger */}
               <button
@@ -707,7 +1482,7 @@ export default function MappingHubClient() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 px-3 py-1.5 text-xs font-semibold text-[#1A1815] shadow-md backdrop-blur-md transition hover:border-[#14532D]/50 dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6] lg:hidden"
               >
                 <PanelLeftOpen className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
-                <span>{isHi ? 'परतें' : 'Atlas'}</span>
+                <span>{isHi ? 'एटलस' : 'Atlas'}</span>
                 {activeLayers.size > 0 && (
                   <span className="rounded-full bg-[#14532D] px-1.5 py-0.2 font-mono text-[10px] font-bold text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]">
                     {activeLayers.size}
@@ -723,12 +1498,12 @@ export default function MappingHubClient() {
                   className="hidden items-center gap-1.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 px-3 py-1.5 text-xs font-semibold text-[#1A1815] shadow-md backdrop-blur-md transition hover:border-[#14532D]/50 hover:text-[#14532D] dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6] lg:inline-flex"
                 >
                   <PanelLeftOpen className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
-                  <span>{isHi ? 'सिलेबस पैनल' : 'Syllabus Layers'}</span>
+                  <span>{isHi ? 'एटलस पैनल' : 'Atlas'}</span>
                 </button>
               )}
 
               {workspaceMode === 'RECALL' ? (
-                /* Recall Mode Switcher: Flashcard Recall | PYQ Map Quiz + Exit */
+                /* Recall Mode Switcher: Flashcard Recall | Order Drill | PYQ Map Quiz + Exit */
                 <div className="flex flex-wrap items-center gap-1.5">
                   <div
                     role="tablist"
@@ -741,6 +1516,7 @@ export default function MappingHubClient() {
                       aria-selected={recallSubTab === 'FLASHCARD'}
                       onClick={() => {
                         setRecallSubTab('FLASHCARD');
+                        setOrderDrillOverlay(null);
                         setQuizHighlight({});
                         if (recallDeck.length === 0) {
                           handleLaunchActiveRecall();
@@ -754,8 +1530,31 @@ export default function MappingHubClient() {
                     >
                       <Zap className="h-3 w-3" />
                       <span>
-                        {isHi ? 'फ़्लैशकार्ड रिकॉल' : 'Flashcard Recall'}
+                        {isHi ? 'फ़्लैशकार्ड' : 'Flashcards'}
                       </span>
+                    </button>
+
+                    <button
+                      role="tab"
+                      type="button"
+                      aria-selected={recallSubTab === 'ORDER_DRILL'}
+                      onClick={() => {
+                        setRecallSubTab('ORDER_DRILL');
+                        setRecallRevealedId(null);
+                        setQuizHighlight({});
+                        setFocusTarget(null);
+                      }}
+                      className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                        recallSubTab === 'ORDER_DRILL'
+                          ? 'bg-[#14532D] text-[#FBF8F1] shadow-sm dark:bg-[#34A876] dark:text-[#141311]'
+                          : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                      }`}
+                    >
+                      <ListOrdered className="h-3 w-3" />
+                      <span>{isHi ? 'N→S / W→E क्रम' : 'Order Drill'}</span>
+                      {!quizModeUnlocked && (
+                        <Lock className="h-2.5 w-2.5 opacity-80" />
+                      )}
                     </button>
 
                     <button
@@ -764,6 +1563,8 @@ export default function MappingHubClient() {
                       aria-selected={recallSubTab === 'PYQ_QUIZ'}
                       onClick={() => {
                         setRecallSubTab('PYQ_QUIZ');
+                        setRecallRevealedId(null);
+                        setOrderDrillOverlay(null);
                         setFocusTarget(null);
                       }}
                       className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition ${
@@ -773,7 +1574,7 @@ export default function MappingHubClient() {
                       }`}
                     >
                       <Crosshair className="h-3 w-3" />
-                      <span>{isHi ? 'PYQ मैप क्विज़' : 'PYQ Map Quiz'}</span>
+                      <span>{isHi ? 'PYQ क्विज़' : 'PYQ Quiz'}</span>
                       {!quizModeUnlocked && <Lock className="h-2.5 w-2.5 opacity-80" />}
                     </button>
                   </div>
@@ -784,236 +1585,441 @@ export default function MappingHubClient() {
                     className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 px-2.5 py-1.5 text-[11px] font-semibold text-[#5C564C] shadow-md backdrop-blur-md transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
                   >
                     <X className="h-3 w-3" />
-                    <span>{isHi ? 'एटलस' : 'Exit Recall'}</span>
+                    <span>{isHi ? 'बाहर' : 'Exit'}</span>
                   </button>
                 </div>
               ) : (
-                /* Explore Mode: Active Multi-Layer Pills */
-                <div className="hidden flex-wrap items-center gap-1 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/90 px-2 py-1 shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/90 md:inline-flex">
-                  {activeLayerArray.length === 0 ? (
-                    <span className="px-1.5 font-mono text-[10px] font-medium text-[#5C564C] dark:text-[#A39B8E]">
-                      {isHi ? 'कोई परत सक्रिय नहीं' : 'No active layers'}
-                    </span>
-                  ) : (
-                    <>
-                      {activeLayerArray.slice(0, 4).map((sc) => {
-                        const meta = SUB_CATEGORY_META[sc];
-                        const swatch = getSubCategorySwatchColor(sc);
-                        return (
-                          <button
-                            key={sc}
-                            type="button"
-                            onClick={() => handleToggleLayer(sc)}
-                            title={`Hide ${meta.label}`}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DED5C3]/80 bg-[#F6F1E7] px-2 py-0.5 text-[11px] font-semibold text-[#1A1815] transition hover:border-[#B45309]/40 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
-                          >
-                            <span
-                              className="h-2 w-2 rounded-full"
-                              style={{ backgroundColor: swatch }}
-                            />
-                            <span>{isHi ? meta.label_hi : meta.label}</span>
-                            <X className="h-2.5 w-2.5 text-[#5C564C] dark:text-[#A39B8E]" />
-                          </button>
-                        );
-                      })}
-                      {activeLayerArray.length > 4 && (
-                        <span className="px-1 font-mono text-[10px] font-semibold text-[#5C564C]">
-                          +{activeLayerArray.length - 4}
+                /* Explore Mode: Single Slim Translucent Active Layers Summary Chip */
+                <div className="relative">
+                  <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 px-2.5 py-1.5 text-[11px] font-semibold text-[#1A1815] shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6]">
+                    {activeLayerArray.length === 0 ? (
+                      <span className="text-[#5C564C] dark:text-[#A39B8E]">
+                        {isHi ? 'कोई परत सक्रिय नहीं' : 'No active layers'}
+                      </span>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            activeLayerArray.length > 1 &&
+                            setHudPopover((prev) =>
+                              prev === 'layers' ? null : 'layers'
+                            )
+                          }
+                          className={`inline-flex items-center gap-1.5 ${
+                            activeLayerArray.length > 1 ? 'cursor-pointer' : 'cursor-default'
+                          }`}
+                        >
+                          <span
+                            className="h-2 w-2 shrink-0 rounded-full"
+                            style={{
+                              backgroundColor: getSubCategorySwatchColor(
+                                activeLayerArray[0]
+                              ),
+                            }}
+                          />
+                          <span className="max-w-[140px] truncate">
+                            {firstActiveLayerMeta
+                              ? isHi
+                                ? firstActiveLayerMeta.label_hi
+                                : firstActiveLayerMeta.label
+                              : activeLayerArray[0]}
+                          </span>
+                          {activeLayerArray.length > 1 && (
+                            <span className="inline-flex items-center gap-0.5 rounded-md bg-[#14532D]/12 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#14532D] dark:bg-[#34A876]/18 dark:text-[#6EE7B7]">
+                              +{activeLayerArray.length - 1}
+                              <ChevronDown className="h-2.5 w-2.5" />
+                            </span>
+                          )}
+                        </button>
+                        <span className="text-[#DED5C3] dark:text-[#3A352D]">·</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleClearLayers();
+                            setHudPopover(null);
+                          }}
+                          className="font-mono text-[10px] font-semibold text-[#5C564C] transition hover:text-[#B45309] dark:text-[#A39B8E] dark:hover:text-[#D99B43]"
+                        >
+                          {isHi ? 'साफ़ करें' : 'Clear'}
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Expandable Active Layers Dropdown (only when >1 layer active) */}
+                  {hudPopover === 'layers' && activeLayerArray.length > 1 && (
+                    <div className="absolute left-0 top-full mt-1.5 w-60 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 p-2.5 shadow-xl backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
+                      <div className="mb-1.5 flex items-center justify-between px-1">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                          {isHi
+                            ? `सक्रिय परतें (${activeLayerArray.length})`
+                            : `Active Layers (${activeLayerArray.length})`}
                         </span>
-                      )}
-                    </>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleClearLayers();
+                            setHudPopover(null);
+                          }}
+                          className="font-mono text-[10px] font-semibold text-[#B45309] hover:underline dark:text-[#D99B43]"
+                        >
+                          {isHi ? 'सभी हटाएँ' : 'Clear all'}
+                        </button>
+                      </div>
+                      <div className="max-h-56 space-y-1 overflow-y-auto">
+                        {activeLayerArray.map((sc) => {
+                          const meta = SUB_CATEGORY_META[sc];
+                          if (!meta) return null;
+                          return (
+                            <button
+                              key={sc}
+                              type="button"
+                              onClick={() => handleToggleLayer(sc)}
+                              className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-medium text-[#1A1815] transition hover:bg-[#EDE6D6]/70 dark:text-[#F3EFE6] dark:hover:bg-[#26231E]"
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                <span
+                                  className="h-2 w-2 shrink-0 rounded-full"
+                                  style={{
+                                    backgroundColor:
+                                      getSubCategorySwatchColor(sc),
+                                  }}
+                                />
+                                <span className="truncate">
+                                  {isHi ? meta.label_hi : meta.label}
+                                </span>
+                              </span>
+                              <X className="h-3 w-3 shrink-0 text-[#5C564C] dark:text-[#A39B8E]" />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   )}
                 </div>
               )}
             </div>
 
-            {/* Right Cluster: Basemap Switch + Spatial Order + PYQ Only + Recall CTA */}
-            <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
-              {/* 3-Way Basemap Switch: Relief | Topo | Satellite */}
-              <div
-                role="group"
-                aria-label="Atlas basemap style"
-                className="inline-flex items-center gap-0.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 p-0.5 shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/92"
-              >
-                {(
-                  [
-                    {
-                      key: 'relief',
-                      label: isHi ? 'रिलीफ़' : 'Relief',
-                      Icon: Mountain,
-                    },
-                    {
-                      key: 'topo',
-                      label: isHi ? 'टोपो' : 'Topo',
-                      Icon: Layers,
-                    },
-                    {
-                      key: 'satellite',
-                      label: isHi ? 'सैटेलाइट' : 'Satellite',
-                      Icon: Satellite,
-                    },
-                  ] as const
-                ).map(({ key, label, Icon }) => {
-                  const active = mapStyle === key;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => setMapStyle(key)}
-                      aria-pressed={active}
-                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition sm:px-2.5 ${
-                        active
-                          ? 'bg-[#14532D] text-[#FBF8F1] shadow-sm dark:bg-[#34A876] dark:text-[#141311]'
-                          : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+            {/* Top-Right: Just 2 Crisp Floating Popover Buttons (Filter + Map Controls) */}
+            <div className="pointer-events-auto flex items-center gap-1.5">
+              {/* 1. Filter Popover Pill (All | 🔥 Must-Memorize | PYQ Hotspots) */}
+              {!isFlashcardActive && !isTourActive && (
+                <div className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={hudPopover === 'filter'}
+                    onClick={() =>
+                      setHudPopover((prev) =>
+                        prev === 'filter' ? null : 'filter'
+                      )
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition ${
+                      hasActiveFilter
+                        ? 'border-[#B45309]/60 bg-[#FBF8F1]/96 text-[#9A3412] dark:border-[#D99B43]/60 dark:bg-[#1D1B18]/96 dark:text-[#FBBF24]'
+                        : 'border-[#DED5C3]/95 bg-[#FBF8F1]/92 text-[#1A1815] hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6]'
+                    }`}
+                  >
+                    <Flame className="h-3.5 w-3.5 text-[#B45309] dark:text-[#D99B43]" />
+                    <span>{activeFilterLabel}</span>
+                    {hasActiveFilter && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#D97706] dark:bg-[#FBBF24]" />
+                    )}
+                    <ChevronDown
+                      className={`h-3 w-3 opacity-70 transition-transform ${
+                        hudPopover === 'filter' ? 'rotate-180' : ''
                       }`}
-                    >
-                      <Icon className="h-3 w-3" />
-                      <span className="hidden sm:inline">{label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Inline Labels Toggle (Explore Mode — Always Auto-Hidden in Recall) */}
-              {workspaceMode === 'EXPLORE' && (
-                <button
-                  type="button"
-                  onClick={() => setShowInlineLabels((prev) => !prev)}
-                  aria-pressed={showInlineLabels}
-                  title="Toggle inline labels on rivers, ranges & plateaus"
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition ${
-                    showInlineLabels
-                      ? 'border-[#14532D]/55 bg-[#FBF8F1]/95 text-[#14532D] dark:border-[#34A876]/55 dark:bg-[#1D1B18]/95 dark:text-[#6EE7B7]'
-                      : 'border-[#DED5C3]/95 bg-[#FBF8F1]/90 text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18]/90 dark:text-[#A39B8E]'
-                  }`}
-                >
-                  <Tag className="h-3 w-3" />
-                  <span className="hidden sm:inline">
-                    {isHi ? 'लेबल' : 'Labels'}
-                  </span>
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      showInlineLabels
-                        ? 'bg-[#14532D] dark:bg-[#34A876]'
-                        : 'bg-[#DED5C3] dark:bg-[#3A352D]'
-                    }`}
-                  />
-                </button>
-              )}
-
-              {/* Official Survey of India States Overlay Toggle (India Region) */}
-              {mapRegion === 'india' && (
-                <button
-                  type="button"
-                  onClick={() => setShowStateBorders((prev) => !prev)}
-                  aria-pressed={showStateBorders}
-                  title="Toggle India state & UT borders"
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition ${
-                    showStateBorders
-                      ? 'border-[#14532D]/55 bg-[#FBF8F1]/95 text-[#14532D] dark:border-[#34A876]/55 dark:bg-[#1D1B18]/95 dark:text-[#6EE7B7]'
-                      : 'border-[#DED5C3]/95 bg-[#FBF8F1]/90 text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18]/90 dark:text-[#A39B8E]'
-                  }`}
-                >
-                  <MapIcon className="h-3 w-3" />
-                  <span className="hidden sm:inline">
-                    {isHi ? 'राज्य' : 'States'}
-                  </span>
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      showStateBorders
-                        ? 'bg-[#14532D] dark:bg-[#34A876]'
-                        : 'bg-[#DED5C3] dark:bg-[#3A352D]'
-                    }`}
-                  />
-                </button>
-              )}
-
-              {/* Spatial Order Toggle: N→S | W→E | Off (Explore Mode) */}
-              {workspaceMode === 'EXPLORE' && (
-                <div
-                  role="group"
-                  aria-label="Spatial order overlay"
-                  className="inline-flex items-center gap-0.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 p-0.5 shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/92"
-                >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSpatialOrder((prev) => (prev === 'ns' ? 'off' : 'ns'))
-                    }
-                    aria-pressed={spatialOrder === 'ns'}
-                    className={`inline-flex items-center gap-0.5 rounded-lg px-2 py-1.5 font-mono text-[11px] font-bold transition ${
-                      spatialOrder === 'ns'
-                        ? 'bg-[#14532D] text-[#FBF8F1] shadow-sm dark:bg-[#34A876] dark:text-[#141311]'
-                        : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                    }`}
-                  >
-                    <ArrowDown className="h-3 w-3" />
-                    <span>N→S</span>
+                    />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSpatialOrder((prev) => (prev === 'we' ? 'off' : 'we'))
-                    }
-                    aria-pressed={spatialOrder === 'we'}
-                    className={`inline-flex items-center gap-0.5 rounded-lg px-2 py-1.5 font-mono text-[11px] font-bold transition ${
-                      spatialOrder === 'we'
-                        ? 'bg-[#14532D] text-[#FBF8F1] shadow-sm dark:bg-[#34A876] dark:text-[#141311]'
-                        : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                    }`}
-                  >
-                    <ArrowRight className="h-3 w-3" />
-                    <span>W→E</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSpatialOrder('off')}
-                    aria-pressed={spatialOrder === 'off'}
-                    className={`rounded-lg px-2 py-1.5 font-mono text-[10.5px] font-semibold transition ${
-                      spatialOrder === 'off'
-                        ? 'bg-[#EDE6D6] text-[#1A1815] dark:bg-[#26231E] dark:text-[#F3EFE6]'
-                        : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E]'
-                    }`}
-                  >
-                    Off
-                  </button>
+
+                  {hudPopover === 'filter' && (
+                    <div className="absolute right-0 top-full mt-1.5 w-56 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 p-2 shadow-xl backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
+                      <div className="mb-1 px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                        {isHi ? 'स्थान फ़िल्टर' : 'Filter Pins'}
+                      </div>
+                      <div className="space-y-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMustMemorizeOnly(false);
+                            setPyqOnly(false);
+                            setFocusTarget(null);
+                            setHudPopover(null);
+                          }}
+                          className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
+                            !hasActiveFilter
+                              ? 'bg-[#14532D] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]'
+                              : 'text-[#1A1815] hover:bg-[#EDE6D6]/70 dark:text-[#F3EFE6] dark:hover:bg-[#26231E]'
+                          }`}
+                        >
+                          <span>{isHi ? 'सभी स्थान' : 'All'}</span>
+                          {!hasActiveFilter && <Check className="h-3.5 w-3.5" />}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMustMemorizeOnly(true);
+                            setPyqOnly(false);
+                            setFocusTarget(null);
+                            setHudPopover(null);
+                          }}
+                          className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
+                            mustMemorizeOnly
+                              ? 'bg-[#9A3412] text-[#FBF8F1] dark:bg-[#D99B43] dark:text-[#141311]'
+                              : 'text-[#1A1815] hover:bg-[#EDE6D6]/70 dark:text-[#F3EFE6] dark:hover:bg-[#26231E]'
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-1.5">
+                            <span>🔥</span>
+                            <span>{isHi ? 'रटना है' : 'Must-Memorize'}</span>
+                          </span>
+                          <span className="font-mono text-[10px] opacity-80 tabular-nums">
+                            {mustMemorizePoolCount}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPyqOnly(true);
+                            setMustMemorizeOnly(false);
+                            setFocusTarget(null);
+                            setHudPopover(null);
+                          }}
+                          className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition ${
+                            pyqOnly
+                              ? 'bg-[#B45309] text-[#FBF8F1] dark:bg-[#D99B43] dark:text-[#141311]'
+                              : 'text-[#1A1815] hover:bg-[#EDE6D6]/70 dark:text-[#F3EFE6] dark:hover:bg-[#26231E]'
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-1.5">
+                            <Flame className="h-3.5 w-3.5" />
+                            <span>{isHi ? 'PYQ हॉटस्पॉट' : 'PYQ Hotspots'}</span>
+                          </span>
+                          {pyqOnly && <Check className="h-3.5 w-3.5" />}
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
-              {/* PYQ Hotspots Only Pill */}
-              {!isFlashcardActive && (
+              {/* 2. Map Controls Popover Button (Basemaps + Switches + Order Badges) */}
+              <div className="relative">
                 <button
                   type="button"
-                  onClick={() => {
-                    setPyqOnly((prev) => !prev);
-                    setFocusTarget(null);
-                  }}
-                  aria-pressed={pyqOnly}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition ${
-                    pyqOnly
-                      ? 'border-[#B45309] bg-[#B45309] text-[#FBF8F1] dark:border-[#D99B43] dark:bg-[#D99B43] dark:text-[#141311]'
-                      : 'border-[#DED5C3]/95 bg-[#FBF8F1]/92 text-[#5C564C] hover:border-[#B45309]/50 hover:text-[#B45309] dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#A39B8E]'
+                  aria-expanded={hudPopover === 'controls'}
+                  onClick={() =>
+                    setHudPopover((prev) =>
+                      prev === 'controls' ? null : 'controls'
+                    )
+                  }
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition ${
+                    hudPopover === 'controls'
+                      ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
+                      : 'border-[#DED5C3]/95 bg-[#FBF8F1]/92 text-[#1A1815] hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6]'
                   }`}
                 >
-                  <Flame className="h-3.5 w-3.5" />
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">
-                    {isHi ? 'केवल PYQ हॉटस्पॉट्स' : 'PYQ Hotspots Only'}
+                    {isHi ? 'मैप नियंत्रण' : 'Map Controls'}
                   </span>
-                  <span className="sm:hidden">PYQ</span>
                 </button>
-              )}
 
-              {/* Quick Recall Mode Launch CTA (Explore Mode) */}
-              {workspaceMode === 'EXPLORE' && (
-                <button
-                  type="button"
-                  onClick={handleLaunchActiveRecall}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#D97706]/50 bg-[#D97706] px-3 py-1.5 text-[11px] font-semibold text-[#FBF8F1] shadow-md transition hover:bg-[#B45309] dark:border-[#D99B43]/50 dark:bg-[#D99B43] dark:text-[#141311]"
-                >
-                  <Zap className="h-3.5 w-3.5" />
-                  <span>{isHi ? 'रिकॉल मोड' : 'Recall Mode'}</span>
-                </button>
-              )}
+                {hudPopover === 'controls' && (
+                  <div className="absolute right-0 top-full mt-1.5 w-[276px] space-y-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 p-3 shadow-xl backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
+                    {/* Basemap Switcher */}
+                    <div>
+                      <div className="mb-1.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                        {isHi ? 'बेसमैप शैली' : 'Basemap Style'}
+                      </div>
+                      <div className="grid grid-cols-2 gap-1">
+                        {(
+                          [
+                            {
+                              key: 'parchment',
+                              label: isHi ? 'पार्चमेंट' : 'Parchment',
+                              Icon: BookOpen,
+                            },
+                            {
+                              key: 'relief',
+                              label: isHi ? 'रिलीफ़' : 'Relief',
+                              Icon: Mountain,
+                            },
+                            {
+                              key: 'topo',
+                              label: isHi ? 'टोपो' : 'Topo',
+                              Icon: Layers,
+                            },
+                            {
+                              key: 'satellite',
+                              label: isHi ? 'सैटेलाइट' : 'Satellite',
+                              Icon: Satellite,
+                            },
+                          ] as const
+                        ).map(({ key, label, Icon }) => {
+                          const active = mapStyle === key;
+                          return (
+                            <button
+                              key={key}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => setMapStyle(key)}
+                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition ${
+                                active
+                                  ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
+                                  : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                              }`}
+                            >
+                              <Icon className="h-3 w-3 shrink-0" />
+                              <span>{label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Clean Toggle Switches */}
+                    <div className="space-y-1.5 border-t border-[#DED5C3]/80 pt-2.5 dark:border-[#2E2A24]">
+                      {mapRegion === 'india' && (
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={showStateBorders}
+                          onClick={() => setShowStateBorders((prev) => !prev)}
+                          className="flex w-full items-center justify-between rounded-lg px-1.5 py-1 text-xs font-medium text-[#1A1815] transition hover:bg-[#EDE6D6]/60 dark:text-[#F3EFE6] dark:hover:bg-[#26231E]"
+                        >
+                          <span>{isHi ? 'राज्य सीमाएँ' : 'State Borders'}</span>
+                          <span
+                            className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition ${
+                              showStateBorders
+                                ? 'bg-[#14532D] dark:bg-[#34A876]'
+                                : 'bg-[#DED5C3] dark:bg-[#3A352D]'
+                            }`}
+                          >
+                            <span
+                              className={`h-3 w-3 rounded-full bg-[#FBF8F1] transition-transform ${
+                                showStateBorders ? 'translate-x-3' : 'translate-x-0'
+                              }`}
+                            />
+                          </span>
+                        </button>
+                      )}
+
+                      {workspaceMode === 'EXPLORE' && (
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={showInlineLabels}
+                          onClick={() => setShowInlineLabels((prev) => !prev)}
+                          className="flex w-full items-center justify-between rounded-lg px-1.5 py-1 text-xs font-medium text-[#1A1815] transition hover:bg-[#EDE6D6]/60 dark:text-[#F3EFE6] dark:hover:bg-[#26231E]"
+                        >
+                          <span>{isHi ? 'मैप लेबल' : 'Map Labels'}</span>
+                          <span
+                            className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition ${
+                              showInlineLabels
+                                ? 'bg-[#14532D] dark:bg-[#34A876]'
+                                : 'bg-[#DED5C3] dark:bg-[#3A352D]'
+                            }`}
+                          >
+                            <span
+                              className={`h-3 w-3 rounded-full bg-[#FBF8F1] transition-transform ${
+                                showInlineLabels ? 'translate-x-3' : 'translate-x-0'
+                              }`}
+                            />
+                          </span>
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={showReferenceLines}
+                        onClick={() => setShowReferenceLines((prev) => !prev)}
+                        className="flex w-full items-center justify-between rounded-lg px-1.5 py-1 text-xs font-medium text-[#1A1815] transition hover:bg-[#EDE6D6]/60 dark:text-[#F3EFE6] dark:hover:bg-[#26231E]"
+                      >
+                        <span>
+                          {isHi ? 'कर्क व IST रेखाएँ' : 'Tropic & IST Lines'}
+                        </span>
+                        <span
+                          className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition ${
+                            showReferenceLines
+                              ? 'bg-[#C2410C] dark:bg-[#FB923C]'
+                              : 'bg-[#DED5C3] dark:bg-[#3A352D]'
+                          }`}
+                        >
+                          <span
+                            className={`h-3 w-3 rounded-full bg-[#FBF8F1] transition-transform ${
+                              showReferenceLines ? 'translate-x-3' : 'translate-x-0'
+                            }`}
+                          />
+                        </span>
+                      </button>
+
+                      {mapRegion === 'india' && workspaceMode === 'EXPLORE' && (
+                        <button
+                          type="button"
+                          role="switch"
+                          aria-checked={stateXRayEnabled}
+                          onClick={() => setStateXRayEnabled((prev) => !prev)}
+                          className="flex w-full items-center justify-between rounded-lg px-1.5 py-1 text-xs font-medium text-[#1A1815] transition hover:bg-[#EDE6D6]/60 dark:text-[#F3EFE6] dark:hover:bg-[#26231E]"
+                        >
+                          <span>{isHi ? 'स्टेट X-Ray' : 'State X-Ray'}</span>
+                          <span
+                            className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition ${
+                              stateXRayEnabled
+                                ? 'bg-[#B91C1C] dark:bg-red-500'
+                                : 'bg-[#DED5C3] dark:bg-[#3A352D]'
+                            }`}
+                          >
+                            <span
+                              className={`h-3 w-3 rounded-full bg-[#FBF8F1] transition-transform ${
+                                stateXRayEnabled ? 'translate-x-3' : 'translate-x-0'
+                              }`}
+                            />
+                          </span>
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Spatial Order Badges: Off | N→S | W→E */}
+                    {workspaceMode === 'EXPLORE' && (
+                      <div className="border-t border-[#DED5C3]/80 pt-2.5 dark:border-[#2E2A24]">
+                        <div className="mb-1.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                          {isHi ? 'क्रम बैज' : 'Order Badges'}
+                        </div>
+                        <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-0.5 dark:border-[#2E2A24] dark:bg-[#141311]">
+                          {(
+                            [
+                              { key: 'off', label: isHi ? 'बंद' : 'Off' },
+                              { key: 'ns', label: 'N→S' },
+                              { key: 'we', label: 'W→E' },
+                            ] as const
+                          ).map(({ key, label }) => {
+                            const active = spatialOrder === key;
+                            return (
+                              <button
+                                key={key}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => setSpatialOrder(key)}
+                                className={`rounded-lg py-1 font-mono text-[11px] font-bold transition ${
+                                  active
+                                    ? 'bg-[#14532D] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]'
+                                    : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                                }`}
+                              >
+                                {label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
@@ -1049,7 +2055,8 @@ export default function MappingHubClient() {
                     onClick={() => {
                       setSearchQuery('');
                       setPyqOnly(false);
-                      handleSelectAllLayers();
+                      setMustMemorizeOnly(false);
+                      handleSelectTabLayers();
                     }}
                     className="mt-3.5 inline-flex items-center gap-1.5 rounded-xl bg-[#14532D] px-4 py-2 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#114526] dark:bg-[#34A876] dark:text-[#141311]"
                   >
@@ -1065,6 +2072,18 @@ export default function MappingHubClient() {
           {workspaceMode === 'EXPLORE' && (
             <LocationDetailDrawer
               location={selectedLocation}
+              allLocations={locations}
+              linkedRivers={selectedLinkedRivers}
+              linkedRiversHighlighted={highlightLinkedRivers}
+              onToggleHighlightLinkedRivers={() =>
+                setHighlightLinkedRivers((prev) => !prev)
+              }
+              xrayStates={selectedCorridor.states}
+              linkedMountains={selectedCorridor.linkedMountains}
+              stateXRayEnabled={stateXRayEnabled}
+              onToggleStateXRay={() => setStateXRayEnabled((prev) => !prev)}
+              onHoverXRayState={setHoveredXRayState}
+              onJumpToLocation={handleJumpToLocation}
               isLocked={
                 selectedLocation
                   ? !canAccessMapLocation(
@@ -1087,6 +2106,83 @@ export default function MappingHubClient() {
           )}
 
           {/* ============================================================== */}
+          {/* SYSTEM X-RAY ISOLATION RIBBON (Floating Bottom Bar)            */}
+          {/* ============================================================== */}
+          {isSystemActive && activeSystem && resolvedSystem && (
+            <div
+              className={`pointer-events-none absolute inset-x-3 bottom-3 z-[24] transition-all duration-200 ${
+                showRightInspector ? 'lg:pr-[412px]' : ''
+              }`}
+            >
+              <SystemXRayRibbon
+                system={activeSystem}
+                activeStates={activeSystemStates}
+                basinScope={systemBasinScope}
+                onBasinScopeChange={setSystemBasinScope}
+                mountains={resolvedSystem.mountains}
+                showBasinExtras={showSystemBasinExtras}
+                basinExtrasCount={resolvedSystem.extrasCount}
+                onToggleBasinExtras={() =>
+                  setShowSystemBasinExtras((prev) => !prev)
+                }
+                hoveredStateName={hoveredXRayState}
+                onHoverState={setHoveredXRayState}
+                onFocusMountain={(mLoc) => {
+                  setSelectedLocation(mLoc);
+                  setFocusTarget({
+                    lat: mLoc.lat,
+                    lng: mLoc.lng,
+                    zoom: Math.max(mLoc.zoom_level, 6),
+                    location: mLoc,
+                    duration: 0.75,
+                    seq: Date.now(),
+                  });
+                }}
+                onLaunchSystemRecall={handleLaunchSystemRecall}
+                onExitIsolation={() => handleSelectSystem(null)}
+              />
+            </div>
+          )}
+
+          {/* ============================================================== */}
+          {/* GUIDED ANIMATED STORY TOUR PLAYER (Floating Bottom Bar)        */}
+          {/* ============================================================== */}
+          {isTourActive && activeTour && (
+            <div
+              className={`pointer-events-none absolute inset-x-3 bottom-3 z-[24] transition-all duration-200 ${
+                showRightInspector ? 'lg:pr-[412px]' : ''
+              }`}
+            >
+              <GuidedTourPlayer
+                tour={activeTour}
+                stops={resolvedTourStops}
+                currentIndex={tourStopIndex}
+                onIndexChange={(nextIdx) => {
+                  setSelectedLocation(null);
+                  setTourStopIndex(nextIdx);
+                }}
+                onExitTour={handleExitTour}
+                onOpenTourPicker={() => {
+                  setWorkspaceTab('tours');
+                  setSidebarOpen(true);
+                  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                    setMobileSidebarOpen(true);
+                  }
+                }}
+                onInspectLocation={(loc) => setSelectedLocation(loc)}
+                onTestTourRecall={(tourLocs, tourLabel) =>
+                  startFlashcardDeck(tourLocs, tourLabel)
+                }
+                shortcutsDisabled={
+                  Boolean(activePracticeSession) ||
+                  Boolean(selectedLocation) ||
+                  upgradeModal.open
+                }
+              />
+            </div>
+          )}
+
+          {/* ============================================================== */}
           {/* RECALL TAB 1: Floating Bottom Flashcard Recall Bar             */}
           {/* ============================================================== */}
           {isFlashcardActive && (
@@ -1104,12 +2200,61 @@ export default function MappingHubClient() {
                     isHi ? 'चूके हुए कार्ड' : 'Missed Cards Retry'
                   )
                 }
-                onWeakListMutated={() => setWeakIdsVersion((v) => v + 1)}
+                onMarkMastered={handleMarkLocationMastered}
+                onMarkWeak={handleMarkLocationWeak}
                 onRevealStateChange={setRecallRevealedId}
                 shortcutsDisabled={
-                  Boolean(activePracticeSession) || upgradeModal.open
+                  Boolean(activePracticeSession) ||
+                  upgradeModal.open
                 }
               />
+            </div>
+          )}
+
+          {/* ============================================================== */}
+          {/* RECALL TAB 2: Interactive UPSC N→S / W→E Spatial Order Drill   */}
+          {/* ============================================================== */}
+          {isOrderDrillActive && (
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[24]">
+              {!quizModeUnlocked ? (
+                <div className="pointer-events-auto mx-auto flex w-full max-w-2xl flex-col justify-between gap-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 p-4 shadow-2xl backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97 sm:flex-row sm:items-center">
+                  <div className="min-w-0">
+                    <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#B45309] dark:text-[#D99B43]">
+                      <Lock className="h-3 w-3" />
+                      {isHi ? 'PRO N→S / W→E क्रम ड्रिल' : 'PRO N→S / W→E ORDER DRILL'}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#1A1815] dark:text-[#F3EFE6]">
+                      {isHi
+                        ? 'UPSC में हर साल 2–4 क्रम-आधारित प्रश्न आते हैं। 1→2→3→4 एनिमेटेड पथ प्रूफ़ के साथ इंटरैक्टिव क्रम ड्रिल अनलॉक करें।'
+                        : 'Practice UPSC’s signature North→South & West→East ordering questions with blank A–D map pins, animated 1→2→3→4 proof trajectories & Weak Deck tracking.'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setUpgradeModal({
+                        open: true,
+                        lockedTitle: 'UPSC N→S / W→E Spatial Sequencing Drill',
+                        hook: `Master UPSC’s 2–4 annual ordering questions with interactive A–D map sequencing, animated 1→2→3→4 trajectory proofs, all ${ATLAS_STORY_TOURS.length} Story Tours & 14-Day Plan.`,
+                      })
+                    }
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#14532D] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#114526] dark:bg-[#34A876] dark:text-[#141311]"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {isHi ? 'प्रो पास अनलॉक करें' : 'Unlock Order Drill'}
+                  </button>
+                </div>
+              ) : (
+                <SpatialOrderDrillBar
+                  locations={quizScopedLocations}
+                  quizPillar={quizPillar}
+                  onQuizPillarChange={setQuizPillar}
+                  availablePillars={availablePillars}
+                  selectedPinEvent={quizPinTapEvent}
+                  onOverlayChange={setOrderDrillOverlay}
+                  onRecordSequenceResults={handleRecordSequenceResults}
+                />
+              )}
             </div>
           )}
 
@@ -1216,6 +2361,10 @@ export default function MappingHubClient() {
                   selectedPinEvent={quizPinTapEvent}
                   onFocusLocation={setFocusTarget}
                   onHighlightPins={setQuizHighlight}
+                  onRecordPinResult={(loc, isCorrect) => {
+                    if (isCorrect) handleMarkLocationMastered(loc);
+                    else handleMarkLocationWeak(loc);
+                  }}
                 />
               )}
             </aside>

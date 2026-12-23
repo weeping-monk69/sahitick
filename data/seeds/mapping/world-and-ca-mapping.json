@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "region": "mixed",
   "pillar": "mixed",
   "locations": [
@@ -35,7 +35,8 @@
           "Yemen"
         ],
         "tooltip_hook": "DESSEY littoral states (Ethiopia & Jordan do NOT border Red Sea proper!); zero perennial rivers, divergent rift",
-        "tooltip_hook_hi": "DESSEY तटीय देश (इथियोपिया स्थलबद्ध है!); कोई बारहमासी नदी नहीं, अपसारी भ्रंश घाटी"
+        "tooltip_hook_hi": "DESSEY तटीय देश (इथियोपिया स्थलबद्ध है!); कोई बारहमासी नदी नहीं, अपसारी भ्रंश घाटी",
+        "continent": "west_asia"
       },
       "quick_facts": [
         "UPSC 2024 Direct PYQ: Receives virtually ZERO perennial river inflow and low precipitation — making it one of the world’s saltiest open seas.",
@@ -76,7 +77,8 @@
           "Connects Red Sea ↔ Gulf of Aden"
         ],
         "tooltip_hook": "\"Gate of Grief\" linking Red Sea to Gulf of Aden (~30 km wide, Perim Island); Houthi shipping crisis chokepoint",
-        "tooltip_hook_hi": "लाल सागर को अदन की खाड़ी से जोड़ने वाला सामरिक जलडमरूमध्य (यमन–जिबूती); वैश्विक शिपिंग चोकपॉइंट"
+        "tooltip_hook_hi": "लाल सागर को अदन की खाड़ी से जोड़ने वाला सामरिक जलडमरूमध्य (यमन–जिबूती); वैश्विक शिपिंग चोकपॉइंट",
+        "continent": "west_asia"
       },
       "quick_facts": [
         "Strategic maritime chokepoint (\"Gate of Tears\") connecting the Red Sea to the Gulf of Aden and Indian Ocean.",
@@ -117,7 +119,8 @@
           "Connects Persian Gulf ↔ Gulf of Oman"
         ],
         "tooltip_hook": "World’s #1 oil & LNG chokepoint (~20% global petroleum) linking Persian Gulf to Gulf of Oman (Iran vs Oman/UAE)",
-        "tooltip_hook_hi": "फारस की खाड़ी को ओमान की खाड़ी से जोड़ता है (ईरान बनाम ओमान/UAE); विश्व का ~20% तेल व्यापार यहीं से"
+        "tooltip_hook_hi": "फारस की खाड़ी को ओमान की खाड़ी से जोड़ता है (ईरान बनाम ओमान/UAE); विश्व का ~20% तेल व्यापार यहीं से",
+        "continent": "west_asia"
       },
       "quick_facts": [
         "World’s most vital energy chokepoint (~20% of global seaborne petroleum & Qatari LNG) linking the Persian Gulf to the Gulf of Oman.",
@@ -158,7 +161,8 @@
           "Connects Andaman Sea ↔ South China Sea"
         ],
         "tooltip_hook": "Busiest Indo-Pacific SLOC between Malay Peninsula & Sumatra; India’s Andaman & Nicobar Command sits at its western mouth",
-        "tooltip_hook_hi": "अंडमान सागर को दक्षिण चीन सागर से जोड़ता है (मलय प्रायद्वीप व सुमात्रा के बीच); भारत का ग्रेट निकोबार इसके पश्चिमी मुहाने पर"
+        "tooltip_hook_hi": "अंडमान सागर को दक्षिण चीन सागर से जोड़ता है (मलय प्रायद्वीप व सुमात्रा के बीच); भारत का ग्रेट निकोबार इसके पश्चिमी मुहाने पर",
+        "continent": "asia"
       },
       "quick_facts": [
         "Longest strait in global shipping (~900 km) connecting the Andaman Sea (Indian Ocean) with the South China Sea (Pacific Ocean) between Malaysia/Singapore and Sumatra (Indonesia).",
@@ -197,7 +201,8 @@
           "Connects Mediterranean Sea ↔ Red Sea (Gulf of Suez)"
         ],
         "tooltip_hook": "193 km sea-level lock-free canal (1869) separating Africa & Asia (Sinai); passes Great Bitter Lake & Lake Timsah",
-        "tooltip_hook_hi": "भूमध्य सागर को लाल सागर से जोड़ने वाली 193 किमी लॉक-मुक्त नहर (1869); पोर्ट सईद (उ.) से स्वेज़ (द.)"
+        "tooltip_hook_hi": "भूमध्य सागर को लाल सागर से जोड़ने वाली 193 किमी लॉक-मुक्त नहर (1869); पोर्ट सईद (उ.) से स्वेज़ (द.)",
+        "continent": "west_asia"
       },
       "quick_facts": [
         "Opened in 1869 (~193 km long, sea-level canal with ZERO locks — unlike Panama Canal!) connecting Port Said (Mediterranean) to Port Suez (Red Sea).",
@@ -237,7 +242,8 @@
           "Black Sea ↔ Bosphorus ↔ Sea of Marmara ↔ Dardanelles ↔ Aegean/Mediterranean"
         ],
         "tooltip_hook": "Governed by 1936 Montreux Convention; Black Sea → Bosphorus (Istanbul) → Sea of Marmara → Dardanelles → Aegean Sea",
-        "tooltip_hook_hi": "1936 मॉन्ट्रेक्स कन्वेंशन द्वारा शासित; काला सागर → बोस्पोरस → मरमरा सागर → डार्डानेल्स → एजियन सागर"
+        "tooltip_hook_hi": "1936 मॉन्ट्रेक्स कन्वेंशन द्वारा शासित; काला सागर → बोस्पोरस → मरमरा सागर → डार्डानेल्स → एजियन सागर",
+        "continent": "europe"
       },
       "quick_facts": [
         "Exact N→S water chain: Black Sea → Bosphorus Strait (bisecting Istanbul) → Sea of Marmara → Dardanelles Strait → Aegean / Mediterranean Sea.",
@@ -277,7 +283,8 @@
           "Connects Sea of Azov ↔ Black Sea"
         ],
         "tooltip_hook": "Connects shallow Sea of Azov to Black Sea between Crimea & Taman Peninsula; site of strategic Crimean Bridge",
-        "tooltip_hook_hi": "अज़ोव सागर को काला सागर से जोड़ता है (क्रीमिया व तमन प्रायद्वीप के बीच); सामरिक क्रीमिया ब्रिज यहीं स्थित"
+        "tooltip_hook_hi": "अज़ोव सागर को काला सागर से जोड़ता है (क्रीमिया व तमन प्रायद्वीप के बीच); सामरिक क्रीमिया ब्रिज यहीं स्थित",
+        "continent": "europe"
       },
       "quick_facts": [
         "Narrow strait (~3–15 km wide) connecting the shallow Sea of Azov (north) to the Black Sea (south).",
@@ -316,7 +323,8 @@
           "Connects Atlantic Ocean ↔ Mediterranean Sea"
         ],
         "tooltip_hook": "\"Key to the Mediterranean\" (~14 km wide) separating Spain (Europe) from Morocco (Africa) between Atlantic & Mediterranean",
-        "tooltip_hook_hi": "\"भूमध्य सागर की कुंजी\" (~14 किमी); स्पेन (यूरोप) को मोरक्को (अफ्रीका) से अलग करता है"
+        "tooltip_hook_hi": "\"भूमध्य सागर की कुंजी\" (~14 किमी); स्पेन (यूरोप) को मोरक्को (अफ्रीका) से अलग करता है",
+        "continent": "europe"
       },
       "quick_facts": [
         "Only ~14 km wide at its narrowest point — separates Spain & British Overseas Territory of Gibraltar (Europe) from Morocco (Africa).",
@@ -355,7 +363,8 @@
           "Connects East China Sea ↔ South China Sea"
         ],
         "tooltip_hook": "~180 km Indo-Pacific flashpoint linking East China Sea & South China Sea; ~50% global container fleet & semiconductor lifeline",
-        "tooltip_hook_hi": "पूर्वी चीन सागर व दक्षिण चीन सागर को जोड़ता है (चीन व ताइवान के बीच); वैश्विक सेमीकंडक्टर व शिपिंग मार्ग"
+        "tooltip_hook_hi": "पूर्वी चीन सागर व दक्षिण चीन सागर को जोड़ता है (चीन व ताइवान के बीच); वैश्विक सेमीकंडक्टर व शिपिंग मार्ग",
+        "continent": "asia"
       },
       "quick_facts": [
         "~180 km wide strait separating Fujian (Mainland China) from Taiwan, linking the East China Sea (north) to the South China Sea (south).",
@@ -394,7 +403,8 @@
           "Connects Chukchi Sea (Arctic) ↔ Bering Sea (Pacific)"
         ],
         "tooltip_hook": "International Date Line passes straight through it (~85 km wide); separates Asia (Russia) & N. America (Alaska) via Diomede Islands",
-        "tooltip_hook_hi": "अंतर्राष्ट्रीय तिथि रेखा यहीं से गुजरती है; एशिया (रूस) व उत्तरी अमेरिका (अलास्का) के बीच आर्कटिक–प्रशांत कड़ी"
+        "tooltip_hook_hi": "अंतर्राष्ट्रीय तिथि रेखा यहीं से गुजरती है; एशिया (रूस) व उत्तरी अमेरिका (अलास्का) के बीच आर्कटिक–प्रशांत कड़ी",
+        "continent": "north_america"
       },
       "quick_facts": [
         "~85 km wide strait connecting the Chukchi Sea (Arctic Ocean) with the Bering Sea (Pacific Ocean) between Russia and Alaska (USA).",
@@ -432,7 +442,8 @@
           "Connects Atlantic (Caribbean) ↔ Pacific Ocean"
         ],
         "tooltip_hook": "82 km lock-system canal powered by freshwater Lake Gatun (2023–25 El Niño drought cut ship transits!); Atlantic ↔ Pacific",
-        "tooltip_hook_hi": "लॉक-प्रणाली नहर (82 किमी) जो अटलांटिक को प्रशांत से जोड़ती है; गैटुन झील में सूखे के कारण 2024–25 में चर्चा में"
+        "tooltip_hook_hi": "लॉक-प्रणाली नहर (82 किमी) जो अटलांटिक को प्रशांत से जोड़ती है; गैटुन झील में सूखे के कारण 2024–25 में चर्चा में",
+        "continent": "north_america"
       },
       "quick_facts": [
         "82 km artificial waterway (opened 1914) connecting the Atlantic (Caribbean Sea) to the Pacific Ocean across the Isthmus of Panama.",
@@ -475,7 +486,8 @@
           "Romania"
         ],
         "tooltip_hook": "6 GURT-BR littoral states (Moldova & Greece do NOT border it!); world’s largest anoxic meromictic water body",
-        "tooltip_hook_hi": "6 GURT-BR तटीय देश (जॉर्जिया, यूक्रेन, रूस, तुर्किये, बुल्गारिया, रोमानिया); मोल्दोवा तटवर्ती नहीं है!"
+        "tooltip_hook_hi": "6 GURT-BR तटीय देश (जॉर्जिया, यूक्रेन, रूस, तुर्किये, बुल्गारिया, रोमानिया); मोल्दोवा तटवर्ती नहीं है!",
+        "continent": "europe"
       },
       "quick_facts": [
         "Memory code GURT-BR for the 6 bordering states: Georgia, Ukraine, Russia, Türkiye, Bulgaria, Romania (UPSC trap: Moldova, Armenia & Greece do NOT border the Black Sea!).",
@@ -518,7 +530,8 @@
           "Kazakhstan"
         ],
         "tooltip_hook": "World’s largest inland water body; 5 TARIK states (Uzbekistan does NOT border it!); INSTC corridor hub (Volga inflow)",
-        "tooltip_hook_hi": "विश्व का सबसे बड़ा अंतर्देशीय जलाशय; 5 TARIK देश (उज़्बेकिस्तान सीमा नहीं बनाता!); INSTC कॉरिडोर का केंद्र"
+        "tooltip_hook_hi": "विश्व का सबसे बड़ा अंतर्देशीय जलाशय; 5 TARIK देश (उज़्बेकिस्तान सीमा नहीं बनाता!); INSTC कॉरिडोर का केंद्र",
+        "continent": "asia"
       },
       "quick_facts": [
         "World’s largest inland water body (~371,000 km², endorheic brackish sea); ~80% of its water comes from Europe’s longest river, the Volga.",
@@ -559,7 +572,8 @@
           "Fed by Amu Darya & Syr Darya"
         ],
         "tooltip_hook": "UPSC PYQ Classic: Shrunk >90% into Aralkum Desert due to Soviet cotton diversion of Amu Darya & Syr Darya (Kazakhstan–Uzbekistan)",
-        "tooltip_hook_hi": "UPSC PYQ: अमू दरिया व सिर दरिया के जल मोड़ने से >90% सूखकर अरलकुम मरुस्थल बना (कज़ाखस्तान–उज़्बेकिस्तान)"
+        "tooltip_hook_hi": "UPSC PYQ: अमू दरिया व सिर दरिया के जल मोड़ने से >90% सूखकर अरलकुम मरुस्थल बना (कज़ाखस्तान–उज़्बेकिस्तान)",
+        "continent": "asia"
       },
       "quick_facts": [
         "Once the world’s 4th-largest lake, straddling ONLY Kazakhstan (north) and Uzbekistan (south).",
@@ -599,7 +613,8 @@
           "Fed by Jordan River"
         ],
         "tooltip_hook": "Earth’s lowest land elevation (~430 m below sea level); hypersaline (~34%) Jordan Rift lake bordered by Jordan, Israel & West Bank",
-        "tooltip_hook_hi": "पृथ्वी का सबसे निचला स्थलीय बिंदु (~430 मी समुद्र तल से नीचे); जॉर्डन, इज़राइल व वेस्ट बैंक से घिरा अति-लवणीय सागर"
+        "tooltip_hook_hi": "पृथ्वी का सबसे निचला स्थलीय बिंदु (~430 मी समुद्र तल से नीचे); जॉर्डन, इज़राइल व वेस्ट बैंक से घिरा अति-लवणीय सागर",
+        "continent": "west_asia"
       },
       "quick_facts": [
         "Earth’s lowest exposed land elevation (~430 m below sea level), occupying the Jordan Rift Valley (Dead Sea Transform fault).",
@@ -644,7 +659,8 @@
           "Singapore"
         ],
         "tooltip_hook": "Carries ~1/3 global maritime trade; Spratly, Paracel & Scarborough Shoal disputes (UNCLOS 2016 PCA ruling rejected Nine-Dash Line)",
-        "tooltip_hook_hi": "वैश्विक समुद्री व्यापार का ~1/3 हिस्सा; स्प्रैटली, पारासेल व स्कारबोरो शोल विवाद (UNCLOS 2016)"
+        "tooltip_hook_hi": "वैश्विक समुद्री व्यापार का ~1/3 हिस्सा; स्प्रैटली, पारासेल व स्कारबोरो शोल विवाद (UNCLOS 2016)",
+        "continent": "asia"
       },
       "quick_facts": [
         "Marginal sea of the Western Pacific carrying ~$3.4 trillion (~1/3 of global shipping), linked to Indian Ocean via Malacca Strait.",
@@ -689,7 +705,8 @@
           "Egypt"
         ],
         "tooltip_hook": "World’s longest river (~6,650 km); White Nile (Lake Victoria) & Blue Nile (Lake Tana / GERD Dam) meet at Khartoum",
-        "tooltip_hook_hi": "विश्व की सबसे लंबी नदी (~6,650 किमी); श्वेत नील (विक्टोरिया झील) व नीली नील (ताना झील / GERD बांध) का खार्तूम में संगम"
+        "tooltip_hook_hi": "विश्व की सबसे लंबी नदी (~6,650 किमी); श्वेत नील (विक्टोरिया झील) व नीली नील (ताना झील / GERD बांध) का खार्तूम में संगम",
+        "continent": "africa"
       },
       "geojson_path": {
         "type": "LineString",
@@ -806,7 +823,8 @@
           "Andes → Atlantic"
         ],
         "tooltip_hook": "World’s largest river by water discharge (~20% of global river flow to oceans); Rio Negro & Solimões meet at Manaus",
-        "tooltip_hook_hi": "जल-प्रवाह (discharge) के आधार पर विश्व की सबसे बड़ी नदी; रियो नीग्रो व सोलिमोएस का मनौस में संगम"
+        "tooltip_hook_hi": "जल-प्रवाह (discharge) के आधार पर विश्व की सबसे बड़ी नदी; रियो नीग्रो व सोलिमोएस का मनौस में संगम",
+        "continent": "south_america"
       },
       "geojson_path": {
         "type": "LineString",
@@ -896,10 +914,20 @@
         "mouth": "Black Sea (Danube Delta, Romania/Ukraine)",
         "length_km": 2850,
         "bordering": [
-          "10 Countries: Germany, Austria, Slovakia, Hungary, Croatia, Serbia, Romania, Bulgaria, Moldova, Ukraine"
+          "Germany",
+          "Austria",
+          "Slovakia",
+          "Hungary",
+          "Croatia",
+          "Serbia",
+          "Romania",
+          "Bulgaria",
+          "Moldova",
+          "Ukraine"
         ],
         "tooltip_hook": "Flows through MORE countries (10) & national capitals (Vienna, Bratislava, Budapest, Belgrade) than any river on Earth → Black Sea",
-        "tooltip_hook_hi": "विश्व के सर्वाधिक देशों (10) व 4 राजधानियों (वियना, ब्रातिस्लावा, बुडापेस्ट, बेलग्रेड) से बहती हुई काला सागर में गिरती है"
+        "tooltip_hook_hi": "विश्व के सर्वाधिक देशों (10) व 4 राजधानियों (वियना, ब्रातिस्लावा, बुडापेस्ट, बेलग्रेड) से बहती हुई काला सागर में गिरती है",
+        "continent": "europe"
       },
       "geojson_path": {
         "type": "LineString",
@@ -1005,7 +1033,8 @@
           "Vietnam (Mekong–Ganga Cooperation)"
         ],
         "tooltip_hook": "6 countries (China as Lancang + 5 ASEAN Mekong–Ganga Cooperation partners); drains into South China Sea (UPSC 2020)",
-        "tooltip_hook_hi": "6 देशों (चीन + 5 आसियान मेकांग–गंगा सहयोग देश) से बहकर दक्षिण चीन सागर में गिरती है (UPSC 2020)"
+        "tooltip_hook_hi": "6 देशों (चीन + 5 आसियान मेकांग–गंगा सहयोग देश) से बहकर दक्षिण चीन सागर में गिरती है (UPSC 2020)",
+        "continent": "asia"
       },
       "geojson_path": {
         "type": "LineString",
@@ -1109,7 +1138,8 @@
           "Iran (Shatt al-Arab border)"
         ],
         "tooltip_hook": "Cradle of Mesopotamia rising in Türkiye’s Taurus Mts; unite as Shatt al-Arab into Persian Gulf (GAP dams dispute)",
-        "tooltip_hook_hi": "मेसोपोटामिया की नदियाँ (तुर्किये के टॉरस पर्वत से उद्गम); शत्त-अल-अरब बनकर फारस की खाड़ी में गिरती हैं"
+        "tooltip_hook_hi": "मेसोपोटामिया की नदियाँ (तुर्किये के टॉरस पर्वत से उद्गम); शत्त-अल-अरब बनकर फारस की खाड़ी में गिरती हैं",
+        "continent": "west_asia"
       },
       "geojson_path": {
         "type": "MultiLineString",
@@ -1236,10 +1266,17 @@
         "label_tier": 1,
         "highest_peak": "Mt. Aconcagua (6,961 m — highest outside Asia)",
         "bordering": [
-          "Venezuela, Colombia, Ecuador, Peru, Bolivia, Chile, Argentina"
+          "Venezuela",
+          "Colombia",
+          "Ecuador",
+          "Peru",
+          "Bolivia",
+          "Chile",
+          "Argentina"
         ],
         "tooltip_hook": "World’s longest continental mountain range (~7,000 km; Nazca–South American subduction); Aconcagua & Altiplano Lithium",
-        "tooltip_hook_hi": "विश्व की सबसे लंबी महाद्वीपीय पर्वत शृंखला (~7,000 किमी); एकांकागुआ शिखर व बोलिवियाई अल्टीप्लानो"
+        "tooltip_hook_hi": "विश्व की सबसे लंबी महाद्वीपीय पर्वत शृंखला (~7,000 किमी); एकांकागुआ शिखर व बोलिवियाई अल्टीप्लानो",
+        "continent": "south_america"
       },
       "geojson_path": {
         "type": "LineString",
@@ -1327,10 +1364,18 @@
         "label_tier": 1,
         "highest_peak": "Mont Blanc (4,808 m — France/Italy)",
         "bordering": [
-          "France, Switzerland, Italy, Monaco, Liechtenstein, Austria, Germany, Slovenia"
+          "France",
+          "Switzerland",
+          "Italy",
+          "Monaco",
+          "Liechtenstein",
+          "Austria",
+          "Germany",
+          "Slovenia"
         ],
         "tooltip_hook": "Young fold arc (African–Eurasian collision); Mont Blanc, Foehn warm wind & source of Rhine, Rhone & Po rivers",
-        "tooltip_hook_hi": "नवीन वलित पर्वत (माउंट ब्लैंक शिखर); फॉन गर्म पवन तथा राइन, रोन व पो नदियों का उद्गम"
+        "tooltip_hook_hi": "नवीन वलित पर्वत (माउंट ब्लैंक शिखर); फॉन गर्म पवन तथा राइन, रोन व पो नदियों का उद्गम",
+        "continent": "europe"
       },
       "geojson_path": {
         "type": "LineString",
@@ -1399,11 +1444,12 @@
         "label_tier": 1,
         "highest_peak": "Mt. Elbert (4,401 m, Colorado)",
         "bordering": [
-          "British Columbia & Alberta (Canada)",
-          "Montana, Wyoming, Colorado, New Mexico (USA)"
+          "Canada (BC & Alberta)",
+          "USA (MT, ID, WY, CO, NM)"
         ],
         "tooltip_hook": "4,800 km Continental Divide of North America; Chinook (\"Snow-Eater\") warm dry wind on eastern Great Plains slopes",
-        "tooltip_hook_hi": "उत्तरी अमेरिका का महाद्वीपीय जल-विभाजक (~4,800 किमी); पूर्वी ढाल पर गर्म चिनूक (\"हिम-भक्षी\") पवन"
+        "tooltip_hook_hi": "उत्तरी अमेरिका का महाद्वीपीय जल-विभाजक (~4,800 किमी); पूर्वी ढाल पर गर्म चिनूक (\"हिम-भक्षी\") पवन",
+        "continent": "north_america"
       },
       "geojson_path": {
         "type": "LineString",
@@ -1474,12 +1520,19 @@
         "short_label_hi": "साहेल पट्टी",
         "label_tier": 1,
         "bordering": [
-          "Sahara Desert (North)",
-          "Sudanian Savanna (South)",
-          "Atlantic Ocean (W) → Red Sea (E)"
+          "Senegal",
+          "Mauritania",
+          "Mali",
+          "Burkina Faso",
+          "Niger",
+          "Nigeria",
+          "Chad",
+          "Sudan",
+          "Eritrea"
         ],
         "tooltip_hook": "Semi-arid ecotone south of Sahara (Great Green Wall); Alliance of Sahel States (Mali, Niger, Burkina Faso) exited ECOWAS (2025)",
-        "tooltip_hook_hi": "सहारा के दक्षिण अर्ध-शुष्क पट्टी (ग्रेट ग्रीन वॉल); माली, नाइजर व बुर्किना फासो का AES गठबंधन ECOWAS से बाहर"
+        "tooltip_hook_hi": "सहारा के दक्षिण अर्ध-शुष्क पट्टी (ग्रेट ग्रीन वॉल); माली, नाइजर व बुर्किना फासो का AES गठबंधन ECOWAS से बाहर",
+        "continent": "africa"
       },
       "geojson_path": {
         "type": "Polygon",
@@ -1568,11 +1621,14 @@
         "short_label_hi": "अटाकामा मरुस्थल",
         "label_tier": 2,
         "bordering": [
-          "Pacific Ocean / Cold Humboldt (Peru) Current (W)",
-          "Andes Rain-Shadow (E)"
+          "Chile (Primary)",
+          "Peru (South)",
+          "Bolivia",
+          "Argentina"
         ],
         "tooltip_hook": "Earth’s driest non-polar desert (cold Humboldt Current + Andes rain shadow); world’s richest copper & lithium brine reserves",
-        "tooltip_hook_hi": "पृथ्वी का सबसे शुष्क गैर-ध्रुवीय मरुस्थल (ठंडी हम्बोल्ट धारा + एंडीज़ वृष्टि-छाया); ताँबा व लिथियम भंडार"
+        "tooltip_hook_hi": "पृथ्वी का सबसे शुष्क गैर-ध्रुवीय मरुस्थल (ठंडी हम्बोल्ट धारा + एंडीज़ वृष्टि-छाया); ताँबा व लिथियम भंडार",
+        "continent": "south_america"
       },
       "geojson_path": {
         "type": "Polygon",
@@ -1640,12 +1696,12 @@
         "short_label_hi": "गोबी मरुस्थल",
         "label_tier": 1,
         "bordering": [
-          "Mongolia (North)",
-          "China / Inner Mongolia (South)",
-          "Himalayan–Tibetan Rain Shadow"
+          "Mongolia",
+          "China (Inner Mongolia, Gansu, Xinjiang)"
         ],
         "tooltip_hook": "Asia’s largest cold rain-shadow desert (Mongolia–China); Silk Road corridor & habitat of Bactrian Camel (CR)",
-        "tooltip_hook_hi": "एशिया का सबसे बड़ा शीत वृष्टि-छाया मरुस्थल (मंगोलिया–चीन); रेशम मार्ग व दो-कूबड़ वाला बैक्ट्रियन ऊँट (CR)"
+        "tooltip_hook_hi": "एशिया का सबसे बड़ा शीत वृष्टि-छाया मरुस्थल (मंगोलिया–चीन); रेशम मार्ग व दो-कूबड़ वाला बैक्ट्रियन ऊँट (CR)",
+        "continent": "asia"
       },
       "geojson_path": {
         "type": "Polygon",
@@ -1723,7 +1779,8 @@
         "why_in_news": "Israel–Lebanon Blue Line / Litani River UNSC 1701 buffer, post-Assad Mt. Hermon Golan buffer expansion, and Gaza Philadelphi Corridor ceasefires (2024–26).",
         "strategic_significance": "Controls headwaters of the Jordan River & Sea of Galilee; Philadelphi Corridor forms the 14 km Gaza–Egypt border (Rafah Crossing).",
         "tooltip_hook": "2025–26 West Asia flashpoints: Golan Heights (Mt. Hermon), Litani River (UNSC 1701 Lebanon) & Gaza Philadelphi Corridor",
-        "tooltip_hook_hi": "2025–26 पश्चिम एशिया हॉटस्पॉट: गोलान हाइट्स (माउंट हरमन), लितानी नदी (लेबनान) व गाज़ा फिलाडेल्फी कॉरिडोर"
+        "tooltip_hook_hi": "2025–26 पश्चिम एशिया हॉटस्पॉट: गोलान हाइट्स (माउंट हरमन), लितानी नदी (लेबनान) व गाज़ा फिलाडेल्फी कॉरिडोर",
+        "continent": "west_asia"
       },
       "quick_facts": [
         "Litani River lies wholly inside southern Lebanon (~30 km north of the UN-demarcated \"Blue Line\") — designated the Hezbollah withdrawal line under UNSC Resolution 1701.",
@@ -1764,7 +1821,8 @@
         "why_in_news": "Prolonged SAF vs RSF civil war, world’s largest internal displacement crisis, El Fasher siege in Darfur & Operation Kaveri evacuation legacy (2024–26).",
         "strategic_significance": "Controls ~850 km of Red Sea coastline (Port Sudan) and the White–Blue Nile confluence at Khartoum.",
         "tooltip_hook": "SAF vs RSF conflict in Khartoum & Darfur (El Fasher); Port Sudan on Red Sea (India’s Operation Kaveri)",
-        "tooltip_hook_hi": "खार्तूम व दारफुर (एल फाशेर) में गृहयुद्ध; लाल सागर पर पोर्ट सूडान (भारत का ऑपरेशन कावेरी)"
+        "tooltip_hook_hi": "खार्तूम व दारफुर (एल फाशेर) में गृहयुद्ध; लाल सागर पर पोर्ट सूडान (भारत का ऑपरेशन कावेरी)",
+        "continent": "africa"
       },
       "quick_facts": [
         "Civil war between the Sudanese Armed Forces (SAF) and Rapid Support Forces (RSF) devastated Khartoum (White–Blue Nile confluence) and Darfur (El Fasher siege), creating the world’s largest displacement crisis.",
@@ -1804,7 +1862,8 @@
         "why_in_news": "Ethiopia–Somaliland Red Sea/Berbera port MoU tensions, Türkiye-mediated Ankara Declaration (Dec 2024–25) & Djibouti foreign military bases overlooking Bab-el-Mandeb.",
         "strategic_significance": "Landlocked Ethiopia seeks direct maritime access on the Gulf of Aden; Djibouti hosts US, China (first overseas base), France & Japan bases.",
         "tooltip_hook": "SEED states (Somalia, Ethiopia, Eritrea, Djibouti); Ethiopia–Somaliland Berbera port deal & Djibouti naval bases",
-        "tooltip_hook_hi": "SEED देश (सोमालिया, इथियोपिया, इरिट्रिया, जिबूती); इथियोपिया–सोमालीलैंड बरबेरा बंदरगाह समझौता व जिबूती सैन्य अड्डे"
+        "tooltip_hook_hi": "SEED देश (सोमालिया, इथियोपिया, इरिट्रिया, जिबूती); इथियोपिया–सोमालीलैंड बरबेरा बंदरगाह समझौता व जिबूती सैन्य अड्डे",
+        "continent": "africa"
       },
       "quick_facts": [
         "Classic UPSC mnemonic SEED: Somalia, Ethiopia, Eritrea, Djibouti (Kenya & Sudan are NOT strictly part of the 4 core Horn of Africa countries).",
@@ -1844,7 +1903,8 @@
         "why_in_news": "2025–26 geopolitical spotlight over US strategic interest in Greenland, rare earth / critical mineral deposits, Pituffik (Thule) Space Base & melting Northwest/Northern Sea Routes.",
         "strategic_significance": "World’s largest island; guards the NATO GIUK (Greenland–Iceland–UK) naval choke-gap and holds vast untapped Rare Earth Elements (Kvanefjeld/Tanbreez).",
         "tooltip_hook": "2025–26 Arctic hotspot: Autonomous Danish territory, Rare Earths, GIUK Gap & melting Northwest Passage",
-        "tooltip_hook_hi": "2025–26 आर्कटिक हॉटस्पॉट: डेनमार्क का स्वायत्त क्षेत्र, दुर्लभ मृदा खनिज, GIUK गैप व पिघलता आर्कटिक मार्ग"
+        "tooltip_hook_hi": "2025–26 आर्कटिक हॉटस्पॉट: डेनमार्क का स्वायत्त क्षेत्र, दुर्लभ मृदा खनिज, GIUK गैप व पिघलता आर्कटिक मार्ग",
+        "continent": "north_america"
       },
       "quick_facts": [
         "World’s largest non-continental island — an autonomous territory within the Kingdom of Denmark (geographically North America, politically linked to Europe).",
@@ -1886,7 +1946,8 @@
         "why_in_news": "India’s KABIL signed historic ₹200 Cr lithium brine exploration agreement in Catamarca (Argentina, 2024–25) under National Critical Mineral Mission.",
         "strategic_significance": "Holds >55% of global lithium brine reserves (\"White Gold\") vital for EV batteries and grid-scale renewable storage.",
         "tooltip_hook": "Argentina–Bolivia–Chile (ABC) salars holding >55% global lithium; India’s KABIL acquired 5 lithium blocks in Catamarca (Argentina)",
-        "tooltip_hook_hi": "अर्जेंटीना–बोलीविया–चिली (ABC) में विश्व का >55% लिथियम; भारत के KABIL ने अर्जेंटीना में 5 लिथियम ब्लॉक लिए"
+        "tooltip_hook_hi": "अर्जेंटीना–बोलीविया–चिली (ABC) में विश्व का >55% लिथियम; भारत के KABIL ने अर्जेंटीना में 5 लिथियम ब्लॉक लिए",
+        "continent": "south_america"
       },
       "quick_facts": [
         "Andean salt-flat triad — Salar de Uyuni (Bolivia), Salar de Atacama (Chile), and Salar del Hombre Muerto (Argentina) — holding >55% of Earth’s known lithium reserves.",
@@ -1928,7 +1989,8 @@
         "why_in_news": "India signed landmark 10-year long-term contract (May 2024–25) via IPGL to operate Shahid Beheshti Terminal; parallel India–UAE–EU push to operationalize IMEC.",
         "strategic_significance": "Iran’s ONLY oceanic deep-water port outside the Strait of Hormuz — bypasses Pakistan to connect India with Afghanistan, Central Asia & INSTC.",
         "tooltip_hook": "India’s 10-yr Shahid Beheshti contract (Gulf of Oman, outside Hormuz) + parallel IMEC (Mumbai–Fujairah–Haifa–Piraeus) push",
-        "tooltip_hook_hi": "ओमान की खाड़ी में भारत का 10-वर्षीय चाबहार (शाहिद बेहेश्ती) समझौता व समानांतर IMEC कॉरिडोर पहल"
+        "tooltip_hook_hi": "ओमान की खाड़ी में भारत का 10-वर्षीय चाबहार (शाहिद बेहेश्ती) समझौता व समानांतर IMEC कॉरिडोर पहल",
+        "continent": "west_asia"
       },
       "quick_facts": [
         "Located on the Makran Coast (Gulf of Oman) OUTSIDE the Strait of Hormuz, ~72 km west of China-backed Gwadar Port (Pakistan).",

@@ -1,9 +1,17 @@
 import gs1FullTaxRaw from '@/data/seeds/gs1-full-taxonomy.json';
 import politySeedRaw from '@/data/seeds/polity-taxonomy.json';
+import indiaEnvDeepMapSeedRaw from '@/data/seeds/mapping/india-environment-deep-mapping.json';
 import indiaEnvMapSeedRaw from '@/data/seeds/mapping/india-environment-mapping.json';
 import indiaGeoMapSeedRaw from '@/data/seeds/mapping/india-geography-mapping.json';
+import indiaHistDeepMapSeedRaw from '@/data/seeds/mapping/india-history-deep-mapping.json';
 import indiaHistMapSeedRaw from '@/data/seeds/mapping/india-history-culture-mapping.json';
+import indiaHumanEconMapSeedRaw from '@/data/seeds/mapping/india-human-economic-mapping.json';
+import indiaMtnDeepMapSeedRaw from '@/data/seeds/mapping/india-mountains-hills-peaks-deep-mapping.json';
+import indiaRiversDeepMapSeedRaw from '@/data/seeds/mapping/india-rivers-tributaries-deep-mapping.json';
+import placesInNews2026MapSeedRaw from '@/data/seeds/mapping/places-in-news-2025-26-mapping.json';
 import worldCaMapSeedRaw from '@/data/seeds/mapping/world-and-ca-mapping.json';
+import worldGeoDeepMapSeedRaw from '@/data/seeds/mapping/world-geography-deep-mapping.json';
+import worldMtnDeepMapSeedRaw from '@/data/seeds/mapping/world-mountains-peaks-deep-mapping.json';
 import { getAllAttemptsWithTelemetry } from '@/lib/attemptStore';
 import { getSupabaseBrowserClient } from '@/lib/supabaseClient';
 import type {
@@ -24,9 +32,17 @@ const gs1FullTax = gs1FullTaxRaw as unknown as TaxonomySeedFile;
 const politySeed = politySeedRaw as unknown as TaxonomySeedFile;
 const LOCAL_MAPPING_PACKS: MappingSeedFile[] = [
   indiaGeoMapSeedRaw as unknown as MappingSeedFile,
+  indiaRiversDeepMapSeedRaw as unknown as MappingSeedFile,
+  indiaMtnDeepMapSeedRaw as unknown as MappingSeedFile,
+  indiaHumanEconMapSeedRaw as unknown as MappingSeedFile,
   indiaEnvMapSeedRaw as unknown as MappingSeedFile,
+  indiaEnvDeepMapSeedRaw as unknown as MappingSeedFile,
   indiaHistMapSeedRaw as unknown as MappingSeedFile,
+  indiaHistDeepMapSeedRaw as unknown as MappingSeedFile,
   worldCaMapSeedRaw as unknown as MappingSeedFile,
+  worldGeoDeepMapSeedRaw as unknown as MappingSeedFile,
+  worldMtnDeepMapSeedRaw as unknown as MappingSeedFile,
+  placesInNews2026MapSeedRaw as unknown as MappingSeedFile,
 ];
 
 const SEED_CREATED_AT = '2026-01-15T06:00:00.000Z';

@@ -1,23 +1,27 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  ArrowDown,
   ArrowRight,
   BookMarked,
   CheckCircle2,
   Compass,
   Crosshair,
+  Flame,
   Lightbulb,
   ListOrdered,
   RotateCcw,
   Sparkles,
   Target,
+  Undo2,
   XCircle,
 } from 'lucide-react';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import TrapHighlighter from '@/components/quiz/TrapHighlighter';
 import { useTheme } from '@/components/theme/ThemeProvider';
+import { isMustMemorizeLocation } from '@/lib/atlasMnemonics';
 import { submitInlinePracticeAttempt } from '@/lib/attemptStore';
 import { calculateNetScore } from '@/lib/diagnosticEngine';
 import {
@@ -34,10 +38,33 @@ import {
   type MapSubCategory,
   type SubjectPillar,
 } from '@/types/mapping';
-import type { MapFocusTarget } from './InteractiveMapCanvas';
+import type {
+  MapFocusTarget,
+  OrderDrillMapOverlay,
+} from './InteractiveMapCanvas';
 
 export type MapQuizFormat = 'PIN_DROP' | 'SPATIAL_MCQ';
 export type QuizPillarFilter = 'MIXED' | SubjectPillar;
+
+function isPairMatchQuestion(q: Question): boolean {
+  const hay = [
+    q.question_text,
+    ...q.options.map((o) => o.text),
+    ...q.statements.map((s) => s.text),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  return (
+    hay.includes('how many of the above pairs') ||
+    hay.includes('pairs given above') ||
+    hay.includes('correctly matched') ||
+    hay.includes('only one pair') ||
+    hay.includes('only two pairs') ||
+    hay.includes('only three pairs') ||
+    (typeof q.exam_year === 'number' && q.exam_year >= 2023)
+  );
+}
 
 interface MapQuizEngineProps {
   region: MapRegion;
@@ -53,6 +80,7 @@ interface MapQuizEngineProps {
     wrongLocationId?: string | null;
   }) => void;
   onQuizFormatChange?: (format: MapQuizFormat) => void;
+  onRecordPinResult?: (loc: MapLocationWithQuestions, isCorrect: boolean) => void;
 }
 
 interface PinDropAnswerRecord {
@@ -79,6 +107,7 @@ export default function MapQuizEngine({
   onFocusLocation,
   onHighlightPins,
   onQuizFormatChange,
+  onRecordPinResult,
 }: MapQuizEngineProps) {
   const { lang } = useLanguage();
   const { theme } = useTheme();
@@ -87,6 +116,20 @@ export default function MapQuizEngine({
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
 
   const [format, setFormat] = useState<MapQuizFormat>('PIN_DROP');
+  const [pairMatchOnly, setPairMatchOnly] = useState(false);
+
+  const pairMatchQuestions = useMemo(
+    () => linkedQuestions.filter(isPairMatchQuestion),
+    [linkedQuestions]
+  );
+
+  const activeMcqPool = useMemo(
+    () =>
+      pairMatchOnly && pairMatchQuestions.length > 0
+        ? pairMatchQuestions
+        : linkedQuestions,
+    [pairMatchOnly, pairMatchQuestions, linkedQuestions]
+  );
 
   // Format 1: Pin-Drop State (up to 10 high-yield pins per sprint)
   const challenges = useMemo(
@@ -123,7 +166,14 @@ export default function MapQuizEngine({
     setSyncedToVault(false);
     onHighlightPins({});
     onFocusLocation(null);
-  }, [region, quizPillar, locations.length, onHighlightPins, onFocusLocation]);
+  }, [
+    region,
+    quizPillar,
+    locations.length,
+    pairMatchOnly,
+    onHighlightPins,
+    onFocusLocation,
+  ]);
 
   useEffect(() => {
     onQuizFormatChange?.(format);
@@ -154,6 +204,7 @@ export default function MapQuizEngine({
 
     setCurrentPinResult(record);
     setPinAnswers((prev) => [...prev, record]);
+    onRecordPinResult?.(target, isCorrect);
     onHighlightPins({
       correctLocationId: target.id,
       wrongLocationId: isCorrect ? null : picked.id,
@@ -173,6 +224,7 @@ export default function MapQuizEngine({
     activeChallenge,
     onHighlightPins,
     onFocusLocation,
+    onRecordPinResult,
   ]);
 
   const handleNextPin = () => {
@@ -196,7 +248,7 @@ export default function MapQuizEngine({
   };
 
   // Spatial MCQ helpers
-  const activeMcq = linkedQuestions[mcqIndex] ?? null;
+  const activeMcq = activeMcqPool[mcqIndex] ?? null;
 
   const locationById = useMemo(() => {
     const map = new Map<string, MapLocationWithQuestions>();
@@ -242,10 +294,10 @@ export default function MapQuizEngine({
     onFocusLocation(null);
     setCurrentMcqResult(null);
 
-    if (mcqIndex + 1 >= linkedQuestions.length) {
+    if (mcqIndex + 1 >= activeMcqPool.length) {
       setMcqFinished(true);
       try {
-        const liveTelemetry = linkedQuestions.map((q, idx) => {
+        const liveTelemetry = activeMcqPool.map((q, idx) => {
           const ans = mcqAnswers.find((a) => a.question.id === q.id);
           return {
             question_id: q.id,
@@ -271,10 +323,10 @@ export default function MapQuizEngine({
             : SUBJECT_PILLAR_META[quizPillar].label;
 
         await submitInlinePracticeAttempt({
-          sessionTitle: `Atlas Quiz (${region === 'india' ? 'India' : 'World'} · ${pillarLabel})`,
+          sessionTitle: `Atlas Quiz (${region === 'india' ? 'India' : 'World'} · ${pillarLabel}${pairMatchOnly ? ' · Pair-Match' : ''})`,
           sessionSource: 'MAPPING',
           microThemeId: null,
-          questions: linkedQuestions,
+          questions: activeMcqPool,
           liveTelemetryList: liveTelemetry,
           startedAt: new Date(Date.now() - 120_000).toISOString(),
         });
@@ -577,47 +629,84 @@ export default function MapQuizEngine({
           ) : null
         ) : (
           /* ============================================================== */
-          /* FORMAT 2: SPATIAL ORDER & LINKED MCQ DRILL                     */
+          /* FORMAT 2: SPATIAL ORDER & LINKED MCQ + PAIR-MATCH SPRINT       */
           /* ============================================================== */
-          linkedQuestions.length === 0 ? (
-            <p className="text-center text-xs text-[#5C564C] dark:text-[#A39B8E]">
-              No linked spatial MCQ questions available for this pillar/region
-              yet.
-            </p>
-          ) : mcqFinished ? (
-            <MappingAuditCard
-              title={
-                isHi
-                  ? 'स्पेशियल ऑर्डर व PYQ ऑडिट'
-                  : 'Spatial Order & MCQ Audit'
-              }
-              correct={mcqCorrectCount}
-              total={linkedQuestions.length}
-              netScore={calculateNetScore(
-                mcqCorrectCount,
-                mcqWrongCount,
-                'GS_1'
-              )}
-              weakCategories={weakCategories}
-              syncedToVault={syncedToVault}
-              onRestart={handleRestartMcq}
-            />
-          ) : activeMcq ? (
-            <div className="space-y-3.5">
-              <div className="flex items-center justify-between font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
-                <span className="font-semibold text-[#14532D] dark:text-[#6EE7B7]">
-                  Q {mcqIndex + 1} / {linkedQuestions.length}
+          <div className="space-y-3.5">
+            {/* UPSC 2023–26 Pair-Match Sprint Preset Chip */}
+            {pairMatchQuestions.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setPairMatchOnly((prev) => !prev)}
+                aria-pressed={pairMatchOnly}
+                className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-[11px] font-semibold transition ${
+                  pairMatchOnly
+                    ? 'border-[#B45309] bg-[#B45309] text-[#FBF8F1] shadow-xs dark:border-[#D99B43] dark:bg-[#D99B43] dark:text-[#141311]'
+                    : 'border-[#B45309]/35 bg-[#B45309]/[0.07] text-[#9A3412] hover:bg-[#B45309]/14 dark:border-[#D99B43]/35 dark:bg-[#D99B43]/12 dark:text-[#FBBF24]'
+                }`}
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Flame className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    {isHi
+                      ? 'UPSC 2023–26 युग्म-मिलान स्प्रिंट'
+                      : 'UPSC 2023–26 Pair-Match Sprint'}
+                  </span>
                 </span>
-                {activeMcq.exam_year ? (
-                  <span className="rounded bg-[#B45309]/12 px-1.5 py-0.5 text-[10px] font-bold text-[#B45309] dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
-                    UPSC {activeMcq.exam_year}
-                  </span>
-                ) : (
-                  <span className="rounded bg-[#EDE6D6] px-1.5 py-0.5 text-[10px] font-semibold text-[#1A1815] dark:bg-[#26231E] dark:text-[#E5DFD3]">
-                    SPATIAL DRILL
-                  </span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-bold tabular-nums ${
+                    pairMatchOnly
+                      ? 'bg-white/20 text-white dark:bg-black/20 dark:text-[#141311]'
+                      : 'bg-[#B45309]/15 text-[#9A3412] dark:bg-[#D99B43]/20 dark:text-[#FDE68A]'
+                  }`}
+                >
+                  {pairMatchQuestions.length} Qs
+                </span>
+              </button>
+            )}
+
+            {activeMcqPool.length === 0 ? (
+              <p className="text-center text-xs text-[#5C564C] dark:text-[#A39B8E]">
+                No linked spatial MCQ questions available for this pillar/region
+                yet.
+              </p>
+            ) : mcqFinished ? (
+              <MappingAuditCard
+                title={
+                  pairMatchOnly
+                    ? isHi
+                      ? 'युग्म-मिलान स्प्रिंट ऑडिट'
+                      : 'UPSC Pair-Match Sprint Audit'
+                    : isHi
+                      ? 'स्पेशियल ऑर्डर व PYQ ऑडिट'
+                      : 'Spatial Order & MCQ Audit'
+                }
+                correct={mcqCorrectCount}
+                total={activeMcqPool.length}
+                netScore={calculateNetScore(
+                  mcqCorrectCount,
+                  mcqWrongCount,
+                  'GS_1'
                 )}
-              </div>
+                weakCategories={weakCategories}
+                syncedToVault={syncedToVault}
+                onRestart={handleRestartMcq}
+              />
+            ) : activeMcq ? (
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                  <span className="font-semibold text-[#14532D] dark:text-[#6EE7B7]">
+                    Q {mcqIndex + 1} / {activeMcqPool.length}
+                  </span>
+                  {activeMcq.exam_year ? (
+                    <span className="rounded bg-[#B45309]/12 px-1.5 py-0.5 text-[10px] font-bold text-[#B45309] dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
+                      UPSC {activeMcq.exam_year}
+                    </span>
+                  ) : (
+                    <span className="rounded bg-[#EDE6D6] px-1.5 py-0.5 text-[10px] font-semibold text-[#1A1815] dark:bg-[#26231E] dark:text-[#E5DFD3]">
+                      {pairMatchOnly ? 'PAIR-MATCH' : 'SPATIAL DRILL'}
+                    </span>
+                  )}
+                </div>
 
               <div
                 className={`text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
@@ -747,7 +836,7 @@ export default function MapQuizEngine({
                     onClick={() => void handleNextMcq()}
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#14532D] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#114526] dark:bg-[#34A876] dark:text-[#141311]"
                   >
-                    {mcqIndex + 1 >= linkedQuestions.length
+                    {mcqIndex + 1 >= activeMcqPool.length
                       ? isHi
                         ? 'एटलस ऑडिट देखें'
                         : 'Finish & View Atlas Audit'
@@ -759,8 +848,518 @@ export default function MapQuizEngine({
                 </div>
               )}
             </div>
-          ) : null
+            ) : null}
+          </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// UPSC Signature Interactive "N→S / W→E Spatial Sequencing Drill"
+// ============================================================================
+
+const LETTERS: Array<'A' | 'B' | 'C' | 'D'> = ['A', 'B', 'C', 'D'];
+
+function seededShuffle<T>(items: T[], seed: number): T[] {
+  const arr = [...items];
+  let s = (seed * 9301 + 49297) % 233280;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+function pickDistinctOrderCandidates(
+  pool: MapLocationWithQuestions[],
+  axis: 'ns' | 'we',
+  roundSeed: number
+): MapLocationWithQuestions[] {
+  if (pool.length < 4) return [];
+
+  const minGap = axis === 'ns' ? 0.8 : 1.0;
+
+  // Prefer Must-Memorize & PYQ hotspots first, then remaining pool
+  const highYield = pool.filter(
+    (l) => isMustMemorizeLocation(l) || l.pyq_years.length > 0
+  );
+  const rest = pool.filter(
+    (l) => !isMustMemorizeLocation(l) && l.pyq_years.length === 0
+  );
+  const prioritized = [
+    ...seededShuffle(highYield, roundSeed + 17),
+    ...seededShuffle(rest, roundSeed + 53),
+  ];
+
+  const chosen: MapLocationWithQuestions[] = [];
+  for (const candidate of prioritized) {
+    if (
+      !Number.isFinite(candidate.lat) ||
+      !Number.isFinite(candidate.lng)
+    ) {
+      continue;
+    }
+    const coord = axis === 'ns' ? candidate.lat : candidate.lng;
+    const tooClose = chosen.some((c) => {
+      const existingCoord = axis === 'ns' ? c.lat : c.lng;
+      return Math.abs(coord - existingCoord) < minGap;
+    });
+    if (!tooClose) {
+      chosen.push(candidate);
+      if (chosen.length === 4) break;
+    }
+  }
+
+  return chosen.length === 4 ? seededShuffle(chosen, roundSeed + 91) : [];
+}
+
+function formatCoordTag(loc: MapLocationWithQuestions, axis: 'ns' | 'we'): string {
+  if (axis === 'ns') {
+    const dir = loc.lat >= 0 ? 'N' : 'S';
+    return `${Math.abs(loc.lat).toFixed(1)}°${dir}`;
+  }
+  const dir = loc.lng >= 0 ? 'E' : 'W';
+  return `${Math.abs(loc.lng).toFixed(1)}°${dir}`;
+}
+
+export interface SpatialOrderDrillBarProps {
+  locations: MapLocationWithQuestions[];
+  quizPillar: QuizPillarFilter;
+  onQuizPillarChange: (pillar: QuizPillarFilter) => void;
+  availablePillars: SubjectPillar[];
+  selectedPinEvent: { loc: MapLocationWithQuestions; seq: number } | null;
+  onOverlayChange: (overlay: OrderDrillMapOverlay | null) => void;
+  onRecordSequenceResults: (result: {
+    mastered: MapLocationWithQuestions[];
+    weak: MapLocationWithQuestions[];
+  }) => void;
+}
+
+export function SpatialOrderDrillBar({
+  locations,
+  quizPillar,
+  onQuizPillarChange,
+  availablePillars,
+  selectedPinEvent,
+  onOverlayChange,
+  onRecordSequenceResults,
+}: SpatialOrderDrillBarProps) {
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
+
+  const [axis, setAxis] = useState<'ns' | 'we'>('ns');
+  const [roundNum, setRoundNum] = useState(1);
+  const [seedCounter, setSeedCounter] = useState(() =>
+    Math.floor(Date.now() % 10000)
+  );
+  const [pickedIds, setPickedIds] = useState<string[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [scoreStats, setScoreStats] = useState({ perfectRounds: 0, totalRounds: 0 });
+
+  // Build 4 well-separated candidate locations
+  const displayCandidates = useMemo(
+    () => pickDistinctOrderCandidates(locations, axis, seedCounter),
+    [locations, axis, seedCounter]
+  );
+
+  // True geographic order: North -> South (desc lat) or West -> East (asc lng)
+  const trueSequence = useMemo(() => {
+    return [...displayCandidates].sort((a, b) =>
+      axis === 'ns' ? b.lat - a.lat : a.lng - b.lng
+    );
+  }, [displayCandidates, axis]);
+
+  const trueRankById = useMemo(() => {
+    const map = new Map<string, number>();
+    trueSequence.forEach((loc, idx) => map.set(loc.id, idx + 1));
+    return map;
+  }, [trueSequence]);
+
+  // Reset picks cleanly when pool/axis/round changes
+  useEffect(() => {
+    setPickedIds([]);
+    setSubmitted(false);
+  }, [axis, quizPillar, seedCounter, locations.length]);
+
+  // Push live visual overlay (A/B/C/D pins before submit; 1->2->3->4 animated trajectory polyline after submit)
+  useEffect(() => {
+    if (displayCandidates.length !== 4) {
+      onOverlayChange(null);
+      return;
+    }
+
+    const items = displayCandidates.map((loc, idx) => {
+      const letter = LETTERS[idx];
+      const pickedIdx = pickedIds.indexOf(loc.id);
+      const userRank = pickedIdx >= 0 ? pickedIdx + 1 : undefined;
+      const trueRank = trueRankById.get(loc.id);
+      let status: 'neutral' | 'picked' | 'correct' | 'wrong' = 'neutral';
+      if (submitted) {
+        status = userRank === trueRank ? 'correct' : 'wrong';
+      } else if (userRank !== undefined) {
+        status = 'picked';
+      }
+      return {
+        loc,
+        letter,
+        userRank,
+        trueRank,
+        status,
+      };
+    });
+
+    onOverlayChange({
+      axis,
+      candidates: items,
+      submitted,
+      trueSequence,
+    });
+  }, [
+    displayCandidates,
+    pickedIds,
+    submitted,
+    axis,
+    trueSequence,
+    trueRankById,
+    onOverlayChange,
+  ]);
+
+  // Cleanup overlay on unmount
+  useEffect(() => {
+    return () => {
+      onOverlayChange(null);
+    };
+  }, [onOverlayChange]);
+
+  const handleTogglePick = useCallback(
+    (locId: string) => {
+      if (submitted) return;
+      setPickedIds((prev) => {
+        if (prev.includes(locId)) {
+          return prev.filter((id) => id !== locId);
+        }
+        if (prev.length >= 4) return prev;
+        return [...prev, locId];
+      });
+    },
+    [submitted]
+  );
+
+  // Allow clicking the A/B/C/D pins directly on the map canvas!
+  useEffect(() => {
+    if (!selectedPinEvent || submitted) return;
+    const isCandidate = displayCandidates.some(
+      (c) => c.id === selectedPinEvent.loc.id
+    );
+    if (isCandidate) {
+      handleTogglePick(selectedPinEvent.loc.id);
+    }
+  }, [selectedPinEvent, submitted, displayCandidates, handleTogglePick]);
+
+  const handleSubmitSequence = () => {
+    if (submitted || pickedIds.length !== 4) return;
+    setSubmitted(true);
+
+    const wrongLocs: MapLocationWithQuestions[] = [];
+    const correctLocs: MapLocationWithQuestions[] = [];
+
+    displayCandidates.forEach((loc) => {
+      const userRank = pickedIds.indexOf(loc.id) + 1;
+      const trueRank = trueRankById.get(loc.id);
+      if (userRank === trueRank) {
+        correctLocs.push(loc);
+      } else {
+        wrongLocs.push(loc);
+      }
+    });
+
+    const isPerfect = wrongLocs.length === 0;
+    setScoreStats((prev) => ({
+      perfectRounds: prev.perfectRounds + (isPerfect ? 1 : 0),
+      totalRounds: prev.totalRounds + 1,
+    }));
+
+    onRecordSequenceResults({
+      mastered: isPerfect ? correctLocs : [],
+      weak: wrongLocs,
+    });
+  };
+
+  const handleNextRound = () => {
+    setRoundNum((n) => n + 1);
+    setSeedCounter((s) => s + 37);
+  };
+
+  const correctPositionsCount = submitted
+    ? displayCandidates.filter(
+        (loc) => pickedIds.indexOf(loc.id) + 1 === trueRankById.get(loc.id)
+      ).length
+    : 0;
+
+  if (displayCandidates.length < 4) {
+    return (
+      <div className="pointer-events-auto mx-auto w-full max-w-2xl rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/96 p-4 text-center shadow-xl backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/96">
+        <p className="text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+          {isHi
+            ? 'इस श्रेणी में पर्याप्त अलग-अलग स्थान नहीं हैं — "मिक्स्ड स्प्रिंट" चुनें।'
+            : 'Need at least 4 geographically separated locations for this pillar — switch to Mixed Sprint.'}
+        </p>
+        <button
+          type="button"
+          onClick={() => onQuizPillarChange('MIXED')}
+          className="mt-2.5 rounded-xl bg-[#14532D] px-3.5 py-1.5 text-xs font-semibold text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]"
+        >
+          Switch to Mixed Sprint
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="pointer-events-auto mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 shadow-[0_18px_55px_rgba(26,24,21,0.26)] backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
+      {/* Slim Top Rail */}
+      <div className="h-1.5 w-full bg-[#EDE6D6] dark:bg-[#26231E]">
+        <div
+          className={`h-full transition-all duration-300 ${
+            submitted
+              ? correctPositionsCount === 4
+                ? 'bg-[#14532D] dark:bg-[#34A876]'
+                : 'bg-[#D97706]'
+              : 'bg-[#14532D]'
+          }`}
+          style={{ width: `${(pickedIds.length / 4) * 100}%` }}
+        />
+      </div>
+
+      <div className="space-y-3 p-3.5 sm:p-4">
+        {/* Header: Axis Switch (N→S | W→E) + Pillar Filter + Round Score */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {/* Axis Toggle */}
+            <div className="inline-flex rounded-lg border border-[#DED5C3] bg-[#F6F1E7] p-0.5 dark:border-[#2E2A24] dark:bg-[#141311]">
+              <button
+                type="button"
+                onClick={() => setAxis('ns')}
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-[10.5px] font-bold transition ${
+                  axis === 'ns'
+                    ? 'bg-[#14532D] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]'
+                    : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E]'
+                }`}
+              >
+                <ArrowDown className="h-3 w-3" />
+                N→S
+              </button>
+              <button
+                type="button"
+                onClick={() => setAxis('we')}
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-mono text-[10.5px] font-bold transition ${
+                  axis === 'we'
+                    ? 'bg-[#14532D] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]'
+                    : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E]'
+                }`}
+              >
+                <ArrowRight className="h-3 w-3" />
+                W→E
+              </button>
+            </div>
+
+            {/* Compact Pillar Chips */}
+            <div className="flex flex-wrap items-center gap-1">
+              <button
+                type="button"
+                onClick={() => onQuizPillarChange('MIXED')}
+                className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold transition ${
+                  quizPillar === 'MIXED'
+                    ? 'border-[#1A1815] bg-[#1A1815] text-[#FBF8F1] dark:border-[#F3EFE6] dark:bg-[#F3EFE6] dark:text-[#141311]'
+                    : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]'
+                }`}
+              >
+                Mixed
+              </button>
+              {SUBJECT_PILLAR_ORDER.filter((p) =>
+                availablePillars.includes(p)
+              ).map((p) => {
+                const pMeta = SUBJECT_PILLAR_META[p];
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => onQuizPillarChange(p)}
+                    className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold transition ${
+                      quizPillar === p
+                        ? pMeta.activeTabClass
+                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]'
+                    }`}
+                  >
+                    {isHi ? pMeta.label_hi : pMeta.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 font-mono text-[10.5px] font-bold tabular-nums text-[#5C564C] dark:text-[#A39B8E]">
+            <span className="rounded-md bg-[#EDE6D6] px-2 py-0.5 text-[#1A1815] dark:bg-[#26231E] dark:text-[#F3EFE6]">
+              Round #{roundNum}
+            </span>
+            {scoreStats.totalRounds > 0 && (
+              <span className="text-[#14532D] dark:text-[#6EE7B7]">
+                ✓ {scoreStats.perfectRounds}/{scoreStats.totalRounds}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Prompt Instruction */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p
+            className={`text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6] sm:text-sm ${langFont}`}
+          >
+            {submitted
+              ? correctPositionsCount === 4
+                ? isHi
+                  ? 'सटीक क्रम! सभी 4 स्थान सही क्रम में — मानचित्र पर 1→2→3→4 पथ देखें।'
+                  : 'Perfect 4/4 Sequence! All 4 marked Mastered · Inspect the 1→2→3→4 trajectory on the map.'
+                : isHi
+                  ? `${correctPositionsCount}/4 सही स्थान — गलत स्थान कमज़ोर डेक में सेव किए गए।`
+                  : `${correctPositionsCount}/4 in exact position — missed spots added to your Weak Map Deck.`
+              : axis === 'ns'
+                ? isHi
+                  ? 'इन 4 स्थानों को उत्तर → दक्षिण (1st से 4th) क्रम में टैप करें (या मैप पिन A–D चुनें):'
+                  : 'Tap the 4 tiles (or pins A–D on the map) in North → South order (1st → 4th):'
+                : isHi
+                  ? 'इन 4 स्थानों को पश्चिम → पूर्व (1st से 4th) क्रम में टैप करें (या मैप पिन A–D चुनें):'
+                  : 'Tap the 4 tiles (or pins A–D on the map) in West → East order (1st → 4th):'}
+          </p>
+
+          {!submitted && pickedIds.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setPickedIds((prev) => prev.slice(0, -1))}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2 py-1 font-mono text-[10px] font-semibold text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]"
+            >
+              <Undo2 className="h-3 w-3" />
+              Undo
+            </button>
+          )}
+        </div>
+
+        {/* 4 Tactile Clickable Candidate Tiles (A, B, C, D) */}
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {displayCandidates.map((loc, idx) => {
+            const letter = LETTERS[idx];
+            const pickedIdx = pickedIds.indexOf(loc.id);
+            const userRank = pickedIdx >= 0 ? pickedIdx + 1 : null;
+            const trueRank = trueRankById.get(loc.id) ?? 1;
+            const isCorrectPick = submitted && userRank === trueRank;
+            const isWrongPick = submitted && userRank !== trueRank;
+
+            return (
+              <button
+                key={loc.id}
+                type="button"
+                disabled={submitted}
+                onClick={() => handleTogglePick(loc.id)}
+                className={`relative flex flex-col justify-between rounded-xl border p-2.5 text-left transition ${
+                  isCorrectPick
+                    ? 'border-[#15803D] bg-[#15803D]/12 text-[#14532D] dark:border-[#34A876] dark:bg-[#34A876]/18 dark:text-[#6EE7B7]'
+                    : isWrongPick
+                      ? 'border-[#DC2626] bg-[#DC2626]/10 text-[#991B1B] dark:border-[#F87171] dark:bg-[#F87171]/15 dark:text-[#FCA5A5]'
+                      : userRank !== null
+                        ? 'border-[#D97706] bg-[#D97706]/12 shadow-sm dark:border-[#D99B43] dark:bg-[#D99B43]/16'
+                        : 'border-[#DED5C3] bg-[#F6F1E7] hover:border-[#14532D]/55 dark:border-[#2E2A24] dark:bg-[#141311] dark:hover:border-[#34A876]/55'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#1A1815] font-mono text-[10.5px] font-extrabold text-[#FBF8F1] dark:bg-[#F3EFE6] dark:text-[#141311]">
+                    {letter}
+                  </span>
+
+                  {submitted ? (
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[9.5px] font-extrabold ${
+                        isCorrectPick
+                          ? 'bg-[#15803D] text-white'
+                          : 'bg-[#DC2626] text-white'
+                      }`}
+                    >
+                      True #{trueRank} · {formatCoordTag(loc, axis)}
+                    </span>
+                  ) : userRank !== null ? (
+                    <span className="inline-flex h-5 min-w-[22px] items-center justify-center rounded-full bg-[#D97706] px-1.5 font-mono text-[10px] font-extrabold text-[#FBF8F1]">
+                      #{userRank}
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[9.5px] text-[#5C564C]/80 dark:text-[#A39B8E]">
+                      Tap
+                    </span>
+                  )}
+                </div>
+
+                <div
+                  className={`mt-1.5 line-clamp-2 text-xs font-semibold leading-snug text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                >
+                  {pickLang(lang, loc.name, loc.name_hi)}
+                </div>
+                {submitted && isWrongPick && userRank !== null && (
+                  <div className="mt-1 font-mono text-[9.5px] font-semibold opacity-85">
+                    You picked #{userRank}
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Footer Actions: Check Sequence OR Next Round */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DED5C3]/75 pt-2.5 dark:border-[#2E2A24]">
+          <div className="font-mono text-[10.5px] text-[#5C564C] dark:text-[#A39B8E]">
+            {submitted
+              ? `True ${axis === 'ns' ? 'N→S' : 'W→E'}: ${trueSequence
+                  .map((l, i) => `${i + 1}. ${l.name.split('(')[0].trim()}`)
+                  .join(' → ')}`
+              : `${pickedIds.length} / 4 selected`}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {!submitted ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handleNextRound}
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-1.5 text-xs font-semibold text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  {isHi ? 'नया सेट' : 'New Set'}
+                </button>
+                <button
+                  type="button"
+                  disabled={pickedIds.length !== 4}
+                  onClick={handleSubmitSequence}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#14532D] px-4 py-1.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#114526] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#34A876] dark:text-[#141311]"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  <span>{isHi ? 'क्रम जांचें' : 'Check Sequence'}</span>
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={handleNextRound}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#14532D] px-4 py-1.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#114526] dark:bg-[#34A876] dark:text-[#141311]"
+              >
+                <span>{isHi ? 'अगला क्रम चैलेंज' : 'Next Order Challenge'}</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

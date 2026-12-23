@@ -19,11 +19,16 @@ import { Globe, LocateFixed, Minus, Plus } from 'lucide-react';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import {
   getSemanticFeaturePalette,
+  isCoastLineFeature,
   isMountainRidgeFeature,
+  isOceanCurrentFeature,
   isPassFeature,
+  isPeakOnlyFeature,
   isPeakOrGlacierFeature,
   isPolygonFeature,
   isRiverFeature,
+  isTributaryRiverFeature,
+  isWaterwayFeature,
   SEMANTIC_COLORS,
 } from '@/lib/atlasPalette';
 import {
@@ -40,15 +45,24 @@ import {
   REGION_VIEWPORTS,
 } from '@/lib/mappingData';
 import {
+  WORLD_CONTINENT_META,
   type MapLocationWithQuestions,
   type MapRegion,
   type MapSubCategory,
   type SpatialOrderMode,
+  type WorldContinent,
 } from '@/types/mapping';
 
-export type BasemapStyle = 'relief' | 'topo' | 'satellite';
+export type BasemapStyle = 'parchment' | 'relief' | 'topo' | 'satellite';
 
 export const BASEMAP_CONFIG = {
+  parchment: {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    attribution:
+      'Studio Parchment &copy; SahiTick Atlas &middot; Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+    maxNativeZoom: 12,
+    maxZoom: 12,
+  },
   relief: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri &mdash; US National Park Service',
@@ -72,16 +86,38 @@ export const BASEMAP_CONFIG = {
   },
 } as const;
 
+const INDIA_ENTRY_START_CENTER: LatLngTuple = [22.5, 81.0];
+const INDIA_ENTRY_START_ZOOM = 3.6;
+const INDIA_ENTRY_END_CENTER: LatLngTuple = [22.4, 80.5];
+const INDIA_ENTRY_END_ZOOM = 4.85;
+
 export interface MapFocusTarget {
   lat: number;
   lng: number;
   zoom: number;
   location?: MapLocationWithQuestions | null;
+  duration?: number;
   seq?: number;
+}
+
+export interface OrderDrillCandidateMarker {
+  loc: MapLocationWithQuestions;
+  letter: 'A' | 'B' | 'C' | 'D';
+  userRank?: number;
+  trueRank?: number;
+  status: 'neutral' | 'picked' | 'correct' | 'wrong';
+}
+
+export interface OrderDrillMapOverlay {
+  axis: 'ns' | 'we';
+  candidates: OrderDrillCandidateMarker[];
+  submitted: boolean;
+  trueSequence: MapLocationWithQuestions[];
 }
 
 export interface InteractiveMapCanvasProps {
   region: MapRegion;
+  worldContinent?: WorldContinent;
   filterKey?: string;
   locations: MapLocationWithQuestions[];
   selectedLocationId: string | null;
@@ -91,12 +127,28 @@ export interface InteractiveMapCanvasProps {
   showInlineLabels?: boolean;
   /** Toggle official Survey of India state & UT borders overlay */
   showStateBorders?: boolean;
+  /** Toggle Earth Reference Lines (Tropic of Cancer 23.5°N, IST 82.5°E, Equator 0°, Capricorn 23.5°S) */
+  showReferenceLines?: boolean;
   hideLabelsForQuiz?: boolean;
   /** Highlight a single feature in bright SahiTick Amber-Gold glow during Flashcard Recall */
   recallTargetId?: string | null;
   /** Reveal ONLY this feature's inline label after user clicks Reveal Answer in Recall mode */
   recallRevealedId?: string | null;
-  /** Add extra bottom padding when floating Recall bar sits over the map */
+  /** Highlight active Guided Story Tour stop in warm gold without suppressing labels/tooltips */
+  activeTourStopId?: string | null;
+  /** Linked rivers to illuminate & gently pulse live on the map even when the Rivers layer is off */
+  highlightedLinkedRivers?: MapLocationWithQuestions[];
+  /** Toggle Crimson State X-Ray highlighting on India's official state polygons */
+  stateXRayEnabled?: boolean;
+  /** Exact verbatim GeoJSON state names to highlight in soft crimson/red */
+  highlightedStates?: string[];
+  /** Optional single state name pulsed vivid crimson when hovering a state pill */
+  pulsedStateName?: string | null;
+  /** Linked mountain ranges/hills/plateaus to illuminate in warm amber-terracotta even when layers are off */
+  highlightedMountains?: MapLocationWithQuestions[];
+  /** Interactive N→S / W→E Sequencing Drill overlay (neutral A–D pins + animated 1→2→3→4 proof trajectory) */
+  orderDrillOverlay?: OrderDrillMapOverlay | null;
+  /** Add extra bottom padding when floating Recall or Story Tour bar sits over the map */
   hasBottomRecallBar?: boolean;
   /** Add extra right padding when Inspector card is open */
   hasRightInspector?: boolean;
@@ -114,6 +166,7 @@ interface IndiaStatesOverlayData {
     name: string;
     isMulti: boolean;
     positions: LatLngTuple[][] | LatLngTuple[][][];
+    labelCenter: LatLngTuple | null;
   }>;
   outerLines: LatLngTuple[][];
 }
@@ -141,15 +194,18 @@ async function loadIndiaStatesOverlay(): Promise<IndiaStatesOverlayData | null> 
             name: feat.properties.name,
             isMulti: false,
             positions: rings,
+            labelCenter: computePolygonLabelCenter([rings[0]]),
           };
         }
         const polys = (feat.geometry.coordinates as number[][][][]).map((poly) =>
           poly.map((ring) => ring.map(([lng, lat]): LatLngTuple => [lat, lng]))
         );
+        const outerRings = polys.map((p) => p[0]).filter(Boolean);
         return {
           name: feat.properties.name,
           isMulti: true,
           positions: polys,
+          labelCenter: computePolygonLabelCenter(outerRings),
         };
       });
 
@@ -277,35 +333,65 @@ function getPinSvgGlyph(
 
   switch (subCategory) {
     case 'rivers':
+    case 'world_rivers_lakes':
       return `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>`;
     case 'mountains_passes':
+    case 'world_mountains_plateaus':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>`;
     case 'plateaus':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 7 8h10l4 10H3z"/></svg>`;
     case 'lakes':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`;
+    case 'dams_reservoirs':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M5 6v12"/><path d="M19 6v12"/><path d="M9 6v7"/><path d="M15 6v7"/><path d="M2 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></svg>`;
+    case 'coasts_gulfs_glaciers':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M5 7 9 3l4 4"/></svg>`;
     case 'islands_channels':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4"/><path d="M3 19c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/></svg>`;
+    case 'minerals_belts':
+    case 'world_minerals_industry':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 18.5 9.5"/><path d="M13 7 4 16l4 4 9-9"/><path d="M10 4c3 0 6 1.2 8.5 3.5C20.8 10 22 13 22 16"/></svg>`;
+    case 'energy_nuclear_oil':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
+    case 'ports_waterways':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><line x1="12" y1="21" x2="12" y2="7.5"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>`;
+    case 'tribes_demographics':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M3 14c1.5-1 3-1 4.5 0"/><path d="M16.5 14c1.5-1 3-1 4.5 0"/></svg>`;
+    case 'soils_vegetation':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M12 10C12 6 8 4 5 5c0 4 2.5 6 7 5z"/><path d="M12 12c0-4 4-6 7-5 0 4-2.5 6-7 5z"/><path d="M4 20h16"/></svg>`;
+    case 'industrial_corridors':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20V9l5 3V9l5 3V6h6v14"/></svg>`;
     case 'straits_seas':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><line x1="12" y1="22" x2="12" y2="7.5"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>`;
     case 'world_physical':
+    case 'deserts_grasslands':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>`;
+    case 'ocean_currents_winds':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 6 3 9 0s6 3 9 0"/><path d="M3 16c3-3 6 3 9 0s6 3 9 0"/><polyline points="17 5 21 8 17 11"/></svg>`;
     case 'tiger_reserves':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="7.5" cy="7.5" r="2.1"/><circle cx="12" cy="5.5" r="2.1"/><circle cx="16.5" cy="7.5" r="2.1"/><circle cx="19" cy="11.5" r="1.9"/><path d="M12 11c-3.2 0-5.8 2.4-5.8 5.2 0 1.8 1.4 3.3 3.3 3.3 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.9 0 3.3-1.5 3.3-3.3C17.8 13.4 15.2 11 12 11z"/></svg>`;
     case 'national_parks':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-5 7h3l-4 7h12l-4-7h3l-5-7z"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`;
+    case 'elephant_marine_reserves':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M8.5 12c1.2-1.2 2.3-1.2 3.5 0s2.3 1.2 3.5 0"/></svg>`;
     case 'ramsar_biosphere':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/></svg>`;
     case 'ivc_prehistoric':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8"/><path d="M9 3v3l-3 4.5a6 6 0 0 0 1.5 8.5h9a6 6 0 0 0 1.5-8.5L15 6V3"/><path d="M7 13h10"/></svg>`;
     case 'ashokan_buddhist_jain':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><line x1="12" y1="4" x2="12" y2="9.8"/><line x1="12" y1="14.2" x2="12" y2="20"/><line x1="4" y1="12" x2="9.8" y2="12"/><line x1="14.2" y1="12" x2="20" y2="12"/></svg>`;
+    case 'mahajanapadas_capitals':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 2-10 5 4 2-6 2 6 5-4 2 10H3z"/></svg>`;
     case 'temples_unesco':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3"/><path d="M9 8h6l-3-3-3 3z"/><path d="M7 12h10l-2-4H9l-2 4z"/><path d="M5 20h14v-8H5v8z"/><path d="M10 20v-4h4v4"/></svg>`;
+    case 'bhakti_sufi_medieval':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.2 3 4 3 5.5a3 3 0 1 1-6 0C9 7 10 5.2 12 3z"/><path d="M5 14h14c0 3.8-3.1 6-7 6s-7-2.2-7-6z"/><line x1="8" y1="20" x2="16" y2="20"/></svg>`;
     case 'ancient_ports':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M12 4l7 8h-7"/><path d="M4 17c1.5 2.5 4.5 3.5 8 3.5s6.5-1 8-3.5H4z"/></svg>`;
     case 'modern_history':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2.5 4.5L16 13H5"/></svg>`;
+    case 'tribal_peasant_revolts':
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.5 4 5 4 7.5a4 4 0 1 1-8 0c0-1.3.5-2.6 1.5-4 .2 1.2 1 2 1.5 2 .5-2 .5-3.8 1-5.5z"/><path d="M9.5 14h5l-1.5 7h-2l-1.5-7z"/></svg>`;
     case 'places_in_news_india':
     case 'places_in_news_world':
       return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M6.3 17.7a8 8 0 0 1 0-11.4"/><path d="M17.7 6.3a8 8 0 0 1 0 11.4"/></svg>`;
@@ -317,6 +403,7 @@ function createAtlasPinIcon(params: {
   color: string;
   isPass: boolean;
   isPeakOrGlacier: boolean;
+  isPeakOnly?: boolean;
   isPyqHotspot: boolean;
   isSelected: boolean;
   isRecallTarget: boolean;
@@ -330,6 +417,7 @@ function createAtlasPinIcon(params: {
     color,
     isPass,
     isPeakOrGlacier,
+    isPeakOnly = false,
     isPyqHotspot,
     isSelected,
     isRecallTarget,
@@ -377,15 +465,26 @@ function createAtlasPinIcon(params: {
 
   const borderRadius = isPass ? '8px' : '9999px';
 
+  const pinBodyHtml = isPeakOnly
+    ? `<div class="atlas-pin-body" style="position:relative;width:${baseSize + 2}px;height:${baseSize + 2}px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 6px rgba(26,24,21,0.38));">
+        <svg width="${baseSize + 2}" height="${baseSize + 2}" viewBox="0 0 28 28" fill="none">
+          <polygon points="14,2.5 26,24 2,24" fill="${pinBg}" stroke="${
+            isSelected || isRecallTarget ? '#FBF8F1' : 'rgba(251,248,241,0.95)'
+          }" stroke-width="2.1" stroke-linejoin="round"/>
+          <polygon points="14,6.5 18.2,14 15.8,12.8 14,14.4 12.2,12.8 9.8,14" fill="#FBF8F1" fill-opacity="0.92"/>
+        </svg>
+      </div>`
+    : `<div class="atlas-pin-body" style="position:relative;width:${baseSize}px;height:${baseSize}px;border-radius:${borderRadius};background:${pinBg};color:#FBF8F1;border:2px solid ${
+        isSelected || isRecallTarget ? '#FBF8F1' : 'rgba(251,248,241,0.92)'
+      };box-shadow:0 3px 10px rgba(26,24,21,0.34), inset 0 1px 1px rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;">
+        ${svg}
+      </div>`;
+
   const html = `
     <div class="atlas-pin-wrap" style="position:relative;width:${baseSize}px;height:${baseSize}px;display:flex;align-items:center;justify-content:center;">
       ${pulseRing}
       ${selectedHalo}
-      <div class="atlas-pin-body" style="position:relative;width:${baseSize}px;height:${baseSize}px;border-radius:${borderRadius};background:${pinBg};color:#FBF8F1;border:2px solid ${
-        isSelected || isRecallTarget ? '#FBF8F1' : 'rgba(251,248,241,0.92)'
-      };box-shadow:0 3px 10px rgba(26,24,21,0.34), inset 0 1px 1px rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;">
-        ${svg}
-      </div>
+      ${pinBodyHtml}
       ${pyqDot}
       ${rankBadge}
     </div>
@@ -421,6 +520,7 @@ interface InlineLabelCandidate {
   kind: 'river' | 'ridge' | 'plateau' | 'point';
   color: string;
   tier: 1 | 2;
+  minZoom?: number;
   isPyq: boolean;
 }
 
@@ -447,13 +547,26 @@ function AtlasInlineLabels({
     rev: 0,
   }));
 
+  // rAF-throttled: collision checks run once per frame AFTER zoom/move ends (never mid-drag)
+  const rafRef = useRef<number | null>(null);
+  const scheduleViewUpdate = useCallback(() => {
+    if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      setViewState((prev) => ({ zoom: map.getZoom(), rev: prev.rev + 1 }));
+    });
+  }, [map]);
+
+  useEffect(
+    () => () => {
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    },
+    []
+  );
+
   useMapEvents({
-    zoomend: () => {
-      setViewState((prev) => ({ zoom: map.getZoom(), rev: prev.rev + 1 }));
-    },
-    moveend: () => {
-      setViewState((prev) => ({ zoom: map.getZoom(), rev: prev.rev + 1 }));
-    },
+    zoomend: scheduleViewUpdate,
+    moveend: scheduleViewUpdate,
   });
 
   // CRITICAL RECALL GUARDRAIL:
@@ -473,6 +586,7 @@ function AtlasInlineLabels({
     const prioritized = [...candidates]
       .filter((c) => {
         if (c.id === hoveredFeatureId || c.id === selectedLocationId) return true;
+        if (typeof c.minZoom === 'number') return zoom >= c.minZoom;
         if (c.tier === 1) return true;
         return isZoomedIn;
       })
@@ -485,14 +599,20 @@ function AtlasInlineLabels({
         return kindWeight[a.kind] - kindWeight[b.kind];
       });
 
-    // Lightweight screen-space bounding-box collision check
+    // Lightweight screen-space bounding-box collision check (extra breathing room at world zoom 2–3)
+    const isLowWorldZoom = zoom <= 3.5;
+    const padX = isLowWorldZoom ? 10 : 4;
+    const padY = isLowWorldZoom ? 6 : 3;
+    const maxLabels = isLowWorldZoom ? 28 : 120;
     const occupied: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
     const accepted: InlineLabelCandidate[] = [];
 
     for (const item of prioritized) {
-      const pt = map.latLngToContainerPoint(item.position);
       const isFocused =
         item.id === hoveredFeatureId || item.id === selectedLocationId;
+      if (!isFocused && accepted.length >= maxLabels) continue;
+
+      const pt = map.latLngToContainerPoint(item.position);
       const charPx = item.kind === 'plateau' ? 6.6 : 6.2;
       const w = Math.max(46, item.text.length * charPx + 10);
       const h = item.kind === 'point' ? 18 : 16;
@@ -503,10 +623,10 @@ function AtlasInlineLabels({
       // Offset point labels cleanly below the circular marker icon & pulse ring
       const centerY = item.kind === 'point' ? pt.y + 30 : pt.y;
       const box = {
-        x1: pt.x - effW / 2 - 4,
-        y1: centerY - effH / 2 - 3,
-        x2: pt.x + effW / 2 + 4,
-        y2: centerY + effH / 2 + 3,
+        x1: pt.x - effW / 2 - padX,
+        y1: centerY - effH / 2 - padY,
+        x2: pt.x + effW / 2 + padX,
+        y2: centerY + effH / 2 + padY,
       };
 
       if (!isFocused) {
@@ -614,6 +734,7 @@ function AtlasInlineLabels({
 
 function MapViewportController({
   region,
+  worldContinent,
   filterKey,
   locations,
   focusTarget,
@@ -622,6 +743,7 @@ function MapViewportController({
   hasRightInspector,
 }: {
   region: MapRegion;
+  worldContinent?: WorldContinent;
   filterKey: string;
   locations: MapLocationWithQuestions[];
   focusTarget?: MapFocusTarget | null;
@@ -631,9 +753,33 @@ function MapViewportController({
 }) {
   const map = useMap();
   const hasMountedRef = useRef(false);
+  const prevRegionRef = useRef<MapRegion>(region);
+  const entryTimerRef = useRef<number | null>(null);
   const locationsRef = useRef(locations);
   locationsRef.current = locations;
 
+  // Cinematic India entry: start slightly zoomed out, then glide into crisp focus
+  const playIndiaEntry = useCallback(() => {
+    if (entryTimerRef.current !== null) window.clearTimeout(entryTimerRef.current);
+    map.invalidateSize({ animate: false });
+    map.setView(INDIA_ENTRY_START_CENTER, INDIA_ENTRY_START_ZOOM, { animate: false });
+    entryTimerRef.current = window.setTimeout(() => {
+      entryTimerRef.current = null;
+      const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+      map.flyTo(
+        INDIA_ENTRY_END_CENTER,
+        isMobile ? REGION_VIEWPORTS.india.mobileZoom : INDIA_ENTRY_END_ZOOM,
+        { duration: 1.15, easeLinearity: 0.25 }
+      );
+    }, 120);
+  }, [map]);
+
+  useEffect(
+    () => () => {
+      if (entryTimerRef.current !== null) window.clearTimeout(entryTimerRef.current);
+    },
+    []
+  );
   // Keep Leaflet maxZoom aligned with active basemap style so Relief never turns blank
   useEffect(() => {
     const styleMaxZoom = BASEMAP_CONFIG[mapStyle].maxZoom;
@@ -653,24 +799,14 @@ function MapViewportController({
     };
 
     const rafId = window.requestAnimationFrame(() => {
-      recenterViewport(false);
+      if (region === 'india' && !focusTarget) {
+        playIndiaEntry();
+      } else {
+        recenterViewport(false);
+      }
     });
     const timerId = window.setTimeout(() => {
-      map.invalidateSize({ animate: false });
-      if (!focusTarget) {
-        const activeLocs = locationsRef.current;
-        const bounds = computeLocationsBounds(activeLocs);
-        if (bounds && activeLocs.length >= 2 && region === 'india') {
-          map.fitBounds(bounds, {
-            paddingTopLeft: [44, 72],
-            paddingBottomRight: [44, 44],
-            maxZoom: 5,
-            animate: false,
-          });
-        } else {
-          recenterViewport(false);
-        }
-      }
+      map.invalidateSize({ animate: false, pan: false });
     }, 180);
 
     let observer: ResizeObserver | null = null;
@@ -701,7 +837,15 @@ function MapViewportController({
       hasMountedRef.current = true;
       return;
     }
+    const prevRegion = prevRegionRef.current;
+    prevRegionRef.current = region;
     if (focusTarget) return;
+
+    // World Atlas -> India: replay the cinematic entry zoom-in
+    if (region === 'india' && prevRegion === 'world') {
+      playIndiaEntry();
+      return;
+    }
 
     map.invalidateSize({ animate: false });
     const bounds = computeLocationsBounds(locations);
@@ -712,39 +856,54 @@ function MapViewportController({
         : 48;
 
     if (bounds && locations.length >= 2) {
-      map.fitBounds(bounds, {
+      map.flyToBounds(bounds, {
         paddingTopLeft: [48, 76],
         paddingBottomRight: [padRight, padBottom],
-        maxZoom: region === 'world' ? 5 : 6,
-        animate: true,
-        duration: 0.6,
+        maxZoom:
+          region === 'world'
+            ? worldContinent && worldContinent !== 'all'
+              ? 5.5
+              : 4.5
+            : 6,
+        duration: 0.75,
+        easeLinearity: 0.25,
       });
     } else if (locations.length === 1) {
       const only = locations[0];
       const pathBounds = computeSingleLocationBounds(only);
       if (pathBounds) {
-        map.fitBounds(pathBounds, {
+        map.flyToBounds(pathBounds, {
           paddingTopLeft: [56, 80],
           paddingBottomRight: [padRight, padBottom],
           maxZoom: 7,
-          animate: true,
-          duration: 0.6,
+          duration: 0.75,
+          easeLinearity: 0.25,
         });
       } else {
         const styleMaxZoom = BASEMAP_CONFIG[mapStyle].maxZoom;
         map.flyTo(
           [only.lat, only.lng],
           Math.min(Math.max(only.zoom_level, 6), styleMaxZoom),
-          { duration: 0.6 }
+          { duration: 0.75, easeLinearity: 0.25 }
         );
       }
+    } else if (region === 'world' && worldContinent) {
+      const cMeta = WORLD_CONTINENT_META[worldContinent];
+      const targetZoom =
+        typeof window !== 'undefined' && window.innerWidth < 768
+          ? cMeta.mobileZoom
+          : cMeta.zoom;
+      map.flyTo(cMeta.center, targetZoom, { duration: 0.75, easeLinearity: 0.25 });
     } else {
       const vp = REGION_VIEWPORTS[region];
-      map.flyTo(vp.center, getInitialZoom(region), { duration: 0.6 });
+      map.flyTo(vp.center, getInitialZoom(region), {
+        duration: 0.75,
+        easeLinearity: 0.25,
+      });
     }
-    // Deliberately triggered on region/filterKey changes
+    // Deliberately triggered on region/continent/filterKey changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, region, filterKey]);
+  }, [map, region, worldContinent, filterKey]);
 
   // Smooth Camera Choreography on Pin Click, Search Hit, or Recall Target
   useEffect(() => {
@@ -758,16 +917,17 @@ function MapViewportController({
         ? 420
         : 56;
 
+    const duration = focusTarget.duration ?? 0.75;
     const loc = focusTarget.location;
     if (loc?.geojson_path) {
       const pathBounds = computeSingleLocationBounds(loc);
       if (pathBounds) {
-        map.fitBounds(pathBounds, {
+        map.flyToBounds(pathBounds, {
           paddingTopLeft: [56, 80],
           paddingBottomRight: [padRight, padBottom],
           maxZoom: Math.min(7, styleMaxZoom),
-          animate: true,
-          duration: 0.68,
+          duration,
+          easeLinearity: 0.25,
         });
         return;
       }
@@ -776,7 +936,7 @@ function MapViewportController({
     const targetZoom = Math.min(focusTarget.zoom, styleMaxZoom);
     const latOffset = hasBottomRecallBar ? -1.15 : 0;
     map.flyTo([focusTarget.lat + latOffset, focusTarget.lng], targetZoom, {
-      duration: 0.68,
+      duration,
       easeLinearity: 0.25,
     });
   }, [map, focusTarget, mapStyle, hasBottomRecallBar, hasRightInspector]);
@@ -799,16 +959,19 @@ function AtlasZoomAndResetControls({
     map.invalidateSize({ animate: false });
     const bounds = computeLocationsBounds(locations);
     if (bounds && locations.length >= 2) {
-      map.fitBounds(bounds, {
+      map.flyToBounds(bounds, {
         paddingTopLeft: [48, 76],
         paddingBottomRight: [48, 48],
         maxZoom: region === 'world' ? 4 : 5.5,
-        animate: true,
-        duration: 0.6,
+        duration: 0.75,
+        easeLinearity: 0.25,
       });
     } else {
       const vp = REGION_VIEWPORTS[region];
-      map.flyTo(vp.center, getInitialZoom(region), { duration: 0.6 });
+      map.flyTo(vp.center, getInitialZoom(region), {
+        duration: 0.75,
+        easeLinearity: 0.25,
+      });
     }
   }, [map, region, locations]);
 
@@ -909,6 +1072,22 @@ function EditorialTooltipCard({
         <span className="font-semibold" style={{ color: palette.badgeColor }}>
           {isHi ? palette.kindLabelHi : palette.kindLabel}
         </span>
+        {typeof loc.metadata?.elevation_m === 'number' && (
+          <>
+            <span>·</span>
+            <span className="font-bold text-[#4338CA] tabular-nums dark:text-indigo-300">
+              ▲ {loc.metadata.elevation_m.toLocaleString('en-IN')} m
+            </span>
+          </>
+        )}
+        {loc.metadata?.parent_river && (
+          <>
+            <span>·</span>
+            <span className="font-semibold text-[#0369A1] dark:text-sky-300">
+              ↳ {loc.metadata.parent_river}
+            </span>
+          </>
+        )}
         {loc.state_or_country && (
           <>
             <span>·</span>
@@ -1085,21 +1264,356 @@ function EdgeAwareHoverTooltipOverlay({
 }
 
 // ============================================================================
+// Earth Reference Lines Overlay (Pane 402):
+// Tropic of Cancer (23.5°N), IST (82.5°E), Equator (0°), Capricorn (23.5°S)
+// ============================================================================
+
+interface ReferenceLineSpec {
+  id: string;
+  positions: LatLngTuple[];
+  labelPos: LatLngTuple;
+  color: string;
+  dashArray: string;
+  shortTag: string;
+  recallTag: string;
+  title: string;
+  titleHi: string;
+  mnemonic: string;
+  trap: string;
+  trapHi: string;
+  showIn: 'both' | 'india' | 'world';
+}
+
+const EARTH_REFERENCE_LINES: ReferenceLineSpec[] = [
+  {
+    id: 'tropic-of-cancer',
+    positions: [
+      [23.5, -180],
+      [23.5, 180],
+    ],
+    labelPos: [23.5, 73.2],
+    color: '#C2410C',
+    dashArray: '8 6',
+    shortTag: '23.5°N · Tropic of Cancer',
+    recallTag: '23.5°N',
+    title: 'Tropic of Cancer (23.5°N)',
+    titleHi: 'कर्क रेखा (23.5°N)',
+    mnemonic:
+      '8 Indian States (W→E): Gujarat · Rajasthan · MP · Chhattisgarh · Jharkhand · West Bengal · Tripura · Mizoram',
+    trap: 'Mahi River crosses 23.5°N TWICE! Closest capital: Ranchi (Jharkhand).',
+    trapHi: 'माही नदी कर्क रेखा को दो बार काटती है! निकटतम राजधानी: राँची।',
+    showIn: 'both',
+  },
+  {
+    id: 'ist-meridian',
+    positions: [
+      [5.5, 82.5],
+      [37.5, 82.5],
+    ],
+    labelPos: [16.8, 82.5],
+    color: '#14532D',
+    dashArray: '7 5',
+    shortTag: '82.5°E · IST (UTC+5:30)',
+    recallTag: '82.5°E',
+    title: 'Indian Standard Time Meridian (82.5°E)',
+    titleHi: 'भारतीय मानक समय देशांतर (82.5°E)',
+    mnemonic:
+      '5 Indian States (N→S): Uttar Pradesh · Madhya Pradesh · Chhattisgarh · Odisha · Andhra Pradesh',
+    trap: 'Mirzapur / Prayagraj reference · Intersects Tropic of Cancer in Koriya / Surajpur (Chhattisgarh)!',
+    trapHi:
+      'मिर्ज़ापुर/प्रयागराज संदर्भ · छत्तीसगढ़ के कोरिया/सूरजपुर में कर्क रेखा को काटती है!',
+    showIn: 'india',
+  },
+  {
+    id: 'equator-line',
+    positions: [
+      [0, -180],
+      [0, 180],
+    ],
+    labelPos: [0, 26.5],
+    color: '#0F766E',
+    dashArray: '9 6',
+    shortTag: '0° · Equator',
+    recallTag: '0°',
+    title: 'The Equator (0° Latitude)',
+    titleHi: 'विषुवत रेखा (0° अक्षांश)',
+    mnemonic:
+      '13 Countries: Ecuador · Colombia · Brazil · São Tomé · Gabon · Congo · DRC · Uganda · Kenya · Somalia · Maldives · Indonesia · Kiribati',
+    trap: 'Congo River crosses Equator TWICE · Lake Victoria sits right ON 0°!',
+    trapHi: 'कांगो नदी विषुवत रेखा को दो बार काटती है · विक्टोरिया झील ठीक 0° पर स्थित है!',
+    showIn: 'world',
+  },
+  {
+    id: 'tropic-of-capricorn',
+    positions: [
+      [-23.5, -180],
+      [-23.5, 180],
+    ],
+    labelPos: [-23.5, 22.0],
+    color: '#9A3412',
+    dashArray: '8 6',
+    shortTag: '23.5°S · Tropic of Capricorn',
+    recallTag: '23.5°S',
+    title: 'Tropic of Capricorn (23.5°S)',
+    titleHi: 'मकर रेखा (23.5°S)',
+    mnemonic:
+      '10 Countries: Chile · Argentina · Paraguay · Brazil · Namibia · Botswana · S. Africa · Mozambique · Madagascar · Australia',
+    trap: 'Limpopo River crosses Tropic of Capricorn TWICE!',
+    trapHi: 'लिम्पोपो नदी मकर रेखा को दो बार काटती है!',
+    showIn: 'world',
+  },
+];
+
+function createReferenceLineTagIcon(
+  text: string,
+  color: string,
+  isSatellite: boolean,
+  vertical?: boolean
+): L.DivIcon {
+  const bg = isSatellite
+    ? 'rgba(20, 19, 17, 0.84)'
+    : 'rgba(251, 248, 241, 0.94)';
+  const textCol = isSatellite ? '#FBF8F1' : color;
+  const borderCol = isSatellite ? 'rgba(251, 248, 241, 0.4)' : `${color}66`;
+  const rotate = vertical ? 'rotate(-90deg)' : '';
+
+  return L.divIcon({
+    className: 'sahitick-inline-label',
+    html: `<div style="position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%) ${rotate};padding:2px 7px;border-radius:9999px;background:${bg};border:1px solid ${borderCol};color:${textCol};font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:9.5px;font-weight:700;letter-spacing:0.03em;white-space:nowrap;box-shadow:0 2px 8px rgba(26,24,21,0.12);pointer-events:none;">${escapeHtml(
+      text
+    )}</div>`,
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+  });
+}
+
+function createOrderDrillMarkerIcon(
+  item: OrderDrillCandidateMarker,
+  axis: 'ns' | 'we',
+  submitted: boolean
+): L.DivIcon {
+  const { letter, userRank, trueRank, status, loc } = item;
+  const bg =
+    status === 'correct'
+      ? '#15803D'
+      : status === 'wrong'
+        ? '#DC2626'
+        : status === 'picked'
+          ? '#D97706'
+          : '#1A1815';
+  const mainLabel = submitted ? String(trueRank ?? letter) : letter;
+  const subBadge =
+    !submitted && typeof userRank === 'number'
+      ? `<span style="position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9999px;background:#14532D;color:#FBF8F1;border:1.5px solid #FBF8F1;font-family:ui-monospace,SFMono-Regular,monospace;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;">#${userRank}</span>`
+      : '';
+  const coordPill = submitted
+    ? `<div style="position:absolute;top:36px;left:50%;transform:translateX(-50%);padding:2px 6px;border-radius:6px;background:rgba(251,248,241,0.96);border:1px solid ${bg};color:#1A1815;font-family:ui-monospace,SFMono-Regular,monospace;font-size:9.5px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(26,24,21,0.18);">${escapeHtml(
+        loc.name.replace(/\s*\([^)]*\)/g, '').slice(0, 18)
+      )} · ${
+        axis === 'ns'
+          ? `${Math.abs(loc.lat).toFixed(1)}°${loc.lat >= 0 ? 'N' : 'S'}`
+          : `${Math.abs(loc.lng).toFixed(1)}°${loc.lng >= 0 ? 'E' : 'W'}`
+      }</div>`
+    : '';
+
+  return L.divIcon({
+    className: 'sahitick-map-pin',
+    html: `<div style="position:relative;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
+      <div class="atlas-pin-body" style="width:32px;height:32px;border-radius:9999px;background:${bg};color:#FBF8F1;border:2.5px solid #FBF8F1;box-shadow:0 4px 14px rgba(26,24,21,0.38);font-family:ui-monospace,SFMono-Regular,monospace;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;">${mainLabel}</div>
+      ${subBadge}
+      ${coordPill}
+    </div>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+  });
+}
+
+// ============================================================================
+// Persistent India States Layer — built ONCE, restyled in-place via setStyle()
+// ============================================================================
+
+function PersistentIndiaStatesLayer({
+  states,
+  interactive,
+  tooltipsEnabled,
+  suppressHover,
+  hoveredStateName,
+  hasStateXRay,
+  highlightedStateSet,
+  pulsedStateName,
+  isParchment,
+  isSatellite,
+  stateBorderColor,
+  onHover,
+}: {
+  states: IndiaStatesOverlayData['states'];
+  interactive: boolean;
+  tooltipsEnabled: boolean;
+  suppressHover: boolean;
+  hoveredStateName: string | null;
+  hasStateXRay: boolean;
+  highlightedStateSet: Set<string>;
+  pulsedStateName: string | null;
+  isParchment: boolean;
+  isSatellite: boolean;
+  stateBorderColor: string;
+  onHover: (name: string | null) => void;
+}) {
+  const map = useMap();
+  const layersRef = useRef<Map<string, L.Polygon>>(new Map());
+  const groupRef = useRef<L.LayerGroup | null>(null);
+  const interactiveRef = useRef(interactive);
+  const onHoverRef = useRef(onHover);
+  interactiveRef.current = interactive;
+  onHoverRef.current = onHover;
+
+  // Mount polygons exactly once per data set
+  useEffect(() => {
+    if (!map.getPane('atlas-india-states')) {
+      const pane = map.createPane('atlas-india-states');
+      pane.style.zIndex = '380';
+    }
+    const group = L.layerGroup();
+    const store = new Map<string, L.Polygon>();
+    for (const st of states) {
+      const poly = L.polygon(st.positions as L.LatLngExpression[][], {
+        pane: 'atlas-india-states',
+        smoothFactor: 1.2,
+        interactive: true,
+        weight: 1,
+        fillOpacity: 0.001,
+      });
+      poly.on('mouseover', () => {
+        if (interactiveRef.current) onHoverRef.current(st.name);
+      });
+      poly.on('mouseout', () => {
+        if (interactiveRef.current) onHoverRef.current(null);
+      });
+      store.set(st.name, poly);
+      group.addLayer(poly);
+    }
+    group.addTo(map);
+    groupRef.current = group;
+    layersRef.current = store;
+    return () => {
+      group.remove();
+      groupRef.current = null;
+      layersRef.current = new Map();
+    };
+  }, [map, states]);
+
+  // Tooltip bind/unbind (cheap; only when the toggle flips)
+  useEffect(() => {
+    layersRef.current.forEach((poly, name) => {
+      poly.unbindTooltip();
+      if (tooltipsEnabled) {
+        poly.bindTooltip(name, {
+          sticky: true,
+          interactive: false,
+          direction: 'top',
+          offset: [0, -6],
+          opacity: 0.92,
+          className: 'atlas-state-tooltip',
+        });
+      }
+    });
+  }, [tooltipsEnabled, states]);
+
+  // In-place restyle on X-Ray / hover / basemap changes
+  useEffect(() => {
+    layersRef.current.forEach((poly, name) => {
+      const isStateHovered = !suppressHover && hoveredStateName === name;
+      const isXRayHit = hasStateXRay && highlightedStateSet.has(name);
+      const isPulsed = isXRayHit && pulsedStateName === name;
+
+      const color = isXRayHit
+        ? isPulsed
+          ? '#991B1B'
+          : isSatellite
+            ? '#FCA5A5'
+            : '#B91C1C'
+        : stateBorderColor;
+      const weight = isXRayHit ? (isPulsed ? 2.6 : 1.8) : isParchment ? 1.05 : 0.9;
+      const opacity = isXRayHit
+        ? 0.92
+        : hasStateXRay
+          ? 0.3
+          : isSatellite
+            ? 0.52
+            : isParchment
+              ? 0.65
+              : 0.45;
+      const fillColor = isXRayHit
+        ? '#DC2626'
+        : hasStateXRay
+          ? isParchment
+            ? '#EFECE4'
+            : '#E7E5E4'
+          : isParchment
+            ? isStateHovered
+              ? '#EDE4D1'
+              : '#F6F2E9'
+            : '#14532D';
+      const fillOpacity = isXRayHit
+        ? isPulsed
+          ? 0.3
+          : isSatellite
+            ? 0.24
+            : 0.17
+        : hasStateXRay
+          ? isParchment
+            ? 0.85
+            : 0.08
+          : isParchment
+            ? isStateHovered
+              ? 0.96
+              : 0.9
+            : isStateHovered
+              ? 0.055
+              : 0.001;
+
+      poly.setStyle({ color, weight, opacity, fillColor, fillOpacity });
+    });
+  }, [
+    states,
+    hoveredStateName,
+    suppressHover,
+    hasStateXRay,
+    highlightedStateSet,
+    pulsedStateName,
+    isParchment,
+    isSatellite,
+    stateBorderColor,
+  ]);
+
+  return null;
+}
+
+// ============================================================================
 // Main Atlas Map Canvas
 // ============================================================================
 
 export default function InteractiveMapCanvas({
   region,
+  worldContinent,
   filterKey,
   locations,
   selectedLocationId,
   focusTarget,
-  mapStyle = 'relief',
+  mapStyle = 'parchment',
   showInlineLabels = true,
   showStateBorders = true,
+  showReferenceLines = false,
   hideLabelsForQuiz = false,
   recallTargetId = null,
   recallRevealedId = null,
+  activeTourStopId = null,
+  highlightedLinkedRivers = [],
+  stateXRayEnabled = true,
+  highlightedStates = [],
+  pulsedStateName = null,
+  highlightedMountains = [],
+  orderDrillOverlay = null,
   hasBottomRecallBar = false,
   hasRightInspector = false,
   quizHighlight,
@@ -1119,9 +1633,22 @@ export default function InteractiveMapCanvas({
   const [indiaStatesData, setIndiaStatesData] =
     useState<IndiaStatesOverlayData | null>(() => cachedIndiaStates);
 
+  const isParchment = mapStyle === 'parchment';
+  const highlightedStateSet = useMemo(
+    () => new Set(highlightedStates),
+    [highlightedStates]
+  );
+  const hasStateXRay =
+    region === 'india' &&
+    stateXRayEnabled &&
+    highlightedStateSet.size > 0 &&
+    !(orderDrillOverlay && orderDrillOverlay.candidates.length > 0);
+  const shouldShowIndiaBorders =
+    region === 'india' && (showStateBorders || isParchment || hasStateXRay);
+
   // Load Official Survey of India States & UTs overlay once when viewing India
   useEffect(() => {
-    if (region !== 'india' || !showStateBorders || indiaStatesData) return;
+    if (region !== 'india' || !shouldShowIndiaBorders || indiaStatesData) return;
     let active = true;
     void loadIndiaStatesOverlay().then((data) => {
       if (active && data) setIndiaStatesData(data);
@@ -1129,7 +1656,7 @@ export default function InteractiveMapCanvas({
     return () => {
       active = false;
     };
-  }, [region, showStateBorders, indiaStatesData]);
+  }, [region, shouldShowIndiaBorders, indiaStatesData]);
 
   useEffect(() => {
     if (mapStyle === 'topo') {
@@ -1145,6 +1672,16 @@ export default function InteractiveMapCanvas({
   }, [locations, hoveredFeatureId]);
 
   const activeTile = useMemo(() => {
+    if (mapStyle === 'parchment') {
+      return {
+        key: 'studio-parchment',
+        url: BASEMAP_CONFIG.parchment.url,
+        attribution: BASEMAP_CONFIG.parchment.attribution,
+        maxNativeZoom: BASEMAP_CONFIG.parchment.maxNativeZoom,
+        maxZoom: BASEMAP_CONFIG.parchment.maxZoom,
+        className: 'atlas-parchment-tiles',
+      };
+    }
     if (mapStyle === 'relief') {
       return {
         key: 'esri-relief',
@@ -1152,6 +1689,7 @@ export default function InteractiveMapCanvas({
         attribution: BASEMAP_CONFIG.relief.attribution,
         maxNativeZoom: BASEMAP_CONFIG.relief.maxNativeZoom,
         maxZoom: BASEMAP_CONFIG.relief.maxZoom,
+        className: undefined,
       };
     }
     if (mapStyle === 'satellite') {
@@ -1161,6 +1699,7 @@ export default function InteractiveMapCanvas({
         attribution: BASEMAP_CONFIG.satellite.attribution,
         maxNativeZoom: BASEMAP_CONFIG.satellite.maxNativeZoom,
         maxZoom: BASEMAP_CONFIG.satellite.maxZoom,
+        className: undefined,
       };
     }
     if (useTopoOsmFallback) {
@@ -1170,6 +1709,7 @@ export default function InteractiveMapCanvas({
         attribution: BASEMAP_CONFIG.topo.fallbackAttribution,
         maxNativeZoom: BASEMAP_CONFIG.topo.maxNativeZoom,
         maxZoom: BASEMAP_CONFIG.topo.maxZoom,
+        className: undefined,
       };
     }
     return {
@@ -1178,15 +1718,23 @@ export default function InteractiveMapCanvas({
       attribution: BASEMAP_CONFIG.topo.attribution,
       maxNativeZoom: BASEMAP_CONFIG.topo.maxNativeZoom,
       maxZoom: BASEMAP_CONFIG.topo.maxZoom,
+      className: undefined,
     };
   }, [mapStyle, useTopoOsmFallback]);
 
-  const initialCenter = REGION_VIEWPORTS[region].center;
-  const initialZoom = useMemo(() => getInitialZoom(region), [region]);
+  const initialCenter = region === 'india' ? INDIA_ENTRY_START_CENTER : REGION_VIEWPORTS[region].center;
+  const initialZoom = useMemo(
+    () => (region === 'india' ? INDIA_ENTRY_START_ZOOM : getInitialZoom(region)),
+    [region]
+  );
   const resolvedFilterKey = filterKey ?? `${region}:${locations.length}`;
 
   const isRecallActive = Boolean(recallTargetId);
-  const suppressTooltips = hideLabelsForQuiz || isRecallActive;
+  const isOrderDrillActive = Boolean(
+    orderDrillOverlay && orderDrillOverlay.candidates.length > 0
+  );
+  const suppressTooltips =
+    hideLabelsForQuiz || isRecallActive || isOrderDrillActive;
 
   useEffect(() => {
     if (suppressTooltips) {
@@ -1285,6 +1833,9 @@ export default function InteractiveMapCanvas({
     hasHimalayan,
     hasPeninsular,
     hasPassOrPeak,
+    hasWarmCurrent,
+    hasColdCurrent,
+    hasWaterway,
   } = useMemo(() => {
     const rivers: Array<{
       loc: MapLocationWithQuestions;
@@ -1313,18 +1864,30 @@ export default function InteractiveMapCanvas({
     let himalayan = false;
     let peninsular = false;
     let passOrPeak = false;
+    let warmCurrent = false;
+    let coldCurrent = false;
+    let waterway = false;
 
     for (const loc of locations) {
       const palette = getSemanticFeaturePalette(loc);
       if (palette.isHimalayanRiver) himalayan = true;
       if (palette.isPeninsularRiver) peninsular = true;
       if (palette.isPass || palette.isPeakOrGlacier) passOrPeak = true;
+      if (palette.isWarmCurrent) warmCurrent = true;
+      if (palette.isColdCurrent) coldCurrent = true;
+      if (palette.isWaterway) waterway = true;
 
-      const smoothed = smoothGeoJsonToLatLngs(loc.geojson_path, 2);
+      const isFlowLine =
+        isRiverFeature(loc) ||
+        isWaterwayFeature(loc) ||
+        isOceanCurrentFeature(loc) ||
+        isCoastLineFeature(loc);
+
+      const smoothed = smoothGeoJsonToLatLngs(loc.geojson_path, 2, loc.id);
       const shortText = deriveShortLabel(loc, isHi);
       const defaultTier: 1 | 2 =
         loc.metadata?.label_tier ??
-        (isRiverFeature(loc) || isPolygonFeature(loc) || isMountainRidgeFeature(loc)
+        (isFlowLine || isPolygonFeature(loc) || isMountainRidgeFeature(loc)
           ? 1
           : 2);
 
@@ -1344,15 +1907,18 @@ export default function InteractiveMapCanvas({
           tier: defaultTier,
           isPyq: loc.pyq_years.length > 0,
         });
-      } else if (smoothed && smoothed.kind === 'line' && isRiverFeature(loc)) {
+      } else if (smoothed && smoothed.kind === 'line' && isFlowLine) {
         rivers.push({
           loc,
           positions: smoothed.positions,
-          endpoints: getPathEndpoints(loc.geojson_path),
+          endpoints: isOceanCurrentFeature(loc) || isCoastLineFeature(loc)
+            ? null
+            : getPathEndpoints(loc.geojson_path),
           palette,
         });
         const placement = computeLineLabelPlacement(smoothed.primaryLine);
         const anchorPos = placement?.position ?? [loc.lat, loc.lng];
+        const isTributary = isTributaryRiverFeature(loc);
         vecAnchors.push({ loc, position: anchorPos, color: palette.badgeColor });
         labels.push({
           id: loc.id,
@@ -1362,7 +1928,8 @@ export default function InteractiveMapCanvas({
           text: shortText,
           kind: 'river',
           color: palette.stroke,
-          tier: defaultTier,
+          tier: isTributary ? 2 : defaultTier,
+          minZoom: isTributary ? 6 : undefined,
           isPyq: loc.pyq_years.length > 0,
         });
       } else if (
@@ -1411,31 +1978,160 @@ export default function InteractiveMapCanvas({
       hasHimalayan: himalayan,
       hasPeninsular: peninsular,
       hasPassOrPeak: passOrPeak,
+      hasWarmCurrent: warmCurrent,
+      hasColdCurrent: coldCurrent,
+      hasWaterway: waterway,
     };
   }, [locations, isHi]);
 
+  const highlightedLinkedRiverIds = useMemo(
+    () => new Set(highlightedLinkedRivers.map((r) => r.id)),
+    [highlightedLinkedRivers]
+  );
+
+  const highlightedMountainIds = useMemo(
+    () => new Set(highlightedMountains.map((m) => m.id)),
+    [highlightedMountains]
+  );
+
+  const allowCorridorGlow =
+    !isOrderDrillActive && (!isRecallActive || Boolean(recallRevealedId));
+
+  // Smooth linked rivers that should pulse live on the map (even when the Rivers layer is off!)
+  const liveLinkedRiverFeatures = useMemo(() => {
+    if (!allowCorridorGlow || highlightedLinkedRivers.length === 0) return [];
+    const list: Array<{
+      loc: MapLocationWithQuestions;
+      positions: LatLngTuple[] | LatLngTuple[][];
+      labelPos: LatLngTuple;
+      shortText: string;
+    }> = [];
+    for (const rLoc of highlightedLinkedRivers) {
+      const smoothed = smoothGeoJsonToLatLngs(rLoc.geojson_path, 2, rLoc.id);
+      if (!smoothed || smoothed.kind !== 'line') continue;
+      const placement = computeLineLabelPlacement(smoothed.primaryLine);
+      list.push({
+        loc: rLoc,
+        positions: smoothed.positions,
+        labelPos: placement?.position ?? [rLoc.lat, rLoc.lng],
+        shortText: deriveShortLabel(rLoc, isHi),
+      });
+    }
+    return list;
+  }, [highlightedLinkedRivers, allowCorridorGlow, isHi]);
+
+  // Smooth linked mountain ranges / hills / plateaus illuminated in warm amber-terracotta halo
+  const liveLinkedMountainFeatures = useMemo(() => {
+    if (!allowCorridorGlow || highlightedMountains.length === 0) return [];
+    const lines: Array<{
+      loc: MapLocationWithQuestions;
+      positions: LatLngTuple[] | LatLngTuple[][];
+      labelPos: LatLngTuple;
+      shortText: string;
+    }> = [];
+    const polys: Array<{
+      loc: MapLocationWithQuestions;
+      positions: LatLngTuple[][] | LatLngTuple[][][];
+      labelPos: LatLngTuple;
+      shortText: string;
+    }> = [];
+    const pts: Array<{
+      loc: MapLocationWithQuestions;
+      shortText: string;
+    }> = [];
+
+    for (const mLoc of highlightedMountains) {
+      const shortText = deriveShortLabel(mLoc, isHi);
+      const smoothed = smoothGeoJsonToLatLngs(mLoc.geojson_path, 2, mLoc.id);
+      if (smoothed && smoothed.kind === 'polygon') {
+        const center =
+          computePolygonLabelCenter(smoothed.outerRings) ?? [mLoc.lat, mLoc.lng];
+        polys.push({
+          loc: mLoc,
+          positions: smoothed.positions,
+          labelPos: center,
+          shortText,
+        });
+      } else if (smoothed && smoothed.kind === 'line') {
+        const placement = computeLineLabelPlacement(smoothed.primaryLine);
+        lines.push({
+          loc: mLoc,
+          positions: smoothed.positions,
+          labelPos: placement?.position ?? [mLoc.lat, mLoc.lng],
+          shortText,
+        });
+      } else {
+        pts.push({ loc: mLoc, shortText });
+      }
+    }
+    return { lines, polys, pts };
+  }, [highlightedMountains, allowCorridorGlow, isHi]);
+
   const isHoverIsolateActive = !isRecallActive && Boolean(hoveredFeatureId);
   const hasAnySelection = Boolean(selectedLocationId);
+  const hasActiveTourFocus = Boolean(activeTourStopId);
 
   const shouldDimFeature = (locId: string, isCorrect: boolean): boolean => {
     if (isRecallActive) {
-      return locId !== recallTargetId;
+      return (
+        locId !== recallTargetId &&
+        !(Boolean(recallRevealedId) && (highlightedLinkedRiverIds.has(locId) || highlightedMountainIds.has(locId)))
+      );
+    }
+    if (hasActiveTourFocus) {
+      return (
+        locId !== activeTourStopId &&
+        locId !== hoveredFeatureId &&
+        !highlightedLinkedRiverIds.has(locId) &&
+        !highlightedMountainIds.has(locId)
+      );
     }
     if (isHoverIsolateActive) {
-      return locId !== hoveredFeatureId;
+      return (
+        locId !== hoveredFeatureId &&
+        !highlightedLinkedRiverIds.has(locId) &&
+        !highlightedMountainIds.has(locId)
+      );
     }
     if (hasAnySelection) {
-      return locId !== selectedLocationId && !isCorrect;
+      return (
+        locId !== selectedLocationId &&
+        !isCorrect &&
+        !highlightedLinkedRiverIds.has(locId) &&
+        !highlightedMountainIds.has(locId)
+      );
     }
     return false;
   };
 
   const isSatellite = mapStyle === 'satellite';
-  const stateBorderColor = isSatellite ? '#FBF8F1' : '#3F3A34';
-  const outerBorderColor = isSatellite ? '#FBF8F1' : '#26221D';
+  const stateBorderColor = isSatellite
+    ? '#FBF8F1'
+    : isParchment
+      ? '#7C7262'
+      : '#3F3A34';
+  const outerBorderColor = isSatellite
+    ? '#FBF8F1'
+    : isParchment
+      ? '#2C2620'
+      : '#26221D';
+
+  const visibleReferenceLines = useMemo(() => {
+    if (!showReferenceLines) return [];
+    return EARTH_REFERENCE_LINES.filter((line) => {
+      if (line.showIn === 'both') return true;
+      return line.showIn === region;
+    });
+  }, [showReferenceLines, region]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#D5E2E5] dark:bg-[#13181A]">
+    <div
+      className={`relative h-full w-full overflow-hidden ${
+        isParchment
+          ? 'atlas-parchment-map bg-[#E6EEF2] dark:bg-[#152026]'
+          : 'bg-[#D5E2E5] dark:bg-[#13181A]'
+      }`}
+    >
       <style jsx global>{`
         .sahitick-map-pin {
           background: transparent !important;
@@ -1536,13 +2232,37 @@ export default function InteractiveMapCanvas({
         .atlas-recall-pulse-delayed {
           animation-delay: 0.85s;
         }
+        /* Studio Parchment: crisp Esri light-gray atlas warmed with a subtle editorial tint (zero labels, zero API key) */
+        .atlas-parchment-map .leaflet-tile-pane {
+          filter: sepia(0.22) saturate(0.88) brightness(1.01) contrast(1.02);
+        }
+        .dark .atlas-parchment-map .leaflet-tile-pane {
+          filter: invert(0.92) hue-rotate(180deg) sepia(0.18) brightness(0.86)
+            contrast(0.95);
+        }
+        .leaflet-tile-pane {
+          will-change: transform;
+        }
+        @keyframes atlas-linked-river-pulse {
+          0%,
+          100% {
+            stroke-opacity: 0.36;
+          }
+          50% {
+            stroke-opacity: 0.72;
+          }
+        }
+        .atlas-linked-river-halo {
+          animation: atlas-linked-river-pulse 1.9s ease-in-out infinite;
+          pointer-events: none;
+        }
         .leaflet-container {
           z-index: 10 !important;
           font-family: var(--font-geist-sans), system-ui, sans-serif;
-          background: #d5e2e5;
+          background: ${isParchment ? '#e6eef2' : '#d5e2e5'};
         }
         .dark .leaflet-container {
-          background: #13181a;
+          background: ${isParchment ? '#152026' : '#13181a'};
         }
         .leaflet-top,
         .leaflet-bottom {
@@ -1631,10 +2351,20 @@ export default function InteractiveMapCanvas({
         zoom={initialZoom}
         minZoom={2}
         maxZoom={17}
+        maxBounds={[
+          [-82, -195],
+          [85, 195],
+        ]}
+        maxBoundsViscosity={0.65}
+        worldCopyJump
         zoomSnap={0.25}
         zoomDelta={0.5}
-        wheelPxPerZoomLevel={90}
-        inertiaDeceleration={2400}
+        zoomAnimation
+        fadeAnimation
+        markerZoomAnimation
+        wheelDebounceTime={40}
+        wheelPxPerZoomLevel={100}
+        inertiaDeceleration={2600}
         preferCanvas={false}
         zoomControl={false}
         scrollWheelZoom
@@ -1646,6 +2376,7 @@ export default function InteractiveMapCanvas({
           attribution={activeTile.attribution}
           maxNativeZoom={activeTile.maxNativeZoom}
           maxZoom={activeTile.maxZoom}
+          className={activeTile.className}
           eventHandlers={
             mapStyle === 'topo' && !useTopoOsmFallback
               ? {
@@ -1664,6 +2395,7 @@ export default function InteractiveMapCanvas({
 
         <MapViewportController
           region={region}
+          worldContinent={worldContinent}
           filterKey={resolvedFilterKey}
           locations={locations}
           focusTarget={focusTarget}
@@ -1685,60 +2417,26 @@ export default function InteractiveMapCanvas({
         {/* < Custom SVG Markers (Leaflet markerPane = 600)                  */}
         {/* ================================================================ */}
 
-        {/* PANE 380: Official Survey of India States & UTs Borders */}
-        {region === 'india' && showStateBorders && indiaStatesData && (
-          <Pane name="atlas-india-states" style={{ zIndex: 380 }}>
-            {indiaStatesData.states.map((st) => {
-              const isStateHovered =
-                !hoveredFeatureId &&
-                !suppressTooltips &&
-                hoveredStateName === st.name;
-
-              return (
-                <Polygon
-                  key={`ind-st-${st.name}`}
-                  positions={st.positions}
-                  interactive={!suppressTooltips}
-                  smoothFactor={1.2}
-                  pathOptions={{
-                    color: stateBorderColor,
-                    weight: 0.9,
-                    opacity: isSatellite ? 0.52 : 0.45,
-                    fillColor: '#14532D',
-                    fillOpacity: isStateHovered ? 0.055 : 0.001,
-                  }}
-                  eventHandlers={
-                    !suppressTooltips
-                      ? {
-                          mouseover: () => setHoveredStateName(st.name),
-                          mouseout: () =>
-                            setHoveredStateName((prev) =>
-                              prev === st.name ? null : prev
-                            ),
-                        }
-                      : undefined
-                  }
-                >
-                  {!suppressTooltips && !hoveredFeatureId && (
-                    <Tooltip
-                      sticky
-                      interactive={false}
-                      direction="top"
-                      offset={[0, -6]}
-                      opacity={0.92}
-                      className="atlas-state-tooltip"
-                    >
-                      {st.name}
-                    </Tooltip>
-                  )}
-                </Polygon>
-              );
-            })}
-          </Pane>
+        {/* PANE 380: Persistent Survey of India States Layer (mounted ONCE, restyled in-place) */}
+        {shouldShowIndiaBorders && indiaStatesData && (
+          <PersistentIndiaStatesLayer
+            states={indiaStatesData.states}
+            interactive={!suppressTooltips}
+            tooltipsEnabled={!suppressTooltips && !hoveredFeatureId}
+            suppressHover={Boolean(hoveredFeatureId) || suppressTooltips}
+            hoveredStateName={hoveredStateName}
+            hasStateXRay={hasStateXRay}
+            highlightedStateSet={highlightedStateSet}
+            pulsedStateName={pulsedStateName}
+            isParchment={isParchment}
+            isSatellite={isSatellite}
+            stateBorderColor={stateBorderColor}
+            onHover={setHoveredStateName}
+          />
         )}
 
         {/* PANE 382: Crisp Outer Survey of India External Boundary */}
-        {region === 'india' && showStateBorders && indiaStatesData && (
+        {shouldShowIndiaBorders && indiaStatesData && (
           <Pane
             name="atlas-india-outer"
             style={{ zIndex: 382, pointerEvents: 'none' }}
@@ -1751,8 +2449,8 @@ export default function InteractiveMapCanvas({
                 smoothFactor={1.2}
                 pathOptions={{
                   color: outerBorderColor,
-                  weight: 1.5,
-                  opacity: isSatellite ? 0.78 : 0.68,
+                  weight: isParchment ? 1.8 : 1.5,
+                  opacity: isSatellite ? 0.78 : isParchment ? 0.84 : 0.68,
                   lineCap: 'round',
                   lineJoin: 'round',
                 }}
@@ -1761,12 +2459,68 @@ export default function InteractiveMapCanvas({
           </Pane>
         )}
 
+        {/* PANE 384: Subtle State Name Labels ONLY for Crimson X-Ray Highlighted States */}
+        {hasStateXRay && indiaStatesData && (
+          <Pane
+            name="atlas-xray-state-labels"
+            style={{ zIndex: 384, pointerEvents: 'none' }}
+          >
+            {indiaStatesData.states.map((st) => {
+              if (!highlightedStateSet.has(st.name) || !st.labelCenter) {
+                return null;
+              }
+              const isPulsed = pulsedStateName === st.name;
+              const shortState = st.name
+                .replace('Jammu and Kashmir', 'J&K')
+                .replace('Arunachal Pradesh', 'Arunachal')
+                .replace('Himachal Pradesh', 'Himachal')
+                .replace('Andhra Pradesh', 'Andhra')
+                .replace('Madhya Pradesh', 'MP')
+                .replace('Uttar Pradesh', 'UP');
+
+              return (
+                <Marker
+                  key={`xray-st-lbl-${st.name}-${isPulsed ? 'p' : 'n'}-${isSatellite ? 's' : 'l'}`}
+                  position={st.labelCenter}
+                  interactive={false}
+                  icon={L.divIcon({
+                    className: 'sahitick-inline-label',
+                    html: `<div style="position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%) scale(${
+                      isPulsed ? 1.12 : 1
+                    });padding:1.5px 6px;border-radius:6px;background:${
+                      isPulsed
+                        ? 'rgba(185,28,28,0.92)'
+                        : isSatellite
+                          ? 'rgba(20,19,17,0.72)'
+                          : 'rgba(254,242,242,0.86)'
+                    };border:1px solid ${
+                      isPulsed
+                        ? '#FBF8F1'
+                        : isSatellite
+                          ? 'rgba(252,165,165,0.55)'
+                          : 'rgba(185,28,28,0.35)'
+                    };color:${
+                      isPulsed || isSatellite ? '#FEF2F2' : '#991B1B'
+                    };font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:9px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:transform 160ms ease;">${escapeHtml(
+                      shortState
+                    )}</div>`,
+                    iconSize: [0, 0],
+                    iconAnchor: [0, 0],
+                  })}
+                />
+              );
+            })}
+          </Pane>
+        )}
+
         {/* PANE 390: Shaded Indian Plateaus / Regional Polygons (Below Rivers!) */}
+        {!isOrderDrillActive && (
         <Pane name="atlas-polygon-pane" style={{ zIndex: 390 }}>
           {polygonFeatures.map(({ loc, positions, palette }) => {
             const isSelected = loc.id === selectedLocationId;
             const isHovered = loc.id === hoveredFeatureId;
-            const isRecallTarget = loc.id === recallTargetId;
+            const isRecallTarget =
+              loc.id === recallTargetId || loc.id === activeTourStopId;
             const isCorrect = quizHighlight?.correctLocationId === loc.id;
             const isDimmed = shouldDimFeature(loc.id, isCorrect);
 
@@ -1822,8 +2576,128 @@ export default function InteractiveMapCanvas({
             );
           })}
         </Pane>
+        )}
+
+        {/* PANE 402: Earth Reference Lines (Tropic of Cancer 23.5°N, IST 82.5°E, Equator 0°, Capricorn 23.5°S) */}
+        {visibleReferenceLines.length > 0 && (
+          <Pane name="atlas-reference-lines" style={{ zIndex: 402 }}>
+            {visibleReferenceLines.map((line) => {
+              const isIst = line.id === 'ist-meridian';
+              const labelPosition: LatLngTuple =
+                line.id === 'tropic-of-cancer' && region === 'world'
+                  ? [23.5, 16.0]
+                  : line.labelPos;
+              const tagText = suppressTooltips ? line.recallTag : line.shortTag;
+
+              return (
+                <React.Fragment key={line.id}>
+                  {/* Wide invisible hover/click corridor for effortless tooltip inspection */}
+                  <Polyline
+                    positions={line.positions}
+                    interactive={!suppressTooltips}
+                    pathOptions={{
+                      color: line.color,
+                      weight: 14,
+                      opacity: 0,
+                    }}
+                  >
+                    {!suppressTooltips && (
+                      <Tooltip
+                        sticky
+                        interactive={false}
+                        direction="top"
+                        offset={[0, -10]}
+                        className="atlas-editorial-tooltip"
+                      >
+                        <div className="min-w-[220px] max-w-[290px] whitespace-normal">
+                          <div
+                            className="font-mono text-[10.5px] font-extrabold uppercase tracking-wider"
+                            style={{ color: line.color }}
+                          >
+                            {isHi ? line.titleHi : line.title}
+                          </div>
+                          <p className="mt-1 text-[11px] font-semibold leading-snug text-[#1A1815] dark:text-[#F3EFE6]">
+                            {line.mnemonic}
+                          </p>
+                          <p className="mt-1.5 rounded-md border border-[#B45309]/30 bg-[#B45309]/10 px-2 py-1 text-[10.5px] leading-snug text-[#9A3412] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#FBBF24]">
+                            <span className="font-mono font-bold uppercase">
+                              UPSC Trap:{' '}
+                            </span>
+                            {isHi ? line.trapHi : line.trap}
+                          </p>
+                        </div>
+                      </Tooltip>
+                    )}
+                  </Polyline>
+
+                  {/* Crisp dashed cartographic reference line */}
+                  <Polyline
+                    positions={line.positions}
+                    interactive={false}
+                    pathOptions={{
+                      color: isSatellite ? '#FDE68A' : line.color,
+                      weight: 1.75,
+                      opacity: isSatellite ? 0.88 : 0.78,
+                      dashArray: line.dashArray,
+                      lineCap: 'round',
+                    }}
+                  />
+
+                  {/* Clean inline pill along the reference line */}
+                  <Marker
+                    key={`ref-lbl-${line.id}-${region}-${isSatellite ? 'sat' : 'lt'}-${suppressTooltips ? 'r' : 'e'}`}
+                    position={labelPosition}
+                    icon={createReferenceLineTagIcon(
+                      tagText,
+                      line.color,
+                      isSatellite,
+                      isIst
+                    )}
+                    interactive={false}
+                    zIndexOffset={180}
+                  />
+                </React.Fragment>
+              );
+            })}
+
+            {/* Highlight Intersection Point: Tropic of Cancer (23.5°N) x IST (82.5°E) in Chhattisgarh */}
+            {region === 'india' && (
+              <CircleMarker
+                center={[23.5, 82.5]}
+                radius={5}
+                interactive={!suppressTooltips}
+                pathOptions={{
+                  color: '#FBF8F1',
+                  weight: 2,
+                  fillColor: '#14532D',
+                  fillOpacity: 0.95,
+                }}
+              >
+                {!suppressTooltips && (
+                  <Tooltip
+                    direction="top"
+                    offset={[0, -8]}
+                    className="atlas-editorial-tooltip"
+                  >
+                    <div className="max-w-[230px] whitespace-normal text-[11px]">
+                      <div className="font-mono text-[10px] font-bold uppercase text-[#14532D] dark:text-[#6EE7B7]">
+                        23.5°N × 82.5°E Intersection
+                      </div>
+                      <p className="mt-0.5 text-[#1A1815] dark:text-[#F3EFE6]">
+                        {isHi
+                          ? 'कर्क रेखा और IST छत्तीसगढ़ के कोरिया / सूरजपुर जिले में एक-दूसरे को काटती हैं!'
+                          : 'Tropic of Cancer & IST intersect in Koriya / Surajpur district (Chhattisgarh)!'}
+                      </p>
+                    </div>
+                  </Tooltip>
+                )}
+              </CircleMarker>
+            )}
+          </Pane>
+        )}
 
         {/* PANE 405: Wide Invisible Clickable Hit-Targets for Flowing Rivers */}
+        {!isOrderDrillActive && (
         <Pane name="atlas-river-hit" style={{ zIndex: 405 }}>
           {riverFeatures.map(({ loc, positions, palette }) => (
             <Polyline
@@ -1854,13 +2728,16 @@ export default function InteractiveMapCanvas({
             />
           ))}
         </Pane>
+        )}
 
         {/* PANE 410: Smooth Semantic Himalayan Cobalt vs Peninsular Teal Rivers */}
+        {!isOrderDrillActive && (
         <Pane name="atlas-river-visual" style={{ zIndex: 410 }}>
           {riverFeatures.map(({ loc, positions, palette }) => {
             const isSelected = loc.id === selectedLocationId;
             const isHovered = loc.id === hoveredFeatureId;
-            const isRecallTarget = loc.id === recallTargetId;
+            const isRecallTarget =
+              loc.id === recallTargetId || loc.id === activeTourStopId;
             const isCorrect = quizHighlight?.correctLocationId === loc.id;
             const isDimmed = shouldDimFeature(loc.id, isCorrect);
 
@@ -1876,12 +2753,19 @@ export default function InteractiveMapCanvas({
                 : palette.glow;
             const flowColor = isRecallTarget
               ? '#FEF3C7'
-              : palette.isPeninsularRiver
-                ? '#CCFBF1'
-                : '#E0F2FE';
+              : palette.isWarmCurrent
+                ? '#FEE2E2'
+                : palette.isColdCurrent
+                  ? '#BAE6FD'
+                  : palette.isWaterway
+                    ? '#DBEAFE'
+                    : palette.isPeninsularRiver
+                      ? '#CCFBF1'
+                      : '#E0F2FE';
 
+            const isTributary = isTributaryRiverFeature(loc);
             const isTier2River = loc.metadata?.label_tier === 2;
-            const baseWeight = isTier2River ? 2.4 : 3.2;
+            const baseWeight = isTributary ? 2.1 : isTier2River ? 2.4 : 3.3;
             const elevatedWeight = isRecallTarget
               ? 6
               : isSelected || isCorrect
@@ -1905,9 +2789,11 @@ export default function InteractiveMapCanvas({
                         ? 11
                         : isHovered
                           ? 10
-                          : isTier2River
-                            ? 4.5
-                            : 6,
+                          : isTributary
+                            ? 3.8
+                            : isTier2River
+                              ? 4.5
+                              : 6,
                     opacity: isDimmed
                       ? 0.08
                       : isRecallTarget
@@ -1916,7 +2802,9 @@ export default function InteractiveMapCanvas({
                           ? 0.46
                           : isHovered
                             ? 0.5
-                            : 0.2,
+                            : isTributary
+                              ? 0.14
+                              : 0.2,
                     lineCap: 'round',
                     lineJoin: 'round',
                   }}
@@ -1929,13 +2817,13 @@ export default function InteractiveMapCanvas({
                   pathOptions={{
                     color: baseColor,
                     weight: elevatedWeight,
-                    opacity: isDimmed ? 0.24 : 0.96,
+                    opacity: isDimmed ? 0.22 : isTributary && !isSelected && !isHovered ? 0.88 : 0.96,
                     lineCap: 'round',
                     lineJoin: 'round',
                   }}
                 />
-                {/* Smooth animated flow dashes */}
-                {(isSelected || isHovered || isRecallTarget || !isDimmed) && (
+                {/* Smooth animated flow dashes (subtle on hover/select for tributaries to keep resting view crisp) */}
+                {(isSelected || isHovered || isRecallTarget || (!isDimmed && !isTributary)) && (
                   <Polyline
                     positions={positions}
                     interactive={false}
@@ -1968,13 +2856,103 @@ export default function InteractiveMapCanvas({
             );
           })}
         </Pane>
+        )}
+
+        {/* PANE 412: Live Cross-Feature Linked River Illumination (Pulses even when Rivers layer is off!) */}
+        {liveLinkedRiverFeatures.length > 0 && (
+          <Pane name="atlas-linked-rivers" style={{ zIndex: 412 }}>
+            {liveLinkedRiverFeatures.map(
+              ({ loc: rLoc, positions, labelPos, shortText }) => (
+                <React.Fragment key={`linked-river-${rLoc.id}`}>
+                  {/* Wide clickable hit-area so clicking the illuminated river inspects it */}
+                  <Polyline
+                    positions={positions}
+                    smoothFactor={1.2}
+                    pathOptions={{
+                      color: '#0284C7',
+                      weight: 16,
+                      opacity: 0,
+                      lineCap: 'round',
+                    }}
+                    eventHandlers={{
+                      click: () => {
+                        setHoverTooltip(null);
+                        onSelectLocation(rLoc);
+                      },
+                      mouseover: (e) =>
+                        openFeatureHover(rLoc, [e.latlng.lat, e.latlng.lng]),
+                      mouseout: () => closeFeatureHover(rLoc.id),
+                    }}
+                  />
+                  {/* Gently pulsing golden-cyan halo */}
+                  <Polyline
+                    positions={positions}
+                    interactive={false}
+                    smoothFactor={1.2}
+                    pathOptions={{
+                      color: '#38BDF8',
+                      weight: 13,
+                      opacity: 0.55,
+                      lineCap: 'round',
+                      lineJoin: 'round',
+                      className: 'atlas-linked-river-halo',
+                    }}
+                  />
+                  {/* Crisp glowing cobalt river stroke */}
+                  <Polyline
+                    positions={positions}
+                    interactive={false}
+                    smoothFactor={1.2}
+                    pathOptions={{
+                      color: '#0284C7',
+                      weight: 4.5,
+                      opacity: 0.96,
+                      lineCap: 'round',
+                      lineJoin: 'round',
+                    }}
+                  />
+                  {/* Animated flowing dashes */}
+                  <Polyline
+                    positions={positions}
+                    interactive={false}
+                    smoothFactor={1.2}
+                    pathOptions={{
+                      color: '#FEF3C7',
+                      weight: 2.2,
+                      opacity: 0.95,
+                      dashArray: '8 12',
+                      lineCap: 'round',
+                      className: 'atlas-river-flow-line-selected',
+                    }}
+                  />
+                  {/* Clean inline badge announcing the live linked river */}
+                  <Marker
+                    position={labelPos}
+                    interactive={false}
+                    zIndexOffset={540}
+                    icon={L.divIcon({
+                      className: 'sahitick-inline-label',
+                      html: `<div style="position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%);padding:2px 8px;border-radius:9999px;background:rgba(3,105,161,0.95);border:1.5px solid #FBF8F1;color:#FBF8F1;font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:10px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(3,105,161,0.45);pointer-events:none;">🌊 ${escapeHtml(
+                        shortText
+                      )}</div>`,
+                      iconSize: [0, 0],
+                      iconAnchor: [0, 0],
+                    })}
+                  />
+                </React.Fragment>
+              )
+            )}
+          </Pane>
+        )}
 
         {/* PANE 415: Mountain Ranges as Warm Burnt Terracotta Smooth Ridges */}
+        {!isOrderDrillActive && (
         <Pane name="atlas-ridge-pane" style={{ zIndex: 415 }}>
           {ridgeFeatures.map(({ loc, positions, palette }) => {
             const isSelected = loc.id === selectedLocationId;
             const isHovered = loc.id === hoveredFeatureId;
-            const isRecallTarget = loc.id === recallTargetId;
+            const isRecallTarget =
+              loc.id === recallTargetId || loc.id === activeTourStopId;
             const isCorrect = quizHighlight?.correctLocationId === loc.id;
             const isDimmed = shouldDimFeature(loc.id, isCorrect);
 
@@ -2078,11 +3056,163 @@ export default function InteractiveMapCanvas({
             );
           })}
         </Pane>
+        )}
 
-        {/* PANE 450: Selected River Origin & Mouth Highlight Dots */}
+        {/* PANE 416: Linked Mountain Ranges / Hills / Plateaus Warm Amber-Terracotta X-Ray Halo */}
+        {!Array.isArray(liveLinkedMountainFeatures) &&
+          (liveLinkedMountainFeatures.lines.length > 0 ||
+            liveLinkedMountainFeatures.polys.length > 0 ||
+            liveLinkedMountainFeatures.pts.length > 0) && (
+            <Pane name="atlas-xray-mountains" style={{ zIndex: 416 }}>
+              {liveLinkedMountainFeatures.polys.map(
+                ({ loc: mLoc, positions, labelPos, shortText }) => (
+                  <React.Fragment key={`xray-mtn-poly-${mLoc.id}`}>
+                    <Polygon
+                      positions={positions}
+                      smoothFactor={1.2}
+                      pathOptions={{
+                        color: '#B45309',
+                        weight: 2.4,
+                        dashArray: '5 4',
+                        opacity: 0.88,
+                        fillColor: '#D97706',
+                        fillOpacity: 0.18,
+                      }}
+                      eventHandlers={{
+                        click: () => {
+                          setHoverTooltip(null);
+                          onSelectLocation(mLoc);
+                        },
+                        mouseover: (e) =>
+                          openFeatureHover(mLoc, [e.latlng.lat, e.latlng.lng]),
+                        mouseout: () => closeFeatureHover(mLoc.id),
+                      }}
+                    />
+                    <Marker
+                      position={labelPos}
+                      interactive={false}
+                      zIndexOffset={530}
+                      icon={L.divIcon({
+                        className: 'sahitick-inline-label',
+                        html: `<div style="position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%);padding:1.5px 7px;border-radius:9999px;background:rgba(161,98,7,0.92);border:1.5px solid #FBF8F1;color:#FBF8F1;font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:9.5px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(161,98,7,0.4);pointer-events:none;">⛰ ${escapeHtml(
+                          shortText
+                        )}</div>`,
+                        iconSize: [0, 0],
+                        iconAnchor: [0, 0],
+                      })}
+                    />
+                  </React.Fragment>
+                )
+              )}
+
+              {liveLinkedMountainFeatures.lines.map(
+                ({ loc: mLoc, positions, labelPos, shortText }) => (
+                  <React.Fragment key={`xray-mtn-line-${mLoc.id}`}>
+                    <Polyline
+                      positions={positions}
+                      smoothFactor={1.2}
+                      pathOptions={{
+                        color: '#B45309',
+                        weight: 16,
+                        opacity: 0,
+                        lineCap: 'round',
+                      }}
+                      eventHandlers={{
+                        click: () => {
+                          setHoverTooltip(null);
+                          onSelectLocation(mLoc);
+                        },
+                        mouseover: (e) =>
+                          openFeatureHover(mLoc, [e.latlng.lat, e.latlng.lng]),
+                        mouseout: () => closeFeatureHover(mLoc.id),
+                      }}
+                    />
+                    <Polyline
+                      positions={positions}
+                      interactive={false}
+                      smoothFactor={1.2}
+                      pathOptions={{
+                        color: '#F59E0B',
+                        weight: 13,
+                        opacity: 0.4,
+                        lineCap: 'round',
+                        lineJoin: 'round',
+                        className: 'atlas-linked-river-halo',
+                      }}
+                    />
+                    <Polyline
+                      positions={positions}
+                      interactive={false}
+                      smoothFactor={1.2}
+                      pathOptions={{
+                        color: '#B45309',
+                        weight: 5.5,
+                        opacity: 0.9,
+                        lineCap: 'round',
+                        lineJoin: 'round',
+                      }}
+                    />
+                    <Polyline
+                      positions={positions}
+                      interactive={false}
+                      smoothFactor={1.2}
+                      pathOptions={{
+                        color: '#FEF3C7',
+                        weight: 2.2,
+                        opacity: 0.92,
+                        dashArray: '3 7',
+                        lineCap: 'round',
+                      }}
+                    />
+                    <Marker
+                      position={labelPos}
+                      interactive={false}
+                      zIndexOffset={535}
+                      icon={L.divIcon({
+                        className: 'sahitick-inline-label',
+                        html: `<div style="position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%);padding:1.5px 7px;border-radius:9999px;background:rgba(180,83,9,0.94);border:1.5px solid #FBF8F1;color:#FBF8F1;font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:9.5px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(180,83,9,0.42);pointer-events:none;">⛰ ${escapeHtml(
+                          shortText
+                        )}</div>`,
+                        iconSize: [0, 0],
+                        iconAnchor: [0, 0],
+                      })}
+                    />
+                  </React.Fragment>
+                )
+              )}
+
+              {liveLinkedMountainFeatures.pts.map(({ loc: mLoc, shortText }) => (
+                <Marker
+                  key={`xray-mtn-pt-${mLoc.id}`}
+                  position={[mLoc.lat, mLoc.lng]}
+                  zIndexOffset={535}
+                  icon={L.divIcon({
+                    className: 'sahitick-inline-label',
+                    html: `<div style="position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%);padding:2px 7px;border-radius:9999px;background:rgba(180,83,9,0.94);border:1.5px solid #FBF8F1;color:#FBF8F1;font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:9.5px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(180,83,9,0.42);">⛰ ${escapeHtml(
+                      shortText
+                    )}</div>`,
+                    iconSize: [0, 0],
+                    iconAnchor: [0, 0],
+                  })}
+                  eventHandlers={{
+                    click: () => {
+                      setHoverTooltip(null);
+                      onSelectLocation(mLoc);
+                    },
+                  }}
+                />
+              ))}
+            </Pane>
+          )}
+
+        {/* PANE 450: Selected River or Active Tour Stop Origin & Mouth Highlight Dots */}
         <Pane name="atlas-endpoints" style={{ zIndex: 450 }}>
           {riverFeatures.map(({ loc, endpoints }) => {
-            if (!endpoints || loc.id !== selectedLocationId || isRecallActive) {
+            if (
+              !endpoints ||
+              (loc.id !== selectedLocationId && loc.id !== activeTourStopId) ||
+              isRecallActive
+            ) {
               return null;
             }
             return (
@@ -2134,14 +3264,75 @@ export default function InteractiveMapCanvas({
           })}
         </Pane>
 
+        {/* PANE 460: Interactive N→S / W→E Sequencing Drill Proof Trajectory & Neutral A–D Markers */}
+        {isOrderDrillActive && orderDrillOverlay && (
+          <Pane name="atlas-order-drill" style={{ zIndex: 460 }}>
+            {orderDrillOverlay.submitted &&
+              orderDrillOverlay.trueSequence.length >= 2 && (
+                <>
+                  {/* Luminous underlay glow */}
+                  <Polyline
+                    positions={orderDrillOverlay.trueSequence.map((l) => [
+                      l.lat,
+                      l.lng,
+                    ])}
+                    interactive={false}
+                    pathOptions={{
+                      color: '#F59E0B',
+                      weight: 9,
+                      opacity: 0.34,
+                      lineCap: 'round',
+                      lineJoin: 'round',
+                    }}
+                  />
+                  {/* Crisp animated 1→2→3→4 geographic sequence polyline */}
+                  <Polyline
+                    positions={orderDrillOverlay.trueSequence.map((l) => [
+                      l.lat,
+                      l.lng,
+                    ])}
+                    interactive={false}
+                    pathOptions={{
+                      color: '#14532D',
+                      weight: 3.5,
+                      opacity: 0.94,
+                      dashArray: '10 8',
+                      lineCap: 'round',
+                      lineJoin: 'round',
+                      className: 'atlas-river-flow-line-selected',
+                    }}
+                  />
+                </>
+              )}
+
+            {orderDrillOverlay.candidates.map((item) => (
+              <Marker
+                key={`order-pin-${item.loc.id}-${item.letter}-${item.userRank ?? 'x'}-${item.status}-${orderDrillOverlay.submitted ? 'sub' : 'open'}`}
+                position={[item.loc.lat, item.loc.lng]}
+                icon={createOrderDrillMarkerIcon(
+                  item,
+                  orderDrillOverlay.axis,
+                  orderDrillOverlay.submitted
+                )}
+                zIndexOffset={900}
+                eventHandlers={{
+                  click: () => {
+                    onSelectLocation(item.loc);
+                  },
+                }}
+              />
+            ))}
+          </Pane>
+        )}
+
         {/* PANE 520: Smart Zoom-Aware, Collision-Checked, Recall-Safe Inline Labels */}
         <AtlasInlineLabels
           candidates={labelCandidates}
-          enabled={showInlineLabels && !hideLabelsForQuiz}
-          isRecallActive={isRecallActive || hideLabelsForQuiz}
+          enabled={showInlineLabels && !hideLabelsForQuiz && !isOrderDrillActive}
+          isRecallActive={isRecallActive || hideLabelsForQuiz || isOrderDrillActive}
           recallRevealedId={recallRevealedId}
           hoveredFeatureId={hoveredFeatureId}
-          selectedLocationId={selectedLocationId}
+          selectedLocationId={activeTourStopId ?? selectedLocationId}
           mapStyle={mapStyle}
         />
 
@@ -2176,10 +3367,12 @@ export default function InteractiveMapCanvas({
         {/* ================================================================ */}
         {/* Custom SVG Markers for Point Features (Passes, Peaks, Parks, Sites) */}
         {/* ================================================================ */}
-        {pointLocations.map((loc) => {
+        {!isOrderDrillActive &&
+          pointLocations.map((loc) => {
           const isSelected = loc.id === selectedLocationId;
           const isHovered = loc.id === hoveredFeatureId;
-          const isRecallTarget = loc.id === recallTargetId;
+          const isRecallTarget =
+            loc.id === recallTargetId || loc.id === activeTourStopId;
           const isLocked = Boolean(lockedLocationIds?.has(loc.id));
           const quizState =
             quizHighlight?.correctLocationId === loc.id
@@ -2197,6 +3390,7 @@ export default function InteractiveMapCanvas({
             color: palette.badgeColor,
             isPass: isPassFeature(loc),
             isPeakOrGlacier: isPeakOrGlacierFeature(loc),
+            isPeakOnly: isPeakOnlyFeature(loc),
             isPyqHotspot: loc.pyq_years.length > 0,
             isSelected,
             isRecallTarget,
@@ -2279,6 +3473,33 @@ export default function InteractiveMapCanvas({
                 style={{ backgroundColor: SEMANTIC_COLORS.peninsularRiver }}
               />
               {isHi ? 'प्रायद्वीपीय' : 'Peninsular'}
+            </span>
+          )}
+          {hasWaterway && (
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="h-1 w-3.5 rounded-full"
+                style={{ backgroundColor: SEMANTIC_COLORS.portNavy }}
+              />
+              {isHi ? 'राष्ट्रीय जलमार्ग' : 'Waterways'}
+            </span>
+          )}
+          {hasWarmCurrent && (
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="h-1 w-3.5 rounded-full"
+                style={{ backgroundColor: SEMANTIC_COLORS.warmCurrentCrimson }}
+              />
+              {isHi ? 'उष्ण धारा' : 'Warm Current'}
+            </span>
+          )}
+          {hasColdCurrent && (
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="h-1 w-3.5 rounded-full"
+                style={{ backgroundColor: SEMANTIC_COLORS.coldCurrentCerulean }}
+              />
+              {isHi ? 'शीत धारा' : 'Cold Current'}
             </span>
           )}
           {ridgeFeatures.length > 0 && (

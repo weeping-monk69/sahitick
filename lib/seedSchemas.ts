@@ -105,55 +105,101 @@ export const GeoJsonPathSchema = z.object({
 
 export const SubjectPillarSchema = z.enum([
   'geography',
+  'human_economic',
   'environment',
   'history_culture',
   'current_affairs',
 ]);
 
 export const MapSubCategorySchema = z.enum([
+  // India & Core Physical Geography
   'rivers',
   'mountains_passes',
   'plateaus',
   'lakes',
   'islands_channels',
-  'straits_seas',
-  'world_physical',
+  'dams_reservoirs',
+  'coasts_gulfs_glaciers',
+  // Human & Economic / Resource Geography
+  'minerals_belts',
+  'energy_nuclear_oil',
+  'ports_waterways',
+  'tribes_demographics',
+  'soils_vegetation',
+  'industrial_corridors',
+  // Environment & Ecology
   'tiger_reserves',
   'national_parks',
   'ramsar_biosphere',
+  'elephant_marine_reserves',
+  // History & Art/Culture
   'ivc_prehistoric',
   'ashokan_buddhist_jain',
   'temples_unesco',
   'ancient_ports',
   'modern_history',
+  'mahajanapadas_capitals',
+  'bhakti_sufi_medieval',
+  'tribal_peasant_revolts',
+  // World Geography
+  'straits_seas',
+  'world_physical',
+  'world_rivers_lakes',
+  'world_mountains_plateaus',
+  'deserts_grasslands',
+  'ocean_currents_winds',
+  'world_minerals_industry',
+  // Places in News
   'places_in_news_india',
   'places_in_news_world',
 ]);
 
 export const MapCategorySchema = z.enum([
-  // Legacy v2 categories
+  // India & Core Physical Geography
   'rivers',
   'mountains_passes',
   'plateaus',
   'lakes',
   'islands_channels',
-  'national_parks',
-  'ramsar_minerals',
-  'straits_chokepoints',
-  'seas_borders',
-  'world_physical',
-  'places_in_news',
-  // Atlas v3 sub-categories
-  'straits_seas',
+  'dams_reservoirs',
+  'coasts_gulfs_glaciers',
+  // Human & Economic / Resource Geography
+  'minerals_belts',
+  'energy_nuclear_oil',
+  'ports_waterways',
+  'tribes_demographics',
+  'soils_vegetation',
+  'industrial_corridors',
+  // Environment & Ecology
   'tiger_reserves',
+  'national_parks',
   'ramsar_biosphere',
+  'elephant_marine_reserves',
+  // History & Art/Culture
   'ivc_prehistoric',
   'ashokan_buddhist_jain',
   'temples_unesco',
   'ancient_ports',
   'modern_history',
+  'mahajanapadas_capitals',
+  'bhakti_sufi_medieval',
+  'tribal_peasant_revolts',
+  // World Geography
+  'straits_seas',
+  'world_physical',
+  'world_rivers_lakes',
+  'world_mountains_plateaus',
+  'deserts_grasslands',
+  'ocean_currents_winds',
+  'world_minerals_industry',
+  // Places in News
   'places_in_news_india',
   'places_in_news_world',
+  // Legacy v2 categories retained for full backwards compatibility
+  'ramsar_minerals',
+  'straits_chokepoints',
+  'seas_borders',
+  'places_in_news',
 ]);
 
 export const MapLocationMetadataSchema = z
@@ -169,12 +215,25 @@ export const MapLocationMetadataSchema = z
         'pass',
         'glacier',
         'peak',
+        'dam',
+        'coast',
+        'gulf',
         'strait',
         'sea',
         'site',
         'reserve',
         'wetland',
         'hotspot',
+        'mineral',
+        'energy',
+        'port',
+        'waterway',
+        'tribe',
+        'soil',
+        'corridor',
+        'ocean_current',
+        'desert',
+        'grassland',
       ])
       .optional(),
     atlas_sub_category: MapSubCategorySchema.optional(),
@@ -183,6 +242,16 @@ export const MapLocationMetadataSchema = z
     label_tier: z.union([z.literal(1), z.literal(2)]).optional(),
     tooltip_hook: z.string().optional(),
     tooltip_hook_hi: z.string().optional(),
+    // World Atlas & Ocean Currents
+    continent: z.string().optional(),
+    current_type: z.enum(['warm', 'cold']).optional(),
+    // Human & Economic Geography
+    resource_type: z.string().optional(),
+    mineral_or_crop: z.string().optional(),
+    state_or_basin: z.string().optional(),
+    river_or_coast: z.string().optional(),
+    tribe_status: z.string().optional(),
+    strategic_importance: z.string().optional(),
     // Environment
     flagship_species: z
       .array(
@@ -203,6 +272,11 @@ export const MapLocationMetadataSchema = z
     // Geography
     origin: z.string().optional(),
     mouth: z.string().optional(),
+    river_tier: z.enum(['major', 'tributary']).optional(),
+    parent_river: z.string().optional(),
+    feature_kind: z.enum(['peak', 'range', 'pass']).optional(),
+    elevation_m: z.number().positive().optional(),
+    mountain_type: z.string().optional(),
     left_tributaries: z.array(z.string()).optional(),
     right_tributaries: z.array(z.string()).optional(),
     bordering: z.array(z.string()).optional(),
@@ -245,10 +319,17 @@ export const MappingQuestionSeedSchema = BaseSeedQuestionSchema.extend({
 });
 
 export const MappingSeedFileSchema = z.object({
-  version: z.number().int().default(3),
+  version: z.number().int().default(4),
   region: z.enum(['india', 'world', 'mixed']),
   pillar: z
-    .enum(['geography', 'environment', 'history_culture', 'current_affairs', 'mixed'])
+    .enum([
+      'geography',
+      'human_economic',
+      'environment',
+      'history_culture',
+      'current_affairs',
+      'mixed',
+    ])
     .optional(),
   locations: z.array(MapLocationSeedSchema).min(1),
   questions: z.array(MappingQuestionSeedSchema).default([]),

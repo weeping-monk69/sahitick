@@ -1,7 +1,15 @@
+import indiaEnvDeepMapSeedRaw from '@/data/seeds/mapping/india-environment-deep-mapping.json';
 import indiaEnvMapSeedRaw from '@/data/seeds/mapping/india-environment-mapping.json';
 import indiaGeoMapSeedRaw from '@/data/seeds/mapping/india-geography-mapping.json';
+import indiaHistDeepMapSeedRaw from '@/data/seeds/mapping/india-history-deep-mapping.json';
 import indiaHistMapSeedRaw from '@/data/seeds/mapping/india-history-culture-mapping.json';
+import indiaHumanEconMapSeedRaw from '@/data/seeds/mapping/india-human-economic-mapping.json';
+import indiaMtnDeepMapSeedRaw from '@/data/seeds/mapping/india-mountains-hills-peaks-deep-mapping.json';
+import indiaRiversDeepMapSeedRaw from '@/data/seeds/mapping/india-rivers-tributaries-deep-mapping.json';
+import placesInNews2026MapSeedRaw from '@/data/seeds/mapping/places-in-news-2025-26-mapping.json';
 import worldCaMapSeedRaw from '@/data/seeds/mapping/world-and-ca-mapping.json';
+import worldGeoDeepMapSeedRaw from '@/data/seeds/mapping/world-geography-deep-mapping.json';
+import worldMtnDeepMapSeedRaw from '@/data/seeds/mapping/world-mountains-peaks-deep-mapping.json';
 import { getLocalMappingQuestions } from '@/lib/exploreData';
 import type { MappingSeedFile } from '@/lib/seedSchemas';
 import { getSupabaseBrowserClient } from '@/lib/supabaseClient';
@@ -16,13 +24,22 @@ import {
   type MapLocationWithQuestions,
   type MapRegion,
   type SpatialOrderMode,
+  type WorldContinent,
 } from '@/types/mapping';
 
 const LOCAL_MAPPING_SEEDS: MappingSeedFile[] = [
   indiaGeoMapSeedRaw as unknown as MappingSeedFile,
+  indiaRiversDeepMapSeedRaw as unknown as MappingSeedFile,
+  indiaMtnDeepMapSeedRaw as unknown as MappingSeedFile,
+  indiaHumanEconMapSeedRaw as unknown as MappingSeedFile,
   indiaEnvMapSeedRaw as unknown as MappingSeedFile,
+  indiaEnvDeepMapSeedRaw as unknown as MappingSeedFile,
   indiaHistMapSeedRaw as unknown as MappingSeedFile,
+  indiaHistDeepMapSeedRaw as unknown as MappingSeedFile,
   worldCaMapSeedRaw as unknown as MappingSeedFile,
+  worldGeoDeepMapSeedRaw as unknown as MappingSeedFile,
+  worldMtnDeepMapSeedRaw as unknown as MappingSeedFile,
+  placesInNews2026MapSeedRaw as unknown as MappingSeedFile,
 ];
 
 export const REGION_VIEWPORTS: Record<
@@ -285,6 +302,30 @@ export async function fetchMapCatalog(): Promise<{
 // Atlas Search & Spatial Ordering Helpers
 // ============================================================================
 
+export function matchesWorldContinent(
+  loc: MapLocationWithQuestions,
+  continent: WorldContinent
+): boolean {
+  if (continent === 'all') return true;
+  const raw = (loc.metadata?.continent ?? '').trim().toLowerCase();
+  if (!raw) return false;
+  const normalized = raw.replace(/[\s-]+/g, '_');
+  if (normalized === continent) return true;
+  if (continent === 'north_america' && (normalized === 'n_america' || normalized === 'n._america')) {
+    return true;
+  }
+  if (continent === 'south_america' && (normalized === 's_america' || normalized === 's._america')) {
+    return true;
+  }
+  if (continent === 'west_asia' && (normalized === 'middle_east' || normalized === 'mena')) {
+    return true;
+  }
+  if (continent === 'oceania' && normalized === 'australia') {
+    return true;
+  }
+  return false;
+}
+
 export function matchesAtlasSearch(
   loc: MapLocationWithQuestions,
   rawQuery: string
@@ -302,6 +343,14 @@ export function matchesAtlasSearch(
     loc.sub_category.replace(/_/g, ' '),
     loc.subject_pillar.replace(/_/g, ' '),
     meta.tooltip_hook ?? '',
+    meta.continent ?? '',
+    meta.current_type ?? '',
+    meta.resource_type ?? '',
+    meta.mineral_or_crop ?? '',
+    meta.state_or_basin ?? '',
+    meta.river_or_coast ?? '',
+    meta.tribe_status ?? '',
+    meta.strategic_importance ?? '',
     meta.dynasty_or_ruler ?? '',
     meta.architectural_style ?? '',
     meta.associated_river ?? '',
@@ -598,6 +647,17 @@ export interface PinDropChallenge {
 
 function buildSmartMetadataClue(loc: MapLocationWithQuestions): string | null {
   const m = loc.metadata ?? {};
+  if (loc.subject_pillar === 'human_economic') {
+    if (m.tribe_status) {
+      return `Locate this ${m.tribe_status} community region${m.state_or_basin ? ` in ${m.state_or_basin}` : ''}${m.strategic_importance ? `: ${m.strategic_importance}` : '.'}`;
+    }
+    if (m.mineral_or_crop) {
+      return `Identify this key ${m.resource_type ?? 'resource'} hotspot famous for ${m.mineral_or_crop}${m.state_or_basin ? ` (${m.state_or_basin})` : ''}.`;
+    }
+    if (m.river_or_coast && m.resource_type) {
+      return `Locate this ${m.resource_type} along ${m.river_or_coast}${m.strategic_importance ? ` — ${m.strategic_importance}` : '.'}`;
+    }
+  }
   if (loc.subject_pillar === 'environment' && m.flagship_species?.length) {
     const sp = m.flagship_species
       .slice(0, 2)

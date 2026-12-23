@@ -95,11 +95,31 @@ function toLatLngArray(coords: number[][]): LatLngTuple[] {
  * Converts a GeoJSON LineString / MultiLineString / Polygon / MultiPolygon
  * into Leaflet [lat, lng] arrays with smooth Chaikin interpolation.
  */
+// Module-level memo cache: every river / plateau / ridge is Chaikin-smoothed ONCE,
+// never recomputed on React re-renders, hovers or filter changes.
+const smoothedGeometryCache = new Map<string, SmoothedGeometry | null>();
+
 export function smoothGeoJsonToLatLngs(
   path: MapGeoJsonPath | null | undefined,
-  iterations = 2
+  iterations = 2,
+  cacheKey?: string
 ): SmoothedGeometry | null {
   if (!path || !Array.isArray(path.coordinates)) return null;
+  const key = cacheKey
+    ? `${cacheKey}|${path.type}|${path.coordinates.length}|${iterations}`
+    : null;
+  if (key && smoothedGeometryCache.has(key)) {
+    return smoothedGeometryCache.get(key) ?? null;
+  }
+  const result = smoothGeoJsonUncached(path, iterations);
+  if (key) smoothedGeometryCache.set(key, result);
+  return result;
+}
+
+function smoothGeoJsonUncached(
+  path: MapGeoJsonPath,
+  iterations: number
+): SmoothedGeometry | null {
 
   if (path.type === 'LineString') {
     const raw = toLatLngArray(path.coordinates as number[][]);

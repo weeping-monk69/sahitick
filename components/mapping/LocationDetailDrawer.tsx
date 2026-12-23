@@ -1,11 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
+  Anchor,
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
+  Brain,
   Compass,
   Crosshair,
+  Factory,
   Flame,
   Landmark,
   Leaf,
@@ -14,11 +18,20 @@ import {
   Mountain,
   Newspaper,
   Play,
+  ScanSearch,
   Sparkles,
+  Users,
   Waves,
   X,
 } from 'lucide-react';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
+import {
+  findTributaryLocation,
+  getLocationExamAngle,
+  getLocationYieldTier,
+  getMnemonicsForLocation,
+  YIELD_TIER_META,
+} from '@/lib/atlasMnemonics';
 import {
   getSubCategoryMeta,
   SUBJECT_PILLAR_META,
@@ -27,11 +40,335 @@ import {
 
 interface LocationDetailDrawerProps {
   location: MapLocationWithQuestions | null;
+  allLocations?: MapLocationWithQuestions[];
+  linkedRivers?: MapLocationWithQuestions[];
+  linkedRiversHighlighted?: boolean;
+  onToggleHighlightLinkedRivers?: () => void;
+  xrayStates?: string[];
+  linkedMountains?: MapLocationWithQuestions[];
+  stateXRayEnabled?: boolean;
+  onToggleStateXRay?: () => void;
+  onHoverXRayState?: (stateName: string | null) => void;
+  onJumpToLocation?: (location: MapLocationWithQuestions) => void;
   isLocked?: boolean;
   onClose: () => void;
   onFocusOnMap: (location: MapLocationWithQuestions) => void;
   onLaunchQuestions: (location: MapLocationWithQuestions) => void;
   onRequestUpgrade?: (location: MapLocationWithQuestions) => void;
+}
+
+/**
+ * Custom Inline SVG Left-vs-Right Bank River Flow Schematic.
+ * Eliminates 90% of Left-Bank vs Right-Bank UPSC confusion at a glance,
+ * with clickable tributary chips that fly the camera straight to seeded tributaries!
+ */
+function RiverTributarySchematic({
+  riverName,
+  origin,
+  mouth,
+  leftTributaries,
+  rightTributaries,
+  allLocations,
+  currentLocationId,
+  onJumpToLocation,
+  isHi,
+}: {
+  riverName: string;
+  origin?: string;
+  mouth?: string;
+  leftTributaries: string[];
+  rightTributaries: string[];
+  allLocations: MapLocationWithQuestions[];
+  currentLocationId: string;
+  onJumpToLocation?: (loc: MapLocationWithQuestions) => void;
+  isHi: boolean;
+}) {
+  const leftShort = leftTributaries.slice(0, 6).map((t) =>
+    t.replace(/\s*\([^)]*\)/g, '').trim()
+  );
+  const rightShort = rightTributaries.slice(0, 6).map((t) =>
+    t.replace(/\s*\([^)]*\)/g, '').trim()
+  );
+
+  const svgWidth = 340;
+  const svgHeight = 148;
+  const spineY = 74;
+  const startX = 28;
+  const endX = 312;
+  const span = endX - startX - 24;
+
+  const getBranchX = (index: number, total: number) => {
+    if (total <= 1) return startX + 12 + span * 0.5;
+    return startX + 20 + (span - 16) * (index / (total - 1));
+  };
+
+  const truncateSvg = (label: string, maxLen = 11) =>
+    label.length > maxLen ? `${label.slice(0, maxLen - 1)}…` : label;
+
+  const shortOrigin = origin
+    ? truncateSvg(origin.replace(/\s*\([^)]*\)/g, '').split(',')[0], 14)
+    : 'Origin';
+  const shortMouth = mouth
+    ? truncateSvg(mouth.replace(/\s*\([^)]*\)/g, '').split(',')[0], 14)
+    : 'Mouth';
+
+  return (
+    <div className="space-y-2.5 rounded-xl border border-sky-700/25 bg-[#FBF8F1] p-2.5 dark:border-sky-400/25 dark:bg-[#141311]">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+          {isHi
+            ? 'बायाँ बनाम दायाँ तट प्रवाह आरेख'
+            : 'Left vs Right Bank Flow Schematic'}
+        </span>
+        <span className="font-mono text-[9px] text-[#5C564C] dark:text-[#A39B8E]">
+          {isHi ? 'प्रवाह दिशा →' : 'Facing Mouth →'}
+        </span>
+      </div>
+
+      {/* Inline Editorial SVG Diagram */}
+      <svg
+        viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+        role="img"
+        aria-label={`${riverName} Left and Right bank tributaries diagram`}
+        className="h-auto w-full overflow-visible rounded-lg bg-[#F6F1E7]/85 dark:bg-[#1D1B18]"
+      >
+        <defs>
+          <marker
+            id="sahitick-river-arrow"
+            viewBox="0 0 10 10"
+            refX="7"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0369A1" />
+          </marker>
+        </defs>
+
+        {/* Subtle bank zone headers */}
+        <text
+          x="8"
+          y="13"
+          fontSize="7.5"
+          fontWeight="700"
+          fill="#0369A1"
+          style={{ fontFamily: 'ui-monospace, SFMono-Regular, monospace' }}
+        >
+          LEFT BANK (TOP)
+        </text>
+        <text
+          x="8"
+          y="141"
+          fontSize="7.5"
+          fontWeight="700"
+          fill="#0F766E"
+          style={{ fontFamily: 'ui-monospace, SFMono-Regular, monospace' }}
+        >
+          RIGHT BANK (BOTTOM)
+        </text>
+
+        {/* Left-bank curved tributary branches */}
+        {leftShort.map((label, idx) => {
+          const joinX = getBranchX(idx, leftShort.length);
+          const tipX = Math.max(16, joinX - 18);
+          const tipY = idx % 2 === 0 ? 28 : 40;
+          return (
+            <g key={`l-${label}-${idx}`}>
+              <path
+                d={`M ${tipX} ${tipY} Q ${tipX + 6} ${spineY - 12}, ${joinX} ${spineY}`}
+                fill="none"
+                stroke="#0284C7"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                opacity="0.85"
+              />
+              <circle cx={joinX} cy={spineY} r="2.2" fill="#0369A1" />
+              <text
+                x={tipX}
+                y={tipY - 4}
+                textAnchor="middle"
+                fontSize="8"
+                fontWeight="700"
+                fill="currentColor"
+                className="text-[#1A1815] dark:text-[#F3EFE6]"
+              >
+                {truncateSvg(label)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Right-bank curved tributary branches */}
+        {rightShort.map((label, idx) => {
+          const joinX = getBranchX(idx, rightShort.length);
+          const tipX = Math.max(16, joinX - 18);
+          const tipY = idx % 2 === 0 ? 118 : 106;
+          return (
+            <g key={`r-${label}-${idx}`}>
+              <path
+                d={`M ${tipX} ${tipY} Q ${tipX + 6} ${spineY + 12}, ${joinX} ${spineY}`}
+                fill="none"
+                stroke="#0F766E"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                opacity="0.88"
+              />
+              <circle cx={joinX} cy={spineY} r="2.2" fill="#0F766E" />
+              <text
+                x={tipX}
+                y={tipY + 10}
+                textAnchor="middle"
+                fontSize="8"
+                fontWeight="700"
+                fill="currentColor"
+                className="text-[#1A1815] dark:text-[#F3EFE6]"
+              >
+                {truncateSvg(label)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Main River Spine (Origin -> Mouth) */}
+        <line
+          x1={startX}
+          y1={spineY}
+          x2={endX}
+          y2={spineY}
+          stroke="#0369A1"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+          markerEnd="url(#sahitick-river-arrow)"
+        />
+        <line
+          x1={startX + 4}
+          y1={spineY}
+          x2={endX - 10}
+          y2={spineY}
+          stroke="#BAE6FD"
+          strokeWidth="1.2"
+          strokeDasharray="5 8"
+          strokeLinecap="round"
+        />
+
+        {/* Origin Dot */}
+        <circle
+          cx={startX}
+          cy={spineY}
+          r="5"
+          fill="#15803D"
+          stroke="#FBF8F1"
+          strokeWidth="1.8"
+        />
+        <text
+          x={startX}
+          y={spineY - 10}
+          textAnchor="start"
+          fontSize="7.2"
+          fontWeight="700"
+          fill="#15803D"
+          style={{ fontFamily: 'ui-monospace, SFMono-Regular, monospace' }}
+        >
+          {shortOrigin}
+        </text>
+
+        {/* Mouth Label */}
+        <text
+          x={endX + 2}
+          y={spineY - 10}
+          textAnchor="end"
+          fontSize="7.2"
+          fontWeight="700"
+          fill="#0369A1"
+          style={{ fontFamily: 'ui-monospace, SFMono-Regular, monospace' }}
+        >
+          {shortMouth}
+        </text>
+      </svg>
+
+      {/* Interactive Clickable Tributary Chips (Left vs Right) */}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {leftTributaries.length > 0 && (
+          <div className="rounded-lg border border-[#DED5C3]/80 bg-[#F6F1E7]/70 p-2 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+            <div className="mb-1 font-mono text-[9px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+              {isHi ? 'बायाँ तट (Left Bank)' : 'Left Bank'}
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {leftTributaries.map((t, idx) => {
+                const matched = findTributaryLocation(
+                  t,
+                  allLocations,
+                  currentLocationId
+                );
+                if (matched && onJumpToLocation) {
+                  return (
+                    <button
+                      key={`l-${t}-${idx}`}
+                      type="button"
+                      onClick={() => onJumpToLocation(matched)}
+                      title={`Fly to ${matched.name} on map`}
+                      className="inline-flex items-center gap-0.5 rounded bg-sky-600/14 px-1.5 py-0.5 text-[10px] font-semibold text-sky-900 transition hover:bg-sky-700 hover:text-white dark:bg-sky-400/18 dark:text-sky-200 dark:hover:bg-sky-400 dark:hover:text-[#0B1116]"
+                    >
+                      <span>{t}</span>
+                      <ArrowUpRight className="h-2.5 w-2.5 shrink-0 opacity-80" />
+                    </button>
+                  );
+                }
+                return (
+                  <span
+                    key={`l-${t}-${idx}`}
+                    className="rounded bg-sky-600/10 px-1.5 py-0.5 text-[10px] font-medium text-sky-900 dark:bg-sky-400/15 dark:text-sky-200"
+                  >
+                    {t}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {rightTributaries.length > 0 && (
+          <div className="rounded-lg border border-[#DED5C3]/80 bg-[#F6F1E7]/70 p-2 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+            <div className="mb-1 font-mono text-[9px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+              {isHi ? 'दायाँ तट (Right Bank)' : 'Right Bank'}
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {rightTributaries.map((t, idx) => {
+                const matched = findTributaryLocation(
+                  t,
+                  allLocations,
+                  currentLocationId
+                );
+                if (matched && onJumpToLocation) {
+                  return (
+                    <button
+                      key={`r-${t}-${idx}`}
+                      type="button"
+                      onClick={() => onJumpToLocation(matched)}
+                      title={`Fly to ${matched.name} on map`}
+                      className="inline-flex items-center gap-0.5 rounded bg-teal-600/14 px-1.5 py-0.5 text-[10px] font-semibold text-teal-900 transition hover:bg-teal-700 hover:text-white dark:bg-teal-400/18 dark:text-teal-200 dark:hover:bg-teal-400 dark:hover:text-[#0B1611]"
+                    >
+                      <span>{t}</span>
+                      <ArrowUpRight className="h-2.5 w-2.5 shrink-0 opacity-80" />
+                    </button>
+                  );
+                }
+                return (
+                  <span
+                    key={`r-${t}-${idx}`}
+                    className="rounded bg-teal-600/10 px-1.5 py-0.5 text-[10px] font-medium text-teal-900 dark:bg-teal-400/15 dark:text-teal-200"
+                  >
+                    {t}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
 
 function getIucnBadgeClass(iucn: string): string {
@@ -53,6 +390,16 @@ function getIucnBadgeClass(iucn: string): string {
 
 export default function LocationDetailDrawer({
   location,
+  allLocations = [],
+  linkedRivers = [],
+  linkedRiversHighlighted = true,
+  onToggleHighlightLinkedRivers,
+  xrayStates = [],
+  linkedMountains = [],
+  stateXRayEnabled = true,
+  onToggleStateXRay,
+  onHoverXRayState,
+  onJumpToLocation,
   isLocked = false,
   onClose,
   onFocusOnMap,
@@ -63,8 +410,16 @@ export default function LocationDetailDrawer({
   const isHi = lang === 'hi';
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
 
+  const mnemonics = useMemo(
+    () => (location ? getMnemonicsForLocation(location) : []),
+    [location]
+  );
+
   if (!location) return null;
 
+  const yieldTier = getLocationYieldTier(location);
+  const yieldMeta = YIELD_TIER_META[yieldTier];
+  const examAngle = getLocationExamAngle(location);
   const pillarMeta = SUBJECT_PILLAR_META[location.subject_pillar];
   const subCatMeta = getSubCategoryMeta(location.sub_category, location.region);
   const meta = location.metadata ?? {};
@@ -160,6 +515,183 @@ export default function LocationDetailDrawer({
         {/* Scrollable Polymorphic Body                                    */}
         {/* ============================================================== */}
         <div className="flex-1 space-y-4 overflow-y-auto p-4">
+          {/* "Why UPSC Asks This" Priority & Exam Angle Trap Strip */}
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#DED5C3]/90 bg-[#F6F1E7] px-2.5 py-2 dark:border-[#2E2A24] dark:bg-[#141311]">
+            <span
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-extrabold ${yieldMeta.badgeClass}`}
+            >
+              <span>{yieldMeta.emoji}</span>
+              <span>
+                {isHi
+                  ? `${yieldMeta.labelHi} (${yieldMeta.shortLabel})`
+                  : `${yieldMeta.label} (${yieldMeta.labelHi})`}
+              </span>
+            </span>
+            <span
+              className={`inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold ${examAngle.badgeClass}`}
+            >
+              {isHi ? examAngle.labelHi : examAngle.label}
+            </span>
+          </div>
+
+          {/* State & Mountain Corridor X-Ray Card (Single-Feature Live Highlight!) */}
+          {(xrayStates.length > 0 || linkedMountains.length > 0) && (
+            <div className="space-y-2 rounded-xl border border-[#B91C1C]/30 bg-[#DC2626]/[0.06] p-2.5 dark:border-red-400/35 dark:bg-red-500/[0.08]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#B91C1C] dark:text-red-300">
+                  <ScanSearch className="h-3.5 w-3.5" />
+                  {isHi
+                    ? 'राज्य व पर्वत कॉरिडोर X-Ray'
+                    : 'States & Ranges X-Ray'}
+                </span>
+                {onToggleStateXRay && (
+                  <button
+                    type="button"
+                    onClick={onToggleStateXRay}
+                    className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-bold transition ${
+                      stateXRayEnabled
+                        ? 'border-[#B91C1C] bg-[#B91C1C] text-white dark:border-red-400 dark:bg-red-500 dark:text-white'
+                        : 'border-[#B91C1C]/35 bg-[#FBF8F1] text-[#991B1B] hover:bg-[#DC2626]/10 dark:border-red-400/40 dark:bg-[#141311] dark:text-red-300'
+                    }`}
+                  >
+                    {stateXRayEnabled
+                      ? isHi
+                        ? '● X-Ray चालू'
+                        : '● Highlight States & Ranges'
+                      : isHi
+                        ? 'राज्य व पर्वत हाइलाइट करें'
+                        : 'Highlight States & Ranges'}
+                  </button>
+                )}
+              </div>
+
+              {xrayStates.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {xrayStates.map((st) => (
+                    <span
+                      key={st}
+                      onMouseEnter={() => onHoverXRayState?.(st)}
+                      onMouseLeave={() => onHoverXRayState?.(null)}
+                      className="cursor-default rounded-md border border-[#DC2626]/35 bg-[#FBF8F1] px-2 py-0.5 font-mono text-[10px] font-bold text-[#991B1B] transition hover:bg-[#DC2626] hover:text-white dark:border-red-400/35 dark:bg-[#141311] dark:text-red-200"
+                    >
+                      {st}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {linkedMountains.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 border-t border-[#DC2626]/15 pt-1.5 dark:border-red-400/20">
+                  {linkedMountains.map((mLoc) => (
+                    <button
+                      key={mLoc.id}
+                      type="button"
+                      onClick={() => onJumpToLocation?.(mLoc)}
+                      title={`Inspect ${mLoc.name}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#B45309]/35 bg-[#FBF8F1] px-2 py-0.5 text-[10.5px] font-semibold text-[#9A3412] transition hover:bg-[#B45309] hover:text-[#FBF8F1] dark:border-[#D99B43]/35 dark:bg-[#141311] dark:text-[#FDE68A]"
+                    >
+                      <span>⛰</span>
+                      <span>
+                        {pickLang(lang, mLoc.name, mLoc.name_hi)
+                          .replace(/\s*\([^)]*\)/g, '')
+                          .trim()}
+                      </span>
+                      <ArrowUpRight className="h-2.5 w-2.5 shrink-0 opacity-75" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Live Cross-Feature Map Connection Pill (Illuminates Linked River on Map!) */}
+          {linkedRivers.length > 0 && (
+            <div className="space-y-1.5 rounded-xl border border-sky-600/30 bg-sky-600/[0.07] p-2.5 dark:border-sky-400/35 dark:bg-sky-500/[0.1]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+                  <Waves className="h-3.5 w-3.5" />
+                  {isHi
+                    ? 'संबद्ध नदी मानचित्र लिंक'
+                    : 'Live Linked River on Map'}
+                </span>
+                {onToggleHighlightLinkedRivers && (
+                  <button
+                    type="button"
+                    onClick={onToggleHighlightLinkedRivers}
+                    className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-bold transition ${
+                      linkedRiversHighlighted
+                        ? 'border-sky-700 bg-sky-700 text-white dark:border-sky-400 dark:bg-sky-400 dark:text-[#0B1116]'
+                        : 'border-sky-600/35 bg-[#FBF8F1] text-sky-800 hover:bg-sky-600/10 dark:border-sky-400/40 dark:bg-[#141311] dark:text-sky-300'
+                    }`}
+                  >
+                    {linkedRiversHighlighted
+                      ? isHi
+                        ? '● मैप पर चमक रही है'
+                        : '● Highlighted on Map'
+                      : isHi
+                        ? 'मैप पर हाइलाइट करें'
+                        : 'Highlight River on Map'}
+                  </button>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {linkedRivers.map((rLoc) => (
+                  <button
+                    key={rLoc.id}
+                    type="button"
+                    onClick={() => onJumpToLocation?.(rLoc)}
+                    title={`Inspect ${rLoc.name} on map`}
+                    className="inline-flex items-center gap-1 rounded-lg border border-sky-600/35 bg-[#FBF8F1] px-2 py-1 text-[11px] font-semibold text-sky-900 shadow-xs transition hover:border-sky-700 hover:bg-sky-700 hover:text-white dark:border-sky-400/35 dark:bg-[#141311] dark:text-sky-200 dark:hover:bg-sky-400 dark:hover:text-[#0B1116]"
+                  >
+                    <span>🌊</span>
+                    <span>{pickLang(lang, rLoc.name, rLoc.name_hi)}</span>
+                    <ArrowUpRight className="h-3 w-3 shrink-0 opacity-75" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Curated Warm Ochre Memory Trick / Mnemonic Card */}
+          {!isLocked && mnemonics.length > 0 && (
+            <div className="space-y-2">
+              {mnemonics.slice(0, 2).map((mn) => (
+                <div
+                  key={mn.id}
+                  className="rounded-xl border border-[#B45309]/40 bg-[#B45309]/[0.08] p-3 dark:border-[#D99B43]/40 dark:bg-[#D99B43]/12"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#9A3412] dark:text-[#FBBF24]">
+                      <Brain className="h-3.5 w-3.5" />
+                      {isHi
+                        ? 'मेमोरी ट्रिक / निमोनिक'
+                        : 'Memory Trick / Mnemonic'}
+                    </span>
+                    <span className="rounded-md bg-[#B45309] px-2 py-0.5 font-mono text-[10.5px] font-extrabold tracking-wide text-[#FBF8F1] shadow-xs dark:bg-[#D99B43] dark:text-[#141311]">
+                      {mn.code}
+                    </span>
+                  </div>
+                  <div
+                    className={`mt-1.5 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                  >
+                    {isHi ? mn.titleHi : mn.title}
+                  </div>
+                  <p className="mt-1 rounded-lg border border-[#B45309]/20 bg-[#FBF8F1]/90 px-2.5 py-1.5 font-mono text-[10.5px] font-semibold leading-relaxed text-[#78350F] dark:border-[#D99B43]/25 dark:bg-[#141311]/90 dark:text-[#FDE68A]">
+                    {mn.expansion}
+                  </p>
+                  <p
+                    className={`mt-1.5 text-[11px] leading-relaxed text-[#5C564C] dark:text-[#D5CEC2] ${langFont}`}
+                  >
+                    <span className="font-mono text-[9.5px] font-bold uppercase text-[#B45309] dark:text-[#D99B43]">
+                      {isHi ? 'परीक्षा ट्रैप: ' : 'Exam Trap: '}
+                    </span>
+                    {isHi && mn.examTrapHi ? mn.examTrapHi : mn.examTrap}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* UPSC PYQ Year Badges */}
           {location.pyq_years.length > 0 && (
             <div>
@@ -310,13 +842,15 @@ export default function LocationDetailDrawer({
                   </div>
                 )}
 
-              {/* 3. GEOGRAPHY CARD (Rivers Flow / Tributaries / Ranges / Lakes / Straits) */}
+              {/* 3. GEOGRAPHY CARD (Rivers Flow / Tributaries / Ranges / Lakes / Dams / Straits) */}
               {location.subject_pillar === 'geography' &&
                 (meta.origin ||
                   meta.mouth ||
                   meta.highest_peak ||
                   meta.lake_type ||
                   meta.salinity ||
+                  meta.river_or_coast ||
+                  meta.strategic_importance ||
                   (meta.left_tributaries && meta.left_tributaries.length > 0) ||
                   (meta.right_tributaries && meta.right_tributaries.length > 0) ||
                   (meta.bordering && meta.bordering.length > 0)) && (
@@ -342,6 +876,30 @@ export default function LocationDetailDrawer({
                         </span>
                       )}
                     </div>
+
+                    {/* Parent River / Elevation / Mountain Type Pills */}
+                    {(meta.parent_river || meta.elevation_m || meta.mountain_type) && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {meta.parent_river && (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-sky-600/30 bg-sky-600/10 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-sky-900 dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-200">
+                            <Waves className="h-3 w-3" />
+                            {isHi
+                              ? `सहायक नदी: ${meta.parent_river}`
+                              : `Tributary of ${meta.parent_river}`}
+                          </span>
+                        )}
+                        {typeof meta.elevation_m === 'number' && (
+                          <span className="rounded-md border border-indigo-600/30 bg-indigo-600/10 px-2 py-0.5 font-mono text-[10.5px] font-bold tabular-nums text-indigo-800 dark:border-indigo-400/35 dark:bg-indigo-400/15 dark:text-indigo-200">
+                            ▲ {meta.elevation_m.toLocaleString('en-IN')} m
+                          </span>
+                        )}
+                        {meta.mountain_type && (
+                          <span className="rounded-md border border-amber-700/30 bg-amber-700/10 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-amber-900 dark:border-amber-400/35 dark:bg-amber-400/15 dark:text-amber-200">
+                            {meta.mountain_type}
+                          </span>
+                        )}
+                      </div>
+                    )}
 
                     {/* Origin -> Mouth Flow Pill */}
                     {(meta.origin || meta.mouth) && (
@@ -374,48 +932,21 @@ export default function LocationDetailDrawer({
                       </div>
                     )}
 
-                    {/* Left vs Right Bank Tributaries */}
+                    {/* Inline SVG Left-vs-Right Bank River Flow Schematic + Clickable Tributary Chips */}
                     {((meta.left_tributaries && meta.left_tributaries.length > 0) ||
                       (meta.right_tributaries &&
                         meta.right_tributaries.length > 0)) && (
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {meta.left_tributaries &&
-                          meta.left_tributaries.length > 0 && (
-                            <div className="rounded-lg border border-[#DED5C3]/80 bg-[#FBF8F1] p-2 dark:border-[#2E2A24] dark:bg-[#141311]">
-                              <div className="mb-1 font-mono text-[9px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
-                                Left Bank
-                              </div>
-                              <div className="flex flex-wrap gap-1">
-                                {meta.left_tributaries.map((t) => (
-                                  <span
-                                    key={t}
-                                    className="rounded bg-sky-600/10 px-1.5 py-0.5 text-[10px] font-medium text-sky-900 dark:bg-sky-400/15 dark:text-sky-200"
-                                  >
-                                    {t}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                        {meta.right_tributaries &&
-                          meta.right_tributaries.length > 0 && (
-                            <div className="rounded-lg border border-[#DED5C3]/80 bg-[#FBF8F1] p-2 dark:border-[#2E2A24] dark:bg-[#141311]">
-                              <div className="mb-1 font-mono text-[9px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
-                                Right Bank
-                              </div>
-                              <div className="flex flex-wrap gap-1">
-                                {meta.right_tributaries.map((t) => (
-                                  <span
-                                    key={t}
-                                    className="rounded bg-teal-600/10 px-1.5 py-0.5 text-[10px] font-medium text-teal-900 dark:bg-teal-400/15 dark:text-teal-200"
-                                  >
-                                    {t}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-                      </div>
+                      <RiverTributarySchematic
+                        riverName={location.name}
+                        origin={meta.origin}
+                        mouth={meta.mouth}
+                        leftTributaries={meta.left_tributaries ?? []}
+                        rightTributaries={meta.right_tributaries ?? []}
+                        allLocations={allLocations}
+                        currentLocationId={location.id}
+                        onJumpToLocation={onJumpToLocation}
+                        isHi={isHi}
+                      />
                     )}
 
                     {/* Lake Type & Salinity Pills */}
@@ -434,6 +965,19 @@ export default function LocationDetailDrawer({
                       </div>
                     )}
 
+                    {/* River / Coast Tag for Dams, Coasts & Glaciers */}
+                    {meta.river_or_coast && (
+                      <div className="flex items-center gap-2 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-2 text-[11px] dark:border-[#2E2A24] dark:bg-[#141311]">
+                        <Waves className="h-3.5 w-3.5 shrink-0 text-sky-700 dark:text-sky-300" />
+                        <span className="font-mono text-[9px] font-bold uppercase text-sky-800 dark:text-sky-300">
+                          River / Basin
+                        </span>
+                        <span className="font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                          {meta.river_or_coast}
+                        </span>
+                      </div>
+                    )}
+
                     {/* Highest Peak */}
                     {meta.highest_peak && (
                       <div className="flex items-center gap-2 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-2 text-[11px] dark:border-[#2E2A24] dark:bg-[#141311]">
@@ -443,6 +987,16 @@ export default function LocationDetailDrawer({
                         <span className="font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                           {meta.highest_peak}
                         </span>
+                      </div>
+                    )}
+
+                    {/* Strategic Importance (Dams / Coasts / Gulfs) */}
+                    {meta.strategic_importance && (
+                      <div className="rounded-lg border border-sky-700/20 bg-[#FBF8F1]/90 p-2.5 text-[11px] leading-relaxed text-[#5C564C] dark:border-sky-400/20 dark:bg-[#141311]/90 dark:text-[#D5CEC2]">
+                        <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+                          Key Significance:{' '}
+                        </span>
+                        {meta.strategic_importance}
                       </div>
                     )}
 
@@ -462,6 +1016,90 @@ export default function LocationDetailDrawer({
                             </span>
                           ))}
                         </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+              {/* 3B. HUMAN & ECONOMIC / RESOURCE GEOGRAPHY CARD */}
+              {location.subject_pillar === 'human_economic' &&
+                (meta.resource_type ||
+                  meta.mineral_or_crop ||
+                  meta.state_or_basin ||
+                  meta.river_or_coast ||
+                  meta.tribe_status ||
+                  meta.strategic_importance) && (
+                  <div className="space-y-3 rounded-xl border border-[#78350F]/25 bg-[#78350F]/[0.06] p-3.5 dark:border-[#D99B43]/30 dark:bg-[#D99B43]/[0.08]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#78350F] dark:text-[#FBBF24]">
+                        {meta.tribe_status ? (
+                          <Users className="h-3.5 w-3.5" />
+                        ) : location.sub_category === 'ports_waterways' ? (
+                          <Anchor className="h-3.5 w-3.5" />
+                        ) : (
+                          <Factory className="h-3.5 w-3.5" />
+                        )}
+                        {meta.resource_type ??
+                          (isHi
+                            ? 'मानव व आर्थिक भूगोल कार्ड'
+                            : 'Human & Economic Dossier')}
+                      </span>
+
+                      {meta.tribe_status && (
+                        <span
+                          className={`rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase ${
+                            meta.tribe_status.toUpperCase().includes('PVTG')
+                              ? 'border-[#9A3412]/45 bg-[#9A3412]/15 text-[#9A3412] dark:border-orange-400/45 dark:bg-orange-500/20 dark:text-orange-300'
+                              : 'border-amber-700/35 bg-amber-700/10 text-amber-800 dark:border-amber-400/35 dark:bg-amber-400/15 dark:text-amber-300'
+                          }`}
+                        >
+                          {meta.tribe_status}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {meta.mineral_or_crop && (
+                        <div className="rounded-lg border border-[#DED5C3]/90 bg-[#FBF8F1] p-2.5 dark:border-[#2E2A24] dark:bg-[#141311]">
+                          <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                            {isHi ? 'खनिज / संसाधन' : 'Mineral / Resource'}
+                          </div>
+                          <div className="mt-0.5 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                            {meta.mineral_or_crop}
+                          </div>
+                        </div>
+                      )}
+
+                      {meta.state_or_basin && (
+                        <div className="rounded-lg border border-[#DED5C3]/90 bg-[#FBF8F1] p-2.5 dark:border-[#2E2A24] dark:bg-[#141311]">
+                          <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                            {isHi ? 'राज्य / बेसिन' : 'State / Basin'}
+                          </div>
+                          <div className="mt-0.5 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                            {meta.state_or_basin}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {meta.river_or_coast && (
+                      <div className="flex items-center gap-2 rounded-lg border border-sky-700/25 bg-sky-700/[0.06] px-2.5 py-2 text-[11px] dark:border-sky-400/25 dark:bg-sky-400/10">
+                        <Waves className="h-3.5 w-3.5 shrink-0 text-sky-700 dark:text-sky-300" />
+                        <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+                          {isHi ? 'नदी / तट:' : 'River / Coast:'}
+                        </span>
+                        <span className="font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                          {meta.river_or_coast}
+                        </span>
+                      </div>
+                    )}
+
+                    {meta.strategic_importance && (
+                      <div className="rounded-lg border border-[#78350F]/20 bg-[#FBF8F1]/90 p-2.5 text-[11.5px] leading-relaxed text-[#5C564C] dark:border-[#D99B43]/25 dark:bg-[#141311]/90 dark:text-[#D5CEC2]">
+                        <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#78350F] dark:text-[#FBBF24]">
+                          {isHi ? 'रणनीतिक महत्व: ' : 'Strategic Importance: '}
+                        </span>
+                        {meta.strategic_importance}
                       </div>
                     )}
                   </div>

@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "region": "india",
   "pillar": "geography",
   "locations": [
@@ -5949,6 +5949,817 @@
         "अंडमान सागर में भारत का सबसे पूर्वी द्वीप।",
         "स्थानिक नारकोंडम हॉर्नबिल (IUCN: सुभेद्य/VU) का विश्व में एकमात्र आवास।"
       ]
+    },
+    {
+      "slug": "tehri-dam-bhagirathi",
+      "name": "Tehri Dam",
+      "name_hi": "टिहरी बांध",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Uttarakhand (Tehri Garhwal)",
+      "lat": 30.38,
+      "lng": 78.48,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2014,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Tehri Dam",
+        "short_label_hi": "टिहरी बांध",
+        "label_tier": 1,
+        "tooltip_hook": "India's TALLEST dam (260.5 m rock & earth-fill) at the Bhagirathi–Bhilangana confluence in Uttarakhand.",
+        "tooltip_hook_hi": "उत्तराखंड में भागीरथी–भिलंगना संगम पर स्थित भारत का सबसे ऊँचा बांध (260.5 मी)।",
+        "river_or_coast": "Bhagirathi River (at Bhilangana Confluence)",
+        "strategic_importance": "Highest dam in India (260.5 m); multi-purpose 2,400 MW hydro complex (THDC) in Himalayan Seismic Zone V supplying irrigation & drinking water to Delhi–NCR & UP."
+      },
+      "quick_facts": [
+        "Tallest dam in India (260.5 metres) — a multi-purpose rock and earth-fill embankment dam located near New Tehri, Uttarakhand.",
+        "Built on the Bhagirathi River just downstream of its confluence with the Bhilangana River (above Devprayag).",
+        "Generates hydroelectricity (with Koteshwar downstream & pumped storage plant) and supplies drinking water to Delhi, UP, and Uttarakhand; lies in Seismic Zone V."
+      ],
+      "quick_facts_hi": [
+        "भारत का सबसे ऊँचा बांध (260.5 मीटर) — उत्तराखंड में स्थित रॉक और अर्थ-फिल तटबंध बांध।",
+        "भागीरथी और भिलंगना नदियों के संगम (देवप्रयाग से ऊपर) पर निर्मित।",
+        "भूकंपीय क्षेत्र V में स्थित; दिल्ली, उत्तर प्रदेश और उत्तराखंड को जलविद्युत, सिंचाई व पेयजल आपूर्ति करता है।"
+      ]
+    },
+    {
+      "slug": "bhakra-nangal-dam",
+      "name": "Bhakra–Nangal Dam (Gobind Sagar)",
+      "name_hi": "भाखड़ा–नांगल बांध (गोबिंद सागर)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Himachal Pradesh & Punjab",
+      "lat": 31.41,
+      "lng": 76.43,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Bhakra–Nangal",
+        "short_label_hi": "भाखड़ा–नांगल",
+        "label_tier": 1,
+        "tooltip_hook": "India's tallest concrete gravity dam (226 m) on Sutlej River forming Gobind Sagar reservoir (HP–Punjab).",
+        "tooltip_hook_hi": "सतलुज नदी पर भारत का सबसे ऊँचा कंक्रीट गुरुत्व बांध (226 मी), गोबिंद सागर जलाशय।",
+        "river_or_coast": "Sutlej River (Gobind Sagar Reservoir)",
+        "strategic_importance": "Backbone of the Green Revolution across Punjab, Haryana, and Rajasthan (Indira Gandhi Canal system via Harike); called \"Temple of Resurgent India\" by Nehru."
+      },
+      "quick_facts": [
+        "Bhakra Dam (226 m, Bilaspur, Himachal Pradesh) is India's tallest concrete gravity dam; Nangal Dam lies ~13 km downstream in Punjab.",
+        "Impounds the Sutlej River to form Gobind Sagar Reservoir (one of India's largest artificial lakes by capacity).",
+        "Joint venture of Punjab, Haryana, and Rajasthan (managed by BBMB) that powered India's Green Revolution."
+      ],
+      "quick_facts_hi": [
+        "भाखड़ा बांध (226 मी, बिलासपुर, हिमाचल प्रदेश) भारत का सबसे ऊँचा कंक्रीट गुरुत्व बांध है; नांगल बांध 13 किमी नीचे पंजाब में है।",
+        "सतलुज नदी पर बना इसका जलाशय गोबिंद सागर कहलाता है।",
+        "पंजाब, हरियाणा और राजस्थान की संयुक्त परियोजना जिसने हरित क्रांति को आधार प्रदान किया।"
+      ]
+    },
+    {
+      "slug": "hirakud-dam-mahanadi",
+      "name": "Hirakud Dam",
+      "name_hi": "हीराकुंड बांध",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Odisha (Sambalpur)",
+      "lat": 21.57,
+      "lng": 83.87,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Hirakud Dam",
+        "short_label_hi": "हीराकुंड बांध",
+        "label_tier": 1,
+        "tooltip_hook": "World's LONGEST earthen dam (~25.8 km with dykes) across the Mahanadi River in Odisha; Ramsar wetland (2022).",
+        "tooltip_hook_hi": "महानदी (ओडिशा) पर विश्व का सबसे लंबा मिट्टी का बांध (~25.8 किमी); रामसर आर्द्रभूमि (2022)।",
+        "river_or_coast": "Mahanadi River",
+        "strategic_importance": "Controls catastrophic floods in the Mahanadi Delta (Cuttack–Puri), irrigates western Odisha, and was designated a Ramsar Site in 2022."
+      },
+      "quick_facts": [
+        "Built across the Mahanadi River near Sambalpur (Odisha) in 1957 — the longest earthen dam in the world (~4.8 km main dam, ~25.8 km including dykes).",
+        "Designated a Ramsar Wetland of International Importance in 2022; lies adjacent to Debrigarh Wildlife Sanctuary.",
+        "Provides flood control to the Mahanadi Delta and hydroelectric power to Odisha's aluminium & steel industries (Jharsuguda–Sambalpur)."
+      ],
+      "quick_facts_hi": [
+        "ओडिशा के संबलपुर के निकट महानदी पर निर्मित (1957) — विश्व का सबसे लंबा मिट्टी का बांध (तटबंधों सहित ~25.8 किमी)।",
+        "2022 में इसे रामसर आर्द्रभूमि घोषित किया गया; देबरीगढ़ वन्यजीव अभयारण्य इसके तट पर स्थित है।",
+        "महानदी डेल्टा में बाढ़ नियंत्रण तथा पश्चिमी ओडिशा में सिंचाई व उद्योगों को जलविद्युत प्रदान करता है।"
+      ]
+    },
+    {
+      "slug": "sardar-sarovar-dam",
+      "name": "Sardar Sarovar Dam",
+      "name_hi": "सरदार सरोवर बांध",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Gujarat (Narmada / Kevadia)",
+      "lat": 21.83,
+      "lng": 73.75,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Sardar Sarovar",
+        "short_label_hi": "सरदार सरोवर",
+        "label_tier": 1,
+        "tooltip_hook": "Concrete gravity dam on Narmada River (Gujarat) — 4-state project (GJ, MP, MH, RJ) beside Statue of Unity.",
+        "tooltip_hook_hi": "नर्मदा नदी (गुजरात) पर कंक्रीट गुरुत्व बांध — 4 राज्यों (गुजरात, MP, महाराष्ट्र, राजस्थान) की परियोजना।",
+        "river_or_coast": "Narmada River",
+        "strategic_importance": "Second-largest concrete dam by volume globally; Narmada Main Canal (~458 km) carries water all the way to arid Kutch, Saurashtra, and Barmer (Rajasthan)."
+      },
+      "quick_facts": [
+        "Concrete gravity dam on the Narmada River at Kevadia (Ekta Nagar, Gujarat), right upstream of the Statue of Unity (Sadhu Bet island).",
+        "Beneficiary states (4): Gujarat, Madhya Pradesh, Maharashtra, and Rajasthan (governed by Narmada Water Disputes Tribunal).",
+        "Its Narmada Main Canal (lined) is one of the world's largest irrigation canals, pioneering canal-top solar power plants."
+      ],
+      "quick_facts_hi": [
+        "गुजरात के केवड़िया (एकता नगर) में नर्मदा नदी पर निर्मित कंक्रीट गुरुत्व बांध (स्टैच्यू ऑफ यूनिटी के समीप)।",
+        "चार लाभार्थी राज्य: गुजरात, मध्य प्रदेश, महाराष्ट्र और राजस्थान।",
+        "नर्मदा मुख्य नहर से सौराष्ट्र, कच्छ और राजस्थान के शुष्क क्षेत्रों तक जल पहुँचता है; नहर-शीर्ष सौर परियोजना हेतु प्रसिद्ध।"
+      ]
+    },
+    {
+      "slug": "nagarjuna-sagar-dam",
+      "name": "Nagarjuna Sagar Dam",
+      "name_hi": "नागार्जुन सागर बांध",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Telangana & Andhra Pradesh",
+      "lat": 16.58,
+      "lng": 79.31,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Nagarjuna Sagar",
+        "short_label_hi": "नागार्जुन सागर",
+        "label_tier": 1,
+        "tooltip_hook": "World's largest masonry dam on the Krishna River (Telangana–AP border) with Nagarjunakonda Buddhist island.",
+        "tooltip_hook_hi": "कृष्णा नदी (तेलंगाना–आंध्र सीमा) पर विश्व का सबसे बड़ा चिनाई (मेसनरी) बांध; नागार्जुनकोंडा बौद्ध द्वीप।",
+        "river_or_coast": "Krishna River",
+        "strategic_importance": "Anchors Krishna Delta irrigation via Jawahar (Right) & Lal Bahadur (Left) canals; reservoir island preserves ancient Ikshvaku Buddhist relics (Nagarjunakonda)."
+      },
+      "quick_facts": [
+        "Built across the Krishna River straddling Nalgonda (Telangana) and Palnadu/Guntur (Andhra Pradesh) — world's tallest & largest masonry dam.",
+        "History link: Ancient Vijayapuri (Ikshvaku dynasty Buddhist centre) was submerged; relics were relocated to Nagarjunakonda island museum inside the reservoir.",
+        "Located right along Nagarjunasagar–Srisailam Tiger Reserve (India's largest Tiger Reserve)."
+      ],
+      "quick_facts_hi": [
+        "तेलंगाना (नलगोंडा) और आंध्र प्रदेश सीमा पर कृष्णा नदी पर निर्मित — विश्व का सबसे बड़ा चिनाई (मेसनरी) बांध।",
+        "ऐतिहासिक संबंध: इक्ष्वाकु कालीन प्राचीन बौद्ध केंद्र विजयपुरी के अवशेष जलाशय के भीतर नागार्जुनकोंडा द्वीप संग्रहालय में संरक्षित हैं।",
+        "भारत के सबसे बड़े टाइगर रिज़र्व (नागार्जुनसागर–श्रीशैलम) के निकट स्थित।"
+      ]
+    },
+    {
+      "slug": "mettur-dam-kaveri",
+      "name": "Mettur Dam (Stanley Reservoir)",
+      "name_hi": "मेट्टूर बांध (स्टेनली जलाशय)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Tamil Nadu (Salem)",
+      "lat": 11.79,
+      "lng": 77.81,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Mettur Dam",
+        "short_label_hi": "मेट्टूर बांध",
+        "label_tier": 2,
+        "tooltip_hook": "Key Kaveri River dam (1934, Salem, TN) forming Stanley Reservoir — lifeline of the Cauvery Delta rice bowl.",
+        "tooltip_hook_hi": "कावेरी नदी (सलेम, तमिलनाडु) पर स्थित स्टेनली जलाशय — कावेरी डेल्टा सिंचाई की जीवनरेखा।",
+        "river_or_coast": "Kaveri (Cauvery) River",
+        "strategic_importance": "Constructed where Kaveri enters the Tamil Nadu plains from Karnataka; central to the Cauvery Water Dispute (Karnataka–Tamil Nadu–Kerala–Puducherry)."
+      },
+      "quick_facts": [
+        "Built in 1934 across the Kaveri River gorge in Salem district (Tamil Nadu), creating the massive Stanley Reservoir.",
+        "Marks the entry of the Kaveri into the plains of Tamil Nadu, regulating Kuruvai and Samba rice crops in the Thanjavur Cauvery Delta.",
+        "Upstream counterpart in Karnataka: Krishna Raja Sagara (KRS) Dam near Mysuru."
+      ],
+      "quick_facts_hi": [
+        "1934 में तमिलनाडु के सलेम जिले में कावेरी नदी पर निर्मित; इसके जलाशय को स्टेनली जलाशय कहते हैं।",
+        "तंजावुर कावेरी डेल्टा की धान फसलों (कुरुवई व सांबा) के लिए सिंचाई की जीवनरेखा।",
+        "कर्नाटक में कावेरी पर इसका ऊपरी प्रमुख बांध कृष्ण राज सागर (KRS) है।"
+      ]
+    },
+    {
+      "slug": "idukki-arch-dam",
+      "name": "Idukki Arch Dam",
+      "name_hi": "इडुक्की आर्च बांध",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Kerala (Idukki)",
+      "lat": 9.84,
+      "lng": 76.98,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Idukki Arch Dam",
+        "short_label_hi": "इडुक्की आर्च बांध",
+        "label_tier": 1,
+        "tooltip_hook": "Asia's FIRST double-curvature parabolic concrete arch dam (168.9 m) across the Periyar River (Kerala).",
+        "tooltip_hook_hi": "पेरियार नदी (केरल) पर एशिया का पहला दोहरे वक्रता वाला कंक्रीट आर्च बांध (168.9 मी)।",
+        "river_or_coast": "Periyar River (Kuravan & Kurathi Hills)",
+        "strategic_importance": "Built between two granite hills (Kuravanmala & Kurathimala) with Canadian aid; pairs with Cheruthoni & Kulamavu dams to power Kerala's largest hydro station (Moolamattom)."
+      },
+      "quick_facts": [
+        "Double-curvature parabolic thin concrete arch dam (168.9 m) across the Periyar River between Kuravanmala and Kurathimala hills in Kerala.",
+        "One of the highest arch dams in Asia; does NOT have shutters itself (floodwaters are released via the adjacent Cheruthoni Dam).",
+        "Remember Mullaperiyar Dam (masonry gravity dam built 1895, operated by Tamil Nadu in Kerala) is also upstream on the Periyar River."
+      ],
+      "quick_facts_hi": [
+        "केरल में पेरियार नदी पर कुरवनमला व कुरथीमला ग्रेनाइट पहाड़ियों के बीच निर्मित एशिया के ऊँचे आर्च बांधों में से एक (168.9 मी)।",
+        "इसमें स्वयं स्लुइस गेट नहीं हैं; अतिरिक्त जल पास के चेरुथोनी बांध से छोड़ा जाता है।",
+        "पेरियार नदी के ऊपरी भाग में मुल्लापेरियार बांध (केरल में स्थित, तमिलनाडु द्वारा संचालित) भी स्थित है।"
+      ]
+    },
+    {
+      "slug": "almatti-dam-krishna",
+      "name": "Almatti Dam (Lal Bahadur Shastri Dam)",
+      "name_hi": "अलमट्टी बांध (लाल बहादुर शास्त्री बांध)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Karnataka (Vijayapura)",
+      "lat": 16.33,
+      "lng": 75.89,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Almatti Dam",
+        "short_label_hi": "अलमट्टी बांध",
+        "label_tier": 2,
+        "tooltip_hook": "Upper Krishna Project flagship dam in North Karnataka — focal point of the Krishna Water Disputes Tribunal.",
+        "tooltip_hook_hi": "उत्तरी कर्नाटक में ऊपरी कृष्णा परियोजना का प्रमुख बांध — कृष्णा जल विवाद न्यायाधिकरण का केंद्र।",
+        "river_or_coast": "Krishna River (Upper Krishna Project)",
+        "strategic_importance": "Raising Almatti dam height from 519.6 m to 524.25 m is the core inter-state dispute among Karnataka, Maharashtra, Telangana, and Andhra Pradesh."
+      },
+      "quick_facts": [
+        "Located on the Krishna River in Vijayapura (Bijapur) district of North Karnataka as the main reservoir of the Upper Krishna Irrigation Project.",
+        "Also known as Lal Bahadur Shastri Dam; key flashpoint of the Krishna Water Disputes Tribunal-II (Brijesh Kumar Tribunal).",
+        "Krishna River major dams W→E: Koyna (MH) → Almatti (KA) → Narayanpur (KA) → Srisailam (AP/TS) → Nagarjuna Sagar (TS/AP) → Prakasam Barrage (AP)."
+      ],
+      "quick_facts_hi": [
+        "उत्तरी कर्नाटक के विजयपुरा जिले में कृष्णा नदी पर ऊपरी कृष्णा सिंचाई परियोजना का मुख्य बांध।",
+        "इसे लाल बहादुर शास्त्री बांध भी कहा जाता है; कृष्णा जल विवाद न्यायाधिकरण-II का प्रमुख मुद्दा।",
+        "कृष्णा पर बांध (पश्चिम→पूर्व): कोयना → अलमट्टी → नारायणपुर → श्रीशैलम → नागार्जुन सागर → प्रकाशम बैराज।"
+      ]
+    },
+    {
+      "slug": "polavaram-project-godavari",
+      "name": "Polavaram Project (Indira Sagar)",
+      "name_hi": "पोलावरम परियोजना (इंदिरा सागर)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Andhra Pradesh (Eluru / East Godavari)",
+      "lat": 17.28,
+      "lng": 81.65,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2020,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Polavaram (Godavari)",
+        "short_label_hi": "पोलावरम (गोदावरी)",
+        "label_tier": 1,
+        "tooltip_hook": "National Multi-Purpose Project on Godavari River (AP) interlinking Godavari–Krishna via Pattiseema / Right Main Canal.",
+        "tooltip_hook_hi": "आंध्र प्रदेश में गोदावरी नदी पर राष्ट्रीय बहुउद्देशीय परियोजना — गोदावरी–कृष्णा नदी जोड़ो कड़ी।",
+        "river_or_coast": "Godavari River (Near Papikonda NP)",
+        "strategic_importance": "Declared a National Project under the AP Reorganisation Act 2014; transfers surplus Godavari waters into the Krishna River basin (Prakasam Barrage)."
+      },
+      "quick_facts": [
+        "Under-construction multi-purpose National Project across the Godavari River near Rajahmundry, just downstream of Papikonda National Park.",
+        "Key river-interlinking hub transferring surplus Godavari water to the Krishna Basin (via Right Main Canal & Pattiseema Lift Irrigation) and supplying Visakhapatnam.",
+        "Backwater submergence impacts parts of Odisha and Chhattisgarh (Sabari–Sileru confluence), leading to inter-state petitions."
+      ],
+      "quick_facts_hi": [
+        "आंध्र प्रदेश में पापीकोंडा राष्ट्रीय उद्यान के ठीक नीचे गोदावरी नदी पर निर्माणाधीन राष्ट्रीय बहुउद्देशीय परियोजना।",
+        "गोदावरी के अधिशेष जल को कृष्णा बेसिन (पट्टीसीमा व दाईं मुख्य नहर) से जोड़ने वाली प्रमुख नदी-जोड़ो परियोजना।",
+        "आंध्र प्रदेश पुनर्गठन अधिनियम 2014 के तहत राष्ट्रीय परियोजना घोषित।"
+      ]
+    },
+    {
+      "slug": "baglihar-kishanganga-projects",
+      "name": "Baglihar & Kishanganga Hydro Projects",
+      "name_hi": "बगलिहार व किशनगंगा जलविद्युत परियोजनाएँ",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Jammu & Kashmir",
+      "lat": 33.16,
+      "lng": 75.33,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2018,
+        2023
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Baglihar / Kishanganga",
+        "short_label_hi": "बगलिहार / किशनगंगा",
+        "label_tier": 1,
+        "tooltip_hook": "Indus Waters Treaty run-of-river projects: Baglihar, Salal, Dul Hasti & Ratle on CHENAB; Kishanganga on JHELUM tributary.",
+        "tooltip_hook_hi": "सिंधु जल संधि परियोजनाएँ: बगलिहार/सलाल/दुलहस्ती/रतले (चिनाब पर); किशनगंगा (झेलम सहायक पर)।",
+        "river_or_coast": "Chenab (Baglihar/Ratle) & Kishanganga/Jhelum",
+        "strategic_importance": "Under Indus Waters Treaty (1960), India is permitted run-of-the-river hydroelectricity on the Western Rivers (Indus, Jhelum, Chenab) without major consumptive storage."
+      },
+      "quick_facts": [
+        "Chenab River run-of-river projects (J&K): Baglihar (Ramban), Salal (Reasi), Dul Hasti (Kishtwar), Pakal Dul (Marusudar), and Ratle (Kishtwar).",
+        "Kishanganga Project (Bandipora, J&K) diverts Kishanganga (Neelum) River water to Bonar Nallah (Wular Lake / Jhelum basin) — cleared by Hague PCA in 2013.",
+        "UPSC IWT 1960 rule: Eastern Rivers (Ravi, Beas, Sutlej) → India; Western Rivers (Indus, Jhelum, Chenab) → Pakistan, with non-consumptive run-of-river rights to India."
+      ],
+      "quick_facts_hi": [
+        "चिनाब नदी की प्रमुख परियोजनाएँ (J&K): बगलिहार (रामबन), सलाल (रियासी), दुलहस्ती व रतले (किश्तवाड़)।",
+        "किशनगंगा परियोजना (बांदीपोरा) झेलम की सहायक किशनगंगा (नीलम) नदी पर स्थित है।",
+        "सिंधु जल संधि (1960): पूर्वी नदियाँ (रावी, ब्यास, सतलुज) भारत को; पश्चिमी नदियाँ (सिंधु, झेलम, चिनाब) पाकिस्तान को, पर भारत को रन-ऑफ-द-रिवर जलविद्युत का अधिकार है।"
+      ]
+    },
+    {
+      "slug": "pong-dam-beas",
+      "name": "Pong Dam (Maharana Pratap Sagar)",
+      "name_hi": "पोंग बांध (महाराणा प्रताप सागर)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "dams_reservoirs",
+      "category": "dams_reservoirs",
+      "state_or_country": "Himachal Pradesh (Kangra)",
+      "lat": 31.97,
+      "lng": 75.95,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "dam",
+        "short_label": "Pong Dam (Beas)",
+        "short_label_hi": "पोंग बांध (ब्यास)",
+        "label_tier": 2,
+        "tooltip_hook": "Earth-fill dam on Beas River (Kangra, HP) — Ramsar Wetland famous for winter migratory Bar-headed Geese.",
+        "tooltip_hook_hi": "ब्यास नदी (कांगड़ा, हिमाचल प्रदेश) पर निर्मित रामसर आर्द्रभूमि — प्रवासी बार-हेडेड गीज़ का शीतकालीन स्थल।",
+        "river_or_coast": "Beas River (Kangra Valley)",
+        "strategic_importance": "Feeds the Indira Gandhi Canal (via Harike Barrage where Beas meets Sutlej); Ramsar site hosting >1 lakh Central Asian winter migratory waterfowl."
+      },
+      "quick_facts": [
+        "Highest earth-fill dam in India when built (1975) across the Beas River in the Shivalik foothills of Kangra district (Himachal Pradesh).",
+        "Its reservoir, Maharana Pratap Sagar (Pong Dam Lake), is a designated Ramsar Site and Wildlife Sanctuary famous for Bar-headed Geese.",
+        "Regulates Beas flows down to Harike Barrage (Punjab — Beas–Sutlej confluence), headworks of the Indira Gandhi Canal into Thar Desert."
+      ],
+      "quick_facts_hi": [
+        "हिमाचल प्रदेश के कांगड़ा में ब्यास नदी पर निर्मित; इसके जलाशय को महाराणा प्रताप सागर कहते हैं।",
+        "यह एक प्रमुख रामसर आर्द्रभूमि और वन्यजीव अभयारण्य है जो प्रवासी बार-हेडेड गीज़ (राजहंस) हेतु प्रसिद्ध है।",
+        "पंजाब में ब्यास–सतलुज संगम (हरिके बैराज) के माध्यम से इंदिरा गांधी नहर को जल प्रदान करता है।"
+      ]
+    },
+    {
+      "slug": "gangotri-glacier",
+      "name": "Gangotri Glacier (Gaumukh)",
+      "name_hi": "गंगोत्री ग्लेशियर (गोमुख)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "coasts_gulfs_glaciers",
+      "category": "coasts_gulfs_glaciers",
+      "state_or_country": "Uttarakhand (Uttarkashi)",
+      "lat": 30.92,
+      "lng": 79.08,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "glacier",
+        "short_label": "Gangotri Glacier",
+        "short_label_hi": "गंगोत्री ग्लेशियर",
+        "label_tier": 1,
+        "tooltip_hook": "~30 km Garhwal Himalayan glacier (Uttarkashi); snout at Gaumukh sources the Bhagirathi River (Ganga headstream).",
+        "tooltip_hook_hi": "गढ़वाल हिमालय (उत्तरकाशी) का ~30 किमी लंबा ग्लेशियर; गोमुख से भागीरथी नदी का उद्गम।",
+        "river_or_coast": "Sources Bhagirathi River (meets Alaknanda at Devprayag)",
+        "strategic_importance": "One of the largest glaciers in the Himalayas (Chaukhamba massif); retreating noticeably due to Himalayan warming & black carbon deposition."
+      },
+      "quick_facts": [
+        "Located in Uttarkashi district (Uttarakhand) beneath the Chaukhamba peaks; ~30 km long valley glacier.",
+        "Its terminus (snout) is called Gaumukh (~4,023 m), from which the Bhagirathi River emerges (becoming the Ganga upon meeting Alaknanda at Devprayag).",
+        "Distinguish from Satopanth & Bhagirath Kharak glaciers (near Badrinath), which source the Alaknanda River."
+      ],
+      "quick_facts_hi": [
+        "उत्तराखंड के उत्तरकाशी जिले में चौखंभा शिखरों के नीचे स्थित ~30 किमी लंबा घाटी ग्लेशियर।",
+        "इसके मुहाने 'गोमुख' से भागीरथी नदी निकलती है, जो देवप्रयाग में अलकनंदा से मिलकर गंगा बनती है।",
+        "सतोपंथ ग्लेशियर (बद्रीनाथ) अलकनंदा नदी का स्रोत है — UPSC मिलान में अंतर ध्यान रखें।"
+      ]
+    },
+    {
+      "slug": "milam-pindari-glaciers",
+      "name": "Milam & Pindari Glaciers",
+      "name_hi": "मिलम व पिंडारी ग्लेशियर",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "coasts_gulfs_glaciers",
+      "category": "coasts_gulfs_glaciers",
+      "state_or_country": "Uttarakhand (Kumaon Himalaya)",
+      "lat": 30.44,
+      "lng": 80.11,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "glacier",
+        "short_label": "Milam & Pindari",
+        "short_label_hi": "मिलम व पिंडारी",
+        "label_tier": 1,
+        "tooltip_hook": "UPSC 2019 PYQ: Milam feeds Gori Ganga (Kali/Sharda basin — NOT Mandakini!); Pindari feeds Pindar (Alaknanda tributary).",
+        "tooltip_hook_hi": "UPSC 2019 PYQ: मिलम से गोरी गंगा (काली/शारदा तंत्र, मंदाकिनी नहीं!) और पिंडारी से पिंडर नदी निकलती है।",
+        "river_or_coast": "Gori Ganga / Kali (Milam) & Pindar / Alaknanda (Pindari)",
+        "strategic_importance": "Classic UPSC 2019 PYQ Glacier–River trap: Chorabari Glacier (Kedarnath) feeds Mandakini, whereas Milam Glacier feeds Gori Ganga (Sharda/Kali tributary)."
+      },
+      "quick_facts": [
+        "UPSC 2019 PYQ direct trap: Milam Glacier (Pithoragarh, Kumaon) is the source of the Gori Ganga (tributary of Kali/Sharda) — NOT Mandakini (which rises from Chorabari Glacier at Kedarnath).",
+        "Pindari Glacier (Bageshwar, south of Nanda Devi) sources the Pindar River, which joins the Alaknanda at Karnaprayag (one of the Panch Prayags).",
+        "Also remember: Bandarpunch Glacier → Yamuna; Bara Shigri Glacier (Lahaul, HP) → Chenab (NOT Ravi!)."
+      ],
+      "quick_facts_hi": [
+        "UPSC 2019 PYQ प्रश्न: मिलम ग्लेशियर (पिथौरागढ़) से गोरी गंगा (काली/शारदा की सहायक) निकलती है, मंदाकिनी नहीं (मंदाकिनी चोराबाड़ी ग्लेशियर से निकलती है)।",
+        "पिंडारी ग्लेशियर (बागेश्वर, नंदा देवी के दक्षिण) से पिंडर नदी निकलकर कर्णप्रयाग में अलकनंदा से मिलती है।",
+        "बंदरपूँछ ग्लेशियर → यमुना; बड़ा शिगरी ग्लेशियर (हिमाचल) → चिनाब।"
+      ]
+    },
+    {
+      "slug": "zemu-glacier-sikkim",
+      "name": "Zemu Glacier",
+      "name_hi": "ज़ेमू ग्लेशियर",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "coasts_gulfs_glaciers",
+      "category": "coasts_gulfs_glaciers",
+      "state_or_country": "Sikkim (Kanchenjunga Massif)",
+      "lat": 27.71,
+      "lng": 88.35,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "metadata": {
+        "feature_type": "glacier",
+        "short_label": "Zemu Glacier",
+        "short_label_hi": "ज़ेमू ग्लेशियर",
+        "label_tier": 1,
+        "tooltip_hook": "UPSC 2019 PYQ: Largest glacier in the Eastern Himalaya (~26 km, Sikkim) at Kanchenjunga base — feeds Teesta River (NOT Manas).",
+        "tooltip_hook_hi": "UPSC 2019 PYQ: पूर्वी हिमालय (सिक्किम) का सबसे बड़ा ग्लेशियर (~26 किमी, कंचनजंगा तलहटी) — तीस्ता नदी को पोषित करता है।",
+        "river_or_coast": "Teesta River Basin (Zemu Chu)",
+        "strategic_importance": "Located inside Khangchendzonga National Park (India's only Mixed UNESCO World Heritage Site); UPSC 2019 tested Zemu–Manas as an incorrect pair."
+      },
+      "quick_facts": [
+        "Largest glacier in the Eastern Himalayas (~26 km long), draining the eastern flank of Kanchenjunga in North Sikkim.",
+        "UPSC 2019 PYQ trap: Zemu Glacier feeds the TEESTA River (via Zemu Chu) — NOT the Manas River (which flows through Bhutan and Assam).",
+        "Protected within Khangchendzonga National Park (UNESCO Mixed World Heritage Site); South Lhonak GLOF (2023) occurred nearby in North Sikkim."
+      ],
+      "quick_facts_hi": [
+        "उत्तरी सिक्किम में कंचनजंगा के पूर्वी ढलान पर स्थित पूर्वी हिमालय का सबसे बड़ा ग्लेशियर (~26 किमी)।",
+        "UPSC 2019 PYQ ट्रैप: ज़ेमू ग्लेशियर तीस्ता नदी का पोषण करता है, मानस नदी का नहीं।",
+        "कंचनजंगा राष्ट्रीय उद्यान (भारत का एकमात्र मिश्रित यूनेस्को विश्व धरोहर स्थल) में स्थित।"
+      ]
+    },
+    {
+      "slug": "konkan-kanara-malabar-coasts",
+      "name": "Konkan, Kanara & Malabar West Coasts",
+      "name_hi": "कोंकण, कनारा व मालाबार पश्चिमी तट",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "coasts_gulfs_glaciers",
+      "category": "coasts_gulfs_glaciers",
+      "state_or_country": "Maharashtra · Goa · Karnataka · Kerala",
+      "lat": 14.5,
+      "lng": 74.2,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            72.82,
+            20.1
+          ],
+          [
+            72.83,
+            18.95
+          ],
+          [
+            73.28,
+            17
+          ],
+          [
+            73.8,
+            15.41
+          ],
+          [
+            74.4,
+            14.2
+          ],
+          [
+            74.81,
+            12.92
+          ],
+          [
+            75.77,
+            11.25
+          ],
+          [
+            76.27,
+            9.96
+          ],
+          [
+            76.94,
+            8.48
+          ],
+          [
+            77.54,
+            8.08
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "coast",
+        "short_label": "West Coast (Konkan–Malabar)",
+        "short_label_hi": "पश्चिमी तट (कोंकण–मालाबार)",
+        "label_tier": 1,
+        "tooltip_hook": "Narrow, predominantly SUBMERGED coast (natural harbours, estuaries, NO deltas) transitioning to emergent Malabar Kayals (backwaters).",
+        "tooltip_hook_hi": "संकीर्ण, मुख्यतः निमग्न पश्चिमी तट (प्राकृतिक बंदरगाह, ज्वारनदमुख) तथा दक्षिण में उभरा मालाबार कयाल तट।",
+        "river_or_coast": "Arabian Sea (Daman → Goa → Mangaluru → Kanyakumari)",
+        "strategic_importance": "Classic NCERT distinction: Konkan (Daman–Goa) & Kanara (Goa–Mangaluru) are submerged rocky coasts with natural harbours; Malabar (Mangaluru–Kanyakumari) is emergent with Kayal lagoons (Vembanad, Ashtamudi)."
+      },
+      "quick_facts": [
+        "Three segments N→S: Konkan Coast (Daman to Goa), Kanara/Karavali Coast (Goa to Mangaluru), and Malabar Coast (Mangaluru to Kanyakumari).",
+        "Narrower than the East Coast (~50 km avg), characterized by swift west-flowing rivers forming ESTUARIES (not deltas) and ideal natural deep harbours (Mumbai, Mormugao, Kochi).",
+        "While the northern/central West Coast is a coast of submergence, the southern Malabar Coast is an emergent coast famous for brackish backwaters called Kayals (hosting Nehru Trophy Boat Race at Punnamada)."
+      ],
+      "quick_facts_hi": [
+        "उत्तर से दक्षिण तीन भाग: कोंकण (दमन–गोवा), कनारा (गोवा–मंगलौर) और मालाबार (मंगलौर–कन्याकुमारी)।",
+        "पूर्वी तट की तुलना में संकीर्ण; यहाँ पश्चिम-प्रवाही नदियाँ डेल्टा नहीं बल्कि ज्वारनदमुख (एश्चुअरी) बनाती हैं, जिससे प्राकृतिक बंदरगाह बनते हैं।",
+        "उत्तरी/मध्य भाग निमग्न तट है, जबकि मालाबार तट उभरा हुआ है जो कयाल (बैकवॉटर लैगून — वेम्बनाड, अष्टमुडी) के लिए प्रसिद्ध है।"
+      ]
+    },
+    {
+      "slug": "coromandel-northern-circars-coasts",
+      "name": "Coromandel & Northern Circars East Coasts",
+      "name_hi": "कोरोमंडल व उत्तरी सरकार पूर्वी तट",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "coasts_gulfs_glaciers",
+      "category": "coasts_gulfs_glaciers",
+      "state_or_country": "Odisha · Andhra Pradesh · Tamil Nadu",
+      "lat": 14.8,
+      "lng": 80.4,
+      "zoom_level": 6,
+      "is_free_sample": false,
+      "pyq_years": [
+        2017,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            87.5,
+            21.6
+          ],
+          [
+            86.67,
+            20.26
+          ],
+          [
+            85.2,
+            19.65
+          ],
+          [
+            83.29,
+            17.69
+          ],
+          [
+            82.25,
+            16.95
+          ],
+          [
+            81.1,
+            15.8
+          ],
+          [
+            80.1,
+            14.4
+          ],
+          [
+            80.29,
+            13.09
+          ],
+          [
+            79.85,
+            11.4
+          ],
+          [
+            79.85,
+            10.3
+          ],
+          [
+            78.2,
+            8.76
+          ],
+          [
+            77.54,
+            8.08
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "coast",
+        "short_label": "East Coast (Circars–Coromandel)",
+        "short_label_hi": "पूर्वी तट (सरकार–कोरोमंडल)",
+        "label_tier": 1,
+        "tooltip_hook": "Broad EMERGENT deltaic coastal plain (Mahanadi, Godavari, Krishna, Kaveri deltas); Coromandel gets winter NE Monsoon rain.",
+        "tooltip_hook_hi": "विस्तृत उभरा हुआ डेल्टाई पूर्वी तटीय मैदान; कोरोमंडल तट को शीतकालीन उत्तर-पूर्वी मानसून से वर्षा प्राप्त होती है।",
+        "river_or_coast": "Bay of Bengal (Utkal → Northern Circars → Coromandel)",
+        "strategic_importance": "Broad, gentle continental shelf (~100–130 km wide plain) means fewer natural harbours (mostly artificial like Chennai/Paradip) but India's most fertile rice deltas & major lagoons (Chilika, Pulicat)."
+      },
+      "quick_facts": [
+        "Three segments N→S: Utkal Plain (Odisha — Chilika Lagoon), Northern Circars (Mahanadi to Krishna/Pulicat in AP), and Coromandel Coast (Pulicat/Nellore to Kanyakumari in TN).",
+        "Broad coast of EMERGENCE built by massive east-flowing river deltas (Mahanadi, Godavari, Krishna, Kaveri); shallow shelf restricts natural deep harbours (Visakhapatnam is the notable exception).",
+        "Climatic UPSC classic: Coromandel Coast lies in the rain shadow of the SW Monsoon and receives peak rainfall in Oct–Dec from the Retreating / Northeast Monsoon."
+      ],
+      "quick_facts_hi": [
+        "उत्तर से दक्षिण तीन खंड: उत्कल तट (ओडिशा — चिल्का झील), उत्तरी सरकार (आंध्र प्रदेश) और कोरोमंडल तट (तमिलनाडु — पुलिकट से कन्याकुमारी)।",
+        "महानदी, गोदावरी, कृष्णा व कावेरी डेल्टाओं से निर्मित चौड़ा उभरा हुआ तट; उथले मग्नतट के कारण प्राकृतिक बंदरगाह कम हैं।",
+        "कोरोमंडल तट दक्षिण-पश्चिम मानसून के वृष्टि छाया क्षेत्र में रहता है और अक्टूबर–दिसंबर में उत्तर-पूर्वी मानसून से सर्वाधिक वर्षा पाता है।"
+      ]
+    },
+    {
+      "slug": "gulf-of-kutch",
+      "name": "Gulf of Kutch",
+      "name_hi": "कच्छ की खाड़ी",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "coasts_gulfs_glaciers",
+      "category": "coasts_gulfs_glaciers",
+      "state_or_country": "Gujarat (Between Kutch & Saurashtra)",
+      "lat": 22.65,
+      "lng": 69.5,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2014,
+        2018
+      ],
+      "metadata": {
+        "feature_type": "gulf",
+        "short_label": "Gulf of Kutch",
+        "short_label_hi": "कच्छ की खाड़ी",
+        "label_tier": 1,
+        "tooltip_hook": "Separates Kutch from Kathiawar Peninsula; hosts India's FIRST Marine National Park (1982), coral reefs & Kandla Tidal Port.",
+        "tooltip_hook_hi": "कच्छ को काठियावाड़ से अलग करती है; भारत का पहला समुद्री राष्ट्रीय उद्यान (1982), प्रवाल भित्तियाँ व कांडला पोर्ट।",
+        "river_or_coast": "Arabian Sea (Gujarat Coast)",
+        "strategic_importance": "One of India's 4 major coral reef regions (alongside Gulf of Mannar, Lakshadweep, A&N); second-highest tidal energy potential in India after Gulf of Khambhat."
+      },
+      "quick_facts": [
+        "Inlet of the Arabian Sea separating the Kutch Peninsula (north) from the Kathiawar/Saurashtra Peninsula (south) in Gujarat.",
+        "Hosts India's FIRST Marine National Park & Sanctuary (Jamnagar, 1982 — Pirotan Island coral reefs & mangroves) and Deendayal (Kandla) Tidal Port.",
+        "High tidal amplitude (~4–7 m) gives it major tidal power potential alongside India's largest refinery & salt-pan hub (Jamnagar–Mundra)."
+      ],
+      "quick_facts_hi": [
+        "गुजरात में कच्छ प्रायद्वीप (उत्तर) और काठियावाड़/सौराष्ट्र प्रायद्वीप (दक्षिण) को अलग करने वाली अरब सागर की खाड़ी।",
+        "भारत का पहला समुद्री राष्ट्रीय उद्यान (जामनगर, 1982 — प्रवाल भित्तियाँ व मैंग्रोव) और दीनदयाल (कांडला) ज्वारीय बंदरगाह यहीं स्थित हैं।",
+        "भारत के 4 प्रमुख प्रवाल भित्ति क्षेत्रों में से एक और उच्च ज्वारीय ऊर्जा क्षमता वाला क्षेत्र।"
+      ]
+    },
+    {
+      "slug": "gulf-of-khambhat",
+      "name": "Gulf of Khambhat (Cambay)",
+      "name_hi": "खंभात की खाड़ी (कैम्बे)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "coasts_gulfs_glaciers",
+      "category": "coasts_gulfs_glaciers",
+      "state_or_country": "Gujarat (South of Saurashtra)",
+      "lat": 21.45,
+      "lng": 72.45,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2016,
+        2021
+      ],
+      "metadata": {
+        "feature_type": "gulf",
+        "short_label": "Gulf of Khambhat",
+        "short_label_hi": "खंभात की खाड़ी",
+        "label_tier": 1,
+        "tooltip_hook": "Receives 4 major west-flowing rivers (Sabarmati, Mahi, Narmada, Tapi); India's HIGHEST tidal range (~11 m) & Alang shipbreaking yard.",
+        "tooltip_hook_hi": "4 प्रमुख नदियों (साबरमती, माही, नर्मदा, तापी) का संगम; भारत में सर्वाधिक ज्वारीय परास (~11 मी) व अलंग शिपब्रेकिंग यार्ड।",
+        "river_or_coast": "Arabian Sea (Estuaries of Sabarmati, Mahi, Narmada & Tapi)",
+        "strategic_importance": "Funnel-shaped bay generates India's highest tidal energy potential (~7,000 MW); flanked by ancient IVC port Lothal, Dahej/Hazira ports, and Alang (Bhavnagar)."
+      },
+      "quick_facts": [
+        "Funnel-shaped bay of the Arabian Sea separating the Kathiawar Peninsula (west) from mainland Gujarat (east).",
+        "UPSC River-Mouth favorite: Receives FOUR major west-flowing rivers — Sabarmati, Mahi (crosses Tropic of Cancer twice!), Narmada, and Tapi — all forming estuaries.",
+        "Experiences India's highest tidal range (~10–11 metres), giving it India's largest tidal energy potential; also hosts Bhavnagar/Alang (world's largest ship-breaking yard) and ancient Lothal."
+      ],
+      "quick_facts_hi": [
+        "काठियावाड़ प्रायद्वीप को मुख्य भूमि गुजरात से अलग करने वाली कीपाकार खाड़ी।",
+        "UPSC प्रमुख तथ्य: चार प्रमुख नदियाँ — साबरमती, माही (कर्क रेखा को दो बार काटने वाली), नर्मदा और तापी — इसी में ज्वारनदमुख बनाकर गिरती हैं।",
+        "भारत का सर्वाधिक ज्वारीय अंतर (~11 मीटर) और सर्वाधिक ज्वारीय ऊर्जा क्षमता; विश्व का सबसे बड़ा शिप-ब्रेकिंग यार्ड अलंग (भावनगर) यहीं स्थित है।"
+      ]
+    },
+    {
+      "slug": "gulf-of-mannar-palk-strait",
+      "name": "Gulf of Mannar & Palk Strait",
+      "name_hi": "मन्नार की खाड़ी व पाक जलडमरूमध्य",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "coasts_gulfs_glaciers",
+      "category": "coasts_gulfs_glaciers",
+      "state_or_country": "Tamil Nadu / Sri Lanka Maritime Boundary",
+      "lat": 9.2,
+      "lng": 79.15,
+      "zoom_level": 7,
+      "is_free_sample": false,
+      "pyq_years": [
+        2015,
+        2022
+      ],
+      "metadata": {
+        "feature_type": "gulf",
+        "short_label": "Gulf of Mannar / Palk Strait",
+        "short_label_hi": "मन्नार की खाड़ी / पाक जलसंधि",
+        "label_tier": 1,
+        "tooltip_hook": "Separated by Adam's Bridge (Rama Setu / Pamban–Mannar); hosts India's 1st Marine Biosphere Reserve & 1st Dugong Reserve (Palk Bay).",
+        "tooltip_hook_hi": "एडम्स ब्रिज (राम सेतु) द्वारा विभाजित; भारत का पहला समुद्री बायोस्फीयर रिज़र्व और पाक खाड़ी में पहला डुगोंग संरक्षण रिज़र्व।",
+        "river_or_coast": "Indian Ocean / Bay of Bengal (Rama Setu Divide)",
+        "strategic_importance": "N→S maritime sequence between India & Sri Lanka: Palk Strait → Palk Bay → Adam's Bridge (Rama Setu, Dhanushkodi–Talaimannar) → Gulf of Mannar."
+      },
+      "quick_facts": [
+        "Exact N→S order between Tamil Nadu & Sri Lanka: Palk Strait (connects Bay of Bengal to Palk Bay) → Palk Bay → Adam's Bridge / Rama Setu (limestone shoals between Pamban/Rameswaram & Mannar Island) → Gulf of Mannar.",
+        "Gulf of Mannar Biosphere Reserve (21 coral islands from Rameswaram to Thoothukudi) is South & SE Asia's first Marine Biosphere Reserve (UNESCO MAB).",
+        "India's FIRST Dugong (Sea Cow — VU) Conservation Reserve was notified by Tamil Nadu in Palk Bay in 2022; Vaigai & Thamirabarani rivers drain into this zone."
+      ],
+      "quick_facts_hi": [
+        "भारत–श्रीलंका के मध्य उत्तर→दक्षिण क्रम: पाक जलडमरूमध्य → पाक खाड़ी → राम सेतु (एडम्स ब्रिज) → मन्नार की खाड़ी।",
+        "मन्नार की खाड़ी बायोस्फीयर रिज़र्व (21 प्रवाल द्वीप) दक्षिण एशिया का पहला समुद्री बायोस्फीयर रिज़र्व (UNESCO MAB) है।",
+        "तमिलनाडु ने 2022 में पाक खाड़ी में भारत का पहला डुगोंग (समुद्री गाय) संरक्षण रिज़र्व अधिसूचित किया।"
+      ]
     }
   ],
   "questions": [
@@ -7897,6 +8708,870 @@
       ],
       "step_by_step_logic_hi": [
         "नल्लामाला सबसे उत्तर में; पालघाट दर्रा नीलगिरि (उत्तर) को अन्नामलाई (दक्षिण) से अलग करता है; इलायची सबसे दक्षिण में → 2 – 4 – 1 – 3।"
+      ]
+    },
+    {
+      "slug": "map-q-dams-rivers-matching-19",
+      "location_slugs": [
+        "tehri-dam-bhagirathi",
+        "hirakud-dam-mahanadi",
+        "idukki-arch-dam",
+        "mettur-dam-kaveri"
+      ],
+      "subject": "Geography",
+      "module_name": "Dams & Multipurpose Projects",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "how_many_pairs",
+      "topic": "Dam–River Matching",
+      "concept_cluster": "Indian Dams and Rivers",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 62,
+      "signal_tags": [
+        "mapping",
+        "dams",
+        "rivers",
+        "how_many_pairs"
+      ],
+      "question_text": "Consider the following pairs of major Indian dams and the rivers across which they are constructed:",
+      "question_text_hi": "भारत के प्रमुख बांधों और जिन नदियों पर वे निर्मित हैं, उनके निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Tehri Dam — Bhagirathi River",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Idukki Arch Dam — Periyar River",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Hirakud Dam — Godavari River",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Mettur Dam (Stanley Reservoir) — Kaveri River",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "टिहरी बांध — भागीरथी नदी",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इडुक्की आर्च बांध — पेरियार नदी",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "हीराकुंड बांध — गोदावरी नदी",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "मेट्टूर बांध (स्टेनली जलाशय) — कावेरी नदी",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Hirakud Dam",
+        "Godavari"
+      ],
+      "trap_keywords_hi": [
+        "हीराकुंड बांध",
+        "गोदावरी"
+      ],
+      "explanation": "Hirakud Dam (Odisha, world's longest earthen dam) is built across the MAHANADI River — NOT the Godavari River (Polavaram is on the Godavari). Pairs 1 (Tehri–Bhagirathi), 2 (Idukki–Periyar), and 4 (Mettur–Kaveri) are correctly matched.",
+      "explanation_hi": "हीराकुंड बांध (ओडिशा) महानदी पर निर्मित है, गोदावरी पर नहीं (गोदावरी पर पोलावरम परियोजना है)। युग्म 1, 2 और 4 सही सुमेलित हैं।",
+      "step_by_step_logic": [
+        "Tehri Dam (Uttarakhand, 260.5 m) = Bhagirathi River → Correct.",
+        "Idukki Arch Dam (Kerala) = Periyar River → Correct.",
+        "Hirakud Dam (Odisha) = Mahanadi River (NOT Godavari) → Incorrect.",
+        "Mettur Dam (Tamil Nadu) = Kaveri River → Correct. Total = 3 pairs."
+      ],
+      "step_by_step_logic_hi": [
+        "टिहरी बांध = भागीरथी नदी → सही।",
+        "इडुक्की आर्च बांध = पेरियार नदी → सही।",
+        "हीराकुंड बांध = महानदी (गोदावरी नहीं) → गलत।",
+        "मेट्टूर बांध = कावेरी नदी → सही। कुल 3 युग्म सही।"
+      ]
+    },
+    {
+      "slug": "map-q-krishna-godavari-dams-20",
+      "location_slugs": [
+        "almatti-dam-krishna",
+        "nagarjuna-sagar-dam",
+        "polavaram-project-godavari",
+        "sardar-sarovar-dam"
+      ],
+      "subject": "Geography",
+      "module_name": "Peninsular River Projects",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2024,
+      "question_format": "standard",
+      "topic": "Peninsular Dams & River Interlinking",
+      "concept_cluster": "Krishna–Godavari–Narmada Projects",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 57,
+      "signal_tags": [
+        "mapping",
+        "dams",
+        "river_interlinking"
+      ],
+      "question_text": "With reference to major river valley projects in Peninsular India, consider the following statements:",
+      "question_text_hi": "प्रायद्वीपीय भारत की प्रमुख नदी घाटी परियोजनाओं के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Both Almatti Dam (Karnataka) and Nagarjuna Sagar Dam (Telangana–AP) are built across the Krishna River.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The Polavaram National Project on the Godavari River is designed to transfer surplus Godavari water to the Krishna Basin.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Sardar Sarovar Dam on the Narmada River supplies water exclusively to Gujarat and Madhya Pradesh.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "अलमट्टी बांध (कर्नाटक) और नागार्जुन सागर बांध (तेलंगाना–आंध्र प्रदेश) दोनों कृष्णा नदी पर बने हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "गोदावरी नदी पर स्थित पोलावरम राष्ट्रीय परियोजना गोदावरी के अधिशेष जल को कृष्णा बेसिन में स्थानांतरित करने हेतु निर्मित है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "नर्मदा नदी पर बना सरदार सरोवर बांध केवल गुजरात और मध्य प्रदेश को जल आपूर्ति करता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "exclusively"
+      ],
+      "trap_keywords_hi": [
+        "केवल गुजरात और मध्य प्रदेश"
+      ],
+      "explanation": "Statement 3 uses the classic UPSC extreme word \"exclusively\": Sardar Sarovar Dam serves FOUR states — Gujarat, Madhya Pradesh, Maharashtra, and Rajasthan (carrying water via Narmada Main Canal up to Barmer/Jalore). Statements 1 and 2 are accurate.",
+      "explanation_hi": "कथन 3 में \"केवल\" शब्द ट्रैप है: सरदार सरोवर बांध चार राज्यों — गुजरात, मध्य प्रदेश, महाराष्ट्र और राजस्थान — की संयुक्त परियोजना है। कथन 1 और 2 सही हैं।",
+      "step_by_step_logic": [
+        "Almatti (Upper Krishna, KA) & Nagarjuna Sagar (TS–AP) are both on Krishna River → Statement 1 true.",
+        "Polavaram (Godavari, AP) links surplus Godavari water to Krishna Basin → Statement 2 true.",
+        "Sardar Sarovar serves 4 states (GJ, MP, MH, RJ), NOT exclusively 2 → Statement 3 false. Answer: A."
+      ],
+      "step_by_step_logic_hi": [
+        "अलमट्टी और नागार्जुन सागर दोनों कृष्णा नदी पर हैं → कथन 1 सही।",
+        "पोलावरम गोदावरी को कृष्णा बेसिन से जोड़ता है → कथन 2 सही।",
+        "सरदार सरोवर 4 राज्यों (गुजरात, MP, महाराष्ट्र, राजस्थान) की परियोजना है → कथन 3 गलत। उत्तर: A।"
+      ]
+    },
+    {
+      "slug": "map-q-indus-basin-dams-hydro-21",
+      "location_slugs": [
+        "bhakra-nangal-dam",
+        "pong-dam-beas",
+        "baglihar-kishanganga-projects"
+      ],
+      "subject": "Geography",
+      "module_name": "Indus Basin Hydro Projects",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "how_many_pairs",
+      "topic": "Indus Waters Treaty & Himalayan Dams",
+      "concept_cluster": "Indus Basin Dams–Rivers",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 55,
+      "signal_tags": [
+        "mapping",
+        "dams",
+        "indus_waters_treaty"
+      ],
+      "question_text": "Consider the following pairs of Himalayan hydro/dam projects and their rivers:",
+      "question_text_hi": "हिमालयी जलविद्युत/बांध परियोजनाओं और उनकी नदियों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Baglihar & Salal Projects — Chenab River",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Pong Dam (Maharana Pratap Sagar) — Beas River",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Bhakra–Nangal Dam (Gobind Sagar) — Sutlej River",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Kishanganga Hydro Project — Ravi River",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बगलिहार व सलाल परियोजनाएँ — चिनाब नदी",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "पोंग बांध (महाराणा प्रताप सागर) — ब्यास नदी",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भाखड़ा–नांगल बांध (गोबिंद सागर) — सतलुज नदी",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "किशनगंगा जलविद्युत परियोजना — रावी नदी",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "C",
+      "trap_keywords": [
+        "Kishanganga",
+        "Ravi River"
+      ],
+      "trap_keywords_hi": [
+        "किशनगंगा",
+        "रावी नदी"
+      ],
+      "explanation": "Kishanganga Project (Bandipora, J&K) is on the Kishanganga (Neelum) River, a tributary of the JHELUM River (NOT the Ravi — Ranjit Sagar/Thein Dam and Shahpurkandi are on the Ravi). Pairs 1, 2, and 3 are correct.",
+      "explanation_hi": "किशनगंगा परियोजना झेलम की सहायक किशनगंगा (नीलम) नदी पर स्थित है, रावी पर नहीं (रावी पर रणजीत सागर/थीन बांध है)। युग्म 1, 2 और 3 सही हैं।",
+      "step_by_step_logic": [
+        "Baglihar, Salal, Dul Hasti, Ratle = Chenab River → Correct.",
+        "Pong Dam (HP) = Beas River (Ramsar Site) → Correct.",
+        "Bhakra–Nangal = Sutlej River → Correct.",
+        "Kishanganga = tributary of JHELUM (not Ravi) → Incorrect. Total = 3 pairs."
+      ],
+      "step_by_step_logic_hi": [
+        "बगलिहार व सलाल = चिनाब नदी → सही।",
+        "पोंग बांध = ब्यास नदी → सही।",
+        "भाखड़ा–नांगल = सतलुज नदी → सही।",
+        "किशनगंगा = झेलम की सहायक (रावी नहीं) → गलत। कुल 3 युग्म।"
+      ]
+    },
+    {
+      "slug": "map-q-glaciers-rivers-pyq-2019-22",
+      "location_slugs": [
+        "gangotri-glacier",
+        "milam-pindari-glaciers",
+        "zemu-glacier-sikkim"
+      ],
+      "subject": "Geography",
+      "module_name": "Himalayan Glaciers & Rivers",
+      "paper_type": "GS_1",
+      "source_type": "PYQ_15YR",
+      "exam_source": "CSE",
+      "exam_year": 2019,
+      "question_format": "how_many_pairs",
+      "topic": "Glacier–River Origin Matching",
+      "concept_cluster": "Himalayan Glaciers (PYQ 2019)",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 42,
+      "signal_tags": [
+        "mapping",
+        "glaciers",
+        "pyq_2019"
+      ],
+      "question_text": "Consider the following pairs of Himalayan Glaciers and the Rivers they feed:",
+      "question_text_hi": "हिमालयी ग्लेशियरों और उनसे पोषित नदियों के निम्नलिखित युग्मों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Bandarpunch — Yamuna",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Bara Shigri — Chenab",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Milam — Mandakini",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Zemu — Manas",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बंदरपूँछ — यमुना",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "बड़ा शिगरी — चिनाब",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "मिलम — मंदाकिनी",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "ज़ेमू — मानस",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "Milam",
+        "Mandakini",
+        "Zemu",
+        "Manas"
+      ],
+      "trap_keywords_hi": [
+        "मिलम",
+        "मंदाकिनी",
+        "ज़ेमू",
+        "मानस"
+      ],
+      "explanation": "Classic UPSC CSE 2019 PYQ: Bandarpunch → Yamuna (Correct) and Bara Shigri (Lahaul, HP) → Chenab (Correct). Milam Glacier (Kumaon) feeds Gori Ganga/Kali — NOT Mandakini (Chorabari Glacier feeds Mandakini). Zemu Glacier (Sikkim) feeds the Teesta River — NOT Manas.",
+      "explanation_hi": "UPSC 2019 PYQ: बंदरपूँछ → यमुना व बड़ा शिगरी → चिनाब सही हैं। मिलम ग्लेशियर से गोरी गंगा (काली/शारदा) निकलती है (मंदाकिनी चोराबाड़ी से निकलती है), और ज़ेमू ग्लेशियर से तीस्ता नदी पोषित होती है (मानस नहीं)। केवल दो युग्म सही हैं।",
+      "step_by_step_logic": [
+        "Bandarpunch (Garhwal) → Yamuna (Yamunotri) → Correct.",
+        "Bara Shigri (Lahaul–Spiti, HP) → Chandra stream of Chenab → Correct.",
+        "Milam (Pithoragarh) → Gori Ganga / Kali (NOT Mandakini) → Incorrect.",
+        "Zemu (Kanchenjunga, Sikkim) → Teesta (NOT Manas) → Incorrect. Total = 2 pairs."
+      ],
+      "step_by_step_logic_hi": [
+        "बंदरपूँछ → यमुना → सही।",
+        "बड़ा शिगरी (हिमाचल) → चिनाब → सही।",
+        "मिलम → गोरी गंगा (मंदाकिनी नहीं) → गलत।",
+        "ज़ेमू (सिक्किम) → तीस्ता (मानस नहीं) → गलत। कुल 2 युग्म सही।"
+      ]
+    },
+    {
+      "slug": "map-q-west-vs-east-coasts-geomorphology-23",
+      "location_slugs": [
+        "konkan-kanara-malabar-coasts",
+        "coromandel-northern-circars-coasts"
+      ],
+      "subject": "Geography",
+      "module_name": "Coastal Plains of India",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2023,
+      "question_format": "standard",
+      "topic": "Submerged vs Emergent Coasts of India",
+      "concept_cluster": "Indian Coastal Geomorphology",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 60,
+      "signal_tags": [
+        "mapping",
+        "coasts",
+        "monsoon",
+        "kayals"
+      ],
+      "question_text": "With reference to the coastal plains of India, consider the following statements:",
+      "question_text_hi": "भारत के तटीय मैदानों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Konkan and Kanara stretches of the West Coast are predominantly coasts of submergence, providing ideal natural conditions for deep harbours.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The Malabar Coast in Kerala is an emergent coast characterized by brackish backwaters locally known as Kayals.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The Coromandel Coast receives its highest rainfall during the Southwest Monsoon (June–September).",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "पश्चिमी तट के कोंकण और कनारा खंड मुख्यतः निमग्न तट हैं, जो प्राकृतिक गहरे बंदरगाहों के लिए आदर्श स्थिति प्रदान करते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "केरल का मालाबार तट एक उभरा हुआ तट है जो स्थानीय रूप से कयाल कहलाने वाले पश्चजलों (बैकवॉटर) के लिए प्रसिद्ध है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "कोरोमंडल तट को अपनी सर्वाधिक वर्षा दक्षिण-पश्चिम मानसून (जून–सितंबर) के दौरान प्राप्त होती है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Coromandel Coast",
+        "Southwest Monsoon"
+      ],
+      "trap_keywords_hi": [
+        "कोरोमंडल तट",
+        "दक्षिण-पश्चिम मानसून"
+      ],
+      "explanation": "Statement 3 is false: The Coromandel Coast (Tamil Nadu) lies parallel to the Bay of Bengal branch and in the rain shadow of the Arabian Sea branch during SW Monsoon; it receives peak rainfall in October–December from the Retreating / Northeast Monsoon. Statements 1 and 2 are classic NCERT facts.",
+      "explanation_hi": "कथन 3 गलत है: कोरोमंडल तट दक्षिण-पश्चिम मानसून के वृष्टि छाया क्षेत्र में पड़ता है और अपनी सर्वाधिक वर्षा अक्टूबर–दिसंबर के उत्तर-पूर्वी (लौटते) मानसून से प्राप्त करता है। कथन 1 और 2 सही हैं।",
+      "step_by_step_logic": [
+        "Konkan/Kanara = narrow submerged coast → natural harbours (Mumbai, Mormugao) → True.",
+        "Malabar Coast = emergent coast with Kayals (Vembanad, Ashtamudi) → True.",
+        "Coromandel Coast gets peak rain from Northeast Monsoon (Oct–Dec), NOT SW Monsoon → False. Answer: A."
+      ],
+      "step_by_step_logic_hi": [
+        "कोंकण/कनारा = निमग्न तट व प्राकृतिक बंदरगाह → सही।",
+        "मालाबार = उभरा तट व कयाल → सही।",
+        "कोरोमंडल तट पर सर्वाधिक वर्षा उत्तर-पूर्वी मानसून (अक्टूबर–दिसंबर) से होती है → कथन 3 गलत। उत्तर: A।"
+      ]
+    },
+    {
+      "slug": "map-q-gulf-of-khambhat-kutch-rivers-24",
+      "location_slugs": [
+        "gulf-of-khambhat",
+        "gulf-of-kutch"
+      ],
+      "subject": "Geography",
+      "module_name": "Gulfs & Tidal Systems of India",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2022,
+      "question_format": "standard",
+      "topic": "Gulf of Khambhat vs Gulf of Kutch",
+      "concept_cluster": "West Coast Gulfs & Estuaries",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 63,
+      "signal_tags": [
+        "mapping",
+        "gulfs",
+        "rivers",
+        "tidal_energy"
+      ],
+      "question_text": "Which of the following rivers drain directly into the Gulf of Khambhat (Cambay)?",
+      "question_text_hi": "निम्नलिखित में से कौन-सी नदियाँ सीधे खंभात की खाड़ी में गिरती हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Sabarmati"
+        },
+        {
+          "id": "2",
+          "text": "Mahi"
+        },
+        {
+          "id": "3",
+          "text": "Narmada"
+        },
+        {
+          "id": "4",
+          "text": "Luni"
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "साबरमती"
+        },
+        {
+          "id": "2",
+          "text": "माही"
+        },
+        {
+          "id": "3",
+          "text": "नर्मदा"
+        },
+        {
+          "id": "4",
+          "text": "लूनी"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "B",
+          "text": "1, 2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "2, 3 and 4 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 and 4"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1, 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2, 3 और 4"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, 3 और 4"
+        }
+      ],
+      "correct_option": "B",
+      "trap_keywords": [
+        "Luni"
+      ],
+      "trap_keywords_hi": [
+        "लूनी"
+      ],
+      "explanation": "Sabarmati, Mahi, Narmada, and Tapi all drain directly into the Gulf of Khambhat forming estuaries. The Luni River is an ephemeral inland-drainage river that disappears in the marshy Rann of Kutch (does NOT reach the Gulf of Khambhat or open sea).",
+      "explanation_hi": "साबरमती, माही, नर्मदा और तापी सभी खंभात की खाड़ी में गिरती हैं। लूनी एक अंतःस्थलीय अपवाह नदी है जो कच्छ के रण में विलुप्त हो जाती है, खंभात की खाड़ी में नहीं पहुँचती।",
+      "step_by_step_logic": [
+        "Four major rivers enter Gulf of Khambhat: Sabarmati, Mahi, Narmada, Tapi (mnemonic: SMNT).",
+        "Luni terminates inland in the Rann of Kutch → Eliminate 4.",
+        "Correct set: 1, 2 and 3 only (Option B)."
+      ],
+      "step_by_step_logic_hi": [
+        "खंभात की खाड़ी में गिरने वाली 4 प्रमुख नदियाँ: साबरमती, माही, नर्मदा व तापी।",
+        "लूनी कच्छ के रण में विलुप्त हो जाती है → विकल्प 4 बाहर।",
+        "सही उत्तर: केवल 1, 2 और 3 (विकल्प B)।"
+      ]
+    },
+    {
+      "slug": "map-q-palk-strait-gulf-of-mannar-order-25",
+      "location_slugs": [
+        "gulf-of-mannar-palk-strait",
+        "gulf-of-kutch"
+      ],
+      "subject": "Geography",
+      "module_name": "Marine Geography & Straits",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "CSE",
+      "exam_year": 2024,
+      "question_format": "chronology_order",
+      "topic": "India–Sri Lanka Maritime Sequence",
+      "concept_cluster": "Palk Strait & Gulf of Mannar",
+      "selection_tier": "MUST_DO",
+      "peer_accuracy": 59,
+      "signal_tags": [
+        "mapping",
+        "north_to_south",
+        "gulf_of_mannar",
+        "dugong"
+      ],
+      "question_text": "Arrange the following maritime features between India and Sri Lanka in their correct sequence from NORTH to SOUTH:",
+      "question_text_hi": "भारत और श्रीलंका के मध्य स्थित निम्नलिखित समुद्री संरचनाओं को उत्तर से दक्षिण के सही क्रम में व्यवस्थित कीजिए:",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Gulf of Mannar"
+        },
+        {
+          "id": "2",
+          "text": "Palk Strait"
+        },
+        {
+          "id": "3",
+          "text": "Adam's Bridge (Rama Setu)"
+        },
+        {
+          "id": "4",
+          "text": "Palk Bay"
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "मन्नार की खाड़ी"
+        },
+        {
+          "id": "2",
+          "text": "पाक जलडमरूमध्य"
+        },
+        {
+          "id": "3",
+          "text": "एडम्स ब्रिज (राम सेतु)"
+        },
+        {
+          "id": "4",
+          "text": "पाक खाड़ी"
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "2 - 4 - 3 - 1"
+        },
+        {
+          "key": "B",
+          "text": "4 - 2 - 3 - 1"
+        },
+        {
+          "key": "C",
+          "text": "2 - 3 - 4 - 1"
+        },
+        {
+          "key": "D",
+          "text": "1 - 3 - 4 - 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "2 - 4 - 3 - 1"
+        },
+        {
+          "key": "B",
+          "text": "4 - 2 - 3 - 1"
+        },
+        {
+          "key": "C",
+          "text": "2 - 3 - 4 - 1"
+        },
+        {
+          "key": "D",
+          "text": "1 - 3 - 4 - 2"
+        }
+      ],
+      "correct_option": "A",
+      "trap_keywords": [
+        "Palk Strait",
+        "Palk Bay"
+      ],
+      "trap_keywords_hi": [
+        "पाक जलडमरूमध्य",
+        "पाक खाड़ी"
+      ],
+      "explanation": "Moving North to South from the Bay of Bengal toward the Indian Ocean: Palk Strait (narrow entry between Point Calimere & Jaffna) → Palk Bay (India's 1st Dugong Conservation Reserve) → Adam's Bridge / Rama Setu (between Dhanushkodi & Mannar) → Gulf of Mannar (Marine Biosphere Reserve).",
+      "explanation_hi": "उत्तर से दक्षिण क्रम: पाक जलडमरूमध्य (बंगाल की खाड़ी से प्रवेश) → पाक खाड़ी (भारत का पहला डुगोंग संरक्षण रिज़र्व) → राम सेतु (एडम्स ब्रिज) → मन्नार की खाड़ी (समुद्री बायोस्फीयर रिज़र्व)। अतः सही क्रम 2-4-3-1 है।",
+      "step_by_step_logic": [
+        "Palk Strait sits northernmost, opening from Bay of Bengal into Palk Bay.",
+        "Adam's Bridge (Rama Setu) forms the limestone shoal barrier south of Palk Bay.",
+        "Gulf of Mannar lies south of Adam's Bridge, opening into the Laccadive Sea / Indian Ocean.",
+        "Sequence N→S: 2 - 4 - 3 - 1 (Option A)."
+      ],
+      "step_by_step_logic_hi": [
+        "पाक जलडमरूमध्य सबसे उत्तर में बंगाल की खाड़ी को पाक खाड़ी से जोड़ता है।",
+        "पाक खाड़ी के दक्षिण में राम सेतु (एडम्स ब्रिज) स्थित है।",
+        "राम सेतु के दक्षिण में मन्नार की खाड़ी स्थित है।",
+        "उत्तर से दक्षिण क्रम: 2 - 4 - 3 - 1 (विकल्प A)।"
       ]
     }
   ]
