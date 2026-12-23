@@ -5463,44 +5463,44 @@
       "statements": [
         {
           "id": "1",
-          "text": "Brahmani (rises from Sankh + South Koel on Chota Nagpur Plateau)",
+          "text": "Brahmani",
           "is_correct": false
         },
         {
           "id": "2",
-          "text": "Nagavali (rises in Eastern Ghats, Kalahandi)",
+          "text": "Nagavali",
           "is_correct": true
         },
         {
           "id": "3",
-          "text": "Subarnarekha (rises on Ranchi / Chota Nagpur Plateau)",
+          "text": "Subarnarekha",
           "is_correct": false
         },
         {
           "id": "4",
-          "text": "Vamsadhara (rises in Eastern Ghats, Kalahandi)",
+          "text": "Vamsadhara",
           "is_correct": true
         }
       ],
       "statements_hi": [
         {
           "id": "1",
-          "text": "ब्राह्मणी (छोटानागपुर पठार से)",
+          "text": "ब्राह्मणी",
           "is_correct": false
         },
         {
           "id": "2",
-          "text": "नागावली (पूर्वी घाट से)",
+          "text": "नागावली",
           "is_correct": true
         },
         {
           "id": "3",
-          "text": "स्वर्णरेखा (राँची पठार से)",
+          "text": "स्वर्णरेखा",
           "is_correct": false
         },
         {
           "id": "4",
-          "text": "वंशधारा (पूर्वी घाट से)",
+          "text": "वंशधारा",
           "is_correct": true
         }
       ],
@@ -5843,7 +5843,7 @@
         },
         {
           "id": "4",
-          "text": "Barak (forms Surma–Meghna system)",
+          "text": "Barak",
           "is_correct": false
         }
       ],
@@ -5865,7 +5865,7 @@
         },
         {
           "id": "4",
-          "text": "बराक (सुरमा–मेघना तंत्र)",
+          "text": "बराक",
           "is_correct": false
         }
       ],
@@ -6089,19 +6089,19 @@
       "statements": [
         {
           "id": "1",
-          "text": "Sharavathi (Karnataka — ~14.2°N)"
+          "text": "Sharavathi"
         },
         {
           "id": "2",
-          "text": "Mandovi (Goa — ~15.5°N)"
+          "text": "Mandovi"
         },
         {
           "id": "3",
-          "text": "Bharathapuzha (Central Kerala — ~10.8°N)"
+          "text": "Bharathapuzha"
         },
         {
           "id": "4",
-          "text": "Periyar (South-Central Kerala — ~10.1°N)"
+          "text": "Periyar"
         }
       ],
       "statements_hi": [

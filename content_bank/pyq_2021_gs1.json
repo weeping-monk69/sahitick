@@ -243,7 +243,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to casual workers employed in India, consider the following statements. Which of the above statements are correct?",
-      "question_text_hi": "भारत में नियोजित अनियत मजदूरों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "question_text_hi": "भारत में नियोजित अनियत मजदूरों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -423,8 +423,8 @@
         "Price Elasticity"
       ],
       "csat_category": null,
-      "question_text": "Other things remaining unchanged, market demand for a good might increase if. Which of the above statements are correct?",
-      "question_text_hi": "अन्य बातें अपरिवर्तित रहने पर भी किसी वस्तु के लिए बाजार माँग बढ़ सकती है, यदि उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "question_text": "Other things remaining unchanged, market demand for a good might increase if:\nWhich of the above statements are correct?",
+      "question_text_hi": "अन्य बातें अपरिवर्तित रहने पर भी किसी वस्तु के लिए बाजार माँग बढ़ सकती है, यदि:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -540,7 +540,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to Urban Cooperative Banks' in India, consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "भारत में 'शहरी सहकारी बैंकों' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text_hi": "भारत में 'शहरी सहकारी बैंकों' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -751,7 +751,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following . Which of the above can be included in Foreign Direct Investments?",
-      "question_text_hi": "निम्नलिखित पर विचार कीजिए । उपर्युक्त में से किसे/किन्हें विदेशी प्रत्यक्ष निवेश में सम्मिलित किया गया जा सकता है/किए जा सकते हैं?",
+      "question_text_hi": "निम्नलिखित पर विचार कीजिए:\nउपर्युक्त में से किसे/किन्हें विदेशी प्रत्यक्ष निवेश में सम्मिलित किया गया जा सकता है/किए जा सकते हैं?",
       "statements": [
         {
           "id": "1",
@@ -869,8 +869,8 @@
         "Exchange rate mechanics"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements : The effect of devaluation of a currency is that it necessarily Which of the above statements is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । किसी मुद्रा के अवमूल्यन का प्रभाव यह है कि वह अनिवार्य रूप से उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements. The effect of devaluation of a currency is that it necessarily:\nWhich of the above statements is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए। किसी मुद्रा के अवमूल्यन का प्रभाव यह है कि वह अनिवार्य रूप से:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -1317,8 +1317,8 @@
         "CDSL ownership"
       ],
       "csat_category": null,
-      "question_text": "With reference to India, consider the following statements :",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to India, consider the following statements:",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -1425,8 +1425,8 @@
         "Sanitation financing"
       ],
       "csat_category": null,
-      "question_text": "With reference to 'WaterCredit', consider the following statements :",
-      "question_text_hi": "'वॉटरक्रेडिट' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to 'WaterCredit', consider the following statements:",
+      "question_text_hi": "'वॉटरक्रेडिट' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -1721,7 +1721,7 @@
       "statements": [
         {
           "id": "1",
-          "text": "They can release carbon monoxide into the environment.",
+          "text": "They may release lethal quantities of carbon monoxide into environment.",
           "is_correct": false
         },
         {
@@ -1826,8 +1826,8 @@
         "Sulfur emissions"
       ],
       "csat_category": null,
-      "question_text": "With reference to 'furnace oil', consider the following statements :",
-      "question_text_hi": "भट्टी तेल (फर्नेस ऑयल) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to 'furnace oil', consider the following statements:",
+      "question_text_hi": "भट्टी तेल (फर्नेस ऑयल) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -2653,12 +2653,8 @@
       "explanation": "Airborne magnetite nanoparticles originate from high-temperature combustion processes such as power plants (Statement 4) and vehicle engines (Statement 2), as well as friction sources like vehicle brakes (Statement 1). Microwave stoves and telephone lines are not notable sources of atmospheric magnetite pollutants.",
       "explanation_hi": "वायुवाहित मैग्नेटाइट नैनोकण उच्च तापमान दहन प्रक्रियाओं जैसे पावर प्लांट और वाहन इंजनों के साथ-साथ वाहन ब्रेक के घर्षण से उत्पन्न होते हैं। माइक्रोवेव और टेलीफोन लाइनें मैग्नेटाइट प्रदूषण के स्रोत नहीं हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "only"
-      ],
-      "trap_keywords_hi": [
-        "केवल"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 45.0,
       "created_at": "2026-12-20T14:43:59Z",
       "question_number": 25,
@@ -3158,13 +3154,13 @@
         },
         {
           "id": "3",
-          "text": "Its design gaves rise to the popular belief that it was the inspiration for the Indian Parliament building.",
-          "is_correct": true
+          "text": "It was meant to promote the Vaishnava cult in the region.",
+          "is_correct": false
         },
         {
           "id": "4",
-          "text": "A total of 64 shrines surround the central mandapa.",
-          "is_correct": false
+          "text": "Its design has given rise to a popular belief that it was the inspiration behind the Indian Parliament building.",
+          "is_correct": true
         }
       ],
       "statements_hi": [
@@ -3180,13 +3176,13 @@
         },
         {
           "id": "3",
-          "text": "इसके डिजाइन से यह लोकप्रिय धारणा बनी कि यह भारतीय संसद भवन के लिए प्रेरणा-स्रोत रहा था।",
-          "is_correct": true
+          "text": "इसका उद्देश्य इस क्षेत्र में वैष्णव पूजा-पद्धति को प्रोत्साहन देना था।",
+          "is_correct": false
         },
         {
           "id": "4",
-          "text": "केंद्रीय मंडप के चारों ओर कुल 64 मंदिर हैं।",
-          "is_correct": false
+          "text": "इसके डिजाइन से यह लोकप्रिय धारणा बनी कि यह भारतीय संसद भवन के लिए प्रेरणा-स्रोत रहा था।",
+          "is_correct": true
         }
       ],
       "options": [
@@ -3226,8 +3222,8 @@
         }
       ],
       "correct_option": "C",
-      "explanation": "Statement 1 is correct: The Ekattarso Mahadeva Temple (Chausath Yogini Temple, Morena) was built by the Kachchhapaghata king Devapala and features a circular layout. Statement 2 is incorrect because there are other circular temples in India (e.g., Vimaleshwara temple). Statement 3 is often cited in popular lore regarding the Indian Parliament design, but the official correct UPSC key marks statements 1 and 4 (Wait, looking at UPSC official options: 1 and 4 is option C).",
-      "explanation_hi": "कच्छपघात राजवंश के राजा देवपाल द्वारा निर्मित यह एक वृत्ताकार मंदिर है (कथन 1 सही)। यह भारत का एकमात्र वृत्ताकार मंदिर नहीं है (कथन 2 गलत)। इसके स्थापत्य से भारतीय संसद की प्रेरणा मिलने की बात कही जाती है (कथन 3 सही, लेकिन विकल्प संयोजन के अनुसार C सही है)।",
+      "explanation": "Statement 1 is correct: The Ekattarso Mahadeva (Chausath Yogini) Temple near Morena was built during the reign of the Kachchhapaghata king Devapala and has a circular layout. Statement 2 is incorrect because there are other circular temples in India. Statement 3 is incorrect because it is dedicated to Shiva (Shaivite/Yogini tradition), not the Vaishnava cult. Statement 4 is correct: Its circular pillared design gave rise to the popular belief that it inspired the old Indian Parliament building. Hence, 1 and 4 (Option C).",
+      "explanation_hi": "कथन 1 सही है: मुरेना के समीप चौसठ योगिनी मंदिर कच्छपघात राजवंश के शासनकाल में निर्मित एक वृत्ताकार मंदिर है। कथन 2 गलत है क्योंकि भारत में अन्य वृत्ताकार मंदिर भी हैं। कथन 3 गलत है क्योंकि यह शैव/योगिनी परंपरा से जुड़ा है, वैष्णव पूजा-पद्धति से नहीं। कथन 4 सही है: इसके डिजाइन से भारतीय संसद भवन के लिए प्रेरणा मिलने की लोकप्रिय धारणा बनी। अतः 1 और 4 सही हैं (विकल्प C)।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
         "only circular temple"
@@ -3972,7 +3968,7 @@
         "Feast of St. Francis Xavier in Goa"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above are correct?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above are correct?",
       "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
@@ -4260,7 +4256,7 @@
         "Reserved seats for women in legislatures"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
       "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
@@ -4727,13 +4723,13 @@
         "Ahmad Shah Durrani and Rohilkhand"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "भारतीय इतिहास के संदर्भ में, निम्नलिखित कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to Indian history, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारतीय इतिहास के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "The emergence of the kingdom of Hyderabad took place in the Deccan. (Official translated context: Rise of Nizam of Hyderabad/Arcot)",
-          "is_correct": true
+          "text": "The Nizamat of Arcot emerged out of Hyderabad State.",
+          "is_correct": false
         },
         {
           "id": "2",
@@ -4906,12 +4902,12 @@
         "Pakistan Constituent Assembly demands"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "The United Nations Children's Fund (UNICEF) established 21st February as International Mother Language Day. (Note: UNESCO actually declared it)",
+          "text": "21st February is declared to be the International Mother Language Day by UNICEF.",
           "is_correct": false
         },
         {
@@ -5123,7 +5119,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to 'palm oil', consider the following statements:",
-      "question_text_hi": "'ताड़ तेल (पाम ऑयल)' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text_hi": "'ताड़ तेल (पाम ऑयल)' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -5385,8 +5381,8 @@
         "Vamsadhara"
       ],
       "csat_category": null,
-      "question_text": "Consider the following rivers:",
-      "question_text_hi": "निम्नलिखित नदियों पर विचार कीजिए :",
+      "question_text": "Consider the following rivers:\nWhich of the above rise from the Eastern Ghats?",
+      "question_text_hi": "निम्नलिखित नदियों पर विचार कीजिए:\nउपर्युक्त में से कौन-सी पूर्वी घाट से निकलती हैं?",
       "statements": [
         {
           "id": "1",
@@ -5504,8 +5500,8 @@
         "Global Ocean Commission"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -5565,7 +5561,7 @@
         },
         {
           "key": "B",
-          "text": "केवल 2 and 3"
+          "text": "केवल 2 और 3"
         },
         {
           "key": "C",
@@ -5687,8 +5683,8 @@
         "Tropical vs Temperate zones"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statement given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statement given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -5785,8 +5781,8 @@
         "Climate-Smart Village"
       ],
       "csat_category": null,
-      "question_text": "In the context of India's preparation for Climate-Smart Agriculture, consider the following statements . Which of the statements given above are correct?",
-      "question_text_hi": "जलवायु-अनुकूल कृषि (क्लाइमेट-स्मार्ट एग्रीकल्चर) के भारत की तैयारी के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "question_text": "In the context of India's preparation for Climate-Smart Agriculture, consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "जलवायु-अनुकूल कृषि (क्लाइमेट-स्मार्ट एग्रीकल्चर) के भारत की तैयारी के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -7468,48 +7464,48 @@
         "Judicial review"
       ],
       "csat_category": null,
-      "question_text": "हमने ब्रिटिश मॉडल पर आधारित संसदीय लोकतंत्र को अपनाया है, किन्तु हमारा मॉडल उस मॉडल से किस प्रकार भिन्न है? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
-      "question_text_hi": "हमने ब्रिटिश मॉडल पर आधारित संसदीय लोकतंत्र को अपनाया है, किन्तु हमारा मॉडल उस मॉडल से किस प्रकार भिन्न है? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
+      "question_text": "We adopted parliamentary democracy based on the British model, but how does our model differ from that model?\nSelect the correct answer using the code given below.",
+      "question_text_hi": "हमने ब्रिटिश मॉडल पर आधारित संसदीय लोकतंत्र को अपनाया है, किन्तु हमारा मॉडल उस मॉडल से किस प्रकार भिन्न है?\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
       "statements": [
         {
           "id": "1",
-          "text": "जहाँ तक विधि-निर्माण का संबंध है, ब्रिटिश संसद सर्वोपरी अथवा संप्रभु है, किन्तु भारत में संसद की विधि-निर्माण की शक्ति परिसीमित है।",
+          "text": "As regards legislation, the British Parliament is supreme or sovereign but in India, the power of the Parliament to legislate is limited.",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "भारत में, संसद के किसी अधिनियम के संशोधन की संवेधानिकता से संबंधित मामले उच्चतम न्यायालय द्वारा संविधान पीठ को भेजे जाते हैं।",
-          "is_correct": false
+          "text": "In India, matters related to the constitutionality of the Amendment of an Act of the Parliament are referred to the Constitution Bench by the Supreme Court.",
+          "is_correct": true
         }
       ],
       "statements_hi": [
         {
           "id": "1",
-          "text": "जहाँ तक विधि-निर्माण का संबंध है, ब्रिटिश संसद सर्वोपरी अथवा संप्रभु है, किन्तु भारत में संसद की विधि-निर्माण की शक्ति परिसीमित है।",
+          "text": "जहाँ तक विधि-निर्माण का संबंध है, ब्रिटिश संसद सर्वोपरि अथवा संप्रभु है, किन्तु भारत में संसद की विधि-निर्माण की शक्ति परिसीमित है।",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "भारत में, संसद के किसी अधिनियम के संशोधन की संवेधानिकता से संबंधित मामले उच्चतम न्यायालय द्वारा संविधान पीठ को भेजे जाते हैं।",
-          "is_correct": false
+          "text": "भारत में, संसद के किसी अधिनियम के संशोधन की संवैधानिकता से संबंधित मामले उच्चतम न्यायालय द्वारा संविधान पीठ को भेजे जाते हैं।",
+          "is_correct": true
         }
       ],
       "options": [
         {
           "key": "A",
-          "text": "केवल 1"
+          "text": "1 only"
         },
         {
           "key": "B",
-          "text": "केवल 2"
+          "text": "2 only"
         },
         {
           "key": "C",
-          "text": "1 और 2 दोनों"
+          "text": "Both 1 and 2"
         },
         {
           "key": "D",
-          "text": "न तो 1 और न ही 2"
+          "text": "Neither 1 nor 2"
         }
       ],
       "options_hi": [
@@ -7535,8 +7531,8 @@
       "explanation_hi": "ब्रिटिश संसद के विपरीत, जो संप्रभु है, भारतीय संसद की शक्ति एक लिखित संविधान और न्यायिक समीक्षा द्वारा सीमित है। कथन 2 भी संवैधानिक प्रश्नों की व्याख्या के संबंध में वैध है।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
-        "संप्रभु",
-        "परिसीमित"
+        "sovereign",
+        "limited"
       ],
       "trap_keywords_hi": [
         "संप्रभु",
@@ -7567,17 +7563,17 @@
         "Administrative Reforms Commission"
       ],
       "csat_category": null,
-      "question_text": "संघ सरकार के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए. उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
-      "question_text_hi": "संघ सरकार के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to the Union Government, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "संघ सरकार के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "एन० गोपालस्वामी आयंगर समिति ने सुझाव दिया था कि किसी मंत्री और किसी सचिव को प्रशासनिक सुधार करने और उसे बढ़ावा देने के लिए पूर्णतः नामित किया जाना चाहिए।",
+          "text": "N. Gopalaswamy Iyengar Committee suggested that a minister and a secretary be designated solely for pursuing the subject of administrative reform and promoting it.",
           "is_correct": false
         },
         {
           "id": "2",
-          "text": "प्रशासनिक सुधार आयोग, 1966 की संस्तुति के आधार पर वर्ष 1970 में कार्मिक विभाग का गठन किया गया था और इसे प्रधानमंत्री के प्रभार के अधीन रखा गया था।",
+          "text": "In 1970, the Department of Personnel was constituted on the recommendation of the Administrative Reforms Commission, 1966, and this was placed under the Prime Minister's charge.",
           "is_correct": true
         }
       ],
@@ -7596,19 +7592,19 @@
       "options": [
         {
           "key": "A",
-          "text": "केवल 1"
+          "text": "1 only"
         },
         {
           "key": "B",
-          "text": "केवल 2"
+          "text": "2 only"
         },
         {
           "key": "C",
-          "text": "1 और 2 दोनों"
+          "text": "Both 1 and 2"
         },
         {
           "key": "D",
-          "text": "न तो 1 और न ही 2"
+          "text": "Neither 1 nor 2"
         }
       ],
       "options_hi": [
@@ -7634,8 +7630,8 @@
       "explanation_hi": "गोपालस्वामी अयंगर समिति ने सिफारिश की थी कि एक मंत्री को प्रशासनिक पुनर्गठन का प्रभार दिया जाना चाहिए, न कि विशेष रूप से सुधारों के लिए नामित एक मंत्री और एक सचिव को। कथन 2 सही है।",
       "selection_tier": "BOUNCER",
       "trap_keywords": [
-        "गोपालस्वामी आयंगर",
-        "कार्मिक विभाग"
+        "Gopalaswamy Iyengar",
+        "Department of Personnel"
       ],
       "trap_keywords_hi": [
         "गोपालस्वामी आयंगर",
@@ -7666,26 +7662,26 @@
         "Right to life and personal liberty"
       ],
       "csat_category": null,
-      "question_text": "भारत के संविधान के किस अनुच्छेद के अंतर्गत 'निजता का अधिकार' संरक्षित है?",
+      "question_text": "'Right to Privacy' is protected under which Article of the Constitution of India?",
       "question_text_hi": "भारत के संविधान के किस अनुच्छेद के अंतर्गत 'निजता का अधिकार' संरक्षित है?",
       "statements": [],
       "statements_hi": [],
       "options": [
         {
           "key": "A",
-          "text": "अनुच्छेद 15"
+          "text": "Article 15"
         },
         {
           "key": "B",
-          "text": "अनुच्छेद 19"
+          "text": "Article 19"
         },
         {
           "key": "C",
-          "text": "अनुच्छेद 21"
+          "text": "Article 21"
         },
         {
           "key": "D",
-          "text": "अनुच्छेद 29"
+          "text": "Article 29"
         }
       ],
       "options_hi": [
@@ -7711,8 +7707,8 @@
       "explanation_hi": "जस्टिस के.एस. पुट्टास्वामी (सेवानिवृत्त) बनाम भारत संघ मामले में, उच्चतम न्यायालय ने फैसला सुनाया कि निजता का अधिकार संविधान के अनुच्छेद 21 के तहत एक मौलिक अधिकार के रूप में सुरक्षित है।",
       "selection_tier": "MUST_DO",
       "trap_keywords": [
-        "निजता का अधिकार",
-        "अनुच्छेद 21"
+        "Right to Privacy",
+        "Article 21"
       ],
       "trap_keywords_hi": [
         "निजता का अधिकार",
@@ -7741,8 +7737,8 @@
         "UN-Habitat"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -7848,8 +7844,8 @@
         "Interrogation Rules"
       ],
       "csat_category": null,
-      "question_text": "With reference to India, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "With reference to India, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -7943,8 +7939,8 @@
         "State Prison Rules"
       ],
       "csat_category": null,
-      "question_text": "With reference to India, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "With reference to India, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -8330,8 +8326,8 @@
         "Article 226/136"
       ],
       "csat_category": null,
-      "question_text": "With reference to Indian judiciary, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "भारतीय न्यायपालिका के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to Indian judiciary, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारतीय न्यायपालिका के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -8428,8 +8424,8 @@
         "Loss of citizenship"
       ],
       "csat_category": null,
-      "question_text": "With reference to India, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to India, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -8992,8 +8988,8 @@
         "Supreme Court rulings"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements in respect of Bharat Ratna and Padma Awards:",
-      "question_text_hi": "भारतरत्न और पद्म पुरस्कारों के संबंध में, निम्नलिखित कथनों पर विचार कीजिए:",
+      "question_text": "Consider the following statements in respect of Bharat Ratna and Padma Awards:\nWhich of the above statements are NOT correct?",
+      "question_text_hi": "भारतरत्न और पद्म पुरस्कारों के संबंध में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही नहीं हैं?",
       "statements": [
         {
           "id": "1",

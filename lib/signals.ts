@@ -33,7 +33,7 @@ export const SIGNAL_DEFINITIONS: Record<SignalCode, SignalDefinition> = {
     labelEn: 'Extreme & Scope Trap',
     labelHi: 'अतिवादी शब्द ट्रैप',
     shortRuleEn:
-      'Absolute words (only, all, never, always, none, mandatory) or overly wide claims often invalidate a statement.',
+      'Absolute words (only, all, never, always, none, mandatory, constitutionally binding) or overly wide claims often invalidate a statement.',
     shortRuleHi:
       'केवल, सभी, कभी नहीं, अनिवार्य जैसे अतिवादी शब्द अक्सर कथन को गलत बनाते हैं।',
   },
@@ -43,9 +43,9 @@ export const SIGNAL_DEFINITIONS: Record<SignalCode, SignalDefinition> = {
     labelEn: 'Fact, Data & Swap Trap',
     labelHi: 'डेटा और अदला-बदली ट्रैप',
     shortRuleEn:
-      "Watch for swapped definitions, wrong ministry/agency names, exact figures, or 'Constitution defines/classifies' claims.",
+      "Watch for swapped lists/bodies, wrong ministry/agency names, exact figures, or 'Constitution defines/classifies' claims.",
     shortRuleHi:
-      "गलत मंत्रालय/संस्था, सटीक आंकड़े, उलटी परिभाषाएँ या 'संविधान परिभाषित करता है' जैसे दावे अक्सर ट्रैप होते हैं।",
+      "गलत मंत्रालय/संस्था, सूची की अदला-बदली, सटीक आंकड़े या 'संविधान परिभाषित करता है' जैसे दावे अक्सर ट्रैप होते हैं।",
   },
   CONTRAST_FLAWED_REASON: {
     code: 'CONTRAST_FLAWED_REASON',
@@ -117,23 +117,97 @@ function isValidSignalCode(value: string): value is SignalCode {
   return Object.prototype.hasOwnProperty.call(SIGNAL_DEFINITIONS, value);
 }
 
-export function getQuestionSignals(
-  q: Pick<
-    Question,
-    | 'signal_tags'
-    | 'question_text'
-    | 'statements'
-    | 'options'
-    | 'trap_keywords'
-    | 'subject'
-    | 'selection_tier'
-  >
-): SignalCode[] {
-  // Step 1: Explicit valid signal_tags (deduplicated, max 2)
+type SignalQuestionInput = Pick<
+  Question,
+  | 'signal_tags'
+  | 'question_text'
+  | 'statements'
+  | 'options'
+  | 'trap_keywords'
+  | 'subject'
+  | 'selection_tier'
+> & {
+  topic?: string | null;
+  explanation?: string | null;
+};
+
+/**
+ * Determine whether `TECH_ECOLOGY_SCHEME_SCOPE` is domain-compatible with a question.
+ *
+ * STRICT SUBJECT GUARDRAIL:
+ * - Allowed ONLY for Science & Tech, Environment & Ecology, or genuine Government Schemes.
+ * - NEVER allowed on Polity, History, Art & Culture, or pure Constitutional questions
+ *   (e.g., Finance Commission / Article 280, Schedules, Parliament, Fundamental Rights, Judiciary).
+ */
+export function isTechEcologySchemeCompatible(q: SignalQuestionInput): boolean {
+  const subject = (q.subject ?? '').toLowerCase();
+  const topic = (q.topic ?? '').toLowerCase();
+  const stemAndStmts = [
+    q.question_text ?? '',
+    ...(q.statements?.map((s) => s.text) ?? []),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  // Hard block on Polity, History, Art & Culture, and pure Constitutional subjects/topics
+  const isPolityOrHistorySubject =
+    /\b(?:polity|constitution|constitutional|governance|history|ancient|medieval|modern india|art\s*(?:&|and)\s*culture|heritage)\b/i.test(
+      subject
+    );
+  if (isPolityOrHistorySubject) {
+    return false;
+  }
+
+  const isPureConstitutionalContent =
+    /\b(?:constitution of india|article\s+\d+|fifth schedule|sixth schedule|seventh schedule|eighth schedule|tenth schedule|finance commission|election commission|union list|state list|concurrent list|lok sabha|rajya sabha|money bill|anti-defection|fundamental rights?|directive principles?|supreme court|high court|president of india|governor|panchayati raj|inter-state council|zonal councils?)\b/i.test(
+      `${topic} ${stemAndStmts}`
+    );
+  if (isPureConstitutionalContent) {
+    return false;
+  }
+
+  // Positive domain match: Science & Tech, Environment & Ecology, or Government Schemes
+  const isSciTechOrEnvSubject =
+    /\b(?:science|tech|technology|environment|ecology|biodiversity|climate|schemes?|government schemes?)\b/i.test(
+      subject
+    );
+  if (isSciTechOrEnvSubject) {
+    return true;
+  }
+
+  // Allow Government Schemes specifically when subject is Economy / Social / Current Affairs
+  // AND the question explicitly discusses a government welfare scheme / yojana / mission
+  const isExplicitSchemeQuestion =
+    /\b(?:yojana|abhiyan|pradhan mantri|pm[-\s][a-z]+|national\s+[a-z]+\s+mission|flagship\s+scheme|welfare\s+scheme|government\s+scheme|central\s+sector\s+scheme|centrally\s+sponsored\s+scheme)\b/i.test(
+      `${topic} ${stemAndStmts}`
+    );
+
+  return isExplicitSchemeQuestion;
+}
+
+/**
+ * Strict compatibility check enforced on BOTH explicit seed `signal_tags` and heuristics.
+ */
+export function isSignalCompatibleWithQuestion(
+  code: SignalCode,
+  q: SignalQuestionInput
+): boolean {
+  if (code === 'TECH_ECOLOGY_SCHEME_SCOPE') {
+    return isTechEcologySchemeCompatible(q);
+  }
+  return true;
+}
+
+export function getQuestionSignals(q: SignalQuestionInput): SignalCode[] {
+  // Step 1: Explicit valid & subject-compatible signal_tags (deduplicated, max 2)
   if (Array.isArray(q.signal_tags) && q.signal_tags.length > 0) {
     const explicit: SignalCode[] = [];
     for (const raw of q.signal_tags) {
-      if (isValidSignalCode(raw) && !explicit.includes(raw)) {
+      if (
+        isValidSignalCode(raw) &&
+        isSignalCompatibleWithQuestion(raw, q) &&
+        !explicit.includes(raw)
+      ) {
         explicit.push(raw);
         if (explicit.length >= 2) break;
       }
@@ -143,11 +217,10 @@ export function getQuestionSignals(
     }
   }
 
-  // Step 2: Deterministic heuristic fallback (max 2 in priority order)
-  const fullText = [
-    q.question_text,
+  // Step 2: High-confidence deterministic heuristic analysis (strictly scoped to stem + statements)
+  const stemAndStmts = [
+    q.question_text ?? '',
     ...(q.statements?.map((s) => s.text) ?? []),
-    ...(q.trap_keywords ?? []),
   ]
     .join(' ')
     .toLowerCase();
@@ -158,51 +231,77 @@ export function getQuestionSignals(
 
   const matched: SignalCode[] = [];
   const pushUnique = (code: SignalCode) => {
-    if (matched.length < 2 && !matched.includes(code)) {
+    if (
+      matched.length < 2 &&
+      !matched.includes(code) &&
+      isSignalCompatibleWithQuestion(code, q)
+    ) {
       matched.push(code);
     }
   };
 
+  // 1. Extreme / Absolute Qualifier Trap (strictly in stem/statements — NEVER from "only one" options)
+  const stemWithoutBoilerplate = stemAndStmts
+    .replace(/\bhow many of the (?:above|statements|pairs)[^?]*\??/gi, '')
+    .replace(/\bwhich (?:one )?of the (?:following|statements|above)[^?]*\??/gi, '');
+
   if (
-    /\b(only|all|never|always|none|mandatory|exclusively|entirely|cannot|steadily|consistently|main focus|recently)\b/.test(
-      fullText
+    /\b(?:only|solely|exclusively|always|never|none|mandatory|mandatorily|constitutionally binding|binding on|entirely|completely|totally|total administration|loses its executive power|without any exception|unconditionally|automatically|cannot be challenged|steadily|consistently|all\s+(?:states?|citizens?|members?|cases?|countries|species|rivers))\b/i.test(
+      stemWithoutBoilerplate
     )
   ) {
     pushUnique('EXTREME_SCOPE_TRAP');
   }
 
+  // 2. Fact, Data & Swap Trap (bodies, schedules, lists, ministries, exact stats/years, Constitution defines)
   if (
-    /(constitution of india (defines|classifies|prescribes|exempts)|ministry of|reserve bank of india|united nations|\b\d+(\.\d+)?%|\b(19|20)\d{2}\b|contemporar)/.test(
-      fullText
+    /(?:constitution of india\s+(?:defines|classifies|prescribes|exempts|mentions|provides)|ministry of|department of|union list|state list|concurrent list|union subject|state subject|fifth schedule|sixth schedule|seventh schedule|article\s+\d+|finance commission|election commission|reserve bank of india|niti aayog|united nations|\b\d+(?:\.\d+)?%|\b(?:18|19|20)\d{2}\b|contemporar)/i.test(
+      stemAndStmts
     )
   ) {
     pushUnique('FACT_DATA_SWAP_TRAP');
   }
 
-  if (/\b(whereas|while|but not|because|due to)\b/.test(fullText)) {
+  // 3. Contrast & Flawed Reason
+  if (
+    /\b(?:whereas|while|but not|rather than|because|due to|unlike)\b/i.test(
+      stemAndStmts
+    )
+  ) {
     pushUnique('CONTRAST_FLAWED_REASON');
   }
 
+  // 4. Tech, Ecology & Scheme Scope (STRICT subject guardrail + word-boundary safe — no "ai" inside "Chairman"/"maintain"!)
   if (
-    /(how many of the above|pairs|statement-i|statement-ii|only one|only two)/.test(
-      `${fullText} ${optsText}`
-    )
-  ) {
-    pushUnique('OPTION_PAIR_STRUCTURE');
-  }
-
-  if (/\b(can|may|might|some|many|one of the)\b/.test(fullText)) {
-    pushUnique('BALANCED_POSSIBILITY_CLUE');
-  }
-
-  if (
-    /(science|tech|environment|ecology|pollution|hydrogen|blockchain|ai|scheme|yojana|mission)/.test(
-      `${(q.subject || '').toLowerCase()} ${fullText}`
+    isTechEcologySchemeCompatible(q) &&
+    /\b(?:artificial intelligence|generative ai|ai|machine learning|blockchain|quantum|biotechnology|nanotechnology|satellite|isro|drone|green hydrogen|hydrogen|pollution|microplastic|climate change|biodiversity|ecosystem|wetland|wildlife|species|carbon capture|yojana|abhiyan|pradhan mantri|mission|scheme)\b/i.test(
+      stemAndStmts
     )
   ) {
     pushUnique('TECH_ECOLOGY_SCHEME_SCOPE');
   }
 
+  // 5. Option & Pair Structure (only for genuine Statement-I/II explanation or How-many-pairs formats)
+  if (
+    /(?:how many of the above\s+pairs|correctly matched|statement[\s-]*i\b.*statement[\s-]*ii\b|correct explanation of statement)/i.test(
+      `${stemAndStmts} ${optsText}`
+    )
+  ) {
+    pushUnique('OPTION_PAIR_STRUCTURE');
+  }
+
+  // 6. Balanced & Possibility Clue (only when explicit moderate possibility qualifiers appear in statements)
+  if (
+    q.statements &&
+    q.statements.length > 0 &&
+    /\b(?:can be used|may be|might be|some of the|one of the|has the potential to)\b/i.test(
+      stemWithoutBoilerplate
+    )
+  ) {
+    pushUnique('BALANCED_POSSIBILITY_CLUE');
+  }
+
+  // 7. Pure Rote — Smart Skip (only for statement-less BOUNCER one-liners)
   if (
     q.selection_tier === 'BOUNCER' &&
     (!q.statements || q.statements.length === 0)
@@ -210,11 +309,6 @@ export function getQuestionSignals(
     pushUnique('PURE_ROTE_SMART_SKIP');
   }
 
-  if (matched.length > 0) {
-    return matched;
-  }
-
-  return q.selection_tier === 'BOUNCER'
-    ? ['PURE_ROTE_SMART_SKIP']
-    : ['BALANCED_POSSIBILITY_CLUE'];
+  // If no high-confidence compatible signal genuinely applies, return [] so the UI omits the card cleanly
+  return matched;
 }

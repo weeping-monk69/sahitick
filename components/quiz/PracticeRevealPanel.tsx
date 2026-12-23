@@ -15,6 +15,7 @@ import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import { SignalPill } from '@/components/signals/SignalPill';
 import { uiCopy } from '@/lib/i18n/uiCopy';
 import { GOLDEN_RULE, getQuestionSignals } from '@/lib/signals';
+import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { OptionKey, PaperType, Question } from '@/types/diagnostic';
 
 interface PracticeRevealPanelProps {
@@ -70,10 +71,7 @@ export default function PracticeRevealPanel({
   const marksWrong = paperType === 'CSAT' ? '-0.83' : '-0.66';
   const tierConfig = getTierBadgeConfig(question.selection_tier);
   const secondsSpent = (timeSpentMs / 1000).toFixed(1);
-  const activeTrapKeywords =
-    isHi && question.trap_keywords_hi && question.trap_keywords_hi.length > 0
-      ? question.trap_keywords_hi
-      : question.trap_keywords;
+  const activeTrapKeywords = getDisplayTrapKeywords(question, lang);
   const signals = getQuestionSignals(question);
   const rawTags = (question as { signal_tags?: unknown }).signal_tags;
   const hasSignalTags = Array.isArray(rawTags) && rawTags.length > 0;

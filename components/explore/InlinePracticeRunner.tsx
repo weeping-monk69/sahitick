@@ -12,6 +12,7 @@ import {
   Timer,
   X,
 } from 'lucide-react';
+import GuestSignInGateModal from '@/components/auth/GuestSignInGateModal';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import { LanguageToggle } from '@/components/i18n/LanguageToggle';
 import ConfidenceSelector from '@/components/quiz/ConfidenceSelector';
@@ -23,6 +24,13 @@ import { useTheme } from '@/components/theme/ThemeProvider';
 import { useQuestionTelemetry } from '@/hooks/useQuestionTelemetry';
 import { submitInlinePracticeAttempt } from '@/lib/attemptStore';
 import type { DiagnosticEngineOutput } from '@/lib/diagnosticEngine';
+import {
+  getGuestAttemptCount,
+  recordGuestAttempt,
+  shouldTriggerGuestSignInGate,
+} from '@/lib/guestGate';
+import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { Question } from '@/types/diagnostic';
 import type { ExplorePracticeSessionSpec } from '@/types/explore';
 import InlineAuditReport from './InlineAuditReport';
@@ -37,6 +45,17 @@ interface InlinePracticeRunnerProps {
   onNextMicroTheme?: () => void;
   nextMicroThemeLabel?: string | null;
   reportFooterSlot?: (diagnostic: DiagnosticEngineOutput) => React.ReactNode;
+  /** True only for logged-out guest users (never logged-in users or super-admin). */
+  isGuest?: boolean;
+  /** Optional starting question index (used to restore exact question after OAuth sign-in). */
+  initialQuestionIndex?: number;
+  /** Internal return path passed to `/auth/callback?next=...` from the soft sign-in gate. */
+  guestReturnPath?: string;
+  /** Optional hook called right before redirecting to Google/email login so the page can save exact resume state. */
+  onBeforeGuestAuthRedirect?: (
+    questionIndex: number,
+    questionId: string | null
+  ) => void;
 }
 
 function formatSec(totalSec: number): string {
@@ -52,6 +71,10 @@ export default function InlinePracticeRunner({
   onNextMicroTheme,
   nextMicroThemeLabel,
   reportFooterSlot,
+  isGuest = false,
+  initialQuestionIndex = 0,
+  guestReturnPath = '/explore?resume=1',
+  onBeforeGuestAuthRedirect,
 }: InlinePracticeRunnerProps) {
   const [activeQuestions, setActiveQuestions] = useState<Question[]>(
     session.questions
@@ -67,6 +90,10 @@ export default function InlinePracticeRunner({
       onNextMicroTheme={onNextMicroTheme}
       nextMicroThemeLabel={nextMicroThemeLabel}
       reportFooterSlot={reportFooterSlot}
+      isGuest={isGuest}
+      initialQuestionIndex={initialQuestionIndex}
+      guestReturnPath={guestReturnPath}
+      onBeforeGuestAuthRedirect={onBeforeGuestAuthRedirect}
       onRetryMistakes={(mistakeQs) => {
         setActiveQuestions(mistakeQs);
         setAttemptKey(`${session.id}-retry-${Date.now()}`);
@@ -86,6 +113,10 @@ function InlinePracticeRunnerCore({
   onNextMicroTheme,
   nextMicroThemeLabel,
   reportFooterSlot,
+  isGuest = false,
+  initialQuestionIndex = 0,
+  guestReturnPath = '/explore?resume=1',
+  onBeforeGuestAuthRedirect,
   onRetryMistakes,
 }: InlinePracticeRunnerCoreProps) {
   const { lang } = useLanguage();
@@ -95,6 +126,13 @@ function InlinePracticeRunnerCore({
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [guestGateOpen, setGuestGateOpen] = useState(false);
+  const [guestGateTargetIndex, setGuestGateTargetIndex] = useState<number>(
+    initialQuestionIndex
+  );
+  const [guestAttemptCount, setGuestAttemptCount] = useState<number>(() =>
+    getGuestAttemptCount()
+  );
   const [reportState, setReportState] = useState<{
     diagnostic: DiagnosticEngineOutput;
     submittedAt: string;
@@ -108,7 +146,38 @@ function InlinePracticeRunnerCore({
     durationSeconds: Math.max(300, session.questions.length * 75),
     mode: 'practice',
     isSubmitted: Boolean(reportState),
+    initialIndex: initialQuestionIndex,
   });
+
+  const guardGuestQuestionAttempt = useCallback(
+    (questionId: string, targetIndex: number, recordOnAllow: boolean): boolean => {
+      if (!isGuest) return true;
+      if (shouldTriggerGuestSignInGate(questionId)) {
+        setGuestGateTargetIndex(targetIndex);
+        setGuestAttemptCount(getGuestAttemptCount());
+        setGuestGateOpen(true);
+        return false;
+      }
+      if (recordOnAllow) {
+        const count = recordGuestAttempt(questionId);
+        setGuestAttemptCount(count);
+      }
+      return true;
+    },
+    [isGuest]
+  );
+
+  const handleNavigateToIndex = useCallback(
+    (nextIndex: number) => {
+      const targetQ = session.questions[nextIndex];
+      if (!targetQ) return;
+      if (!guardGuestQuestionAttempt(targetQ.id, nextIndex, false)) {
+        return;
+      }
+      telemetry.goToQuestion(nextIndex);
+    },
+    [session.questions, guardGuestQuestionAttempt, telemetry]
+  );
 
   const handleFinishSession = useCallback(async () => {
     if (submitLockRef.current) return;
@@ -144,14 +213,16 @@ function InlinePracticeRunnerCore({
   const currentQuestion = telemetry.currentQuestion;
   const currentTelemetry = telemetry.currentTelemetry;
 
+  const formattedQuestion = useMemo(
+    () =>
+      currentQuestion ? formatQuestionForDisplay(currentQuestion, lang) : null,
+    [currentQuestion, lang]
+  );
+
   const activeTrapKeywords = useMemo(() => {
     if (!currentQuestion) return [];
-    return isHi &&
-      currentQuestion.trap_keywords_hi &&
-      currentQuestion.trap_keywords_hi.length > 0
-      ? currentQuestion.trap_keywords_hi
-      : currentQuestion.trap_keywords;
-  }, [currentQuestion, isHi]);
+    return getDisplayTrapKeywords(currentQuestion, lang, formattedQuestion);
+  }, [currentQuestion, lang, formattedQuestion]);
 
   const activeLogicSteps = useMemo(() => {
     if (!currentQuestion) return [];
@@ -285,7 +356,7 @@ function InlinePracticeRunnerCore({
                     <button
                       key={q.id}
                       type="button"
-                      onClick={() => telemetry.goToQuestion(idx)}
+                      onClick={() => handleNavigateToIndex(idx)}
                       className={`inline-flex h-8 min-w-[34px] shrink-0 items-center justify-center rounded-lg border px-2 font-mono text-xs font-semibold tabular-nums transition ${pillClass} ${
                         isCurrent
                           ? 'ring-2 ring-[#14532D] ring-offset-1 ring-offset-[#F6F1E7] dark:ring-[#34A876] dark:ring-offset-[#141311]'
@@ -326,16 +397,21 @@ function InlinePracticeRunnerCore({
                   </span>
                 </div>
 
-                {/* Question Stem with Trap Highlighting on Reveal */}
+                {/* Question Stem (Opening Context / Premise) */}
                 <div
-                  className={`mt-4 whitespace-pre-line text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${langFont}`}
+                  className={`mt-4 whitespace-pre-line text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${
+                    formattedQuestion?.isHindiStem ? langFont : ''
+                  }`}
                 >
                   <TrapHighlighter
-                    text={pickLang(
-                      lang,
-                      currentQuestion.question_text,
-                      currentQuestion.question_text_hi
-                    )}
+                    text={
+                      formattedQuestion?.openingStem ??
+                      pickLang(
+                        lang,
+                        currentQuestion.question_text,
+                        currentQuestion.question_text_hi
+                      )
+                    }
                     trapKeywords={activeTrapKeywords}
                     active={currentTelemetry.practice_checked}
                     lightSurface={isPaper}
@@ -344,8 +420,14 @@ function InlinePracticeRunnerCore({
 
                 {/* Statement Tracker */}
                 <StatementTracker
-                  statements={currentQuestion.statements}
-                  statementsHi={currentQuestion.statements_hi}
+                  statements={
+                    formattedQuestion?.statements ?? currentQuestion.statements
+                  }
+                  statementsHi={
+                    formattedQuestion
+                      ? formattedQuestion.statementsHi
+                      : currentQuestion.statements_hi
+                  }
                   statementMarks={currentTelemetry.statement_marks}
                   trapKeywords={activeTrapKeywords}
                   isRevealed={currentTelemetry.practice_checked}
@@ -359,6 +441,22 @@ function InlinePracticeRunnerCore({
                   }
                 />
 
+                {/* Closing Interrogative / Code Prompt (below statements, above options) */}
+                {formattedQuestion?.closingPrompt && (
+                  <div
+                    className={`mt-5 whitespace-pre-line text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${
+                      formattedQuestion.isHindiStem ? langFont : ''
+                    }`}
+                  >
+                    <TrapHighlighter
+                      text={formattedQuestion.closingPrompt}
+                      trapKeywords={activeTrapKeywords}
+                      active={currentTelemetry.practice_checked}
+                      lightSurface={isPaper}
+                    />
+                  </div>
+                )}
+
                 {/* 50-50 Option Eliminator */}
                 <OptionEliminator
                   options={currentQuestion.options}
@@ -369,9 +467,18 @@ function InlinePracticeRunnerCore({
                   correctOption={currentQuestion.correct_option}
                   isRevealed={currentTelemetry.practice_checked}
                   isPaper={isPaper}
-                  onSelectOption={(opt) =>
-                    telemetry.selectOption(currentQuestion.id, opt)
-                  }
+                  onSelectOption={(opt) => {
+                    if (
+                      !guardGuestQuestionAttempt(
+                        currentQuestion.id,
+                        telemetry.currentIndex,
+                        true
+                      )
+                    ) {
+                      return;
+                    }
+                    telemetry.selectOption(currentQuestion.id, opt);
+                  }}
                   onToggleEliminate={(opt) =>
                     telemetry.toggleEliminateOption(currentQuestion.id, opt)
                   }
@@ -402,9 +509,18 @@ function InlinePracticeRunnerCore({
                     </p>
                     <button
                       type="button"
-                      onClick={() =>
-                        telemetry.markPracticeChecked(currentQuestion.id)
-                      }
+                      onClick={() => {
+                        if (
+                          !guardGuestQuestionAttempt(
+                            currentQuestion.id,
+                            telemetry.currentIndex,
+                            true
+                          )
+                        ) {
+                          return;
+                        }
+                        telemetry.markPracticeChecked(currentQuestion.id);
+                      }}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-[#14532D] bg-[#14532D]/10 px-4 py-2 text-xs font-semibold text-[#14532D] transition hover:bg-[#14532D] hover:text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876] dark:hover:text-[#141311]"
                     >
                       <Eye className="h-3.5 w-3.5" />
@@ -458,7 +574,7 @@ function InlinePracticeRunnerCore({
               type="button"
               disabled={telemetry.currentIndex === 0}
               onClick={() =>
-                telemetry.goToQuestion(telemetry.currentIndex - 1)
+                handleNavigateToIndex(telemetry.currentIndex - 1)
               }
               className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3.5 py-2.5 text-xs font-semibold text-[#1A1815] transition hover:bg-[#EDE6D6] disabled:opacity-40 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
             >
@@ -471,7 +587,7 @@ function InlinePracticeRunnerCore({
                 <button
                   type="button"
                   onClick={() =>
-                    telemetry.goToQuestion(telemetry.currentIndex + 1)
+                    handleNavigateToIndex(telemetry.currentIndex + 1)
                   }
                   className="inline-flex items-center gap-1 rounded-xl bg-[#1A1815] px-5 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311]"
                 >
@@ -497,6 +613,21 @@ function InlinePracticeRunnerCore({
           </div>
         </footer>
       )}
+      {/* Calm 5-Question Soft Sign-In Gate for Logged-Out Guest Users */}
+      <GuestSignInGateModal
+        open={guestGateOpen}
+        onClose={() => setGuestGateOpen(false)}
+        returnPath={guestReturnPath}
+        attemptedCount={guestAttemptCount}
+        onBeforeAuthRedirect={() => {
+          const targetQ =
+            session.questions[guestGateTargetIndex] ?? currentQuestion ?? null;
+          onBeforeGuestAuthRedirect?.(
+            guestGateTargetIndex,
+            targetQ?.id ?? null
+          );
+        }}
+      />
     </div>
   );
 }

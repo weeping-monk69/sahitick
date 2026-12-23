@@ -32,6 +32,7 @@ import {
   type PaidPlanTier,
 } from '@/lib/accessControl';
 import { uiCopy } from '@/lib/i18n/uiCopy';
+import { formatQuestionForDisplay } from '@/lib/questionFormatter';
 import {
   getActiveProfile,
   getQuizzesWithMeta,
@@ -192,6 +193,11 @@ export default function TestHub({
   }, [previewQuiz, questionMap]);
 
   const currentQuestion = previewQuestions[previewIndex] ?? null;
+  const formattedPreviewQuestion = useMemo(
+    () =>
+      currentQuestion ? formatQuestionForDisplay(currentQuestion, lang) : null,
+    [currentQuestion, lang]
+  );
   const parentPyq =
     currentQuestion?.parent_pyq_id
       ? questionMap.get(currentQuestion.parent_pyq_id) ?? null
@@ -763,64 +769,85 @@ export default function TestHub({
                 </div>
               )}
 
-              {/* Stem */}
+              {/* Stem (Opening Context / Premise) */}
               <p
-                className={`text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-[15px] ${bodyLangFont}`}
+                className={`whitespace-pre-line text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-[15px] ${
+                  formattedPreviewQuestion?.isHindiStem ? bodyLangFont : ''
+                }`}
               >
-                {pickLang(
-                  lang,
-                  currentQuestion.question_text,
-                  currentQuestion.question_text_hi
-                )}
+                {formattedPreviewQuestion?.openingStem ??
+                  pickLang(
+                    lang,
+                    currentQuestion.question_text,
+                    currentQuestion.question_text_hi
+                  )}
               </p>
 
               {/* Interactive Statement Marking List */}
-              {currentQuestion.statements.length > 0 && (
-                <div className="mt-4 space-y-2.5">
-                  <div className="text-[11px] font-medium uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
-                    Click a statement badge to mark True / False / Unsure
-                  </div>
-                  {currentQuestion.statements.map((stmt) => {
-                    const mark = statementMarks[stmt.id];
-                    return (
-                      <div
-                        key={stmt.id}
-                        className="flex items-start gap-3 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/70"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => cycleStatementMark(stmt.id)}
-                          className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold transition ${
-                            mark === 'TRUE'
-                              ? 'border-[#14532D] bg-[#14532D]/15 text-[#14532D] dark:border-[#34A876] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]'
-                              : mark === 'FALSE'
-                                ? 'border-[#B91C1C] bg-[#B91C1C]/15 text-[#B91C1C] dark:border-[#E06C65] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]'
-                                : mark === 'UNSURE'
-                                  ? 'border-[#B45309] bg-[#B45309]/15 text-[#B45309] dark:border-[#D99B43] dark:bg-[#D99B43]/20 dark:text-[#D99B43]'
-                                  : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#1A1815]/40 dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]'
-                          }`}
-                          title="Toggle statement mark (True / False / Unsure)"
+              {formattedPreviewQuestion &&
+                formattedPreviewQuestion.displayStatements.length > 0 && (
+                  <div className="mt-4 space-y-2.5">
+                    <div className="text-[11px] font-medium uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                      Click a statement badge to mark True / False / Unsure
+                    </div>
+                    {formattedPreviewQuestion.displayStatements.map((stmt) => {
+                      const mark = statementMarks[stmt.id];
+                      return (
+                        <div
+                          key={stmt.id}
+                          className="flex items-start gap-3 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3 dark:border-[#2E2A24] dark:bg-[#141311]/70"
                         >
-                          {mark === 'TRUE' ? (
-                            <CheckCircle2 className="h-4 w-4" />
-                          ) : mark === 'FALSE' ? (
-                            <XCircle className="h-4 w-4" />
-                          ) : mark === 'UNSURE' ? (
-                            <HelpCircle className="h-4 w-4" />
-                          ) : (
-                            stmt.id
-                          )}
-                        </button>
-                        <p className="text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] sm:text-sm">
-                          <span className="mr-1.5 font-mono text-[#5C564C] dark:text-[#A39B8E]">
-                            {stmt.id}.
-                          </span>
-                          {stmt.text}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
+                          <button
+                            type="button"
+                            onClick={() => cycleStatementMark(stmt.id)}
+                            className={`mt-0.5 flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg border px-1.5 font-mono text-xs font-semibold transition ${
+                              mark === 'TRUE'
+                                ? 'border-[#14532D] bg-[#14532D]/15 text-[#14532D] dark:border-[#34A876] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]'
+                                : mark === 'FALSE'
+                                  ? 'border-[#B91C1C] bg-[#B91C1C]/15 text-[#B91C1C] dark:border-[#E06C65] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]'
+                                  : mark === 'UNSURE'
+                                    ? 'border-[#B45309] bg-[#B45309]/15 text-[#B45309] dark:border-[#D99B43] dark:bg-[#D99B43]/20 dark:text-[#D99B43]'
+                                    : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#1A1815]/40 dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]'
+                            }`}
+                            title="Toggle statement mark (True / False / Unsure)"
+                          >
+                            {mark === 'TRUE' ? (
+                              <CheckCircle2 className="h-4 w-4" />
+                            ) : mark === 'FALSE' ? (
+                              <XCircle className="h-4 w-4" />
+                            ) : mark === 'UNSURE' ? (
+                              <HelpCircle className="h-4 w-4" />
+                            ) : (
+                              stmt.id
+                            )}
+                          </button>
+                          <p
+                            className={`text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] sm:text-sm ${
+                              formattedPreviewQuestion.isHindiStatements
+                                ? bodyLangFont
+                                : ''
+                            }`}
+                          >
+                            <span className="mr-1.5 font-mono text-[#5C564C] dark:text-[#A39B8E]">
+                              {stmt.id}.
+                            </span>
+                            {stmt.text}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+              {/* Closing Interrogative / Code Prompt (below statements, above options) */}
+              {formattedPreviewQuestion?.closingPrompt && (
+                <p
+                  className={`mt-4 whitespace-pre-line text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-[15px] ${
+                    formattedPreviewQuestion.isHindiStem ? bodyLangFont : ''
+                  }`}
+                >
+                  {formattedPreviewQuestion.closingPrompt}
+                </p>
               )}
 
               {/* Options + Strike-through Elimination */}

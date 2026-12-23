@@ -131,7 +131,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. How many of the statements given above are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -348,7 +348,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following trees. How many of the above are deciduous trees?",
-      "question_text_hi": "निम्नलिखित वृक्षों पर विचार कीजिए । उपर्युक्त में से कितने पर्णपाती वृक्ष हैं?",
+      "question_text_hi": "निम्नलिखित वृक्षों पर विचार कीजिए:\nउपर्युक्त में से कितने पर्णपाती वृक्ष हैं?",
       "statements": [
         {
           "id": "1",
@@ -457,7 +457,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. How many of the above statements are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -868,7 +868,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. How many of the statements given above are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -979,8 +979,8 @@
         "BCIM corridor"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements. How many of the statements given above are correct?",
-      "question_text_hi": "भारत की कनेक्टिविटी परियोजनाओं के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text": "With reference to India's projects on connectivity, consider the following statements:\nHow many of the statements given above are correct?",
+      "question_text_hi": "भारत की कनेक्टिविटी परियोजनाओं के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -1001,7 +1001,7 @@
       "statements_hi": [
         {
           "id": "1",
-          "text": "स्वर्णिम चतुर्भुज परियोजना के अधीन पूर्व-पश्चिम गलियारा (कॉरिडो), डिब्रूगढ़ और सूरत को जोड़ता है।",
+          "text": "स्वर्णिम चतुर्भुज परियोजना के अधीन पूर्व-पश्चिम गलियारा (कॉरिडोर), डिब्रूगढ़ और सूरत को जोड़ता है।",
           "is_correct": false
         },
         {
@@ -1011,7 +1011,7 @@
         },
         {
           "id": "3",
-          "text": "बांग्लादेश-चीन-भारत-म्यांमार आर्थिक गलियारा (कॉरिडो) उत्तर प्रदेश में वाराणसी को चीन में कुनमिंग से जोड़ता है।",
+          "text": "बांग्लादेश-चीन-भारत-म्यांमार आर्थिक गलियारा (कॉरिडोर) उत्तर प्रदेश में वाराणसी को चीन में कुनमिंग से जोड़ता है।",
           "is_correct": false
         }
       ],
@@ -1090,10 +1090,32 @@
         "Nuclear power generation share"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements:\nStatement-I: India, notwithstanding its uranium deposit, depends on coal for most of its electricity production.\nStatement-II: Uranium is enriched to the extent of at least 60% for electricity production.\nWhich one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :\nकथन-I :\nभारत, अपने पास यूरेनियम निक्षेप (डिपॉजिट) होने के बावजूद, अपने अधिकांश विद्युत् उत्पादन के लिए कोयले पर निर्भर करता है।\nकथन-II :\nविद्युत् उत्पादन के लिए कम-से-कम 60% तक समृद्ध (एनरिच्ड) यूरेनियम का होना आवश्यक है।\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "statements": [
+        {
+          "id": "Statement-I",
+          "text": "India, notwithstanding its uranium deposit, depends on coal for most of its electricity production.",
+          "is_correct": true
+        },
+        {
+          "id": "Statement-II",
+          "text": "Uranium is enriched to the extent of at least 60% for electricity production.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "कथन-I",
+          "text": "भारत, अपने पास यूरेनियम निक्षेप (डिपॉजिट) होने के बावजूद, अपने अधिकांश विद्युत् उत्पादन के लिए कोयले पर निर्भर करता है।",
+          "is_correct": true
+        },
+        {
+          "id": "कथन-II",
+          "text": "विद्युत् उत्पादन के लिए कम-से-कम 60% तक समृद्ध (एनरिच्ड) यूरेनियम का होना आवश्यक है।",
+          "is_correct": false
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -1167,10 +1189,32 @@
         "Indian mammalian fauna"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements:\nStatement-I: Marsupials are not naturally found in India.\nStatement-II: Marsupials can thrive only in predator-free mountain grasslands.\nWhich one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :\nकथन-I :\nशिशुधानी-स्तनी (मार्सुपियल) प्राकृतिक रूप से भारत में नहीं होते।\nकथन-II :\nशिशुधानी-स्तनी केवल परभक्षी-रहित पर्वतीय घास-स्थलों में ही पनप सकते हैं।\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "statements": [
+        {
+          "id": "Statement-I",
+          "text": "Marsupials are not naturally found in India.",
+          "is_correct": true
+        },
+        {
+          "id": "Statement-II",
+          "text": "Marsupials can thrive only in predator-free mountain grasslands.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "कथन-I",
+          "text": "शिशुधानी-स्तनी (मार्सुपियल) प्राकृतिक रूप से भारत में नहीं होते।",
+          "is_correct": true
+        },
+        {
+          "id": "कथन-II",
+          "text": "शिशुधानी-स्तनी केवल परभक्षी-रहित पर्वतीय घास-स्थलों में ही पनप सकते हैं।",
+          "is_correct": false
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -1320,7 +1364,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following fauna. How many of the above are generally nocturnal or most active after sunset?",
-      "question_text_hi": "निम्नलिखित प्राणिजात पर विचार कीजिए । उपर्युक्त में से कितने आमतौर पर रात्रिचर हैं या सूर्यास्त के बाद अधिक सक्रिय होते हैं?",
+      "question_text_hi": "निम्नलिखित प्राणिजात पर विचार कीजिए:\nउपर्युक्त में से कितने आमतौर पर रात्रिचर हैं या सूर्यास्त के बाद अधिक सक्रिय होते हैं?",
       "statements": [
         {
           "id": "1",
@@ -1503,7 +1547,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. How many of the above statements are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -1588,12 +1632,8 @@
       "explanation": "All four statements are correct. 1. Medicinal mushrooms include Reishi, Shiitake. 2. Psychoactive mushrooms include Psilocybin (magic mushrooms). 3. Entomopathogenic fungi act as natural insecticides. 4. Bioluminescent mushrooms emit light in the dark (e.g., Neonothopanus gerrardii).",
       "explanation_hi": "सभी चारों कथन सही हैं। 1. औषधीय मशरूम (जैसे रेशी, शिटेक)। 2. साइकोएक्टिव मशरूम (साइलोसाइबिन मशरूम)। 3. कुछ कवक में कीटनाशक गुण होते हैं जो कीटों को नियंत्रित करते हैं। 4. बायोलुमिनिसेंट मशरूम अंधेरे में चमकते हैं (जैसे निओनोथोपेनस)।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "All four"
-      ],
-      "trap_keywords_hi": [
-        "सभी चार"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 81.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 16,
@@ -1619,7 +1659,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements regarding the Indian squirrels. How many of the above statements are correct?",
-      "question_text_hi": "भारतीय गिलहरियों के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text_hi": "भारतीय गिलहरियों के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -1728,7 +1768,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. How many of the above statements are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -1803,12 +1843,8 @@
       "explanation": "All three statements are correct. 1. Thermophiles/Hyperthermophiles live above 100°C (boiling point of water). 2. Psychrophiles live in sub-zero temperatures (below freezing point). 3. Acidophiles live in highly acidic environments with pH < 3. Therefore, all three are correct.",
       "explanation_hi": "तीनों कथन सही हैं। 1. थर्मोफाइल/हाइपरथर्मोफाइल 100°C से ऊपर तापमान में जीवित रह सकते हैं। 2. साइक्रोफाइल शून्य से नीचे के तापमान में पनपते हैं। 3. एसिडोफाइल 3 से कम pH वाले अम्लीय पर्यावरण में जीवित रहते हैं। अतः सभी तीन कथन सही हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "All three"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 81.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 18,
@@ -1910,7 +1946,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following. In the making of how many of the above are hydrofluorocarbons used?",
-      "question_text_hi": "निम्नलिखित पर विचार कीजिए । उपर्युक्त में से कितनों को बनाने में हाइड्रोफ्लोरोकार्बन (HFCs) प्रयुक्त होते हैं?",
+      "question_text_hi": "निम्नलिखित पर विचार कीजिए:\nउपर्युक्त में से कितनों को बनाने में हाइड्रोफ्लोरोकार्बन (HFCs) प्रयुक्त होते हैं?",
       "statements": [
         {
           "id": "1",
@@ -1995,14 +2031,8 @@
       "explanation": "Hydrofluorocarbons (HFCs) are synthetic compounds used as replacements for ozone-depleting substances in refrigeration, air-conditioning, aerosols, and foam blowing agents. They are not typically used as fire retardants or lubricants. Wait, let's verify exact official count: HFCs are used in aerosols, foam blowing agents, and also certain fire protection systems? Actually, HFCs are used as propellants in aerosols, blowing agents in foam, and sometimes in fire protection (clean agents). Let's check official UPSC key: 'C' (Only three).",
       "explanation_hi": "हाइड्रोफ्लोरोकार्बन (HFCs) का उपयोग एरोसॉल प्रोपेलेंट, फोम ब्लोइंग एजेंट, और अग्निशमन प्रणालियों (fire protection) में किया जाता है। आधिकारिक कुंजी के अनुसार 'केवल तीन' (C) सही है।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "Only three",
-        "All four"
-      ],
-      "trap_keywords_hi": [
-        "केवल तीन",
-        "सभी चार"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 54.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 20,
@@ -2028,7 +2058,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "1",
@@ -2126,7 +2156,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "1",
@@ -2191,18 +2221,14 @@
       "explanation": "Statement-I is correct: Following the pandemic, global inflation surged, prompting central banks worldwide to hike interest rates. Statement-II is correct: Central banks use monetary policy (like raising interest rates) precisely because they assume and have the mandate to control inflation and rising consumer prices. Statement-II correctly explains why Statement-I occurred. Therefore, option (a) is correct.",
       "explanation_hi": "कथन-I सही है क्योंकि महामारी के बाद वैश्विक स्तर पर महंगाई बढ़ने के कारण केंद्रीय बैंकों ने ब्याज दरें बढ़ाईं। कथन-II भी सही है क्योंकि केंद्रीय बैंक मुद्रास्फीति को नियंत्रित करने के लिए मौद्रिक नीति उपकरणों का उपयोग करते हैं, और यह कथन-I की सही व्याख्या करता है। अतः विकल्प (a) सही है।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "correct explanation"
-      ],
-      "trap_keywords_hi": [
-        "सही व्याख्या"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 79.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 22,
       "official_key_status": "OFFICIAL",
       "signal_tags": [
-        "TECH_ECOLOGY_SCHEME_SCOPE"
+        "OPTION_PAIR_STRUCTURE"
       ]
     },
     {
@@ -2221,7 +2247,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "1",
@@ -2373,8 +2399,7 @@
       "question_number": 24,
       "official_key_status": "OFFICIAL",
       "signal_tags": [
-        "TECH_ECOLOGY_SCHEME_SCOPE",
-        "PURE_ROTE_SMART_SKIP"
+        "FACT_DATA_SWAP_TRAP"
       ]
     },
     {
@@ -2480,14 +2505,8 @@
       "explanation": "Government bond market (gilt-edged market) and stock market are part of the Capital Market (long-term funds). Call money market and Treasury bill market are parts of the Money Market (short-term funds). Therefore, only two are included in the capital market, making option (b) correct.",
       "explanation_hi": "सरकारी बॉन्ड बाजार (दीर्घकालिक प्रतिभूतियां) और स्टॉक बाजार पूँजी बाजार (Capital Market) के हिस्से हैं। कॉल मनी मार्केट और ट्रेजरी बिल मार्केट मुद्रा बाजार (Money Market) के हिस्से हैं। अतः केवल दो सही हैं (विकल्प b)।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "Only two",
-        "Only three"
-      ],
-      "trap_keywords_hi": [
-        "केवल दो",
-        "केवल तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 62.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 25,
@@ -2589,7 +2608,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. How many of the above statements are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -2664,12 +2683,8 @@
       "explanation": "All three statements are correct. 1. Niger seed (Kale til) is covered under the MSP scheme by the Government of India. 2. It is primarily cultivated as a Kharif crop in India. 3. Tribal communities use niger seed oil for culinary and other purposes. Therefore, all three are correct.",
       "explanation_hi": "तीनों कथन सही हैं। 1. काले तिल (Niger seed) पर न्यूनतम समर्थन मूल्य (MSP) दिया जाता है। 2. यह एक खरीफ फसल है। 3. जनजातीय समुदायों द्वारा इसके तेल का उपयोग खाना पकाने में किया जाता है। अतः सभी तीन कथन सही हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "All three"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 71.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 27,
@@ -2907,12 +2922,8 @@
       "explanation": "The 15th Finance Commission used Demographic Performance (1), Forest and Ecology (2), and Tax and Fiscal Efforts (5) as criteria for horizontal devolution, alongside income distance, population, and area. 'Governance reforms' and 'Stable government' were not used.",
       "explanation_hi": "15वें वित्त आयोग ने आय की दूरी, जनसंख्या और क्षेत्रफल के अलावा क्षैतिज कर हस्तांतरण के लिए जनसांख्यिकीय निष्पादन (1), वन और पारिस्थितिकी (2), और कर व राजकोषीय प्रयास (5) को निकष के रूप में उपयोग किया। 'शासन सुधार' और 'स्थिर सरकार' का उपयोग नहीं किया गया था।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "Only three"
-      ],
-      "trap_keywords_hi": [
-        "केवल तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 54.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 29,
@@ -3023,12 +3034,8 @@
       "explanation": "UNOPS S3i focuses on affordable housing, renewable energy, and health infrastructure (along with digital infrastructure). Mass rapid transport is generally not the direct target sector under S3i, making only three correct.",
       "explanation_hi": "यूएनओपीएस एस3आई (UNOPS S3i) किफ़ायती आवास, नवीकरणीय ऊर्जा और स्वास्थ्य बुनियादी ढाँचे (साथ ही डिजिटल बुनियादी ढाँचे) पर ध्यान केंद्रित करता है। मास रैपिड ट्रांसपोर्ट सीधे इस पहल का लक्ष्य क्षेत्र नहीं है, जिससे केवल तीन सही हैं।",
       "selection_tier": "BOUNCER",
-      "trap_keywords": [
-        "All four"
-      ],
-      "trap_keywords_hi": [
-        "सभी चार"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 31.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 30,
@@ -3127,10 +3134,32 @@
         "Seventh Schedule"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements:\nStatement-I: In India, prisons are managed by State Governments with their own rules and regulations for the day-to-day administration of prisons.\nStatement-II: In India, prisons are governed by the Prisons Act, 1894 which expressly kept the subject of prisons in the control of Provincial Governments.\nWhich one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nकथन-I: भारत में, दैनंदिन जेल-प्रशासन के लिए, जेलों का अनुरक्षण राज्य सरकारों अपने नियमों और विनियमों से करती हैं।\nकथन-II: भारत में, जेल का नियंत्रण जेल अधिनियम, 1894 द्वारा किया जाता है, जिससे जेल का विषय स्पष्ट रूप से प्रांतीय सरकारों के नियंत्रण में रहा।\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "statements": [
+        {
+          "id": "Statement-I",
+          "text": "In India, prisons are managed by State Governments with their own rules and regulations for the day-to-day administration of prisons.",
+          "is_correct": true
+        },
+        {
+          "id": "Statement-II",
+          "text": "In India, prisons are governed by the Prisons Act, 1894 which expressly kept the subject of prisons in the control of Provincial Governments.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "कथन-I",
+          "text": "भारत में, दैनंदिन जेल-प्रशासन के लिए, जेलों का अनुरक्षण राज्य सरकारें अपने नियमों और विनियमों से करती हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "कथन-II",
+          "text": "भारत में, जेल का नियंत्रण जेल अधिनियम, 1894 द्वारा किया जाता है, जिससे जेल का विषय स्पष्ट रूप से प्रांतीय सरकारों के नियंत्रण में रहा।",
+          "is_correct": true
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -3470,14 +3499,8 @@
       "explanation": "Statement 1 is incorrect: Under Article 71(2), acts done by the President before the date of SC's decision declaring election void remain valid. Statement 2 is incorrect: Article 54/55 & 62(2) state presidential elections cannot be postponed due to dissolved state assemblies. Statement 3 is incorrect: The Constitution prescribes no specific time limit for the President to give assent to a Bill.",
       "explanation_hi": "कथन 1 गलत है (अनुच्छेद 71(2) के अनुसार पूर्व कृत्य वैध रहते हैं)। कथन 2 गलत है (विधानसभाएं भंग होने पर भी चुनाव टाले नहीं जाते)। कथन 3 गलत है (संविधान में कोई समय-सीमा निर्धारित नहीं है)। अतः कोई भी कथन सही नहीं है।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "None",
-        "All three"
-      ],
-      "trap_keywords_hi": [
-        "कोई भी नहीं",
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 44.8,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 36,
@@ -3611,8 +3634,8 @@
         "Chief Wildlife Warden"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements: Once the Central Government notifies an area as a 'Community Reserve', How many of the above statements are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए। एक बार यदि केन्द्र सरकार किसी क्षेत्र को 'समुदाय आरक्षित' अधिसूचित कर देती है, तो उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text": "Consider the following statements. Once the Central Government notifies an area as a 'Community Reserve':\nHow many of the above statements are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए। एक बार यदि केन्द्र सरकार किसी क्षेत्र को 'समुदाय आरक्षित' अधिसूचित कर देती है, तो:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -3794,7 +3817,7 @@
         },
         {
           "key": "C",
-          "text": "केवल सभी तीन"
+          "text": "सभी तीन"
         },
         {
           "key": "D",
@@ -3837,10 +3860,32 @@
         "Supreme Court Judgments"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements: Statement-I: In India, the Supreme Court has held in some judgements that the reservation policies made under Article 16(4) of the Constitution of India would be limited by Article 335 for maintaining the efficiency of administration. Statement-II: Article 335 of the Constitution of India defines the term 'efficiency of administration'. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए: कथन-I: भारत के उच्चतम न्यायालय ने अपने कतिपय निर्णयों में यह विचार किया है कि भारत के संविधान के अनुच्छेद 16(4) के अधीन बनाई गई आरक्षण नीतियां प्रशासन की दक्षता को बनाए रखने के लिए अनुच्छेद 335 द्वारा सीमित होंगी। कथन-II: भारत के संविधान का अनुच्छेद 335 'प्रशासन की दक्षता' पद को परिभाषित करता है। उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "statements": [
+        {
+          "id": "Statement-I",
+          "text": "In India, the Supreme Court has held in some judgements that the reservation policies made under Article 16(4) of the Constitution of India would be limited by Article 335 for maintaining the efficiency of administration.",
+          "is_correct": true
+        },
+        {
+          "id": "Statement-II",
+          "text": "Article 335 of the Constitution of India defines the term 'efficiency of administration'.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "कथन-I",
+          "text": "भारत के उच्चतम न्यायालय ने अपने कतिपय निर्णयों में यह विचार किया है कि भारत के संविधान के अनुच्छेद 16(4) के अधीन बनाई गई आरक्षण नीतियां प्रशासन की दक्षता को बनाए रखने के लिए अनुच्छेद 335 द्वारा सीमित होंगी।",
+          "is_correct": true
+        },
+        {
+          "id": "कथन-II",
+          "text": "भारत के संविधान का अनुच्छेद 335 'प्रशासन की दक्षता' पद को परिभाषित करता है।",
+          "is_correct": false
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -4067,12 +4112,10 @@
       "explanation_hi": "कथन 1 गलत है क्योंकि स्तूप की अवधारणा पूर्व-बौद्ध (वैदिक श्मशान टीले) परंपरा से जुड़ी है, न कि मूलतः बौद्ध। कथन 2 और 3 सही हैं (स्तूप अवशेषों के निक्षेपागार और स्मारक/संकल्प-अर्पित संरचनाएं होती थीं)। अतः केवल दो कथन सही हैं।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
-        "Buddhist in origin",
-        "All three"
+        "Buddhist in origin"
       ],
       "trap_keywords_hi": [
-        "मूलतः बौद्ध",
-        "सभी तीन"
+        "मूलतः बौद्ध"
       ],
       "peer_accuracy": 56.4,
       "created_at": "2026-12-20T14:31:10Z",
@@ -4449,12 +4492,8 @@
       "explanation": "Pair 1 is incorrect (Devichandragupta was written by Vishakhadatta). Pair 2 is correct (Hammira-Mahakavya by Nayachandra Suri). Pair 3 is incorrect (Milinda-panha is a dialogue between King Menander and Nagasena, not Nagarjuna). Pair 4 is correct (Nitivakyamrita by Somadeva Suri). Thus, only two pairs are correctly matched.",
       "explanation_hi": "युग्म 1 गलत है (देवीचंद्रगुप्त विशाखादत्त द्वारा रचित है)। युग्म 2 सही है (हम्मीर-महाकाव्य नयनचंद्र सूरी)। युग्म 3 गलत है (मिलिंद-पन्ह नागसेन और राजा मिनेंडर के बीच संवाद है, नागार्जुन द्वारा नहीं)। युग्म 4 सही है (नीतिवाक्यामृत सोमदेव सूरी)। अतः केवल दो युग्म सही सुमेलित हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "Only two"
-      ],
-      "trap_keywords_hi": [
-        "केवल दो"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 43.1,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 46,
@@ -4479,8 +4518,8 @@
         "Jiva and Ajiva"
       ],
       "csat_category": null,
-      "question_text": "The above statement reflects one of the core beliefs of which one of the following religious sects of ancient India?",
-      "question_text_hi": "उपर्युक्त कथन प्राचीन भारत के निम्नलिखित में से किस एक धार्मिक संप्रदाय के एक मूलभूत विश्वास को प्रतिबिंबित करता है?",
+      "question_text": "\"Souls are not only the property of animal and plant life, but also of rocks, running water and many other natural objects not looked on as living by other religious sects.\"\nThe above statement reflects one of the core beliefs of which one of the following religious sects of ancient India?",
+      "question_text_hi": "\"आत्मा केवल जंतु और पादप जीवन की संपदा नहीं है, बल्कि शिलाओं, प्रवाहित जलधाराओं और अन्य अनेक प्राकृतिक वस्तुओं की भी है, जिन्हें अन्य धार्मिक संप्रदाय जीवित नहीं मानते।\"\nउपर्युक्त कथन प्राचीन भारत के निम्नलिखित में से किस एक धार्मिक संप्रदाय के एक मूलभूत विश्वास को प्रतिबिंबित करता है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -4512,7 +4551,7 @@
         },
         {
           "key": "C",
-          "text": "शैब परंपरा"
+          "text": "शैव परंपरा"
         },
         {
           "key": "D",
@@ -5592,10 +5631,32 @@
         "Nutrient deficiency in leached tropical soils"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements:\nStatement-I: The soil in tropical rain forests is rich in nutrients.\nStatement-II: The high temperature and moisture of tropical rain forests cause dead organic matter in the soil to decompose quickly.\nWhich one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nकथन-I: उष्णकटिबंधीय वर्षावनों की मृदा पोषक तत्वों से भरपूर होती है।\nकथन-II: उष्णकटिबंधीय वर्षावनों के उच्च ताप और आर्द्रता के कारण मृदा में विद्यमान मृत जैव पदार्थ का द्रुत अपघटन होता है।\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "statements": [
+        {
+          "id": "Statement-I",
+          "text": "The soil in tropical rain forests is rich in nutrients.",
+          "is_correct": false
+        },
+        {
+          "id": "Statement-II",
+          "text": "The high temperature and moisture of tropical rain forests cause dead organic matter in the soil to decompose quickly.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "कथन-I",
+          "text": "उष्णकटिबंधीय वर्षावनों की मृदा पोषक तत्वों से भरपूर होती है।",
+          "is_correct": false
+        },
+        {
+          "id": "कथन-II",
+          "text": "उष्णकटिबंधीय वर्षावनों के उच्च ताप और आर्द्रता के कारण मृदा में विद्यमान मृत जैव पदार्थ का द्रुत अपघटन होता है।",
+          "is_correct": true
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -5666,10 +5727,32 @@
         "Summer vs winter temperature extremes"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements:\nStatement-I: The temperature contrast between continents and oceans is greater during summer than in winter.\nStatement-II: The specific heat of water is more than that of land surface.\nWhich one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nकथन-I: ग्रीष्म ऋतु में महाद्वीपों और महासागरों के बीच तापमान विपर्यास (contrast) शीत ऋतु की अपेक्षा अधिक होता है।\nकथन-II: जल की विशिष्ट ऊष्मा, भूपृष्ठ की विशिष्ट ऊष्मा की अपेक्षा अधिक होती है।\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "statements": [
+        {
+          "id": "Statement-I",
+          "text": "The temperature contrast between continents and oceans is greater during summer than in winter.",
+          "is_correct": false
+        },
+        {
+          "id": "Statement-II",
+          "text": "The specific heat of water is more than that of land surface.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "कथन-I",
+          "text": "ग्रीष्म ऋतु में महाद्वीपों और महासागरों के बीच तापमान विपर्यास (contrast) शीत ऋतु की अपेक्षा अधिक होता है।",
+          "is_correct": false
+        },
+        {
+          "id": "कथन-II",
+          "text": "जल की विशिष्ट ऊष्मा, भूपृष्ठ की विशिष्ट ऊष्मा की अपेक्षा अधिक होती है।",
+          "is_correct": true
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -5740,8 +5823,8 @@
         "Particle vibration characteristics of P and S waves"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements. How many of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -5806,19 +5889,14 @@
       "explanation": "Both statements are correct. P-waves (Primary waves) travel fastest and thus reach seismographs first. P-waves are longitudinal (particle motion parallel to propagation), while S-waves (Secondary waves) are transverse (particle motion perpendicular to propagation).",
       "explanation_hi": "दोनों कथन सही हैं। P-तरंगें (प्राथमिक तरंगें) सबसे तेज चलती हैं और सीस्मोग्राफ पर सबसे पहले दर्ज होती हैं। P-तरंगें अनुदैर्ध्य होती हैं (कणों की गति प्रसार के समानांतर होती है), जबकि S-तरंगें (द्वितीयक तरंगें) अनुप्रस्थ होती हैं (कणों की गति प्रसार के लंबवत होती है)।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "both 1 and 2"
-      ],
-      "trap_keywords_hi": [
-        "1 और 2 दोनों"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 74.2,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 65,
       "official_key_status": "OFFICIAL",
       "signal_tags": [
-        "TECH_ECOLOGY_SCHEME_SCOPE",
-        "BALANCED_POSSIBILITY_CLUE"
+        "FACT_DATA_SWAP_TRAP"
       ]
     },
     {
@@ -6096,12 +6174,8 @@
       "explanation": "All three activities are recognized carbon dioxide removal (CDR) and sequestration techniques. Enhanced weathering via basalt rock spreading (1), ocean alkalinity enhancement (2), and carbon capture and mineral storage in depleted underground mines (3) are actively studied climate mitigation strategies.",
       "explanation_hi": "तीनों गतिविधियाँ मान्यता प्राप्त कार्बन डाइऑक्साइड निष्زالة (CDR) और सेक्वेस्ट्रेसन तकनीकें हैं। बेसाल्ट चट्टान फैलाकर संवर्धित अपक्षय (1), महासागर क्षार्यता वृद्धि (2), और समाप्त हो चुकी भूमिगत खानों में कार्बन कैप्चर और खनिज भंडारण (3) सक्रिय रूप से अध्ययन की जाने वाली जलवायु शमन रणनीतियाँ हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "All three"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 54.3,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 68,
@@ -6127,7 +6201,7 @@
         "DNA sequencing directly from environmental samples"
       ],
       "csat_category": null,
-      "question_text": "'Environmental Metagenomics' best describes which one of the following situations?",
+      "question_text": "'Aerial metagenomics' best describes which one of the following situations?",
       "question_text_hi": "'एरियाल मेटाजिनोमिक्स' निम्नलिखित में से किस एक स्थिति को सबसे सही निर्दिष्ट करता है?",
       "statements": [],
       "statements_hi": [],
@@ -6276,8 +6350,8 @@
         "Priority sector lending eligibility"
       ],
       "csat_category": null,
-      "question_text": "With reference to the economy of India, consider the following statements. How many of the above statements are correct?",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to the economy of India, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -6373,17 +6447,17 @@
         "Offline usability without digital money"
       ],
       "csat_category": null,
-      "question_text": "With reference to Central Bank Digital Currencies (CBDCs), consider the following statements. How many of the above statements are correct?",
-      "question_text_hi": "केंद्रीय बैंक डिजिटल मुद्राओं के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to Central Bank Digital Currencies (CBDCs), consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "केंद्रीय बैंक डिजिटल मुद्राओं के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "It is possible to make payments in a digital currency without using digital cash or infrastructure like US dollar or SWIFT system.",
+          "text": "It is possible to make payments in a digital currency without using US dollar or SWIFT system.",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "A digital currency can be programmed within it, such as for the time of expenditure, to be distributed along with conditions.",
+          "text": "A digital currency can be distributed with a condition programmed into it such as a time-frame for spending it.",
           "is_correct": true
         }
       ],
@@ -6439,12 +6513,8 @@
       "explanation": "Both statements are correct. CBDCs operate on a nation's sovereign ledger, allowing peer-to-peer/cross-border transactions without reliance on SWIFT or foreign intermediary currencies like USD. Statement 2 is also correct as CBDCs can incorporate programmable features (smart contracts) to restrict usage by time, purpose, or location.",
       "explanation_hi": "दोनों कथन सही हैं। सीबीडीसी (CBDC) देश के संप्रभु बहीखाते पर काम करते हैं, जिससे SWIFT या यूएस डॉलर जैसी विदेशी मध्यवर्ती मुद्राओं पर निर्भरता के बिना लेनदेन संभव होता है। कथन 2 भी सही है क्योंकि सीबीडीसी में समय, उद्देश्य या स्थान द्वारा उपयोग को प्रतिबंधित करने के लिए प्रोग्राम करने योग्य विशेषताएं (स्मार्ट अनुबंध) शामिल हो सकती हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "Both 1 and 2"
-      ],
-      "trap_keywords_hi": [
-        "1 और 2 दोनों"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 71.9,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 72,
@@ -6525,7 +6595,7 @@
       "question_number": 73,
       "official_key_status": "OFFICIAL",
       "signal_tags": [
-        "TECH_ECOLOGY_SCHEME_SCOPE"
+        "PURE_ROTE_SMART_SKIP"
       ]
     },
     {
@@ -6742,28 +6812,28 @@
         "Demographics and Sanitation"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "उपर्युक्त कथनों के बारे में में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
-          "id": "1",
+          "id": "Statement-I",
           "text": "According to the United Nations' 'World Water Development Report, 2022', India extracts more than a quarter of the world's groundwater withdrawal each year.",
           "is_correct": true
         },
         {
-          "id": "2",
+          "id": "Statement-II",
           "text": "India needs to extract more than a quarter of the world's groundwater each year to satisfy the drinking water and sanitation needs of almost 18% of world's population living in its territory.",
           "is_correct": false
         }
       ],
       "statements_hi": [
         {
-          "id": "1",
+          "id": "कथन-I",
           "text": "संयुक्त राष्ट्र की 'विश्व जल विकास रिपोर्ट, 2022' के अनुसार, भारत प्रतिवर्ष विश्व के भौम जल के एक-चौथाई से अधिक जल का निष्कर्षण करता है।",
           "is_correct": true
         },
         {
-          "id": "2",
+          "id": "कथन-II",
           "text": "भारत को अपने राज्यक्षेत्र में रहने वाली विश्व की लगभग 18% जनसंख्या के पेय जल और स्वच्छता आवश्यकताओं को पूरा करने के लिए प्रतिवर्ष विश्व के भौम जल के एक-चौथाई से अधिक जल का निष्कर्षण करने की जरूरत है।",
           "is_correct": false
         }
@@ -6783,7 +6853,7 @@
         },
         {
           "key": "D",
-          "text": "Statement-I is incorrect but Statement-II is incorrect"
+          "text": "Statement-I is incorrect but Statement-II is correct"
         }
       ],
       "options_hi": [
@@ -6801,7 +6871,7 @@
         },
         {
           "key": "D",
-          "text": "कथन-I गलत है किन्तु कथन-II गलत है"
+          "text": "कथन-I गलत है किन्तु कथन-II सही है"
         }
       ],
       "correct_option": "C",
@@ -7110,8 +7180,8 @@
         "MLA vote value formula population basis"
       ],
       "csat_category": null,
-      "question_text": "How many of the above statements are correct?",
-      "question_text_hi": "उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text": "Consider the following statements in respect of election to the President of India:\nHow many of the above statements are correct?",
+      "question_text_hi": "भारत के राष्ट्रपति के निर्वाचन के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -7142,17 +7212,17 @@
         },
         {
           "id": "2",
-          "text": "निर्वाच्य विधान-सभा सीटें जितनी अधिक होती हैं, उस राज्य के प्रत्येक एम० एल० ओ के वोट का मान भी उतना ही अधिक होता है।",
+          "text": "निर्वाच्य विधान-सभा सीटें जितनी अधिक होती हैं, उस राज्य के प्रत्येक एम० एल० ए० के वोट का मान भी उतना ही अधिक होता है।",
           "is_correct": false
         },
         {
           "id": "3",
-          "text": "मध्य प्रदेश के प्रत्येक एम० एल० ओ के वोट का मान, केवल के प्रत्येक एम० एल० ओ के वोट के मान से अधिक है।",
+          "text": "मध्य प्रदेश के प्रत्येक एम० एल० ए० के वोट का मान, केरल के प्रत्येक एम० एल० ए० के वोट के मान से अधिक है।",
           "is_correct": true
         },
         {
           "id": "4",
-          "text": "पुदुचेरी के प्रत्येक एम० एल० ओ के वोट का मान, अरुणाचल प्रदेश के प्रत्येक एम० एल० ओ के वोट के मान से अधिक है, क्योंकि अरुणाचल प्रदेश की तुलना में पुदुचेरी में कुल जनसंख्या का निर्वाचन सीटों की कुल संख्या से अनुपात अधिक है।",
+          "text": "पुदुचेरी के प्रत्येक एम० एल० ए० के वोट का मान, अरुणाचल प्रदेश के प्रत्येक एम० एल० ए० के वोट के मान से अधिक है, क्योंकि अरुणाचल प्रदेश की तुलना में पुदुचेरी में कुल जनसंख्या का निर्वाचन सीटों की कुल संख्या से अनुपात अधिक है।",
           "is_correct": false
         }
       ],
@@ -7379,12 +7449,8 @@
       "explanation": "Besnagar is famous for the Heliodorus pillar (Vasudeva/Vishnu shrine), not a Shaivite cave shrine (Pair 1 incorrect). Bhaja caves are rock-cut Buddhist caves in Maharashtra (Pair 2 correct). Sittanavasal is a 2nd-century Jain rock-cut cave shelter in Tamil Nadu known for frescoes (Pair 3 correct). Thus, only two pairs are correctly matched.",
       "explanation_hi": "बेसनगर हेलियोडोरस स्तंभ (विष्णु/वासुदेव मंदिर) के लिए प्रसिद्ध है, शैव गुफा मंदिर के लिए नहीं (युग्म 1 गलत)। भाजा गुफाएं महाराष्ट्र में बौद्ध गुफाएं हैं (युग्म 2 सही)। सित्तनवासल तमिलनाडु में जैन गुफा मंदिर/आश्रय है (युग्म 3 सही)। अतः केवल दो युग्म सही सुमेलित हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "Only two"
-      ],
-      "trap_keywords_hi": [
-        "केवल दो"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 42.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 82,
@@ -7410,7 +7476,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -7475,12 +7541,8 @@
       "explanation": "August 7th was declared as National Handloom Day specifically to commemorate the launch of the Swadeshi Movement on August 7, 1905, at the Calcutta Town Hall. Thus both statements are correct, and Statement-II is the correct explanation for Statement-I.",
       "explanation_hi": "7 अगस्त 1905 को कलकत्ता टाउन हॉल में स्वदेशी आंदोलन की शुरुआत की याद में ही 7 अगस्त को राष्ट्रीय हथकरघा दिवस घोषित किया गया था। अतः दोनों कथन सही हैं और कथन-II, कथन-I की सही व्याख्या है।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "correct explanation"
-      ],
-      "trap_keywords_hi": [
-        "सही व्याख्या"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 71.0,
       "created_at": "2026-12-20T14:31:10Z",
       "question_number": 83,
@@ -7506,7 +7568,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements in respect of the National Flag of India according to the Flag Code of India, 2002. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "भारत की ध्वज-संहिता, 2002 के अनुसार, भारत के राष्ट्रीय ध्वज के बारे में निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "भारत की ध्वज-संहिता, 2002 के अनुसार, भारत के राष्ट्रीय ध्वज के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -7602,7 +7664,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements in respect of the Constitution Day. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "संविधान दिवस के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "संविधान दिवस के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -7698,7 +7760,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -7794,7 +7856,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -7890,7 +7952,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -7985,8 +8047,8 @@
         "Budgetary deficit limits"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements : The 'Stability and Growth Pact' of the European Union is a treaty that How many of the above statements are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । यूरोपीय संघ का 'स्थिरता एवं संवृद्धि समझौता' (स्टेबिलिटी एंड ग्रोथ पैक्ट) ऐसी संधि है, जो उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text": "Consider the following statements. The 'Stability and Growth Pact' of the European Union is a treaty that:\nHow many of the above statements are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए। यूरोपीय संघ का 'स्थिरता एवं संवृद्धि समझौता' (स्टेबिलिटी एंड ग्रोथ पैक्ट) ऐसी संधि है, जो:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -8093,8 +8155,8 @@
         "Internal migration vs international migration"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . How many of the above statements are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text": "Consider the following statements:\nHow many of the above statements are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -8203,8 +8265,8 @@
         "Central vs State Home Guards Act"
       ],
       "csat_category": null,
-      "question_text": "With reference to Home Guards, consider the following statements . How many of the above statements are correct?",
-      "question_text_hi": "होम गार्ड के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text": "With reference to Home Guards, consider the following statements:\nHow many of the above statements are correct?",
+      "question_text_hi": "होम गार्ड के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -8312,8 +8374,8 @@
         "Indian Evidence Act"
       ],
       "csat_category": null,
-      "question_text": "With reference to India, consider the following pairs . How many of the above pairs are correctly matched?",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "question_text": "With reference to India, consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -8416,15 +8478,15 @@
       "peripheral_angles": [
         "Nagorno-Karabakh",
         "Kherson and Zaporizhzhia",
-        "Northern Cuba"
+        "North Kivu and Ituri"
       ],
       "csat_category": null,
-      "question_text": "Consider the following pairs . Which of the pairs given above are correctly matched?",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "question_text": "Consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "North Cuba and ICTY : Armenia and Azerbaijan conflict",
+          "text": "North Kivu and Ituri : War between Armenia and Azerbaijan",
           "is_correct": false
         },
         {
@@ -8441,7 +8503,7 @@
       "statements_hi": [
         {
           "id": "1",
-          "text": "उत्तरी क्यूबा और इद्लीब : आर्मिनिया और अज़रबैजान के बीच युद्ध",
+          "text": "उत्तरी किवु और इतुरी : आर्मीनिया और अज़रबैजान के बीच युद्ध",
           "is_correct": false
         },
         {
@@ -8529,8 +8591,8 @@
         "Arab Peace Initiative"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "1",
@@ -8570,7 +8632,7 @@
         },
         {
           "key": "D",
-          "text": "Statement-I is incorrect but Statement-II is incorrect"
+          "text": "Statement-I is incorrect but Statement-II is correct"
         }
       ],
       "options_hi": [
@@ -8625,8 +8687,8 @@
         "Recent award modifications"
       ],
       "csat_category": null,
-      "question_text": "With reference to the awards in sports, consider the following pairs . How many of the above pairs are correctly matched?",
-      "question_text_hi": "खेल पुरस्कारों के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "question_text": "With reference to the awards in sports, consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "खेल पुरस्कारों के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -8743,8 +8805,8 @@
         "Mascot Thambi"
       ],
       "csat_category": null,
-      "question_text": "With reference to the 44th Chess Olympiad, 2022, consider the following statements . How many of the above statements are correct?",
-      "question_text_hi": "44वें शतरंज ओलिम्पियाड, 2022 के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कितने कथन सही हैं?",
+      "question_text": "With reference to the 44th Chess Olympiad, 2022, consider the following statements:\nHow many of the above statements are correct?",
+      "question_text_hi": "44वें शतरंज ओलिम्पियाड, 2022 के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -8863,7 +8925,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following pairs. How many of the above pairs are correctly matched?",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -9051,7 +9113,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following heavy industries: Green hydrogen is expected to play a significant role in decarbonizing how many of the above industries?",
-      "question_text_hi": "निम्नलिखित भारी उद्योगों पर विचार कीजिए । उपर्युक्त में से कितने उद्योगों के विकार्बनीकरण में हरित हाइड्रोजन की महत्वपूर्ण भूमिका होने की अपेक्षा है?",
+      "question_text_hi": "निम्नलिखित भारी उद्योगों पर विचार कीजिए:\nउपर्युक्त में से कितने उद्योगों के विकार्बनीकरण में हरित हाइड्रोजन की महत्वपूर्ण भूमिका होने की अपेक्षा है?",
       "statements": [
         {
           "id": "1",
@@ -9127,11 +9189,9 @@
       "explanation_hi": "हरित हाइड्रोजन की महत्वपूर्ण भूमिका उर्वरक संयंत्रों (अमोनिया उत्पादन के लिए), तेलशोधक कारखानों (हाइड्रोक्रैकिंग और डीसल्फराइजेशन के लिए), और इस्पात संयंत्रों (कोकिंग कोयले के विकल्प के रूप में रिड्यूसिंग एजेंट के तौर पर) के विकार्बनीकरण में है। अतः तीनों उद्योगों में इसकी मुख्य भूमिका है।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
-        "All three",
         "heavy industries"
       ],
       "trap_keywords_hi": [
-        "सभी तीन",
         "भारी उद्योगों"
       ],
       "peer_accuracy": 51.0,
@@ -9161,7 +9221,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements about G-20. Which of the statements given above is/are correct?",
-      "question_text_hi": "G-20 के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text_hi": "G-20 के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",

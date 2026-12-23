@@ -73,7 +73,11 @@ export default function StatementTracker({
   const isHi = lang === 'hi';
   const useHindi =
     isHi && Array.isArray(statementsHi) && statementsHi.length > 0;
-  const langFont = useHindi ? 'font-devanagari leading-relaxed' : '';
+  const langFont =
+    useHindi ||
+    (isHi && statements.some((s) => /[\u0900-\u097F]/.test(s.text)))
+      ? 'font-devanagari leading-relaxed'
+      : '';
 
   return (
     <div className="mt-7 space-y-3">
@@ -131,7 +135,7 @@ export default function StatementTracker({
                 {/* Statement Text */}
                 <div className="flex items-start gap-2.5">
                   <span
-                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-semibold ${
+                    className={`mt-0.5 flex h-6 min-w-6 shrink-0 items-center justify-center rounded-md px-1.5 font-mono text-xs font-semibold ${
                       currentMark === 'TRUE'
                         ? 'bg-[#14532D]/15 text-[#14532D] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]'
                         : currentMark === 'FALSE'

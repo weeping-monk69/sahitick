@@ -230,8 +230,8 @@
       "question_number": 1,
       "official_key_status": "OFFICIAL",
       "signal_tags": [
-        "TECH_ECOLOGY_SCHEME_SCOPE",
-        "EXTREME_SCOPE_TRAP"
+        "EXTREME_SCOPE_TRAP",
+        "FACT_DATA_SWAP_TRAP"
       ]
     },
     {
@@ -323,8 +323,8 @@
         "Non-lapsable funds"
       ],
       "csat_category": null,
-      "question_text": "Select the correct answer using the code given below :",
-      "question_text_hi": "नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "With reference to the funds under Members of Parliament Local Area Development Scheme (MPLADS), which of the following statements are correct?\nSelect the correct answer using the code given below.",
+      "question_text_hi": "संसद सदस्य स्थानीय क्षेत्र विकास योजना (MPLADS) के अंतर्गत निधियों के संदर्भ में, निम्नलिखित कथनों में से कौन-से सही हैं?\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
       "statements": [
         {
           "id": "1",
@@ -420,7 +420,7 @@
       "question_number": 3,
       "official_key_status": "OFFICIAL",
       "signal_tags": [
-        "TECH_ECOLOGY_SCHEME_SCOPE",
+        "FACT_DATA_SWAP_TRAP",
         "BALANCED_POSSIBILITY_CLUE"
       ]
     },
@@ -577,8 +577,8 @@
         "FRBM Act 2003 requirements"
       ],
       "csat_category": null,
-      "question_text": "This pre-budget document is presented because of which of the following orders?",
-      "question_text_hi": "यह पूर्वोक्त प्रलेख निम्न आदेश के कारण प्रस्तुत किया जाता है:",
+      "question_text": "Along with the Budget, the Finance Minister also places other documents before the Parliament which include 'The Macro Economic Framework Statement'. The aforesaid document is presented because this is mandated by:",
+      "question_text_hi": "वित्त मंत्री संसद में बजट प्रस्तुत करते हुए उसके साथ अन्य प्रलेख भी प्रस्तुत करते हैं, जिनमें 'बृहद् आर्थिक रूपरेखा विवरण' (The Macro Economic Framework Statement) भी सम्मिलित रहता है। यह पूर्वोक्त प्रलेख निम्न आदेश के कारण प्रस्तुत किया जाता है:",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -721,8 +721,8 @@
         "International human rights standards"
       ],
       "csat_category": null,
-      "question_text": "Select the correct answer using the code given below :",
-      "question_text_hi": "नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "Other than the Fundamental Rights, which of the following parts of the Constitution of India reflect/reflects the principles and provisions of the Universal Declaration of Human Rights (1948)?\nSelect the correct answer using the code given below.",
+      "question_text_hi": "मूल अधिकारों के अतिरिक्त, भारत के संविधान का निम्नलिखित में से कौन-सा/से भाग मानव अधिकारों की सार्वभौम घोषणा 1948 (Universal Declaration of Human Rights 1948) के सिद्धांतों एवं प्रावधानों को प्रतिबिंबित करता है/करते हैं?\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
       "statements": [
         {
           "id": "1",
@@ -822,8 +822,8 @@
         "Eligibility criteria for free legal services"
       ],
       "csat_category": null,
-      "question_text": "Select the correct answer using the code given below :",
-      "question_text_hi": "नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "In India, Legal Services Authorities provide free legal services to which of the following type of citizens?\nSelect the correct answer using the code given below.",
+      "question_text_hi": "भारत में, विधिक सेवा प्रदान करने वाले प्राधिकरण (Legal Services Authorities) निम्नलिखित में से किस प्रकार के नागरिकों को निःशुल्क विधिक सेवाएँ प्रदान करते हैं?\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
       "statements": [
         {
           "id": "1",
@@ -833,7 +833,7 @@
         {
           "id": "2",
           "text": "A transgender having an annual income of less than ₹ 2,00,000",
-          "is_correct": false
+          "is_correct": true
         },
         {
           "id": "3",
@@ -855,7 +855,7 @@
         {
           "id": "2",
           "text": "₹ 2,00,000 से कम वार्षिक आय वाले ट्रांसजेंडर को",
-          "is_correct": false
+          "is_correct": true
         },
         {
           "id": "3",
@@ -879,11 +879,11 @@
         },
         {
           "key": "C",
-          "text": "1, 2 and 3 only"
+          "text": "2 and 3 only"
         },
         {
           "key": "D",
-          "text": "1, 2 and 4 only"
+          "text": "1 and 4 only"
         }
       ],
       "options_hi": [
@@ -941,27 +941,27 @@
         "Alma-Ata Declaration"
       ],
       "csat_category": null,
-      "question_text": "Which of the pairs given above is/are correctly matched?",
-      "question_text_hi": "उपर्युक्त में से कौन-सा/से युग्म सही सुमेलित है/हैं?",
+      "question_text": "Consider the following pairs (International agreement/set-up — Subject):\nWhich of the pairs given above is/are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए (अंतर्राष्ट्रीय समझौता/व्यवस्था — विषय):\nउपर्युक्त में से कौन-सा/से युग्म सही सुमेलित है/हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "Alma-Ata Declaration : Healthcare of the people",
+          "text": "Alma-Ata Declaration — Healthcare of the people",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "Hague Code of Conduct : Biological and chemical weapons",
+          "text": "Hague Convention — Biological and chemical weapons",
           "is_correct": false
         },
         {
           "id": "3",
-          "text": "Tlalocan Accord : Global climate change",
-          "is_correct": false
+          "text": "Talanoa Dialogue — Global climate change",
+          "is_correct": true
         },
         {
           "id": "4",
-          "text": "Under2 Coalition : Child rights",
+          "text": "Under2 Coalition — Child rights",
           "is_correct": false
         }
       ],
@@ -979,7 +979,7 @@
         {
           "id": "3",
           "text": "तलानोआ संवाद — वैश्विक जलवायु परिवर्तन",
-          "is_correct": false
+          "is_correct": true
         },
         {
           "id": "4",
@@ -1134,8 +1134,8 @@
         "Social and Economic Democracy"
       ],
       "csat_category": null,
-      "question_text": "Which part of the Constitution of India declares the ideal of Welfare State ?",
-      "question_text_hi": "भारत के संविधान का कौन-सा भाग कल्याणकारी राज्य के आदर्श की घोषणा करता है ?",
+      "question_text": "Which part of the Constitution of India declares the ideal of Welfare State?",
+      "question_text_hi": "भारत के संविधान का कौन-सा भाग कल्याणकारी राज्य के आदर्श की घोषणा करता है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -1208,8 +1208,8 @@
         "Constitutional Amendments"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct ?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं ?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -1308,7 +1308,7 @@
       ],
       "csat_category": null,
       "question_text": "One common agreement between Gandhism and Marxism is",
-      "question_text_hi": "गाँधीवाद और मार्क्सवाद के बीच एक समान सहमति पाई जाती है। यह निम्नलिखित में से कौन-सी है ?",
+      "question_text_hi": "गाँधीवाद और मार्क्सवाद के बीच एक समान सहमति पाई जाती है। यह निम्नलिखित में से कौन-सी है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -1381,8 +1381,8 @@
         "Democracy and Administration"
       ],
       "csat_category": null,
-      "question_text": "In the context of India, which one of the following is the characteristic appropriate for bureaucracy ?",
-      "question_text_hi": "भारत के संदर्भ में, नौकरशाही का निम्नलिखित में से कौन-सा उपयुक्त चरित्र-चित्रण है ?",
+      "question_text": "In the context of India, which one of the following is the characteristic appropriate for bureaucracy?",
+      "question_text_hi": "भारत के संदर्भ में, नौकरशाही का निम्नलिखित में से कौन-सा उपयुक्त चरित्र-चित्रण है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -1606,12 +1606,8 @@
       "explanation": "Aurang refers to a warehouse or manufacturing depot, not a treasury in-charge. A 'Banian' (Bania) often acted as an Indian agent/broker for European traders including the East India Company. 'Mirasidar' designated hereditary landholders who paid revenue directly to the state in southern India.",
       "explanation_hi": "औरंग (Aurang) एक गोदाम या विनिर्माण डिपो को संदर्भित करता है, न कि राजकोष के प्रभारी को। 'बेनियन' (Banian) अक्सर ईस्ट इंडिया कंपनी के लिए भारतीय एजेंट या दलाल के रूप में कार्य करता था। 'मिरासिदार' उस वंशानुगत भूस्वामी को कहा जाता था जो सीधे राज्य को राजस्व देता था।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "only"
-      ],
-      "trap_keywords_hi": [
-        "केवल"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 68.5,
       "created_at": "2026-12-20T14:50:44Z",
       "question_number": 21,
@@ -1712,12 +1708,8 @@
       "explanation": "Sthaviravadins (Theravadins) belong to the early orthodox schools of Buddhism, not Mahayana. Lokottaravadin was indeed an important sub-sect/offshoot of the Mahasanghikas. The Mahasanghika tendency to view Buddha as supramundane (lokottara) laid the doctrinal foundation for Mahayana deification.",
       "explanation_hi": "स्थाविरवादी (थेरवादी) बौद्ध धर्म के प्रारंभिक रूढ़िवादी संप्रदायों से संबंधित हैं, महायान से नहीं। लोकोत्तरवादी वास्तव में महासंघिक संप्रदाय की एक उपशाखा थी। महासंघिकों द्वारा बुद्ध को लोकोत्तर (अलौकिक) मानने के दृष्टिकोण ने महायान के विकास की नींव रखी।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "only"
-      ],
-      "trap_keywords_hi": [
-        "केवल"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 42.1,
       "created_at": "2026-12-20T14:50:44Z",
       "question_number": 22,
@@ -1767,7 +1759,7 @@
       "options_hi": [
         {
           "key": "A",
-          "text": "भारतीय دستکاری (दस्तकारी)-उद्योग नष्ट हो गए थे।"
+          "text": "भारतीय दस्तकारी-उद्योग नष्ट हो गए थे।"
         },
         {
           "key": "B",
@@ -1996,8 +1988,8 @@
         "Desher Katha"
       ],
       "csat_category": null,
-      "question_text": "Which of the statements given above are correct?",
-      "question_text_hi": "उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "question_text": "With reference to the book 'Desher Katha' written by Sakharam Ganesh Deuskar during the freedom struggle, consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "स्वतंत्रता संग्राम के समय लिखी गई सखाराम गणेश देउस्कर की पुस्तक 'देशेर कथा' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -2072,12 +2064,8 @@
       "explanation": "Sakharam Ganesh Deuskar's 'Desher Katha' (1904) exposed British economic exploitation and warned against the hypnotic conquest of the mind. It heavily influenced Swadeshi cultural expressions like folk songs and street plays. However, 'desh' was used in the context of all of India (Motherland), not restricted solely to Bengal.",
       "explanation_hi": "सखाराम गणेश देुस्कर की पुस्तक 'देशेर कथा' (1904) ने ब्रिटिश आर्थिक शोषण को उजागर किया और औपनिवेशिक राज्य द्वारा मस्तिष्क के सम्मोहन के विरुद्ध चेताया। इसने स्वदेशी नुक्कड़ नाटकों और लोकगीतों को प्रेरित किया। हालांकि, 'देश' शब्द का प्रयोग सम्पूर्ण भारत (मातृभूमि) के संदर्भ में था, न कि केवल बंगाल तक सीमित।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "only"
-      ],
-      "trap_keywords_hi": [
-        "केवल"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 39.8,
       "created_at": "2026-12-20T14:50:44Z",
       "question_number": 26,
@@ -2103,8 +2091,8 @@
         "Police Excesses"
       ],
       "csat_category": null,
-      "question_text": "The Gandhi-Irwin Pact included which of the following? Select the correct answer using the code given below :",
-      "question_text_hi": "गाँधी-इरविन समझौते में निम्नलिखित में से क्या शामिल था ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "The Gandhi-Irwin Pact included which of the following? Select the correct answer using the code given below:",
+      "question_text_hi": "गाँधी-इरविन समझौते में निम्नलिखित में से क्या शामिल था ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -2432,7 +2420,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the cultural history of India, which one of the following is the correct description of the term 'paramitas'?",
-      "question_text_hi": "भारत के सांस्कृतिक इतिहास के संदर्भ में, 'पारमिता' शब्द का सही विवरण निम्नलिखित में से कौन-सा है ?",
+      "question_text_hi": "भारत के सांस्कृतिक इतिहास के संदर्भ में, 'पारमिता' शब्द का सही विवरण निम्नलिखित में से कौन-सा है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -2507,8 +2495,8 @@
         "Restitution of conjugal rights"
       ],
       "csat_category": null,
-      "question_text": "In the context of Indian history, the Rakhmabai case of 1884 revolved around Select the correct answer using the code given below :",
-      "question_text_hi": "भारतीय इतिहास के संदर्भ में, 1884 का रख्माबाई मुकदमा किस पर केन्द्रित था ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "In the context of Indian history, the Rakhmabai case of 1884 revolved around Select the correct answer using the code given below:",
+      "question_text_hi": "भारतीय इतिहास के संदर्भ में, 1884 का रख्माबाई मुकदमा किस पर केन्द्रित था ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -2616,7 +2604,7 @@
       ],
       "csat_category": null,
       "question_text": "Indigo cultivation in India declined by the beginning of the 20th century because of",
-      "question_text_hi": "निम्नलिखित में से किस कारण से भारत में बीसवीं शताब्दी के आरम्भ में नील की खेती का ह्रास हुआ ?",
+      "question_text_hi": "निम्नलिखित में से किस कारण से भारत में बीसवीं शताब्दी के आरम्भ में नील की खेती का ह्रास हुआ?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -2692,7 +2680,7 @@
       ],
       "csat_category": null,
       "question_text": "Wellesley established the Fort William College at Calcutta because",
-      "question_text_hi": "वेलेज़्ली ने कलकत्ता में फोर्ट विलियम कॉलेज की स्थापना किस की थी ?",
+      "question_text_hi": "वेलेज़्ली ने कलकत्ता में फोर्ट विलियम कॉलेज की स्थापना किस की थी?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -2766,7 +2754,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the history of India, \"Ulgulan\" or the Great Tumult is the description of which of the following events?",
-      "question_text_hi": "भारत के इतिहास के संदर्भ में, \"उलगुलान\" अथवा महान उपद्रव निम्नलिखित में से किस घटना का विवरण था ?",
+      "question_text_hi": "भारत के इतिहास के संदर्भ में, \"उलगुलान\" अथवा महान उपद्रव निम्नलिखित में से किस घटना का विवरण था?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -2843,7 +2831,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the scholars/litterateurs of ancient India, consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "प्राचीन भारत के विद्वानों/साहित्यकारों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text_hi": "प्राचीन भारत के विद्वानों/साहित्यकारों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -2949,7 +2937,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the recent advancements in human reproductive technology, \"Pronuclear Transfer\" is used for what purpose?",
-      "question_text_hi": "मानव प्रजनन तकनीक में अभिनव प्रगति के संदर्भ में, \"प्राक्केन्द्रिक स्थानान्तरण\" (Pronuclear Transfer) का प्रयोग किस लिए होता है ?",
+      "question_text_hi": "मानव प्रजनन तकनीक में अभिनव प्रगति के संदर्भ में, \"प्राक्केन्द्रिक स्थानान्तरण\" (Pronuclear Transfer) का प्रयोग किस लिए होता है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -3023,8 +3011,8 @@
         "Creative writing"
       ],
       "csat_category": null,
-      "question_text": "In the present scenario, which of the following can Artificial Intelligence (AI) effectively do? Select the correct answer using the code given below :",
-      "question_text_hi": "विकास की वर्तमान स्थिति में, कृत्रिम बुद्धिमत्ता (Artificial Intelligence), निम्नलिखित में से किस कार्य को प्रभावी रूप से कर सकती है ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "In the present scenario, which of the following can Artificial Intelligence (AI) effectively do? Select the correct answer using the code given below:",
+      "question_text_hi": "विकास की वर्तमान स्थिति में, कृत्रिम बुद्धिमत्ता (Artificial Intelligence), निम्नलिखित में से किस कार्य को प्रभावी रूप से कर सकती है ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -3151,8 +3139,8 @@
         "Interference"
       ],
       "csat_category": null,
-      "question_text": "With reference to Visible Light Communication (VLC) technology, which of the following statements are correct? Select the correct answer using the code given below :",
-      "question_text_hi": "दृश्य प्रकाश संचार (VLC) तकनीक के संदर्भ में, निम्नलिखित में से कौन-से कथन सही हैं ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "With reference to Visible Light Communication (VLC) technology, which of the following statements are correct? Select the correct answer using the code given below:",
+      "question_text_hi": "दृश्य प्रकाश संचार (VLC) तकनीक के संदर्भ में, निम्नलिखित में से कौन-से कथन सही हैं ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -3226,7 +3214,7 @@
         },
         {
           "key": "C",
-          "text": "केवल 1, 3 and 4"
+          "text": "केवल 1, 3 और 4"
         },
         {
           "key": "D",
@@ -3270,7 +3258,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to \"Blockchain Technology\", consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "\"ब्लॉकचेन तकनीक\" के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text_hi": "\"ब्लॉकचेन तकनीक\" के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -3301,7 +3289,7 @@
         },
         {
           "id": "3",
-          "text": "ब्लॉकचेन के आधारभूत वैשैष्यों पर आधारित अनुप्रयोगों को बिना किसी व्यक्ति की अनुमति के विकसित किया जा सकता है।",
+          "text": "ब्लॉकचेन के आधारभूत वैशिष्ट्यों पर आधारित अनुप्रयोगों को बिना किसी व्यक्ति की अनुमति के विकसित किया जा सकता है।",
           "is_correct": true
         }
       ],
@@ -3378,7 +3366,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to carbon nanotubes, consider the following statements:",
-      "question_text_hi": "कार्बन नैनोट्यूबों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text_hi": "कार्बन नैनोट्यूबों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -3493,8 +3481,8 @@
         "Environmental Monitoring"
       ],
       "csat_category": null,
-      "question_text": "Consider the following activities:",
-      "question_text_hi": "निम्नलिखित गतिविधियों पर विचार कीजिए :",
+      "question_text": "Consider the following activities:\nAt the present level of technology, which of the above activities can be successfully carried out by using drones?",
+      "question_text_hi": "निम्नलिखित गतिविधियों पर विचार कीजिए:\nप्रौद्योगिकी के वर्तमान स्तर पर, उपर्युक्त गतिविधियों में से किसे ड्रोन के प्रयोग से सफलतापूर्वक किया जा सकता है?",
       "statements": [
         {
           "id": "1",
@@ -3596,7 +3584,7 @@
       ],
       "csat_category": null,
       "question_text": "\"The experiment will employ a trio of spacecraft flying in formation in the shape of an equilateral triangle that has sides one million kilometres long, with lasers shining between the craft.\" The experiment in question refers to",
-      "question_text_hi": "\"यह प्रयोग तीन ऐसे अंतरिक्षयानों को काम में लाएगा जो एक समबाहु त्रिभुज की आकृति में उड़ान भरेंगे जिसमें प्रत्येक भुजा एक मिलियन किलोमीटर लम्बी है और यानों के बीच लेज़र चमक रही होंगी।\" कथित प्रयोग किसे संदर्भित करता है ?",
+      "question_text_hi": "\"यह प्रयोग तीन ऐसे अंतरिक्षयानों को काम में लाएगा जो एक समबाहु त्रिभुज की आकृति में उड़ान भरेंगे जिसमें प्रत्येक भुजा एक मिलियन किलोमीटर लम्बी है और यानों के बीच लेज़र चमक रही होंगी।\" कथित प्रयोग किसे संदर्भित करता है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -3670,7 +3658,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements:",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -3772,7 +3760,7 @@
       ],
       "csat_category": null,
       "question_text": "What is the importance of using Pneumococcal Conjugate Vaccines in India?",
-      "question_text_hi": "भारत में न्यूमोकोकल संयुग्मी वैक्सीन (Pneumococcal Conjugate Vaccine) के उपयोग का क्या महत्त्व है ?",
+      "question_text_hi": "भारत में न्यूमोकोकल संयुग्मी वैक्सीन (Pneumococcal Conjugate Vaccine) के उपयोग का क्या महत्त्व है?",
       "statements": [
         {
           "id": "1",
@@ -4373,26 +4361,26 @@
         "Long-term capital through corporate entities"
       ],
       "csat_category": null,
-      "question_text": "भारत में प्रत्यक्ष विदेशी निवेश के संदर्भ में, निम्नलिखित में से कौन-सी उसकी प्रमुख विशेषता मानी जाती है?",
+      "question_text": "With reference to Foreign Direct Investment in India, which one of the following is considered its major characteristic?",
       "question_text_hi": "भारत में प्रत्यक्ष विदेशी निवेश के संदर्भ में, निम्नलिखित में से कौन-सी उसकी प्रमुख विशेषता मानी जाती है?",
       "statements": [],
       "statements_hi": [],
       "options": [
         {
           "key": "A",
-          "text": "यह मूलतः किसी सूचीबद्ध कम्पनी में पूँजीगत साधनों द्वारा किया जाने वाला निवेश है।"
+          "text": "It is the investment through capital instruments essentially in a listed company."
         },
         {
           "key": "B",
-          "text": "यह मुख्यतः ऋण सृजित न करने वाला पूँजी प्रवाह है।"
+          "text": "It is a largely non-debt creating capital flow."
         },
         {
           "key": "C",
-          "text": "यह ऐसा निवेश है जिससे ऋण-समाशोधन अपेक्षित होता है।"
+          "text": "It is the investment which involves debt-servicing."
         },
         {
           "key": "D",
-          "text": "यह विदेशी संस्थागत निवेशकों द्वारा सरकारी प्रतिभूतियों में किया जाने वाला निवेश है।"
+          "text": "It is the investment made by foreign institutional investors in the Government securities."
         }
       ],
       "options_hi": [
@@ -4418,7 +4406,7 @@
       "explanation_hi": "प्रत्यक्ष विदेशी निवेश (FDI) को ऋण सृजित न करने वाले पूंजी प्रवाह के रूप में वर्गीकृत किया जाता है क्योंकि निवेश ऋण उपकरणों के माध्यम से होने के बजाय इक्विटी/पूंजी के रूप में किया जाता है, जिसके लिए ब्याज सहित अनिवार्य चुकौती की आवश्यकता नहीं होती है।",
       "selection_tier": "MUST_DO",
       "trap_keywords": [
-        "ऋण सृजित न करने वाला"
+        "non-debt creating"
       ],
       "trap_keywords_hi": [
         "ऋण सृजित न करने वाला"
@@ -4448,8 +4436,8 @@
         "Merchandise vs services trade balance"
       ],
       "csat_category": null,
-      "question_text": "With reference to the international trade of India at present, which of the following statements is/are correct ?",
-      "question_text_hi": "वर्तमान में भारत के अंतर्राष्ट्रीय व्यापार के संदर्भ में, निम्नलिखित में से कौन-सा/से कथन सही है/हैं ?",
+      "question_text": "With reference to the international trade of India at present, which of the following statements is/are correct?",
+      "question_text_hi": "वर्तमान में भारत के अंतर्राष्ट्रीय व्यापार के संदर्भ में, निम्नलिखित में से कौन-सा/से कथन सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -4566,26 +4554,26 @@
         "Brent and WTI crude differences"
       ],
       "csat_category": null,
-      "question_text": "कभी-कभी समाचारों में पाया जाने वाला पद 'वेस्ट टेक्सास इंटरमीडिएट' (West Texas Intermediate), निम्नलिखित में से किस एक पदार्थ की श्रेणी से संबंधित है?",
+      "question_text": "The term 'West Texas Intermediate', sometimes found in news, refers to a grade of:",
       "question_text_hi": "कभी-कभी समाचारों में पाया जाने वाला पद 'वेस्ट टेक्सास इंटरमीडिएट' (West Texas Intermediate), निम्नलिखित में से किस एक पदार्थ की श्रेणी से संबंधित है?",
       "statements": [],
       "statements_hi": [],
       "options": [
         {
           "key": "A",
-          "text": "कच्चे तेल की"
+          "text": "Crude oil"
         },
         {
           "key": "B",
-          "text": "बहुमूल्य-धातु (Bullion) की"
+          "text": "Bullion"
         },
         {
           "key": "C",
-          "text": "दुर्लभ मृदा तत्त्वों की"
+          "text": "Rare earth elements"
         },
         {
           "key": "D",
-          "text": "यूरेनियम की"
+          "text": "Uranium"
         }
       ],
       "options_hi": [
@@ -4611,7 +4599,7 @@
       "explanation_hi": "वेस्ट टेक्सास इंटरमीडिएट (WTI) कच्चे तेल का एक ग्रेड है जिसका उपयोग ब्रेंट क्रूड और दुबई क्रूड के साथ तेल मूल्य निर्धारण में बेंचमार्क के रूप में किया जाता है।",
       "selection_tier": "MUST_DO",
       "trap_keywords": [
-        "कच्चे तेल"
+        "Crude oil"
       ],
       "trap_keywords_hi": [
         "कच्चे तेल"
@@ -4641,22 +4629,22 @@
         "Government securities (T-Bills)"
       ],
       "csat_category": null,
-      "question_text": "भारतीय अर्थव्यवस्था के संदर्भ में, निम्नलिखित में से कौन-सा/से गैर-वित्तीय ऋण में सम्मिलित है/हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
-      "question_text_hi": "भारतीय अर्थव्यवस्था के संदर्भ में, निम्नलिखित में से कौन-सा/से गैर-वित्तीय ऋण में सम्मिलित है/हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+      "question_text": "In the context of the Indian economy, non-financial debt includes which of the following?\nSelect the correct answer using the code given below.",
+      "question_text_hi": "भारतीय अर्थव्यवस्था के संदर्भ में, निम्नलिखित में से कौन-सा/से गैर-वित्तीय ऋण में सम्मिलित है/हैं?\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
       "statements": [
         {
           "id": "1",
-          "text": "परिवारों का बकाया गृह ऋण",
+          "text": "Housing loans owed by households",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "क्रेडिट कार्डों पर बकाया राशि",
+          "text": "Amounts outstanding on credit cards",
           "is_correct": true
         },
         {
           "id": "3",
-          "text": "राजकोष बिल (Treasury bills)",
+          "text": "Treasury bills",
           "is_correct": true
         }
       ],
@@ -4680,19 +4668,19 @@
       "options": [
         {
           "key": "A",
-          "text": "केवल 1"
+          "text": "1 only"
         },
         {
           "key": "B",
-          "text": "केवल 1 और 2"
+          "text": "1 and 2 only"
         },
         {
           "key": "C",
-          "text": "केवल 3"
+          "text": "3 only"
         },
         {
           "key": "D",
-          "text": "1, 2 और 3"
+          "text": "1, 2 and 3"
         }
       ],
       "options_hi": [
@@ -4748,26 +4736,26 @@
         "Domestic vs International safeguarded nuclear facilities"
       ],
       "csat_category": null,
-      "question_text": "भारत में, क्यों कुछ परमाणु रिएक्टर 'आई.ए.ई.ए. सुरक्षा उपायों' के अधीन रखे जाते हैं जबकि अन्य इस सुरक्षा के अधीन नहीं रखे जाते?",
+      "question_text": "In India, why are some nuclear reactors kept under 'IAEA Safeguards' while others are not?",
       "question_text_hi": "भारत में, क्यों कुछ परमाणु रिएक्टर 'आई.ए.ई.ए. सुरक्षा उपायों' के अधीन रखे जाते हैं जबकि अन्य इस सुरक्षा के अधीन नहीं रखे जाते?",
       "statements": [],
       "statements_hi": [],
       "options": [
         {
           "key": "A",
-          "text": "कुछ यूरेनियम का प्रयोग करते हैं और अन्य थोरियम का"
+          "text": "Some use uranium and others use thorium"
         },
         {
           "key": "B",
-          "text": "कुछ आयातित यूरेनियम का प्रयोग करते हैं और अन्य घरेलू आपूर्ति का"
+          "text": "Some use imported uranium and others use domestic supplies"
         },
         {
           "key": "C",
-          "text": "कुछ विदेशी उद्यमों द्वारा संचालित होते हैं और अन्य घरेलू उद्यमों द्वारा"
+          "text": "Some are operated by foreign enterprises and others are operated by domestic enterprises"
         },
         {
           "key": "D",
-          "text": "कुछ सरकारी स्वामित्व वाले होते हैं और अन्य निजी स्वामित्व वाले"
+          "text": "Some are State-owned and others are privately-owned"
         }
       ],
       "options_hi": [
@@ -4793,7 +4781,7 @@
       "explanation_hi": "भारत-IAEA सुरक्षा समझौते के तहत, भारत ने अपनी असैन्य परमाणु सुविधाओं को IAEA सुरक्षा उपायों के अंतर्गत रखा, जिसके तहत आयातित यूरेनियम का उपयोग करने वाले रिएक्टरों को सुरक्षा दायरे में रखा गया, जबकि घरेलू ईंधन का उपयोग करने वाले रिएक्टर सुरक्षा दायरे से बाहर रखे गए।",
       "selection_tier": "MUST_DO",
       "trap_keywords": [
-        "आयातित यूरेनियम"
+        "imported uranium"
       ],
       "trap_keywords_hi": [
         "आयातित यूरेनियम"
@@ -4823,29 +4811,29 @@
         "Investment measures related to trade in goods and services"
       ],
       "csat_category": null,
-      "question_text": "'व्यापार-संबंधित निवेश उपायों' (TRIMS) के संदर्भ में, निम्नलिखित में से कौन-सा/से सही है/हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
-      "question_text_hi": "'व्यापार-संबंधित निवेश उपायों' (TRIMS) के संदर्भ में, निम्नलिखित में से कौन-सा/से सही है/हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+      "question_text": "With reference to Trade-Related Investment Measures (TRIMS), which of the following statements is/are correct?\nSelect the correct answer using the code given below.",
+      "question_text_hi": "'व्यापार-संबंधित निवेश उपायों' (TRIMS) के संदर्भ में, निम्नलिखित में से कौन-सा/से सही है/हैं?\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
       "statements": [
         {
           "id": "1",
-          "text": "विदेशी निवेशकों द्वारा किए जाने वाले आयात पर 'परिमाणत्मक निर्बंधन' निषिद्ध होते हैं।",
+          "text": "Quantitative restrictions on imports by foreign investors are prohibited.",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "ये वस्तुओं एवं सेवाओं दोनों के व्यापार से संबंधित निवेश उपायों पर लागू होते हैं।",
+          "text": "They apply to investment measures related to trade in both goods and services.",
           "is_correct": false
         },
         {
           "id": "3",
-          "text": "ये विदेशी निवेश के नियमन से संबंधित नहीं हैं।",
-          "is_correct": false
+          "text": "They are not concerned with the regulation of foreign investment.",
+          "is_correct": true
         }
       ],
       "statements_hi": [
         {
           "id": "1",
-          "text": "विदेशी निवेशकों द्वारा किए जाने वाले आयात पर 'परिमाणत्मक निर्बंधन' निषिद्ध होते हैं।",
+          "text": "विदेशी निवेशकों द्वारा किए जाने वाले आयात पर 'परिमाणात्मक निर्बंधन' निषिद्ध होते हैं।",
           "is_correct": true
         },
         {
@@ -4856,25 +4844,25 @@
         {
           "id": "3",
           "text": "ये विदेशी निवेश के नियमन से संबंधित नहीं हैं।",
-          "is_correct": false
+          "is_correct": true
         }
       ],
       "options": [
         {
           "key": "A",
-          "text": "केवल 1 और 2"
+          "text": "1 and 2 only"
         },
         {
           "key": "B",
-          "text": "केवल 2"
+          "text": "2 only"
         },
         {
           "key": "C",
-          "text": "केवल 1 और 3"
+          "text": "1 and 3 only"
         },
         {
           "key": "D",
-          "text": "1, 2 और 3"
+          "text": "1, 2 and 3"
         }
       ],
       "options_hi": [
@@ -4900,12 +4888,12 @@
       "explanation_hi": "TRIMS (व्यापार-संबंधित निवेश उपाय) केवल वस्तुओं के व्यापार से संबंधित निवेश उपायों पर लागू होते हैं (सेवाओं पर नहीं, जिससे कथन 2 गलत है)। कथन 1 सही है क्योंकि यह मात्रात्मक प्रतिबंधों को प्रतिबंधित करता है। कथन 3 भी सही है क्योंकि TRIMS प्रत्यक्ष विदेशी निवेश के समग्र विनियमन से संबंधित नहीं बल्कि व्यापार विकृतियों से संबंधित है।",
       "selection_tier": "BOUNCER",
       "trap_keywords": [
-        "वस्तुओं एवं सेवाओं दोनों",
-        "संबंधी नहीं हैं"
+        "both goods and services",
+        "not concerned"
       ],
       "trap_keywords_hi": [
         "वस्तुओं एवं सेवाओं दोनों",
-        "संबंधी नहीं हैं"
+        "संबंधित नहीं हैं"
       ],
       "peer_accuracy": 34.6,
       "created_at": "2026-12-20T14:50:44Z",
@@ -4933,8 +4921,8 @@
         "Repo rate"
       ],
       "csat_category": null,
-      "question_text": "If the RBI decides to adopt an expansionist monetary policy, which of the following would it not do ?",
-      "question_text_hi": "यदि आर.बी.आई. प्रसारवादी मौद्रिक नीति का अनुसरण करने का निर्णय लेता है, तो वह निम्नलिखित में से क्या नहीं करेगा ?",
+      "question_text": "If the RBI decides to adopt an expansionist monetary policy, which of the following would it not do?",
+      "question_text_hi": "यदि आर.बी.आई. प्रसारवादी मौद्रिक नीति का अनुसरण करने का निर्णय लेता है, तो वह निम्नलिखित में से क्या नहीं करेगा?",
       "statements": [
         {
           "id": "1",
@@ -5039,8 +5027,8 @@
         "Non-farm economy growth"
       ],
       "csat_category": null,
-      "question_text": "With reference to the Indian economy after the 1991 economic liberalization, consider the following statements :",
-      "question_text_hi": "1991 के आर्थिक उदारीकरण के बाद की भारतीय अर्थव्यवस्था के संबंध में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to the Indian economy after the 1991 economic liberalization, consider the following statements:",
+      "question_text_hi": "1991 के आर्थिक उदारीकरण के बाद की भारतीय अर्थव्यवस्था के संबंध में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -5157,8 +5145,8 @@
         "Regional Rural Banks"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements :",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "Consider the following statements:",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -5253,8 +5241,8 @@
         "Extortion and legal costs"
       ],
       "csat_category": null,
-      "question_text": "In India, under cyber insurance for individuals, which of the following benefits are generally covered, in addition to payment for the loss of funds and other benefits ?",
-      "question_text_hi": "भारत में, किसी व्यक्ति के साइबर बीमा करने पर, निधि की हानि की भरपाई एवं अन्य लाभों के अतिरिक्त, सामान्यतः निम्नलिखित में से कौन-कौन से लाभ दिए जाते हैं ?",
+      "question_text": "In India, under cyber insurance for individuals, which of the following benefits are generally covered, in addition to payment for the loss of funds and other benefits?",
+      "question_text_hi": "भारत में, किसी व्यक्ति के साइबर बीमा करने पर, निधि की हानि की भरपाई एवं अन्य लाभों के अतिरिक्त, सामान्यतः निम्नलिखित में से कौन-कौन से लाभ दिए जाते हैं?",
       "statements": [
         {
           "id": "1",
@@ -5706,12 +5694,8 @@
       "explanation": "All four factors significantly impact rice prices in India. MSP sets a floor price for procurement, government trading and open market operations influence supply, stockpiling (buffer stocks by FCI) alters market availability, and consumer subsidies (PDS distribution) alter demand-supply dynamics.",
       "explanation_hi": "सभी चार कारक भारत में चावल की कीमतों को काफी हद तक प्रभावित करते हैं। MSP खरीद के लिए न्यूनतम मूल्य तय करता है, सरकार का व्यापार और खुले बाजार के संचालन आपूर्ति को प्रभावित करते हैं, भंडारण (FCI द्वारा बफर स्टॉक) बाजार की उपलब्धता को बदलता है, और उपभोक्ता सब्सिडी (PDS वितरण) मांग-आपूर्ति गतिशीलता को बदलती है।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "all"
-      ],
-      "trap_keywords_hi": [
-        "सभी"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 76.1,
       "created_at": "2026-12-20T14:50:44Z",
       "question_number": 63,
@@ -6273,8 +6257,8 @@
         "Cereals, pulses and oilseeds"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements :",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "Consider the following statements:",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -6372,8 +6356,8 @@
         "Call Money"
       ],
       "csat_category": null,
-      "question_text": "With reference to the Indian economy, consider the following statements :",
-      "question_text_hi": "भारतीय अर्थव्यवस्था के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to the Indian economy, consider the following statements:",
+      "question_text_hi": "भारतीय अर्थव्यवस्था के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -6488,8 +6472,8 @@
         "Vedic terminology"
       ],
       "csat_category": null,
-      "question_text": "With reference to the cultural history of India, consider the following pairs :",
-      "question_text_hi": "भारत के सांस्कृतिक इतिहास के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए :",
+      "question_text": "With reference to the cultural history of India, consider the following pairs:",
+      "question_text_hi": "भारत के सांस्कृतिक इतिहास के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -6594,8 +6578,8 @@
         "Reproductive biology"
       ],
       "csat_category": null,
-      "question_text": "With reference to Indian elephants, consider the following statements :",
-      "question_text_hi": "भारतीय हाथियों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to Indian elephants, consider the following statements:",
+      "question_text_hi": "भारतीय हाथियों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -6712,8 +6696,8 @@
         "National parks in South India"
       ],
       "csat_category": null,
-      "question_text": "Which of the following Protected Areas are located in Cauvery basin ?",
-      "question_text_hi": "निम्नलिखित में से कौन-सा 'संरक्षित क्षेत्र' कावेरी बेसिन में स्थित है ?",
+      "question_text": "Which of the following Protected Areas are located in Cauvery basin?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा 'संरक्षित क्षेत्र' कावेरी बेसिन में स्थित है?",
       "statements": [
         {
           "id": "1",
@@ -6897,7 +6881,7 @@
         "Hard ground Barasingha"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following protected areas is well-known for the conservation of a sub-species of the Indian swamp deer (Barasingha) that thrives well on hard ground and is exclusively graminivorous ?",
+      "question_text": "Which one of the following protected areas is well-known for the conservation of a sub-species of the Indian swamp deer (Barasingha) that thrives well on hard ground and is exclusively graminivorous?",
       "question_text_hi": "भारतीय अनूप मृग (बारहसिंगा) की उस उपजाति, जो पक्की भूमि पर फलती-फूलती है और केवल घासभक्षी है, के संरक्षण के लिए निम्नलिखित में से कौन-सा संरक्षित क्षेत्र प्रसिद्ध है?",
       "statements": [],
       "statements_hi": [],
@@ -6967,8 +6951,8 @@
         "Soil conditioning"
       ],
       "csat_category": null,
-      "question_text": "Steel slag can be the material for which of the following ? Select the correct answer using the code given below :",
-      "question_text_hi": "इस्पात स्लैग निम्नलिखित में से किसके लिए सामग्री हो सकता है? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "Steel slag can be the material for which of the following ? Select the correct answer using the code given below:",
+      "question_text_hi": "इस्पात स्लैग निम्नलिखित में से किसके लिए सामग्री हो सकता है? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -7069,7 +7053,7 @@
         "Gangotri National Park"
       ],
       "csat_category": null,
-      "question_text": "Which of the following are the most likely places to find the musk deer in its natural habitat ? Select the correct answer using the code given below :",
+      "question_text": "Which of the following are the most likely places to find the musk deer in its natural habitat ? Select the correct answer using the code given below:",
       "question_text_hi": "निम्नलिखित में से कौन-से ऐसे सर्वाधिक सम्भावनीय स्थान हैं जहाँ कस्तूरी मृग अपने प्राकृतिक आवास में मिल सकता है?",
       "statements": [
         {
@@ -7181,7 +7165,7 @@
         "Geotextiles"
       ],
       "csat_category": null,
-      "question_text": "In rural road construction, the use of which of the following is preferred for ensuring environmental sustainability or to reduce carbon footprint ? Select the correct answer using the code given below :",
+      "question_text": "In rural road construction, the use of which of the following is preferred for ensuring environmental sustainability or to reduce carbon footprint ? Select the correct answer using the code given below:",
       "question_text_hi": "ग्रामीण सड़क निर्माण में, पर्यावरणीय दीर्घोपयोगिता को सुनिश्चित करने अथवा कार्बन पदचिह्न को घटाने के लिए निम्नलिखित में से किसके प्रयोग को अधिक प्राथमिकता दी जाती है?",
       "statements": [
         {
@@ -7302,8 +7286,8 @@
         "Arsenic, Lead, Mercury in coal ash"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -7574,8 +7558,8 @@
         "Kadavra, Ghantasala, Chaul"
       ],
       "csat_category": null,
-      "question_text": "With reference to ancient Indian history, trade ports viz. Gandhakasala, Kadavra and Chaul were well known as",
-      "question_text_hi": "प्राचीन भारतीय गुप्त राजवंश के समय के संदर्भ में, नगर घंटशाला, कदव्रा तथा चौल किस लिए विख्यात थे?",
+      "question_text": "With reference to the period of Gupta dynasty in ancient India, the towns Ghantasala, Kadura and Chaul were well known as:",
+      "question_text_hi": "प्राचीन भारतीय गुप्त राजवंश के समय के संदर्भ में, नगर घंटशाला, कदूरा तथा चौल किस लिए विख्यात थे?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -7644,8 +7628,8 @@
         "Carbon sequestration"
       ],
       "csat_category": null,
-      "question_text": "What is/are the advantage/advantages of zero tillage in agriculture ? Select the correct answer using the code given below :",
-      "question_text_hi": "कृषि में शून्य-जुताई (zero-tillage) का/के क्या लाभ है/हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "What is/are the advantage/advantages of zero tillage in agriculture ? Select the correct answer using the code given below:",
+      "question_text_hi": "कृषि में शून्य-जुताई (zero-tillage) का/के क्या लाभ है/हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -7746,8 +7730,8 @@
         "Non-food feedstocks"
       ],
       "csat_category": null,
-      "question_text": "According to India's National Policy on Biofuels, which of the following can be used as raw materials for the production of biofuels ? Select the correct answer using the code given below :",
-      "question_text_hi": "भारत की जैव-ईंधन की राष्ट्रीय नीति के अनुसार, जैव-ईंधन के उत्पादन के लिए निम्नलिखित में से किनका उपयोग कच्चे माल के रूप में हो सकता है ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "According to India's National Policy on Biofuels, which of the following can be used as raw materials for the production of biofuels ? Select the correct answer using the code given below:",
+      "question_text_hi": "भारत की जैव-ईंधन की राष्ट्रीय नीति के अनुसार, जैव-ईंधन के उत्पादन के लिए निम्नलिखित में से किनका उपयोग कच्चे माल के रूप में हो सकता है ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -7885,8 +7869,8 @@
         "Integrated assessment models"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following statements best describes the term 'Social Cost of Carbon'?",
-      "question_text_hi": "निम्नलिखित में से कौन-सा कथन 'कार्बन के सामाजिक मूल्य' पद का सर्वोत्तम रूप से वर्णन करता है ?",
+      "question_text": "Which one of the following statements best describes the term 'Social Cost of Carbon'? It is a measure, in monetary value, of the:",
+      "question_text_hi": "निम्नलिखित में से कौन-सा कथन 'कार्बन के सामाजिक मूल्य' पद का सर्वोत्तम रूप से वर्णन करता है? यह निम्नलिखित में से किसका, मौद्रिक मूल्य के रूप में, एक माप है:",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -7961,8 +7945,8 @@
         "Black gram and Green gram distribution"
       ],
       "csat_category": null,
-      "question_text": "With reference to pulse production in India, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "भारत में दालों के उत्पादन के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to pulse production in India, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारत में दालों के उत्पादन के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -8030,7 +8014,7 @@
         },
         {
           "key": "D",
-          "text": "1, 2 and 3"
+          "text": "1, 2 और 3"
         }
       ],
       "correct_option": "A",
@@ -8068,8 +8052,8 @@
         "Cotton vs Jute vs Sugarcane vs Tea climatic needs"
       ],
       "csat_category": null,
-      "question_text": "The crop is subtropical in nature. A hard frost is injurious to it. It requires at least 210 frost-free days and 50 to 100 centimeters of rainfall for its growth. A light well-drained soil capable of retaining moisture is ideally suited for the cultivation of the crop.\" Which one of the following is that crop ?",
-      "question_text_hi": "“यह फसल उपोष्ण प्रकृति की है। उसके लिए कठोर पाला हानिकारक है। विकास के लिए उसे कम-से-कम 210 पाला-रहित दिनों और 50 - 100 सेंटीमीटर वर्षा की आवश्यकता पड़ती है। हल्की सुअपवाहित मृदा जिसमें नमी धारण करने की क्षमता है उसकी खेती के लिए आदर्श रूप से अनुकूल है।” यह फसल निम्नलिखित में से कौन-सी है ?",
+      "question_text": "The crop is subtropical in nature. A hard frost is injurious to it. It requires at least 210 frost-free days and 50 to 100 centimeters of rainfall for its growth. A light well-drained soil capable of retaining moisture is ideally suited for the cultivation of the crop.\" Which one of the following is that crop?",
+      "question_text_hi": "“यह फसल उपोष्ण प्रकृति की है। उसके लिए कठोर पाला हानिकारक है। विकास के लिए उसे कम-से-कम 210 पाला-रहित दिनों और 50 - 100 सेंटीमीटर वर्षा की आवश्यकता पड़ती है। हल्की सुअपवाहित मृदा जिसमें नमी धारण करने की क्षमता है उसकी खेती के लिए आदर्श रूप से अनुकूल है।” यह फसल निम्नलिखित में से कौन-सी है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -8141,8 +8125,8 @@
         "PM-KUSUM scheme technology specifications"
       ],
       "csat_category": null,
-      "question_text": "With reference to solar water pumps, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "सौर जल पंपों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to solar water pumps, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "सौर जल पंपों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -8241,7 +8225,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the current trends in the cultivation of sugarcane in India, consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "भारत में गन्ने की खेती में वर्तमान प्रवृत्तियों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text_hi": "भारत में गन्ने की खेती में वर्तमान प्रवृत्तियों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -8357,8 +8341,8 @@
         "Legume intensification"
       ],
       "csat_category": null,
-      "question_text": "In the context of India, which of the following is/are considered to be practice(s) of eco-friendly agriculture? Select the correct answer using the code given below :",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित में से किस/किन पद्धति/यों को पारिंतंत्र-अनुकूल कृषि माना जाता है ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "In the context of India, which of the following is/are considered to be practice(s) of eco-friendly agriculture? Select the correct answer using the code given below:",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित में से किस/किन पद्धति/यों को पारिंतंत्र-अनुकूल कृषि माना जाता है ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -8473,8 +8457,8 @@
         "Phosphate fertilizers"
       ],
       "csat_category": null,
-      "question_text": "What are the advantages of fertigation in agriculture? Select the correct answer using the code given below :",
-      "question_text_hi": "कृषि में फर्टीगेशन (fertigation) के क्या लाभ हैं ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "What are the advantages of fertigation in agriculture? Select the correct answer using the code given below:",
+      "question_text_hi": "कृषि में फर्टीगेशन (fertigation) के क्या लाभ हैं ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -8593,8 +8577,8 @@
         "Sillimanite"
       ],
       "csat_category": null,
-      "question_text": "Consider the following minerals : In India, which of the above is/are officially designated as major minerals? Select the correct answer using the code given below :",
-      "question_text_hi": "निम्नलिखित खनिजों पर विचार कीजिए । भारत में, उपर्युक्त में से कौन-सा/से आधिकारिक रूप से नामित प्रमुख खनिज (major minerals) हैं/हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "Consider the following minerals : In India, which of the above is/are officially designated as major minerals? Select the correct answer using the code given below:",
+      "question_text_hi": "निम्नलिखित खनिजों पर विचार कीजिए । भारत में, उपर्युक्त में से कौन-सा/से आधिकारिक रूप से नामित प्रमुख खनिज (major minerals) हैं/हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -8777,12 +8761,10 @@
       "explanation_hi": "कथन 1 गलत है क्योंकि जनवरी-मार्च के दौरान दक्षिण-पश्चिमी हिन्द महासागर में 26°C समताप रेखा की गहराई 129 मीटर नहीं होती है। कथन 2 सही है क्योंकि जनवरी-मार्च के दौरान एकत्रित OMT का उपयोग यह आकलन करने में किया जा सकता है कि मानसून में वर्षा सामान्य से कम होगी या अधिक।",
       "selection_tier": "BOUNCER",
       "trap_keywords": [
-        "129 meters",
-        "only"
+        "129 meters"
       ],
       "trap_keywords_hi": [
-        "129 मीटर",
-        "केवल"
+        "129 मीटर"
       ],
       "peer_accuracy": 31.0,
       "created_at": "2026-12-20T14:50:44Z",
@@ -8810,7 +8792,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to chemical fertilizers in India, consider the following statements:",
-      "question_text_hi": "भारत में रासायनिक उर्वरकों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text_hi": "भारत में रासायनिक उर्वरकों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -9221,7 +9203,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -9329,7 +9311,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "1",

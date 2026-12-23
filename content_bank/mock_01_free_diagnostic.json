@@ -1000,12 +1000,10 @@
       "explanation_hi": "लोक स्वास्थ्य एवं स्वच्छता और कृषि राज्य सूची (सूची II) के अंतर्गत आते हैं। वन और आर्थिक एवं सामाजिक योजना को 42वें संविधान संशोधन अधिनियम, 1976 द्वारा समवर्ती सूची (सूची III) में स्थानांतरित कर दिया गया था।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
-        "Forests",
-        "Concurrent List"
+        "Forests"
       ],
       "trap_keywords_hi": [
-        "वन",
-        "समवर्ती सूची"
+        "वन"
       ],
       "peer_accuracy": 51.6,
       "created_at": "2026-12-20T11:51:43Z",
@@ -3706,7 +3704,7 @@
         {
           "id": "2",
           "text": "The Union Finance Minister serves as the Chairperson of the GST Council, with the vote of the Central Government having a weightage of two-thirds of the total votes cast.",
-          "is_correct": true
+          "is_correct": false
         }
       ],
       "statements_hi": [
@@ -3718,7 +3716,7 @@
         {
           "id": "2",
           "text": "केंद्रीय वित्त मंत्री GST परिषद के अध्यक्ष के रूप में कार्य करते हैं, जिसमें केंद्र सरकार के वोट का भार डाले गए कुल वोटों का दो-तिहाई होता है।",
-          "is_correct": true
+          "is_correct": false
         }
       ],
       "options": [
@@ -3757,7 +3755,7 @@
           "text": "न तो 1, न ही 2"
         }
       ],
-      "correct_option": "B",
+      "correct_option": "A",
       "explanation": "Statement 1 is correct. Statement 2 is incorrect because the Central Government's vote has a weightage of one-third (1/3rd) of the total votes cast, while all state governments combined have a weightage of two-thirds (2/3rd). Therefore, only statement 1 is correct.",
       "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि केंद्र सरकार के वोट का वेटेज कुल डाले गए मतों का एक-तिहाई (1/3rd) होता है, जबकि सभी राज्य सरकारों का संयुक्त वेटेज दो-तिहाई (2/3rd) होता है। इसलिए, केवल कथन 1 सही है।",
       "selection_tier": "FIFTY_FIFTY",
@@ -3997,7 +3995,7 @@
         },
         {
           "id": "2",
-          "text": "भारत में यूरिया सब्सिडी एक पोषक तत्व-आधारित सब्सिडी (NBS) है जहां सरकार उर्वरک में निहित पोषक तत्वों के प्रति किलोग्राम एक निश्चित सब्सिडी तय करती है।",
+          "text": "भारत में यूरिया सब्सिडी एक पोषक तत्व-आधारित सब्सिडी (NBS) है जहां सरकार उर्वरक में निहित पोषक तत्वों के प्रति किलोग्राम एक निश्चित सब्सिडी तय करती है।",
           "is_correct": false
         },
         {
@@ -4907,7 +4905,7 @@
           "text": "कोई भी नहीं"
         }
       ],
-      "correct_option": "C",
+      "correct_option": "A",
       "explanation": "Statement 1 is correct: Lantana camara is a major invasive shrub in Indian forests. Statement 2 is correct: Prosopis juliflora (vilayati kikar) is an invasive tree depleting groundwater. Statement 3 is incorrect: Kaffir lily is not recognized as a major notorious invasive alien plant degrading native forest ecosystems in India on the scale of Lantana or Prosopis. Thus, only two statements are correct.",
       "explanation_hi": "कथन 1 सही है: लेंटाना कैमरा भारतीय वनों में एक प्रमुख आक्रामक झाड़ी है। कथन 2 सही है: प्रोसोपिस जूलीफ्लोरा (विलायती कीकर) एक आक्रामक पेड़ है जो भूजल को कम करता है। कथन 3 गलत है: कैफिर लिली (Kaffir lily) को भारत के प्राकृतिक वन पारिस्थितिक तंत्र को नुकसान पहुँचाने वाले प्रमुख आक्रामक पादप के रूप में मान्यता प्राप्त नहीं है। अतः केवल दो कथन सही हैं।",
       "selection_tier": "BOUNCER",
@@ -8609,10 +8607,52 @@
         "Rift valley rivers"
       ],
       "csat_category": null,
-      "question_text": "Consider the following rivers: 1. Indus 2. Brahmaputra 3. Sutlej 4. Narmada. Which of the above are classified as antecedent rivers?",
-      "question_text_hi": "निम्नलिखित नदियों पर विचार कीजिए: 1. सिंधु 2. ब्रह्मपुत्र 3. सतलुज 4. नर्मदा। उपर्युक्त में से कौन सी नदियाँ पूर्ववर्ती (antecedent) नदियों के रूप में वर्गीकृत हैं?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following rivers:\nWhich of the above are classified as antecedent rivers?",
+      "question_text_hi": "निम्नलिखित नदियों पर विचार कीजिए:\nउपर्युक्त में से कौन सी नदियाँ पूर्ववर्ती (antecedent) नदियों के रूप में वर्गीकृत हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Indus",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Brahmaputra",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Sutlej",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Narmada",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "सिंधु",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "ब्रह्मपुत्र",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "सतलुज",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "नर्मदा",
+          "is_correct": false
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -8904,7 +8944,7 @@
         "Coal fields of Gondwana"
       ],
       "csat_category": null,
-      "question_text": "Considerleft statements regarding the distribution of metallic minerals in India. How many of the above statements are correct?",
+      "question_text": "Consider the following statements regarding the distribution of metallic minerals in India. How many of the above statements are correct?",
       "question_text_hi": "भारत में धात्विक खनिजों के वितरण के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
       "statements": [
         {

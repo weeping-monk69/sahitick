@@ -134,8 +134,8 @@
         "Long wave radiation absorption"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following is correct in respect of the above statements ?",
-      "question_text_hi": "उपयुक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है ?",
+      "question_text": "Which one of the following is correct in respect of the above statements?",
+      "question_text_hi": "उपयुक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
       "statements": [
         {
           "id": "Statement-I",
@@ -232,8 +232,8 @@
         "Convection height"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following is correct in respect of the above statements ?",
-      "question_text_hi": "उपयुक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है ?",
+      "question_text": "Which one of the following is correct in respect of the above statements?",
+      "question_text_hi": "उपयुक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
       "statements": [
         {
           "id": "Statement-I",
@@ -249,7 +249,7 @@
       "statements_hi": [
         {
           "id": "कथन-I",
-          "text": "भूमध्यरेखा (इक्वेटर) पर क्षوبमंडल की मोटाई, ध्रुवों की तुलना में बहुत अधिक है।",
+          "text": "भूमध्यरेखा (इक्वेटर) पर क्षोभमंडल की मोटाई, ध्रुवों की तुलना में बहुत अधिक है।",
           "is_correct": true
         },
         {
@@ -330,8 +330,8 @@
         "Volcanic gases"
       ],
       "csat_category": null,
-      "question_text": "How many of the above are products of volcanic eruptions ?",
-      "question_text_hi": "उपर्युक्त में से कितने ज्वालामुखी उद्गारों के उत्पाद हैं ?",
+      "question_text": "How many of the above are products of volcanic eruptions?",
+      "question_text_hi": "उपर्युक्त में से कितने ज्वालामुखी उद्गारों के उत्पाद हैं?",
       "statements": [
         {
           "id": "1",
@@ -416,12 +416,8 @@
       "explanation": "Volcanic eruptions release solid fragments (pyroclastic debris, ash, and dust) as well as various gases, predominantly compounds of sulfur, nitrogen, hydrogen, and carbon dioxide. Therefore, all four listed items are products of volcanic eruptions.",
       "explanation_hi": "ज्वालामुखी उद्गारों से ठोस टुकड़े (पाइरोक्लास्टिक मलबा, राख और धूल) के साथ-साथ विभिन्न गैसें निकलती हैं, जिनमें मुख्य रूप से सल्फर, नाइट्रोजन, हाइड्रोजन और कार्बन डाइऑक्साइड के यौगिक शामिल हैं। अतः उपर्युक्त सभी चार ज्वालामुखी उद्गारों के उत्पाद हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "All four"
-      ],
-      "trap_keywords_hi": [
-        "सभी चार"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 82.1,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 3,
@@ -446,8 +442,8 @@
         "Continental vs oceanic temperature contrasts"
       ],
       "csat_category": null,
-      "question_text": "Which of the following is/are correct inference/inferences from isothermal maps in the month of January ?",
-      "question_text_hi": "जनवरी माह में समतापी रेखा-मानचित्रों (आइसोथर्म मैप) से प्राप्त कौन-सा/कौन-से निष्कर्ष सही है/हैं ?",
+      "question_text": "Which of the following is/are correct inference/inferences from isothermal maps in the month of January?",
+      "question_text_hi": "जनवरी माह में समतापी रेखा-मानचित्रों (आइसोथर्म मैप) से प्राप्त कौन-सा/कौन-से निष्कर्ष सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -544,8 +540,8 @@
         "West Africa cocoa belt"
       ],
       "csat_category": null,
-      "question_text": "Which of the following countries are well known as the two largest cocoa producers in the world ?",
-      "question_text_hi": "निम्नलिखित में से कौन-से देश विश्व के दो सबसे बड़े कोको उत्पादक के रूप में विख्यात हैं ?",
+      "question_text": "Which of the following countries are well known as the two largest cocoa producers in the world?",
+      "question_text_hi": "निम्नलिखित में से कौन-से देश विश्व के दो सबसे बड़े कोको उत्पादक के रूप में विख्यात हैं?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -617,8 +613,8 @@
         "Ghaghara, Gomati, Gandak, Kosi geographical flow sequence"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following is the correct sequence of the Himalayan rivers of Ganga in Prayagraj from west to east ?",
-      "question_text_hi": "पश्चिम से पूर्व की ओर प्रयागराज के अनुप्रवाह में गंगा में मिलने वाली हिमालय की नदियों के संदर्भ में, निम्नलिखित में से कौन-सा अनुक्रम सही है ?",
+      "question_text": "With reference to the Himalayan rivers joining the Ganga downstream of Prayagraj from West to East, which one of the following sequences is correct?",
+      "question_text_hi": "पश्चिम से पूर्व की ओर प्रयागराज के अनुप्रवाह में गंगा में मिलने वाली हिमालय की नदियों के संदर्भ में, निम्नलिखित में से कौन-सा अनुक्रम सही है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -692,8 +688,8 @@
         "Role of rain water, carbon dioxide, and oxygen in weathering"
       ],
       "csat_category": null,
-      "question_text": "Which of the following statement(s) is/are correct ?",
-      "question_text_hi": "उपयुक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है ?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
       "statements": [
         {
           "id": "Statement-I",
@@ -768,12 +764,8 @@
       "explanation": "Rainwater acts as a major agent of weathering (Statement-I). As rainwater falls, it absorbs carbon dioxide from the atmosphere forming weak carbonic acid (Statement-II) and dissolves atmospheric oxygen (Statement-III), both of which drive chemical weathering processes like carbonation and oxidation, thus explaining Statement-I.",
       "explanation_hi": "वर्षा जल चट्टानों के अपक्षय का एक प्रमुख कारक है (कथन-I)। गिरते समय वर्षा जल वायुमंडल से कार्बन डाइऑक्साइड अवशोषित कर कमजोर कार्बोनिक एसिड बनाता है (कथन-II) और वायुमंडलीय ऑक्सीजन को भी घोलता है (कथन-III), जो कार्बोनीकरण और ऑक्सीकरण जैसी रासायनिक अपक्षय प्रक्रियाओं को संचालित करते हैं, इस प्रकार कथन-I की व्याख्या करते हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "explain Statement-I"
-      ],
-      "trap_keywords_hi": [
-        "कथन-I की व्याख्या करते हैं"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 46.8,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 7,
@@ -798,8 +790,8 @@
         "Scandinavia and European geography"
       ],
       "csat_category": null,
-      "question_text": "How many of the above countries share a border with the North Sea ?",
-      "question_text_hi": "उपर्युक्त में से कितने देशों की सीमा उत्तरी समुद्र के साथ लगती है ?",
+      "question_text": "How many of the above countries share a border with the North Sea?",
+      "question_text_hi": "उपर्युक्त में से कितने देशों की सीमा उत्तरी समुद्र के साथ लगती है?",
       "statements": [
         {
           "id": "1",
@@ -915,8 +907,8 @@
         "Gerusoppa waterfall"
       ],
       "csat_category": null,
-      "question_text": "How many of the above pairs are correctly matched ?",
-      "question_text_hi": "उपयुक्त सूचना में से कितनी पंक्तियाँ सही सुमेलित हैं ?",
+      "question_text": "How many of the above pairs are correctly matched?",
+      "question_text_hi": "उपयुक्त सूचना में से कितनी पंक्तियाँ सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -1022,8 +1014,8 @@
         "Vosges, Alps, Appalachians, Andes mountain types"
       ],
       "csat_category": null,
-      "question_text": "How many of the above pairs are correctly matched ?",
-      "question_text_hi": "उपयुक्त सूचना में से कितनी पंक्तियाँ सही सुमेलित हैं ?",
+      "question_text": "How many of the above pairs are correctly matched?",
+      "question_text_hi": "उपयुक्त सूचना में से कितनी पंक्तियाँ सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -1512,12 +1504,8 @@
       "explanation": "Coriolis force is directly proportional to the wind velocity (increases with higher speed) and to the sine of the latitude (maximum at the poles where latitude is 90°, and zero/absent at the equator where latitude is 0°). Both statements are correct.",
       "explanation_hi": "कोरिऑलिस बल पवन के वेग के सीधे आनुपातिक होता है और अक्षांश की साइन (sine) के समानुपाती होता है (ध्रुवों पर अधिकतम जहाँ अक्षांश 90° है, और भूमध्य रेखा पर शून्य/अनुपस्थित जहाँ अक्षांश 0° है)। दोनों कथन सही हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "Both 1 and 2"
-      ],
-      "trap_keywords_hi": [
-        "1 और 2 दोनों"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 76.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 14,
@@ -1730,8 +1718,8 @@
         "Environmental persistence"
       ],
       "csat_category": null,
-      "question_text": "With reference to perfluoroalkyl and polyfluoroalkyl substances (PFAS) that are used in making many consumer products, consider the following statements :",
-      "question_text_hi": "अनेक उपभोक्ता उत्पादों के निर्माण के लिए प्रयुक्त होने वाले परफ्लुओरोएलिकिल और पॉलीफ्लुओरोएलिकिल पदार्थों (PFAS) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to perfluoroalkyl and polyfluoroalkyl substances (PFAS) that are used in making many consumer products, consider the following statements:",
+      "question_text_hi": "अनेक उपभोक्ता उत्पादों के निर्माण के लिए प्रयुक्त होने वाले परफ्लुओरोएलिकिल और पॉलीफ्लुओरोएलिकिल पदार्थों (PFAS) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -1838,8 +1826,8 @@
         "Biological control"
       ],
       "csat_category": null,
-      "question_text": "Consider the following : Parasitoid species are found in how many of the above kind of organisms ?",
-      "question_text_hi": "निम्नलिखित पर विचार कीजिए । उपर्युक्त जीवों के कितने प्रकार में परजीवीभ्य जातियाँ (पैरासिटॉइड स्पीशीज) पाई जाती हैं?",
+      "question_text": "Consider the following : Parasitoid species are found in how many of the above kind of organisms?",
+      "question_text_hi": "निम्नलिखित पर विचार कीजिए:\nउपर्युक्त जीवों के कितने प्रकार में परजीवीभ्य जातियाँ (पैरासिटॉइड स्पीशीज) पाई जाती हैं?",
       "statements": [
         {
           "id": "1",
@@ -1934,14 +1922,8 @@
       "explanation": "Parasitoids are insects whose larvae develop on or inside other arthropods. Parasitoid species are well known among wasps (parasitic wasps), flies (tachinid flies), and certain beetles (like rove/carabid beetles or others, but specifically parasitoids are widely known in three groups: wasps, flies, and certain beetles). Wait, official key says 'Only three'.",
       "explanation_hi": "पैरासिटॉइड कीट वे होते हैं जिनके लार्वा अन्य आर्थ्रोपोड के शरीर पर या भीतर विकसित होते हैं। पैरासिटॉइड प्रजातियाँ मुख्य रूप से ततैया (wasps), मक्खियों (flies) और कुछ भृंगों (beetles) में पाई जाती हैं।",
       "selection_tier": "BOUNCER",
-      "trap_keywords": [
-        "All five",
-        "Only two"
-      ],
-      "trap_keywords_hi": [
-        "सभी पाँच",
-        "केवल दो"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 33.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 18,
@@ -1966,8 +1948,8 @@
         "Crop science"
       ],
       "csat_category": null,
-      "question_text": "Consider the following plants . How many of the above belong to the pea family ?",
-      "question_text_hi": "निम्नलिखित पौधों पर विचार कीजिए । उपर्युक्त में से कितने मटर कुल (फैमिली) के हैं?",
+      "question_text": "Consider the following plants . How many of the above belong to the pea family?",
+      "question_text_hi": "निम्नलिखित पौधों पर विचार कीजिए:\nउपर्युक्त में से कितने मटर कुल (फैमिली) के हैं?",
       "statements": [
         {
           "id": "1",
@@ -2042,12 +2024,8 @@
       "explanation": "Groundnut (Arachis hypogaea), Horse-gram (Macrotyloma uniflorum), and Soybean (Glycine max) all belong to the Fabaceae family (legumes or pea family).",
       "explanation_hi": "मूँगफली, कुलथी (हॉर्स-ग्राम) और सोयाबीन तीनों ही फैबेसी (Fabaceae) कुल (लेग्यूमिनोसी या मटर कुल) से संबंधित हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "All three"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 45.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 19,
@@ -2072,7 +2050,7 @@
         "Animal taxonomy"
       ],
       "csat_category": null,
-      "question_text": "What are \"Cicada\", \"Froghopper\" and \"Pond skater\" ?",
+      "question_text": "What are \"Cicada\", \"Froghopper\" and \"Pond skater\"?",
       "question_text_hi": "जीव \"सिकाडा (साइकेडा), मंडूकफुदक (फ्रॉगहाँपर) और ताल-विसर्पी (पॉन्ड स्केटर)\" क्या हैं?",
       "statements": [],
       "statements_hi": [],
@@ -2148,8 +2126,8 @@
         "Consumer goods"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
       "statements": [
         {
           "id": "1",
@@ -2215,12 +2193,10 @@
       "explanation_hi": "च्यूइंग गम प्रदूषण का स्रोत है क्योंकि अधिकांश च्यूइंग गम में गम बेस के रूप में प्लास्टिक (सिंथेटिक रबर) होता है जो आसानी से बायोडिग्रेड नहीं होता।",
       "selection_tier": "MUST_DO",
       "trap_keywords": [
-        "does not explain",
         "plastic in the form of gum base"
       ],
       "trap_keywords_hi": [
-        "व्याख्या नहीं करता",
-        "गम बेस के रूप में प्लास्टिक"
+        "गोंद (गम बेस) के रूप में प्लास्टिक"
       ],
       "peer_accuracy": 68.0,
       "created_at": "2026-12-20T14:24:26Z",
@@ -2246,8 +2222,8 @@
         "Endemism"
       ],
       "csat_category": null,
-      "question_text": "Consider the following pairs . How many of the above pairs are correctly matched ?",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+      "question_text": "Consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -2322,14 +2298,8 @@
       "explanation": "Indri is found in Madagascar (not Brazil). Elk is found in North America/Eurasia (not Indonesia). Bonobo is found in the Congo Basin (not Madagascar). All pairs are incorrectly matched.",
       "explanation_hi": "इंड्री मेडागास्कर में पाया जाता है (ब्राज़ील में नहीं)। एल्ख उत्तरी अमेरिका/यूरेशिया में पाया जाता है (इंडोनेशिया में नहीं)। बोनोबो कॉन्गो बेसिन में पाया जाता है (मेडागास्कर में नहीं)। कोई भी युग्म सही नहीं है।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "None",
-        "All three"
-      ],
-      "trap_keywords_hi": [
-        "कोई नहीं",
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 42.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 23,
@@ -2354,8 +2324,8 @@
         "SDG 6"
       ],
       "csat_category": null,
-      "question_text": "With reference to the World Toilet Organization, consider the following statements . Which of the statements given above is/are correct ?",
-      "question_text_hi": "विश्व शौचालय संगठन (वर्ल्ड टॉयलेट ऑर्गेनाइजेशन) के संबंध में निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "With reference to the World Toilet Organization, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "विश्व शौचालय संगठन (वर्ल्ड टॉयलेट ऑर्गेनाइजेशन) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -2462,8 +2432,8 @@
         "IUCN Red List"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above are correct ?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कौन-से सही हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -2570,8 +2540,8 @@
         "Farmer resilience"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following is the correct description of \"100 Million Farmers\" ?",
-      "question_text_hi": "निम्नलिखित में से कौन-सा \"100 मिलियन किसानों\" का सही विवरण है ?",
+      "question_text": "Which one of the following is the correct description of \"100 Million Farmers\"?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा \"100 मिलियन किसानों\" का सही विवरण है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -2647,8 +2617,8 @@
         "Rooftop solar PV"
       ],
       "csat_category": null,
-      "question_text": "Consider the following . How many of the above are considered \"Distributed Energy Resources\" ?",
-      "question_text_hi": "निम्नलिखित पर विचार कीजिए । उपर्युक्त में से कितने \"वितरित ऊर्जा संसाधन\" माने जाते हैं ?",
+      "question_text": "Consider the following . How many of the above are considered \"Distributed Energy Resources\"?",
+      "question_text_hi": "निम्नलिखित पर विचार कीजिए:\nउपर्युक्त में से कितने \"वितरित ऊर्जा संसाधन\" माने जाते हैं?",
       "statements": [
         {
           "id": "1",
@@ -2733,12 +2703,8 @@
       "explanation": "Distributed Energy Resources (DERs) are small-scale power generation or storage systems (typically ranging from a few kilowatts to megawatts) located close to the point of consumption. Battery storage, biomass generators, fuel cells, and rooftop solar PV units all qualify as DERs.",
       "explanation_hi": "वितरित ऊर्जा संसाधन (DER) छोटे पैमाने के बिजली उत्पादन या भंडारण सिस्टम हैं जो उपभोग बिंदु के करीब स्थित होते हैं। बैटरी भंडारण, बायोमास जनरेटर, ईंधन सेल और रूफटॉप सौर पीवी यूनिट—सभी इसमें शामिल हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "All four"
-      ],
-      "trap_keywords_hi": [
-        "सभी चार"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 70.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 27,
@@ -2763,8 +2729,8 @@
         "Obligate mutualism"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following shows a unique relationship with an insect that has coevolved with it and that is the only insect that can pollinate this tree ?",
-      "question_text_hi": "निम्नलिखित में से कौन-सा एक कीट के साथ एक अद्वितीय संबंध को दर्शाता है जो इस वृक्ष के साथ सह-विकसित हुआ है और वह एकमात्र कीट है जो इस पेड़ को परागित कर सकता है ?",
+      "question_text": "Which one of the following shows a unique relationship with an insect that has coevolved with it and that is the only insect that can pollinate this tree?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा एक कीट के साथ एक अद्वितीय संबंध को दर्शाता है जो इस वृक्ष के साथ सह-विकसित हुआ है और वह एकमात्र कीट है जो इस पेड़ को परागित कर सकता है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -2839,8 +2805,8 @@
         "Amphibian toxins"
       ],
       "csat_category": null,
-      "question_text": "Consider the following . How many of the above have poisonous species among them ?",
-      "question_text_hi": "निम्नलिखित पर विचार कीजिए । उपर्युक्त में से कितने में विषाक्त जातियाँ हैं ?",
+      "question_text": "Consider the following . How many of the above have poisonous species among them?",
+      "question_text_hi": "निम्नलिखित पर विचार कीजिए:\nउपर्युक्त में से कितने में विषाक्त जातियाँ हैं?",
       "statements": [
         {
           "id": "1",
@@ -2946,8 +2912,8 @@
         "Red sanders distribution"
       ],
       "csat_category": null,
-      "question_text": "Consider the following . How many of the above trees are actually native to India ?",
-      "question_text_hi": "निम्नलिखित पर विचार कीजिए । उपर्युक्त में से कितने वृक्ष वास्तव में भारत के देशी वृक्ष हैं ?",
+      "question_text": "Consider the following . How many of the above trees are actually native to India?",
+      "question_text_hi": "निम्नलिखित पर विचार कीजिए:\nउपर्युक्त में से कितने वृक्ष वास्तव में भारत के देशी वृक्ष हैं?",
       "statements": [
         {
           "id": "1",
@@ -3054,7 +3020,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to radioisotope thermoelectric generators (RTGs), consider the following statements:",
-      "question_text_hi": "विकिरण समस्थानिक ताप-वैद्युत जेनरेटरों (RTGs) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text_hi": "विकिरण समस्थानिक ताप-वैद्युत जेनरेटरों (RTGs) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -3161,10 +3127,32 @@
         "Massive stars nuclear fusion rates"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements :\nStatement-I : Giant stars live much longer than dwarf stars.\nStatement-II : Compared to dwarf stars, giant stars have a greater rate of nuclear reactions.\nWhich one of the following is correct in respect of the above statements ?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :\nकथन-I :\nबृहत तारे वामन तारों की तुलना में अधिक समय तक अस्तित्व में बने रहते हैं।\nकथन-II :\nवामन तारों की तुलना में, बृहत तारों में नाभिकीय अभिक्रियाओं की उच्चतर दर होती है।\nउपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है ?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
+      "statements": [
+        {
+          "id": "Statement-I",
+          "text": "Giant stars live much longer than dwarf stars.",
+          "is_correct": false
+        },
+        {
+          "id": "Statement-II",
+          "text": "Compared to dwarf stars, giant stars have a greater rate of nuclear reactions.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "कथन-I",
+          "text": "बृहत तारे वामन तारों की तुलना में अधिक समय तक अस्तित्व में बने रहते हैं।",
+          "is_correct": false
+        },
+        {
+          "id": "कथन-II",
+          "text": "वामन तारों की तुलना में, बृहत तारों में नाभिकीय अभिक्रियाओं की उच्चतर दर होती है।",
+          "is_correct": true
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -3236,8 +3224,8 @@
         "Blood vessel dilation"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following is synthesised in human body that dilates blood vessels and increases blood flow ?",
-      "question_text_hi": "निम्नलिखित में से कौन-सा, मानव शरीर में संश्लेषित होता है जो रक्त वाहिकाओं को विस्तारित करता है और रक्त प्रवाह को बढ़ाता है ?",
+      "question_text": "Which one of the following is synthesised in human body that dilates blood vessels and increases blood flow?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा, मानव शरीर में संश्लेषित होता है जो रक्त वाहिकाओं को विस्तारित करता है और रक्त प्रवाह को बढ़ाता है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -3311,8 +3299,8 @@
         "Animal migration tracking"
       ],
       "csat_category": null,
-      "question_text": "Consider the following activities : In how many of the above activities can the radars be used ?",
-      "question_text_hi": "निम्नलिखित गतिविधियों पर विचार कीजिए । उपर्युक्त में से कितनी गतिविधियों में रडारों का उपयोग किया जा सकता है?",
+      "question_text": "Consider the following activities : In how many of the above activities can the radars be used?",
+      "question_text_hi": "निम्नलिखित गतिविधियों पर विचार कीजिए:\nउपर्युक्त में से कितनी गतिविधियों में रडारों का उपयोग किया जा सकता है?",
       "statements": [
         {
           "id": "1",
@@ -3387,12 +3375,8 @@
       "explanation": "Radars are widely used in meteorology to monitor precipitation (weather radar) and in biology/ecology to track animal and bird migration. However, narcotics detection relies on chemical sniffers, X-rays, or spectrometry, not radar.",
       "explanation_hi": "मौसम विज्ञान में वर्षण के मॉनीटरन के लिए (वेदर रडार) और पारिस्थितिकी में पशुओं/पक्षियों के प्रवास पर नज़र रखने के लिए रडार का उपयोग किया जाता है। किंतु नार्कोटिक्स (स्वापक पदार्थों) की पहचान के लिए एक्स-रे या रासायनिक परीक्षण का उपयोग होता है, रडार का नहीं। अत: केवल दो सही हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "Only two"
-      ],
-      "trap_keywords_hi": [
-        "केवल दो"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 70.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 34,
@@ -3419,8 +3403,8 @@
         "MiG-29 generation"
       ],
       "csat_category": null,
-      "question_text": "Consider the following aircraft . How many of the above are considered fifth generation fighter aircraft ?",
-      "question_text_hi": "निम्नलिखित विमानों पर विचार कीजिए । उपर्युक्त में से कितने पाँचवीं पीढ़ी के लड़ाकू विमान माने जाते हैं?",
+      "question_text": "Consider the following aircraft . How many of the above are considered fifth generation fighter aircraft?",
+      "question_text_hi": "निम्नलिखित विमानों पर विचार कीजिए:\nउपर्युक्त में से कितने पाँचवीं पीढ़ी के लड़ाकू विमान माने जाते हैं?",
       "statements": [
         {
           "id": "1",
@@ -3495,12 +3479,8 @@
       "explanation": "Rafale is a 4.5-generation fighter aircraft, MiG-29 is a 4th-generation aircraft, and Tejas MK-1 is a 4.5-generation light combat aircraft. None of them are 5th-generation stealth fighters (like F-22, F-35, or J-20).",
       "explanation_hi": "राफेल 4.5 पीढ़ी का लड़ाकू विमान है, MiG-29 चौथी पीढ़ी का है, और तेजस MK-1 भी 4.5 पीढ़ी का हल्का लड़ाकू विमान है। इनमें से कोई भी पाँचवीं पीढ़ी (स्टील्थ तकनीक वाले) का लड़ाकू विमान नहीं है। अतः 'कोई नहीं' (None) सही है।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "None"
-      ],
-      "trap_keywords_hi": [
-        "कोई नहीं"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 76.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 35,
@@ -3526,7 +3506,7 @@
         "Industrial lubricants"
       ],
       "csat_category": null,
-      "question_text": "Which of the following use hydrogels ?",
+      "question_text": "Which of the following use hydrogels?",
       "question_text_hi": "निम्नलिखित में से किनमें हाइड्रोजेलों का प्रयोग होता है?",
       "statements": [
         {
@@ -3633,8 +3613,8 @@
         "Water vapor emission"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following is the exhaust emission coming out from hydrogen fuel cell electric vehicles ?",
-      "question_text_hi": "निम्नलिखित में से कौन-सा हाइड्रोजन द्वारा चालित फ्यूल सेल इलेक्ट्रिक वाहनों से निकलने वाला निर्वातक नली उत्सर्जन है ?",
+      "question_text": "Which one of the following is the exhaust emission coming out from hydrogen fuel cell electric vehicles?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा हाइड्रोजन द्वारा चालित फ्यूल सेल इलेक्ट्रिक वाहनों से निकलने वाला निर्वातक नली उत्सर्जन है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -3708,7 +3688,7 @@
         "Grid stability"
       ],
       "csat_category": null,
-      "question_text": "Recently, the term \"Pumped-Storage Hydropower\" is comprehended and commonly referred to as which of the following in news ?",
+      "question_text": "Recently, the term \"Pumped-Storage Hydropower\" is comprehended and commonly referred to as which of the following in news?",
       "question_text_hi": "हाल ही में, \"पंप्ड-स्टोरेज हाइड्रोपावर\" शब्द की वास्तव में और समुचित रूप से निम्नलिखित में से किससे संदर्भ में चर्चा की गई है?",
       "statements": [],
       "statements_hi": [],
@@ -3783,7 +3763,7 @@
         "Bioreactor applications"
       ],
       "csat_category": null,
-      "question_text": "The term \"Membrane Bioreactors\" is often discussed in the context of ?",
+      "question_text": "The term \"Membrane Bioreactors\" is often discussed in the context of?",
       "question_text_hi": "\"मेम्ब्रेन बायोरिएक्टरों\" की चर्चा प्रायः किस संदर्भ में की जाती है?",
       "statements": [],
       "statements_hi": [],
@@ -3858,8 +3838,8 @@
         "Interbank borrowing"
       ],
       "csat_category": null,
-      "question_text": "With reference to the Indian economy, what are \"Collateralized Borrowing and Lending Obligations (CBLOs)\" ?",
-      "question_text_hi": "भारतीय अर्थव्यवस्था के संदर्भ में, “संपार्श्विकीकृत उधार लेन-देन संबंधी दायित्व” निम्नलिखित में से किसके लिखित (इंस्ट्रूमेंट) हैं?",
+      "question_text": "With reference to the Indian economy, \"Collateral Borrowing and Lending Obligations\" are the instruments of:",
+      "question_text_hi": "भारतीय अर्थव्यवस्था के संदर्भ में, “संपार्श्विकीकृत उधार लेन-देन संबंधी दायित्व” निम्नलिखित में से किसके लिखत (इंस्ट्रूमेंट) हैं?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -3933,7 +3913,7 @@
         "Childbearing age"
       ],
       "csat_category": null,
-      "question_text": "How is the Total Fertility Rate in an economy defined ?",
+      "question_text": "How is the Total Fertility Rate in an economy defined?",
       "question_text_hi": "किसी अर्थव्यवस्था में कुल प्रजनन दर को किस रूप में परिभाषित किया जाता है?",
       "statements": [],
       "statements_hi": [],
@@ -4008,8 +3988,8 @@
         "Retail Direct Scheme"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements :",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "Consider the following statements:",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -4220,8 +4200,8 @@
         "Definition of financial instruments"
       ],
       "csat_category": null,
-      "question_text": "Consider the following:",
-      "question_text_hi": "निम्नलिखित पर विचार कीजिए :",
+      "question_text": "Consider the following:\nWhich of the above is/are considered financial instruments?",
+      "question_text_hi": "निम्नलिखित पर विचार कीजिए:\nउपर्युक्त में से कौन-सा/कौन-से वित्तीय लिखत (फाइनेंशियल इंस्ट्रूमेंट) माना जाता है/माने जाते हैं?",
       "statements": [
         {
           "id": "1",
@@ -4328,7 +4308,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the sectors of the Indian economy, consider the following pairs:",
-      "question_text_hi": "भारतीय अर्थव्यवस्था के सेक्टरों के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए :",
+      "question_text_hi": "भारतीय अर्थव्यवस्था के सेक्टरों के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -4444,8 +4424,8 @@
         "Biomass utilization"
       ],
       "csat_category": null,
-      "question_text": "Consider the following materials:",
-      "question_text_hi": "निम्नलिखित सामग्रियों पर विचार कीजिए :",
+      "question_text": "Consider the following materials:\nWhich of the above can be used as feedstock for producing Sustainable Aviation Fuel?",
+      "question_text_hi": "निम्नलिखित सामग्रियों पर विचार कीजिए:\nसंधारणीय विमानन ईंधन (Sustainable Aviation Fuel) के उत्पादन के लिए फीडस्टॉक के रूप में उपर्युक्त में से किसका उपयोग किया जा सकता है?",
       "statements": [
         {
           "id": "1",
@@ -4562,8 +4542,8 @@
         "Fixed capital in production"
       ],
       "csat_category": null,
-      "question_text": "With reference to physical capital in Indian economy, consider the following pairs . How many of the above pairs are correctly matched ?",
-      "question_text_hi": "भारतीय अर्थव्यवस्था में भौतिक पूँजी के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त युग्मों में से कितने सही सुमेलित हैं ?",
+      "question_text": "With reference to physical capital in Indian economy, consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "भारतीय अर्थव्यवस्था में भौतिक पूँजी के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -4680,8 +4660,8 @@
         "Interoperable 3D networks"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following words/phrases is most appropriately used to denote \"an interoperable network of 3D virtual worlds that can be accessed simultaneously by millions of users, who can exert property rights over virtual items\" ?",
-      "question_text_hi": "निम्नलिखित में से कौन-सा शब्द/वाक्यांश का उपयोग \"3D आभासी (वर्जुअल) दुनिया के एक इंटरऑपरेबल नेटवर्क, जिसे ऐसे लाखों उपयोगकर्ताओं द्वारा एक साथ एक्सेस किया जा सकता है, जो आभासी (वर्जुअल) वस्तुओं पर संपत्ति के अधिकारों का प्रयोग कर सकते हैं\" को द्योतित करने के लिए सर्वाधिक उपयुक्त रूप से किया जाता है ?",
+      "question_text": "Which one of the following words/phrases is most appropriately used to denote \"an interoperable network of 3D virtual worlds that can be accessed simultaneously by millions of users, who can exert property rights over virtual items\"?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा शब्द/वाक्यांश का उपयोग \"3D आभासी (वर्जुअल) दुनिया के एक इंटरऑपरेबल नेटवर्क, जिसे ऐसे लाखों उपयोगकर्ताओं द्वारा एक साथ एक्सेस किया जा सकता है, जो आभासी (वर्जुअल) वस्तुओं पर संपत्ति के अधिकारों का प्रयोग कर सकते हैं\" को द्योतित करने के लिए सर्वाधिक उपयुक्त रूप से किया जाता है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -4754,18 +4734,18 @@
         "Board composition"
       ],
       "csat_category": null,
-      "question_text": "With reference to the rule/rules imposed by the Reserve Bank of India while treating foreign banks, consider the following statements :",
-      "question_text_hi": "विदेशी बैंकों के साथ व्यवहार करते समय भारतीय रिज़र्व बैंक द्वारा अधिरोपित नियम/नियमों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to the rule/rules imposed by the Reserve Bank of India while treating foreign banks, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "विदेशी बैंकों के साथ व्यवहार करते समय भारतीय रिज़र्व बैंक द्वारा अधिरोपित नियम/नियमों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "There is no minimum capital requirement for wholly owned banking subsidiaries in India, at least 50% of the board members should be Indian nationals.",
+          "text": "There is no minimum capital requirement for wholly owned banking subsidiaries in India.",
           "is_correct": false
         },
         {
           "id": "2",
           "text": "For wholly owned banking subsidiaries in India, at least 50% of the board members should be Indian nationals.",
-          "is_correct": true
+          "is_correct": false
         }
       ],
       "statements_hi": [
@@ -4777,7 +4757,7 @@
         {
           "id": "2",
           "text": "भारत में पूर्ण स्वामित्व वाले सहायक बैंकों (बैंकिंग सब्सिडियरीज़) के लिए, बोर्ड सदस्यों के कम-से-कम 50% भारतीय नागरिक होने चाहिए।",
-          "is_correct": true
+          "is_correct": false
         }
       ],
       "options": [
@@ -4850,8 +4830,8 @@
         "Minimum spending rules"
       ],
       "csat_category": null,
-      "question_text": "With reference to Corporate Social Responsibility (CSR) rules in India, consider the following statements :",
-      "question_text_hi": "भारत में निगम सामाजिक उत्तरदायित्व (CSR) नियमों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to Corporate Social Responsibility (CSR) rules in India, consider the following statements:",
+      "question_text_hi": "भारत में निगम सामाजिक उत्तरदायित्व (CSR) नियमों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -4946,10 +4926,32 @@
         "US Treasury bonds"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements :\nStatement-I:\nIf the United States of America (USA) defaults on its debt, holders of US Treasury bonds will not be able to use their claims to get paid.\nStatement-II:\nThe debt of the USA government is not backed by any tangible (hard) assets, but is supported only by the faith of the government.\nWhich one of the following is correct in respect of the above statements ?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :\nकथन-I :\nयदि संयुक्त राज्य अमेरिका (USA) अपने ऋण पर चूक करता है, तो US ट्रेजरी बॉण्डों के धारक भुगतान प्राप्त करने के लिए अपने दावों का प्रयोग नहीं कर पाएँगे।\nकथन-II :\nUSA सरकार का ऋण कोई मूर्त (हार्ड) परिसंपत्तियों द्वारा समर्थित नहीं है, बल्कि केवल सरकार के विश्वास से समर्थित है।\nउपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है ?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
+      "statements": [
+        {
+          "id": "Statement-I",
+          "text": "If the United States of America (USA) defaults on its debt, holders of US Treasury bonds will not be able to use their claims to get paid.",
+          "is_correct": true
+        },
+        {
+          "id": "Statement-II",
+          "text": "The debt of the USA government is not backed by any tangible (hard) assets, but is supported only by the faith of the government.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "कथन-I",
+          "text": "यदि संयुक्त राज्य अमेरिका (USA) अपने ऋण पर चूक करता है, तो US ट्रेजरी बॉण्डों के धारक भुगतान प्राप्त करने के लिए अपने दावों का प्रयोग नहीं कर पाएँगे।",
+          "is_correct": true
+        },
+        {
+          "id": "कथन-II",
+          "text": "USA सरकार का ऋण कोई मूर्त (हार्ड) परिसंपत्तियों द्वारा समर्थित नहीं है, बल्कि केवल सरकार के विश्वास से समर्थित है।",
+          "is_correct": true
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -5020,8 +5022,8 @@
         "Risk distribution among lenders"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which one of the following is correct in respect of the above statements ?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है ?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
       "statements": [
         {
           "id": "I",
@@ -5037,7 +5039,7 @@
       "statements_hi": [
         {
           "id": "I",
-          "text": "सामूहिक उधार बहु उधारदाताओं के मध्य उधारकर्ता के चूक (डिफ़ाल्ट) का जोखिम बढ़ाता है। (Note: spreads/reduces concentration risk)",
+          "text": "सामूहिक उधार बहु उधारदाताओं के मध्य उधारकर्ता के चूक (डिफ़ाल्ट) के जोखिम को फैलाता है।",
           "is_correct": true
         },
         {
@@ -5116,8 +5118,8 @@
         "Convertibility with commercial bank money"
       ],
       "csat_category": null,
-      "question_text": "With reference to the digital rupee, consider the following statements :",
-      "question_text_hi": "डिजिटल रुपए के संबंध में निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to the digital rupee, consider the following statements:",
+      "question_text_hi": "डिजिटल रुपए के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -5233,8 +5235,8 @@
         "Tathagata"
       ],
       "csat_category": null,
-      "question_text": "With reference to ancient India, Gautama Buddha was generally known by which of the following epithets ? Select the correct answer using the code given below :",
-      "question_text_hi": "प्राचीन भारत के संदर्भ में, गौतम बुद्ध को सामान्यतः निम्नलिखित में से किन उपनामों से जाना जाता था ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "With reference to ancient India, Gautama Buddha was generally known by which of the following epithets ? Select the correct answer using the code given below:",
+      "question_text_hi": "प्राचीन भारत के संदर्भ में, गौतम बुद्ध को सामान्यतः निम्नलिखित में से किन उपनामों से जाना जाता था ? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -5339,8 +5341,8 @@
         "Inamgaon, Mangadu, Salihundam"
       ],
       "csat_category": null,
-      "question_text": "Consider the following information : In which of the above rows is the given information correctly matched ?",
-      "question_text_hi": "निम्नलिखित सूचना पर विचार कीजिए । उपर्युक्त में से कौन-सी पंक्तियों में दी गई सूचना सही सुमेलित है ?",
+      "question_text": "Consider the following information : In which of the above rows is the given information correctly matched?",
+      "question_text_hi": "निम्नलिखित सूचना पर विचार कीजिए:\nउपर्युक्त में से कौन-सी पंक्तियों में दी गई सूचना सही सुमेलित है?",
       "statements": [
         {
           "id": "1",
@@ -5360,7 +5362,7 @@
         {
           "id": "4",
           "text": "Salihundam | Andhra Pradesh | Rock-cut cave shrines",
-          "is_correct": true
+          "is_correct": false
         }
       ],
       "statements_hi": [
@@ -5382,7 +5384,7 @@
         {
           "id": "4",
           "text": "सालिहुंडम | आंध्र प्रदेश | शैलकृत गुफा मंदिर",
-          "is_correct": true
+          "is_correct": false
         }
       ],
       "options": [
@@ -5414,7 +5416,7 @@
         },
         {
           "key": "C",
-          "text": "3 and 4 (3 और 4)"
+          "text": "3 और 4"
         },
         {
           "key": "D",
@@ -5455,8 +5457,8 @@
         "Medieval Deccan sultanates and Portuguese trade"
       ],
       "csat_category": null,
-      "question_text": "Who of the following rulers of medieval India gave permission to the Portuguese to build a fort at Bhatkal ?",
-      "question_text_hi": "मध्यकालीन भारत के निम्नलिखित शासकों में से किसने पुर्तगालियों को भटकल में एक किला बनाने की अनुमति दी थी ?",
+      "question_text": "Who of the following rulers of medieval India gave permission to the Portuguese to build a fort at Bhatkal?",
+      "question_text_hi": "मध्यकालीन भारत के निम्नलिखित शासकों में से किसने पुर्तगालियों को भटकल में एक किला बनाने की अनुमति दी थी?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -5529,8 +5531,8 @@
         "Ryotwari Settlement association with Thomas Munro"
       ],
       "csat_category": null,
-      "question_text": "With reference to revenue collection by Cornwallis, consider the following statements . Which of the statements given above is/are correct ?",
-      "question_text_hi": "कॉर्नवालिस द्वारा राजस्व संग्रहण के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं ?",
+      "question_text": "With reference to revenue collection by Cornwallis, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "कॉर्नवालिस द्वारा राजस्व संग्रहण के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -5627,8 +5629,8 @@
         "Chronology of Vedic texts, Upanishads, and Puranas"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct ?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं ?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -5726,7 +5728,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -5970,7 +5972,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the Government of India Act, 1935, consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "भारत सरकार अधिनियम, 1935 के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "question_text_hi": "भारत सरकार अधिनियम, 1935 के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -6215,7 +6217,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following properties included in the World Heritage List of UNESCO. How many of the above properties were included in the year 2023?",
-      "question_text_hi": "यूनेस्को (UNESCO) द्वारा जारी विश्व धरोहर सूची में शामिल की गई निम्नलिखित संपत्तियों पर विचार कीजिए । उपर्युक्त में से कितनी संपत्तियों को वर्ष 2023 में शामिल किया गया ?",
+      "question_text_hi": "यूनेस्को (UNESCO) द्वारा जारी विश्व धरोहर सूची में शामिल की गई निम्नलिखित संपत्तियों पर विचार कीजिए:\nउपर्युक्त में से कितनी संपत्तियों को वर्ष 2023 में शामिल किया गया?",
       "statements": [
         {
           "id": "1",
@@ -6329,22 +6331,22 @@
         "Addition, variation, repeal"
       ],
       "csat_category": null,
-      "question_text": "According to Article 368 of the Constitution of India, Parliament may amend by way of addition, variation or repeal any provision of the Constitution in accordance with the procedure laid down in this Article?",
+      "question_text": "As per Article 368 of the Constitution of India, the Parliament may amend any provision of the Constitution by way of:\nSelect the correct answer using the code given below.",
       "question_text_hi": "भारत के संविधान के अनुच्छेद 368 के अनुसार, संसद निम्नलिखित में से किनके द्वारा संविधान के किसी उपबंध में संशोधन कर सकेगी?",
       "statements": [
         {
           "id": "1",
-          "text": "Addition (परिवर्धन)",
+          "text": "Addition",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "Variation (परिवर्तन)",
+          "text": "Variation",
           "is_correct": true
         },
         {
           "id": "3",
-          "text": "Repeal (निरसन)",
+          "text": "Repeal",
           "is_correct": true
         }
       ],
@@ -6436,7 +6438,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following countries. Which of the following countries are often cited in the media for their low birth rates, or aging/shrinking populations?",
-      "question_text_hi": "निम्नलिखित देशों पर विचार कीजिए । उपर्युक्त में से किन देशों का उल्लेख प्रायः मीडिया में उनकी निम्न जन्म दर, अथवा वृद्धोन्मुख जनसंख्या अथवा हासमान जनसंख्या के लिए किया जाता है?",
+      "question_text_hi": "निम्नलिखित देशों पर विचार कीजिए:\nउपर्युक्त में से किन देशों का उल्लेख प्रायः मीडिया में उनकी निम्न जन्म दर, अथवा वृद्धोन्मुख जनसंख्या अथवा हासमान जनसंख्या के लिए किया जाता है?",
       "statements": [
         {
           "id": "1",
@@ -6562,7 +6564,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to Money Bills in Parliament, which of the following statements are correct? Select the correct answer using the code given below:",
-      "question_text_hi": "संसद में धन विधेयक के संबंध में निम्नलिखित कथनों में से कौन-से सही हैं? नीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए :",
+      "question_text_hi": "संसद में धन विधेयक के संबंध में निम्नलिखित कथनों में से कौन-से सही हैं? नीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -6677,8 +6679,8 @@
         "Defence personnel structure"
       ],
       "csat_category": null,
-      "question_text": "Which of the following is/are correctly matched in terms of equivalent rank in the three services of Indian Defence forces ?",
-      "question_text_hi": "निम्नलिखित में से कौन-सा/कौन-से, भारतीय सशस्त्र सेना की तीनों सेवाओं में समकक्ष रैंक के संदर्भ में सही सुमेलित है/हैं ?",
+      "question_text": "Which of the following is/are correctly matched in terms of equivalent rank in the three services of Indian Defence forces?",
+      "question_text_hi": "निम्नलिखित में से कौन-सा/कौन-से, भारतीय सशस्त्र सेना की तीनों सेवाओं में समकक्ष रैंक के संदर्भ में सही सुमेलित है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -6763,12 +6765,8 @@
       "explanation": "Major in Army is equivalent to Squadron Leader in Air Force and Lieutenant Commander in Navy (Pair 3 is correct). In Pair 1, Brigadier corresponds to Air Commodore and Commodore (not Commander). In Pair 2, Major General corresponds to Air Vice Marshal and Rear Admiral (not Vice Admiral). In Pair 4, Lieutenant Colonel corresponds to Wing Commander and Commander (not Group Captain and Captain).",
       "explanation_hi": "थल सेना में मेजर, वायु सेना में स्क्वाड्रन लीडर और नौसेना में लेफ्टिनेंट कमांडर के समकक्ष होता है (अतः युग्म 3 सही है)। ब्रिगेडियर, एयर कमोडोर और कमोडोर के समकक्ष होता है। मेजर जनरल, एयर वाइस मार्शल और रियर एडमिरल के समकक्ष होता है। लेफ्टिनेंट कर्नल, विंग कमांडर और कमांडर के समकक्ष होता है। अतः केवल 3 सही है।",
       "selection_tier": "BOUNCER",
-      "trap_keywords": [
-        "3 only"
-      ],
-      "trap_keywords_hi": [
-        "केवल 3"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 31.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 69,
@@ -6793,8 +6791,8 @@
         "Amendments in 2002"
       ],
       "csat_category": null,
-      "question_text": "The North Eastern Council (NEC) was established by the North Eastern Council Act, 1971. Subsequent to the amendment of NEC Act in 2002, the Council comprises which of the following members ?",
-      "question_text_hi": "पूर्वोत्तर परिषद् (NEC) की स्थापना पूर्वोत्तर परिषद् अधिनियम, 1971 द्वारा की गई थी। वर्ष 2002 में NEC अधिनियम में संशोधन के बाद, परिषद् में निम्नलिखित में से किन-किन सदस्यों को शामिल किया गया है ?",
+      "question_text": "The North Eastern Council (NEC) was established by the North Eastern Council Act, 1971. Subsequent to the amendment of NEC Act in 2002, the Council comprises which of the following members?",
+      "question_text_hi": "पूर्वोत्तर परिषद् (NEC) की स्थापना पूर्वोत्तर परिषद् अधिनियम, 1971 द्वारा की गई थी। वर्ष 2002 में NEC अधिनियम में संशोधन के बाद, परिषद् में निम्नलिखित में से किन-किन सदस्यों को शामिल किया गया है?",
       "statements": [
         {
           "id": "1",
@@ -6879,18 +6877,14 @@
       "explanation": "Following the 2002 amendment of the North Eastern Council Act, 1971, the Council consists of the Governors and Chief Ministers of the constituent States (Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, and Tripura) and three members nominated by the President. The Union Home Minister is the Chairman of the NEC (and DoNER Minister is Vice-Chairman), but not a voting member of the Council under the composition described in this specific formulation, making statements 1, 2, and 3 correct.",
       "explanation_hi": "पूर्वोत्तर परिषद् अधिनियम, 1971 के वर्ष 2002 के संशोधन के अनुसार, परिषद् में संघटक राज्यों के राज्यपाल तथा मुख्यमंत्री और भारत के राष्ट्रपति द्वारा नामित तीन सदस्य शामिल हैं। केंद्रीय गृह मंत्री इस परिषद् के पदेन अध्यक्ष (Chairman) होते हैं, न कि अधिनियम द्वारा विनिर्दिष्ट साधारण सदस्य। अतः 1, 2 और 3 सही हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "1, 2, 3 and 4"
-      ],
-      "trap_keywords_hi": [
-        "1, 2, 3 और 4"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 45.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 70,
       "official_key_status": "OFFICIAL",
       "signal_tags": [
-        "TECH_ECOLOGY_SCHEME_SCOPE"
+        "FACT_DATA_SWAP_TRAP"
       ]
     },
     {
@@ -6909,8 +6903,8 @@
         "Commissions constituted till date"
       ],
       "csat_category": null,
-      "question_text": "How many Delimitation Commissions have been constituted by the Government of India till December 2023 ?",
-      "question_text_hi": "दिसंबर 2023 तक भारत सरकार द्वारा कितने परिसीमन आयोग गठित किए गए हैं ?",
+      "question_text": "How many Delimitation Commissions have been constituted by the Government of India till December 2023?",
+      "question_text_hi": "दिसंबर 2023 तक भारत सरकार द्वारा कितने परिसीमन आयोग गठित किए गए हैं?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -6953,12 +6947,8 @@
       "explanation": "Four Delimitation Commissions have been constituted in India under the Delimitation Commission Acts of 1952, 1962, 1972, and 2002 (under Justice Ranjana Desai).",
       "explanation_hi": "भारत सरकार द्वारा अब तक चार परिसीमन आयोग (वर्ष 1952, 1962, 1972 और 2002 के अधिनियमों के तहत) गठित किए गए हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "Three"
-      ],
-      "trap_keywords_hi": [
-        "तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 68.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 71,
@@ -6983,8 +6973,8 @@
         "Languages of the Eighth Schedule"
       ],
       "csat_category": null,
-      "question_text": "The Constitution (71st Amendment) Act, 1992 amends the Eighth Schedule to the Constitution to include which of the following languages ?",
-      "question_text_hi": "संविधान (71वें संशोधन) अधिनियम, 1992 के द्वारा निम्नलिखित में से किस भाषा को शामिल करने के लिए संविधान की आठवीं अनुसूची में संशोधन किया गया था ?",
+      "question_text": "The Constitution (71st Amendment) Act, 1992 amends the Eighth Schedule to the Constitution to include which of the following languages?",
+      "question_text_hi": "संविधान (71वें संशोधन) अधिनियम, 1992 के द्वारा निम्नलिखित में से किस भाषा को शामिल करने के लिए संविधान की आठवीं अनुसूची में संशोधन किया गया था?",
       "statements": [
         {
           "id": "1",
@@ -7100,8 +7090,8 @@
         "Congress for Democracy"
       ],
       "csat_category": null,
-      "question_text": "Consider the following pairs . How many of the above are correctly matched ?",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त में से कितने सही सुमेलित हैं ?",
+      "question_text": "Consider the following pairs:\nHow many of the above are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त में से कितने सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -7186,14 +7176,8 @@
       "explanation": "Pair 1 is correctly matched (Bharatiya Jana Sangh was founded by Dr. Shyama Prasad Mukherjee in 1951). Pair 3 is correctly matched (Congress for Democracy was founded by Jagjivan Ram in 1977). Pair 2 is incorrectly matched (Socialist Party was founded by leaders like Acharya Narendra Dev, Jayaprakash Narayan, etc., not C. Rajagopalachari). Pair 4 is incorrectly matched (Swatantra Party was founded by C. Rajagopalachari, not Acharya Narendra Dev). Therefore, only two pairs are correctly matched.",
       "explanation_hi": "युग्म 1 सही सुमेलित है (भारतीय जन संघ की स्थापना डॉ. श्यामा प्रसाद मुखर्जी ने की थी)। युग्म 3 सही सुमेलित है (कांग्रेस फॉर डेमोक्रेसी की स्थापना जगजीवन राम ने की थी)। युग्म 2 गलत है (सोशलिस्ट पार्टी के नेता आचार्य नरेंद्र देव, जयप्रकाश नारायण आदि थे)। युग्म 4 गलत है (स्वतंत्र पार्टी के संस्थापक सी. राजगोपालाचारी थे)। अतः केवल दो युग्म सही सुमेलित हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "Only two",
-        "Only three"
-      ],
-      "trap_keywords_hi": [
-        "केवल दो",
-        "केवल तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 48.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 73,
@@ -7219,8 +7203,8 @@
         "Part XX Amendment of Constitution"
       ],
       "csat_category": null,
-      "question_text": "Which of the following statements are correct about the Constitution of India ? Select the answer using the code given below :",
-      "question_text_hi": "भारत के संविधान के संबंध में निम्नलिखित में से कौन-से सही हैं? नीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए :",
+      "question_text": "Which of the following statements are correct about the Constitution of India ? Select the answer using the code given below:",
+      "question_text_hi": "भारत के संविधान के संबंध में निम्नलिखित में से कौन-से सही हैं? नीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -7325,7 +7309,7 @@
         "Inter-state trade, Corporation tax"
       ],
       "csat_category": null,
-      "question_text": "Which one of the following statements is correct as per the Constitution of India ?",
+      "question_text": "Which one of the following statements is correct as per the Constitution of India?",
       "question_text_hi": "भारत के संविधान के अनुसार निम्नलिखित में से कौन-सा कथन सही है?",
       "statements": [],
       "statements_hi": [],
@@ -7369,14 +7353,8 @@
       "explanation": "Inter-state quarantine is Entry 81 in the Union List. Inter-state trade and commerce, migration, etc., have Union List aspects or involve Parliament regulation. Corporation tax is a Union List subject.",
       "explanation_hi": "संविधान की सातवीं अनुसूची की संघ सूची के अंतर्गत 'अंतर्राज्यीय संगरोध' (Inter-State quarantine) एक संघ विषय (Entry 81) है।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "Union subject",
-        "State subject"
-      ],
-      "trap_keywords_hi": [
-        "संघ विषय",
-        "राज्य विषय"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 41.6,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 75,
@@ -7401,7 +7379,7 @@
         "Right to Life and Personal Liberty"
       ],
       "csat_category": null,
-      "question_text": "Under which of the following Articles of the Constitution of India, has the Supreme Court of India placed the Right to Privacy ?",
+      "question_text": "Under which of the following Articles of the Constitution of India, has the Supreme Court of India placed the Right to Privacy?",
       "question_text_hi": "भारत के उच्चतम न्यायालय ने निजता के अधिकार को भारत के संविधान के निम्नलिखित में से किस अनुच्छेद के अंतर्गत रखा है?",
       "statements": [],
       "statements_hi": [],
@@ -7475,8 +7453,8 @@
         "Military Advisor"
       ],
       "csat_category": null,
-      "question_text": "What are the duties of the Chief of Defence Staff (CDS) as Head of the Department of Military Affairs ? Select the correct answer using the code given below :",
-      "question_text_hi": "सैन्य कार्य विभाग के प्रमुख के रूप में चीफ ऑफ़ डिफेंस स्टाफ (CDS) के कर्तव्य कौन-से हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+      "question_text": "What are the duties of the Chief of Defence Staff (CDS) as Head of the Department of Military Affairs ? Select the correct answer using the code given below:",
+      "question_text_hi": "सैन्य कार्य विभाग के प्रमुख के रूप में चीफ ऑफ़ डिफेंस स्टाफ (CDS) के कर्तव्य कौन-से हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
       "statements": [
         {
           "id": "1",
@@ -7544,7 +7522,7 @@
         },
         {
           "key": "D",
-          "text": "केवल 1 and 3"
+          "text": "केवल 1 और 3"
         }
       ],
       "correct_option": "D",
@@ -7581,7 +7559,7 @@
         "Remote areas population upliftment"
       ],
       "csat_category": null,
-      "question_text": "Operations undertaken by the Army towards upliftment of the local population in remote areas to include addressing of their basic needs is called :",
+      "question_text": "Operations undertaken by the Army towards upliftment of the local population in remote areas to include addressing of their basic needs is called:",
       "question_text_hi": "मूलभूत आवश्यकताओं को पूरा करने सहित दूरस्थ क्षेत्रों में स्थानीय जन-समुदाय के उत्थान के लिए सेना द्वारा संचालित अभियान (ऑपरेशन) को क्या कहा जाता है?",
       "statements": [],
       "statements_hi": [],
@@ -7655,26 +7633,26 @@
         "Canada-US border"
       ],
       "csat_category": null,
-      "question_text": "विश्व में किन्हीं दो देशों के मध्य सबसे लंबी सीमा निम्नलिखित में से किनके मध्य है ?",
-      "question_text_hi": "विश्व में किन्हीं दो देशों के मध्य सबसे लंबी सीमा निम्नलिखित में से किनके मध्य है ?",
+      "question_text": "The longest border between any two countries in the world is between:",
+      "question_text_hi": "विश्व में किन्हीं दो देशों के मध्य सबसे लंबी सीमा निम्नलिखित में से किनके मध्य है?",
       "statements": [],
       "statements_hi": [],
       "options": [
         {
           "key": "A",
-          "text": "कनाडा और संयुक्त राज्य अमेरिका"
+          "text": "Canada and the United States of America"
         },
         {
           "key": "B",
-          "text": "चिली और अर्जेंटीना"
+          "text": "Chile and Argentina"
         },
         {
           "key": "C",
-          "text": "चीन और भारत"
+          "text": "China and India"
         },
         {
           "key": "D",
-          "text": "कज़ाख्स्तान और रशियन फेडरेशन"
+          "text": "Kazakhstan and Russian Federation"
         }
       ],
       "options_hi": [
@@ -7700,7 +7678,7 @@
       "explanation_hi": "कनाडा और संयुक्त राज्य अमेरिका के बीच की सीमा दुनिया की सबसे लंबी अंतरराष्ट्रीय भूमि सीमा है।",
       "selection_tier": "MUST_DO",
       "trap_keywords": [
-        "सबसे लंबी सीमा"
+        "longest border"
       ],
       "trap_keywords_hi": [
         "सबसे लंबी सीमा"
@@ -7729,22 +7707,22 @@
         "Sub-judice matters"
       ],
       "csat_category": null,
-      "question_text": "लोक सभा में आचार समिति के संबंध में, निम्नलिखित कथनों में से कौन-से सही हैं ? नीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए :",
-      "question_text_hi": "लोक सभा में आचार समिति के संबंध में, निम्नलिखित कथनों में से कौन-से सही हैं ? नीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए :",
+      "question_text": "Which of the following statements about the Ethics Committee in the Lok Sabha are correct?\nSelect the correct answer using the code given below.",
+      "question_text_hi": "लोक सभा में आचार समिति के संबंध में, निम्नलिखित कथनों में से कौन-से सही हैं?\nनीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए।",
       "statements": [
         {
           "id": "1",
-          "text": "प्रारंभ में यह एक तदर्थ समिति थी।",
+          "text": "Initially it was an ad-hoc Committee.",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "केवल कोई लोक सभा का सदस्य ही किसी लोक सभा सदस्य के नैतिक आचरण से संबंधित शिकायत कर सकता है।",
+          "text": "Only a Member of the Lok Sabha can make a complaint relating to unethical conduct of a member of the Lok Sabha.",
           "is_correct": false
         },
         {
           "id": "3",
-          "text": "यह समिति किसी ऐसे मामले पर विचार नहीं कर सकती जो न्यायाधीन है।",
+          "text": "This Committee cannot take up any matter which is sub-judice.",
           "is_correct": true
         }
       ],
@@ -7768,19 +7746,19 @@
       "options": [
         {
           "key": "A",
-          "text": "केवल 1 और 2"
+          "text": "1 and 2 only"
         },
         {
           "key": "B",
-          "text": "केवल 2 और 3"
+          "text": "2 and 3 only"
         },
         {
           "key": "C",
-          "text": "केवल 1 और 3"
+          "text": "1 and 3 only"
         },
         {
           "key": "D",
-          "text": "1, 2 और 3"
+          "text": "1, 2 and 3"
         }
       ],
       "options_hi": [
@@ -7802,12 +7780,12 @@
         }
       ],
       "correct_option": "C",
-      "explanation": "The Ethics Committee in Lok Sabha was initially established as an ad-hoc committee in 1997 and later made a permanent/standing committee in 2015. A complaint can be made by anyone (not just MPs, though if a non-member makes it, it must comply with certain rules/sponsored by an MP under certain conditions, but generally complaints can also be examined based on specific procedures; wait, rule states complaints can be filed by any person/member, so statement 2 is restrictive). The committee does not take up matters that are sub-judice. Thus statements 1 and 3 are correct.",
+      "explanation": "The Ethics Committee in Lok Sabha was initially constituted as an ad-hoc committee in 2000 and made a permanent standing committee in 2015 (Statement 1 is correct). Any person (not only a Lok Sabha MP) can submit a complaint through a Member with an affidavit (Statement 2 is incorrect). The Committee does not take up matters that are sub-judice (Statement 3 is correct). Thus, 1 and 3 only (Option C).",
       "explanation_hi": "लोकसभा की आचार समिति की शुरुआत एक तदर्थ (ad-hoc) समिति के रूप में हुई थी। यह समिति न्यायाधीन (sub-judice) मामलों पर विचार नहीं करती। कोई भी व्यक्ति या सदस्य शिकायत कर सकता है, इसलिए कथन 2 गलत है।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
-        "केवल",
-        "तदर्थ समिति"
+        "Only a Member",
+        "ad-hoc Committee"
       ],
       "trap_keywords_hi": [
         "केवल",
@@ -7837,22 +7815,22 @@
         "Duration and implementation"
       ],
       "csat_category": null,
-      "question_text": "‘नारी शक्ति वंदन अधिनियम’ के संबंध में निम्नलिखित कथनों पर विचार कीजिए . उपर्युक्त कथनों में से कौन-से सही हैं ?",
-      "question_text_hi": "‘नारी शक्ति वंदन अधिनियम’ के संबंध में निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-से सही हैं ?",
+      "question_text": "Consider the following statements regarding 'Nari Shakti Vandan Adhiniyam':\nWhich of the statements given above are correct?",
+      "question_text_hi": "'नारी शक्ति वंदन अधिनियम' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "ये उपबंध 18वीं लोक सभा से प्रभावी होंगे।",
+          "text": "Provisions will come into effect from the 18th Lok Sabha.",
           "is_correct": false
         },
         {
           "id": "2",
-          "text": "अधिनियम बनने के बाद यह 15 वर्षों के लिए प्रवर्तन में रहेगा।",
+          "text": "This will be in force for 15 years after becoming an Act.",
           "is_correct": true
         },
         {
           "id": "3",
-          "text": "इसमें अनुसूचित जातियों के लिए आरक्षित कोटे के भीतर अनुसूचित जातियों की महिलाओं के लिए स्थानों के आरक्षण के उपबंध हैं।",
+          "text": "There are provisions for the reservation of seats for Scheduled Castes Women within the quota reserved for the Scheduled Castes.",
           "is_correct": true
         }
       ],
@@ -7876,19 +7854,19 @@
       "options": [
         {
           "key": "A",
-          "text": "1, 2 और 3"
+          "text": "1, 2 and 3"
         },
         {
           "key": "B",
-          "text": "केवल 1 और 2"
+          "text": "1 and 2 only"
         },
         {
           "key": "C",
-          "text": "केवल 2 और 3"
+          "text": "2 and 3 only"
         },
         {
           "key": "D",
-          "text": "केवल 1 और 3"
+          "text": "1 and 3 only"
         }
       ],
       "options_hi": [
@@ -7914,7 +7892,7 @@
       "explanation_hi": "नारी शक्ति वंदन अधिनियम (106वां संशोधन) के प्रावधान परिसीमन के बाद लागू होंगे (अतः 18वीं लोकसभा से तुरंत नहीं)। यह 15 वर्षों के लिए लागू रहेगा और इसमें SC/ST सीटों के भीतर महिलाओं के लिए आरक्षण का प्रावधान है। कथन 2 और 3 सही हैं।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
-        "18वीं लोक सभा"
+        "18th Lok Sabha"
       ],
       "trap_keywords_hi": [
         "18वीं लोक सभा"
@@ -7943,27 +7921,27 @@
         "Aundh Pune"
       ],
       "csat_category": null,
-      "question_text": "‘अभ्यास मित्र शक्ति-2023’ के संबंध में निम्नलिखित में से कौन-से कथन सही हैं ? नीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए :",
-      "question_text_hi": "‘अभ्यास मित्र शक्ति-2023’ के संबंध में निम्नलिखित में से कौन-से कथन सही हैं ? नीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए :",
+      "question_text": "Which of the following statements about 'Exercise Mitra Shakti-2023' are correct?\nSelect the correct answer using the code given below.",
+      "question_text_hi": "'अभ्यास मित्र शक्ति-2023' के संबंध में निम्नलिखित में से कौन-से कथन सही हैं?\nनीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए।",
       "statements": [
         {
           "id": "1",
-          "text": "यह भारत और बांग्लादेश के मध्य संयुक्त सैन्य अभ्यास था।",
+          "text": "This was a joint military exercise between India and Bangladesh.",
           "is_correct": false
         },
         {
           "id": "2",
-          "text": "इसका प्रारंभ औंध (पुणे) में हुआ।",
+          "text": "It commenced in Aundh (Pune).",
           "is_correct": true
         },
         {
           "id": "3",
-          "text": "आतंकवाद-विरोधी अभियानों के दौरान संयुक्त प्रतिक्रिया इस अभियान का एक लक्ष्य था।",
+          "text": "Joint response during counter-terrorism operations was a goal of this operation.",
           "is_correct": true
         },
         {
           "id": "4",
-          "text": "भारतीय वायुसेना इस अभ्यास का एक हिस्सा थी।",
+          "text": "Indian Air Force was a part of this exercise.",
           "is_correct": true
         }
       ],
@@ -7992,19 +7970,19 @@
       "options": [
         {
           "key": "A",
-          "text": "1, 2 और 3"
+          "text": "1, 2 and 3"
         },
         {
           "key": "B",
-          "text": "1, 2 और 4"
+          "text": "1, 2 and 4"
         },
         {
           "key": "C",
-          "text": "1, 3 और 4"
+          "text": "1, 3 and 4"
         },
         {
           "key": "D",
-          "text": "2, 3 और 4"
+          "text": "2, 3 and 4"
         }
       ],
       "options_hi": [
@@ -8030,8 +8008,8 @@
       "explanation_hi": "मित्र शक्ति अभ्यास भारत और श्रीलंका के बीच होता है, न कि बांग्लादेश (अतः कथन 1 गलत है)। यह औंध (पुणे) में आयोजित किया गया था, इसका उद्देश्य आतंकवाद-विरोधी अभियान था और इसमें भारतीय वायुसेना ने भी भाग लिया था।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
-        "बांग्लादेश",
-        "भारत और श्रीलंका"
+        "Bangladesh",
+        "India and Sri Lanka"
       ],
       "trap_keywords_hi": [
         "बांग्लादेश",
@@ -8061,8 +8039,8 @@
         "Judicial remedies"
       ],
       "csat_category": null,
-      "question_text": "A Writ of Prohibition is an order issued by the Supreme Court or High Courts to :",
-      "question_text_hi": "प्रतिषेध रिट उच्चतम न्यायालय या उच्च न्यायालयों द्वारा किसे और किस प्रयोजन से जारी किया गया एक आदेश है ?",
+      "question_text": "A Writ of Prohibition is an order issued by the Supreme Court or High Courts to:",
+      "question_text_hi": "प्रतिषेध रिट उच्चतम न्यायालय या उच्च न्यायालयों द्वारा किसे और किस प्रयोजन से जारी किया गया एक आदेश है?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -8137,8 +8115,8 @@
         "Federal structure"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements :",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "Consider the following statements:",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -8235,8 +8213,8 @@
         "Demands for grants"
       ],
       "csat_category": null,
-      "question_text": "With reference to Union Budget, consider the following statements :",
-      "question_text_hi": "केंद्रीय बजट (यूनियन बजट) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "With reference to Union Budget, consider the following statements:",
+      "question_text_hi": "केंद्रीय बजट (यूनियन बजट) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "1",
@@ -8332,8 +8310,8 @@
         "Diplomatic writings"
       ],
       "csat_category": null,
-      "question_text": "Who of the following is the author of the books \"The India Way\" and \"Why Bharat Matters\" ?",
-      "question_text_hi": "निम्नलिखित में से कौन \"द इंडिया वे (The India Way)\" और \"व्हाई भारत मैटर्स (Why Bharat Matters)\" पुस्तकों के लेखक हैं ?",
+      "question_text": "Who of the following is the author of the books \"The India Way\" and \"Why Bharat Matters\"?",
+      "question_text_hi": "निम्नलिखित में से कौन \"द इंडिया वे (The India Way)\" और \"व्हाई भारत मैटर्स (Why Bharat Matters)\" पुस्तकों के लेखक हैं?",
       "statements": [],
       "statements_hi": [],
       "options": [
@@ -8406,8 +8384,8 @@
         "Sudan conflict"
       ],
       "csat_category": null,
-      "question_text": "Consider the following pairs :",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए :",
+      "question_text": "Consider the following pairs (Country : Reason for being in the news):\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए (देश : समाचारों में होने का कारण):\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -8515,8 +8493,8 @@
         "Sumed Pipeline"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "1",
@@ -8581,14 +8559,8 @@
       "explanation": "Both statements are correct. Statement-II explains Statement-I because the Sumed (Suez-Mediterranean) pipeline acts as an alternative to the Suez Canal, transporting oil from Ain Sukhna on the Red Sea coast to Sidi Kerir on the Mediterranean, facilitating Persian Gulf oil supply to Europe.",
       "explanation_hi": "दोनों कथन सही हैं। कथन-II कथन-I की सही व्याख्या करता है क्योंकि सुमेड पाइपलाइन लाल सागर के तट (ऐन सुखना) से भूमध्य सागर (सिदी केरीर) तक तेल ले जाती है, जो फारस की खाड़ी के तेल को यूरोप पहुँचाने का मार्ग प्रदान करती है।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "explains",
-        "does not explain"
-      ],
-      "trap_keywords_hi": [
-        "व्याख्या करता है",
-        "व्याख्या नहीं करता है"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 51.0,
       "created_at": "2026-12-20T14:24:26Z",
       "question_number": 88,
@@ -8613,8 +8585,8 @@
         "Rivers"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -8785,8 +8757,8 @@
         "Africa Security"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "1",
@@ -8883,8 +8855,8 @@
         "FSSAI"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "1",
@@ -8977,29 +8949,27 @@
       "topic": "Speaker of Lok Sabha",
       "concept_cluster": "Removal of Speaker",
       "peripheral_angles": [
-        "A",
-        "r",
-        "t",
-        "i"
+        "Article 96 of the Constitution",
+        "Speaker's right to speak and vote in the first instance"
       ],
       "csat_category": null,
-      "question_text": "When a resolution for the removal of the Speaker of the Lok Sabha is under consideration, which of the statements given above is/are correct?",
-      "question_text_hi": "लोक सभा के अध्यक्ष के संदर्भ में, जब लोक सभा के अध्यक्ष को हटाने का कोई संकल्प विचाराधीन है, तब उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "With reference to the Speaker of the Lok Sabha, consider the following statements. While any resolution for the removal of the Speaker of the House of the People is under consideration:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "लोक सभा के अध्यक्ष के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। जब लोक सभा के अध्यक्ष को हटाने का कोई संकल्प विचाराधीन है, तब:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
-          "text": "he shall not preside.",
+          "text": "He/She shall not preside.",
           "is_correct": true
         },
         {
           "id": "2",
-          "text": "he shall not have the right to speak.",
+          "text": "He/She shall not have the right to speak.",
           "is_correct": false
         },
         {
           "id": "3",
-          "text": "he shall not be entitled to vote at all on the resolution in the first instance.",
-          "is_correct": true
+          "text": "He/She shall not be entitled to vote on the resolution in the first instance.",
+          "is_correct": false
         }
       ],
       "statements_hi": [
@@ -9016,7 +8986,7 @@
         {
           "id": "3",
           "text": "वह संकल्प पर प्रथमतः मत देने का हकदार नहीं होगा।",
-          "is_correct": true
+          "is_correct": false
         }
       ],
       "options": [
@@ -9056,8 +9026,8 @@
         }
       ],
       "correct_option": "A",
-      "explanation": "According to Article 94, when a resolution for removal is under consideration, the Speaker cannot preside (Statement 1 is correct). However, he has the right to speak and take part in the proceedings and can vote in the first instance (not casting vote) (Statement 2 is incorrect, Statement 3 is correct). Wait, let's verify option combination: Statement 1 and 3 are correct. Let's check the options in image: (a) 1 only, (b) 1 and 2, (c) 2 and 3, (d) 1, 2 and 3. Wait, Article 94(2) states: 'The Speaker shall not be present at any sitting of the House... while a resolution for his removal from office is under consideration.' And he 'shall be entitled to vote in the first instance on such resolution... but not in the case of an equality of votes'. Thus Statement 3 is correct ('not entitled to vote at all ... in the first instance' wait, text says 'shall not be entitled to vote at all on the resolution in the first instance' - actually he CAN vote in the first instance. Let's check official key: A (1 only)).",
-      "explanation_hi": "अनुच्छेद 94 के अनुसार, अध्यक्ष को हटाने के प्रस्ताव पर विचार के समय वह पीठासीन नहीं हो सकता (कथन 1 सही)। उसे सदन में बोलने और कार्यवाही में भाग लेने का अधिकार होता है (कथन 2 गलत)। वह प्रथमतः मत दे सकता है (कथन 3 गलत)। अतः केवल 1 सही है।",
+      "explanation": "Under Article 96 of the Constitution, while any resolution for the removal of the Speaker from office is under consideration, the Speaker shall not preside (Statement 1 is correct). However, the Speaker has the right to speak in and otherwise take part in the proceedings of the House of the People (Statement 2 is incorrect), and is entitled to vote only in the first instance on such resolution—not in the case of an equality of votes (Statement 3 is incorrect). Hence, 1 only (Option A).",
+      "explanation_hi": "संविधान के अनुच्छेद 96 के अनुसार, अध्यक्ष को हटाने के संकल्प पर विचार के समय वह पीठासीन नहीं होगा (कथन 1 सही)। उसे सदन में बोलने और कार्यवाही में भाग लेने का अधिकार होता है (कथन 2 गलत) तथा वह संकल्प पर प्रथमतः मत देने का हकदार होता है, किंतु मत बराबर होने की दशा में नहीं (कथन 3 गलत)। अतः केवल 1 सही है (विकल्प A)।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
         "not preside",
@@ -9091,8 +9061,8 @@
         "Dissolution of Lok Sabha"
       ],
       "csat_category": null,
-      "question_text": "With reference to the Indian Parliament, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "भारतीय संसद के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "With reference to the Indian Parliament, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारतीय संसद के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -9197,8 +9167,8 @@
         "Article 85"
       ],
       "csat_category": null,
-      "question_text": "With reference to the Parliament of India, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "भारत के संसद के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "With reference to the Parliament of India, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारत के संसद के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -9304,8 +9274,8 @@
         "Carbon Neutrality"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "1",
@@ -9403,7 +9373,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में, निम्नलिखित में से कौन-सा सही है?",
       "statements": [
         {
           "id": "1",
@@ -9501,7 +9471,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the Digital India Land Records Modernization Programme, consider the following statements. Which of the statements given above are correct?",
-      "question_text_hi": "डिजिटल इण्डिया भूमि अभिलेख आधुनिकीकरण कार्यक्रम के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "question_text_hi": "डिजिटल इण्डिया भूमि अभिलेख आधुनिकीकरण कार्यक्रम के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",
@@ -9607,7 +9577,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the 'Pradhan Mantri Surakshit Matritva Abhiyan', consider the following statements. Which of the statements given above is/are correct?",
-      "question_text_hi": "'प्रधानमंत्री सुरक्षित मातृत्व अभियान' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text_hi": "'प्रधानमंत्री सुरक्षित मातृत्व अभियान' के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -9705,7 +9675,7 @@
       ],
       "csat_category": null,
       "question_text": "With reference to the Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM) Yojana, consider the following statements. Which of the statements given above are correct?",
-      "question_text_hi": "प्रधानमंत्री श्रम योगी मान-धन (PM-SYM) योजना के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "question_text_hi": "प्रधानमंत्री श्रम योगी मान-धन (PM-SYM) योजना के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "1",

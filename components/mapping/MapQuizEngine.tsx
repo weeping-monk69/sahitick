@@ -28,6 +28,12 @@ import {
   buildPinDropChallenges,
   type PinDropChallenge,
 } from '@/lib/mappingData';
+import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import {
+  recordGuestAttempt,
+  shouldTriggerGuestSignInGate,
+} from '@/lib/guestGate';
+import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { OptionKey, Question } from '@/types/diagnostic';
 import {
   getSubCategoryMeta,
@@ -81,6 +87,8 @@ interface MapQuizEngineProps {
   }) => void;
   onQuizFormatChange?: (format: MapQuizFormat) => void;
   onRecordPinResult?: (loc: MapLocationWithQuestions, isCorrect: boolean) => void;
+  isGuest?: boolean;
+  onRequestGuestSignIn?: (context?: { questionIndex?: number }) => void;
 }
 
 interface PinDropAnswerRecord {
@@ -108,6 +116,8 @@ export default function MapQuizEngine({
   onHighlightPins,
   onQuizFormatChange,
   onRecordPinResult,
+  isGuest = false,
+  onRequestGuestSignIn,
 }: MapQuizEngineProps) {
   const { lang } = useLanguage();
   const { theme } = useTheme();
@@ -195,6 +205,14 @@ export default function MapQuizEngine({
 
     const picked = selectedPinEvent.loc;
     const target = activeChallenge.targetLocation;
+    const attemptKey = `map-pin:${target.id}`;
+    if (isGuest) {
+      if (shouldTriggerGuestSignInGate(attemptKey)) {
+        onRequestGuestSignIn?.({ questionIndex: pinIndex });
+        return;
+      }
+      recordGuestAttempt(attemptKey);
+    }
     const isCorrect = picked.id === target.id;
     const record: PinDropAnswerRecord = {
       challenge: activeChallenge,
@@ -225,9 +243,21 @@ export default function MapQuizEngine({
     onHighlightPins,
     onFocusLocation,
     onRecordPinResult,
+    isGuest,
+    onRequestGuestSignIn,
+    pinIndex,
   ]);
 
   const handleNextPin = () => {
+    const nextChallenge = challenges[pinIndex + 1];
+    if (
+      isGuest &&
+      nextChallenge &&
+      shouldTriggerGuestSignInGate(`map-pin:${nextChallenge.targetLocation.id}`)
+    ) {
+      onRequestGuestSignIn?.({ questionIndex: pinIndex + 1 });
+      return;
+    }
     onHighlightPins({});
     onFocusLocation(null);
     setCurrentPinResult(null);
@@ -249,6 +279,18 @@ export default function MapQuizEngine({
 
   // Spatial MCQ helpers
   const activeMcq = activeMcqPool[mcqIndex] ?? null;
+  const formattedActiveMcq = useMemo(
+    () => (activeMcq ? formatQuestionForDisplay(activeMcq, lang) : null),
+    [activeMcq, lang]
+  );
+
+  const activeMcqTrapKeywords = useMemo(
+    () =>
+      activeMcq
+        ? getDisplayTrapKeywords(activeMcq, lang, formattedActiveMcq)
+        : [],
+    [activeMcq, lang, formattedActiveMcq]
+  );
 
   const locationById = useMemo(() => {
     const map = new Map<string, MapLocationWithQuestions>();
@@ -258,6 +300,13 @@ export default function MapQuizEngine({
 
   const handlePickMcqOption = (optKey: OptionKey) => {
     if (!activeMcq || currentMcqResult) return;
+    if (isGuest) {
+      if (shouldTriggerGuestSignInGate(activeMcq.id)) {
+        onRequestGuestSignIn?.({ questionIndex: mcqIndex });
+        return;
+      }
+      recordGuestAttempt(activeMcq.id);
+    }
     const isCorrect = optKey === activeMcq.correct_option;
     const elapsed = Math.max(1000, Date.now() - mcqQuestionStartMs);
     const rec: McqAnswerRecord = {
@@ -290,6 +339,11 @@ export default function MapQuizEngine({
   };
 
   const handleNextMcq = async () => {
+    const nextMcq = activeMcqPool[mcqIndex + 1];
+    if (isGuest && nextMcq && shouldTriggerGuestSignInGate(nextMcq.id)) {
+      onRequestGuestSignIn?.({ questionIndex: mcqIndex + 1 });
+      return;
+    }
     onHighlightPins({});
     onFocusLocation(null);
     setCurrentMcqResult(null);
@@ -709,41 +763,62 @@ export default function MapQuizEngine({
                 </div>
 
               <div
-                className={`text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                className={`whitespace-pre-line text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${
+                  formattedActiveMcq?.isHindiStem ? langFont : ''
+                }`}
               >
                 <TrapHighlighter
-                  text={pickLang(
-                    lang,
-                    activeMcq.question_text,
-                    activeMcq.question_text_hi
-                  )}
-                  trapKeywords={
-                    isHi && activeMcq.trap_keywords_hi?.length
-                      ? activeMcq.trap_keywords_hi
-                      : activeMcq.trap_keywords
+                  text={
+                    formattedActiveMcq?.openingStem ??
+                    pickLang(
+                      lang,
+                      activeMcq.question_text,
+                      activeMcq.question_text_hi
+                    )
                   }
+                  trapKeywords={activeMcqTrapKeywords}
                   active={Boolean(currentMcqResult)}
                   lightSurface={isPaper}
                 />
               </div>
 
-              {activeMcq.statements.length > 0 && (
-                <ul className="space-y-1.5">
-                  {activeMcq.statements.map((stmt, idx) => {
-                    const hiStmt = activeMcq.statements_hi?.[idx];
-                    return (
+              {formattedActiveMcq &&
+                formattedActiveMcq.displayStatements.length > 0 && (
+                  <ul className="space-y-1.5">
+                    {formattedActiveMcq.displayStatements.map((stmt) => (
                       <li
                         key={stmt.id}
-                        className={`rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] ${langFont}`}
+                        className={`rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] ${
+                          formattedActiveMcq.isHindiStatements ? langFont : ''
+                        }`}
                       >
                         <span className="mr-1.5 font-mono font-bold text-[#14532D] dark:text-[#6EE7B7]">
                           {stmt.id}.
                         </span>
-                        {pickLang(lang, stmt.text, hiStmt?.text)}
+                        <TrapHighlighter
+                          text={stmt.text}
+                          trapKeywords={activeMcqTrapKeywords}
+                          active={Boolean(currentMcqResult)}
+                          lightSurface={isPaper}
+                        />
                       </li>
-                    );
-                  })}
-                </ul>
+                    ))}
+                  </ul>
+                )}
+
+              {formattedActiveMcq?.closingPrompt && (
+                <div
+                  className={`whitespace-pre-line text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${
+                    formattedActiveMcq.isHindiStem ? langFont : ''
+                  }`}
+                >
+                  <TrapHighlighter
+                    text={formattedActiveMcq.closingPrompt}
+                    trapKeywords={activeMcqTrapKeywords}
+                    active={Boolean(currentMcqResult)}
+                    lightSurface={isPaper}
+                  />
+                </div>
               )}
 
               {/* Options */}

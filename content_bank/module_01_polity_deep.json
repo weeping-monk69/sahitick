@@ -2020,15 +2020,15 @@
         },
         {
           "key": "B",
-          "text": "Only two"
+          "text": "केवल दो"
         },
         {
           "key": "C",
-          "text": "All three"
+          "text": "सभी तीन"
         },
         {
           "key": "D",
-          "text": "None"
+          "text": "कोई भी नहीं"
         }
       ],
       "correct_option": "A",

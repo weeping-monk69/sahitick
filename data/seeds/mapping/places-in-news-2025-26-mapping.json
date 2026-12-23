@@ -2931,15 +2931,15 @@
       "statements": [
         {
           "id": "1",
-          "text": "Galwan Valley (~34.75°N)"
+          "text": "Galwan Valley"
         },
         {
           "id": "2",
-          "text": "Depsang Plains (~35.29°N)"
+          "text": "Depsang Plains"
         },
         {
           "id": "3",
-          "text": "Demchok (~32.70°N)"
+          "text": "Demchok"
         }
       ],
       "statements_hi": [
@@ -3367,7 +3367,7 @@
       "source_type": "WEEKLY_CA",
       "exam_source": "GENERATED",
       "exam_year": 2026,
-      "question_format": "how_many_pairs",
+      "question_format": "statement_assertion",
       "topic": "India–Africa Minerals & Maritime Ties (2025–26)",
       "concept_cluster": "Zambia Copper-Cobalt & Mozambique Channel",
       "selection_tier": "MUST_DO",
@@ -3979,19 +3979,19 @@
       "statements": [
         {
           "id": "1",
-          "text": "Port of Pasni (~63.5°E)"
+          "text": "Port of Pasni (Pakistan)"
         },
         {
           "id": "2",
-          "text": "Muscat (~58.4°E)"
+          "text": "Muscat (Oman)"
         },
         {
           "id": "3",
-          "text": "Chabahar (~60.6°E)"
+          "text": "Chabahar (Iran)"
         },
         {
           "id": "4",
-          "text": "Gwadar (~62.3°E)"
+          "text": "Gwadar (Pakistan)"
         }
       ],
       "statements_hi": [

@@ -27,6 +27,8 @@ import {
   SELECTION_VERDICT_META,
   type DiagnosticEngineOutput,
 } from '@/lib/diagnosticEngine';
+import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { MistakeCategory, Question } from '@/types/diagnostic';
 
 export interface InlineAuditReportProps {
@@ -395,10 +397,8 @@ export default function InlineAuditReport({
         <div className="space-y-3">
           {diagnostic.question_results.map((res, idx) => {
             const q = res.question;
-            const trapKws =
-              isHi && q.trap_keywords_hi && q.trap_keywords_hi.length > 0
-                ? q.trap_keywords_hi
-                : q.trap_keywords;
+            const formattedQ = formatQuestionForDisplay(q, lang);
+            const trapKws = getDisplayTrapKeywords(q, lang, formattedQ);
             const logicSteps =
               isHi && q.step_by_step_logic_hi && q.step_by_step_logic_hi.length > 0
                 ? q.step_by_step_logic_hi
@@ -453,15 +453,66 @@ export default function InlineAuditReport({
                 </div>
 
                 <div
-                  className={`mt-3 text-sm font-medium text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                  className={`mt-3 whitespace-pre-line text-sm font-medium text-[#1A1815] dark:text-[#F3EFE6] ${
+                    formattedQ.isHindiStem ? langFont : ''
+                  }`}
                 >
                   <TrapHighlighter
-                    text={pickLang(lang, q.question_text, q.question_text_hi)}
+                    text={formattedQ.openingStem}
                     trapKeywords={trapKws}
                     active
                     lightSurface={isPaper}
                   />
                 </div>
+
+                {formattedQ.displayStatements.length > 0 && (
+                  <div className="mt-2.5 space-y-1.5">
+                    {formattedQ.displayStatements.map((stmt) => (
+                      <div
+                        key={stmt.id}
+                        className="flex flex-col gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] sm:flex-row sm:items-start sm:justify-between"
+                      >
+                        <p className={formattedQ.isHindiStatements ? langFont : ''}>
+                          <span className="mr-1.5 font-mono font-semibold text-[#14532D] dark:text-[#34A876]">
+                            {stmt.id}.
+                          </span>
+                          <TrapHighlighter
+                            text={stmt.text}
+                            trapKeywords={trapKws}
+                            active
+                            lightSurface={isPaper}
+                          />
+                        </p>
+                        {typeof stmt.is_correct === 'boolean' && (
+                          <span
+                            className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                              stmt.is_correct
+                                ? 'border-[#14532D]/30 text-[#14532D] dark:border-[#34A876]/35 dark:text-[#6EE7B7]'
+                                : 'border-[#B91C1C]/30 text-[#B91C1C] dark:border-[#E06C65]/35 dark:text-[#F2ABA6]'
+                            }`}
+                          >
+                            {stmt.is_correct ? 'TRUE' : 'FALSE'}
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {formattedQ.closingPrompt && (
+                  <div
+                    className={`mt-2.5 whitespace-pre-line text-sm font-medium text-[#1A1815] dark:text-[#F3EFE6] ${
+                      formattedQ.isHindiStem ? langFont : ''
+                    }`}
+                  >
+                    <TrapHighlighter
+                      text={formattedQ.closingPrompt}
+                      trapKeywords={trapKws}
+                      active
+                      lightSurface={isPaper}
+                    />
+                  </div>
+                )}
 
                 {logicSteps.length > 0 && (
                   <div className="mt-3 rounded-xl border border-[#B45309]/25 bg-[#B45309]/[0.06] p-3 dark:border-[#D99B43]/30 dark:bg-[#D99B43]/10">

@@ -16,6 +16,8 @@ import {
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import TrapHighlighter from '@/components/quiz/TrapHighlighter';
 import { SignalPill } from '@/components/signals/SignalPill';
+import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import { getQuestionSignals } from '@/lib/signals';
 import {
   formatOptionTimeline,
@@ -254,17 +256,13 @@ export default function QuestionReviewSection({
             const parentPyq = question.parent_pyq_id
               ? questionLookup.get(question.parent_pyq_id) ?? null
               : null;
-            const activeTrapKeywords =
-              isHi &&
-              question.trap_keywords_hi &&
-              question.trap_keywords_hi.length > 0
-                ? question.trap_keywords_hi
-                : question.trap_keywords;
             const signals = getQuestionSignals(question);
-            const useHindiStmts =
-              isHi &&
-              Array.isArray(question.statements_hi) &&
-              question.statements_hi.length > 0;
+            const formattedQ = formatQuestionForDisplay(question, lang);
+            const activeTrapKeywords = getDisplayTrapKeywords(
+              question,
+              lang,
+              formattedQ
+            );
             const useHindiOpts =
               isHi &&
               Array.isArray(question.options_hi) &&
@@ -388,32 +386,21 @@ export default function QuestionReviewSection({
                 {/* Question Stem & Statements with Inline Red Trap Keywords */}
                 <div className="mt-4">
                   <p
-                    className={`text-sm font-medium leading-relaxed text-slate-100 ${langFont}`}
+                    className={`whitespace-pre-line text-sm font-medium leading-relaxed text-slate-100 ${
+                      formattedQ.isHindiStem ? langFont : ''
+                    }`}
                   >
                     <TrapHighlighter
-                      text={pickLang(
-                        lang,
-                        question.question_text,
-                        question.question_text_hi
-                      )}
+                      text={formattedQ.openingStem}
                       trapKeywords={activeTrapKeywords}
                       active={true}
                     />
                   </p>
 
-                  {question.statements.length > 0 && (
+                  {formattedQ.displayStatements.length > 0 && (
                     <div className="mt-3 space-y-2">
-                      {question.statements.map((stmt, sIdx) => {
+                      {formattedQ.displayStatements.map((stmt, sIdx) => {
                         const stmtNum = Number(stmt.id) || sIdx + 1;
-                        const hiStmt = useHindiStmts
-                          ? question.statements_hi!.find(
-                              (s) => s.id === stmt.id
-                            ) ?? question.statements_hi![sIdx]
-                          : null;
-                        const stmtText =
-                          hiStmt && hiStmt.text.trim().length > 0
-                            ? hiStmt.text
-                            : stmt.text;
                         const userMark =
                           telemetry.statement_marks[String(stmtNum)] ??
                           telemetry.statement_marks[stmt.id];
@@ -424,13 +411,15 @@ export default function QuestionReviewSection({
                             className="flex flex-col gap-1.5 rounded-xl border border-slate-800/80 bg-slate-900/50 p-3 sm:flex-row sm:items-start sm:justify-between"
                           >
                             <p
-                              className={`text-xs leading-relaxed text-slate-200 ${langFont}`}
+                              className={`text-xs leading-relaxed text-slate-200 ${
+                                formattedQ.isHindiStatements ? langFont : ''
+                              }`}
                             >
                               <span className="mr-2 font-mono font-bold text-indigo-300">
                                 {stmt.id}.
                               </span>
                               <TrapHighlighter
-                                text={stmtText}
+                                text={stmt.text}
                                 trapKeywords={activeTrapKeywords}
                                 active={true}
                               />
@@ -466,6 +455,20 @@ export default function QuestionReviewSection({
                         );
                       })}
                     </div>
+                  )}
+
+                  {formattedQ.closingPrompt && (
+                    <p
+                      className={`mt-3 whitespace-pre-line text-sm font-medium leading-relaxed text-slate-100 ${
+                        formattedQ.isHindiStem ? langFont : ''
+                      }`}
+                    >
+                      <TrapHighlighter
+                        text={formattedQ.closingPrompt}
+                        trapKeywords={activeTrapKeywords}
+                        active={true}
+                      />
+                    </p>
                   )}
                 </div>
 

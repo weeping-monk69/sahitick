@@ -21,6 +21,10 @@ import {
   removeAtlasWeakLocationLocal,
   saveMissedRecallToMistakeVault,
 } from '@/lib/atlasPalette';
+import {
+  recordGuestAttempt,
+  shouldTriggerGuestSignInGate,
+} from '@/lib/guestGate';
 import { buildPinDropChallenges } from '@/lib/mappingData';
 import type { MapLocationWithQuestions } from '@/types/mapping';
 
@@ -41,6 +45,8 @@ export interface FlashcardRecallBarProps {
   onRevealStateChange?: (revealedLocationId: string | null) => void;
   /** Disable keyboard shortcuts when a modal or inline practice runner is open */
   shortcutsDisabled?: boolean;
+  isGuest?: boolean;
+  onRequestGuestSignIn?: (context?: { questionIndex?: number }) => void;
 }
 
 export default function FlashcardRecallBar({
@@ -56,6 +62,8 @@ export default function FlashcardRecallBar({
   onMarkWeak,
   onRevealStateChange,
   shortcutsDisabled = false,
+  isGuest = false,
+  onRequestGuestSignIn,
 }: FlashcardRecallBarProps) {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
@@ -114,12 +122,35 @@ export default function FlashcardRecallBar({
     if (currentIndex + 1 >= deck.length) {
       setFinished(true);
     } else {
+      const nextCard = deck[currentIndex + 1];
+      if (
+        isGuest &&
+        nextCard &&
+        shouldTriggerGuestSignInGate(`map-recall:${nextCard.id}`)
+      ) {
+        onRequestGuestSignIn?.({ questionIndex: currentIndex + 1 });
+        return;
+      }
       onIndexChange(currentIndex + 1);
     }
-  }, [currentIndex, deck.length, onIndexChange]);
+  }, [
+    currentIndex,
+    deck,
+    isGuest,
+    onIndexChange,
+    onRequestGuestSignIn,
+  ]);
 
   const handleMarkKnew = useCallback(() => {
     if (!currentCard) return;
+    const attemptKey = `map-recall:${currentCard.id}`;
+    if (isGuest) {
+      if (shouldTriggerGuestSignInGate(attemptKey)) {
+        onRequestGuestSignIn?.({ questionIndex: currentIndex });
+        return;
+      }
+      recordGuestAttempt(attemptKey);
+    }
     setKnewIds((prev) =>
       prev.includes(currentCard.id) ? prev : [...prev, currentCard.id]
     );
@@ -128,10 +159,26 @@ export default function FlashcardRecallBar({
     onMarkMastered?.(currentCard);
     onWeakListMutated?.();
     advanceCard();
-  }, [currentCard, advanceCard, onMarkMastered, onWeakListMutated]);
+  }, [
+    currentCard,
+    currentIndex,
+    isGuest,
+    onRequestGuestSignIn,
+    advanceCard,
+    onMarkMastered,
+    onWeakListMutated,
+  ]);
 
   const handleMarkMissed = useCallback(async () => {
     if (!currentCard || savingVault) return;
+    const attemptKey = `map-recall:${currentCard.id}`;
+    if (isGuest) {
+      if (shouldTriggerGuestSignInGate(attemptKey)) {
+        onRequestGuestSignIn?.({ questionIndex: currentIndex });
+        return;
+      }
+      recordGuestAttempt(attemptKey);
+    }
     setSavingVault(true);
     setMissedIds((prev) =>
       prev.includes(currentCard.id) ? prev : [...prev, currentCard.id]
@@ -157,7 +204,17 @@ export default function FlashcardRecallBar({
     window.setTimeout(() => {
       advanceCard();
     }, 450);
-  }, [currentCard, savingVault, isHi, advanceCard, onMarkWeak, onWeakListMutated]);
+  }, [
+    currentCard,
+    currentIndex,
+    isGuest,
+    onRequestGuestSignIn,
+    savingVault,
+    isHi,
+    advanceCard,
+    onMarkWeak,
+    onWeakListMutated,
+  ]);
 
   const handleRestart = () => {
     setKnewIds([]);

@@ -810,7 +810,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements regarding Open Market Operations (OMOs) conducted by the Reserve Bank of India. Which of the statements given above is/are correct?",
-      "question_text_hi": "भारतीय रिजर्व बैंक द्वारा संचालित खुले बाजार कीoperations (OMOs) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+      "question_text_hi": "भारतीय रिजर्व बैंक द्वारा संचालित खुले बाजार की क्रियाओं (OMOs) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
       "statements": [
         {
           "id": "1",
@@ -873,7 +873,7 @@
       ],
       "correct_option": "A",
       "explanation": "Statement 1 is correct. Statement 2 is incorrect because to absorb/suck out excess liquidity, the RBI *sells* government securities (taking cash from banks in exchange for paper), whereas purchasing securities injects liquidity.",
-      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि अत्यधिक तरलता को अवशोषित करने/बाहर निकालने के लिए, RBI सरकारी प्रतिभूतियां *बेचता* है (कागज़ के बदले बैंकों से नकदी लेता है), जबकि प्रतिभूतियां खरीदने से तरलता注入 (प्रवेश) होती है।",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि अत्यधिक तरलता को अवशोषित करने/बाहर निकालने के लिए, RBI सरकारी प्रतिभूतियां *बेचता* है (कागज़ के बदले बैंकों से नकदी लेता है), जबकि प्रतिभूतियां खरीदने से तरलता का प्रवाह (प्रवेश) होता है।",
       "selection_tier": "MUST_DO",
       "trap_keywords": [
         "purchase of government securities",
@@ -940,7 +940,7 @@
         },
         {
           "id": "3",
-          "text": "RBI बेसल समिति द्वारा अंतरराष्ट्रीय स्तर पर निर्धारित आधारभूत न्यूनतम की तुलना میں भारत में वाणिज्यिक बैंकों के लिए उच्च न्यूनतम CRAR अनिवार्य करता है।",
+          "text": "RBI बेसल समिति द्वारा अंतरराष्ट्रीय स्तर पर निर्धारित आधारभूत न्यूनतम की तुलना में भारत में वाणिज्यिक बैंकों के लिए उच्च न्यूनतम CRAR अनिवार्य करता है।",
           "is_correct": true
         }
       ],

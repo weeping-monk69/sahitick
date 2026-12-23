@@ -17,10 +17,12 @@ import {
   useQuestionTelemetry,
   type QuizMode,
 } from '@/hooks/useQuestionTelemetry';
-import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { submitQuizAttempt } from '@/lib/attemptStore';
 import { uiCopy } from '@/lib/i18n/uiCopy';
+import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { Question, Quiz, RoundTag } from '@/types/diagnostic';
 import ConfidenceSelector from './ConfidenceSelector';
 import OptionEliminator from './OptionEliminator';
@@ -184,12 +186,12 @@ export default function QuizPlayer({
   const parentPyq = currentQuestion.parent_pyq_id
     ? questionLookup.get(currentQuestion.parent_pyq_id) ?? null
     : null;
-  const activeTrapKeywords =
-    isHi &&
-    currentQuestion.trap_keywords_hi &&
-    currentQuestion.trap_keywords_hi.length > 0
-      ? currentQuestion.trap_keywords_hi
-      : currentQuestion.trap_keywords;
+  const formattedQuestion = formatQuestionForDisplay(currentQuestion, lang);
+  const activeTrapKeywords = getDisplayTrapKeywords(
+    currentQuestion,
+    lang,
+    formattedQuestion
+  );
   const currentRoundTag = currentTelemetry.round_tag ?? null;
 
   const roundButtons: { value: 1 | 2 | 3; label: string }[] = [
@@ -317,19 +319,17 @@ export default function QuizPlayer({
                 </div>
               </div>
 
-              {/* Question Stem */}
+              {/* Question Stem (Opening Context / Premise) */}
               <div className="mt-5">
                 <div
                   className={`whitespace-pre-line text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base md:text-[17px] ${
-                    isHi ? 'font-devanagari leading-relaxed' : ''
+                    formattedQuestion.isHindiStem
+                      ? 'font-devanagari leading-relaxed'
+                      : ''
                   }`}
                 >
                   <TrapHighlighter
-                    text={pickLang(
-                      lang,
-                      currentQuestion.question_text,
-                      currentQuestion.question_text_hi
-                    )}
+                    text={formattedQuestion.openingStem}
                     trapKeywords={activeTrapKeywords}
                     active={isRevealed}
                     lightSurface={isPaper}
@@ -339,8 +339,8 @@ export default function QuizPlayer({
 
               {/* Statement-Level Reading Tracker */}
               <StatementTracker
-                statements={currentQuestion.statements}
-                statementsHi={currentQuestion.statements_hi}
+                statements={formattedQuestion.statements}
+                statementsHi={formattedQuestion.statementsHi}
                 statementMarks={currentTelemetry.statement_marks}
                 trapKeywords={activeTrapKeywords}
                 isRevealed={isRevealed}
@@ -353,6 +353,24 @@ export default function QuizPlayer({
                   )
                 }
               />
+
+              {/* Closing Interrogative / Code Prompt (below statements, above options) */}
+              {formattedQuestion.closingPrompt && (
+                <div
+                  className={`mt-5 whitespace-pre-line text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base md:text-[17px] ${
+                    formattedQuestion.isHindiStem
+                      ? 'font-devanagari leading-relaxed'
+                      : ''
+                  }`}
+                >
+                  <TrapHighlighter
+                    text={formattedQuestion.closingPrompt}
+                    trapKeywords={activeTrapKeywords}
+                    active={isRevealed}
+                    lightSurface={isPaper}
+                  />
+                </div>
+              )}
 
               {/* 50-50 Option Elimination Engine */}
               <OptionEliminator

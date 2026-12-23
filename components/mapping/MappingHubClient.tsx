@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import {
   BookOpen,
@@ -22,6 +22,7 @@ import {
   Zap,
 } from 'lucide-react';
 import SiteNavbar from '@/components/SiteNavbar';
+import GuestSignInGateModal from '@/components/auth/GuestSignInGateModal';
 import UpgradeModal from '@/components/billing/UpgradeModal';
 import InlinePracticeRunner from '@/components/explore/InlinePracticeRunner';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
@@ -63,6 +64,12 @@ import {
   type AtlasMasteryState,
   type MappingRoadmapDay,
 } from '@/lib/mappingRoadmap';
+import {
+  consumeGuestResumeState,
+  getGuestAttemptCount,
+  isGuestVisitor,
+  saveGuestResumeState,
+} from '@/lib/guestGate';
 import { getActiveProfile, isSupabaseConfigured } from '@/lib/supabaseClient';
 import type { Profile, Question } from '@/types/diagnostic';
 import type { ExplorePracticeSessionSpec } from '@/types/explore';
@@ -218,6 +225,10 @@ export default function MappingHubClient() {
   }>({ open: false });
   const [activePracticeSession, setActivePracticeSession] =
     useState<ExplorePracticeSessionSpec | null>(null);
+  const [guestGateOpen, setGuestGateOpen] = useState(false);
+  const [guestGateCount, setGuestGateCount] = useState(0);
+  const [pendingResumeQuestionIdx, setPendingResumeQuestionIdx] = useState(0);
+  const hasCheckedMapResumeRef = useRef(false);
 
   // Editorial Atlas Workspace Layout & Navigation State
   const [atlasTab, setAtlasTab] = useState<AtlasTab>('india_geo');
@@ -280,6 +291,7 @@ export default function MappingHubClient() {
   const authenticatedProfile: Profile | null =
     !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
   const userIsPro = isProProfile(authenticatedProfile);
+  const isGuest = isGuestVisitor(profile, profileSource);
   const quizModeUnlocked = canAccessMapQuizMode(authenticatedProfile);
   const userScopeKey = useMemo(
     () => getAtlasUserScopeKey(authenticatedProfile),
@@ -316,6 +328,54 @@ export default function MappingHubClient() {
     }
     return set;
   }, [locations, authenticatedProfile]);
+
+  // Restore exact Mapping Recall / Practice state after Google/Email sign-in
+  useEffect(() => {
+    if (loading || locations.length === 0 || hasCheckedMapResumeRef.current) {
+      return;
+    }
+    hasCheckedMapResumeRef.current = true;
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('resume') !== '1') return;
+
+    const saved = consumeGuestResumeState('/mapping');
+    params.delete('resume');
+    const cleanQuery = params.toString();
+    window.history.replaceState(
+      {},
+      '',
+      `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}`
+    );
+
+    if (!saved) return;
+    if (saved.atlasTab) {
+      setAtlasTab(saved.atlasTab as AtlasTab);
+    }
+    if (saved.workspaceMode === 'RECALL') {
+      setWorkspaceMode('RECALL');
+      if (saved.recallSubTab) {
+        setRecallSubTab(saved.recallSubTab);
+      }
+      if (saved.recallSubTab === 'FLASHCARD') {
+        const unlocked = locations.filter((l) => !lockedLocationIds.has(l.id));
+        if (unlocked.length > 0) {
+          setRecallDeck(unlocked.slice(0, 15));
+          setRecallIndex(
+            Math.max(
+              0,
+              Math.min(saved.questionIndex ?? 0, Math.min(unlocked.length, 15) - 1)
+            )
+          );
+        }
+      }
+    } else if (saved.locationId) {
+      const target = locations.find((l) => l.id === saved.locationId);
+      if (target) {
+        setSelectedLocation(target);
+      }
+    }
+  }, [loading, locations, lockedLocationIds]);
 
   // Locations scoped to the active sidebar tab (for sidebar layer counts & topic recall)
   const tabLocations = useMemo(
@@ -2203,9 +2263,16 @@ export default function MappingHubClient() {
                 onMarkMastered={handleMarkLocationMastered}
                 onMarkWeak={handleMarkLocationWeak}
                 onRevealStateChange={setRecallRevealedId}
+                isGuest={isGuest}
+                onRequestGuestSignIn={(ctx) => {
+                  setPendingResumeQuestionIdx(ctx?.questionIndex ?? recallIndex);
+                  setGuestGateCount(getGuestAttemptCount());
+                  setGuestGateOpen(true);
+                }}
                 shortcutsDisabled={
                   Boolean(activePracticeSession) ||
-                  upgradeModal.open
+                  upgradeModal.open ||
+                  guestGateOpen
                 }
               />
             </div>
@@ -2365,6 +2432,12 @@ export default function MappingHubClient() {
                     if (isCorrect) handleMarkLocationMastered(loc);
                     else handleMarkLocationWeak(loc);
                   }}
+                  isGuest={isGuest}
+                  onRequestGuestSignIn={(ctx) => {
+                    setPendingResumeQuestionIdx(ctx?.questionIndex ?? 0);
+                    setGuestGateCount(getGuestAttemptCount());
+                    setGuestGateOpen(true);
+                  }}
                 />
               )}
             </aside>
@@ -2376,10 +2449,42 @@ export default function MappingHubClient() {
       {activePracticeSession && (
         <InlinePracticeRunner
           session={activePracticeSession}
+          isGuest={isGuest}
+          guestReturnPath="/mapping?resume=1"
+          onBeforeGuestAuthRedirect={(questionIndex) => {
+            saveGuestResumeState({
+              route: '/mapping',
+              workspaceMode,
+              recallSubTab,
+              atlasTab,
+              locationId: selectedLocation?.id ?? null,
+              questionIndex,
+              savedAt: Date.now(),
+            });
+          }}
           onClose={() => setActivePracticeSession(null)}
           reportFooterSlot={renderPostMapSampleUpgradeCard}
         />
       )}
+
+      {/* Calm 5-Question Soft Sign-In Gate for Logged-Out Guest Users */}
+      <GuestSignInGateModal
+        open={guestGateOpen}
+        onClose={() => setGuestGateOpen(false)}
+        returnPath="/mapping?resume=1"
+        attemptedCount={guestGateCount}
+        onBeforeAuthRedirect={() => {
+          saveGuestResumeState({
+            route: '/mapping',
+            workspaceMode,
+            recallSubTab,
+            atlasTab,
+            locationId: selectedLocation?.id ?? null,
+            questionIndex: pendingResumeQuestionIdx,
+            savedAt: Date.now(),
+          });
+        }}
+      />
 
       {/* Existing Razorpay Upgrade Modal (Phase 4 Freemium Gating Preserved) */}
       <UpgradeModal

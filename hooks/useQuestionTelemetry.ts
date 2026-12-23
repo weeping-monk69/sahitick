@@ -58,6 +58,7 @@ export interface UseQuestionTelemetryOptions {
   durationSeconds: number;
   mode: QuizMode;
   isSubmitted?: boolean;
+  initialIndex?: number;
   onTimeExpired?: () => void;
 }
 
@@ -92,18 +93,23 @@ function createInitialQuestionTelemetry(
 function buildInitialSession(
   quizId: string,
   questions: Question[],
-  durationSeconds: number
+  durationSeconds: number,
+  initialIndex = 0
 ): PersistedQuizSession {
+  const safeInitialIndex =
+    questions.length > 0
+      ? Math.max(0, Math.min(initialIndex, questions.length - 1))
+      : 0;
   const map: Record<string, LiveQuestionTelemetry> = {};
   questions.forEach((q, idx) => {
-    map[q.id] = createInitialQuestionTelemetry(q, idx, idx === 0);
+    map[q.id] = createInitialQuestionTelemetry(q, idx, idx === safeInitialIndex);
   });
 
   return {
     version: 1,
     quiz_id: quizId,
     started_at: new Date().toISOString(),
-    current_index: 0,
+    current_index: safeInitialIndex,
     remaining_seconds: durationSeconds,
     questions: map,
     last_saved_at: Date.now(),
@@ -219,11 +225,15 @@ export function useQuestionTelemetry({
   durationSeconds,
   mode,
   isSubmitted = false,
+  initialIndex = 0,
   onTimeExpired,
 }: UseQuestionTelemetryOptions) {
   const [session, setSession] = useState<PersistedQuizSession>(() => {
     const restored = readPersistedSession(quizId, questions, durationSeconds);
-    return restored ?? buildInitialSession(quizId, questions, durationSeconds);
+    return (
+      restored ??
+      buildInitialSession(quizId, questions, durationSeconds, initialIndex)
+    );
   });
 
   // Live tick counter so UI displays fresh per-question time without mutating state every frame
@@ -252,7 +262,8 @@ export function useQuestionTelemetry({
 
     const restored = readPersistedSession(quizId, questions, durationSeconds);
     const nextSession =
-      restored ?? buildInitialSession(quizId, questions, durationSeconds);
+      restored ??
+      buildInitialSession(quizId, questions, durationSeconds, initialIndex);
     sessionRef.current = nextSession;
     setSession(nextSession);
 
@@ -261,7 +272,7 @@ export function useQuestionTelemetry({
     activeSpanStartRef.current = isSubmitted ? null : performance.now();
     isPausedRef.current = isSubmitted;
     setLiveTickMs(0);
-  }, [quizId, questions, durationSeconds, isSubmitted]);
+  }, [quizId, questions, durationSeconds, isSubmitted, initialIndex]);
 
   /**
    * Computes the exact live millisecond total for a question without mutating state.

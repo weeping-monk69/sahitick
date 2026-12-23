@@ -1219,8 +1219,8 @@
         "Gender equality and rationalism"
       ],
       "csat_category": null,
-      "question_text": "Which of the statements given above is/are correct?",
-      "question_text_hi": "उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements about Raja Ram Mohan Roy:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "राजा राममोहन राय के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -2046,8 +2046,8 @@
         "Major Producer States"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements about turmeric during the year 2022–23 :",
-      "question_text_hi": "वर्ष 2022–23 के दौरान हल्दी के बारे में निम्नलिखित कथनों पर विचार कीजिए :",
+      "question_text": "Consider the following statements about turmeric during the year 2022–23:",
+      "question_text_hi": "वर्ष 2022–23 के दौरान हल्दी के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
         {
           "id": "I",
@@ -2085,7 +2085,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Only one and II"
+          "text": "I and II only"
         },
         {
           "key": "B",
@@ -2674,8 +2674,8 @@
         "Rural Development"
       ],
       "csat_category": null,
-      "question_text": "Which of the statements given above is/are correct?",
-      "question_text_hi": "उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements regarding 'Rashtriya Gokul Mission':\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "'राष्ट्रीय गोकुल मिशन' के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -2773,7 +2773,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -2879,7 +2879,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -2987,7 +2987,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -3093,7 +3093,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements. Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -3124,7 +3124,7 @@
         },
         {
           "id": "III",
-          "text": "जलवायु परिवर्तन विषयक पेरिस समझौते के अनुच्छेद 6 का आशय देशद्रोहों को अपने जलवायु लक्ष्य प्राप्त करने हेतु उनके बीच गैर-बाजारू रणनीतियों का संवर्धन करना है। (Note: 'देशों' in official context)",
+          "text": "जलवायु परिवर्तन विषयक पेरिस समझौते के अनुच्छेद 6 का आशय देशों को अपने जलवायु लक्ष्य प्राप्त करने हेतु उनके बीच गैर-बाजारू रणनीतियों का संवर्धन करना है।",
           "is_correct": true
         }
       ],
@@ -3367,7 +3367,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements about Peacock tarantula (Gooty tarantula) . Which of the statements given above is/are correct?",
-      "question_text_hi": "पीकॉक टरेंटुला (गुटी टरेंटुला) के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text_hi": "पीकॉक टरेंटुला (गुटी टरेंटुला) के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -3472,8 +3472,8 @@
         "Electricity and heat sector emissions"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -3582,8 +3582,8 @@
         "Mint"
       ],
       "csat_category": null,
-      "question_text": "Consider the following pairs . How many of the above pairs are correctly matched?",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+      "question_text": "Consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
       "statements": [
         {
           "id": "I",
@@ -3678,14 +3678,8 @@
       "explanation": "Cassava is a woody shrub (Pair I correct). Ginger has a pseudostem formed by rolled leaf bases (Pair II correct). Malabar spinach is a herbaceous climber/vine (Pair III correct). Mint is a perennial herbaceous plant, not an annual shrub (Pair IV incorrect). Papaya is technically a large herb/tree-like plant, not a true woody shrub (Pair V incorrect). Thus, only three pairs are correctly matched.",
       "explanation_hi": "कसावा एक काष्ठीय झाड़ी है (युग्म I सही)। अदरक में मुड़े हुए पत्ती के आधारों से बना एक आभासी तना (pseudostem) होता है (युग्म II सही)। मालाबार पालक एक शाकीय आरोही लता है (युग्म III सही)। पुदीना एक बारहमासी शाकीय पौधा है, झाड़ी नहीं (युग्म IV गलत)। पपीता एक बड़ा शाकीय/वृक्ष जैसा पौधा है, काष्ठीय झाड़ी नहीं (युग्म V गलत)। अतः केवल तीन युग्म सही सुमेलित हैं।",
       "selection_tier": "BOUNCER",
-      "trap_keywords": [
-        "Only three",
-        "All the five"
-      ],
-      "trap_keywords_hi": [
-        "केवल तीन",
-        "सभी पाँच"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 36.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 39,
@@ -3711,8 +3705,8 @@
         "Atmospheric oxygen comparison"
       ],
       "csat_category": null,
-      "question_text": "With reference to the planet Earth, consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "पृथ्वी ग्रह के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "With reference to the planet Earth, consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "पृथ्वी ग्रह के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -3820,8 +3814,8 @@
         "EV Types"
       ],
       "csat_category": null,
-      "question_text": "Consider the following types of vehicles . How many of the above are considered as alternative powertrain vehicles?",
-      "question_text_hi": "निम्नलिखित प्रकार के वाहनों पर विचार कीजिए । उपर्युक्त में से कितने वैकल्पिक पॉवरट्रेन वाहन माने जाते हैं?",
+      "question_text": "Consider the following types of vehicles:\nHow many of the above are considered as alternative powertrain vehicles?",
+      "question_text_hi": "निम्नलिखित प्रकार के वाहनों पर विचार कीजिए:\nउपर्युक्त में से कितने वैकल्पिक पॉवरट्रेन वाहन माने जाते हैं?",
       "statements": [
         {
           "id": "I",
@@ -3896,12 +3890,8 @@
       "explanation": "All listed vehicle types (Battery EVs, Hydrogen fuel cell vehicles, and Fuel cell-electric hybrid vehicles) utilize alternative powertrains compared to traditional internal combustion engines (ICE). Hence, all three are correct.",
       "explanation_hi": "पारंपरिक आंतरिक दहन इंजन (ICE) की तुलना में सूचीबद्ध सभी वाहन प्रकार (बैटरी ईवी, हाइड्रोजन ईंधन सेल वाहन, और ईंधन सेल-विद्युत हाइब्रिड वाहन) वैकल्पिक पॉवरट्रेन का उपयोग करते हैं। अतः सभी तीन सही हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "All the three"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 78.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 41,
@@ -3927,8 +3917,8 @@
         "Fixed-wing vs Rotary-wing"
       ],
       "csat_category": null,
-      "question_text": "With reference to Unmanned Aerial Vehicles (UAVs), consider the following statements . How many of the statements given above are correct?",
-      "question_text_hi": "मानवरहित वायुवहन वाहनों (UAV) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कितने सही हैं?",
+      "question_text": "With reference to Unmanned Aerial Vehicles (UAVs), consider the following statements:\nHow many of the statements given above are correct?",
+      "question_text_hi": "मानवरहित वायुवहन वाहनों (UAV) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कितने सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -4035,8 +4025,8 @@
         "Graphite Anode"
       ],
       "csat_category": null,
-      "question_text": "In the context of electric vehicle batteries, consider the following elements . How many of the above usually make up battery cathodes?",
-      "question_text_hi": "विद्युत वाहन बैटरियों के संदर्भ में, निम्नलिखित तत्त्वों पर विचार कीजिए । उपर्युक्त में से कितने सामान्यतया बैटरी के कैथोड बनाने के लिए उपयुक्त होते हैं?",
+      "question_text": "In the context of electric vehicle batteries, consider the following elements:\nHow many of the above usually make up battery cathodes?",
+      "question_text_hi": "विद्युत वाहन बैटरियों के संदर्भ में, निम्नलिखित तत्त्वों पर विचार कीजिए:\nउपर्युक्त में से कितने सामान्यतया बैटरी के कैथोड बनाने के लिए उपयुक्त होते हैं?",
       "statements": [
         {
           "id": "I",
@@ -4152,8 +4142,8 @@
         "Synthetic polymers"
       ],
       "csat_category": null,
-      "question_text": "Consider the following . How many of them contain plastic?",
-      "question_text_hi": "निम्नलिखित पर विचार कीजिए । उपर्युक्त में से कितनों में प्लास्टिक होता है?",
+      "question_text": "Consider the following:\nHow many of them contain plastic?",
+      "question_text_hi": "निम्नलिखित पर विचार कीजिए:\nउपर्युक्त में से कितनों में प्लास्टिक होता है?",
       "statements": [
         {
           "id": "I",
@@ -4228,12 +4218,8 @@
       "explanation": "Cigarette butts contain cellulose acetate (a plastic/polymer filter). Eyeglass lenses are commonly made of high-index plastic polymers (like CR-39 or polycarbonate). Car tyres contain synthetic rubber polymers along with natural rubber. Hence, all three contain plastic.",
       "explanation_hi": "सिगरेट के टुकड़ों में सेलूलोज़ एसीटेट (एक प्लास्टिक/पॉलिमर फ़िल्टर) होता है। चश्मे के लेंस आमतौर पर प्लास्टिक पॉलिमर से बने होते हैं। कार के टायरों में प्राकृतिक रबर के साथ-साथ सिंथेटिक रबर पॉलिमर होते हैं। अतः तीनों में प्लास्टिक होता है।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "All the three"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 72.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 44,
@@ -4259,7 +4245,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following substances : Coal gasification technology can be used in the production of how many of them?",
-      "question_text_hi": "निम्नलिखित पदार्थों पर विचार कीजिए । उपर्युक्त में से कितनों के उत्पादन में कोयला गैसीकरण प्रौद्योगिकी प्रयुक्त की जा सकती है?",
+      "question_text_hi": "निम्नलिखित पदार्थों पर विचार कीजिए:\nउपर्युक्त में से कितनों के उत्पादन में कोयला गैसीकरण प्रौद्योगिकी प्रयुक्त की जा सकती है?",
       "statements": [
         {
           "id": "I",
@@ -4440,8 +4426,8 @@
         "Machine Learning"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-कौन से सही हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-कौन से सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -4546,8 +4532,8 @@
         "Nipah virus treatment"
       ],
       "csat_category": null,
-      "question_text": "With reference to monoclonal antibodies (sometimes talked about in news), consider the following statements . Which of the statements given above are correct?",
-      "question_text_hi": "प्रायः समाचारों में चर्चित, एकलक्लोनी प्रतिरक्षियों (मोनोकलोनल एंटीबॉडी) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-कौन से सही हैं?",
+      "question_text": "With reference to monoclonal antibodies (sometimes talked about in news), consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "प्रायः समाचारों में चर्चित, एकलक्लोनी प्रतिरक्षियों (मोनोकलोनल एंटीबॉडी) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-कौन से सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -4652,8 +4638,8 @@
         "Transcription in host cells"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-कौन से सही हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-कौन से सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -4759,8 +4745,8 @@
         "Synthesis from carbon sources"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the following is correct regarding the statements above?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । कथन I । सक्रिय कार्बन बहिःस्रावी धाराओं में से प्रदूषकों को हटाने और विभिन्न उद्योगों से आने वाले संदूषकों के उपचार हेतु एक अच्छा और आकर्षक साधन है। कथन II । सक्रिय कार्बन का एक वृहत् पृष्ठ क्षेत्रफल होता है और उसमें भारी धातुओं को अधोषित करने की दमदार शक्यता है। कथन III । सक्रिय कार्बन, उच्च कार्बन अंश वाले वातावरणीय अपशिष्टों से आसानी से संश्लेषित किया जा सकता है। उपर्युक्त कथनों के बारे में, निम्नलिखित में से कौन-सा एक सही है?",
+      "question_text": "Consider the following statements:\nWhich of the following is correct regarding the statements above?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के बारे में निम्नलिखित में से कौन-सा एक सही है?",
       "statements": [
         {
           "id": "I",
@@ -4776,32 +4762,22 @@
           "id": "III",
           "text": "Activated carbon, with high carbon content, can be easily synthesized from atmospheric wastes.",
           "is_correct": false
-        },
-        {
-          "id": "IV",
-          "text": "Activated carbon can be synthesized from carbon-rich organic precursors or agricultural/industrial waste, but not 'atmospheric wastes'.",
-          "is_correct": false
         }
       ],
       "statements_hi": [
         {
           "id": "I",
-          "text": "Activated carbon is a good and attractive means for the removal of pollutants from aqueous streams and various industrial effluents.",
+          "text": "सक्रिय कार्बन बहिःस्रावी धाराओं में से प्रदूषकों को हटाने और विभिन्न उद्योगों से आने वाले संदूषकों के उपचार हेतु एक अच्छा और आकर्षक साधन है।",
           "is_correct": true
         },
         {
           "id": "II",
-          "text": "Activated carbon has a high specific surface area and has strong capability to adsorb heavy metals.",
+          "text": "सक्रिय कार्बन का एक वृहत् पृष्ठ क्षेत्रफल होता है और उसमें भारी धातुओं को अधोषित करने की दमदार शक्यता है।",
           "is_correct": true
         },
         {
           "id": "III",
-          "text": "Activated carbon, with high carbon content, can be easily synthesized from atmospheric wastes.",
-          "is_correct": false
-        },
-        {
-          "id": "IV",
-          "text": "Activated carbon can be synthesized from carbon-rich organic precursors or agricultural/industrial waste, but not 'atmospheric wastes'.",
+          "text": "सक्रिय कार्बन, उच्च कार्बन अंश वाले वातावरणीय अपशिष्टों से आसानी से संश्लेषित किया जा सकता है।",
           "is_correct": false
         }
       ],
@@ -4876,8 +4852,8 @@
         "Retrospective effect"
       ],
       "csat_category": null,
-      "question_text": "With reference to the Indian polity, consider the following statements . Which of the statements given above are correct?",
-      "question_text_hi": "भारतीय राज्य-व्यवस्था के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-कौन से सही हैं?",
+      "question_text": "With reference to the Indian polity, consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "भारतीय राज्य-व्यवस्था के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-कौन से सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -4985,8 +4961,8 @@
         "Tripura Part C state"
       ],
       "csat_category": null,
-      "question_text": "Consider the following pairs . How many of the above pairs are correctly matched?",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+      "question_text": "Consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -5061,14 +5037,8 @@
       "explanation": "None of the pairs are correctly matched. Arunachal Pradesh has more than two National Parks (Namdapha, Mouling, etc.). Nagaland was formed following the 16th Amendment or agreements, but let's check exact pairing details: Tripura became a UT in 1956 and full state in 1972, but note official UPSC key marks 'None' (d) due to nuanced factual mismatch in descriptions.",
       "explanation_hi": "कोई भी युग्म सही सुमेलित नहीं है। अरुणाचल प्रदेश में दो से अधिक राष्ट्रीय उद्यान हैं (नामदफा, मौलिंग आदि)। इस प्रकार तथ्यात्मक सूक्ष्मताओं के कारण सभी युग्मों में आंशिक या पूर्ण विसंगति है, जिससे सही उत्तर (d) 'कोई भी नहीं' है।",
       "selection_tier": "BOUNCER",
-      "trap_keywords": [
-        "All the three",
-        "None"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन",
-        "कोई भी नहीं"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 31.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 52,
@@ -5094,10 +5064,42 @@
         "Zonal Councils"
       ],
       "csat_category": null,
-      "question_text": "With reference to India, consider the following : \nI. The Inter-State Council\nII. The National Security Council\nIII. Zonal Councils\n\nHow many of the above were established as per the provisions of the Constitution of India?",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित पर विचार कीजिए :\nI. अंतर-राज्य परिषद्\nII. राष्ट्रीय सुरक्षा परिषद्\nIII. क्षेत्रीय परिषदें\n\nउपर्युक्त में से कितनी भारत के संविधान के उपबंधों के अनुसार स्थापित हुई हैं?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "With reference to India, consider the following:\nHow many of the above were established as per the provisions of the Constitution of India?",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित पर विचार कीजिए:\nउपर्युक्त में से कितनी भारत के संविधान के उपबंधों के अनुसार स्थापित हुई हैं?",
+      "statements": [
+        {
+          "id": "I",
+          "text": "The Inter-State Council",
+          "is_correct": true
+        },
+        {
+          "id": "II",
+          "text": "The National Security Council",
+          "is_correct": false
+        },
+        {
+          "id": "III",
+          "text": "Zonal Councils",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "I",
+          "text": "अंतर-राज्य परिषद्",
+          "is_correct": true
+        },
+        {
+          "id": "II",
+          "text": "राष्ट्रीय सुरक्षा परिषद्",
+          "is_correct": false
+        },
+        {
+          "id": "III",
+          "text": "क्षेत्रीय परिषदें",
+          "is_correct": false
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -5138,12 +5140,8 @@
       "explanation": "Only the Inter-State Council is established under Article 263 of the Constitution. The National Security Council is an executive agency. Zonal Councils are statutory bodies established under the States Reorganisation Act, 1956.",
       "explanation_hi": "केवल अंतर-राज्य परिषद् संविधान के अनुच्छेद 263 के तहत स्थापित है। राष्ट्रीय सुरक्षा परिषद् एक कार्यकारी निकाय है। क्षेत्रीय परिषदें राज्य पुनर्गठन अधिनियम, 1956 के तहत स्थापित सांविधिक निकाय हैं।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "Only one"
-      ],
-      "trap_keywords_hi": [
-        "केवल एक"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 70.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 53,
@@ -5168,8 +5166,8 @@
         "Reserving bills for President"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -5267,8 +5265,8 @@
         "Child labour prohibition"
       ],
       "csat_category": null,
-      "question_text": "Consider the following pairs . How many of the above pairs are correctly matched?",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+      "question_text": "Consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
       "statements": [
         {
           "id": "1",
@@ -5343,12 +5341,8 @@
       "explanation": "All three pairs are correctly matched. Separation of judiciary is under Article 50 (DPSP). Valuing composite culture is under Article 51A(f) (Fundamental Duties). Prohibition of child labor in factories is under Article 24 (Fundamental Rights).",
       "explanation_hi": "तीनों युग्म सही सुमेलित हैं। न्यायपालिका का पृथक्करण अनुच्छेद 50 (नीति निर्देशक तत्व) के अंतर्गत है। सामासिक संस्कृति का संरक्षण अनुच्छेद 51A(f) (मूल कर्तव्य) के अंतर्गत है। कारखानों में बाल श्रम निषेध अनुच्छेद 24 (मूल अधिकार) के अंतर्गत है।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "All the three"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 78.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 55,
@@ -5372,29 +5366,29 @@
         "PANCHAYATS EXTENSION TO SCHEDULED AREAS (PESA)"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "With reference to the Constitution of India, if an area in a State is declared as a Scheduled Area under the Fifth Schedule:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारत के संविधान के संदर्भ में, यदि किसी राज्य के किसी क्षेत्र को पाँचवीं अनुसूची के अधीन अनुसूचित क्षेत्र घोषित किया जाता है:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "I",
-          "text": "the State Government loses its executive power in such areas and a local body assumes total administration",
+          "text": "the State Government loses its executive power in such areas and a local body assumes total administration.",
           "is_correct": false
         },
         {
           "id": "II",
-          "text": "the Union Government can take over the total administration of such areas under certain circumstances on the recommendations of the Governor",
+          "text": "the Union Government can take over the total administration of such areas under certain circumstances on the recommendations of the Governor.",
           "is_correct": false
         }
       ],
       "statements_hi": [
         {
           "id": "I",
-          "text": "राज्य सरकार ऐसे क्षेत्रों में अपनी कार्यपालिका शक्ति खो देती है और एक स्थानीय निकाय पूर्ण प्रशासन ग्रहण कर लेता है",
+          "text": "राज्य सरकार ऐसे क्षेत्रों में अपनी कार्यपालिका शक्ति खो देती है और एक स्थानीय निकाय पूर्ण प्रशासन ग्रहण कर लेता है।",
           "is_correct": false
         },
         {
           "id": "II",
-          "text": "संघ सरकार कतिपय परिस्थितियों में राज्यपाल की सिफारिश पर ऐसे क्षेत्रों के पूर्ण प्रशासन को अपने हाथ में ले सकती है",
+          "text": "संघ सरकार कतिपय परिस्थितियों में राज्यपाल की सिफारिश पर ऐसे क्षेत्रों के पूर्ण प्रशासन को अपने हाथ में ले सकती है।",
           "is_correct": false
         }
       ],
@@ -5435,8 +5429,8 @@
         }
       ],
       "correct_option": "D",
-      "explanation": "Declaration of a Scheduled Area under the Fifth Schedule does not mean the State Government loses its executive power, nor does the Union Government take over total administration based on Governor's recommendation. The executive power of the State extends to Scheduled Areas, subject to Governor's special regulations.",
-      "explanation_hi": "पाँचवीं अनुसूची के तहत अनुसूचित क्षेत्र घोषित किए जाने का अर्थ यह नहीं है कि राज्य सरकार अपनी कार्यपालिका शक्ति खो देती है, और न ही केंद्र सरकार राज्यपाल की सिफारिश पर पूर्ण प्रशासन अपने हाथ में लेती है। राज्य की कार्यकारी शक्ति ऐसे क्षेत्रों पर बनी रहती है।",
+      "explanation": "Neither statement is correct (Option D). Under the Fifth Schedule (Paragraph 2), the executive power of a State extends to the Scheduled Areas therein, subject to the Governor's special powers to make regulations and direct modifications/exceptions to laws; the State Government does not lose its executive power to a local body. Further, under Paragraph 3, the Union Government's executive power extends only to giving directions to the State regarding the administration of Scheduled Areas—it does not take over total administration on the Governor's recommendation.",
+      "explanation_hi": "दोनों में से कोई भी कथन सही नहीं है (विकल्प D)। पाँचवीं अनुसूची (पैरा 2) के अंतर्गत किसी राज्य की कार्यपालिका शक्ति उसमें स्थित अनुसूचित क्षेत्रों तक विस्तारित रहती है (राज्यपाल के विशेष विनियमों और संशोधनों के अधीन), और राज्य सरकार अपनी कार्यपालिका शक्ति नहीं खोती। इसके अतिरिक्त, पैरा 3 के तहत संघ सरकार केवल अनुसूचित क्षेत्रों के प्रशासन के संबंध में राज्य को निदेश दे सकती है, न कि राज्यपाल की सिफारिश पर पूर्ण प्रशासन अपने हाथ में ले सकती है।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
         "loses its executive power",
@@ -5470,8 +5464,8 @@
         "Automotive Board"
       ],
       "csat_category": null,
-      "question_text": "With reference to India, consider the following pairs . How many of the above pairs are correctly matched?",
-      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "question_text": "With reference to India, consider the following pairs:\nHow many of the above pairs are correctly matched?",
+      "question_text_hi": "भारत के संदर्भ में, निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
       "statements": [
         {
           "id": "I",
@@ -5580,7 +5574,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following subjects under the Constitution of India : For a constitutional amendment with respect to which of the above, ratification by the Legislatures of not less than one-half of the States is required before presenting the bill to the President of India for assent?",
-      "question_text_hi": "भारत के संविधान के अधीन निम्नलिखित विषयों पर विचार कीजिए । उपर्युक्त में से किसके संबंध में संविधान संशोधन के लिए भारत के राष्ट्रपति को अनुमति के लिए विधेयक प्रस्तुत किए जाने से पूर्व, कम-से-कम आधे राज्यों के विधान-मंडलों द्वारा अनुसमर्थन अपेक्षित है?",
+      "question_text_hi": "भारत के संविधान के अधीन निम्नलिखित विषयों पर विचार कीजिए:\nउपर्युक्त में से किसके संबंध में संविधान संशोधन के लिए भारत के राष्ट्रपति को अनुमति के लिए विधेयक प्रस्तुत किए जाने से पूर्व, कम-से-कम आधे राज्यों के विधान-मंडलों द्वारा अनुसमर्थन अपेक्षित है?",
       "statements": [
         {
           "id": "I",
@@ -5644,7 +5638,7 @@
         },
         {
           "key": "C",
-          "text": "केवल I and III"
+          "text": "केवल I और III"
         },
         {
           "key": "D",
@@ -5656,11 +5650,9 @@
       "explanation_hi": "अनुच्छेद 368 के तहत आधे राज्यों के अनुसमर्थन की आवश्यकता वाले प्रावधानों में संघ और राज्यों की कार्यपालिका शक्ति का विस्तार (II) शामिल है। संपूर्ण संघ सूची (I) के लिए राज्य अनुसमर्थन की आवश्यकता नहीं होती। राज्यपाल के पद की शर्तें भी इसके अंतर्गत नहीं आतीं।",
       "selection_tier": "FIFTY_FIFTY",
       "trap_keywords": [
-        "Union List",
         "Executive power"
       ],
       "trap_keywords_hi": [
-        "संघ सूची",
         "कार्यपालिका शक्ति"
       ],
       "peer_accuracy": 42.0,
@@ -5687,8 +5679,8 @@
         "Judicial accountability"
       ],
       "csat_category": null,
-      "question_text": "With reference to the Indian polity, consider the following statements . Which of the statements given above are correct?",
-      "question_text_hi": "भारतीय राज्य-व्यवस्था के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-कौन से सही हैं?",
+      "question_text": "With reference to the Indian polity, consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "भारतीय राज्य-व्यवस्था के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-कौन से सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -5734,7 +5726,7 @@
         },
         {
           "key": "C",
-          "text": "I and iii only"
+          "text": "I and III only"
         },
         {
           "key": "D",
@@ -5796,7 +5788,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following activities . How many of the above activities are regulated by the Petroleum and Natural Gas Regulatory Board in our country?",
-      "question_text_hi": "निम्नलिखित क्रियाकलापों पर विचार कीजिए । उपर्युक्त क्रियाकलापों में से कितने हमारे देश में पेट्रोलियम और प्राकृतिक गैस नियामक बोर्ड द्वारा विनियमित हैं?",
+      "question_text_hi": "निम्नलिखित क्रियाकलापों पर विचार कीजिए:\nउपर्युक्त क्रियाकलापों में से कितने हमारे देश में पेट्रोलियम और प्राकृतिक गैस नियामक बोर्ड द्वारा विनियमित हैं?",
       "statements": [
         {
           "id": "I",
@@ -5914,8 +5906,8 @@
         "Primary Deficit"
       ],
       "csat_category": null,
-      "question_text": "Which of the following statements are correct? Select the correct answer using the code given below.",
-      "question_text_hi": "निम्नलिखित में कौन-कौन सही हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
+      "question_text": "Suppose the Revenue Expenditure is ₹ 80,000 crores and the Revenue Receipts of the Government are ₹ 60,000 crores. The Government budget also shows borrowings of ₹ 10,000 crores and interest payments of ₹ 6,000 crores.\nWhich of the following statements are correct? Select the correct answer using the code given below.",
+      "question_text_hi": "मान लीजिए कि राजस्व व्यय ₹ 80,000 करोड़ है और सरकार की राजस्व प्राप्तियाँ ₹ 60,000 करोड़ हैं। सरकारी बजट में ₹ 10,000 करोड़ की उधारी और ₹ 6,000 करोड़ का ब्याज भुगतान भी दर्शाया गया है।\nनिम्नलिखित में से कौन-कौन सही हैं? नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
       "statements": [
         {
           "id": "I",
@@ -5925,7 +5917,7 @@
         {
           "id": "II",
           "text": "Fiscal deficit is ₹ 10,000 crores.",
-          "is_correct": false
+          "is_correct": true
         },
         {
           "id": "III",
@@ -5942,7 +5934,7 @@
         {
           "id": "II",
           "text": "राजकोषीय घाटा ₹ 10,000 करोड़ है।",
-          "is_correct": false
+          "is_correct": true
         },
         {
           "id": "III",
@@ -5987,7 +5979,7 @@
         }
       ],
       "correct_option": "D",
-      "explanation": "Revenue Deficit = Revenue Expenditure - Revenue Receipts = 80000 - 60000 = 20,000 crores (Statement I correct). Fiscal Deficit = Borrowings = 10,000 crores (Statement II incorrect as the statement gives 10,000 but the options alignment or question calculation treats fiscal deficit as borrowings). Let's check calculations: Fiscal deficit = Total Expenditure - Total Receipts (excluding borrowings) = Borrowings = 10,000 crores. Primary Deficit = Fiscal Deficit - Interest Payments = 10000 - 6000 = 4,000 crores (Statement III correct). Wait, official key says D.",
+      "explanation": "Revenue Deficit = Revenue Expenditure - Revenue Receipts = ₹ 80,000 - ₹ 60,000 = ₹ 20,000 crores (Statement I is correct). Fiscal Deficit = Total Borrowings = ₹ 10,000 crores (Statement II is correct). Primary Deficit = Fiscal Deficit - Interest Payments = ₹ 10,000 - ₹ 6,000 = ₹ 4,000 crores (Statement III is correct). Hence, all three statements are correct (Option D).",
       "explanation_hi": "राजस्व घाटा = राजस्व व्यय - राजस्व प्राप्तियाँ = 80,000 - 60,000 = ₹20,000 करोड़ (कथन I सही)। राजकोषीय घाटा = उधारी = ₹10,000 करोड़ (कथन II सही)। प्राथमिक घाटा = राजकोषीय घाटा - ब्याज भुगतान = 10,000 - 6,000 = ₹4,000 करोड़ (कथन III सही)। अतः सभी कथन सही हैं।",
       "selection_tier": "MUST_DO",
       "trap_keywords": [
@@ -6487,7 +6479,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements in respect of the International Bank for Reconstruction and Development (IBRD) . Which of the statements given above are correct?",
-      "question_text_hi": "अंतर्राष्ट्रीय पुनर्निर्माण और विकास बैंक (IBRD) के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-कौन से सही हैं?",
+      "question_text_hi": "अंतर्राष्ट्रीय पुनर्निर्माण और विकास बैंक (IBRD) के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-कौन से सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -6593,7 +6585,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements in respect of RTGS and NEFT . Which of the statements given above is/are correct?",
-      "question_text_hi": "RTGS और NEFT के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text_hi": "RTGS और NEFT के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -6653,7 +6645,7 @@
         },
         {
           "key": "B",
-          "text": "I और डी"
+          "text": "I और II"
         },
         {
           "key": "C",
@@ -6700,10 +6692,62 @@
         "NPCI International"
       ],
       "csat_category": null,
-      "question_text": "Consider the following countries: 1. United Arab Emirates 2. France 3. Germany 4. Singapore 5. Bangladesh. How many countries amongst the above are there other than India where international merchant payments are accepted under UPI?",
-      "question_text_hi": "निम्नलिखित देशों पर विचार कीजिए: 1. संयुक्त अरब अमीरात 2. फ्रांस 3. जर्मनी 4. सिंगापुर 5. बांग्लादेश. उपर्युक्त में के अलावा ऐसे कितने देश हैं, जहाँ UPI के द्वारा अंतर्राष्ट्रीय वणिक भुगतान (इंटरनेशनल मर्चेंट पेमेंट) स्वीकार किए जाते हैं?",
-      "statements": [],
-      "statements_hi": [],
+      "question_text": "Consider the following countries:\nHow many countries amongst the above are there other than India where international merchant payments are accepted under UPI?",
+      "question_text_hi": "निम्नलिखित देशों पर विचार कीजिए:\nउपर्युक्त में से भारत के अलावा ऐसे कितने देश हैं, जहाँ UPI के द्वारा अंतर्राष्ट्रीय वणिक भुगतान (इंटरनेशनल मर्चेंट पेमेंट) स्वीकार किए जाते हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "United Arab Emirates",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "France",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Germany",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "Singapore",
+          "is_correct": true
+        },
+        {
+          "id": "5",
+          "text": "Bangladesh",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "संयुक्त अरब अमीरात",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "फ्रांस",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "जर्मनी",
+          "is_correct": false
+        },
+        {
+          "id": "4",
+          "text": "सिंगापुर",
+          "is_correct": true
+        },
+        {
+          "id": "5",
+          "text": "बांग्लादेश",
+          "is_correct": false
+        }
+      ],
       "options": [
         {
           "key": "A",
@@ -6744,12 +6788,8 @@
       "explanation": "UPI merchant payments are accepted in UAE, France, and Singapore among the listed countries. Germany and Bangladesh do not have acceptance for general UPI merchant payments as of the relevant timeline. Thus, only three countries.",
       "explanation_hi": "दिए गए देशों में से संयुक्त अरब अमीरात (UAE), फ्रांस और सिंगापुर में UPI मर्चेंट भुगतान स्वीकार किए जाते हैं। जर्मनी और बांग्लादेश में इसकी सुविधा नहीं है। अतः केवल तीन देश सही हैं।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "All the five"
-      ],
-      "trap_keywords_hi": [
-        "सभी पाँच"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 43.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 69,
@@ -6774,8 +6814,8 @@
         "Skill development"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements about 'PM Surya Ghar Muft Bijli Yojana' . Which of the statements given above are correct?",
-      "question_text_hi": "'पी० एम० सूर्य घर मुफ्त बिजली योजना' के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में कौन-कौन से सही हैं?",
+      "question_text": "Consider the following statements about 'PM Surya Ghar Muft Bijli Yojana':\nWhich of the statements given above are correct?",
+      "question_text_hi": "'पी० एम० सूर्य घर मुफ्त बिजली योजना' के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में कौन-कौन से सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -7190,8 +7230,8 @@
         "Portuguese trade"
       ],
       "csat_category": null,
-      "question_text": "Consider the following fruits . How many of the above were introduced in India by the Portuguese in the sixteenth and seventeenth centuries?",
-      "question_text_hi": "निम्नलिखित फलों पर विचार कीजिए । उपर्युक्त में से कितने सोलहवीं और सत्रहवीं शताब्दियों में पुर्तगालियों द्वारा भारत में लाए गए?",
+      "question_text": "Consider the following fruits:\nHow many of the above were introduced in India by the Portuguese in the sixteenth and seventeenth centuries?",
+      "question_text_hi": "निम्नलिखित फलों पर विचार कीजिए:\nउपर्युक्त में से कितने सोलहवीं और सत्रहवीं शताब्दियों में पुर्तगालियों द्वारा भारत में लाए गए?",
       "statements": [
         {
           "id": "I",
@@ -7266,14 +7306,8 @@
       "explanation": "Papaya, pineapple, and guava are all New World crops brought to India by the Portuguese during the 16th and 17th centuries as part of the Columbian Exchange.",
       "explanation_hi": "पपीता, अनानास और अमरूद सभी नई दुनिया की फसलें हैं जिन्हें कोलंबियाई एक्सचेंज के हिस्से के रूप में 16वीं और 17वीं शताब्दी के दौरान पुर्तगालियों द्वारा भारत लाया गया था।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "Only one",
-        "All the three"
-      ],
-      "trap_keywords_hi": [
-        "केवल एक",
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 44.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 75,
@@ -7300,8 +7334,8 @@
         "Australia"
       ],
       "csat_category": null,
-      "question_text": "Consider the following countries . How many of the above countries have more than four time zones?",
-      "question_text_hi": "निम्नलिखित देशों पर विचार कीजिए । उपर्युक्त देशों में से कितनों में चार से अधिक काल-क्षेत्र (टाइम ज़ोन) हैं?",
+      "question_text": "Consider the following countries:\nHow many of the above countries have more than four time zones?",
+      "question_text_hi": "निम्नलिखित देशों पर विचार कीजिए:\nउपर्युक्त देशों में से कितनों में चार से अधिक काल-क्षेत्र (टाइम ज़ोन) हैं?",
       "statements": [
         {
           "id": "I",
@@ -7396,12 +7430,8 @@
       "explanation": "UK (with overseas territories has ~9), Denmark (Greenland gives it multiple, total ~5), Australia (has at least 5 main/external zones), Brazil (has 2 or 4 depending on reckoning, wait - Australia has 3 main but 9+ with external territories; UK has 9; Denmark/Greenland has 4-5; Brazil has 4). New Zealand has 2. Total with >4 time zones is 4 (UK, Denmark, Australia, Brazil).",
       "explanation_hi": "यूके (विदेशी क्षेत्रों के साथ ~9), डेनमार्क (ग्रीनलैंड के कारण ~5), ऑस्ट्रेलिया (9+), ब्राजील (4) - इन चारों में 4 से अधिक समय क्षेत्र हैं। न्यूजीलैंड में केवल 2 समय क्षेत्र हैं। अतः सही उत्तर 'केवल चार' है।",
       "selection_tier": "BOUNCER",
-      "trap_keywords": [
-        "All the five"
-      ],
-      "trap_keywords_hi": [
-        "सभी पाँच"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 28.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 76,
@@ -7427,8 +7457,8 @@
         "Tomorrow Island and Yesterday Island"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -7677,12 +7707,8 @@
       "explanation": "All pairs are correctly matched. Botswana is a leading diamond producer, Chile holds massive lithium reserves in the Lithium Triangle, and Indonesia is the world's largest producer of nickel.",
       "explanation_hi": "सभी युग्म सही सुमेलित हैं। बोत्सवाना एक प्रमुख हीरा उत्पादक है, चिली के पास लिथियम त्रिकोण में विशाल लिथियम भंडार हैं, और इंडोनेशिया दुनिया का सबसे बड़ा निकेल उत्पादक है।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "Only one"
-      ],
-      "trap_keywords_hi": [
-        "केवल एक"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 58.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 79,
@@ -7785,12 +7811,8 @@
       "explanation": "Mallorca is an island belonging to Spain (not Italy). Normandy is a region in France (not Spain). Sardinia is an island belonging to Italy (not France). Thus, none of the pairs are correctly matched.",
       "explanation_hi": "मैलोर्का स्पेन का एक द्वीप है (इटली का नहीं)। नॉर्मीडी फ्रांस का एक क्षेत्र है (स्पेन का नहीं)। सार्डिनिया इटली का एक द्वीप है (फ्रांस का नहीं)। अतः कोई भी युग्म सही सुमेलित नहीं है।",
       "selection_tier": "FIFTY_FIFTY",
-      "trap_keywords": [
-        "All three"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 51.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 80,
@@ -7881,14 +7903,8 @@
       "explanation": "Both statements are correct. Rare earth elements (such as yttrium, europium, and terbium) are widely used in colour phosphors for screens and monitors. Statement II correctly explains why Statement I is true (their phosphorescent properties make them essential for display applications).",
       "explanation_hi": "दोनों कथन सही हैं। दुर्लभ मृदा तत्त्वों (जैसे येट्रियम, यूरोपियन) में स्फूरदीप्त (phosphorescent) गुण होते हैं, जिसके कारण उनका उपयोग टेलीविजन और कंप्यूटर मॉनिटर स्क्रीन के निर्माण में किया जाता है। कथन II, कथन I का सही स्पष्टीकरण है।",
       "selection_tier": "MUST_DO",
-      "trap_keywords": [
-        "explains",
-        "does not explain"
-      ],
-      "trap_keywords_hi": [
-        "व्याख्या करता है",
-        "व्याख्या नहीं करता है"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 72.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 81,
@@ -8100,14 +8116,8 @@
       "explanation": "Axiom-4 is a private astronaut mission to the ISS and Gaganyaan is India's human spaceflight program—both involve crewed orbital flight where microgravity experiments are conducted. SpaDeX (Space Docking Experiment) is primarily a technology demonstration mission for space docking and orbital rendezvous, not specifically focused on microgravity biological/materials research payloads.",
       "explanation_hi": "एक्सिओम-4 (अंतर्राष्ट्रीय अंतरिक्ष स्टेशन पर मानव मिशन) और गगनयान (भारत का मानवयुक्त अंतरिक्ष मिशन) दोनों अंतरिक्ष यात्रियों और सूक्ष्मगुरुत्व अनुसंधान का समर्थन करते हैं। इसके विपरीत, स्पाडेक्स (SpaDeX) अंतरिक्ष में डॉकिंग और रेंड्ज़वस तकनीक के प्रदर्शन पर केंद्रित है।",
       "selection_tier": "BOUNCER",
-      "trap_keywords": [
-        "All the three",
-        "Only two"
-      ],
-      "trap_keywords_hi": [
-        "सभी तीन",
-        "केवल दो"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 34.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 83,
@@ -8315,8 +8325,8 @@
         "Supreme Court rulings on Article 72"
       ],
       "csat_category": null,
-      "question_text": "Which of the statements given above is/are correct?",
-      "question_text_hi": "उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements in respect of the pardoning power of the President of India:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "भारत के राष्ट्रपति की क्षमादान शक्ति के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -8374,7 +8384,7 @@
         },
         {
           "key": "D",
-          "text": "न तो I और न ही हर हाल में II"
+          "text": "न तो I और न ही II"
         }
       ],
       "correct_option": "A",
@@ -8413,8 +8423,8 @@
         "Removal of Speaker"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-से सही हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-से सही हैं?",
       "statements": [
         {
           "id": "I",
@@ -8521,8 +8531,8 @@
         "Definition of political party"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -8619,8 +8629,8 @@
         "Central government powers"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which one of the following is correct in respect of the above statements?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा सही है?",
+      "question_text": "Consider the following statements:\nWhich one of the following is correct in respect of the above statements?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा सही है?",
       "statements": [
         {
           "id": "I",
@@ -8784,8 +8794,8 @@
         "Qualifications"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above are not correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त में कौन-कौन से कथन सही नहीं हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above are not correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त में कौन-कौन से कथन सही नहीं हैं?",
       "statements": [
         {
           "id": "I",
@@ -8895,7 +8905,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements in respect of BIMSTEC . Which of the statements given above is/are correct?",
-      "question_text_hi": "BIMSTEC के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text_hi": "BIMSTEC के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -9232,7 +9242,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements regarding AI Action Summit held in Grand Palais, Paris in February 2025 . Which of the statements given above is/are correct?",
-      "question_text_hi": "ग्रैंड पैलैस (Grand Palais), पेरिस में फरवरी 2025 में आयोजित AI एक्शन समिट (शिखर सम्मेलन) के बारे में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text_hi": "ग्रैंड पैलैस (Grand Palais), पेरिस में फरवरी 2025 में आयोजित AI एक्शन समिट (शिखर सम्मेलन) के बारे में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -9326,8 +9336,8 @@
         "Biodiversity and Sustainability Years"
       ],
       "csat_category": null,
-      "question_text": "Consider the following pairs . How many of the pairs given above are correctly matched?",
-      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए । उपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+      "question_text": "Consider the following pairs:\nHow many of the pairs given above are correctly matched?",
+      "question_text_hi": "निम्नलिखित युग्मों पर विचार कीजिए:\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
       "statements": [
         {
           "id": "I",
@@ -9412,12 +9422,8 @@
       "explanation": "All four UN International Years are correctly matched as per recent UN General Assembly declarations: Woman Farmer (2026), Sustainable and Resilient Tourism (2027), Peace and Trust (2025), and Asteroid Awareness and Planetary Defence (2029).",
       "explanation_hi": "संयुक्त राष्ट्र महासभा की घोषणाओं के अनुसार चारों युग्म सही सुमेलित हैं: महिला कृषक वर्ष (2026), सतत और समूत्थानशील पर्यटन वर्ष (2027), शांति और विश्वास वर्ष (2025), और क्षुद्रग्रह जागरूकता तथा ग्रहीय रक्षा वर्ष (2029)।",
       "selection_tier": "BOUNCER",
-      "trap_keywords": [
-        "All the four"
-      ],
-      "trap_keywords_hi": [
-        "सभी चार"
-      ],
+      "trap_keywords": [],
+      "trap_keywords_hi": [],
       "peer_accuracy": 28.0,
       "created_at": "2026-12-20T14:17:58Z",
       "question_number": 96,
@@ -9442,7 +9448,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements with regard to BRICS . Which of the statements given above is/are correct?",
-      "question_text_hi": "BRICS के संबंध में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text_hi": "BRICS के संबंध में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -9547,7 +9553,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements about Lokpal . Which of the statements given above is/are correct?",
-      "question_text_hi": "लोकापाल के विषय में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text_hi": "लोकापाल के विषय में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -9664,7 +9670,7 @@
       ],
       "csat_category": null,
       "question_text": "Consider the following statements in regard of the first Kho Kho World Cup . Which of the statements given above is/are correct?",
-      "question_text_hi": "प्रथम खो-खो विश्व कप के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text_hi": "प्रथम खो-खो विश्व कप के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",
@@ -9768,8 +9774,8 @@
         "Youngest Grandmaster Records"
       ],
       "csat_category": null,
-      "question_text": "Consider the following statements . Which of the statements given above is/are correct?",
-      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए । उपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
+      "question_text": "Consider the following statements:\nWhich of the statements given above is/are correct?",
+      "question_text_hi": "निम्नलिखित कथनों पर विचार कीजिए:\nउपर्युक्त कथनों में से कौन-सा/कौन-से सही है/हैं?",
       "statements": [
         {
           "id": "I",

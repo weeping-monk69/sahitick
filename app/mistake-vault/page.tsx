@@ -48,6 +48,8 @@ import {
   type AnalyzedQuestionResult,
 } from '@/lib/diagnosticEngine';
 import { uiCopy } from '@/lib/i18n/uiCopy';
+import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import {
   ALL_SIGNAL_CODES,
   SIGNAL_DEFINITIONS,
@@ -989,16 +991,15 @@ export default function MistakeVaultPage() {
                                 null
                               : null;
                             const signals = getQuestionSignals(question);
-                            const activeTrapKeywords =
-                              isHi &&
-                              question.trap_keywords_hi &&
-                              question.trap_keywords_hi.length > 0
-                                ? question.trap_keywords_hi
-                                : question.trap_keywords;
-                            const useHindiStmts =
-                              isHi &&
-                              Array.isArray(question.statements_hi) &&
-                              question.statements_hi.length > 0;
+                            const formattedQ = formatQuestionForDisplay(
+                              question,
+                              lang
+                            );
+                            const activeTrapKeywords = getDisplayTrapKeywords(
+                              question,
+                              lang,
+                              formattedQ
+                            );
                             const useHindiOpts =
                               isHi &&
                               Array.isArray(question.options_hi) &&
@@ -1041,14 +1042,12 @@ export default function MistakeVaultPage() {
 
                                       {/* Question Preview Stem */}
                                       <p
-                                        className={`text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                                        className={`whitespace-pre-line text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${
+                                          formattedQ.isHindiStem ? langFont : ''
+                                        }`}
                                       >
                                         <TrapHighlighter
-                                          text={pickLang(
-                                            lang,
-                                            question.question_text,
-                                            question.question_text_hi
-                                          )}
+                                          text={formattedQ.openingStem}
                                           trapKeywords={activeTrapKeywords}
                                           active={true}
                                         />
@@ -1139,59 +1138,64 @@ export default function MistakeVaultPage() {
                                       </div>
                                     )}
 
-                                    {question.statements.length > 0 && (
+                                    {formattedQ.displayStatements.length > 0 && (
                                       <div className="space-y-2">
-                                        {question.statements.map(
-                                          (stmt, sIdx) => {
-                                            const hiStmt = useHindiStmts
-                                              ? question.statements_hi!.find(
-                                                  (s) => s.id === stmt.id
-                                                ) ??
-                                                question.statements_hi![sIdx]
-                                              : null;
-                                            const stmtText =
-                                              hiStmt &&
-                                              hiStmt.text.trim().length > 0
-                                                ? hiStmt.text
-                                                : stmt.text;
-                                            return (
-                                              <div
-                                                key={stmt.id}
-                                                className="flex flex-col gap-1.5 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] p-3 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:flex-row sm:items-start sm:justify-between"
+                                        {formattedQ.displayStatements.map(
+                                          (stmt) => (
+                                            <div
+                                              key={stmt.id}
+                                              className="flex flex-col gap-1.5 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] p-3 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:flex-row sm:items-start sm:justify-between"
+                                            >
+                                              <p
+                                                className={`text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] ${
+                                                  formattedQ.isHindiStatements
+                                                    ? langFont
+                                                    : ''
+                                                }`}
                                               >
-                                                <p
-                                                  className={`text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
+                                                <span className="mr-2 font-mono font-semibold text-[#14532D] dark:text-[#34A876]">
+                                                  {stmt.id}.
+                                                </span>
+                                                <TrapHighlighter
+                                                  text={stmt.text}
+                                                  trapKeywords={
+                                                    activeTrapKeywords
+                                                  }
+                                                  active={true}
+                                                />
+                                              </p>
+                                              {typeof stmt.is_correct ===
+                                                'boolean' && (
+                                                <span
+                                                  className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                                    stmt.is_correct
+                                                      ? 'border-[#14532D]/30 text-[#14532D] dark:border-[#34A876]/35 dark:text-[#34A876]'
+                                                      : 'border-[#B91C1C]/30 text-[#B91C1C] dark:border-[#E06C65]/35 dark:text-[#E06C65]'
+                                                  }`}
                                                 >
-                                                  <span className="mr-2 font-mono font-semibold text-[#14532D] dark:text-[#34A876]">
-                                                    {stmt.id}.
-                                                  </span>
-                                                  <TrapHighlighter
-                                                    text={stmtText}
-                                                    trapKeywords={
-                                                      activeTrapKeywords
-                                                    }
-                                                    active={true}
-                                                  />
-                                                </p>
-                                                {typeof stmt.is_correct ===
-                                                  'boolean' && (
-                                                  <span
-                                                    className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
-                                                      stmt.is_correct
-                                                        ? 'border-[#14532D]/30 text-[#14532D] dark:border-[#34A876]/35 dark:text-[#34A876]'
-                                                        : 'border-[#B91C1C]/30 text-[#B91C1C] dark:border-[#E06C65]/35 dark:text-[#E06C65]'
-                                                    }`}
-                                                  >
-                                                    {stmt.is_correct
-                                                      ? 'TRUE'
-                                                      : 'FALSE'}
-                                                  </span>
-                                                )}
-                                              </div>
-                                            );
-                                          }
+                                                  {stmt.is_correct
+                                                    ? 'TRUE'
+                                                    : 'FALSE'}
+                                                </span>
+                                              )}
+                                            </div>
+                                          )
                                         )}
                                       </div>
+                                    )}
+
+                                    {formattedQ.closingPrompt && (
+                                      <p
+                                        className={`whitespace-pre-line text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${
+                                          formattedQ.isHindiStem ? langFont : ''
+                                        }`}
+                                      >
+                                        <TrapHighlighter
+                                          text={formattedQ.closingPrompt}
+                                          trapKeywords={activeTrapKeywords}
+                                          active={true}
+                                        />
+                                      </p>
                                     )}
 
                                     {/* Options Comparison */}

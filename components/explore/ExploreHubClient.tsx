@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -45,6 +45,11 @@ import {
   getCountForYearFilter,
   RECENT_PYQ_MIN_YEAR,
 } from '@/lib/exploreData';
+import {
+  consumeGuestResumeState,
+  isGuestVisitor,
+  saveGuestResumeState,
+} from '@/lib/guestGate';
 import { getActiveProfile, isSupabaseConfigured } from '@/lib/supabaseClient';
 import type { Profile } from '@/types/diagnostic';
 import type {
@@ -131,11 +136,14 @@ export default function ExploreHubClient() {
   const [launchingKey, setLaunchingKey] = useState<string | null>(null);
   const [activeSession, setActiveSession] =
     useState<ExplorePracticeSessionSpec | null>(null);
+  const [resumeQuestionIndex, setResumeQuestionIndex] = useState<number>(0);
   const [launchError, setLaunchError] = useState<string | null>(null);
+  const hasCheckedResumeRef = useRef(false);
 
   const authenticatedProfile: Profile | null =
     !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
   const userIsPro = isProProfile(authenticatedProfile);
+  const isGuest = isGuestVisitor(profile, profileSource);
 
   const loadTrends = useCallback(async (preserveSelection = false) => {
     const [res, profRes] = await Promise.all([
@@ -388,6 +396,7 @@ export default function ExploreHubClient() {
                 : `UPSC ${yearToUse} PYQs`
             : 'Practice Mocks';
 
+        setResumeQuestionIndex(0);
         setActiveSession({
           id: `mt-${mt.slug}-${activeMode}-${yearToUse}-${Date.now()}`,
           title: `${mt.name} — ${modeLabel}`,
@@ -473,6 +482,7 @@ export default function ExploreHubClient() {
                 : `UPSC ${yearToUse} PYQs`
             : 'All Theme Mocks';
 
+        setResumeQuestionIndex(0);
         setActiveSession({
           id: `theme-${theme.slug}-${activeMode}-${yearToUse}-${Date.now()}`,
           title: `${theme.name} — ${modeLabel}`,
@@ -508,6 +518,108 @@ export default function ExploreHubClient() {
       isHi,
     ]
   );
+
+  // Auto-resume exact Explore PYQ question after Google/Email sign-in from the 5-question guest gate
+  useEffect(() => {
+    if (loading || subjects.length === 0 || hasCheckedResumeRef.current) return;
+    hasCheckedResumeRef.current = true;
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('resume') !== '1') return;
+
+    const saved = consumeGuestResumeState('/explore');
+    // Clean `?resume=1` from URL bar without reload
+    params.delete('resume');
+    const cleanQuery = params.toString();
+    window.history.replaceState(
+      {},
+      '',
+      `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}`
+    );
+
+    if (!saved) return;
+    if (saved.subjectId && subjects.some((s) => s.id === saved.subjectId)) {
+      setSelectedSubjectId(saved.subjectId);
+    }
+    setActiveMode(saved.mode);
+    setSelectedYear(saved.yearFilter);
+
+    const runResume = async () => {
+      if (saved.microThemeId) {
+        const allMts = subjects.flatMap((s) =>
+          s.themes.flatMap((t) => t.micro_themes)
+        );
+        const mt = allMts.find((m) => m.id === saved.microThemeId);
+        if (!mt || !canAccessMicroTheme(authenticatedProfile, mt)) return;
+        const { questions } = await fetchMicroThemeQuestions(
+          mt.id,
+          saved.mode,
+          saved.yearFilter
+        );
+        if (questions.length === 0) return;
+        const targetIdx = saved.questionId
+          ? Math.max(
+              0,
+              questions.findIndex((q) => q.id === saved.questionId)
+            )
+          : Math.max(0, Math.min(saved.questionIndex, questions.length - 1));
+        setResumeQuestionIndex(targetIdx);
+        setActiveSession({
+          id: `mt-${mt.slug}-${saved.mode}-${saved.yearFilter}-resume-${Date.now()}`,
+          title: `${mt.name} — ${saved.mode === 'PYQ' ? 'Official PYQs' : 'Practice Mocks'}`,
+          title_hi: mt.name_hi
+            ? `${mt.name_hi} — ${saved.mode === 'PYQ' ? 'Official PYQs' : 'Practice Mocks'}`
+            : null,
+          source: 'MICRO_THEME',
+          microThemeId: mt.id,
+          microThemeName: mt.name,
+          subjectName: mt.subject_name,
+          themeId: mt.theme_id,
+          themeName: mt.theme_name,
+          modeFilter: saved.mode,
+          yearFilter: saved.yearFilter,
+          questions,
+          isFreeSample: mt.is_free_sample,
+        });
+      } else if (saved.themeId) {
+        const allThemes = subjects.flatMap((s) => s.themes);
+        const theme = allThemes.find((t) => t.id === saved.themeId);
+        if (!theme) return;
+        const { questions } = await fetchThemeQuestions(
+          theme.id,
+          saved.mode,
+          saved.yearFilter
+        );
+        if (questions.length === 0) return;
+        const targetIdx = saved.questionId
+          ? Math.max(
+              0,
+              questions.findIndex((q) => q.id === saved.questionId)
+            )
+          : Math.max(0, Math.min(saved.questionIndex, questions.length - 1));
+        setResumeQuestionIndex(targetIdx);
+        setActiveSession({
+          id: `theme-${theme.slug}-${saved.mode}-${saved.yearFilter}-resume-${Date.now()}`,
+          title: `${theme.name} — ${saved.mode === 'PYQ' ? 'All Theme PYQs' : 'All Theme Mocks'}`,
+          title_hi: theme.name_hi
+            ? `${theme.name_hi} — ${saved.mode === 'PYQ' ? 'All Theme PYQs' : 'All Theme Mocks'}`
+            : null,
+          source: 'MICRO_THEME',
+          microThemeId: null,
+          microThemeName: theme.name,
+          subjectName: activeSubject?.name ?? null,
+          themeId: theme.id,
+          themeName: theme.name,
+          modeFilter: saved.mode,
+          yearFilter: saved.yearFilter,
+          questions,
+          isFreeSample: true,
+        });
+      }
+    };
+
+    void runResume();
+  }, [loading, subjects, authenticatedProfile, activeSubject]);
 
   const renderPostSampleUpgradeCard = useCallback(
     (diagnostic: DiagnosticEngineOutput) => {
@@ -1374,7 +1486,26 @@ export default function ExploreHubClient() {
       {activeSession && (
         <InlinePracticeRunner
           session={activeSession}
-          onClose={() => setActiveSession(null)}
+          isGuest={isGuest}
+          initialQuestionIndex={resumeQuestionIndex}
+          guestReturnPath="/explore?resume=1"
+          onBeforeGuestAuthRedirect={(questionIndex, questionId) => {
+            saveGuestResumeState({
+              route: '/explore',
+              subjectId: selectedSubjectId || activeSubject?.id || null,
+              microThemeId: activeSession.microThemeId ?? null,
+              themeId: activeSession.themeId ?? null,
+              mode: activeSession.modeFilter === 'MOCK' ? 'MOCK' : 'PYQ',
+              yearFilter: activeSession.yearFilter ?? selectedYear,
+              questionIndex,
+              questionId,
+              savedAt: Date.now(),
+            });
+          }}
+          onClose={() => {
+            setActiveSession(null);
+            setResumeQuestionIndex(0);
+          }}
           onSessionCompleted={() => {
             void loadTrends(true);
           }}
