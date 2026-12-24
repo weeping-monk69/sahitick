@@ -132,13 +132,13 @@ const LEGACY_TOURS: LegacyTour[] = [
     id: 'indus-panch-nad',
     title: 'Indus & Panch-Nad System',
     titleHi: 'सिंधु व पंचनद अपवाह तंत्र',
-    subtitle: 'Bokhar Chu → Ladakh/Zanskar Trench → 5 Tributaries → IWT 1960 Split',
+    subtitle: 'Indus → Shyok/Nubra → Zanskar → Jhelum/Kishanganga → Chenab → Ravi → Beas → Sutlej',
     group: 'india',
     region: 'india',
     targetTab: 'india_geo',
     requiredLayers: ['rivers'],
     isFree: true,
-    estimatedMinutes: 3,
+    estimatedMinutes: 5,
     badge: 'FREE · PYQ Core',
     stops: [
       {
@@ -157,7 +157,16 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'सियाचिन के रिमो ग्लेशियर से निकलकर काराकोरम और लद्दाख के बीच सिंधु के दाएँ तट पर मिलती है।',
         mustMemorizeTrap:
-          'Nubra (from Siachen Glacier) joins Shyok, NOT Indus directly! Both Shyok & Gilgit are RIGHT-bank tributaries of Indus.',
+          'Known as the "River of Death"; receives both Galwan and Nubra before joining the Indus in Baltistan!',
+      },
+      {
+        slug: 'nubra-river-ladakh',
+        conceptHook:
+          'Meltwater river originating directly from the Siachen Glacier snout, carving the Nubra Valley south-east to join the Shyok at Diskit.',
+        conceptHookHi:
+          'सियाचिन ग्लेशियर से निकलकर नुब्रा घाटी बनाती हुई डिस्किट के पास श्योक नदी में मिलती है।',
+        mustMemorizeTrap:
+          'UPSC 2020 PYQ Trap: Nubra joins SHYOK (not Indus directly!). Siachen Glacier lies NORTH of Nubra Valley!',
       },
       {
         slug: 'zanskar-river-ladakh',
@@ -175,7 +184,16 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'पीर पंजाल के वेरीनाग झरने से निकलकर श्रीनगर व वुलर झील से होते हुए मीएंडर बनाती है।',
         mustMemorizeTrap:
-          'UPSC Trap: Jhelum is the ONLY Himalayan river that meanders in its youth stage (Kashmir Valley flat lacustrine Karewa bed) and feeds Wular Lake directly!',
+          'UPSC Trap: Jhelum is the ONLY Himalayan river that meanders in its youth stage (Kashmir Valley flat Karewa bed) and feeds Wular Lake directly!',
+      },
+      {
+        slug: 'kishanganga-neelum-river',
+        conceptHook:
+          'Rises in the Krishansar Lake area (Gurez, J&K) and flows west into PoK (as Neelum) to join the Jhelum near Muzaffarabad.',
+        conceptHookHi:
+          'गुरेज़ (जम्मू-कश्मीर) से निकलकर पाकिस्तान में नीलम नाम से झेलम की प्रमुख सहायक नदी बनती है।',
+        mustMemorizeTrap:
+          'IWT 1960 Dispute: India’s Kishanganga Hydroelectric Project (run-of-the-river) diverts water into a Jhelum tributary (Bonar Nallah) near Bandipora!',
       },
       {
         slug: 'chenab-river-basin',
@@ -184,7 +202,16 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'बारा लाचा ला के पास चंद्रा और भागा धाराओं के संगम से बनने वाली सिंधु की आयतन में सबसे बड़ी सहायक।',
         mustMemorizeTrap:
-          'UPSC 2021 PYQ: Of Jhelum, Chenab, Ravi & Sutlej, CHENAB is the master collector — Jhelum, Ravi & Sutlej (via Panjnad) merge into Chenab before joining Indus at Mithankot!',
+          'UPSC 2021 PYQ: Of Jhelum, Chenab, Ravi & Sutlej, CHENAB is the master collector — Jhelum, Ravi & Sutlej merge into Chenab before joining Indus at Mithankot!',
+      },
+      {
+        slug: 'ravi-river-indus',
+        conceptHook:
+          'Rises west of Rohtang Pass in Kullu Hills (Himachal), slices through Chamba Valley between Pir Panjal & Dhauladhar, and joins Chenab in Pakistan.',
+        conceptHookHi:
+          'रोहतांग दर्रे के पश्चिम से निकलकर पीर पंजाल व धौलाधार के बीच चंबा घाटी से बहती हुई चिनाब में मिलती है।',
+        mustMemorizeTrap:
+          'Smallest of the 5 Punjab rivers; allocated to INDIA under IWT 1960. Ranjit Sagar (Thein) Dam & Shahpurkandi Barrage sit on the Ravi!',
       },
       {
         slug: 'beas-river-indus',
@@ -214,23 +241,77 @@ const LEGACY_TOURS: LegacyTour[] = [
     id: 'ganga-yamuna-chambal',
     title: 'Ganga–Yamuna & Chambal Trap Network',
     titleHi: 'गंगा–यमुना व चंबल अपवाह जाल',
-    subtitle: 'Panch Prayag → Chambal/Banas/Shipra → Betwa/Ken → Son/Damodar → Sundarbans',
+    subtitle: 'Ganga Origin → Nepal Left-Bank (W→E) → Yamuna & Chambal Sub-Basin → Son/Damodar → Sundarbans',
     group: 'india',
     region: 'india',
     targetTab: 'india_geo',
     requiredLayers: ['rivers', 'tiger_reserves'],
     isFree: false,
-    estimatedMinutes: 4,
+    estimatedMinutes: 8,
     badge: 'High-Yield',
     stops: [
       {
         slug: 'ganga-river-system',
         conceptHook:
-          'Born at Devprayag where Bhagirathi (Gangotri) meets Alaknanda (Satopanth), draining 26% of India’s landmass.',
+          'Born at Devprayag where Bhagirathi (Gangotri) meets Alaknanda (Satopanth), draining 26% of India’s landmass across 5 main-stem states.',
         conceptHookHi:
-          'देवप्रयाग में भागीरथी और अलकनंदा के संगम से निर्मित, भारत की सबसे बड़ी नदी प्रणाली।',
+          'देवप्रयाग में भागीरथी और अलकनंदा के संगम से निर्मित, 5 मुख्य राज्यों में बहने वाली भारत की सबसे बड़ी नदी प्रणाली।',
         mustMemorizeTrap:
-          'Panch Prayag (N→S): V-N-K-R-D (Vishnu, Nanda, Karna, Rudra, Dev). Left-Bank W→E: R-G-G-G-K-M (Ramganga, Gomti, Ghaghara, Gandak, Kosi, Mahananda). Gomti is plains-fed!',
+          'Panch Prayag (N→S): V-N-K-R-D (Vishnu, Nanda, Karna, Rudra, Dev). Main Stem 5 states: UK → UP → BR → JH (Sahibganj!) → WB.',
+      },
+      {
+        slug: 'ramganga-river-ganga',
+        conceptHook:
+          'First major Left-Bank tributary of the Ganga, rising in Garhwal Hills (Dudhatoli) and flowing right through Jim Corbett National Park.',
+        conceptHookHi:
+          'गढ़वाल की पहाड़ियों से निकलकर जिम कॉर्बेट नेशनल पार्क से बहने वाली गंगा की पहली प्रमुख बाएँ तट की सहायक।',
+        mustMemorizeTrap:
+          'Left-Bank W→E sequence: R-G-G-G-K-M (Ramganga → Gomti → Ghaghara → Gandak → Kosi → Mahananda). Corbett TR sits on Ramganga!',
+      },
+      {
+        slug: 'gomti-river-ganga',
+        conceptHook:
+          'Originates from Gomat Taal (Fulhaar Jheel) in Pilibhit (UP) and flows past Lucknow and Jaunpur to join Ganga’s Left Bank.',
+        conceptHookHi:
+          'पीलीभीत (उ.प्र.) के गोमत ताल (फुलहर झील) से निकलकर लखनऊ व जौनपुर होते हुए गंगा के बाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'Classic UPSC Trap: Gomti is the ONLY major Left-Bank tributary of Ganga that is PLAINS/groundwater-fed — NOT glacier/Himalayan-fed!',
+      },
+      {
+        slug: 'ghaghara-river-ganga',
+        conceptHook:
+          'Originates near Mapchachungo glacier (Tibet), flows through Nepal as Karnali, receives Sharda & Rapti, and joins Ganga near Chhapra.',
+        conceptHookHi:
+          'तिब्बत के मापचाचुंगो हिमनद से निकलकर नेपाल में करनाली कहलाती है और छपरा के पास गंगा में मिलती है।',
+        mustMemorizeTrap:
+          'Largest tributary of Ganga by WATER VOLUME (Yamuna is longest by length!). Major tributaries: Sharda (Kali), Sarayu, Rapti.',
+      },
+      {
+        slug: 'gandak-river-ganga',
+        conceptHook:
+          'Formed by Kali Gandak & Trishulganga in Nepal Himalayas, enters India via Valmiki Tiger Reserve (Bihar), and joins Ganga near Patna.',
+        conceptHookHi:
+          'नेपाल हिमालय से निकलकर वाल्मीकि टाइगर रिज़र्व (बिहार) के रास्ते भारत में प्रवेश करती है और पटना के पास गंगा में मिलती है।',
+        mustMemorizeTrap:
+          'Park–River PYQ Link: Valmiki Tiger Reserve (Bihar’s only TR, bordering Chitwan NP of Nepal) sits on the Gandak (Narayani) River!',
+      },
+      {
+        slug: 'kosi-river-ganga',
+        conceptHook:
+          'Antecedent trans-Himalayan river (Saptakoshi — main stream Arun rises north of Mt. Everest) notorious for shifting its course in North Bihar.',
+        conceptHookHi:
+          'माउंट एवरेस्ट के उत्तर से निकलने वाली पूर्ववर्ती नदी (सप्तकोशी), जो मार्ग बदलने के कारण बिहार का शोक कहलाती है।',
+        mustMemorizeTrap:
+          'Known as "Sorrow of Bihar" due to heavy silt load & westward channel shifting; formed by Arun, Sun Kosi & Tamor (Saptakoshi).',
+      },
+      {
+        slug: 'mahananda-river-ganga',
+        conceptHook:
+          'Rises in the Darjeeling Hills (West Bengal) and flows south through Bihar & WB as the easternmost Left-Bank tributary of the Ganga.',
+        conceptHookHi:
+          'दार्जिलिंग की पहाड़ियों से निकलकर पश्चिम बंगाल व बिहार से बहती हुई गंगा की सबसे पूर्वी बाएँ तट की सहायक नदी।',
+        mustMemorizeTrap:
+          'UPSC W→E Trap: Mahananda is the LAST (easternmost) Left-Bank tributary of the Ganga before it enters Bangladesh!',
       },
       {
         slug: 'yamuna-river-system',
@@ -239,7 +320,16 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'बंदरपूँछ (यमुनोत्री) से निकलकर प्रयागराज में गंगा के दाएँ तट पर मिलने वाली सबसे लंबी सहायक।',
         mustMemorizeTrap:
-          'Yamuna’s Peninsular Right-Bank Tributaries W→E: C-S-B-K (Chambal → Sindh → Betwa → Ken). Hindon & Tons are Himalayan/upper tributaries!',
+          'Yamuna’s Peninsular Right-Bank Tributaries W→E: C-S-B-K (Chambal → Sindh → Betwa → Ken).',
+      },
+      {
+        slug: 'tons-tamsa-river-yamuna',
+        conceptHook:
+          'Largest Himalayan tributary of the Yamuna, originating from Bandarpunch massif and joining Yamuna at Kalsi (Uttarakhand).',
+        conceptHookHi:
+          'बंदरपूँछ से निकलकर कालसी (उत्तराखंड) में यमुना से मिलने वाली यमुना की सबसे बड़ी हिमालयी सहायक।',
+        mustMemorizeTrap:
+          'Carries MORE water than the Yamuna itself at their confluence! Do NOT confuse with Tamas/Tons (MP), which joins Ganga directly near Prayagraj.',
       },
       {
         slug: 'chambal-river-system',
@@ -257,7 +347,7 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'अरावली से निकलकर पूर्णतः राजस्थान में बहते हुए चंबल के बाएँ तट पर मिलने वाली "वन की आशा"।',
         mustMemorizeTrap:
-          'UPSC Trap: Banas joins CHAMBAL (not Yamuna directly!) at Rameshwaram Sangam near Ranthambore TR!',
+          'UPSC Trap: Banas joins CHAMBAL (not Yamuna directly!) on its LEFT bank at Rameshwaram Sangam near Ranthambore TR!',
       },
       {
         slug: 'shipra-river-ujjain',
@@ -267,6 +357,33 @@ const LEGACY_TOURS: LegacyTour[] = [
           'मालवा पठार से उत्तर की ओर बहती हुई उज्जैन (कुंभ) से होकर चंबल के दाएँ तट पर मिलती है।',
         mustMemorizeTrap:
           'Chambal Right-Bank W→E: Shipra → Kali Sindh → Parbati. Don’t confuse Shipra with Narmada (Narmada flows West, Shipra flows North!).',
+      },
+      {
+        slug: 'kali-sindh-river-chambal',
+        conceptHook:
+          'Rises in the Vindhya Range (Dewas, MP), drains the Malwa Plateau northwards into Rajasthan, and joins Chambal’s RIGHT bank.',
+        conceptHookHi:
+          'देवास (विंध्य) से निकलकर मालवा पठार पार करते हुए राजस्थान में चंबल के दाएँ तट पर मिलने वाली नदी।',
+        mustMemorizeTrap:
+          'Name-Swap Trap: KALI SINDH joins CHAMBAL (Right Bank), whereas SINDH joins YAMUNA directly!',
+      },
+      {
+        slug: 'parbati-river-chambal',
+        conceptHook:
+          'Rises in the Vindhya Range (Sehore, MP) and flows north along the MP–Rajasthan border to join Chambal’s RIGHT bank at Pali.',
+        conceptHookHi:
+          'सीहोर (विंध्य, म.प्र.) से निकलकर म.प्र.–राजस्थान सीमा के सहारे उत्तर बहकर चंबल के दाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'Easternmost of Chambal’s 3 major Malwa Right-Bank tributaries (W→E: Shipra → Kali Sindh → Parbati).',
+      },
+      {
+        slug: 'sindh-river-yamuna',
+        conceptHook:
+          'Rises on the Vidisha Plateau (Malwa, MP) and flows north between Chambal and Betwa to join Yamuna’s RIGHT bank in UP.',
+        conceptHookHi:
+          'विदिशा पठार (मालवा) से निकलकर चंबल और बेतवा के बीच उत्तर बहती हुई सीधे यमुना के दाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'Sits strictly between Chambal & Betwa (W→E: Chambal → Sindh → Betwa → Ken). Joins YAMUNA directly (not Chambal)!',
       },
       {
         slug: 'betwa-river-yamuna',
@@ -296,6 +413,15 @@ const LEGACY_TOURS: LegacyTour[] = [
           'Major Right-Bank tributary of GANGA (NOT Yamuna!). Key tributaries: Rihand (Govind Ballabh Pant Sagar) & North Koel.',
       },
       {
+        slug: 'rihand-river-son',
+        conceptHook:
+          'Principal right-bank tributary of the Son River, rising in Chhattisgarh and impounded by Rihand Dam on the UP–MP border.',
+        conceptHookHi:
+          'छत्तीसगढ़ से निकलकर सोन नदी के दाएँ तट पर मिलने वाली प्रमुख सहायक, जिस पर रिहंद बाँध स्थित है।',
+        mustMemorizeTrap:
+          'Rihand Dam creates Govind Ballabh Pant Sagar — India’s LARGEST artificial reservoir by volume!',
+      },
+      {
         slug: 'damodar-river-rift',
         conceptHook:
           'Flows east through a fault-bounded rift valley dividing the Chota Nagpur Plateau (Jharia coal belt) into the Hooghly River.',
@@ -303,6 +429,15 @@ const LEGACY_TOURS: LegacyTour[] = [
           'छोटा नागपुर पठार को विभाजित करती भ्रंश घाटी में बहकर हुगली नदी में मिलने वाली कोयला-पट्टी नदी।',
         mustMemorizeTrap:
           'Known as "Sorrow of Bengal" & India’s 1st multi-purpose valley project (DVC, 1948, modelled on Tennessee Valley Authority). Main tributary: Barakar!',
+      },
+      {
+        slug: 'barakar-river-damodar',
+        conceptHook:
+          'Main northern tributary of the Damodar River, rising on the Hazaribagh Plateau (Jharkhand) and hosting Tilaiya & Maithon dams.',
+        conceptHookHi:
+          'हज़ारीबाग पठार से निकलने वाली दामोदर की मुख्य सहायक नदी, जिस पर तिलैया और मैथन बाँध बने हैं।',
+        mustMemorizeTrap:
+          'DVC Dam Trap: Tilaiya & Maithon dams are on BARAKAR River; Panchet Dam is on DAMODAR River!',
       },
       {
         slug: 'sundarbans-tiger-reserve',
@@ -316,20 +451,138 @@ const LEGACY_TOURS: LegacyTour[] = [
     ],
   },
 
-  // ==========================================================================
-  // 3. PENINSULAR RIVERS: WEST VS EAST FLOW
+   // ==========================================================================
+  // 2B. BRAHMAPUTRA, TEESTA & BARAK SYSTEM (NORTH-EAST DRAINAGE)
   // ==========================================================================
   {
-    id: 'peninsular-rivers-west-east',
-    title: 'Peninsular Rivers: West vs East Flow',
-    titleHi: 'प्रायद्वीपीय नदियाँ: पश्चिम बनाम पूर्व प्रवाह',
-    subtitle: 'Luni & Mahi → Narmada/Tapi Rift → Mahanadi → Godavari → Krishna → Kaveri',
+    id: 'brahmaputra-teesta-barak',
+    title: 'Brahmaputra, Teesta & Barak System',
+    titleHi: 'ब्रह्मपुत्र, तीस्ता व बराक अपवाह तंत्र',
+    subtitle: 'Siang → Dibang & Lohit → Right-Bank (Subansiri → Teesta) → Left-Bank (Dhansiri/Kopili) → Barak',
     group: 'india',
     region: 'india',
     targetTab: 'india_geo',
     requiredLayers: ['rivers'],
     isFree: false,
-    estimatedMinutes: 3,
+    estimatedMinutes: 5,
+    badge: 'NE PYQ Core',
+    stops: [
+      {
+        slug: 'brahmaputra-siang-lohit',
+        conceptHook:
+          'Rises from Chemayungdung Glacier (Tibet) as Yarlung Tsangpo, U-turns at Namcha Barwa as Siang/Dihang, and becomes Brahmaputra in Assam.',
+        conceptHookHi:
+          'तिब्बत के चेमायुंगडुंग हिमनद से यारलुंग त्सांगपो के रूप में निकलकर नामचा बरवा से भारत में सियांग/ब्रह्मपुत्र बनती है।',
+        mustMemorizeTrap:
+          'Names: Yarlung Tsangpo (Tibet) → Siang/Dihang (Arunachal) → Brahmaputra (Assam) → Jamuna (Bangladesh) → Meghna (after Padma + Barak)! Hosts Majuli island.',
+      },
+      {
+        slug: 'dibang-river-brahmaputra',
+        conceptHook:
+          'Originates in Mishmi Hills (Arunachal Pradesh) and joins the Siang/Dihang on its LEFT bank near Sadiya.',
+        conceptHookHi:
+          'अरुणाचल की मिश्मी पहाड़ियों से निकलकर सदिया के पास सियांग के बाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'UPS 2016 PYQ! Three Arunachal tributaries: Dibang & Lohit join LEFT bank; Subansiri joins RIGHT bank! Hosts India’s largest hydropower project (Dibang Multipurpose).',
+      },
+      {
+        slug: 'lohit-river-brahmaputra',
+        conceptHook:
+          'Easternmost major tributary entering from eastern Tibet (Zayul) through Mishmi Hills into Assam, crossed by Dhola–Sadiya Bridge.',
+        conceptHookHi:
+          'पूर्वी तिब्बत से मिश्मी पहाड़ियों के रास्ते असम में प्रवेश करने वाली नदी (ढोला–सदिया सेतु)।',
+        mustMemorizeTrap:
+          'Bhupen Hazarika Setu (Dhola–Sadiya Bridge, 9.15 km) spans the LOHIT River (NOT the main Brahmaputra!).',
+      },
+      {
+        slug: 'subansiri-river-brahmaputra',
+        conceptHook:
+          'Antecedent trans-Himalayan river ("Gold River") rising in Tibet and joining Brahmaputra’s RIGHT bank in Assam.',
+        conceptHookHi:
+          'तिब्बत से निकलकर असम में ब्रह्मपुत्र के दाएँ तट पर मिलने वाली सबसे बड़ी सहायक ("स्वर्ण नदी")।',
+        mustMemorizeTrap:
+          'LARGEST tributary of the Brahmaputra! Right-Bank E→W order: Subansiri → Kameng → Manas → Sankosh → Teesta!',
+      },
+      {
+        slug: 'kameng-river-brahmaputra',
+        conceptHook:
+          'Rises in Tawang district (Arunachal), flows past Pakke Tiger Reserve & Kaziranga’s northern bank (as Jia Bharali in Assam).',
+        conceptHookHi:
+          'तवांग (अरुणाचल) से निकलकर पक्के टाइगर रिज़र्व से होते हुए असम में जिया भराली कहलाती है।',
+        mustMemorizeTrap:
+          'Park–River Link: Flows along Pakke TR (Arunachal) and Nameri TR (Assam) before joining Brahmaputra’s RIGHT bank near Tezpur!',
+      },
+      {
+        slug: 'manas-river-brahmaputra',
+        conceptHook:
+          'Trans-boundary Bhutan–Assam river flowing straight through Royal Manas NP (Bhutan) and Manas Tiger Reserve (UNESCO, Assam).',
+        conceptHookHi:
+          'भूटान से निकलकर मानस टाइगर रिज़र्व (असम, UNESCO) से बहते हुए ब्रह्मपुत्र के दाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'Major RIGHT-bank tributary; Manas TR is a UNESCO Natural WHS + Biosphere Reserve + Tiger Reserve + Elephant Reserve!',
+      },
+      {
+        slug: 'sankosh-river-brahmaputra',
+        conceptHook:
+          'Rises in northern Bhutan (Puna Tsang Chhu) and forms the inter-state boundary between Assam and West Bengal before joining Brahmaputra.',
+        conceptHookHi:
+          'भूटान से निकलकर असम और पश्चिम बंगाल की सीमा बनाती हुई ब्रह्मपुत्र के दाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'Sits strictly between Manas (East) and Teesta (West) — key RIGHT-bank tributary!',
+      },
+      {
+        slug: 'teesta-rangeet-river',
+        conceptHook:
+          'Lifeline of Sikkim rising from Tso Lhamo / Pahunri glacier (with Rangeet tributary), joining Jamuna (Brahmaputra) in Bangladesh.',
+        conceptHookHi:
+          'सिक्किम की जीवनरेखा जो रंगीत सहायक के साथ बहकर बांग्लादेश में जमुना (ब्रह्मपुत्र) से मिलती है।',
+        mustMemorizeTrap:
+          'UPSC 2017 PYQ TRAP: Teesta rises in SIKKIM (same state as Rangeet, NOT Brahmaputra’s Tibet source) and joins BRAHMAPUTRA in Bangladesh — does NOT flow straight into Bay of Bengal!',
+      },
+      {
+        slug: 'dhansiri-river-brahmaputra',
+        conceptHook:
+          'Major LEFT-bank (south-bank) tributary rising from Laisang peak in Nagaland and flowing north past Intanki NP & Kaziranga.',
+        conceptHookHi:
+          'नागालैंड के लैसांग शिखर से निकलकर काजीरंगा के पास ब्रह्मपुत्र के बाएँ तट पर मिलने वाली प्रमुख नदी।',
+        mustMemorizeTrap:
+          'Left-Bank (South) Brahmaputra Tributaries: Dibang, Lohit, Burhi Dihing, Dhansiri, Kopili!',
+      },
+      {
+        slug: 'kopili-river-brahmaputra',
+        conceptHook:
+          'Largest south-bank (LEFT-bank) tributary of Brahmaputra in Assam, rising in Meghalaya’s Jaintia Hills.',
+        conceptHookHi:
+          'मेघालय की जयंतिया पहाड़ियों से निकलकर असम में ब्रह्मपुत्र के दक्षिणी (बाएँ) तट पर मिलने वाली सबसे बड़ी सहायक।',
+        mustMemorizeTrap:
+          'Key Meghalaya–Assam river; often confused with Barak — Kopili joins BRAHMAPUTRA, whereas Barak forms MEGHNA!',
+      },
+      {
+        slug: 'barak-river-meghna',
+        conceptHook:
+          'Rises in Manipur Hills, flows along Manipur–Mizoram–Assam (Silchar), and splits into Surma & Kushiyara in Bangladesh to form the Meghna.',
+        conceptHookHi:
+          'मणिपुर की पहाड़ियों से निकलकर असम (सिलचर) से होते हुए बांग्लादेश में सुरमा–कुशियारा के रूप में मेघना बनाती है।',
+        mustMemorizeTrap:
+          'UPSC Trap: Barak does NOT join Brahmaputra in India! It flows into Bangladesh as Surma + Kushiyara → Meghna, joining Padma–Jamuna near Chandpur (NW-16!).',
+      },
+    ],
+  },
+
+  // ==========================================================================
+  // 3. PENINSULAR RIVERS: WEST VS EAST FLOW & KEY TRIBUTARIES
+  // ==========================================================================
+  {
+    id: 'peninsular-rivers-west-east',
+    title: 'Peninsular Rivers: West vs East Flow',
+    titleHi: 'प्रायद्वीपीय नदियाँ: पश्चिम बनाम पूर्व प्रवाह',
+    subtitle: 'Luni/Sabarmati/Mahi → Narmada/Tapi & West Coast → Odisha PYQ Rivers → Godavari → Krishna → Kaveri',
+    group: 'india',
+    region: 'india',
+    targetTab: 'india_geo',
+    requiredLayers: ['rivers'],
+    isFree: false,
+    estimatedMinutes: 8,
     badge: 'PYQ Core',
     stops: [
       {
@@ -342,13 +595,22 @@ const LEGACY_TOURS: LegacyTour[] = [
           'Inland drainage trap: Luni NEVER reaches the Arabian Sea! Water stays fresh till Balotra, then turns brackish downstream.',
       },
       {
+        slug: 'sabarmati-river-gujarat',
+        conceptHook:
+          'Rises in Aravalli Hills (Udaipur, Rajasthan), flows south past Gandhinagar & Ahmedabad into the Gulf of Khambhat.',
+        conceptHookHi:
+          'अरावली (उदयपुर) से निकलकर गांधीनगर व अहमदाबाद होते हुए खंभात की खाड़ी में गिरने वाली नदी।',
+        mustMemorizeTrap:
+          'West-Flowing N→S order into Gulf of Khambhat: Sabarmati → Mahi → Narmada → Tapi! (Lothal IVC sat on its tributary Bhogava).',
+      },
+      {
         slug: 'mahi-river-tropic-cancer',
         conceptHook:
           'Rises in Vindhyas (MP), loops north into Rajasthan, and curves back SW into the Gulf of Khambhat (Gujarat).',
         conceptHookHi:
           'विंध्य से निकलकर राजस्थान में उत्तर की ओर मुड़ती हुई खंभात की खाड़ी में गिरती है।',
         mustMemorizeTrap:
-          'MUST MEMORIZE: Mahi is the ONLY river in India (and world!) that crosses the Tropic of Cancer (23.5°N) TWICE! (Toggle "Lines" pill to see it live!)',
+          'MUST MEMORIZE: Mahi is the ONLY river in India (and world!) that crosses the Tropic of Cancer (23.5°N) TWICE!',
       },
       {
         slug: 'narmada-rift-valley',
@@ -357,7 +619,16 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'विंध्य (उत्तर) और सतपुड़ा (दक्षिण) के बीच भ्रंश घाटी में पश्चिम बहने वाली सबसे बड़ी प्रायद्वीपीय नदी।',
         mustMemorizeTrap:
-          'Forms a 27 km ESTUARY (no delta!) at Bharuch (Gulf of Khambhat). Dhuandhar Falls (Jabalpur Marble Rocks), Omkareshwar & Sardar Sarovar sit on it!',
+          'Forms a 27 km ESTUARY (no delta!) at Bharuch. Dhuandhar Falls (Jabalpur Marble Rocks), Omkareshwar & Sardar Sarovar sit on it!',
+      },
+      {
+        slug: 'tawa-river-narmada',
+        conceptHook:
+          'Longest tributary of the Narmada, rising in Mahadeo Hills (Satpura, MP) and forming the Tawa Reservoir (Ramsar) beside Satpura TR.',
+        conceptHookHi:
+          'सतपुड़ा के महादेव पहाड़ों से निकलने वाली नर्मदा की सबसे लंबी सहायक नदी (तवा जलाशय — रामसर)।',
+        mustMemorizeTrap:
+          'Tawa joins Narmada’s LEFT bank; Tawa Reservoir (Narmadapuram, MP) was added as a Ramsar Wetland in 2024!',
       },
       {
         slug: 'tapi-rift-valley',
@@ -366,7 +637,70 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'मध्य प्रदेश के मुलताई से निकलकर सतपुड़ा और अजंता श्रेणियों के बीच भ्रंश घाटी में बहती है।',
         mustMemorizeTrap:
-          'West-Flowing N→S order: Luni → Sabarmati → Mahi → Narmada → Tapi. Ukai & Kakrapar projects sit on the Tapi!',
+          'Ukai & Kakrapar projects sit on the Tapi; Surat lies at its estuary in the Gulf of Khambhat!',
+      },
+      {
+        slug: 'purna-river-tapi',
+        conceptHook:
+          'Principal LEFT-bank tributary of the Tapi, rising in the Gavilgarh Hills (Satpura) and draining Vidarbha (Melghat TR) & Khandesh.',
+        conceptHookHi:
+          'गाबिलगढ़ पहाड़ियों से निकलकर मेलघाट टाइगर रिज़र्व से बहती हुई तापी के बाएँ तट पर मिलने वाली प्रमुख सहायक।',
+        mustMemorizeTrap:
+          'Name Trap: One Purna joins TAPI (left bank, MH), and a smaller Purna joins GODAVARI in Marathwada!',
+      },
+      {
+        slug: 'mandovi-mahadayi-river',
+        conceptHook:
+          'Lifeline of Goa rising in Bhimgad (Western Ghats, Karnataka), plunging as Dudhsagar Falls before emptying past Panaji into Arabian Sea.',
+        conceptHookHi:
+          'कर्नाटक के भीमगढ़ से निकलकर दूधसागर जलप्रपात बनाती हुई गोवा की जीवनरेखा (पणजी)।',
+        mustMemorizeTrap:
+          'Mahadayi Water Dispute: Goa vs Karnataka vs Maharashtra (Kalasa–Banduri diversion project)! Cumbarjua Canal links Mandovi & Zuari.',
+      },
+      {
+        slug: 'sharavathi-river-jog-falls',
+        conceptHook:
+          'Short, swift west-flowing Western Ghats river wholly inside Karnataka, famous for Jog (Gersoppa) Falls.',
+        conceptHookHi:
+          'पूर्णतः कर्नाटक में बहने वाली पश्चिमी घाट की नदी, जिस पर प्रसिद्ध जोग (गरसोप्पा) जलप्रपात स्थित है।',
+        mustMemorizeTrap:
+          'West Coast Rivers N→S: Mandovi → Zuari → Kali → Sharavathi → Netravati → Bharathapuzha → Periyar → Pamba!',
+      },
+      {
+        slug: 'periyar-river-kerala',
+        conceptHook:
+          'Longest river of Kerala, rising in Sivagiri Hills (Western Ghats), flowing through Periyar TR & Idukki Arch Dam into Vembanad/Arabian Sea.',
+        conceptHookHi:
+          'केरल की सबसे लंबी नदी — पेरियार टाइगर रिज़र्व और इडुक्की आर्च डैम से होकर बहती है।',
+        mustMemorizeTrap:
+          'Mullaperiyar Dam (on Periyar, inside Kerala but operated by Tamil Nadu) diverts water EASTWARD to the Vaigai basin!',
+      },
+      {
+        slug: 'subarnarekha-river-east',
+        conceptHook:
+          'Rises on the Ranchi Plateau (Chota Nagpur, Jharkhand), plunges over Hundru Falls, and flows independently across JH–WB–Odisha into Bay of Bengal.',
+        conceptHookHi:
+          'राँची पठार से निकलकर हुंडरू जलप्रपात बनाती हुई स्वतंत्र रूप से बंगाल की खाड़ी में गिरने वाली नदी।',
+        mustMemorizeTrap:
+          'UPSC 2021 PYQ! East-flowing rivers rising from Eastern Ghats vs Chota Nagpur: Subarnarekha & Brahmani rise from CHOTA NAGPUR (not Eastern Ghats); Nagavali & Vamsadhara rise from EASTERN GHATS!',
+      },
+      {
+        slug: 'baitarani-river-odisha',
+        conceptHook:
+          'Rises in Gonasika Hills (Keonjhar, Odisha) and joins the Brahmani delta at Dhamra right beside Bhitarkanika mangroves.',
+        conceptHookHi:
+          'क्योंझर (ओडिशा) से निकलकर भितरकनिका मैंग्रोव के पास ब्राह्मणी डेल्टा से मिलती है।',
+        mustMemorizeTrap:
+          'Bhitarkanika National Park (saltwater crocodile + Ramsar) sits in the combined BRAHMANI–BAITARANI delta!',
+      },
+      {
+        slug: 'brahmani-river-odisha',
+        conceptHook:
+          'Formed at Vedvyas (Rourkela) by the confluence of Sankh & South Koel (Chota Nagpur), flowing SE through Odisha into Bhitarkanika delta.',
+        conceptHookHi:
+          'राउरकेला में शंख व दक्षिणी कोयल के संगम से बनी नदी जो भितरकनिका डेल्टा बनाती है।',
+        mustMemorizeTrap:
+          'Odisha East-Flowing N→S order: Subarnarekha → Baitarani → Brahmani → Mahanadi → Rushikulya → Vamsadhara!',
       },
       {
         slug: 'mahanadi-river-basin',
@@ -378,13 +712,76 @@ const LEGACY_TOURS: LegacyTour[] = [
           'Left-bank: Seonath, Hasdeo, Mand, Ib | Right-bank: Ong, Tel, Jonk. Chilika Lake lies just SOUTH of the Mahanadi delta!',
       },
       {
+        slug: 'seonath-river-mahanadi',
+        conceptHook:
+          'Longest LEFT-bank tributary of the Mahanadi, draining the fertile Chhattisgarh Plain.',
+        conceptHookHi:
+          'छत्तीसगढ़ मैदान को सींचने वाली महानदी की सबसे लंबी बाएँ तट की सहायक नदी।',
+        mustMemorizeTrap:
+          'Key Mahanadi Left-Bank trio (W→E): Seonath → Hasdeo (Hasdeo Arand forest!) → Mand → Ib!',
+      },
+      {
+        slug: 'tel-river-mahanadi',
+        conceptHook:
+          'Major RIGHT-bank tributary of the Mahanadi draining western Odisha (Kalahandi–Bolangir) to join Mahanadi at Sonepur.',
+        conceptHookHi:
+          'पश्चिमी ओडिशा से बहकर सोनपुर में महानदी के दाएँ तट पर मिलने वाली प्रमुख सहायक नदी।',
+        mustMemorizeTrap:
+          'UPSC Tributary Match: Tel & Ong join MAHANADI (Right Bank) — do not confuse with Godavari tributaries!',
+      },
+      {
+        slug: 'rushikulya-river-odisha',
+        conceptHook:
+          'Rises in Daringbadi Hills (Eastern Ghats, Odisha) and flows directly into the Bay of Bengal in Ganjam district without forming a delta.',
+        conceptHookHi:
+          'ओडिशा के पूर्वी घाट (दारिंगबाड़ी) से निकलकर बिना डेल्टा बनाए सीधे बंगाल की खाड़ी में गिरती है।',
+        mustMemorizeTrap:
+          'Famous as one of the world’s largest mass-nesting (Arribada) beaches for Olive Ridley Sea Turtles alongside Gahirmatha!',
+      },
+      {
+        slug: 'vamsadhara-river-east',
+        conceptHook:
+          'Rises in the Eastern Ghats (Kalahandi, Odisha) and flows SE along the Odisha–Andhra Pradesh border into the Bay of Bengal at Kalingapatnam.',
+        conceptHookHi:
+          'पूर्वी घाट (कालाहांडी, ओडिशा) से निकलकर ओडिशा–आंध्र सीमा से बंगाल की खाड़ी में गिरने वाली नदी।',
+        mustMemorizeTrap:
+          'UPSC 2021 PYQ! Vamsadhara & Nagavali originate in the EASTERN GHATS (between Mahanadi and Godavari)!',
+      },
+      {
         slug: 'godavari-pranahita-indravati',
         conceptHook:
           'India’s 2nd longest river ("Dakshin Ganga"), rising at Trimbakeshwar (Nashik) and draining across MH, Telangana, Chhattisgarh & AP.',
         conceptHookHi:
           'त्र्यंबकेश्वर (नासिक) से निकलने वाली भारत की दूसरी सबसे लंबी नदी ("दक्षिण गंगा")।',
         mustMemorizeTrap:
-          'PYQ Trap: Pranhita (Wardha+Wainganga+Penganga) is its LARGEST tributary (Left bank); Manjira is its ONLY major RIGHT-bank tributary!',
+          'Godavari Left-Bank: Purna, Pranhita, Indravati, Sabari | Right-Bank: Pravara, Manjira, Manair. Polavaram Project sits on lower Godavari!',
+      },
+      {
+        slug: 'pranhita-river-godavari',
+        conceptHook:
+          'Single LARGEST tributary of the Godavari (~34% of basin!), formed by the combined waters of Penganga, Wardha & Wainganga.',
+        conceptHookHi:
+          'पेनगंगा, वर्धा और वेनगंगा के संगम से बनी गोदावरी की सबसे बड़ी (बाएँ तट की) सहायक नदी।',
+        mustMemorizeTrap:
+          'Equation to Memorize: Penganga + Wardha + Wainganga = PRANHITA → joins Godavari at Kaleshwaram (Telangana–MH border)!',
+      },
+      {
+        slug: 'indravati-river-godavari',
+        conceptHook:
+          'Rises in Kalahandi (Eastern Ghats, Odisha), flows west through Bastar (Chhattisgarh) over Chitrakote Falls & Indravati TR to join Godavari.',
+        conceptHookHi:
+          'कालाहांडी से निकलकर बस्तर में चित्रकोट जलप्रपात व इंद्रावती टाइगर रिज़र्व से बहती हुई गोदावरी में मिलती है।',
+        mustMemorizeTrap:
+          'Chitrakote Falls ("Niagara of India") is on the Indravati River! Joins Godavari’s LEFT bank at the CG–MH–Telangana tri-junction.',
+      },
+      {
+        slug: 'manjira-river-godavari',
+        conceptHook:
+          'Only major RIGHT-bank tributary of the Godavari, rising in Balaghat Range (MH) and looping through Karnataka & Telangana (Nizam Sagar).',
+        conceptHookHi:
+          'बालाघाट श्रेणी से निकलकर कर्नाटक व तेलंगाना से बहने वाली गोदावरी की एकमात्र प्रमुख दाएँ तट की सहायक।',
+        mustMemorizeTrap:
+          'UPSC Bank Trap: Pranhita, Indravati & Sabari are LEFT-bank; MANJIRA is the ONLY major RIGHT-bank tributary of Godavari!',
       },
       {
         slug: 'krishna-tungabhadra-bhima',
@@ -393,7 +790,34 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'महाबलेश्वर से निकलने वाली नदी जिसमें भीमा व मूसी (बाएँ) तथा तुंगभद्रा व कोयना (दाएँ) मिलती हैं।',
         mustMemorizeTrap:
-          'Nagarjunasagar–Srisailam TR (India’s largest TR) straddles the Krishna gorge; UNESCO Hampi sits on its largest tributary Tungabhadra!',
+          'Nagarjunasagar–Srisailam TR (India’s largest TR) straddles the Krishna gorge; Almatti & Srisailam dams sit on Krishna!',
+      },
+      {
+        slug: 'bhima-river-krishna',
+        conceptHook:
+          'Longest tributary of the Krishna, rising at Bhimashankar (Western Ghats, MH) and flowing SE past Pandharpur into Karnataka.',
+        conceptHookHi:
+          'भीमाशंकर से निकलकर पंढरपुर होते हुए कृष्णा के बाएँ तट पर मिलने वाली कृष्णा की सबसे लंबी सहायक।',
+        mustMemorizeTrap:
+          'Bhima & Musi (Hyderabad!) are LEFT-bank tributaries of Krishna; Koyna, Ghataprabha, Malaprabha & Tungabhadra are RIGHT-bank!',
+      },
+      {
+        slug: 'tungabhadra-river',
+        conceptHook:
+          'Largest tributary of Krishna by volume, formed by Tunga + Bhadra in Karnataka and flowing right past UNESCO Hampi (Vijayanagara).',
+        conceptHookHi:
+          'तुंगा व भद्रा के संगम से बनी कृष्णा की दाएँ तट की सबसे बड़ी सहायक जो हंपी (विजयनगर) से होकर बहती है।',
+        mustMemorizeTrap:
+          'History–Geo PYQ Link: Vijayanagara capital HAMPI sits on the southern bank of the TUNGABHADRA River!',
+      },
+      {
+        slug: 'pennar-penna-river',
+        conceptHook:
+          'Rises in Nandi Hills (Karnataka) and cuts through Gandikota Gorge ("Grand Canyon of India") in Andhra Pradesh into the Bay of Bengal.',
+        conceptHookHi:
+          'नंदी पहाड़ियों (कर्नाटक) से निकलकर आंध्र के गंडिकोटा गॉर्ज ("भारत का ग्रैंड कैन्यन") से बंगाल की खाड़ी में गिरती है।',
+        mustMemorizeTrap:
+          'Peninsular East-Flowing N→S order: Mahanadi → Godavari → Krishna → PENNAR → Kaveri → Vaigai → Tamiraparani!',
       },
       {
         slug: 'kaveri-kabini-basin',
@@ -402,10 +826,47 @@ const LEGACY_TOURS: LegacyTour[] = [
         conceptHookHi:
           'ब्रह्मगिरि पहाड़ियों (कर्नाटक) से निकलकर तमिलनाडु के उपजाऊ डेल्टा से बंगाल की खाड़ी में गिरती है।',
         mustMemorizeTrap:
-          'PERENNIAL PENINSULAR TRAP: Upper basin gets SW Monsoon (summer) + lower basin gets NE Monsoon (winter) → nearly year-round flow! Left: Harangi, Hemavati, Shimsha, Arkavati | Right: Kabini, Bhavani, Noyyal, Amaravati.',
+          'PERENNIAL PENINSULAR TRAP: Upper basin gets SW Monsoon (summer) + lower basin gets NE Monsoon (winter)! Left: Harangi, Hemavati, Shimsha, Arkavati | Right: Kabini, Bhavani, Noyyal, Amaravati.',
+      },
+      {
+        slug: 'kabini-river-kaveri',
+        conceptHook:
+          'Major RIGHT-bank tributary of Kaveri rising in Wayanad (Kerala) and flowing between Nagarhole & Bandipur Tiger Reserves (Karnataka).',
+        conceptHookHi:
+          'वायनाड (केरल) से निकलकर नागरहोल व बांदीपुर टाइगर रिज़र्व के बीच बहती हुई कावेरी के दाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'Park–River PYQ: Kabini Reservoir separates Nagarhole TR (North) and Bandipur TR (South) — famous for black panthers & elephant congregations!',
+      },
+      {
+        slug: 'bhavani-river-kaveri',
+        conceptHook:
+          'Perennial RIGHT-bank tributary of Kaveri rising in Nilgiris, looping through Silent Valley (Kerala) & Sathyamangalam TR (TN).',
+        conceptHookHi:
+          'नीलगिरि से निकलकर साइलेंट वैली व सत्यमंगलम टाइगर रिज़र्व से बहती हुई कावेरी में मिलने वाली नदी।',
+        mustMemorizeTrap:
+          'Bhavani + Moyar drain the Nilgiri–Sathyamangalam corridor (Western–Eastern Ghats bridge)!',
+      },
+      {
+        slug: 'vaigai-river-tn',
+        conceptHook:
+          'Rises in Varushanad Hills (Western Ghats, TN), flows past the historic temple city of Madurai, and empties into Palk Bay.',
+        conceptHookHi:
+          'तमिलनाडु की वरुषानाड पहाड़ियों से निकलकर मदुरै होते हुए पाक खाड़ी में गिरने वाली नदी।',
+        mustMemorizeTrap:
+          'History–Geo Link: Sangam-era Pandya capital MADURAI sits on the Vaigai River (augmented by Mullaperiyar water)!',
+      },
+      {
+        slug: 'tamiraparani-river-tn',
+        conceptHook:
+          'Southernmost perennial river of Tamil Nadu, rising on Agasthyamalai (Pothigai Hills) and flowing through Tirunelveli into the Gulf of Mannar.',
+        conceptHookHi:
+          'अगस्त्यमलाई (पोथिगई पहाड़ियों) से निकलकर तिरुनेलवेली से मन्नार की खाड़ी में गिरने वाली सबसे दक्षिणी बारहमासी नदी।',
+        mustMemorizeTrap:
+          'ONLY perennial river originating AND ending wholly in Tamil Nadu! Ancient Pandya pearl port Korkai & Iron Age Adichanallur sit on it!',
       },
     ],
   },
+
 
   // ==========================================================================
   // 4. HIMALAYAN RANGES, PEAKS & PASSES (W→E)
@@ -1831,6 +2292,7 @@ export const ATLAS_STORY_TOURS: AtlasStoryTour[] = [
   // ---------------------------- INDIA GEO (4) ----------------------------
   fromLegacy('indus-panch-nad', 'india_geo'),
   fromLegacy('ganga-yamuna-chambal', 'india_geo'),
+  fromLegacy('brahmaputra-teesta-barak', 'india_geo'),
   fromLegacy('peninsular-rivers-west-east', 'india_geo', {
     title: 'Peninsular Rivers & Rift Valleys',
     titleHi: 'प्रायद्वीपीय नदियाँ व भ्रंश घाटियाँ',
