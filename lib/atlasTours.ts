@@ -251,6 +251,105 @@ const LEGACY_TOURS: LegacyTour[] = [
     badge: 'High-Yield',
     stops: [
       {
+        slug: 'alaknanda-river-ganga',
+        conceptHook:
+          'Rises from Satopanth Glacier above Badrinath and serves as the main spine collecting all Panch Prayag streams before Devprayag.',
+        conceptHookHi:
+          'बद्रीनाथ के ऊपर सतोपंथ हिमनद से निकलकर देवप्रयाग से पहले सभी पंच प्रयाग धाराओं को समेटती है।',
+        mustMemorizeTrap:
+          'Panch Prayag (Upstream→Downstream & E→W): V-N-K-R-D (Vishnu → Nanda → Karna → Rudra → Dev)! Alaknanda carries MORE volume than Bhagirathi.',
+      },
+      {
+        slug: 'dhauliganga-river-alaknanda',
+        conceptHook:
+          'Flows from Niti Pass valley (Chamoli) past Tapovan, receiving Rishi Ganga (Nanda Devi) before joining Alaknanda’s LEFT bank.',
+        conceptHookHi:
+          'नीति दर्रे से निकलकर ऋषि गंगा को समेटते हुए अलकनंदा के बाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'Do NOT confuse Garhwal Dhauliganga (Alaknanda) with Kumaon Kali-Dhauliganga (Sharda/Kali River)!',
+      },
+      {
+        slug: 'vishnuprayag-confluence',
+        conceptHook:
+          '1st and northernmost of the Panch Prayags (below Joshimath), where Dhauliganga meets the Alaknanda.',
+        conceptHookHi:
+          'जोशीमठ के नीचे पंच प्रयाग का प्रथम व सबसे उत्तरी संगम — अलकनंदा + धौलीगंगा।',
+        mustMemorizeTrap:
+          'Formula #1: Alaknanda + Dhauliganga (Left Bank) = VISHNUPRAYAG!',
+      },
+      {
+        slug: 'nandakini-river-alaknanda',
+        conceptHook:
+          'Originates from Nanda Ghunti glacier (Nanda Devi massif) and flows west to join Alaknanda’s LEFT bank.',
+        conceptHookHi:
+          'नंदा घुंटी हिमनद से निकलकर पश्चिम की ओर बहती हुई अलकनंदा के बाएँ तट पर मिलती है।',
+        mustMemorizeTrap:
+          'Name Trap: NANDAKINI joins Alaknanda’s LEFT bank at Nandaprayag; MANDAKINI joins its RIGHT bank at Rudraprayag!',
+      },
+      {
+        slug: 'nandaprayag-confluence',
+        conceptHook:
+          '2nd confluence downstream along the Alaknanda in Chamoli district, where Nandakini merges in.',
+        conceptHookHi:
+          'चमोली जिले में पंच प्रयाग का दूसरा संगम — अलकनंदा + नंदाकिनी।',
+        mustMemorizeTrap:
+          'Formula #2: Alaknanda + Nandakini (Left Bank) = NANDAPRAYAG!',
+      },
+      {
+        slug: 'pindar-river-alaknanda',
+        conceptHook:
+          'Rises from Pindari Glacier in Bageshwar (Kumaon) and cuts west-northwest across Garhwal to join Alaknanda’s LEFT bank.',
+        conceptHookHi:
+          'बागेश्वर के पिंडारी हिमनद (कुमाऊँ) से निकलकर अलकनंदा के बाएँ तट पर मिलने वाली नदी।',
+        mustMemorizeTrap:
+          'Pindar is the ONLY Panch Prayag tributary originating in Kumaon (Bageshwar); all others originate in Garhwal!',
+      },
+      {
+        slug: 'karnaprayag-confluence',
+        conceptHook:
+          '3rd confluence of the Panch Prayags (Chamoli) and strategic terminus of the Rishikesh–Karnaprayag railway project.',
+        conceptHookHi:
+          'पंच प्रयाग का तीसरा संगम (अलकनंदा + पिंडर) और ऋषिकेश–कर्णप्रयाग रेल लाइन का अंतिम बिंदु।',
+        mustMemorizeTrap:
+          'Formula #3: Alaknanda + Pindar (Left Bank) = KARNAPRAYAG!',
+      },
+      {
+        slug: 'mandakini-river-alaknanda',
+        conceptHook:
+          'Originates from Chorabari Glacier above Kedarnath Temple and flows south through Kedarnath Wildlife Sanctuary.',
+        conceptHookHi:
+          'केदारनाथ के ऊपर चोराबाड़ी हिमनद से निकलकर केदारनाथ वन्यजीव अभयारण्य से दक्षिण बहती है।',
+        mustMemorizeTrap:
+          'BIGGEST BANK TRAP: Mandakini is the ONLY Panch Prayag tributary joining Alaknanda on the RIGHT bank (first 3 all join on the LEFT bank!).',
+      },
+      {
+        slug: 'rudraprayag-confluence',
+        conceptHook:
+          '4th confluence where Kedarnath’s Mandakini meets Badrinath’s Alaknanda along its westward bend.',
+        conceptHookHi:
+          'पंच प्रयाग का चौथा संगम जहाँ केदारनाथ की मंदाकिनी बद्रीनाथ की अलकनंदा से मिलती है।',
+        mustMemorizeTrap:
+          'Formula #4: Alaknanda + Mandakini (RIGHT Bank!) = RUDRAPRAYAG!',
+      },
+      {
+        slug: 'bhagirathi-river-ganga',
+        conceptHook:
+          'Mythological source stream rising at Gaumukh (Gangotri Glacier), receiving Bhilangna at Tehri Dam (India’s tallest dam, 260.5 m).',
+        conceptHookHi:
+          'गोमुख (गंगोत्री हिमनद) से निकलती है और टिहरी में भिलंगना संगम पर भारत का सबसे ऊँचा टिहरी बाँध बनाती है।',
+        mustMemorizeTrap:
+          'Tehri Dam sits at the BHAGIRATHI + BHILANGNA confluence — NOT on Alaknanda or main Ganga!',
+      },
+      {
+        slug: 'devprayag-confluence',
+        conceptHook:
+          '5th and final Panch Prayag in Tehri Garhwal where Bhagirathi and Alaknanda merge to officially become the GANGA.',
+        conceptHookHi:
+          'टिहरी गढ़वाल में पाँचवाँ व अंतिम प्रयाग — यहीं भागीरथी और अलकनंदा मिलकर औपचारिक रूप से गंगा बनती हैं।',
+        mustMemorizeTrap:
+          'Formula #5: Alaknanda + Bhagirathi = DEVPRAYAG → GANGA! Enters the plains downstream at Haridwar.',
+      },
+      {
         slug: 'ganga-river-system',
         conceptHook:
           'Born at Devprayag where Bhagirathi (Gangotri) meets Alaknanda (Satopanth), draining 26% of India’s landmass across 5 main-stem states.',

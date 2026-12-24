@@ -3,6 +3,614 @@
   "region": "india",
   "pillar": "geography",
   "locations": [
+        {
+      "slug": "alaknanda-river-ganga",
+      "name": "Alaknanda River (Ganga Headwater)",
+      "name_hi": "अलकनंदा नदी (गंगा की मुख्य उद्गम धारा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.38,
+      "lng": 79.32,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.42,
+            30.78
+          ],
+          [
+            79.49,
+            30.74
+          ],
+          [
+            79.57,
+            30.56
+          ],
+          [
+            79.32,
+            30.33
+          ],
+          [
+            79.22,
+            30.26
+          ],
+          [
+            78.98,
+            30.28
+          ],
+          [
+            78.78,
+            30.22
+          ],
+          [
+            78.6,
+            30.15
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "river",
+        "river_tier": "tributary",
+        "parent_river": "Ganga",
+        "short_label": "Alaknanda",
+        "short_label_hi": "अलकनंदा",
+        "label_tier": 1,
+        "origin": "Satopanth & Bhagirath Kharak Glaciers (above Badrinath, Chamoli, Uttarakhand)",
+        "mouth": "Meets Bhagirathi at Devprayag to form the Ganga",
+        "left_tributaries": [
+          "Dhauliganga",
+          "Nandakini",
+          "Pindar"
+        ],
+        "right_tributaries": [
+          "Mandakini"
+        ],
+        "tooltip_hook": "Ganga’s larger-volume headstream from Satopanth Glacier; spine of all Panch Prayags",
+        "tooltip_hook_hi": "सतोपंथ हिमनद से उद्गम; सभी पाँचों प्रयागों की मुख्य धुरी धारा"
+      },
+      "quick_facts": [
+        "Rises from Satopanth Glacier above Badrinath (Chamoli, Uttarakhand) and carries MORE water volume than Bhagirathi at Devprayag.",
+        "Collects Dhauliganga, Nandakini & Pindar on its LEFT bank and Mandakini on its RIGHT bank before merging with Bhagirathi at Devprayag.",
+        "Panch Prayag downstream order (V-N-K-R-D): Vishnuprayag → Nandaprayag → Karnaprayag → Rudraprayag → Devprayag."
+      ],
+      "quick_facts_hi": [
+        "बद्रीनाथ के ऊपर सतोपंथ हिमनद से निकलती है और देवप्रयाग में भागीरथी से मिलकर गंगा बनाती है।",
+        "बाएँ तट पर धौलीगंगा, नंदाकिनी व पिंडर तथा दाएँ तट पर मंदाकिनी इससे मिलती हैं।"
+      ]
+    },
+    {
+      "slug": "bhagirathi-river-ganga",
+      "name": "Bhagirathi River (Ganga Source Stream)",
+      "name_hi": "भागीरथी नदी (गंगा की उद्गम धारा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.65,
+      "lng": 78.52,
+      "zoom_level": 8,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.08,
+            30.93
+          ],
+          [
+            78.94,
+            30.99
+          ],
+          [
+            78.74,
+            31.04
+          ],
+          [
+            78.44,
+            30.73
+          ],
+          [
+            78.48,
+            30.38
+          ],
+          [
+            78.6,
+            30.15
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "river",
+        "river_tier": "tributary",
+        "parent_river": "Ganga",
+        "short_label": "Bhagirathi",
+        "short_label_hi": "भागीरथी",
+        "label_tier": 1,
+        "origin": "Gaumukh (snout of Gangotri Glacier, Uttarkashi, Uttarakhand)",
+        "mouth": "Meets Alaknanda at Devprayag to form the Ganga",
+        "left_tributaries": [
+          "Bhilangna"
+        ],
+        "right_tributaries": [
+          "Jadh Ganga (Jahnavi)"
+        ],
+        "tooltip_hook": "Mythological source stream of Ganga from Gaumukh (Gangotri); hosts Tehri Dam with Bhilangna",
+        "tooltip_hook_hi": "गोमुख (गंगोत्री) से उद्गम; भिलंगना के संगम पर भारत का सबसे ऊँचा टिहरी बाँध स्थित"
+      },
+      "quick_facts": [
+        "Originates at Gaumukh (Gangotri Glacier, Uttarkashi) and flows past Gangotri, Harsil, Uttarkashi and Tehri.",
+        "Receives Bhilangna River at Tehri — site of Tehri Dam (260.5 m, India’s tallest dam).",
+        "Merges with Alaknanda at Devprayag (Tehri Garhwal), after which the river is officially called the Ganga."
+      ],
+      "quick_facts_hi": [
+        "उत्तरकाशी के गोमुख (गंगोत्री हिमनद) से निकलती है और टिहरी में भिलंगना से मिलती है।",
+        "देवप्रयाग में अलकनंदा से मिलने के बाद ही इसका नाम गंगा पड़ता है।"
+      ]
+    },
+    {
+      "slug": "dhauliganga-river-alaknanda",
+      "name": "Dhauliganga River (Vishnuprayag Stream)",
+      "name_hi": "धौलीगंगा नदी (विष्णुप्रयाग धारा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.62,
+      "lng": 79.72,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [
+        2021
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.85,
+            30.78
+          ],
+          [
+            79.75,
+            30.63
+          ],
+          [
+            79.64,
+            30.5
+          ],
+          [
+            79.57,
+            30.56
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "river",
+        "river_tier": "tributary",
+        "parent_river": "Alaknanda (Ganga)",
+        "short_label": "Dhauliganga",
+        "short_label_hi": "धौलीगंगा",
+        "label_tier": 2,
+        "origin": "Vasudhara Tal / Niti Pass valley (Chamoli, Uttarakhand)",
+        "mouth": "Meets Alaknanda (Left Bank) at Vishnuprayag",
+        "left_tributaries": [
+          "Rishi Ganga"
+        ],
+        "right_tributaries": [],
+        "tooltip_hook": "Meets Alaknanda at Vishnuprayag (1st Prayag); receives Rishi Ganga from Nanda Devi",
+        "tooltip_hook_hi": "विष्णुप्रयाग (प्रथम प्रयाग) में अलकनंदा से मिलती है; नंदा देवी से ऋषि गंगा इसमें मिलती है"
+      },
+      "quick_facts": [
+        "Rises near Niti Pass (Chamoli) and joins Alaknanda’s LEFT bank at Vishnuprayag near Joshimath.",
+        "Receives Rishi Ganga (draining Nanda Devi Sanctuary) at Raini — site of the 2021 Chamoli rock-ice avalanche.",
+        "Do NOT confuse with Kali Dhauliganga (Pithoragarh, Kumaon), which joins the Kali/Sharda River."
+      ],
+      "quick_facts_hi": [
+        "नीति दर्रे (चमोली) के पास से निकलकर विष्णुप्रयाग में अलकनंदा के बाएँ तट पर मिलती है।",
+        "रैणी के पास नंदा देवी से आने वाली ऋषि गंगा इसमें मिलती है।"
+      ]
+    },
+    {
+      "slug": "nandakini-river-alaknanda",
+      "name": "Nandakini River (Nandaprayag Stream)",
+      "name_hi": "नंदाकिनी नदी (नंदप्रयाग धारा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.29,
+      "lng": 79.48,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.68,
+            30.33
+          ],
+          [
+            79.55,
+            30.28
+          ],
+          [
+            79.44,
+            30.27
+          ],
+          [
+            79.32,
+            30.33
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "river",
+        "river_tier": "tributary",
+        "parent_river": "Alaknanda (Ganga)",
+        "short_label": "Nandakini",
+        "short_label_hi": "नंदाकिनी",
+        "label_tier": 2,
+        "origin": "Nanda Ghunti Glacier (Chamoli, Uttarakhand)",
+        "mouth": "Meets Alaknanda (Left Bank) at Nandaprayag",
+        "left_tributaries": [],
+        "right_tributaries": [],
+        "tooltip_hook": "Rises from Nanda Ghunti (Nanda Devi massif) & meets Alaknanda at Nandaprayag (2nd Prayag)",
+        "tooltip_hook_hi": "नंदा घुंटी हिमनद से निकलकर नंदप्रयाग (द्वितीय प्रयाग) में अलकनंदा के बाएँ तट पर मिलती है"
+      },
+      "quick_facts": [
+        "Originates from the glaciers below Nanda Ghunti peak in the Nanda Devi Sanctuary rim.",
+        "Joins Alaknanda’s LEFT bank at Nandaprayag — the 2nd of the Panch Prayags.",
+        "Name-Swap Trap: Nandakini joins at Nandaprayag (LEFT bank); Mandakini joins further downstream at Rudraprayag (RIGHT bank)."
+      ],
+      "quick_facts_hi": [
+        "नंदा घुंटी हिमनद से निकलकर नंदप्रयाग में अलकनंदा के बाएँ तट पर मिलती है।",
+        "नंदाकिनी (बायाँ तट, नंदप्रयाग) और मंदाकिनी (दायाँ तट, रुद्रप्रयाग) में अंतर याद रखें।"
+      ]
+    },
+    {
+      "slug": "pindar-river-alaknanda",
+      "name": "Pindar River (Karnaprayag Stream)",
+      "name_hi": "पिंडर नदी (कर्णप्रयाग धारा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.16,
+      "lng": 79.55,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.0,
+            30.26
+          ],
+          [
+            79.76,
+            30.13
+          ],
+          [
+            79.52,
+            30.07
+          ],
+          [
+            79.37,
+            30.14
+          ],
+          [
+            79.22,
+            30.26
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "river",
+        "river_tier": "tributary",
+        "parent_river": "Alaknanda (Ganga)",
+        "short_label": "Pindar",
+        "short_label_hi": "पिंडर",
+        "label_tier": 2,
+        "origin": "Pindari Glacier (Bageshwar, Kumaon Himalayas, Uttarakhand)",
+        "mouth": "Meets Alaknanda (Left Bank) at Karnaprayag",
+        "left_tributaries": [
+          "Ata Gad"
+        ],
+        "right_tributaries": [],
+        "tooltip_hook": "Rises from Pindari Glacier (Kumaon) & meets Alaknanda’s LEFT bank at Karnaprayag (3rd Prayag)",
+        "tooltip_hook_hi": "पिंडारी हिमनद (कुमाऊँ) से निकलकर कर्णप्रयाग (तृतीय प्रयाग) में अलकनंदा से मिलती है"
+      },
+      "quick_facts": [
+        "Rises from the Pindari Glacier in Bageshwar district (Kumaon) and flows west-northwest into Garhwal.",
+        "Joins Alaknanda’s LEFT bank at Karnaprayag — the 3rd of the Panch Prayags.",
+        "Pindar is the ONLY Panch Prayag tributary that originates in the Kumaon division (others originate in Garhwal)."
+      ],
+      "quick_facts_hi": [
+        "बागेश्वर के पिंडारी हिमनद से निकलकर कर्णप्रयाग में अलकनंदा के बाएँ तट पर मिलती है।",
+        "पंच प्रयाग की नदियों में यह एकमात्र धारा है जिसका उद्गम कुमाऊँ क्षेत्र में होता है।"
+      ]
+    },
+    {
+      "slug": "mandakini-river-alaknanda",
+      "name": "Mandakini River (Rudraprayag Stream)",
+      "name_hi": "मंदाकिनी नदी (रुद्रप्रयाग धारा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.52,
+      "lng": 79.04,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2022
+      ],
+      "geojson_path": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.07,
+            30.74
+          ],
+          [
+            79.03,
+            30.65
+          ],
+          [
+            79.08,
+            30.52
+          ],
+          [
+            79.03,
+            30.39
+          ],
+          [
+            78.98,
+            30.28
+          ]
+        ]
+      },
+      "metadata": {
+        "feature_type": "river",
+        "river_tier": "tributary",
+        "parent_river": "Alaknanda (Ganga)",
+        "short_label": "Mandakini",
+        "short_label_hi": "मंदाकिनी",
+        "label_tier": 1,
+        "origin": "Chorabari Glacier (near Kedarnath, Rudraprayag, Uttarakhand)",
+        "mouth": "Meets Alaknanda (RIGHT Bank!) at Rudraprayag",
+        "left_tributaries": [
+          "Madhyamaheshwar Ganga"
+        ],
+        "right_tributaries": [
+          "Son Ganga"
+        ],
+        "tooltip_hook": "ONLY Panch Prayag tributary joining Alaknanda on the RIGHT bank (at Rudraprayag); flows past Kedarnath",
+        "tooltip_hook_hi": "केदारनाथ (चोराबाड़ी हिमनद) से उद्गम; अलकनंदा के दाएँ तट पर मिलने वाली एकमात्र प्रयाग सहायक (रुद्रप्रयाग)"
+      },
+      "quick_facts": [
+        "Originates from the Chorabari Glacier just above Kedarnath Temple (site of the 2013 Kedarnath GLOF disaster).",
+        "CRITICAL UPSC TRAP: Mandakini is the ONLY major tributary of the Panch Prayag sequence that joins Alaknanda on its RIGHT bank (at Rudraprayag); Dhauliganga, Nandakini & Pindar all join on the LEFT bank!",
+        "Drains the Kedarnath Wildlife Sanctuary (famous for Himalayan Musk Deer)."
+      ],
+      "quick_facts_hi": [
+        "केदारनाथ के ऊपर चोराबाड़ी हिमनद से निकलती है (2013 की केदारनाथ आपदा इसी घाटी में हुई)।",
+        "महत्वपूर्ण ट्रैप: मंदाकिनी अलकनंदा के दाएँ तट पर (रुद्रप्रयाग में) मिलने वाली एकमात्र पंच-प्रयाग सहायक है!"
+      ]
+    },
+    {
+      "slug": "vishnuprayag-confluence",
+      "name": "Vishnuprayag (Alaknanda + Dhauliganga)",
+      "name_hi": "विष्णुप्रयाग (अलकनंदा + धौलीगंगा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.562,
+      "lng": 79.574,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "geojson_path": null,
+      "metadata": {
+        "feature_type": "river",
+        "parent_river": "Alaknanda (Ganga)",
+        "short_label": "Vishnuprayag",
+        "short_label_hi": "विष्णुप्रयाग",
+        "label_tier": 2,
+        "tooltip_hook": "1st & northernmost Panch Prayag: Alaknanda + Dhauliganga (near Joshimath, Chamoli)",
+        "tooltip_hook_hi": "प्रथम व सबसे उत्तरी पंच प्रयाग: अलकनंदा + धौलीगंगा (जोशीमठ के पास)"
+      },
+      "quick_facts": [
+        "1st and highest-elevation (1,372 m) confluence of the Panch Prayag sequence, located below Joshimath in Chamoli.",
+        "Confluence formula: Alaknanda + Dhauliganga (Left Bank) = Vishnuprayag.",
+        "Gateway along NH-7 toward Badrinath and Valley of Flowers."
+      ],
+      "quick_facts_hi": [
+        "पंच प्रयाग क्रम का प्रथम व सर्वाधिक ऊँचाई वाला संगम (चमोली, जोशीमठ के पास)।",
+        "संगम सूत्र: अलकनंदा + धौलीगंगा = विष्णुप्रयाग।"
+      ]
+    },
+    {
+      "slug": "nandaprayag-confluence",
+      "name": "Nandaprayag (Alaknanda + Nandakini)",
+      "name_hi": "नंदप्रयाग (अलकनंदा + नंदाकिनी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.332,
+      "lng": 79.318,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [],
+      "geojson_path": null,
+      "metadata": {
+        "feature_type": "river",
+        "parent_river": "Alaknanda (Ganga)",
+        "short_label": "Nandaprayag",
+        "short_label_hi": "नंदप्रयाग",
+        "label_tier": 2,
+        "tooltip_hook": "2nd Panch Prayag: Alaknanda + Nandakini (Chamoli, Uttarakhand)",
+        "tooltip_hook_hi": "द्वितीय पंच प्रयाग: अलकनंदा + नंदाकिनी (चमोली, उत्तराखंड)"
+      },
+      "quick_facts": [
+        "2nd confluence downstream along the Alaknanda in Chamoli district (Uttarakhand).",
+        "Confluence formula: Alaknanda + Nandakini (Left Bank) = Nandaprayag.",
+        "Sits strictly between Vishnuprayag (upstream) and Karnaprayag (downstream)."
+      ],
+      "quick_facts_hi": [
+        "अलकनंदा के अनुप्रवाह में दूसरा संगम (चमोली जिला)।",
+        "संगम सूत्र: अलकनंदा + नंदाकिनी = नंदप्रयाग।"
+      ]
+    },
+    {
+      "slug": "karnaprayag-confluence",
+      "name": "Karnaprayag (Alaknanda + Pindar)",
+      "name_hi": "कर्णप्रयाग (अलकनंदा + पिंडर)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.259,
+      "lng": 79.218,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019
+      ],
+      "geojson_path": null,
+      "metadata": {
+        "feature_type": "river",
+        "parent_river": "Alaknanda (Ganga)",
+        "short_label": "Karnaprayag",
+        "short_label_hi": "कर्णप्रयाग",
+        "label_tier": 2,
+        "tooltip_hook": "3rd Panch Prayag: Alaknanda + Pindar (from Pindari Glacier); terminus of Rishikesh–Karnaprayag rail",
+        "tooltip_hook_hi": "तृतीय पंच प्रयाग: अलकनंदा + पिंडर (ऋषिकेश–कर्णप्रयाग रेल परियोजना का अंतिम स्टेशन)"
+      },
+      "quick_facts": [
+        "3rd confluence of the Panch Prayag sequence in Chamoli district.",
+        "Confluence formula: Alaknanda + Pindar (Left Bank, from Pindari Glacier) = Karnaprayag.",
+        "Strategic terminus of the under-construction Rishikesh–Karnaprayag broad-gauge railway line."
+      ],
+      "quick_facts_hi": [
+        "पंच प्रयाग क्रम का तीसरा संगम (चमोली जिला)।",
+        "संगम सूत्र: अलकनंदा + पिंडर = कर्णप्रयाग (ऋषिकेश–कर्णप्रयाग रेल लाइन का अंतिम बिंदु)।"
+      ]
+    },
+    {
+      "slug": "rudraprayag-confluence",
+      "name": "Rudraprayag (Alaknanda + Mandakini)",
+      "name_hi": "रुद्रप्रयाग (अलकनंदा + मंदाकिनी)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.284,
+      "lng": 78.981,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2022
+      ],
+      "geojson_path": null,
+      "metadata": {
+        "feature_type": "river",
+        "parent_river": "Alaknanda (Ganga)",
+        "short_label": "Rudraprayag",
+        "short_label_hi": "रुद्रप्रयाग",
+        "label_tier": 1,
+        "tooltip_hook": "4th Panch Prayag: Alaknanda + Mandakini (from Kedarnath) — ONLY right-bank Prayag confluence",
+        "tooltip_hook_hi": "चतुर्थ पंच प्रयाग: अलकनंदा + मंदाकिनी (केदारनाथ मार्ग) — एकमात्र दाएँ तट का प्रयाग संगम"
+      },
+      "quick_facts": [
+        "4th confluence downstream along the Alaknanda (and gateway where roads diverge to Badrinath and Kedarnath).",
+        "Confluence formula: Alaknanda + Mandakini (RIGHT Bank!) = Rudraprayag.",
+        "Spatial Note: Along Alaknanda’s downstream WNW bend, Rudraprayag lies slightly west of Karnaprayag before turning SW toward Devprayag."
+      ],
+      "quick_facts_hi": [
+        "पंच प्रयाग क्रम का चौथा संगम — यहीं से केदारनाथ व बद्रीनाथ के मार्ग अलग होते हैं।",
+        "संगम सूत्र: अलकनंदा + मंदाकिनी (दायाँ तट) = रुद्रप्रयाग।"
+      ]
+    },
+    {
+      "slug": "devprayag-confluence",
+      "name": "Devprayag (Alaknanda + Bhagirathi = Ganga)",
+      "name_hi": "देवप्रयाग (अलकनंदा + भागीरथी = गंगा)",
+      "region": "india",
+      "subject_pillar": "geography",
+      "sub_category": "rivers",
+      "category": "rivers",
+      "state_or_country": "Uttarakhand",
+      "era_or_period": null,
+      "lat": 30.146,
+      "lng": 78.598,
+      "zoom_level": 9,
+      "is_free_sample": false,
+      "pyq_years": [
+        2019,
+        2021
+      ],
+      "geojson_path": null,
+      "metadata": {
+        "feature_type": "river",
+        "parent_river": "Ganga",
+        "short_label": "Devprayag",
+        "short_label_hi": "देवप्रयाग",
+        "label_tier": 1,
+        "tooltip_hook": "5th & final Panch Prayag: Alaknanda + Bhagirathi merge here to officially form the GANGA",
+        "tooltip_hook_hi": "पाँचवाँ व अंतिम पंच प्रयाग: अलकनंदा + भागीरथी के संगम से यहीं गंगा नदी का औपचारिक जन्म होता है"
+      },
+      "quick_facts": [
+        "5th and southernmost confluence of the Panch Prayag sequence in Tehri Garhwal district.",
+        "Confluence formula: Alaknanda + Bhagirathi = GANGA (flows south through Rishikesh and enters the plains at Haridwar).",
+        "Mnemonic (Upstream→Downstream & E→W): V-N-K-R-D (Vishnu → Nanda → Karna → Rudra → Dev)."
+      ],
+      "quick_facts_hi": [
+        "टिहरी गढ़वाल में पंच प्रयाग का पाँचवाँ व अंतिम संगम।",
+        "संगम सूत्र: अलकनंदा + भागीरथी = गंगा (इसके बाद ऋषिकेश व हरिद्वार से मैदान में प्रवेश)।"
+      ]
+    },
     {
       "slug": "banas-river-chambal",
       "name": "Banas River (Chambal Left-Bank Tributary)",
