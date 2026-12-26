@@ -1,13 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   AlertCircle,
   BookmarkCheck,
   CheckCircle2,
   Loader2,
-  Mail,
   Sparkles,
   TrendingUp,
   X,
@@ -24,7 +22,7 @@ interface GuestSignInGateModalProps {
   onClose: () => void;
   /** Internal path (e.g., `/explore?resume=1`) to return to directly after sign-in. */
   returnPath: string;
-  /** Optional callback run right before OAuth/email navigation to save exact question resume state. */
+  /** Optional callback run right before OAuth navigation to save exact question resume state. */
   onBeforeAuthRedirect?: () => void;
   attemptedCount?: number;
 }
@@ -207,7 +205,11 @@ export default function GuestSignInGateModal({
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
               <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5">
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-3.5 w-3.5"
+                  aria-hidden="true"
+                >
                   <path
                     fill="#4285F4"
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -238,18 +240,14 @@ export default function GuestSignInGateModal({
             </span>
           </button>
 
-          {/* Subtle Email Login Link */}
           <div className="flex flex-col items-center gap-2 pt-1 text-center">
-            <Link
-              href={`/login?next=${encodeURIComponent(safeReturnPath)}`}
-              onClick={() => onBeforeAuthRedirect?.()}
-              className={`inline-flex items-center gap-1.5 text-xs font-medium text-[#5C564C] underline decoration-[#DED5C3] underline-offset-4 transition hover:text-[#14532D] hover:decoration-[#14532D] dark:text-[#A39B8E] dark:decoration-[#2E2A24] dark:hover:text-[#6EE7B7] ${langFont}`}
+            <p
+              className={`text-[11px] text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
             >
-              <Mail className="h-3.5 w-3.5" />
               {isHi
-                ? 'या ईमेल से साइन इन करें'
-                : 'Or continue with email sign-in'}
-            </Link>
+                ? 'नए यूज़र का निःशुल्क खाता अपने-आप बनेगा · पुराने यूज़र तुरंत साइन इन होंगे'
+                : 'New here? Free account created automatically · Returning? Instant sign-in'}
+            </p>
 
             <button
               type="button"

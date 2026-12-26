@@ -16,34 +16,94 @@
           "sort_order": 1,
           "micro_themes": [
             {
-              "slug": "fundamental-rights-writs-art21",
-              "name": "Fundamental Rights, Writs & Article 21",
-              "name_hi": "मौलिक अधिकार, रिट और अनुच्छेद 21",
+              "slug": "preamble",
+              "name": "Preamble",
+              "name_hi": "प्रस्तावना",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": true,
-              "short_note": "Focus on Article 14, 19, 21 due process evolution, writ jurisdiction of SC (Art. 32) vs HC (Art. 226), and rights available exclusively to citizens.",
-              "short_note_hi": "अनुच्छेद 14, 19, 21 में सम्यक विधि प्रक्रिया, SC (अनु. 32) बनाम HC (अनु. 226) रिट अधिकारिता तथा केवल नागरिकों को प्राप्त अधिकारों पर ध्यान दें।"
+              "short_note": "42nd Amendment additions, Kesavananda Bharati part-of-Constitution ruling, and non-justiciable legal effect.",
+              "short_note_hi": "42वें संशोधन के शब्द, केशवानंद भारती निर्णय और प्रस्तावना की गैर-न्यायोचित प्रकृति।",
+              "sort_order": 1
             },
             {
-              "slug": "preamble-basic-structure-amendments",
-              "name": "Preamble, Basic Structure & Amendments",
-              "name_hi": "प्रस्तावना, मूल संरचना एवं संविधान संशोधन",
+              "slug": "fundamental-rights",
+              "name": "Fundamental Rights",
+              "name_hi": "मौलिक अधिकार",
               "priority_tier": "high",
-              "sort_order": 2,
-              "is_free_sample": false,
-              "short_note": "Distinguish Article 368 special majority vs state ratification, Keshavananda Bharati doctrine, and enforceability of the Preamble.",
-              "short_note_hi": "अनुच्छेद 368 के विशेष बहुमत बनाम राज्य अनुसमर्थन, केशवानंद भारती सिद्धांत और प्रस्तावना की प्रवर्तनीयता में अंतर समझें।"
+              "is_free_sample": true,
+              "short_note": "Art. 14–32 scope, rights exclusive to citizens (15, 16, 19, 29, 30), Art. 12 State definition, and Art. 300A property right.",
+              "short_note_hi": "अनुच्छेद 14–32 का दायरा, केवल नागरिकों के अधिकार (15, 16, 19, 29, 30) और अनुच्छेद 300A।",
+              "sort_order": 2
             },
             {
-              "slug": "dpsp-fundamental-duties",
-              "name": "DPSP & Fundamental Duties",
-              "name_hi": "राज्य के नीति निदेशक तत्व एवं मौलिक कर्तव्य",
-              "priority_tier": "medium",
-              "sort_order": 3,
+              "slug": "article-21",
+              "name": "Article 21 (Right to Life)",
+              "name_hi": "अनुच्छेद 21 (जीवन का अधिकार)",
+              "priority_tier": "high",
               "is_free_sample": false,
-              "short_note": "Watch for 42nd, 44th, 86th & 97th Amendment additions, non-justiciability traps, and Swaran Singh Committee distinctions.",
-              "short_note_hi": "42वें, 44वें, 86वें व 97वें संशोधन द्वारा जोड़े गए प्रावधान, गैर-न्यायोचित प्रकृति और स्वर्ण सिंह समिति के अंतर पर ध्यान दें।"
+              "short_note": "Procedure established by law vs due process (Maneka Gandhi), Right to Privacy (Puttaswamy), and Art. 20/21 non-suspension.",
+              "short_note_hi": "विधि द्वारा स्थापित प्रक्रिया बनाम सम्यक विधि प्रक्रिया, निजता का अधिकार और अनुच्छेद 20/21।",
+              "sort_order": 3
+            },
+            {
+              "slug": "constitutional-writs",
+              "name": "Constitutional Writs",
+              "name_hi": "संवैधानिक रिट",
+              "priority_tier": "high",
+              "is_free_sample": true,
+              "short_note": "SC (Art. 32, FRs only) vs HC (Art. 226, wider) writ jurisdiction and exact conditions for Mandamus, Prohibition, Certiorari, Quo Warranto.",
+              "short_note_hi": "SC (अनु. 32) बनाम HC (अनु. 226) रिट अधिकारिता तथा पांचों रिट की शर्तें।",
+              "sort_order": 4
+            },
+            {
+              "slug": "basic-structure-doctrine",
+              "name": "Basic Structure Doctrine",
+              "name_hi": "मूल संरचना सिद्धांत",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Kesavananda Bharati (1973), Minerva Mills balance, and Ninth Schedule review post-April 24, 1973 (I.R. Coelho).",
+              "short_note_hi": "केशवानंद भारती (1973), मिनर्वा मिल्स और नौवीं अनुसूची की न्यायिक समीक्षा।",
+              "sort_order": 5
+            },
+            {
+              "slug": "constitutional-amendments",
+              "name": "Constitutional Amendments (Art. 368)",
+              "name_hi": "संविधान संशोधन (अनु. 368)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Special majority vs state ratification, no joint sitting, mandatory Presidential assent (24th Amendment), and 1st/42nd/44th Amendments.",
+              "short_note_hi": "विशेष बहुमत बनाम राज्य अनुसमर्थन, संयुक्त बैठक का अभाव और राष्ट्रपति की अनिवार्य सहमति।",
+              "sort_order": 6
+            },
+            {
+              "slug": "dpsp",
+              "name": "Directive Principles (DPSP)",
+              "name_hi": "राज्य के नीति निदेशक तत्व",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Non-justiciability, Gandhian/Socialist/Liberal principles, and 42nd/44th/86th/97th Amendment insertions.",
+              "short_note_hi": "गैर-न्यायोचित प्रकृति, गांधीवादी व समाजवादी सिद्धांत तथा प्रमुख संशोधन।",
+              "sort_order": 7
+            },
+            {
+              "slug": "fundamental-duties",
+              "name": "Fundamental Duties",
+              "name_hi": "मौलिक कर्तव्य",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Swaran Singh Committee recommendations vs 42nd Amendment text, 11th duty (86th Amendment), and citizens-only scope.",
+              "short_note_hi": "स्वर्ण सिंह समिति बनाम 42वाँ संशोधन, 11वाँ कर्तव्य और केवल नागरिकों पर लागू।",
+              "sort_order": 8
+            },
+            {
+              "slug": "citizenship",
+              "name": "Citizenship",
+              "name_hi": "नागरिकता",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Art. 5–11 constitutional rules, Citizenship Act 1955 acquisition/termination modes, and OCI vs NRI rights.",
+              "short_note_hi": "अनुच्छेद 5–11, नागरिकता अधिनियम 1955 और OCI बनाम NRI अंतर।",
+              "sort_order": 9
             }
           ]
         },
@@ -54,34 +114,94 @@
           "sort_order": 2,
           "micro_themes": [
             {
-              "slug": "money-bills-motions-procedures",
-              "name": "Money Bills, Finance Bills & Parliamentary Motions",
-              "name_hi": "धन विधेयक, वित्त विधेयक और संसदीय प्रस्ताव",
+              "slug": "money-bills",
+              "name": "Money Bills (Art. 110)",
+              "name_hi": "धन विधेयक (अनु. 110)",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Compare Article 110 vs Article 117(1)/(3), joint sitting bar on Money & Constitutional Amendment Bills, and lapsing rules on dissolution.",
-              "short_note_hi": "अनुच्छेद 110 बनाम 117(1)/(3), धन व संविधान संशोधन विधेयकों पर संयुक्त बैठक का अभाव, तथा लोकसभा भंग होने पर विधेयक व्यपगत होने के नियम।"
+              "short_note": "Exclusive Art. 110 criteria, Speaker certification finality, LS-only introduction, 14-day RS limit, and no joint sitting.",
+              "short_note_hi": "अनुच्छेद 110 के विषय, अध्यक्ष का प्रमाणन, राज्यसभा की 14-दिन सीमा और संयुक्त बैठक का अभाव।",
+              "sort_order": 1
             },
             {
-              "slug": "anti-defection-speaker-powers",
-              "name": "Anti-Defection Law (10th Schedule) & Speaker",
-              "name_hi": "दल-बदल विरोधी कानून (10वीं अनुसूची) एवं अध्यक्ष",
+              "slug": "financial-bills",
+              "name": "Financial Bills (Art. 117)",
+              "name_hi": "वित्त विधेयक (अनु. 117)",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Key traps: Kihoto Hollohan judicial review, absence of constitutional time limit for Speaker, 2/3rd merger rule, and independent vs nominated MPs.",
-              "short_note_hi": "मुख्य ट्रैप: किहोतो होलोहन न्यायिक समीक्षा, अध्यक्ष के लिए संवैधानिक समय-सीमा का अभाव, 2/3 विलय नियम, तथा निर्दलीय बनाम मनोनीत सांसद।"
+              "short_note": "Compare Financial Bill I [Art. 117(1)] vs Financial Bill II [Art. 117(3)] on prior recommendation, RS powers, and joint sitting.",
+              "short_note_hi": "वित्त विधेयक श्रेणी I बनाम श्रेणी II में राज्यसभा की शक्तियाँ और संयुक्त बैठक।",
+              "sort_order": 2
             },
             {
-              "slug": "parliamentary-committees-privileges",
-              "name": "Parliamentary Committees & Privileges",
-              "name_hi": "संसदीय समितियाँ एवं विशेषाधिकार",
+              "slug": "parliamentary-motions",
+              "name": "Parliamentary Motions",
+              "name_hi": "संसदीय प्रस्ताव",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "No-Confidence (LS only, no reasons needed), Censure, Adjournment, Privilege, and Cut Motions.",
+              "short_note_hi": "अविश्वास प्रस्ताव, निंदा प्रस्ताव, स्थगन प्रस्ताव और कटौती प्रस्ताव में अंतर।",
+              "sort_order": 3
+            },
+            {
+              "slug": "lapsing-of-bills",
+              "name": "Lapsing of Bills",
+              "name_hi": "विधेयकों का व्यपगत होना",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Exact dissolution vs prorogation rules: bills pending in RS (not passed by LS) do NOT lapse.",
+              "short_note_hi": "लोकसभा विघटन बनाम सत्रावसान पर विधेयकों के व्यपगत होने के नियम।",
+              "sort_order": 4
+            },
+            {
+              "slug": "anti-defection-law",
+              "name": "Anti-Defection Law (10th Schedule)",
+              "name_hi": "दल-बदल कानून (10वीं अनुसूची)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "52nd/91st Amendments, 2/3rd merger rule, nominated (6-month window) vs independent members, and Kihoto Hollohan review.",
+              "short_note_hi": "52वाँ व 91वाँ संशोधन, 2/3 विलय नियम, मनोनीत बनाम निर्दलीय सदस्य और न्यायिक समीक्षा।",
+              "sort_order": 5
+            },
+            {
+              "slug": "speaker-of-lok-sabha",
+              "name": "Speaker of Lok Sabha",
+              "name_hi": "लोकसभा अध्यक्ष",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Effective majority removal (14-day notice), casting vote, joint sitting chair, Money Bill certification, and Speaker Pro Tem.",
+              "short_note_hi": "प्रभावी बहुमत से हटाना, निर्णायक मत, संयुक्त बैठक की अध्यक्षता और प्रोटेम स्पीकर।",
+              "sort_order": 6
+            },
+            {
+              "slug": "chairman-of-rajya-sabha",
+              "name": "Chairman of Rajya Sabha",
+              "name_hi": "राज्यसभा के सभापति",
               "priority_tier": "medium",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Membership composition of PAC (15+7), Estimates Committee (30 LS only), and Article 105 freedom of speech boundaries.",
-              "short_note_hi": "लोक लेखा समिति (15+7), प्राक्कलन समिति (केवल 30 लोकसभा सदस्य) की संरचना और अनुच्छेद 105 के विशेषाधिकार की सीमाएँ।"
+              "short_note": "Ex-officio Vice President, not a member of the House, casting vote only, and removal resolution starting exclusively in RS.",
+              "short_note_hi": "पदेन उपराष्ट्रपति, सदन के सदस्य नहीं, केवल निर्णायक मत और हटाने का प्रस्ताव केवल राज्यसभा में।",
+              "sort_order": 7
+            },
+            {
+              "slug": "parliamentary-committees",
+              "name": "Parliamentary Committees",
+              "name_hi": "संसदीय समितियाँ",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "PAC (22 members), Estimates Committee (30 LS only, largest), Public Undertakings, and DRSCs.",
+              "short_note_hi": "लोक लेखा समिति (22), प्राक्कलन समिति (केवल लोकसभा के 30 सदस्य) और सार्वजनिक उपक्रम समिति।",
+              "sort_order": 8
+            },
+            {
+              "slug": "parliamentary-privileges",
+              "name": "Parliamentary Privileges",
+              "name_hi": "संसदीय विशेषाधिकार",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Art. 105/194 collective vs individual privileges, civil-only arrest immunity, and Sita Soren bribery ruling.",
+              "short_note_hi": "अनुच्छेद 105/194 विशेषाधिकार, केवल दीवानी गिरफ्तारी से छूट और सीता सोरेन वाद।",
+              "sort_order": 9
             }
           ]
         },
@@ -92,24 +212,64 @@
           "sort_order": 3,
           "micro_themes": [
             {
-              "slug": "president-governor-discretion",
-              "name": "President, Governor & Ordinance Powers",
-              "name_hi": "राष्ट्रपति, राज्यपाल एवं अध्यादेश शक्तियाँ",
+              "slug": "president-of-india",
+              "name": "President of India",
+              "name_hi": "भारत के राष्ट्रपति",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Compare Art. 123 vs Art. 213 ordinances, Art. 200/201 bill reservation, pardon powers (Art. 72 vs 161), and presidential electoral college exclusions.",
-              "short_note_hi": "अनुच्छेद 123 बनाम 213 अध्यादेश, अनुच्छेद 200/201 विधेयक आरक्षण, क्षमादान शक्तियाँ (अनु. 72 बनाम 161) और राष्ट्रपति निर्वाचक मंडल।"
+              "short_note": "Electoral college (elected MPs + MLAs only), impeachment (all MPs), Art. 72 pardon powers, and veto types.",
+              "short_note_hi": "निर्वाचक मंडल (केवल निर्वाचित सदस्य), महाभियोग, अनुच्छेद 72 क्षमादान और वीटो शक्तियाँ।",
+              "sort_order": 1
             },
             {
-              "slug": "council-of-ministers-cabinet",
-              "name": "Council of Ministers & Collective Responsibility",
-              "name_hi": "मंत्रिपरिषद एवं सामूहिक उत्तरदायित्व",
+              "slug": "governor-of-state",
+              "name": "Governor of State",
+              "name_hi": "राज्यपाल",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "91st Amendment 15% cap (Art. 75(1A)), Cabinet mention only in Art. 352, and collective responsibility strictly to Lok Sabha.",
-              "short_note_hi": "91वाँ संशोधन 15% सीमा (अनु. 75(1A)), 'कैबिनेट' शब्द का उल्लेख केवल अनुच्छेद 352 में, और लोकसभा के प्रति सामूहिक उत्तरदायित्व।"
+              "short_note": "Art. 200 bill reservation for President, constitutional discretion, and Art. 161 pardon limits (no death/court-martial).",
+              "short_note_hi": "अनुच्छेद 200 के तहत विधेयक आरक्षित करना, संवैधानिक विवेकाधिकार और अनुच्छेद 161 सीमाएँ।",
+              "sort_order": 2
+            },
+            {
+              "slug": "ordinance-making-power",
+              "name": "Ordinance-Making Power",
+              "name_hi": "अध्यादेश शक्ति",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Art. 123 & Art. 213: max 6 months + 6 weeks life, legislative co-extensiveness, and re-promulgation bar.",
+              "short_note_hi": "अनुच्छेद 123 व 213: अधिकतम अवधि (6 माह + 6 सप्ताह) और पुनः प्रख्यापन पर प्रतिबंध।",
+              "sort_order": 3
+            },
+            {
+              "slug": "council-of-ministers",
+              "name": "Council of Ministers",
+              "name_hi": "मंत्रिपरिषद",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "91st Amendment 15% cap (Delhi 10%), Art. 75 collective responsibility to Lok Sabha, and 6-month non-MP minister limit.",
+              "short_note_hi": "91वाँ संशोधन 15% सीमा (दिल्ली 10%), लोकसभा के प्रति सामूहिक उत्तरदायित्व और 6-माह नियम।",
+              "sort_order": 4
+            },
+            {
+              "slug": "cabinet-system",
+              "name": "Cabinet System",
+              "name_hi": "मंत्रिमंडल प्रणाली",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Art. 352 sole explicit mention of Cabinet (44th Amendment) and Cabinet Committees composition.",
+              "short_note_hi": "अनुच्छेद 352 में मंत्रिमंडल का एकमात्र उल्लेख और मंत्रिमंडलीय समितियाँ।",
+              "sort_order": 5
+            },
+            {
+              "slug": "emergency-provisions",
+              "name": "Emergency Provisions",
+              "name_hi": "आपातकालीन प्रावधान",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Compare Art. 352, Art. 356, and Art. 360 on approval windows, required majority, and FR suspension.",
+              "short_note_hi": "अनुच्छेद 352, 356 व 360 की मंजूरी अवधि, आवश्यक बहुमत और मौलिक अधिकारों पर प्रभाव।",
+              "sort_order": 6
             }
           ]
         },
@@ -120,24 +280,84 @@
           "sort_order": 4,
           "micro_themes": [
             {
-              "slug": "supreme-court-judicial-review",
-              "name": "Supreme Court, Judicial Review & Removal",
-              "name_hi": "सर्वोच्च न्यायालय, न्यायिक समीक्षा एवं पदच्युति",
+              "slug": "supreme-court",
+              "name": "Supreme Court",
+              "name_hi": "सर्वोच्च न्यायालय",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Judges Inquiry Act 1968 procedure, original vs advisory jurisdiction (Art. 131 vs 143), contempt powers, and Constitution Bench size.",
-              "short_note_hi": "न्यायाधीश जाँच अधिनियम 1968 की प्रक्रिया, मूल बनाम परामर्शदात्री अधिकारिता (अनु. 131 बनाम 143) और संविधान पीठ।"
+              "short_note": "Original (Art. 131), Advisory (Art. 143), Complete Justice (Art. 142), Collegium, and judge removal motion (100 LS / 50 RS).",
+              "short_note_hi": "प्रारंभिक (अनु. 131) व परामर्शदात्री (अनु. 143) अधिकारिता, कॉलेजियम और न्यायाधीश हटाना।",
+              "sort_order": 1
             },
             {
-              "slug": "centre-state-schedules-fc",
-              "name": "Schedules, Centre-State Relations & Finance Commission",
-              "name_hi": "अनुसूचियाँ, केंद्र-राज्य संबंध एवं वित्त आयोग",
-              "priority_tier": "high",
-              "sort_order": 2,
+              "slug": "high-courts",
+              "name": "High Courts",
+              "name_hi": "उच्च न्यायालय",
+              "priority_tier": "medium",
               "is_free_sample": false,
-              "short_note": "5th vs 6th Schedule administration, 7th Schedule legislative lists, Art. 280 Finance Commission advisory nature, and Inter-State Council.",
-              "short_note_hi": "5वीं बनाम 6ठी अनुसूची प्रशासन, 7वीं अनुसूची की विधायी सूचियाँ, अनुच्छेद 280 वित्त आयोग की परामर्शदात्री प्रकृति और अंतर-राज्य परिषद।"
+              "short_note": "Wider Art. 226 writs, Art. 227 superintendence, judge transfer rules, and salary (State) vs pension (Centre) charging.",
+              "short_note_hi": "अनुच्छेद 226/227 अधिकारिता, स्थानांतरण नियम और वेतन बनाम पेंशन का संचित निधि पर भार।",
+              "sort_order": 2
+            },
+            {
+              "slug": "tribunals",
+              "name": "Tribunals",
+              "name_hi": "अधिकरण",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "42nd Amendment, Art. 323A (Parliament only, service matters) vs Art. 323B, and L. Chandra Kumar judicial review.",
+              "short_note_hi": "42वाँ संशोधन, अनुच्छेद 323A बनाम 323B और एल. चंद्र कुमार न्यायिक समीक्षा निर्णय।",
+              "sort_order": 3
+            },
+            {
+              "slug": "judicial-review",
+              "name": "Judicial Review",
+              "name_hi": "न्यायिक समीक्षा",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Constitutional anchors (Art. 13, 32, 136, 226), Judicial Activism vs Restraint, and PIL scope.",
+              "short_note_hi": "संवैधानिक आधार (अनु. 13, 32, 226), न्यायिक सक्रियता और जनहित याचिका (PIL)।",
+              "sort_order": 4
+            },
+            {
+              "slug": "centre-state-relations",
+              "name": "Centre-State Relations",
+              "name_hi": "केंद्र-राज्य संबंध",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "7th Schedule lists, residuary powers, Art. 249/250/252/253 State List legislation, and Inter-State Council (Art. 263).",
+              "short_note_hi": "7वीं अनुसूची, अवशिष्ट शक्तियाँ, अनुच्छेद 249–253 और अंतर-राज्यीय परिषद (अनु. 263)।",
+              "sort_order": 5
+            },
+            {
+              "slug": "fifth-schedule",
+              "name": "Fifth Schedule",
+              "name_hi": "पाँचवीं अनुसूची",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Scheduled Areas (10 states), Tribes Advisory Council, Governor regulation powers, and PESA Act 1996.",
+              "short_note_hi": "अनुसूचित क्षेत्र (10 राज्य), जनजाति सलाहकार परिषद और पेसा अधिनियम 1996।",
+              "sort_order": 6
+            },
+            {
+              "slug": "sixth-schedule",
+              "name": "Sixth Schedule",
+              "name_hi": "छठी अनुसूची",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Strictly 4 states — AMTM (Assam, Meghalaya, Tripura, Mizoram) — and Autonomous District Councils (ADCs).",
+              "short_note_hi": "केवल 4 राज्य — AMTM (असम, मेघालय, त्रिपुरा, मिजोरम) और स्वायत्त जिला परिषद।",
+              "sort_order": 7
+            },
+            {
+              "slug": "finance-commission",
+              "name": "Finance Commission",
+              "name_hi": "वित्त आयोग (अनु. 280)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Quasi-judicial constitutional body, advisory (non-binding) recommendations, and 16th FC devolution criteria.",
+              "short_note_hi": "संवैधानिक अर्ध-न्यायिक निकाय, सलाहकारी प्रकृति और 16वें वित्त आयोग के मानदंड।",
+              "sort_order": 8
             }
           ]
         },
@@ -148,34 +368,84 @@
           "sort_order": 5,
           "micro_themes": [
             {
-              "slug": "constitutional-statutory-bodies",
-              "name": "Constitutional & Statutory Bodies (ECI, CAG, UPSC, NHRC)",
-              "name_hi": "संवैधानिक एवं सांविधिक निकाय (ECI, CAG, UPSC, NHRC)",
+              "slug": "election-commission",
+              "name": "Election Commission",
+              "name_hi": "निर्वाचन आयोग",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Check removal security, re-employment bars, Attorney General rights in Parliament (Art. 88), and statutory vs constitutional status traps.",
-              "short_note_hi": "पदमुक्ति सुरक्षा, पुनर्नियुक्ति प्रतिबंध, महान्यायवादी के संसदीय अधिकार (अनु. 88) तथा संवैधानिक बनाम सांविधिक दर्जे के अंतर पर ध्यान दें।"
+              "short_note": "Art. 324, 2023 Appointment Act panel, CEC vs EC removal difference, and elections covered (excludes PRI/ULB).",
+              "short_note_hi": "अनुच्छेद 324, 2023 नियुक्ति अधिनियम, हटाने की प्रक्रिया और पंचायत चुनावों का अपवाद।",
+              "sort_order": 1
             },
             {
-              "slug": "local-governance-pri-ulb",
-              "name": "Panchayati Raj (73rd) & Urban Local Bodies (74th)",
-              "name_hi": "पंचायती राज (73वाँ) एवं शहरी स्थानीय निकाय (74वाँ)",
+              "slug": "cag-of-india",
+              "name": "Comptroller and Auditor General (CAG)",
+              "name_hi": "नियंत्रक एवं महालेखा परीक्षक (CAG)",
               "priority_tier": "medium",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Distinguish mandatory vs voluntary 73rd Amendment provisions, PESA 1996 Gram Sabha powers, State Election Commission, and 11th/12th Schedules.",
-              "short_note_hi": "73वें संशोधन के अनिवार्य बनाम स्वैच्छिक प्रावधान, पेसा 1996 ग्राम सभा शक्तियाँ, राज्य निर्वाचन आयोग तथा 11वीं/12वीं अनुसूची को स्पष्ट करें।"
+              "short_note": "Art. 148–151, 6 yrs/65 yrs tenure, SC judge removal parity, post-retirement bar, and ex-post audit role.",
+              "short_note_hi": "अनुच्छेद 148–151, कार्यकाल, सेवानिवृत्ति प्रतिबंध और व्यय की लेखापरीक्षा भूमिका।",
+              "sort_order": 2
+            },
+            {
+              "slug": "upsc",
+              "name": "Union Public Service Commission (UPSC)",
+              "name_hi": "संघ लोक सेवा आयोग (UPSC)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Art. 315–323, 6 yrs/65 yrs tenure, removal by President after SC inquiry, and post-retirement eligibility.",
+              "short_note_hi": "अनुच्छेद 315–323, 6 वर्ष/65 वर्ष कार्यकाल, राष्ट्रपति द्वारा हटाया जाना और पुनर्नियुक्ति।",
+              "sort_order": 3
+            },
+            {
+              "slug": "state-psc",
+              "name": "State Public Service Commissions",
+              "name_hi": "राज्य लोक सेवा आयोग",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Appointed by Governor (6 yrs/62 yrs) BUT removed ONLY by the President after Supreme Court inquiry.",
+              "short_note_hi": "राज्यपाल द्वारा नियुक्ति (62 वर्ष), परंतु हटाने की शक्ति केवल राष्ट्रपति के पास।",
+              "sort_order": 4
+            },
+            {
+              "slug": "statutory-bodies",
+              "name": "Statutory Bodies",
+              "name_hi": "सांविधिक निकाय",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Distinguish constitutional vs statutory vs executive bodies: NHRC, Lokpal, CVC, CIC, CBI, NITI Aayog.",
+              "short_note_hi": "संवैधानिक बनाम सांविधिक व कार्यकारी निकाय: NHRC, लोकपाल, CVC, CIC, CBI, नीति आयोग।",
+              "sort_order": 5
+            },
+            {
+              "slug": "panchayati-raj",
+              "name": "Panchayati Raj (73rd Amendment)",
+              "name_hi": "पंचायती राज (73वाँ संशोधन)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Compulsory vs voluntary provisions, 11th Schedule (29 subjects), Gram Sabha, and State Election/Finance Commissions.",
+              "short_note_hi": "अनिवार्य बनाम स्वैच्छिक प्रावधान, 11वीं अनुसूची (29 विषय) और ग्राम सभा।",
+              "sort_order": 6
+            },
+            {
+              "slug": "urban-local-bodies",
+              "name": "Urban Local Bodies (74th Amendment)",
+              "name_hi": "शहरी स्थानीय निकाय (74वाँ संशोधन)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "12th Schedule (18 subjects), 3 municipality tiers, and District/Metropolitan Planning Committees.",
+              "short_note_hi": "12वीं अनुसूची (18 विषय), नगरपालिका के तीन स्तर और जिला/महानगर योजना समितियाँ।",
+              "sort_order": 7
             },
             {
               "slug": "polity-general-misc",
-              "name": "General / Miscellaneous (Polity & Governance)",
-              "name_hi": "सामान्य / विविध (राजव्यवस्था एवं शासन)",
+              "name": "Miscellaneous Polity",
+              "name_hi": "विविध राजव्यवस्था",
               "priority_tier": "low",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Citizenship, RPA 1950/1951, emergency provisions, political theory concepts, and public administration governance traps.",
-              "short_note_hi": "नागरिकता, जन प्रतिनिधित्व अधिनियम 1950/1951, आपातकालीन प्रावधान, राजनीतिक सिद्धांत और लोक प्रशासन से जुड़े प्रश्न।"
+              "short_note": "Official languages, cooperative societies (97th Amendment), Attorney General, and Advocate General.",
+              "short_note_hi": "राजभाषा, सहकारी समितियाँ (97वाँ संशोधन), महान्यायवादी और महाधिवक्ता।",
+              "sort_order": 8
             }
           ]
         }
@@ -196,24 +466,114 @@
           "sort_order": 1,
           "micro_themes": [
             {
-              "slug": "rbi-mpc-monetary-tools",
-              "name": "RBI, MPC & Monetary Policy Tools",
-              "name_hi": "आरबीआई, एमपीसी एवं मौद्रिक नीति उपकरण",
+              "slug": "rbi-functions",
+              "name": "Reserve Bank of India (RBI)",
+              "name_hi": "भारतीय रिजर्व बैंक (RBI)",
               "priority_tier": "high",
-              "sort_order": 1,
-              "is_free_sample": true,
-              "short_note": "Master Repo, SDF, MSF, CRR, SLR, OMO, Money Multiplier (M0/M1/M3), MPC voting structure, and RBI Lender of Last Resort role.",
-              "short_note_hi": "रेपो, SDF, MSF, CRR, SLR, OMO, मुद्रा गुणक (M0/M1/M3), एमपीसी संरचना और आरबीआई की अंतिम ऋणदाता भूमिका पर पकड़ बनाएं।"
+              "is_free_sample": false,
+              "short_note": "RBI Act 1934, lender of last resort, banker to government, currency issue (except ₹1 note/coins), and surplus transfer.",
+              "short_note_hi": "आरबीआई अधिनियम 1934, अंतिम ऋणदाता, मुद्रा निर्गमन (₹1 को छोड़कर) और अधिशेष हस्तांतरण।",
+              "sort_order": 1
             },
             {
-              "slug": "banking-npa-basel-payments",
-              "name": "Banking Structure, NPAs, Basel III & Digital Payments",
-              "name_hi": "बैंकिंग संरचना, एनपीए, बेसल-III एवं डिजिटल भुगतान",
+              "slug": "monetary-policy-committee",
+              "name": "Monetary Policy Committee (MPC)",
+              "name_hi": "मौद्रिक नीति समिति (MPC)",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Track Cooperative Banks regulation, Small Finance/Payments Banks, Basel III CAR/CCyB, IBC, NPCI/UPI/CBDC, and NBFC distinctions.",
-              "short_note_hi": "सहकारी बैंक विनियमन, स्मॉल फाइनेंस/पेमेंट्स बैंक, बेसल-III, आईबीसी, NPCI/UPI/CBDC और एनबीएफसी के अंतर समझें।"
+              "short_note": "6-member statutory body (3 RBI + 3 Govt), Governor casting vote, CPI 4% ± 2% target, 3-quarter failure norm.",
+              "short_note_hi": "6-सदस्यीय सांविधिक समिति, गवर्नर का निर्णायक मत और CPI मुद्रास्फीति लक्ष्य (4% ± 2%)।",
+              "sort_order": 2
+            },
+            {
+              "slug": "monetary-policy-tools",
+              "name": "Monetary Policy Tools",
+              "name_hi": "मौद्रिक नीति के उपकरण",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Repo, SDF, MSF, CRR, SLR, OMO, Bank Rate and their liquidity/inflation/yield domino effects.",
+              "short_note_hi": "रेपो, SDF, MSF, CRR, SLR, OMO और बैंक दर का तरलता व मुद्रास्फीति पर प्रभाव।",
+              "sort_order": 3
+            },
+            {
+              "slug": "money-supply",
+              "name": "Money Supply (M0 to M4)",
+              "name_hi": "मुद्रा आपूर्ति (M0 से M4)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "M0 (Reserve Money), M1 (Narrow), M3 (Broad) formulas, liquidity ranking, and money multiplier drivers.",
+              "short_note_hi": "M0, M1, M3 की संरचना, तरलता क्रम और मुद्रा गुणक (Money Multiplier) के कारक।",
+              "sort_order": 4
+            },
+            {
+              "slug": "banking-structure",
+              "name": "Scheduled Commercial Banks",
+              "name_hi": "अनुसूचित वाणिज्यिक बैंक",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Public/Private banks, RRBs (50:15:35), Small Finance Banks, Payments Banks (no lending!), and Priority Sector Lending.",
+              "short_note_hi": "RRB (50:15:35), स्मॉल फाइनेंस बैंक, पेमेंट्स बैंक (ऋण निषिद्ध) और प्राथमिकता क्षेत्र ऋण।",
+              "sort_order": 5
+            },
+            {
+              "slug": "nbfc",
+              "name": "Non-Banking Financial Companies (NBFCs)",
+              "name_hi": "गैर-बैंकिंग वित्तीय कंपनियाँ (NBFC)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Core UPSC traps: NBFCs CANNOT accept demand deposits, issue cheques, or access DICGC deposit insurance.",
+              "short_note_hi": "मुख्य ट्रैप: NBFC मांग जमा नहीं ले सकती, चेक जारी नहीं कर सकती और DICGC बीमा नहीं मिलता।",
+              "sort_order": 6
+            },
+            {
+              "slug": "non-performing-assets",
+              "name": "Non-Performing Assets (NPAs)",
+              "name_hi": "गैर-निष्पादित परिसंपत्तियाँ (NPA)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "90-day overdue norm, Sub-standard/Doubtful/Loss categories, NARCL (Bad Bank), and Prompt Corrective Action (PCA).",
+              "short_note_hi": "90-दिन मानदंड, बैड बैंक (NARCL) और त्वरित सुधारात्मक कार्रवाई (PCA)।",
+              "sort_order": 7
+            },
+            {
+              "slug": "insolvency-bankruptcy-code",
+              "name": "Insolvency and Bankruptcy Code (IBC)",
+              "name_hi": "दिवाला और शोधन अक्षमता संहिता (IBC)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Creditor-in-control resolution, NCLT/DRT adjudicators, Committee of Creditors, IBBI regulator, and pre-packs.",
+              "short_note_hi": "NCLT/DRT न्यायनिर्णयन, लेनदारों की समिति (CoC), IBBI और समयबद्ध समाधान प्रक्रिया।",
+              "sort_order": 8
+            },
+            {
+              "slug": "basel-norms",
+              "name": "Basel III Norms",
+              "name_hi": "बेसल III मानदंड",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Capital Adequacy Ratio (CRAR), Tier-1 vs Tier-2 capital, AT-1 bonds, Leverage Ratio, and Liquidity Coverage Ratio.",
+              "short_note_hi": "पूंजी पर्याप्तता अनुपात (CRAR), टियर-1/2 पूंजी, AT-1 बॉन्ड और LCR।",
+              "sort_order": 9
+            },
+            {
+              "slug": "digital-payments",
+              "name": "Digital Payments (UPI)",
+              "name_hi": "डिजिटल भुगतान (UPI)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "NPCI architecture (UPI, RuPay, AePS, IMPS, BBPS), UPI Lite, MDR norms, and card tokenisation.",
+              "short_note_hi": "NPCI उत्पाद (UPI, RuPay, AePS, IMPS), UPI लाइट और कार्ड टोकनाइजेशन।",
+              "sort_order": 10
+            },
+            {
+              "slug": "cbdc-e-rupee",
+              "name": "Central Bank Digital Currency (e-Rupee)",
+              "name_hi": "केंद्रीय बैंक डिजिटल मुद्रा (e-Rupee)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "RBI sovereign liability, legal tender parity with cash, CBDC-Retail vs Wholesale, zero interest, offline capability.",
+              "short_note_hi": "आरबीआई की संप्रभु देयता, वैध मुद्रा स्थिति, रिटेल बनाम होलसेल CBDC और शून्य ब्याज।",
+              "sort_order": 11
             }
           ]
         },
@@ -224,24 +584,84 @@
           "sort_order": 2,
           "micro_themes": [
             {
-              "slug": "budget-frbm-taxation-gst",
-              "name": "Union Budget, FRBM, Deficits & Taxation",
-              "name_hi": "केंद्रीय बजट, एफआरबीएम, घाटे एवं कराधान",
+              "slug": "union-budget-accounts",
+              "name": "Union Budget Structure",
+              "name_hi": "केंद्रीय बजट संरचना",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Differentiate Revenue vs Capital Expenditure/Receipts, Fiscal/Primary/Effective Revenue Deficits, FRBM escape clause, and GST Council voting.",
-              "short_note_hi": "राजस्व बनाम पूंजीगत व्यय/प्राप्तियाँ, राजकोषीय/प्राथमिक घाटा, एफआरबीएम क्लॉज और जीएसटी परिषद की मतदान प्रणाली समझें।"
+              "short_note": "Revenue vs Capital asset/liability test: Disinvestment = Capital Receipt; Grants to States & interest = Revenue Expenditure.",
+              "short_note_hi": "राजस्व बनाम पूंजीगत परीक्षण: विनिवेश = पूंजीगत प्राप्ति; राज्यों को अनुदान व ब्याज = राजस्व व्यय।",
+              "sort_order": 1
             },
             {
-              "slug": "inflation-gdp-macro-indicators",
-              "name": "Inflation (CPI/WPI), GDP & Growth Indicators",
-              "name_hi": "मुद्रास्फीति (CPI/WPI), जीडीपी एवं संवृद्धि संकेतक",
+              "slug": "fiscal-deficits",
+              "name": "Fiscal Deficit Metrics",
+              "name_hi": "राजकोषीय घाटे के प्रकार",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Compare CPI vs WPI basket & publishing agencies, GDP Deflator vs CPI, Real vs Nominal GDP, Core Inflation, ICOR, and Demand-Pull vs Cost-Push.",
-              "short_note_hi": "CPI बनाम WPI भार व प्रकाशक संस्थाएँ, जीडीपी डिफ्लेटर, वास्तविक बनाम नाममात्र जीडीपी, कोर मुद्रास्फीति और ICOR पर ध्यान दें।"
+              "short_note": "Exact formulas for Revenue, Effective Revenue, Fiscal, and Primary Deficit plus deficit monetisation traps.",
+              "short_note_hi": "राजस्व, प्रभावी राजस्व, राजकोषीय व प्राथमिक घाटे के सूत्र और मुद्रीकरण।",
+              "sort_order": 2
+            },
+            {
+              "slug": "frbm-act",
+              "name": "FRBM Act",
+              "name_hi": "FRBM अधिनियम",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Fiscal consolidation targets, debt-to-GDP anchor, NK Singh Committee review, and 0.5% escape clause triggers.",
+              "short_note_hi": "राजकोषीय समेकन लक्ष्य, ऋण-जीडीपी अनुपात और एस्केप क्लॉज (0.5%)।",
+              "sort_order": 3
+            },
+            {
+              "slug": "direct-taxation",
+              "name": "Direct Taxation",
+              "name_hi": "प्रत्यक्ष कर प्रणाली",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Progressive structure, Income/Corporate Tax, MAT, Capital Gains, Cess vs Surcharge (neither shared with states!).",
+              "short_note_hi": "आयकर/निगम कर, सेस बनाम सरचार्ज (दोनों राज्यों के साथ साझा नहीं होते)।",
+              "sort_order": 4
+            },
+            {
+              "slug": "gst",
+              "name": "Goods and Services Tax (GST)",
+              "name_hi": "वस्तु एवं सेवा कर (GST)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "101st Amendment, destination-based VAT, GST Council voting (Centre 1/3, States 2/3; 3/4th pass), excluded goods.",
+              "short_note_hi": "101वाँ संशोधन, गंतव्य-आधारित कर, जीएसटी परिषद मतदान नियम और बाहर रखे उत्पाद।",
+              "sort_order": 5
+            },
+            {
+              "slug": "inflation",
+              "name": "Inflation (CPI vs WPI)",
+              "name_hi": "मुद्रास्फीति (CPI बनाम WPI)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "WPI (goods only, DPIIT) vs CPI (goods + services, NSO), Core inflation, Stagflation, Disinflation vs Deflation, GDP Deflator.",
+              "short_note_hi": "WPI (केवल वस्तुएँ) बनाम CPI (वस्तुएँ व सेवाएँ), कोर मुद्रास्फीति, स्टैगफ्लेशन और डिफ्लेटर।",
+              "sort_order": 6
+            },
+            {
+              "slug": "gdp-national-income",
+              "name": "Gross Domestic Product (GDP)",
+              "name_hi": "सकल घरेलू उत्पाद (GDP)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "GDP vs GNP, Basic vs Market prices, Nominal vs Real GDP, GVA, and strict exclusions (second-hand/transfer payments).",
+              "short_note_hi": "GDP बनाम GNP, वास्तविक बनाम नाममात्र GDP, GVA और बाहर रखी गई मदें।",
+              "sort_order": 7
+            },
+            {
+              "slug": "economic-growth-indicators",
+              "name": "Macroeconomic Growth Indicators",
+              "name_hi": "समष्टि आर्थिक संकेतक",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "ICOR, Potential Output, Kuznets/Phillips/Laffer curves, Gini coefficient, and Lorenz curve.",
+              "short_note_hi": "ICOR, फिलिप्स/लाफर/कुजनेट्स वक्र, गिनी गुणांक और लॉरेंज वक्र।",
+              "sort_order": 8
             }
           ]
         },
@@ -252,24 +672,144 @@
           "sort_order": 3,
           "micro_themes": [
             {
-              "slug": "bop-forex-exchange-trade-imf",
-              "name": "BoP, Forex Reserves, Trade, IMF & WTO",
-              "name_hi": "भुगतान संतुलन, विदेशी मुद्रा भंडार, व्यापार, IMF एवं WTO",
+              "slug": "balance-of-payments",
+              "name": "Balance of Payments (BoP)",
+              "name_hi": "भुगतान संतुलन (BoP)",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Watch Current vs Capital Account items, NEER vs REER appreciation impact, FDI vs FPI, ECB, IMF SDR/RTP, and WTO Amber/Green/Blue boxes.",
-              "short_note_hi": "चालू बनाम पूंजी खाता मदें, NEER बनाम REER, FDI बनाम FPI, ECB, IMF SDR/RTP और WTO सब्सिडी बॉक्स के ट्रैप पहचानें।"
+              "short_note": "Current Account (goods, services, remittances, grants) vs Capital Account (FDI, FPI, ECB, NRI Deposits — trap!).",
+              "short_note_hi": "चालू खाता (वस्तु, सेवा, प्रेषण) बनाम पूंजी खाता (FDI, FPI, ECB, NRI जमा)।",
+              "sort_order": 1
             },
             {
-              "slug": "capital-markets-sebi-inclusion",
-              "name": "Capital Markets, G-Secs, Bonds & Financial Inclusion",
-              "name_hi": "पूंजी बाजार, सरकारी प्रतिभूतियाँ, बॉन्ड एवं वित्तीय समावेशन",
-              "priority_tier": "medium",
-              "sort_order": 2,
+              "slug": "forex-reserves",
+              "name": "Foreign Exchange Reserves",
+              "name_hi": "विदेशी मुद्रा भंडार",
+              "priority_tier": "high",
               "is_free_sample": false,
-              "short_note": "Treasury Bills vs G-Secs, Call Money, Commercial Paper, InvITs/REITs, Sovereign Gold/Green Bonds, Venture Capital, and SEBI/PFRDA roles.",
-              "short_note_hi": "ट्रेजरी बिल बनाम जी-सेक, कॉल मनी, कमर्शियल पेपर, InvITs/REITs, सॉवरेन बॉन्ड और सेबी की भूमिका पर ध्यान दें।"
+              "short_note": "Exact 4 components managed by RBI: Foreign Currency Assets (largest), Gold, SDRs, and Reserve Tranche Position.",
+              "short_note_hi": "आरबीआई के 4 घटक: विदेशी मुद्रा परिसंपत्तियाँ (FCA), स्वर्ण, SDR और रिजर्व ट्रांश।",
+              "sort_order": 2
+            },
+            {
+              "slug": "exchange-rate",
+              "name": "Exchange Rate System",
+              "name_hi": "विनिमय दर प्रणाली",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Depreciation vs Devaluation, Managed Float, NEER vs REER (inflation-adjusted competitiveness), and export/import impact.",
+              "short_note_hi": "मूल्यह्रास बनाम अवमूल्यन, NEER बनाम REER और निर्यात-आयात पर प्रभाव।",
+              "sort_order": 3
+            },
+            {
+              "slug": "fdi",
+              "name": "Foreign Direct Investment (FDI)",
+              "name_hi": "प्रत्यक्ष विदेशी निवेश (FDI)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "10%+ equity + management control, Automatic vs Government route, Greenfield vs Brownfield, and prohibited sectors.",
+              "short_note_hi": "10% इक्विटी व प्रबंधन नियंत्रण, स्वचालित बनाम सरकारी मार्ग और प्रतिबंधित क्षेत्र।",
+              "sort_order": 4
+            },
+            {
+              "slug": "fpi",
+              "name": "Foreign Portfolio Investment (FPI)",
+              "name_hi": "विदेशी पोर्टफोलियो निवेश (FPI)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Below 10% passive equity/debt investment, volatile hot money, Participatory Notes (P-Notes), and ECB norms.",
+              "short_note_hi": "10% से कम निष्क्रिय निवेश, हॉट मनी, पी-नोट्स और बाह्य वाणिज्यिक उधार (ECB)।",
+              "sort_order": 5
+            },
+            {
+              "slug": "imf",
+              "name": "International Monetary Fund (IMF)",
+              "name_hi": "अंतर्राष्ट्रीय मुद्रा कोष (IMF)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "BoP crisis lending, SDR 5-currency basket (USD, EUR, CNY, JPY, GBP), quota voting, and Reserve Tranche Position.",
+              "short_note_hi": "BoP संकट ऋण, SDR मुद्रा बास्केट, कोटा प्रणाली और रिजर्व ट्रांश।",
+              "sort_order": 6
+            },
+            {
+              "slug": "world-bank",
+              "name": "World Bank Group",
+              "name_hi": "विश्व बैंक समूह",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "5 distinct arms: IBRD, IDA (soft loan window), IFC (private sector), MIGA (political risk), ICSID (India NOT member!).",
+              "short_note_hi": "5 संस्थान: IBRD, IDA, IFC, MIGA और ICSID (भारत ICSID का सदस्य नहीं!)।",
+              "sort_order": 7
+            },
+            {
+              "slug": "wto",
+              "name": "World Trade Organization (WTO)",
+              "name_hi": "विश्व व्यापार संगठन (WTO)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "AoA subsidy boxes (Green, Amber, Blue), Peace Clause, TRIPS, Anti-Dumping vs Countervailing duties, and Appellate Body.",
+              "short_note_hi": "कृषि सब्सिडी बॉक्स (ग्रीन, अंबर, ब्लू), पीस क्लॉज, ट्रिप्स और एंटी-डंपिंग शुल्क।",
+              "sort_order": 8
+            },
+            {
+              "slug": "trade-agreements",
+              "name": "Free Trade Agreements",
+              "name_hi": "व्यापार समझौते",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "PTA vs FTA vs Customs Union vs Common Market, CEPA vs CECA, Rules of Origin, and Inverted Duty Structure.",
+              "short_note_hi": "PTA, FTA, कस्टम्स यूनियन, CEPA बनाम CECA और उत्पत्ति के नियम (Rules of Origin)।",
+              "sort_order": 9
+            },
+            {
+              "slug": "money-market",
+              "name": "Money Market Instruments",
+              "name_hi": "मुद्रा बाजार उपकरण",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Short-term (<1 year): T-Bills (Centre only, zero-coupon), CMBs, Call Money, Commercial Paper (CP), Certificate of Deposit (CD).",
+              "short_note_hi": "1 वर्ष से कम अवधि: ट्रेजरी बिल (केवल केंद्र), कॉल मनी, कमर्शियल पेपर और सर्टिफिकेट ऑफ डिपॉजिट।",
+              "sort_order": 10
+            },
+            {
+              "slug": "government-securities",
+              "name": "Government Securities (G-Secs)",
+              "name_hi": "सरकारी प्रतिभूतियाँ (G-Secs)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Dated G-Secs vs SDLs (States cannot issue T-Bills!), inverse Bond Price vs Yield relationship, and RBI Retail Direct.",
+              "short_note_hi": "G-Secs बनाम SDL (राज्य T-Bill जारी नहीं कर सकते), बॉन्ड मूल्य बनाम यील्ड संबंध।",
+              "sort_order": 11
+            },
+            {
+              "slug": "bonds-market",
+              "name": "Special Bonds",
+              "name_hi": "विशेष बॉन्ड प्रकार",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Sovereign Gold Bonds, Inflation-Indexed Bonds, Masala Bonds (rupee-denominated offshore), Zero-Coupon, and Municipal Bonds.",
+              "short_note_hi": "सॉवरेन गोल्ड बॉन्ड, मसाला बॉन्ड (रुपया-आधारित विदेशी बॉन्ड), ज़ीरो-कूपन और म्युनिसिपल बॉन्ड।",
+              "sort_order": 12
+            },
+            {
+              "slug": "sebi-stock-market",
+              "name": "Capital Market Regulation (SEBI)",
+              "name_hi": "सेबी व पूंजी बाजार",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "SEBI statutory powers, Primary vs Secondary markets, REITs/InvITs, Short-selling, Angel Tax, and Venture Capital.",
+              "short_note_hi": "सेबी की सांविधिक शक्तियाँ, प्राथमिक बनाम द्वितीयक बाजार, REITs/InvITs और शॉर्ट-सेलिंग।",
+              "sort_order": 13
+            },
+            {
+              "slug": "financial-inclusion",
+              "name": "Financial Inclusion",
+              "name_hi": "वित्तीय समावेशन",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Jan Dhan Yojana, MUDRA (Shishu/Kishore/Tarun), PM-SVANidhi, Account Aggregator, and Microfinance Institutions.",
+              "short_note_hi": "जन धन योजना, मुद्रा ऋण, अकाउंट एग्रीगेटर फ्रेमवर्क और सूक्ष्म वित्त।",
+              "sort_order": 14
             }
           ]
         },
@@ -280,34 +820,114 @@
           "sort_order": 4,
           "micro_themes": [
             {
-              "slug": "agriculture-msp-food-subsidies",
-              "name": "Agriculture Economy, MSP, PDS & Subsidies",
-              "name_hi": "कृषि अर्थव्यवस्था, एमएसपी, पीडीएस एवं सब्सिडी",
-              "priority_tier": "medium",
-              "sort_order": 1,
+              "slug": "minimum-support-price",
+              "name": "Minimum Support Price (MSP)",
+              "name_hi": "न्यूनतम समर्थन मूल्य (MSP)",
+              "priority_tier": "high",
               "is_free_sample": false,
-              "short_note": "CACP vs CCEA MSP approval, FRP for sugarcane, FCI buffer stocks, e-NAM, KCC, fertilizer subsidies, and Priority Sector Lending.",
-              "short_note_hi": "CACP बनाम CCEA द्वारा एमएसपी स्वीकृति, गन्ने का FRP, FCI बफर स्टॉक, e-NAM, उर्वरक सब्सिडी और प्राथमिकता क्षेत्र ऋण।"
+              "short_note": "CACP recommends, CCEA approves; 22 mandated crops + FRP for sugarcane; A2, A2+FL vs C2 cost formulas.",
+              "short_note_hi": "CACP की सिफारिश, CCEA की मंजूरी; 22 फसलें + गन्ने के लिए FRP; A2+FL बनाम C2।",
+              "sort_order": 1
             },
             {
-              "slug": "infrastructure-industry-schemes",
-              "name": "Infrastructure, Industry, Labour & Social Schemes",
-              "name_hi": "अवसंरचना, उद्योग, श्रम एवं सामाजिक योजनाएँ",
+              "slug": "public-distribution-system",
+              "name": "Public Distribution System (PDS)",
+              "name_hi": "सार्वजनिक वितरण प्रणाली (PDS)",
               "priority_tier": "medium",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Core Industries Index weights, MSME classification, PLI schemes, PPP models (HAM/BOT), PM Gati Shakti, and employment/poverty indices.",
-              "short_note_hi": "आठ प्रमुख उद्योगों का भार, एमएसएमई परिभाषा, पीएलआई योजनाएँ, पीपीपी मॉडल और रोजगार/गरीबी सूचकांक।"
+              "short_note": "NFSA 2013 coverage (75% rural / 50% urban), FCI buffer stocks, OMSS, and One Nation One Ration Card.",
+              "short_note_hi": "NFSA 2013 कवरेज, FCI बफर स्टॉक, OMSS और वन नेशन वन राशन कार्ड।",
+              "sort_order": 2
+            },
+            {
+              "slug": "agricultural-subsidies",
+              "name": "Agricultural Subsidies",
+              "name_hi": "कृषि सब्सिडी",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Nutrient-Based Subsidy (P&K) vs Urea controlled pricing, Nano Urea, PM-KISAN, and WTO Amber Box limits.",
+              "short_note_hi": "पोषक तत्व आधारित सब्सिडी (NBS), यूरिया मूल्य नियंत्रण, पीएम-किसान और WTO सीमा।",
+              "sort_order": 3
+            },
+            {
+              "slug": "agricultural-credit",
+              "name": "Agricultural Credit (NABARD)",
+              "name_hi": "कृषि ऋण (नाबार्ड)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "NABARD refinancing (not direct retail lending!), RIDF, Kisan Credit Card (KCC), and Priority Sector Agriculture sub-target.",
+              "short_note_hi": "नाबार्ड पुनर्वित्त भूमिका, RIDF, किसान क्रेडिट कार्ड (KCC) और कृषि PSL लक्ष्य।",
+              "sort_order": 4
+            },
+            {
+              "slug": "agricultural-marketing",
+              "name": "Agricultural Marketing (e-NAM)",
+              "name_hi": "कृषि विपणन (e-NAM)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "APMC mandis, e-NAM pan-India trading portal, FPOs, Electronic Negotiable Warehouse Receipts, and Essential Commodities Act.",
+              "short_note_hi": "APMC मंडी, e-NAM पोर्टल, FPO और आवश्यक वस्तु अधिनियम।",
+              "sort_order": 5
+            },
+            {
+              "slug": "ppp-models",
+              "name": "Infrastructure PPP Models",
+              "name_hi": "पीपीपी अवसंरचना मॉडल",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Compare BOT-Toll, BOT-Annuity, EPC, HAM (40:60 risk split), PM Gati Shakti, and Viability Gap Funding.",
+              "short_note_hi": "BOT, EPC व HAM मॉडल की तुलना, पीएम गति शक्ति और वायबिलिटी गैप फंडिंग।",
+              "sort_order": 6
+            },
+            {
+              "slug": "msme-sector",
+              "name": "MSME Sector",
+              "name_hi": "एमएसएमई क्षेत्र",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Composite investment + turnover thresholds (Micro/Small/Medium), Udyam portal, TReDS, and CGTMSE credit guarantee.",
+              "short_note_hi": "निवेश व टर्नओवर की संयुक्त सीमा, उद्यम पोर्टल, TReDS और ऋण गारंटी।",
+              "sort_order": 7
+            },
+            {
+              "slug": "core-industries-iip",
+              "name": "Eight Core Industries",
+              "name_hi": "आठ प्रमुख कोर उद्योग",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "40.27% of IIP weight; exact order (Refinery Products highest, Fertilizers lowest) and PLI scheme manufacturing push.",
+              "short_note_hi": "IIP में 40.27% भार; क्रम (रिफाइनरी उत्पाद सर्वाधिक, उर्वरक न्यूनतम) और PLI योजना।",
+              "sort_order": 8
+            },
+            {
+              "slug": "poverty-measurement",
+              "name": "Poverty Measurement",
+              "name_hi": "गरीबी मापन",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Tendulkar vs Rangarajan committees, NITI Aayog Multidimensional Poverty Index (12 indicators), and HCES survey.",
+              "short_note_hi": "तेंदुलकर बनाम रंगराजन समिति, बहुआयामी गरीबी सूचकांक (MPI) और HCES सर्वेक्षण।",
+              "sort_order": 9
+            },
+            {
+              "slug": "employment-indicators",
+              "name": "Employment Indicators (PLFS)",
+              "name_hi": "रोजगार संकेतक (PLFS)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "LFPR, WPR, Unemployment Rate, Usual vs Current Weekly Status, and Disguised vs Structural unemployment.",
+              "short_note_hi": "LFPR, WPR, प्रच्छन्न बनाम संरचनात्मक बेरोजगारी और PLFS सर्वेक्षण।",
+              "sort_order": 10
             },
             {
               "slug": "economy-general-misc",
-              "name": "General / Miscellaneous (Indian Economy)",
-              "name_hi": "सामान्य / विविध (भारतीय अर्थव्यवस्था)",
+              "name": "Miscellaneous Economy",
+              "name_hi": "विविध अर्थव्यवस्था",
               "priority_tier": "low",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Economic concepts, public goods, demographic dividend, corporate governance, and miscellaneous economic terminology.",
-              "short_note_hi": "आर्थिक अवधारणाएँ, सार्वजनिक वस्तुएँ, जनसांख्यिकीय लाभांश, कॉर्पोरेट शासन और विविध आर्थिक शब्दावली।"
+              "short_note": "NITI Aayog, Gig economy, Blue/Circular economy, and miscellaneous social-sector initiatives.",
+              "short_note_hi": "नीति आयोग, गिग इकोनॉमी, सर्कुलर अर्थव्यवस्था और विविध सामाजिक पहल।",
+              "sort_order": 11
             }
           ]
         }
@@ -328,24 +948,104 @@
           "sort_order": 1,
           "micro_themes": [
             {
-              "slug": "national-parks-reserves-wetlands",
-              "name": "National Parks, Tiger/Biosphere Reserves & Ramsar Wetlands",
-              "name_hi": "राष्ट्रीय उद्यान, बाघ/बायोस्फीयर रिजर्व एवं रामसर आर्द्रभूमि",
+              "slug": "national-parks",
+              "name": "National Parks",
+              "name_hi": "राष्ट्रीय उद्यान",
               "priority_tier": "high",
-              "sort_order": 1,
-              "is_free_sample": true,
-              "short_note": "Compare protection levels of National Parks, Wildlife Sanctuaries, Community/Conservation Reserves, Eco-Sensitive Zones, and Montreux Record.",
-              "short_note_hi": "राष्ट्रीय उद्यान, वन्यजीव अभयारण्य, सामुदायिक/संरक्षण रिजर्व, इको-सेंसिटिव जोन और मॉन्ट्रेक्स रिकॉर्ड की तुलना करें।"
+              "is_free_sample": false,
+              "short_note": "Highest protection under WPA 1972: no human grazing/private rights, boundary change needs NBWL approval.",
+              "short_note_hi": "WPA 1972 के तहत सर्वोच्च संरक्षण: चराई व निजी अधिकार निषिद्ध, सीमा परिवर्तन हेतु NBWL मंजूरी।",
+              "sort_order": 1
             },
             {
-              "slug": "wildlife-acts-forest-governance",
-              "name": "Environmental Acts, WPA 1972, FRA & Statutory Bodies",
-              "name_hi": "पर्यावरण अधिनियम, WPA 1972, वन अधिकार एवं सांविधिक निकाय",
+              "slug": "wildlife-sanctuaries",
+              "name": "Wildlife Sanctuaries",
+              "name_hi": "वन्यजीव अभयारण्य",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Distinguish EPA 1986, WPA 1972 Schedules (2022 Amendment), Forest Rights Act 2006 (MFP/CFR), Biodiversity Act 2002 (NBA/BMC), and NTCA/CAMPA/NGT.",
-              "short_note_hi": "EPA 1986, WPA 1972 अनुसूचियाँ (2022 संशोधन), वन अधिकार अधिनियम 2006, जैव विविधता अधिनियम 2002 तथा NTCA/CAMPA/NGT।"
+              "short_note": "Certain regulated community/grazing rights may be allowed by Chief Wildlife Warden; state-notified under WPA 1972.",
+              "short_note_hi": "मुख्य वन्यजीव वार्डन की अनुमति से सीमित चराई/अधिकार संभव (WPA 1972)।",
+              "sort_order": 2
+            },
+            {
+              "slug": "tiger-reserves",
+              "name": "Tiger Reserves",
+              "name_hi": "टाइगर रिजर्व",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Statutory NTCA (2006 WPA amendment), Core (Critical Tiger Habitat) vs Buffer zonation, and M-STrIPES/TX2.",
+              "short_note_hi": "सांविधिक NTCA, कोर (क्रिटिकल टाइगर हैबिटेट) बनाम बफर क्षेत्र और प्रोजेक्ट टाइगर।",
+              "sort_order": 3
+            },
+            {
+              "slug": "elephant-reserves",
+              "name": "Elephant Reserves",
+              "name_hi": "एलीफेंट रिजर्व",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Project Elephant (1992), MIKE monitoring sites, Elephant Corridors, and Asian Elephant matriarchal/gestation traits.",
+              "short_note_hi": "प्रोजेक्ट एलीफेंट (1992), MIKE स्थल, एलीफेंट कॉरिडोर और एशियाई हाथी की विशेषताएँ।",
+              "sort_order": 4
+            },
+            {
+              "slug": "biosphere-reserves",
+              "name": "Biosphere Reserves",
+              "name_hi": "बायोस्फीयर रिजर्व",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "18 Indian Biosphere Reserves (12 in UNESCO MAB), Core–Buffer–Transition zones, and key parks inside Nilgiri/Agasthyamalai/Panna.",
+              "short_note_hi": "भारत के 18 बायोस्फीयर रिजर्व (12 UNESCO MAB में) और कोर-बफर-संक्रमण क्षेत्र।",
+              "sort_order": 5
+            },
+            {
+              "slug": "ramsar-wetlands",
+              "name": "Ramsar Wetlands",
+              "name_hi": "रामसर आर्द्रभूमि",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "1971 Iran Convention, Montreux Record (Keoladeo & Loktak — Chilika removed!), Wetland Rules 2017 exclusions.",
+              "short_note_hi": "1971 रामसर संधि, मोंट्रेक्स रिकॉर्ड (केवलादेव व लोकतक) और आर्द्रभूमि नियम 2017।",
+              "sort_order": 6
+            },
+            {
+              "slug": "wildlife-protection-act",
+              "name": "Wildlife Protection Act (1972)",
+              "name_hi": "वन्यजीव संरक्षण अधिनियम (1972)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "2022 Amendment rationalised 6 schedules into 4 (CITES in Schedule IV), Centre declares vermin, and invasive species control.",
+              "short_note_hi": "2022 संशोधन द्वारा 4 अनुसूचियाँ (अनुसूची IV में CITES) और केंद्र द्वारा वर्मिन घोषणा।",
+              "sort_order": 7
+            },
+            {
+              "slug": "forest-rights-act",
+              "name": "Forest Rights Act (2006)",
+              "name_hi": "वन अधिकार अधिनियम (FRA 2006)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Gram Sabha initiates claim verification, Individual & Community Forest Rights, OTFD 75-yr rule, Bamboo as MFP.",
+              "short_note_hi": "ग्राम सभा की मुख्य भूमिका, सामुदायिक वन अधिकार, OTFD 75-वर्ष नियम और बांस लघु वनोपज।",
+              "sort_order": 8
+            },
+            {
+              "slug": "forest-conservation-act",
+              "name": "Forest Conservation Act",
+              "name_hi": "वन संरक्षण अधिनियम",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "1980 Act + 2023 Amendment (Van Sanrakshan Evam Samvardhan), 100 km border strategic exemption, and Godavarman ruling.",
+              "short_note_hi": "1980 अधिनियम व 2023 संशोधन, सीमा से 100 किमी छूट और गोदावर्मन निर्णय।",
+              "sort_order": 9
+            },
+            {
+              "slug": "environmental-statutory-bodies",
+              "name": "Environmental Statutory Bodies",
+              "name_hi": "पर्यावरण सांविधिक निकाय",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "NGT (2010 — excludes WPA 1972 & IFA 1927!), NBWL (chaired by PM), CPCB, CAMPA, and National Biodiversity Authority.",
+              "short_note_hi": "NGT (WPA 1972 व IFA 1927 बाहर!), NBWL (अध्यक्ष: PM), CPCB, CAMPA और NBA।",
+              "sort_order": 10
             }
           ]
         },
@@ -356,24 +1056,84 @@
           "sort_order": 2,
           "micro_themes": [
             {
-              "slug": "species-in-news-flora-fauna",
-              "name": "Species in News, IUCN Status & Animal Behaviour",
-              "name_hi": "चर्चा में प्रजातियाँ, IUCN स्थिति एवं जीव व्यवहार",
+              "slug": "endangered-fauna",
+              "name": "Endangered Fauna (IUCN)",
+              "name_hi": "संकटग्रस्त जीव-जंतु (IUCN)",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "UPSC favourite: endemic habitats, nocturnal vs diurnal traits, invasive alien species, medicinal trees/fungi, amphibians, birds, and mammals.",
-              "short_note_hi": "यूपीएससी के प्रमुख क्षेत्र: स्थानिक आवास, आक्रामक विदेशी प्रजातियाँ, औषधीय पौधे, पक्षी, स्तनधारी और जीव व्यवहार।"
+              "short_note": "IUCN status, endemic habitats, and behaviour of Gharial, Great Indian Bustard, Sangai, Dugong, Gangetic Dolphin, Cheetah.",
+              "short_note_hi": "IUCN स्थिति व आवास: घड़ियाल, ग्रेट इंडियन बस्टर्ड, संगाई, डुगोंग, गांगेय डॉल्फिन।",
+              "sort_order": 1
             },
             {
-              "slug": "ecosystems-biogeochemical-cycles",
-              "name": "Ecosystems, Food Webs, Coral Reefs & Cycles",
-              "name_hi": "पारिस्थितिकी तंत्र, खाद्य जाल, प्रवाल भित्तियाँ एवं चक्र",
-              "priority_tier": "medium",
-              "sort_order": 2,
+              "slug": "endemic-flora",
+              "name": "Endemic Flora",
+              "name_hi": "स्थानिक वनस्पतियाँ",
+              "priority_tier": "high",
               "is_free_sample": false,
-              "short_note": "Nitrogen/Phosphorus/Carbon cycles, detritivores, filter feeders, ecological succession, mangroves, peatlands, and coral bleaching.",
-              "short_note_hi": "नाइट्रोजन/फॉस्फोरस/कार्बन चक्र, अपरदहारी, फिल्टर फीडर्स, मैंग्रोव, पीटलैंड और प्रवाल विरंजन पर ध्यान दें।"
+              "short_note": "Red Sanders, Himalayan Yew, Sandalwood, nitrogen-fixing legumes, parasitic/carnivorous plants, and Schedule III flora.",
+              "short_note_hi": "लाल चंदन, हिमालयी यू, नाइट्रोजन स्थिरीकरण पौधे और कीटभक्षी वनस्पतियाँ।",
+              "sort_order": 2
+            },
+            {
+              "slug": "invasive-alien-species",
+              "name": "Invasive Alien Species",
+              "name_hi": "आक्रामक विदेशी प्रजातियाँ",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Lantana camara, Prosopis juliflora, Senna spectabilis, Water Hyacinth, African Catfish, and native habitat displacement.",
+              "short_note_hi": "लैंटाना कैमरा, प्रोसोपिस जूलीफ्लोरा, सेन्ना स्पेक्टाबिलिस और जलकुंभी का प्रभाव।",
+              "sort_order": 3
+            },
+            {
+              "slug": "food-webs-pyramids",
+              "name": "Ecological Pyramids",
+              "name_hi": "पारिस्थितिक पिरामिड व खाद्य जाल",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Energy pyramid always upright (10% law), inverted aquatic biomass pyramid, Detritus vs Grazing food chains, Biomagnification.",
+              "short_note_hi": "ऊर्जा पिरामिड सदैव सीधा (10% नियम), जलीय जैवभार पिरामिड और जैव-आवर्धन।",
+              "sort_order": 4
+            },
+            {
+              "slug": "ecosystem-concepts",
+              "name": "Ecosystem Dynamics",
+              "name_hi": "पारिस्थितिक संकल्पनाएँ",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Ecotone & Edge effect, Ecological Niche, Primary vs Secondary Succession, and Keystone/Indicator/Flagship/Umbrella species.",
+              "short_note_hi": "इकोटोन व एज इफेक्ट, निकेत, अनुक्रमण तथा कीस्टोन/इंडिकेटर/फ्लैगशिप प्रजातियाँ।",
+              "sort_order": 5
+            },
+            {
+              "slug": "coral-reefs",
+              "name": "Coral Reefs",
+              "name_hi": "प्रवाल भित्तियाँ",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Zooxanthellae symbiosis, temperature/salinity/depth thresholds, coral bleaching, and India’s 4 reef zones.",
+              "short_note_hi": "जूजैंथेली सहजीवन, प्रवाल विरंजन और भारत के 4 प्रमुख प्रवाल क्षेत्र।",
+              "sort_order": 6
+            },
+            {
+              "slug": "mangroves",
+              "name": "Mangroves",
+              "name_hi": "मैंग्रोव वनस्पति",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Halophytes, pneumatophores, vivipary germination, MISHTI initiative, and state cover order (WB > Gujarat > A&N).",
+              "short_note_hi": "लवणोद्भिद, न्यूमेटोफोर्स, विविपैरी अंकुरण, मिष्टी पहल और राज्यवार आवरण क्रम।",
+              "sort_order": 7
+            },
+            {
+              "slug": "biogeochemical-cycles",
+              "name": "Biogeochemical Cycles",
+              "name_hi": "जैव-भूरासायनिक चक्र",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Gaseous (Carbon, Nitrogen) vs Sedimentary (Phosphorus, Sulphur) cycles, nitrogen fixation, and eutrophication.",
+              "short_note_hi": "गैसीय (कार्बन, नाइट्रोजन) बनाम अवसादी (फास्फोरस, सल्फर) चक्र और सुपोषण।",
+              "sort_order": 8
             }
           ]
         },
@@ -384,24 +1144,104 @@
           "sort_order": 3,
           "micro_themes": [
             {
-              "slug": "unfccc-cop-carbon-markets",
-              "name": "UNFCCC, COP Summits, Paris Agreement & Carbon Markets",
-              "name_hi": "UNFCCC, कॉप सम्मेलन, पेरिस समझौता एवं कार्बन बाजार",
+              "slug": "unfccc-cop",
+              "name": "UNFCCC Summits",
+              "name_hi": "UNFCCC व COP सम्मेलन",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Article 6 carbon markets, Loss & Damage Fund, CBDR-RC, Net Zero, CBAM, Carbon Sequestration, Blue Carbon, and IPCC/UNEP initiatives.",
-              "short_note_hi": "अनुच्छेद 6 कार्बन बाजार, लॉस एंड डैमेज फंड, नेट जीरो, CBAM, कार्बन प्रच्छादन, ब्लू कार्बन और IPCC/UNEP पहल।"
+              "short_note": "CBDR-RC principle, Annex I vs Non-Annex, Kyoto Mechanisms, Loss & Damage Fund, and Climate Finance (NCQG).",
+              "short_note_hi": "CBDR-RC सिद्धांत, क्योटो तंत्र, लॉस एंड डैमेज फंड और जलवायु वित्त (NCQG)।",
+              "sort_order": 1
             },
             {
-              "slug": "biodiversity-chemical-treaties",
-              "name": "CBD, CITES, CMS, Stockholm, Basel & Montreal Treaties",
-              "name_hi": "CBD, CITES, CMS, स्टॉकहोम, बेसल एवं मॉन्ट्रियल संधियाँ",
+              "slug": "paris-agreement",
+              "name": "Paris Agreement",
+              "name_hi": "पेरिस जलवायु समझौता",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Kunming-Montreal GBF, Nagoya/Cartagena Protocols, CITES Appendices, Bonn CMS, Rotterdam/Stockholm/Basel/Minamata, and Kigali Amendment.",
-              "short_note_hi": "कुनमिंग-मॉन्ट्रियल GBF, नागोया/कार्टाजेना प्रोटोकॉल, CITES, बॉन CMS, स्टॉकहोम/बेसल/मिनामाता और किगाली संशोधन।"
+              "short_note": "1.5°C/2°C goal, NDCs, Global Stocktake, India’s Panchamrit (Net-Zero 2070), and Article 6 framework.",
+              "short_note_hi": "1.5°C लक्ष्य, NDC, ग्लोबल स्टॉकटेक और भारत का पंचामृत (नेट-जीरो 2070)।",
+              "sort_order": 2
+            },
+            {
+              "slug": "carbon-markets",
+              "name": "Carbon Markets",
+              "name_hi": "कार्बन बाजार",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Paris Art. 6.2/6.4, India’s Carbon Credit Trading Scheme (CCTS), EU CBAM, Green Credit Programme, and CCUS.",
+              "short_note_hi": "पेरिस अनुच्छेद 6, भारत की कार्बन क्रेडिट ट्रेडिंग योजना (CCTS), EU CBAM और ग्रीन क्रेडिट।",
+              "sort_order": 3
+            },
+            {
+              "slug": "cbd-treaty",
+              "name": "Convention on Biological Diversity (CBD)",
+              "name_hi": "जैव विविधता अभिसमय (CBD)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Cartagena Protocol (Biosafety), Nagoya Protocol (ABS), and Kunming-Montreal 30x30 biodiversity targets.",
+              "short_note_hi": "कार्टाजेना प्रोटोकॉल, नागोया प्रोटोकॉल और कुनमिंग-मॉन्ट्रियल 30x30 लक्ष्य।",
+              "sort_order": 4
+            },
+            {
+              "slug": "cites",
+              "name": "CITES",
+              "name_hi": "CITES (वन्यजीव व्यापार संधि)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Legally binding wildlife trade control across Appendices I–III; distinguish CITES from TRAFFIC (NGO).",
+              "short_note_hi": "परिशिष्ट I–III के तहत कानूनी रूप से बाध्यकारी नियंत्रण और TRAFFIC (NGO) से अंतर।",
+              "sort_order": 5
+            },
+            {
+              "slug": "cms-bonn",
+              "name": "Migratory Species Convention (CMS)",
+              "name_hi": "प्रवासी प्रजाति अभिसमय (CMS)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Bonn Convention under UNEP, Appendix I (strict) vs Appendix II, and Central Asian Flyway.",
+              "short_note_hi": "UNEP के तहत बॉन अभिसमय, परिशिष्ट I/II और मध्य एशियाई फ्लाईवे।",
+              "sort_order": 6
+            },
+            {
+              "slug": "basel-convention",
+              "name": "Basel Convention",
+              "name_hi": "बेसल अभिसमय",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Control of transboundary movements of hazardous wastes, plastic/e-waste amendments, and Basel Ban.",
+              "short_note_hi": "खतरनाक अपशिष्टों के सीमा-पार संचलन पर नियंत्रण और प्लास्टिक/ई-कचरा संशोधन।",
+              "sort_order": 7
+            },
+            {
+              "slug": "stockholm-convention",
+              "name": "Stockholm Convention",
+              "name_hi": "स्टॉकहोम अभिसमय (POPs)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Eliminating Persistent Organic Pollutants (Dirty Dozen, DDT, PCBs, PFAS); pair with Rotterdam PIC.",
+              "short_note_hi": "दीर्घस्थायी कार्बनिक प्रदूषकों (POPs) पर प्रतिबंध और रॉटरडैम PIC संधि।",
+              "sort_order": 8
+            },
+            {
+              "slug": "minamata-convention",
+              "name": "Minamata Convention",
+              "name_hi": "मिनामाता अभिसमय",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Legally binding global treaty protecting human health and environment from anthropogenic Mercury emissions.",
+              "short_note_hi": "पारे (Mercury) के मानवजनित उत्सर्जन पर कानूनी रूप से बाध्यकारी वैश्विक संधि।",
+              "sort_order": 9
+            },
+            {
+              "slug": "montreal-protocol",
+              "name": "Montreal Protocol (Ozone)",
+              "name_hi": "मॉन्ट्रियल प्रोटोकॉल (ओजोन)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Vienna Convention, Montreal CFC/HCFC phase-out, and Kigali Amendment targeting HFCs (high GWP, zero ODP).",
+              "short_note_hi": "वियना संधि, मॉन्ट्रियल (CFC/HCFC) और किगाली संशोधन (HFCs — उच्च GWP, शून्य ODP)।",
+              "sort_order": 10
             }
           ]
         },
@@ -412,34 +1252,114 @@
           "sort_order": 4,
           "micro_themes": [
             {
-              "slug": "air-water-waste-pollution-laws",
-              "name": "Air/Water Pollution, E-Waste, Chemicals & EIA",
-              "name_hi": "वायु/जल प्रदूषण, ई-कचरा, रसायन एवं ईआईए",
+              "slug": "air-pollution",
+              "name": "Air Pollution (AQI)",
+              "name_hi": "वायु प्रदूषण (AQI)",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "NAQI 8 pollutants, Fly Ash, PFAS/POPs, Mercury/Arsenic/Nitrate contamination, Eutrophication, BOD/COD, E-Waste/Plastic rules, and GRAP.",
-              "short_note_hi": "NAQI के 8 प्रदूषक, फ्लाई ऐश, PFAS/POPs, पारा/आर्सेनिक प्रदूषण, सुपोषण, BOD/COD और ई-कचरा नियम।"
+              "short_note": "8 AQI pollutants (NO CO2!), PM2.5 vs PM10, Tropospheric Ozone, BS-VI, GRAP, and Flue Gas Desulphurisation.",
+              "short_note_hi": "AQI के 8 प्रदूषक (CO2 नहीं!), PM2.5/PM10, BS-VI मानक, GRAP और FGD।",
+              "sort_order": 1
             },
             {
-              "slug": "renewable-energy-biofuels-esg",
-              "name": "Renewable Energy, Green Hydrogen, Biofuels & Sustainable Farming",
-              "name_hi": "नवीकरणीय ऊर्जा, हरित हाइड्रोजन, जैव ईंधन एवं टिकाऊ कृषि",
+              "slug": "water-pollution",
+              "name": "Water Pollution",
+              "name_hi": "जल प्रदूषण",
               "priority_tier": "medium",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Green Hydrogen Mission, 1G/2G/3G/4G Biofuels, Solar/Pumped Hydro, Biochar, Zero-Tillage, SRI, Permaculture, and ESG/Green Credit.",
-              "short_note_hi": "हरित हाइड्रोजन मिशन, जैव ईंधन पीढ़ियाँ, बायोचार, शून्य जुताई, एसआरआई, पर्माकल्चर और ग्रीन क्रेडिट कार्यक्रम।"
+              "short_note": "BOD vs COD, dissolved oxygen, Arsenic/Fluoride/Nitrate groundwater diseases (Blue Baby, Blackfoot, Itai-Itai).",
+              "short_note_hi": "BOD बनाम COD, भूजल में आर्सेनिक/फ्लोराइड/नाइट्रेट संदूषण और संबंधित रोग।",
+              "sort_order": 2
+            },
+            {
+              "slug": "soil-pollution",
+              "name": "Soil Contamination",
+              "name_hi": "मृदा प्रदूषण व जैव-उपचार",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Heavy metal leaching, microplastics in soil, Bioremediation (Bioventing/Phytoremediation/Oilzapper), and Fly Ash.",
+              "short_note_hi": "भारी धातु संदूषण, जैव-उपचार (बायोरेमेडिएशन) और फ्लाई ऐश उपयोग।",
+              "sort_order": 3
+            },
+            {
+              "slug": "e-waste-rules",
+              "name": "E-Waste Management",
+              "name_hi": "ई-कचरा प्रबंधन नियम",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Extended Producer Responsibility (EPR), E-Waste Rules 2022 (covers solar PV panels!), and urban mining of rare metals.",
+              "short_note_hi": "विस्तारित उत्पादक उत्तरदायित्व (EPR) और ई-कचरा नियम 2022 (सोलर पैनल शामिल)।",
+              "sort_order": 4
+            },
+            {
+              "slug": "plastic-waste-rules",
+              "name": "Plastic Waste Management",
+              "name_hi": "प्लास्टिक अपशिष्ट प्रबंधन",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Single-Use Plastic ban, 120-micron thickness norm, compostable vs biodegradable plastics, and Global Plastics Treaty.",
+              "short_note_hi": "सिंगल-यूज प्लास्टिक प्रतिबंध, 120 माइक्रोन मानक और वैश्विक प्लास्टिक संधि।",
+              "sort_order": 5
+            },
+            {
+              "slug": "eia-process",
+              "name": "Environmental Impact Assessment (EIA)",
+              "name_hi": "पर्यावरण प्रभाव आकलन (EIA)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Statutory under EPA 1986, 4 stages (Screening, Scoping, Public Hearing, Appraisal), and Category A vs B clearances.",
+              "short_note_hi": "EPA 1986 के तहत 4 चरण और श्रेणी A बनाम श्रेणी B परियोजना स्वीकृति।",
+              "sort_order": 6
+            },
+            {
+              "slug": "solar-wind-energy",
+              "name": "Renewable Power",
+              "name_hi": "नवीकरणीय ऊर्जा (सौर व पवन)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Solar PV efficiency, Offshore wind, Geothermal, OTEC, Pumped Hydro storage, and International Solar Alliance (ISA).",
+              "short_note_hi": "सौर पीवी, अपतटीय पवन ऊर्जा, भूतापीय, पम्प्ड हाइड्रो और अंतर्राष्ट्रीय सौर गठबंधन।",
+              "sort_order": 7
+            },
+            {
+              "slug": "green-hydrogen",
+              "name": "Green Hydrogen",
+              "name_hi": "ग्रीन हाइड्रोजन",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Electrolysis via renewables, Hydrogen color spectrum (Green/Blue/Grey/Turquoise), and National Green Hydrogen Mission.",
+              "short_note_hi": "नवीकरणीय विद्युत-अपघटन, हाइड्रोजन रंग कोड और राष्ट्रीय ग्रीन हाइड्रोजन मिशन।",
+              "sort_order": 8
+            },
+            {
+              "slug": "biofuels",
+              "name": "Biofuels",
+              "name_hi": "जैव ईंधन",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "1G (food) vs 2G (agri-waste) vs 3G (algae) vs 4G (GM) generations, E20 blending, and Global Biofuels Alliance.",
+              "short_note_hi": "1G से 4G जैव ईंधन पीढ़ियाँ, E20 इथेनॉल लक्ष्य और वैश्विक जैव ईंधन गठबंधन।",
+              "sort_order": 9
+            },
+            {
+              "slug": "sustainable-agriculture",
+              "name": "Sustainable Agriculture",
+              "name_hi": "सतत कृषि प्रणाली",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Zero-Tillage, Direct Seeded Rice (DSR), SRI method, Fertigation, Biochar, and Natural Farming.",
+              "short_note_hi": "जीरो-टिलेज, सीधी बुवाई (DSR), श्री विधि (SRI), फर्टिगेशन और बायोचार।",
+              "sort_order": 10
             },
             {
               "slug": "environment-general-misc",
-              "name": "General / Miscellaneous (Environment & Ecology)",
-              "name_hi": "सामान्य / विविध (पर्यावरण एवं पारिस्थितिकी)",
+              "name": "Miscellaneous Environment",
+              "name_hi": "विविध पर्यावरण",
               "priority_tier": "low",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Cross-cutting environmental reports, climate finance institutions, and applied ecological concepts.",
-              "short_note_hi": "विविध पर्यावरण रिपोर्ट, जलवायु वित्त संस्थान और पारिस्थितिकी की व्यावहारिक अवधारणाएँ।"
+              "short_note": "Eco-Sensitive Zones (ESZ), Blue Flag beaches, compensatory afforestation, and environmental indices.",
+              "short_note_hi": "इको-सेंसिटिव ज़ोन (ESZ), ब्लू फ्लैग तट और पर्यावरण सूचकांक।",
+              "sort_order": 11
             }
           ]
         }
@@ -460,34 +1380,134 @@
           "sort_order": 1,
           "micro_themes": [
             {
-              "slug": "indian-drainage-rivers-lakes",
-              "name": "Himalayan & Peninsular Rivers, Lakes & Watersheds",
-              "name_hi": "हिमालयी व प्रायद्वीपीय नदियाँ, झीलें एवं जलसंभर",
+              "slug": "himalayan-rivers",
+              "name": "Himalayan Rivers",
+              "name_hi": "हिमालयी नदी तंत्र",
               "priority_tier": "high",
-              "sort_order": 1,
-              "is_free_sample": true,
-              "short_note": "Tributary ordering (Indus, Ganga, Brahmaputra, Godavari, Krishna, Kaveri), antecedent rivers, rift-valley rivers, and wetland-river linkages.",
-              "short_note_hi": "सिंधु, गंगा, ब्रह्मपुत्र, गोदावरी, कृष्णा व कावेरी की सहायक नदियाँ, पूर्ववर्ती नदियाँ, भ्रंश घाटी नदियाँ और झीलें।"
+              "is_free_sample": false,
+              "short_note": "Indus (Panch-Nad, Beas 100% in India), Ganga (Panch Prayags, Mandakini right-bank trap, Gomti plains-fed), Brahmaputra.",
+              "short_note_hi": "सिंधु (ब्यास पूर्णतः भारत में), गंगा (पंच प्रयाग, मंदाकिनी दायाँ तट) और ब्रह्मपुत्र।",
+              "sort_order": 1
             },
             {
-              "slug": "indian-physiography-mountains-passes",
-              "name": "Himalayas, Ghats, Glaciers, Passes & Islands",
-              "name_hi": "हिमालय, घाट, हिमनद, दर्रे एवं द्वीप समूह",
+              "slug": "peninsular-rivers",
+              "name": "Peninsular Rivers",
+              "name_hi": "प्रायद्वीपीय नदी तंत्र",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "North-to-South & West-to-East ordering of mountain peaks, passes, glaciers (Siachen/Nubra), Western/Eastern Ghats gaps, and Island channels.",
-              "short_note_hi": "पर्वत चोटियों, दर्रों, हिमनदों (सियाचिन), पश्चिमी/पूर्वी घाट के दर्रों और द्वीप चैनलों का सही भौगोलिक क्रम।"
+              "short_note": "East-flowing (Godavari, Krishna, Kaveri, Mahanadi) vs West-flowing rift rivers (Narmada, Tapi, Mahi crossing Tropic of Cancer twice).",
+              "short_note_hi": "पूर्ववाहिनी (गोदावरी, कृष्णा, कावेरी, महानदी) बनाम पश्चिमवाहिनी (नर्मदा, तापी, माही)।",
+              "sort_order": 2
             },
             {
-              "slug": "indian-monsoon-climate-vegetation",
-              "name": "Indian Monsoon, Western Disturbances & Natural Vegetation",
-              "name_hi": "भारतीय मानसून, पश्चिमी विक्षोभ एवं प्राकृतिक वनस्पति",
+              "slug": "indian-lakes",
+              "name": "Indian Lakes",
+              "name_hi": "भारतीय झीलें",
               "priority_tier": "high",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Jet streams, ITCZ shift, El Niño/La Niña & IOD teleconnections, retreating monsoon, and tropical evergreen vs deciduous forest distribution.",
-              "short_note_hi": "जेट स्ट्रीम, ITCZ विस्थापन, अल नीनो/ला नीना व IOD, लौटता मानसून और भारत के प्रमुख वन प्रकार।"
+              "short_note": "Tectonic (Wular), Lagoon (Chilika, Pulicat, Vembanad), Crater (Lonar), Oxbow (Kanwar), and Saline (Sambhar, Pangong Tso).",
+              "short_note_hi": "विवर्तनिक (वुलर), लैगून (चिल्का, पुलिकट), क्रेटर (लोनार) और खारे पानी की झीलें।",
+              "sort_order": 3
+            },
+            {
+              "slug": "himalayan-ranges",
+              "name": "Himalayan Ranges",
+              "name_hi": "हिमालय पर्वत श्रेणियाँ",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "N→S sequence (Karakoram, Ladakh, Zanskar, Pir Panjal, Dhauladhar, Shivalik), syntaxial bends, Karewas, and Duns.",
+              "short_note_hi": "उत्तर से दक्षिण क्रम (काराकोरम से शिवालिक), अक्षसंघीय मोड़, करेवा और दून।",
+              "sort_order": 4
+            },
+            {
+              "slug": "western-ghats",
+              "name": "Western Ghats",
+              "name_hi": "पश्चिमी घाट (सह्याद्रि)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Continuous escarpment across 6 states, Anamudi (highest peak), Thal/Bhor/Palghat gaps, and orographic rainfall.",
+              "short_note_hi": "6 राज्यों में सतत श्रेणी, अनामुदी सर्वोच्च शिखर, थाल/भोर/पालघाट दर्रे और पर्वतीय वर्षा।",
+              "sort_order": 5
+            },
+            {
+              "slug": "eastern-ghats",
+              "name": "Eastern Ghats",
+              "name_hi": "पूर्वी घाट",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Discontinuous hills carved by east-flowing rivers: Mahendragiri, Jindhagada, Nallamala, Javadi, Shevaroy, meeting Western Ghats at Nilgiris.",
+              "short_note_hi": "असतत पहाड़ियाँ (महेंद्रगिरि, नल्लामला, जावदी, शेवरॉय) और नीलगिरि मिलन बिंदु।",
+              "sort_order": 6
+            },
+            {
+              "slug": "peninsular-plateaus",
+              "name": "Peninsular Plateaus",
+              "name_hi": "प्रायद्वीपीय पठार",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Deccan Trap, Malwa, Bundelkhand, Chota Nagpur, Dandakaranya, Shillong/Karbi-Anglong (Malda Gap extension!), and Aravalli/Vindhya/Satpura.",
+              "short_note_hi": "दक्कन, मालवा, छोटानागपुर, मेघालय पठार (मालदा गैप) और विंध्य-सतपुड़ा-अरावली।",
+              "sort_order": 7
+            },
+            {
+              "slug": "indian-glaciers",
+              "name": "Indian Glaciers",
+              "name_hi": "भारतीय हिमनद",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Siachen (Nubra), Gangotri (Bhagirathi), Satopanth (Alaknanda), Chorabari (Mandakini), Milam/Pindari, and Zemu (Teesta).",
+              "short_note_hi": "सियाचिन, गंगोत्री, सतोपंथ, चोराबाड़ी, मिलाम/पिंडारी और जेमू हिमनद।",
+              "sort_order": 8
+            },
+            {
+              "slug": "mountain-passes",
+              "name": "Mountain Passes",
+              "name_hi": "पर्वतीय दर्रे",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "W→E & state mapping: Zoji La, Banihal, Baralacha La, Rohtang, Shipki La, Lipulekh, Nathu La, Jelep La, Bomdi La, Diphu.",
+              "short_note_hi": "दर्रों का क्रम व राज्य: जोजिला, शिपकी ला, लिपुलेख, नाथू ला, बोमडिला और दिफू।",
+              "sort_order": 9
+            },
+            {
+              "slug": "indian-islands",
+              "name": "Indian Islands",
+              "name_hi": "भारतीय द्वीप समूह",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "8°/9°/10°/Duncan channels, Saddle Peak, Barren & Narcondam volcanoes (A&N), and Lakshadweep coral atolls.",
+              "short_note_hi": "8°/9°/10°/डंकन चैनल, बैरन ज्वालामुखी और लक्षद्वीप प्रवाल द्वीप।",
+              "sort_order": 10
+            },
+            {
+              "slug": "indian-coastlines",
+              "name": "Indian Coastlines",
+              "name_hi": "भारतीय तटीय मैदान",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Submergent Western Coast (estuaries, Konkan/Kannada/Malabar Kayals) vs Emergent Eastern Coast (deltas, Northern Circars/Coromandel).",
+              "short_note_hi": "निमज्जित पश्चिमी तट (ज्वारनदमुख/कयाल) बनाम उन्मज्जित पूर्वी तट (डेल्टा/कोरोमंडल)।",
+              "sort_order": 11
+            },
+            {
+              "slug": "indian-monsoon",
+              "name": "Indian Monsoon",
+              "name_hi": "भारतीय मानसून",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "ITCZ shift, Mascarene High, Somali Jet, Tropical Easterly Jet, El Nino/La Nina, IOD, Western Disturbances, and NE Monsoon.",
+              "short_note_hi": "ITCZ, सोमाली जेट, अल नीनो/ला नीना, IOD, पश्चिमी विक्षोभ और उत्तर-पूर्वी मानसून।",
+              "sort_order": 12
+            },
+            {
+              "slug": "natural-vegetation-india",
+              "name": "Natural Vegetation",
+              "name_hi": "प्राकृतिक वनस्पति",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Evergreen vs Moist/Dry Deciduous (largest area!), Thorn, Montane, Shola forests, and signature tree species.",
+              "short_note_hi": "सदाबहार, पर्णपाती (सर्वाधिक क्षेत्रफल), पर्वतीय व शोला वन तथा प्रमुख वृक्ष।",
+              "sort_order": 13
             }
           ]
         },
@@ -498,34 +1518,134 @@
           "sort_order": 2,
           "micro_themes": [
             {
-              "slug": "geomorphology-plate-tectonics",
-              "name": "Geomorphology, Plate Tectonics, Volcanoes & Landforms",
-              "name_hi": "भू-आकृति विज्ञान, प्लेट विवर्तनिकी, ज्वालामुखी एवं स्थलाकृतियाँ",
+              "slug": "plate-tectonics",
+              "name": "Plate Tectonics",
+              "name_hi": "प्लेट विवर्तनिकी",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Earth's interior, P & S seismic waves, plate boundaries, sea-floor spreading, pyroclastic volcanism, and fluvial/glacial/karst landforms.",
-              "short_note_hi": "पृथ्वी की आंतरिक संरचना, भूकंपीय तरंगें, प्लेट सीमाएँ, सागर नितल प्रसरण, ज्वालामुखी और स्थलाकृतियाँ।"
+              "short_note": "Convergent (subduction/fold mountains), Divergent (mid-ocean ridges/rifts), Transform boundaries, and Ring of Fire.",
+              "short_note_hi": "अभिसारी, अपसारी व रूपांतरित प्लेट सीमाएँ, महासागरीय कटक और रिंग ऑफ फायर।",
+              "sort_order": 1
             },
             {
-              "slug": "climatology-oceanography-currents",
-              "name": "Climatology, Planetary Winds, Cyclones & Ocean Currents",
-              "name_hi": "जलवायु विज्ञान, भूमंडलीय पवनें, चक्रवात एवं महासागरीय धाराएँ",
+              "slug": "earthquakes",
+              "name": "Earthquakes",
+              "name_hi": "भूकंप विज्ञान",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Temperature inversion, Coriolis force, tropical vs temperate cyclones, clouds/precipitation, ocean salinity/thermocline, and warm vs cold currents.",
-              "short_note_hi": "तापमान व्युत्क्रमण, कोरिओलिस बल, उष्णकटिबंधीय बनाम शीतोष्ण चक्रवात, महासागरीय लवणता और गर्म/ठंडी धाराएँ।"
+              "short_note": "Focus vs Epicentre, P-waves vs S-waves shadow zones (liquid outer core proof!), and Richter vs Mercalli scales.",
+              "short_note_hi": "अधिकेंद्र, P व S तरंगों के छाया क्षेत्र (तरल बाह्य क्रोड प्रमाण) और रिक्टर/मरकेली पैमाना।",
+              "sort_order": 2
             },
             {
-              "slug": "world-mapping-straits-regions",
-              "name": "World Mapping, Straits, Seas & Major Landmarks",
-              "name_hi": "विश्व मानचित्रण, जलडमरूमध्य, सागर एवं प्रमुख स्थल",
-              "priority_tier": "high",
-              "sort_order": 3,
+              "slug": "volcanoes",
+              "name": "Volcanoes",
+              "name_hi": "ज्वालामुखी",
+              "priority_tier": "medium",
               "is_free_sample": false,
-              "short_note": "Bordering countries of Black/Caspian/Mediterranean/Red Seas, maritime chokepoints (Hormuz, Bab-el-Mandeb, Malacca), and major world rivers/deserts.",
-              "short_note_hi": "काला/कैस्पियन/भूमध्य/लाल सागर के सीमावर्ती देश, प्रमुख जलडमरूमध्य (होर्मुज, मलक्का) और विश्व की प्रमुख नदियाँ/मरुस्थल।"
+              "short_note": "Shield (basaltic) vs Composite (acidic/explosive), Calderas, Hotspot volcanism, and Intrusive forms (Batholith/Dyke/Sill).",
+              "short_note_hi": "शील्ड बनाम मिश्रित ज्वालामुखी, काल्डेरा और अंतर्वेधी स्थलाकृतियाँ (बैथोलिथ/डाइक)।",
+              "sort_order": 3
+            },
+            {
+              "slug": "geomorphic-landforms",
+              "name": "Geomorphic Landforms",
+              "name_hi": "भू-आकृतिक स्थलाकृतियाँ",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Erosional vs Depositional landforms across Fluvial, Glacial (Cirque/Moraine/Esker), Karst (Stalactite), and Aeolian (Barchan) agents.",
+              "short_note_hi": "नदी, हिमनद (सर्क/मोरेन), कार्स्ट और पवन (बरखान) द्वारा निर्मित स्थलाकृतियाँ।",
+              "sort_order": 4
+            },
+            {
+              "slug": "planetary-winds",
+              "name": "Planetary Winds",
+              "name_hi": "ग्रहीय पवन प्रणाली",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Hadley/Ferrel/Polar cells, Coriolis force (zero at Equator!), Trade winds, Westerlies, Horse Latitudes, and Roaring Forties.",
+              "short_note_hi": "हैडली/फेरल/ध्रुवीय कोशिकाएँ, कोरिओलिस बल (भूमध्य रेखा पर शून्य) और व्यापारिक पवनें।",
+              "sort_order": 5
+            },
+            {
+              "slug": "jet-streams",
+              "name": "Jet Streams",
+              "name_hi": "जेट स्ट्रीम",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Subtropical Westerly Jet, Tropical Easterly Jet, Rossby waves, Polar Vortex weakening, and Indian monsoon linkage.",
+              "short_note_hi": "उपोष्णकटिबंधीय पश्चिमी जेट, पूर्वी जेट, रॉसबी तरंगें और पोलर वोर्टेक्स।",
+              "sort_order": 6
+            },
+            {
+              "slug": "tropical-cyclones",
+              "name": "Tropical Cyclones",
+              "name_hi": "उष्णकटिबंधीय चक्रवात",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Warm sea (>27°C), Coriolis (>5° lat), low wind shear, clear eye, recurvature, and why Bay of Bengal exceeds Arabian Sea.",
+              "short_note_hi": "उच्च समुद्री तापमान (>27°C), कोरिओलिस बल, चक्रवात की आँख और बंगाल की खाड़ी में अधिकता।",
+              "sort_order": 7
+            },
+            {
+              "slug": "temperate-cyclones",
+              "name": "Temperate Cyclones",
+              "name_hi": "शीतोष्ण कटिबंधीय चक्रवात",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Polar frontogenesis (warm + cold fronts), land/sea formation, west-to-east movement, and Western Disturbances in India.",
+              "short_note_hi": "वाताग्र निर्माण, पश्चिम से पूर्व गति और भारत में पश्चिमी विक्षोभ से संबंध।",
+              "sort_order": 8
+            },
+            {
+              "slug": "ocean-currents",
+              "name": "Ocean Currents",
+              "name_hi": "महासागरीय धाराएँ",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Warm (Gulf Stream, Kuroshio, Agulhas) vs Cold (Humboldt, Benguela, Canary, Oyashio — coastal desert & fishing bank link!) and AMOC.",
+              "short_note_hi": "गर्म बनाम ठंडी धाराएँ (मरुस्थल व मत्स्य क्षेत्र संबंध) और AMOC परिसंचरण।",
+              "sort_order": 9
+            },
+            {
+              "slug": "ocean-salinity",
+              "name": "Ocean Salinity",
+              "name_hi": "महासागरीय लवणता व तापमान",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Subtropical salinity maxima (evaporation > precipitation), Halocline, Thermocline, Pycnocline, and Red Sea vs Baltic Sea traps.",
+              "short_note_hi": "उपोष्णकटिबंधीय उच्च लवणता, थर्मोक्लाइन/हैलोक्लाइन और लाल सागर बनाम बाल्टिक सागर।",
+              "sort_order": 10
+            },
+            {
+              "slug": "world-straits",
+              "name": "World Straits",
+              "name_hi": "विश्व की जलसंधियाँ व नहरें",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Hormuz, Bab-el-Mandeb, Malacca, Sunda, Bosporus/Dardanelles, Gibraltar, Bering, Kerch, Suez, and Panama chokepoints.",
+              "short_note_hi": "होर्मुज, बाब-अल-मंदेब, मलक्का, जिब्राल्टर, बोस्पोरस, सुएज और पनामा।",
+              "sort_order": 11
+            },
+            {
+              "slug": "world-seas",
+              "name": "World Seas",
+              "name_hi": "विश्व के प्रमुख सागर",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Bordering nations of Red Sea, Black Sea, Caspian Sea, Mediterranean, Aral Sea, Adriatic, and South China Sea.",
+              "short_note_hi": "लाल सागर, काला सागर, कैस्पियन, भूमध्य व दक्षिण चीन सागर के सीमावर्ती देश।",
+              "sort_order": 12
+            },
+            {
+              "slug": "world-deserts",
+              "name": "World Deserts",
+              "name_hi": "विश्व के मरुस्थल",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Subtropical high + cold current origin: Atacama, Namib, Kalahari, Sahara, Rub-al-Khali, Gobi, Taklamakan, Patagonia.",
+              "short_note_hi": "ठंडी धारा व उपोष्ण उच्च दाब कारण: अटाकामा, नामीब, कालाहारी, गोबी, तकलामकान।",
+              "sort_order": 13
             }
           ]
         },
@@ -536,34 +1656,94 @@
           "sort_order": 3,
           "micro_themes": [
             {
-              "slug": "soils-cropping-irrigation-india",
-              "name": "Indian Soils, Cropping Patterns & Agriculture Geography",
-              "name_hi": "भारतीय मृदाएँ, फसल प्रतिरूप एवं कृषि भूगोल",
+              "slug": "indian-soils",
+              "name": "Indian Soils",
+              "name_hi": "भारत की मिट्टियाँ",
               "priority_tier": "medium",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Alluvial, Black (Regur), Red & Laterite soil properties, Kharif/Rabi/Zaid crop climate needs (cotton, sugarcane, tea, millets), and irrigation.",
-              "short_note_hi": "जलोढ़, काली (रेगुर), लाल व लैटेराइट मृदा, खरीफ/रबी फसलों की जलवायु आवश्यकताएँ और सिंचाई प्रणाली।"
+              "short_note": "Alluvial (Khadar/Bhangar), Black Regur (self-ploughing), Red, Laterite (leaching), and common N/P deficiency.",
+              "short_note_hi": "जलोढ़ (खादर/बांगर), काली रेगुर (स्वतः जुताई), लाल व लैटेराइट मिट्टी।",
+              "sort_order": 1
             },
             {
-              "slug": "minerals-energy-human-geography",
-              "name": "Minerals, Critical Resources, Ports & Human Geography",
-              "name_hi": "खनिज, महत्वपूर्ण संसाधन, बंदरगाह एवं मानव भूगोल",
+              "slug": "cropping-patterns",
+              "name": "Cropping Patterns",
+              "name_hi": "फसल प्रतिरूप",
               "priority_tier": "medium",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Coal/Iron/Lithium/Monazite/Rare Earth belts, Major Ports, Industrial Corridors, Tribes, and Census/Demographic patterns.",
-              "short_note_hi": "कोयला/लौह/लिथियम/दुर्लभ मृदा खनिज क्षेत्र, प्रमुख बंदरगाह, औद्योगिक गलियारे, जनजातियाँ और जनसांख्यिकी।"
+              "short_note": "Kharif vs Rabi vs Zaid seasons and climate/soil needs for Rice, Wheat, Cotton, Jute, Sugarcane, Tea, Coffee, Millets.",
+              "short_note_hi": "खरीफ, रबी व जायद तथा चावल, गेहूँ, कपास, जूट, गन्ना, चाय व मोटे अनाज की दशाएँ।",
+              "sort_order": 2
+            },
+            {
+              "slug": "irrigation-systems",
+              "name": "Irrigation Systems",
+              "name_hi": "सिंचाई व जल प्रबंधन",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Groundwater vs Canal vs Tank irrigation distribution, Drip/Sprinkler micro-irrigation, and watershed harvesting.",
+              "short_note_hi": "भूजल बनाम नहर व तालाब सिंचाई, ड्रिप/स्प्रिंकलर सूक्ष्म सिंचाई और जलसंभर प्रबंधन।",
+              "sort_order": 3
+            },
+            {
+              "slug": "critical-minerals",
+              "name": "Critical Minerals",
+              "name_hi": "खनिज व महत्वपूर्ण संसाधन",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Iron ore/Bauxite/Copper/Mica belts, Lithium Triangle, Cobalt, Rare Earth Elements (REEs), and Monazite (Thorium).",
+              "short_note_hi": "लौह अयस्क/बॉक्साइट पेटियाँ, लिथियम, कोबाल्ट, दुर्लभ मृदा तत्व (REE) और मोनाजाइट।",
+              "sort_order": 4
+            },
+            {
+              "slug": "coal-petroleum-resources",
+              "name": "Fossil Fuel Basins",
+              "name_hi": "कोयला, तेल व गैस बेसिन",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Gondwana vs Tertiary coal (high sulphur), Coal-bed Methane, Shale Gas basins, and Strategic Petroleum Reserves.",
+              "short_note_hi": "गोंडवाना बनाम टर्शियरी कोयला, कोल-बेड मीथेन, शेल गैस और रणनीतिक पेट्रोलियम भंडार।",
+              "sort_order": 5
+            },
+            {
+              "slug": "indian-ports",
+              "name": "Major Indian Ports",
+              "name_hi": "प्रमुख भारतीय बंदरगाह",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "12 Major Ports N→S order on West vs East coast, tidal Kandla, deepest Visakhapatnam, Vadhavan, and Galathea Bay.",
+              "short_note_hi": "12 प्रमुख बंदरगाहों का उत्तर-दक्षिण क्रम, कांडला, विशाखापत्तनम और वधावन।",
+              "sort_order": 6
+            },
+            {
+              "slug": "national-waterways",
+              "name": "National Waterways",
+              "name_hi": "राष्ट्रीय जलमार्ग",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "NW-1 (Ganga: Prayagraj–Haldia), NW-2 (Brahmaputra: Sadiya–Dhubri), NW-3 (West Coast Canal), NW-4, and IWAI.",
+              "short_note_hi": "NW-1 (गंगा), NW-2 (ब्रह्मपुत्र), NW-3 (केरल), NW-4 और अंतर्देशीय जलमार्ग प्राधिकरण।",
+              "sort_order": 7
+            },
+            {
+              "slug": "indian-tribes",
+              "name": "Indian Tribes (PVTGs)",
+              "name_hi": "भारतीय जनजातियाँ (PVTG)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "75 PVTGs (Odisha highest), Andaman tribes (Sentinelese, Jarawa, Onge, Shompen), Toda, Gond, Bhil, Changpa, Apatani.",
+              "short_note_hi": "75 PVTG समूह, अंडमान की जनजातियाँ (सेंटिनलीज, जारवा, शोम्पेन) और प्रमुख जनजातीय क्षेत्र।",
+              "sort_order": 8
             },
             {
               "slug": "geography-general-misc",
-              "name": "General / Miscellaneous (Geography)",
-              "name_hi": "सामान्य / विविध (भूगोल)",
+              "name": "Miscellaneous Geography",
+              "name_hi": "विविध भूगोल",
               "priority_tier": "low",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Earth motions, solstices/equinoxes, time zones, latitudes/longitudes, and miscellaneous spatial geography questions.",
-              "short_note_hi": "पृथ्वी की गतियाँ, अयनांत/विषुव, समय क्षेत्र, अक्षांश/देशांतर और विविध भूगोल प्रश्न।"
+              "short_note": "IST meridian (82.5°E — 5 states), Tropic of Cancer (8 states), extreme points of India, and time-zone logic.",
+              "short_note_hi": "मानक समय रेखा (5 राज्य), कर्क रेखा (8 राज्य) और भारत के अंतिम बिंदु।",
+              "sort_order": 9
             }
           ]
         }
@@ -584,24 +1764,94 @@
           "sort_order": 1,
           "micro_themes": [
             {
-              "slug": "ivc-vedic-buddhism-jainism",
-              "name": "Indus Valley, Vedic Age, Buddhism & Jainism",
-              "name_hi": "सिंधु घाटी, वैदिक काल, बौद्ध एवं जैन धर्म",
+              "slug": "indus-valley-civilization",
+              "name": "Indus Valley Civilization",
+              "name_hi": "सिंधु घाटी सभ्यता",
               "priority_tier": "high",
-              "sort_order": 1,
-              "is_free_sample": true,
-              "short_note": "Harappan sites & water management (Dholavira/Lothal), Buddhist Councils/Sects/Bodhisattvas, Jain Tirthankaras/Syadvada, and philosophical terms.",
-              "short_note_hi": "हड़प्पा स्थल (धोलावीरा/लोथल), बौद्ध संगीतियाँ/संप्रदाय/बोधिसत्व, जैन तीर्थंकर/स्याद्वाद और दार्शनिक शब्दावली।"
+              "is_free_sample": false,
+              "short_note": "Dholavira reservoirs, Lothal dockyard, Kalibangan ploughed field, Rakhigarhi, seals, grid planning, and absence of iron.",
+              "short_note_hi": "धोलावीरा, लोथल, कालीबंगा, राखीगढ़ी, मुहरें, नगर नियोजन और लोहे का अभाव।",
+              "sort_order": 1
             },
             {
-              "slug": "mauryan-gupta-sangam-dynasties",
-              "name": "Mauryan, Gupta, Sangam & Post-Gupta Polities",
-              "name_hi": "मौर्य, गुप्त, संगम एवं गुप्तोत्तर राजवंश",
-              "priority_tier": "high",
-              "sort_order": 2,
+              "slug": "vedic-age",
+              "name": "Vedic Age",
+              "name_hi": "वैदिक काल",
+              "priority_tier": "medium",
               "is_free_sample": false,
-              "short_note": "Ashokan Edicts & sites, Arthashastra, Satavahana/Kushana/Gupta coinage & ports, Sangam Age ports/literature, and administrative terminology.",
-              "short_note_hi": "अशोक के अभिलेख, अर्थशास्त्र, सातवाहन/कुषाण/गुप्त मुद्रा व बंदरगाह, संगम काल और प्रशासनिक शब्दावली।"
+              "short_note": "Rig Vedic (pastoral, Sabha/Samiti, no standing army) vs Later Vedic (iron plough, settled agriculture, Varna rigidity).",
+              "short_note_hi": "ऋग्वैदिक (पशुचारण, सभा/समिति) बनाम उत्तर वैदिक काल (लोहा, कृषि और वर्ण व्यवस्था)।",
+              "sort_order": 2
+            },
+            {
+              "slug": "buddhism",
+              "name": "Buddhism",
+              "name_hi": "बौद्ध धर्म",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "4 Councils, Hinayana vs Mahayana vs Vajrayana, Bodhisattvas (Avalokiteshvara, Maitreya), Paramitas, and sects.",
+              "short_note_hi": "4 बौद्ध संगीतियाँ, हीनयान/महायान/वज्रयान, बोधिसत्व और बौद्ध संप्रदाय।",
+              "sort_order": 3
+            },
+            {
+              "slug": "jainism",
+              "name": "Jainism",
+              "name_hi": "जैन धर्म",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Tirthankaras, Anekantavada/Syadvada, Digambara vs Shvetambara, universal soul doctrine, and Sallekhana.",
+              "short_note_hi": "तीर्थंकर, अनेकांतवाद/स्यादवाद, दिगंबर बनाम श्वेतांबर और जैन दर्शन।",
+              "sort_order": 4
+            },
+            {
+              "slug": "mauryan-empire",
+              "name": "Mauryan Empire",
+              "name_hi": "मौर्य साम्राज्य",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Ashokan Rock/Pillar Edicts (Maski/Gujarra Ashoka name), Dhamma, Arthashastra officials (Samaharta/Sannidhata), Megasthenes.",
+              "short_note_hi": "अशोक के अभिलेख, धम्म, अर्थशास्त्र के अधिकारी और मेगस्थनीज की इंडिका।",
+              "sort_order": 5
+            },
+            {
+              "slug": "post-mauryan-dynasties",
+              "name": "Post-Mauryan Dynasties",
+              "name_hi": "मौर्योत्तर राजवंश",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Indo-Greeks (gold coins), Shakas (Junagadh inscription), Kushanas (Kanishka, Silk Route), and Satavahanas (land grants).",
+              "short_note_hi": "हिंद-यवन, शक (जूनागढ़ अभिलेख), कुषाण (कनिष्क) और सातवाहन।",
+              "sort_order": 6
+            },
+            {
+              "slug": "sangam-age",
+              "name": "Sangam Age",
+              "name_hi": "संगम काल",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Chera–Chola–Pandya ports (Muziris, Puhar, Korkai), Five Tinais, Tolkappiyam, Silappadikaram, and Manimekalai.",
+              "short_note_hi": "चेर-चोल-पांड्य बंदरगाह (मुजिरिस, पुहार, कोरकई), पाँच तिनै और संगम साहित्य।",
+              "sort_order": 7
+            },
+            {
+              "slug": "gupta-empire",
+              "name": "Gupta Empire",
+              "name_hi": "गुप्त साम्राज्य",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Prayag Prashasti, Fa-Hien account, Agrahara land grants, Vishti forced labour, and classical science/numismatics.",
+              "short_note_hi": "प्रयाग प्रशस्ति, फाह्यान, अग्रहार भूमि अनुदान, विष्टि और गुप्तकालीन विज्ञान।",
+              "sort_order": 8
+            },
+            {
+              "slug": "post-gupta-dynasties",
+              "name": "Post-Gupta Dynasties",
+              "name_hi": "गुप्तोत्तर राजवंश",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Harshavardhana (Hiuen Tsang), Pallavas, Chalukyas, Rashtrakutas, Palas, Pratiharas, and Imperial Chola Ur/Sabha.",
+              "short_note_hi": "हर्षवर्धन, पल्लव, चालुक्य, राष्ट्रकूट, पाल-प्रतिहार और चोल स्थानीय स्वशासन।",
+              "sort_order": 9
             }
           ]
         },
@@ -612,24 +1862,74 @@
           "sort_order": 2,
           "micro_themes": [
             {
-              "slug": "delhi-sultanate-mughals-vijayanagara",
-              "name": "Delhi Sultanate, Mughals, Vijayanagara & Regional Kingdoms",
-              "name_hi": "दिल्ली सल्तनत, मुगल, विजयनगर एवं क्षेत्रीय राज्य",
+              "slug": "delhi-sultanate",
+              "name": "Delhi Sultanate",
+              "name_hi": "दिल्ली सल्तनत",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Iqta/Mansabdari/Jagirdari terms, Vijayanagara kings (Krishnadevaraya) & foreign visitors, Chola/Pallava/Deccan Sultanates, and Marathas.",
-              "short_note_hi": "इक्ता/मनसबदारी/जागीरदारी शब्दावली, विजयनगर साम्राज्य व विदेशी यात्री, चोल/पल्लव/दक्कन सल्तनत और मराठा प्रशासन।"
+              "short_note": "Iqta system, Alauddin Khalji market reforms, MBT experiments (Diwan-i-Kohi), Firoz canals, and Diwan-i-Arz/Insha.",
+              "short_note_hi": "इक्ता प्रणाली, अलाउद्दीन के बाजार सुधार, मुहम्मद तुगलक के प्रयोग और प्रमुख विभाग।",
+              "sort_order": 1
             },
             {
-              "slug": "bhakti-sufi-medieval-society",
-              "name": "Bhakti & Sufi Movements, Travellers & Terms",
-              "name_hi": "भक्ति एवं सूफी आंदोलन, विदेशी यात्री एवं शब्दावली",
-              "priority_tier": "medium",
-              "sort_order": 2,
+              "slug": "mughal-empire",
+              "name": "Mughal Empire",
+              "name_hi": "मुगल साम्राज्य",
+              "priority_tier": "high",
               "is_free_sample": false,
-              "short_note": "Chronology of Bhakti saints (Ramanuja, Kabir, Nanak, Chaitanya, Tukaram), Sufi silsilas (Chishti/Suhrawardi), and medieval economic terms.",
-              "short_note_hi": "भक्ति संतों का कालक्रम (रामानुज, कबीर, नानक, तुकाराम), सूफी सिलसिले और मध्यकालीन आर्थिक/राजस्व शब्दावली।"
+              "short_note": "Mansabdari (Zat/Sawar), Jagirdari, Todar Mal Zabti/Dahsala, Sulh-i-Kul, and provincial officials (Mir Bakshi, Amalguzar).",
+              "short_note_hi": "मनसबदारी (जात/सवार), जागीरदारी, जब्ती/दहसाला व्यवस्था और मुगल अधिकारी।",
+              "sort_order": 2
+            },
+            {
+              "slug": "vijayanagara-empire",
+              "name": "Vijayanagara Empire",
+              "name_hi": "विजयनगर साम्राज्य",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Krishnadevaraya (Ashtadiggajas, Amuktamalyada), Amara-Nayaka system, Tungabhadra canals, Hampi, and Talikota (1565).",
+              "short_note_hi": "कृष्णदेवराय (अष्टदिग्गज), अमर-नायक प्रणाली, हम्पी और तालीकोटा युद्ध।",
+              "sort_order": 3
+            },
+            {
+              "slug": "bhakti-movement",
+              "name": "Bhakti Movement",
+              "name_hi": "भक्ति आंदोलन",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Alvars vs Nayanars, Nirguna (Kabir, Nanak) vs Saguna (Mirabai, Chaitanya), Advaita/Vishishtadvaita, and Virashaivas.",
+              "short_note_hi": "अलवार बनाम नयनार, निर्गुण बनाम सगुण भक्ति, वेदांत आचार्य और वीरशैव परंपरा।",
+              "sort_order": 4
+            },
+            {
+              "slug": "sufi-traditions",
+              "name": "Sufi Traditions",
+              "name_hi": "सूफी परंपराएँ",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Chishti (aloof from state) vs Suhrawardi (state posts), Khanqah, Silsila, Sama, and Nizamuddin Auliya.",
+              "short_note_hi": "चिश्ती बनाम सुहरावर्दी सिलसिला, खानकाह, समा और राज्य के प्रति दृष्टिकोण।",
+              "sort_order": 5
+            },
+            {
+              "slug": "foreign-travellers",
+              "name": "Foreign Travellers",
+              "name_hi": "विदेशी यात्री",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Chronology & Patron–Book matching: Megasthenes, Fa-Hien, Hiuen Tsang, Al-Biruni, Ibn Battuta, Conti, Razzaq, Paes, Bernier.",
+              "short_note_hi": "यात्रियों का कालक्रम, समकालीन शासक व ग्रंथ (मेगस्थनीज, अल-बरूनी, इब्न बतूता, बर्नियर)।",
+              "sort_order": 6
+            },
+            {
+              "slug": "historical-terms",
+              "name": "Historical Terms Glossary",
+              "name_hi": "ऐतिहासिक शब्दावली",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "UPSC favourite terms: Kulyavapa, Dronavapa, Vishti, Hundi, Araghatta, Fanam, Parivrajaka, Shramana, Pattakila, Mahattara.",
+              "short_note_hi": "प्रमुख शब्द: कुल्यवाप, विष्टि, हुंडी, अरघट्ट, फणम, परिव्राजक, महत्तर और पट्टकिल।",
+              "sort_order": 7
             }
           ]
         },
@@ -640,34 +1940,124 @@
           "sort_order": 3,
           "micro_themes": [
             {
-              "slug": "british-expansion-reforms-1857",
-              "name": "British Expansion, Socio-Religious Reforms & 1857",
-              "name_hi": "ब्रिटिश विस्तार, सामाजिक-धार्मिक सुधार एवं 1857 क्रांति",
+              "slug": "british-expansion",
+              "name": "British Territorial Expansion",
+              "name_hi": "ब्रिटिश क्षेत्रीय विस्तार",
               "priority_tier": "medium",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Permanent/Ryotwari/Mahalwari settlements, European trading factories, Brahmo/Arya/Satyashodhak Samaj, tribal/peasant uprisings, and 1857.",
-              "short_note_hi": "स्थायी/रैयतवाड़ी/महालवाड़ी बंदोबस्त, सामाजिक सुधार संगठन, जनजातीय/किसान विद्रोह और 1857 का विद्रोह।"
+              "short_note": "Plassey (1757), Buxar (1764), Dual Government, Subsidiary Alliance (Wellesley), and Doctrine of Lapse (Dalhousie).",
+              "short_note_hi": "प्लासी, बक्सर, द्वैध शासन, सहायक संधि और व्यपगत का सिद्धांत।",
+              "sort_order": 1
             },
             {
-              "slug": "gandhian-era-national-movement",
-              "name": "Swadeshi, Gandhian Movements & Revolutionaries",
-              "name_hi": "स्वदेशी, गांधीवादी आंदोलन एवं क्रांतिकारी राष्ट्रवाद",
+              "slug": "british-land-revenue",
+              "name": "British Land Revenue Systems",
+              "name_hi": "ब्रिटिश भू-राजस्व व्यवस्था",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Swadeshi 1905, Champaran/Kheda, Non-Cooperation, CDM/RTC/Poona Pact, Quit India, INA/Subhas Bose, HSRA/Ghadar, and Congress Sessions.",
-              "short_note_hi": "स्वदेशी 1905, असहयोग, सविनय अवज्ञा/गोलमेज सम्मेलन/पूना पैक्ट, भारत छोड़ो आंदोलन, आजाद हिंद फौज और क्रांतिकारी संगठन।"
+              "short_note": "Compare Permanent Settlement (Cornwallis), Ryotwari (Munro/Read), Mahalwari (Holt Mackenzie), and Drain of Wealth.",
+              "short_note_hi": "स्थायी बंदोबस्त, रैयतवाड़ी, महालवाड़ी व्यवस्था की तुलना और धन निष्कासन सिद्धांत।",
+              "sort_order": 2
             },
             {
-              "slug": "constitutional-acts-governors-general",
-              "name": "Constitutional Acts (1773–1947) & Viceroys",
-              "name_hi": "संवैधानिक अधिनियम (1773–1947) एवं वायसराय",
+              "slug": "socio-religious-reforms",
+              "name": "Socio-Religious Reforms",
+              "name_hi": "सामाजिक-धार्मिक सुधार",
               "priority_tier": "high",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Regulating/Charter Acts, 1909 Morley-Minto, 1919 Dyarchy, 1935 Provincial Autonomy/Federation, Cripps/Cabinet Mission, and Education Commissions.",
-              "short_note_hi": "चार्टर अधिनियम, 1909/1919/1935 के अधिनियम, क्रिप्स/कैबिनेट मिशन, शिक्षा आयोग और प्रमुख गवर्नर-जनरल।"
+              "short_note": "Brahmo Samaj, Satyashodhak Samaj, Arya Samaj, Prarthana Samaj, Vidyasagar, Vivekananda, and Reform Legislations.",
+              "short_note_hi": "ब्रह्म समाज, सत्यशोधक समाज, आर्य समाज, विद्यासागर और समाज सुधार कानून।",
+              "sort_order": 3
+            },
+            {
+              "slug": "revolt-of-1857",
+              "name": "Revolt of 1857",
+              "name_hi": "1857 का विद्रोह",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Causes, key storm centres & leaders, military reorganisation (Peel Commission), and 1858 Queen’s Proclamation.",
+              "short_note_hi": "कारण, प्रमुख केंद्र व नेता, पील आयोग और 1858 की महारानी की उद्घोषणा।",
+              "sort_order": 4
+            },
+            {
+              "slug": "tribal-uprisings",
+              "name": "Tribal Uprisings",
+              "name_hi": "जनजातीय विद्रोह",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Santhal Hul (1855), Munda Ulgulan (Birsa Munda), Kol, Bhil, Khond, Rampa (Alluri Sitarama Raju), and Chotanagpur Tenancy Act.",
+              "short_note_hi": "संथाल हूल, मुंडा उलगुलान (बिरसा मुंडा), कोल, रंपा विद्रोह और छोटानागपुर काश्तकारी अधिनियम।",
+              "sort_order": 5
+            },
+            {
+              "slug": "peasant-movements",
+              "name": "Peasant Movements",
+              "name_hi": "किसान आंदोलन",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Indigo Revolt (1859), Pabna, Deccan Riots (1875), Moplah, Bardoli Satyagraha, All India Kisan Sabha, and Tebhaga.",
+              "short_note_hi": "नील विद्रोह, पाबना, दक्कन दंगे, बारदोली सत्याग्रह, अखिल भारतीय किसान सभा और तेभागा।",
+              "sort_order": 6
+            },
+            {
+              "slug": "swadeshi-movement",
+              "name": "Swadeshi Movement",
+              "name_hi": "स्वदेशी व प्रारंभिक राष्ट्रवाद",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Pre-INC bodies, Partition of Bengal (1905), Swadeshi & Boycott, Surat Split (1907), Home Rule League, and Lucknow Pact.",
+              "short_note_hi": "बंगाल विभाजन (1905), स्वदेशी बहिष्कार, सूरत फूट (1907), होमरूल लीग और लखनऊ समझौता।",
+              "sort_order": 7
+            },
+            {
+              "slug": "gandhian-movements",
+              "name": "Gandhian Mass Movements",
+              "name_hi": "गांधीवादी जन आंदोलन",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Champaran/Kheda/Ahmedabad, Rowlatt, NCM, Simon, Lahore 1929, CDM/Dandi, Poona Pact, Individual Satyagraha, Quit India 1942.",
+              "short_note_hi": "चंपारण, असहयोग, सविनय अवज्ञा, पूना पैक्ट, व्यक्तिगत सत्याग्रह और भारत छोड़ो (1942)।",
+              "sort_order": 8
+            },
+            {
+              "slug": "revolutionary-nationalism",
+              "name": "Revolutionary Nationalism",
+              "name_hi": "क्रांतिकारी राष्ट्रवाद",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Anushilan/Jugantar, Ghadar Party, HRA/HSRA (Bhagat Singh, Bismil), Chittagong Armoury Raid, and Congress Socialist Party.",
+              "short_note_hi": "अनुशीलन समिति, गदर पार्टी, HSRA, चटगाँव शस्त्रागार कांड और कांग्रेस सोशलिस्ट पार्टी।",
+              "sort_order": 9
+            },
+            {
+              "slug": "indian-national-army",
+              "name": "Indian National Army (INA)",
+              "name_hi": "आज़ाद हिंद फौज (INA)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Mohan Singh & Rash Behari Bose origins, Subhas Chandra Bose Provisional Govt, Imphal/Kohima, and Red Fort INA Trials.",
+              "short_note_hi": "सुभाष चंद्र बोस, आज़ाद हिंद सरकार, इंफाल-कोहिमा अभियान और लाल किला मुकदमे।",
+              "sort_order": 10
+            },
+            {
+              "slug": "constitutional-acts-modern",
+              "name": "Constitutional Acts (1773–1947)",
+              "name_hi": "संवैधानिक अधिनियम (1773–1947)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "1773, 1833, 1858, 1909 (Separate Electorates), 1919 (Provincial Dyarchy), 1935 (Provincial Autonomy/Federal), Cripps/Cabinet Mission.",
+              "short_note_hi": "1773 से 1947 तक विकास: 1909, 1919 प्रांतीय द्वैध शासन, 1935 संघीय ढाँचा और कैबिनेट मिशन।",
+              "sort_order": 11
+            },
+            {
+              "slug": "governors-general-viceroys",
+              "name": "Viceroys Policy Track",
+              "name_hi": "गवर्नर-जनरल व वायसराय नीतियाँ",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Policy attribution: Bentinck, Dalhousie, Lytton (Vernacular Press), Ripon (Ilbert Bill/Local Self-Govt), Curzon, Wavell, Mountbatten.",
+              "short_note_hi": "बेंटिंक, डलहौजी, लिटन, रिपन (इल्बर्ट बिल), कर्जन, वेवेल और माउंटबेटन।",
+              "sort_order": 12
             }
           ]
         },
@@ -678,34 +2068,114 @@
           "sort_order": 4,
           "micro_themes": [
             {
-              "slug": "temples-caves-sculpture-unesco",
-              "name": "Temples, Caves, Sculpture, Performing Arts & UNESCO",
-              "name_hi": "मंदिर, गुफाएँ, मूर्तिकला, प्रदर्शन कलाएँ एवं यूनेस्को",
+              "slug": "temple-architecture",
+              "name": "Temple Architecture",
+              "name_hi": "मंदिर वास्तुकला",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Nagara/Dravida/Vesara temples, Ajanta/Ellora/Elephanta caves, Gandhara/Mathura/Amaravati art, classical dances/music, and UNESCO WHS/ICH.",
-              "short_note_hi": "नागर/द्रविड़/वेसर मंदिर शैली, अजंता/एलोरा गुफाएँ, गांधार/मथुरा मूर्तिकला, शास्त्रीय नृत्य/संगीत और यूनेस्को विरासत।"
+              "short_note": "Nagara (Rekha-prasada, Panchayatan) vs Dravida (Vimana, Gopuram, tank) vs Vesara, Chola, and Hoysala temples.",
+              "short_note_hi": "नागर, द्रविड़ (विमान, गोपुरम) और वेसर मंदिर शैलियों के प्रमुख अंतर।",
+              "sort_order": 1
             },
             {
-              "slug": "ancient-medieval-literature-philosophy",
-              "name": "Classical Literature, Texts & Philosophical Schools",
-              "name_hi": "शास्त्रीय साहित्य, ग्रंथ एवं भारतीय दर्शन",
-              "priority_tier": "medium",
-              "sort_order": 2,
+              "slug": "rock-cut-caves",
+              "name": "Rock-Cut Caves",
+              "name_hi": "शैलकृत गुफाएँ",
+              "priority_tier": "high",
               "is_free_sample": false,
-              "short_note": "Six Astika schools (Samkhya, Yoga, Nyaya, Vaisheshika, Mimamsa, Vedanta), Sanskrit dramas (Kalidasa/Bhasa/Vishakhadatta), and classical languages.",
-              "short_note_hi": "षड्दर्शन (सांख्य, योग, न्याय, वेदांत), संस्कृत नाटक (कालिदास/भास/विशाखदत्त) और शास्त्रीय भाषाएँ।"
+              "short_note": "Barabar (Ajivikas), Ajanta (Buddhist only), Ellora (all 3 faiths, Kailasa), Elephanta, Karla/Bhaja, and Udayagiri.",
+              "short_note_hi": "बराबर (आजीवक), अजंता (केवल बौद्ध), एलोरा (तीनों धर्म) और एलीफेंटा गुफाएँ।",
+              "sort_order": 2
+            },
+            {
+              "slug": "buddhist-stupas",
+              "name": "Buddhist Stupas",
+              "name_hi": "बौद्ध स्तूप वास्तुकला",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Anda, Harmika, Yashti, Toranas, Vedika; compare Sanchi, Bharhut, Amaravati, and Nagarjunakonda stupas.",
+              "short_note_hi": "अंड, हर्मिका, तोरण; साँची, भरहुत, अमरावती और नागार्जुनकोंडा स्तूप।",
+              "sort_order": 3
+            },
+            {
+              "slug": "indian-sculpture",
+              "name": "Indian Sculpture Schools",
+              "name_hi": "भारतीय मूर्तिकला शैलियाँ",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Gandhara (Greco-Roman, grey schist) vs Mathura (red sandstone, all 3 faiths) vs Amaravati (white marble) + Chola bronzes.",
+              "short_note_hi": "गांधार, मथुरा व अमरावती मूर्तिकला की तुलना तथा चोल कांस्य मूर्तियाँ।",
+              "sort_order": 4
+            },
+            {
+              "slug": "indian-paintings",
+              "name": "Indian Paintings",
+              "name_hi": "भारतीय चित्रकला",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Ajanta/Bagh/Sittanavasal murals, Pala/Apabhramsa manuscripts, Mughal/Rajput/Pahari miniatures, and folk styles (Madhubani, Warli, Kalamkari).",
+              "short_note_hi": "अजंता भित्तिचित्र, मुगल/राजपूत/पहाड़ी लघुचित्र और लोक चित्रकला।",
+              "sort_order": 5
+            },
+            {
+              "slug": "classical-dances",
+              "name": "Classical Dances",
+              "name_hi": "शास्त्रीय नृत्य",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "8 Sangeet Natak Akademi dances (Bharatanatyam, Kathak, Kathakali, Kuchipudi, Odissi, Manipuri, Mohiniyattam, Sattriya) and key mudras.",
+              "short_note_hi": "8 शास्त्रीय नृत्य (भरतनाट्यम से सत्रिया तक), उद्गम राज्य और मुख्य विशेषताएँ।",
+              "sort_order": 6
+            },
+            {
+              "slug": "indian-classical-music",
+              "name": "Indian Classical Music",
+              "name_hi": "भारतीय शास्त्रीय संगीत",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Hindustani (Dhrupad/Khayal/Thumri, Gharanas) vs Carnatic (Kriti, Trinity: Tyagaraja/Muthuswami/Shyama Sastri).",
+              "short_note_hi": "हिंदुस्तानी (ध्रुपद/ख्याल) बनाम कर्नाटक संगीत (त्रिमूर्ति संगीतकार)।",
+              "sort_order": 7
+            },
+            {
+              "slug": "unesco-heritage",
+              "name": "UNESCO Heritage Sites",
+              "name_hi": "यूनेस्को विश्व धरोहर स्थल",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Recent Indian sites (Moidams, Hoysala, Santiniketan, Dholavira, Ramappa) and Intangible Cultural Heritage list.",
+              "short_note_hi": "नवीनतम धरोहर (मोइदाम्स, होयसल, शांतिनिकेतन, धोलावीरा) और अमूर्त विरासत।",
+              "sort_order": 8
+            },
+            {
+              "slug": "indian-philosophy",
+              "name": "Indian Philosophical Schools",
+              "name_hi": "भारतीय दर्शन (षड्दर्शन)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "6 Orthodox (Samkhya, Yoga, Nyaya, Vaisheshika, Mimamsa, Vedanta) vs 3 Heterodox (Buddhism, Jainism, Charvaka) on Vedas, Soul, God.",
+              "short_note_hi": "षड्दर्शन बनाम नास्तिक दर्शन (चार्वाक, बौद्ध, जैन) — वेद, आत्मा व ईश्वर पर मत।",
+              "sort_order": 9
+            },
+            {
+              "slug": "classical-literature",
+              "name": "Classical Literature",
+              "name_hi": "प्राचीन साहित्य व ग्रंथ",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Author–Work matching: Kalidasa, Vishakhadatta, Banabhatta, Ashvaghosha, Bhasa, Shudraka, Harsha, and Classical Languages.",
+              "short_note_hi": "प्रमुख लेखक व ग्रंथ (कालिदास, विशाखदत्त, बाणभट्ट, अश्वघोष, भास, शूद्रक) और शास्त्रीय भाषाएँ।",
+              "sort_order": 10
             },
             {
               "slug": "history-general-misc",
-              "name": "General / Miscellaneous (History & Culture)",
-              "name_hi": "सामान्य / विविध (इतिहास एवं संस्कृति)",
+              "name": "Miscellaneous History",
+              "name_hi": "विविध इतिहास व संस्कृति",
               "priority_tier": "low",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Personalities, historical chronology, coinage, inscriptions, and cultural heritage topics spanning eras.",
-              "short_note_hi": "प्रमुख व्यक्तित्व, ऐतिहासिक कालक्रम, मुद्राएँ, अभिलेख और विविध सांस्कृतिक विरासत प्रश्न।"
+              "short_note": "Modern newspapers/organisations, GI-tagged crafts, and miscellaneous cultural heritage.",
+              "short_note_hi": "आधुनिक समाचार-पत्र, संगठन, जीआई टैग और विविध सांस्कृतिक तथ्य।",
+              "sort_order": 11
             }
           ]
         }
@@ -726,24 +2196,74 @@
           "sort_order": 1,
           "micro_themes": [
             {
-              "slug": "space-isro-orbits-astronomy",
-              "name": "Space Tech, ISRO Missions, Orbits & Astrophysics",
-              "name_hi": "अंतरिक्ष प्रौद्योगिकी, इसरो मिशन, कक्षाएँ एवं खगोल भौतिकी",
+              "slug": "isro-missions",
+              "name": "ISRO Space Missions",
+              "name_hi": "इसरो अंतरिक्ष मिशन",
               "priority_tier": "high",
-              "sort_order": 1,
-              "is_free_sample": true,
-              "short_note": "PSLV/GSLV/LVM3/SSLV, LEO/GEO/Lagrange points, Aditya-L1/Chandrayaan/NavIC, JWST/Gravitational Waves, Pulsars, and Space Debris.",
-              "short_note_hi": "PSLV/GSLV/SSLV, LEO/GEO/लैग्रांज बिंदु, आदित्य-L1/चंद्रयान/नाविक, गुरुत्वाकर्षण तरंगें और अंतरिक्ष मलबा।"
+              "is_free_sample": false,
+              "short_note": "Chandrayaan, Aditya-L1 (Lagrange L1), Gaganyaan, NISAR, SpaDeX, NavIC (7 satellites), and global space probes.",
+              "short_note_hi": "चंद्रयान, आदित्य-L1, गगनयान, निसार, स्पैडेक्स और नाविक (NavIC)।",
+              "sort_order": 1
             },
             {
-              "slug": "defence-missiles-drones-nuclear",
-              "name": "Defence Tech, Missiles, Hypersonics & Nuclear Energy",
-              "name_hi": "रक्षा प्रौद्योगिकी, मिसाइलें, हाइपरसोनिक एवं परमाणु ऊर्जा",
+              "slug": "satellite-orbits",
+              "name": "Satellite Orbits",
+              "name_hi": "उपग्रह कक्षाएँ",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Ballistic vs Cruise missiles, Scramjet/Hypersonics, UAV/Drones, Submarines/Frigates, 3-stage Nuclear Programme, SMRs, and Fusion vs Fission.",
-              "short_note_hi": "बैलिस्टिक बनाम क्रूज मिसाइल, स्क्रैमजेट/हाइपरसोनिक, ड्रोन, पनडुब्बी, त्रि-चरणीय परमाणु कार्यक्रम, SMR और संलयन बनाम विखंडन।"
+              "short_note": "LEO vs MEO vs GEO vs Geosynchronous vs Sun-Synchronous Polar Orbit (SSO) and Lagrange Points (L1–L5).",
+              "short_note_hi": "LEO, MEO, GEO, सूर्य-तुल्यकालिक ध्रुवीय कक्षा (SSO) और लैग्रेंज बिंदु।",
+              "sort_order": 2
+            },
+            {
+              "slug": "launch-vehicles",
+              "name": "Launch Vehicles",
+              "name_hi": "प्रक्षेपण यान",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "PSLV (4-stage workhorse), GSLV (cryogenic), LVM3, SSLV (solid, quick turnaround), and RLV reusable launch vehicles.",
+              "short_note_hi": "PSLV, GSLV (क्रायोजेनिक), LVM3, SSLV और पुन: प्रयोज्य प्रक्षेपण यान।",
+              "sort_order": 3
+            },
+            {
+              "slug": "astrophysics",
+              "name": "Astrophysics",
+              "name_hi": "खगोल भौतिकी",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Gravitational waves (LIGO-India), Black holes, Dark Matter/Energy, Neutrinos, Solar flares/CMEs, and Exoplanets.",
+              "short_note_hi": "गुरुत्वाकर्षण तरंगें (LIGO-इंडिया), ब्लैक होल, डार्क मैटर, न्यूट्रिनो और सौर तूफान।",
+              "sort_order": 4
+            },
+            {
+              "slug": "indian-missiles",
+              "name": "Indian Missile Systems",
+              "name_hi": "भारतीय मिसाइल प्रणाली",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Ballistic (Agni, Prithvi, K-series) vs Cruise (BrahMos, Nirbhay), Ramjet vs Scramjet, Hypersonics, and BMD shield.",
+              "short_note_hi": "बैलिस्टिक बनाम क्रूज मिसाइल (ब्रह्मोस), रैमजेट/स्क्रैमजेट और हाइपरसोनिक।",
+              "sort_order": 5
+            },
+            {
+              "slug": "drones-submarines",
+              "name": "Defence Platforms",
+              "name_hi": "रक्षा मंच (पनडुब्बी व ड्रोन)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Nuclear (SSBN Arihant) vs Diesel-Electric AIP submarines (Project-75), Stealth frigates, UAVs/Loitering munitions, and EW.",
+              "short_note_hi": "परमाणु बनाम AIP पनडुब्बियाँ (प्रोजेक्ट-75), स्टील्थ युद्धपोत और ड्रोन प्रणाली।",
+              "sort_order": 6
+            },
+            {
+              "slug": "nuclear-energy",
+              "name": "Nuclear Energy",
+              "name_hi": "परमाणु ऊर्जा तकनीक",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "India’s 3-stage programme (PHWR → FBR → Thorium U-233), Fission vs Fusion (ITER/Tokamak), and Small Modular Reactors.",
+              "short_note_hi": "भारत का 3-चरणीय परमाणु कार्यक्रम, विखंडन बनाम संलयन (ITER) और SMR।",
+              "sort_order": 7
             }
           ]
         },
@@ -754,24 +2274,84 @@
           "sort_order": 2,
           "micro_themes": [
             {
-              "slug": "gene-editing-crispr-genomics",
-              "name": "Gene Editing (CRISPR), Genomics, Stem Cells & GM Crops",
-              "name_hi": "जीन एडिटिंग (CRISPR), जीनोमिक्स, स्टेम सेल एवं जीएम फसलें",
+              "slug": "crispr-gene-editing",
+              "name": "CRISPR Gene Editing",
+              "name_hi": "CRISPR जीन एडिटिंग",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "CRISPR-Cas9/Cas13, RNAi, Genome India, Mitochondrial replacement, Pronuclear transfer, Bt/DMH-11 GM crops, and Synthetic Biology.",
-              "short_note_hi": "CRISPR-Cas9, RNAi, जीनोम इंडिया, माइटोकॉन्ड्रियल प्रतिस्थापन, जीएम फसलें और सिंथेटिक बायोलॉजी।"
+              "short_note": "CRISPR-Cas9/Cas13 mechanism, SDN-1/SDN-2 (exempted) vs SDN-3 (transgenic), RNAi, and Prime/Base editing.",
+              "short_note_hi": "CRISPR-Cas9 प्रक्रिया, SDN-1/2 बनाम SDN-3 और RNA इंटरफेरेंस।",
+              "sort_order": 1
             },
             {
-              "slug": "vaccines-diseases-immunology",
-              "name": "Vaccines (mRNA), CAR-T Therapy, Pathogens & Public Health",
-              "name_hi": "टीके (mRNA), CAR-T थेरेपी, रोगजनक एवं लोक स्वास्थ्य",
+              "slug": "genomics",
+              "name": "Genomics",
+              "name_hi": "जीनोमिक्स व डीएनए तकनीक",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "mRNA/Viral-Vector/Subunit vaccines, CAR-T & Monoclonal antibodies, T-cells/B-cells, AMR, Viral vs Bacterial diseases, and Probiotics/Biofilms.",
-              "short_note_hi": "mRNA टीके, CAR-T थेरेपी, मोनोक्लोनल एंटीबॉडी, टी-सेल/बी-सेल, रोगाणुरोधी प्रतिरोध (AMR) और विषाणु/जीवाणु रोग।"
+              "short_note": "DNA vs RNA, Mitochondrial replacement (3-parent baby), Genome India Project, DNA Barcoding, and eDNA.",
+              "short_note_hi": "माइटोकॉन्ड्रियल प्रतिस्थापन, जीनोम इंडिया प्रोजेक्ट, डीएनए बारकोडिंग और eDNA।",
+              "sort_order": 2
+            },
+            {
+              "slug": "stem-cells",
+              "name": "Stem Cells",
+              "name_hi": "स्टेम सेल तकनीक",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Totipotent vs Pluripotent vs Multipotent, Embryonic vs Adult vs Induced Pluripotent Stem Cells (iPSCs), and regenerative therapy.",
+              "short_note_hi": "टोटीपोटेंट/प्लुरिपोटेंट स्टेम सेल, iPSC और पुनर्योजी चिकित्सा।",
+              "sort_order": 3
+            },
+            {
+              "slug": "gm-crops",
+              "name": "GM Crops",
+              "name_hi": "जीएम फसलें",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Bt Cotton (only commercial approval), DMH-11 GM Mustard (barnase-barstar), GEAC under EPA 1986, and Gene Drive.",
+              "short_note_hi": "बीटी कॉटन, DMH-11 जीएम सरसों और EPA 1986 के तहत GEAC की भूमिका।",
+              "sort_order": 4
+            },
+            {
+              "slug": "vaccines",
+              "name": "Vaccines",
+              "name_hi": "टीका तकनीक",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "mRNA vs Viral Vector vs Live Attenuated vs Inactivated vs Subunit/Recombinant vaccines and herd immunity.",
+              "short_note_hi": "mRNA, वायरल वेक्टर, लाइव एटेन्युएटेड और सबयूनिट टीकों में अंतर।",
+              "sort_order": 5
+            },
+            {
+              "slug": "immunology-cart",
+              "name": "Immunology (CAR-T)",
+              "name_hi": "प्रतिरक्षा विज्ञान व CAR-T थेरेपी",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Innate vs Adaptive immunity, B-cells vs T-cells, Monoclonal Antibodies, and NexCAR19 indigenous CAR-T therapy.",
+              "short_note_hi": "B-कोशिका बनाम T-कोशिका, मोनोक्लोनल एंटीबॉडी और स्वदेशी CAR-T थेरेपी।",
+              "sort_order": 6
+            },
+            {
+              "slug": "infectious-diseases",
+              "name": "Infectious Diseases",
+              "name_hi": "संक्रामक रोग व रोगाणु",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Virus vs Bacteria vs Fungi vs Protozoa disease traps, Zoonotic spillover, Neglected Tropical Diseases, and Wolbachia.",
+              "short_note_hi": "वायरस/बैक्टीरिया/प्रोटोजोआ जनित रोग, जूनोटिक रोग और वोल्बाचिया तकनीक।",
+              "sort_order": 7
+            },
+            {
+              "slug": "antimicrobial-resistance",
+              "name": "Antimicrobial Resistance (AMR)",
+              "name_hi": "एंटीमाइक्रोबियल प्रतिरोध (AMR)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Antibiotic overuse in humans/poultry (Colistin ban), Biofilms, One Health approach, and Red Line campaign.",
+              "short_note_hi": "एंटीबायोटिक दुरुपयोग (कोलिस्टिन प्रतिबंध), बायोफिल्म और वन हेल्थ दृष्टिकोण।",
+              "sort_order": 8
             }
           ]
         },
@@ -782,24 +2362,74 @@
           "sort_order": 3,
           "micro_themes": [
             {
-              "slug": "ai-quantum-semiconductors-web3",
-              "name": "AI/LLMs, Quantum Computing, Semiconductors & Web3",
-              "name_hi": "एआई/एलएलएम, क्वांटम कंप्यूटिंग, सेमीकंडक्टर एवं वेब-3",
+              "slug": "artificial-intelligence",
+              "name": "Artificial Intelligence",
+              "name_hi": "कृत्रिम बुद्धिमत्ता (AI)",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "National Quantum Mission, Qubits/Entanglement, Generative AI/LLMs, India Semiconductor Mission, Blockchain/NFTs/Web 3.0, and Supercomputing.",
-              "short_note_hi": "राष्ट्रीय क्वांटम मिशन, क्यूबिट्स, जनरेटिव एआई, सेमीकंडक्टर मिशन, ब्लॉकचेन/वेब-3 और सुपरकंप्यूटिंग।"
+              "short_note": "ML vs Deep Learning vs Generative AI/LLMs, Neural Networks, Deepfakes, Edge AI, and IndiaAI Mission.",
+              "short_note_hi": "मशीन लर्निंग, डीप लर्निंग, जनरेटिव AI/LLM, डीपफेक और इंडिया-AI मिशन।",
+              "sort_order": 1
             },
             {
-              "slug": "telecom-5g-nanotech-materials",
-              "name": "5G/6G Telecom, Robotics, Nanotechnology & Advanced Materials",
-              "name_hi": "5G/6G दूरसंचार, रोबोटिक्स, नैनोटेक्नोलॉजी एवं उन्नत सामग्री",
-              "priority_tier": "medium",
-              "sort_order": 2,
+              "slug": "quantum-computing",
+              "name": "Quantum Computing",
+              "name_hi": "क्वांटम कंप्यूटिंग",
+              "priority_tier": "high",
               "is_free_sample": false,
-              "short_note": "5G/6G, Li-Fi/RFID/NFC/Wi-Fi, Carbon Nanotubes & Graphene, Quantum Dots, Solid-State/Li-ion Batteries, Fuel Cells, and Metaverse/IoT.",
-              "short_note_hi": "5G/6G, Li-Fi/NFC, कार्बन नैनोट्यूब व ग्राफीन, क्वांटम डॉट्स, बैटरी/ईंधन सेल और रोबोटिक्स/IoT।"
+              "short_note": "Qubits, Superposition, Entanglement, Quantum Key Distribution (QKD), Post-Quantum Cryptography, and National Quantum Mission.",
+              "short_note_hi": "क्यूबिट्स, सुपरपोजिशन, एंटैंगलमेंट, QKD और राष्ट्रीय क्वांटम मिशन।",
+              "sort_order": 2
+            },
+            {
+              "slug": "semiconductors",
+              "name": "Semiconductors",
+              "name_hi": "सेमीकंडक्टर तकनीक",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Silicon vs GaN/SiC chips, Fabrication vs OSAT/ATMP, nm node scaling, EUV lithography, and India Semiconductor Mission.",
+              "short_note_hi": "सिलिकॉन बनाम GaN/SiC चिप, फैब्रिकेशन बनाम ATMP और इंडिया सेमीकंडक्टर मिशन।",
+              "sort_order": 3
+            },
+            {
+              "slug": "blockchain-web3",
+              "name": "Blockchain Technology",
+              "name_hi": "ब्लॉकचेन व वेब 3.0",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Distributed ledger immutability, Public vs Permissioned chains, Smart Contracts, NFTs, Web 3.0, and Zero-Knowledge Proofs.",
+              "short_note_hi": "वितरित लेजर, स्मार्ट कॉन्ट्रैक्ट, NFT, वेब 3.0 और ज़ीरो-नॉलेज प्रूफ।",
+              "sort_order": 4
+            },
+            {
+              "slug": "telecom-5g-6g",
+              "name": "Telecom Networks (5G)",
+              "name_hi": "दूरसंचार नेटवर्क (5G/6G)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "5G mmWave vs Sub-6 GHz, Li-Fi vs Wi-Fi, NFC vs RFID vs Bluetooth, LEO satellite internet, and VPN/Dark Web.",
+              "short_note_hi": "5G बैंड, Li-Fi बनाम Wi-Fi, NFC बनाम RFID और सैटेलाइट इंटरनेट।",
+              "sort_order": 5
+            },
+            {
+              "slug": "nanotechnology",
+              "name": "Nanotechnology",
+              "name_hi": "नैनो तकनीक",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Graphene, Carbon Nanotubes, Quantum Dots, Targeted drug delivery, Metamaterials, and Nano-fertilisers.",
+              "short_note_hi": "ग्राफीन, कार्बन नैनोट्यूब, क्वांटम डॉट्स, मेटा-मैटेरियल्स और नैनो उर्वरक।",
+              "sort_order": 6
+            },
+            {
+              "slug": "battery-technology",
+              "name": "Advanced Battery Tech",
+              "name_hi": "उन्नत बैटरी तकनीक",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Lithium-ion vs Sodium-ion vs Solid-State vs Hydrogen Fuel Cells, Energy density, and critical mineral dependence.",
+              "short_note_hi": "लिथियम-आयन बनाम सोडियम-आयन, सॉलिड-स्टेट बैटरी और हाइड्रोजन फ्यूल सेल।",
+              "sort_order": 7
             }
           ]
         },
@@ -810,24 +2440,44 @@
           "sort_order": 4,
           "micro_themes": [
             {
-              "slug": "everyday-physics-chemistry-biology",
-              "name": "Applied Physics, Chemistry & Everyday Biology",
-              "name_hi": "अनुप्रयुक्त भौतिकी, रसायन एवं दैनिक जीव विज्ञान",
+              "slug": "applied-physics",
+              "name": "Applied Physics",
+              "name_hi": "अनुप्रयुक्त भौतिकी",
               "priority_tier": "medium",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Plant vs Animal cells, Hydrogels, Catalysts/Polymers, Electromagnetic spectrum, Optics, Water chemistry, and Nobel-linked science basics.",
-              "short_note_hi": "पादप बनाम जंतु कोशिका, हाइड्रोजेल, बहुलक, विद्युत-चुंबकीय स्पेक्ट्रम, प्रकाशिकी और व्यावहारिक रसायन विज्ञान।"
+              "short_note": "Total Internal Reflection (optical fibre), EM spectrum (X-ray/UV/IR/Microwave), Doppler effect, Superconductors.",
+              "short_note_hi": "पूर्ण आंतरिक परावर्तन (ऑप्टिकल फाइबर), विद्युत चुंबकीय स्पेक्ट्रम और अतिचालकता।",
+              "sort_order": 1
+            },
+            {
+              "slug": "applied-chemistry",
+              "name": "Applied Chemistry",
+              "name_hi": "अनुप्रयुक्त रसायन विज्ञान",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Trans fats, Artificial sweeteners, PFAS/Microplastics, Bioplastics, and everyday food/industrial chemical traps.",
+              "short_note_hi": "ट्रांस फैट, कृत्रिम मिठास, PFAS/माइक्रोप्लास्टिक और बायोप्लास्टिक।",
+              "sort_order": 2
+            },
+            {
+              "slug": "everyday-biology",
+              "name": "Applied Biology",
+              "name_hi": "व्यावहारिक जीव विज्ञान",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Plant vs Animal cells, Xylem/Phloem, C3 vs C4 photosynthesis, Microbiome, Vitamins/Hormones, and Blood groups.",
+              "short_note_hi": "पादप बनाम जंतु कोशिका, जाइलम/फ्लोएम, माइक्रोबायोम और विटामिन/हार्मोन।",
+              "sort_order": 3
             },
             {
               "slug": "science-general-misc",
-              "name": "General / Miscellaneous (Science & Tech)",
-              "name_hi": "सामान्य / विविध (विज्ञान एवं प्रौद्योगिकी)",
+              "name": "Miscellaneous Science",
+              "name_hi": "विविध विज्ञान तकनीक",
               "priority_tier": "low",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Interdisciplinary science developments, scientific institutions (CERN, CSIR), and recent tech breakthroughs.",
-              "short_note_hi": "अंतर-विषयक विज्ञान विकास, वैज्ञानिक संस्थान (CERN, CSIR) और नवीनतम तकनीकी उपलब्धियाँ।"
+              "short_note": "Robotics, 3D printing, Nobel Prize science breakthroughs, and miscellaneous applied tech.",
+              "short_note_hi": "रोबोटिक्स, 3D प्रिंटिंग, नोबेल पुरस्कार विज्ञान उपलब्धियाँ और विविध तकनीक।",
+              "sort_order": 4
             }
           ]
         }
@@ -848,24 +2498,104 @@
           "sort_order": 1,
           "micro_themes": [
             {
-              "slug": "un-organs-multilateral-treaties",
-              "name": "UN Organs, Specialized Agencies & Global Treaties",
-              "name_hi": "संयुक्त राष्ट्र अंग, विशिष्ट एजेंसियाँ एवं वैश्विक संधियाँ",
+              "slug": "united-nations",
+              "name": "United Nations",
+              "name_hi": "संयुक्त राष्ट्र संघ (UN)",
               "priority_tier": "high",
-              "sort_order": 1,
-              "is_free_sample": true,
-              "short_note": "UNGA/UNSC/UNHCR/UNICEF/ISA/IAEA/WHO, Polar Code, Global Compact for Migration, UNCLOS, and India's membership status traps.",
-              "short_note_hi": "UNGA/UNSC/UNICEF/ISA/IAEA, पोलर कोड, प्रवासन वैश्विक समझौता, UNCLOS और भारत की सदस्यता से जुड़े प्रश्न।"
+              "is_free_sample": false,
+              "short_note": "UNSC vs UNGA, ICJ vs ICC (India NOT party to ICC!), WHO, FAO, UNESCO, UNEP, ILO, and UN Peacekeeping.",
+              "short_note_hi": "UNSC, ICJ बनाम ICC (भारत ICC का सदस्य नहीं), WHO, FAO, UNESCO और शांतिरक्षा।",
+              "sort_order": 1
             },
             {
-              "slug": "g20-brics-sco-quad-groupings",
-              "name": "G20, BRICS, BIMSTEC, ASEAN, SCO, NATO & Summits",
-              "name_hi": "G20, ब्रिक्स, बिम्सटेक, आसियान, SCO, नाटो एवं शिखर सम्मेलन",
+              "slug": "unclos-maritime-law",
+              "name": "UNCLOS Maritime Law",
+              "name_hi": "UNCLOS समुद्री कानून",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Membership expansion (BRICS+, G20-AU), BIMSTEC vs SAARC, Organization of Turkic States, US-EU TTC, Quad/AUKUS, and AI Action/COP Summits.",
-              "short_note_hi": "सदस्यता विस्तार (BRICS+, G20), बिम्सटेक बनाम सार्क, तुर्किक राज्य संगठन, क्वाड और प्रमुख वैश्विक शिखर सम्मेलन।"
+              "short_note": "12 nm Territorial Sea, 24 nm Contiguous Zone, 200 nm EEZ, Continental Shelf, ISA (deep seabed), and High Seas BBNJ Treaty.",
+              "short_note_hi": "12 समुद्री मील क्षेत्रीय सागर, 200 मील EEZ, ISA और हाई सीज़ BBNJ संधि।",
+              "sort_order": 2
+            },
+            {
+              "slug": "export-control-regimes",
+              "name": "Export Control Regimes",
+              "name_hi": "निर्यात नियंत्रण व्यवस्थाएँ",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "India is member of MTCR, Wassenaar Arrangement, and Australia Group — NOT yet a member of NSG; NPT vs CTBT.",
+              "short_note_hi": "भारत MTCR, वासेनार व ऑस्ट्रेलिया ग्रुप का सदस्य है, परंतु NSG का नहीं; NPT/CTBT।",
+              "sort_order": 3
+            },
+            {
+              "slug": "g20",
+              "name": "G20",
+              "name_hi": "जी-20 (G20)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Troika mechanism, African Union permanent seat, no permanent secretariat, and Global Biofuels / DPI outcomes.",
+              "short_note_hi": "ट्रोइका तंत्र, अफ्रीकी संघ की स्थायी सदस्यता और स्थायी सचिवालय का अभाव।",
+              "sort_order": 4
+            },
+            {
+              "slug": "brics",
+              "name": "BRICS",
+              "name_hi": "ब्रिक्स (BRICS+)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Expanded BRICS+ membership, New Development Bank (NDB — Shanghai, equal founding share), and Contingent Reserve Arrangement.",
+              "short_note_hi": "BRICS+ विस्तार, न्यू डेवलपमेंट बैंक (NDB) और स्थानीय मुद्रा व्यापार।",
+              "sort_order": 5
+            },
+            {
+              "slug": "quad",
+              "name": "Quad",
+              "name_hi": "क्वाड (Quad)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "India, US, Japan, Australia — non-treaty Indo-Pacific partnership, Indo-Pacific Maritime Domain Awareness (IPMDA).",
+              "short_note_hi": "भारत, अमेरिका, जापान, ऑस्ट्रेलिया — गैर-संधि हिंद-प्रशांत साझेदारी और IPMDA।",
+              "sort_order": 6
+            },
+            {
+              "slug": "sco",
+              "name": "Shanghai Cooperation Organisation (SCO)",
+              "name_hi": "शंघाई सहयोग संगठन (SCO)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "10 members including India, Pakistan, Iran, Belarus; Regional Anti-Terrorist Structure (RATS — Tashkent).",
+              "short_note_hi": "भारत, पाकिस्तान, ईरान व बेलारूस सहित 10 सदस्य और ताशकंद स्थित RATS।",
+              "sort_order": 7
+            },
+            {
+              "slug": "nato",
+              "name": "NATO",
+              "name_hi": "नाटो (NATO)",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "32 members (Finland, Sweden added), Article 5 collective defence clause, and Major Non-NATO Ally status.",
+              "short_note_hi": "32 सदस्य (फिनलैंड, स्वीडन), अनुच्छेद 5 सामूहिक रक्षा सिद्धांत।",
+              "sort_order": 8
+            },
+            {
+              "slug": "asean",
+              "name": "ASEAN",
+              "name_hi": "आसियान (ASEAN)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "10 SE Asian states + Timor-Leste (India is NOT a member — only Dialogue Partner / EAS!), Bangkok Declaration, RCEP.",
+              "short_note_hi": "दक्षिण-पूर्व एशियाई समूह (भारत सदस्य नहीं, केवल संवाद साझेदार/EAS) और RCEP।",
+              "sort_order": 9
+            },
+            {
+              "slug": "bimstec",
+              "name": "BIMSTEC",
+              "name_hi": "बिम्सटेक (BIMSTEC)",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "7 Bay of Bengal states (India, Bangladesh, Bhutan, Nepal, Sri Lanka, Myanmar, Thailand; NO Pakistan/Maldives!), Dhaka HQ.",
+              "short_note_hi": "बंगाल की खाड़ी के 7 देश (पाकिस्तान व मालदीव शामिल नहीं!) और ढाका सचिवालय।",
+              "sort_order": 10
             }
           ]
         },
@@ -876,24 +2606,44 @@
           "sort_order": 2,
           "micro_themes": [
             {
-              "slug": "india-bilateral-corridors-neighbourhood",
-              "name": "India's Neighbourhood, Connectivity Corridors & Diplomacy",
-              "name_hi": "भारत के पड़ोसी देश, संपर्क गलियारे एवं कूटनीति",
+              "slug": "india-neighbourhood",
+              "name": "India Neighbourhood Policy",
+              "name_hi": "भारत व पड़ोसी देश",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "INSTC, IMEC, Chabahar, Kaladan, India-ASEAN/Vietnam ties, UPI internationalization, FTAs, and Neighbourhood First initiatives.",
-              "short_note_hi": "INSTC, IMEC, चाबहार, कलादान परियोजना, भारत-आसियान संबंध, यूपीआई अंतर्राष्ट्रीयकरण और पड़ोसी प्रथम नीति।"
+              "short_note": "Indus Waters Treaty, Teesta/Farakka, Kalapani/Lipulekh, Bhutan/Nepal hydro links, and Sri Lanka/Maldives maritime ties.",
+              "short_note_hi": "सिंधु जल संधि, तीस्ता/कालापानी, भूटान-नेपाल जलविद्युत और श्रीलंका/मालदीव संबंध।",
+              "sort_order": 1
             },
             {
-              "slug": "global-conflicts-security-exercises",
-              "name": "Global Conflicts, West Asia/Africa & Military Exercises",
-              "name_hi": "वैश्विक संघर्ष, पश्चिम एशिया/अफ्रीका एवं सैन्य अभ्यास",
+              "slug": "connectivity-corridors",
+              "name": "Connectivity Corridors",
+              "name_hi": "वैश्विक कनेक्टिविटी कॉरिडोर",
               "priority_tier": "high",
-              "sort_order": 2,
               "is_free_sample": false,
-              "short_note": "Arab Peace Initiative, Sahel/African coups, Ukraine/Red Sea crises, Indian Armed Forces operations, and bilateral military exercises.",
-              "short_note_hi": "पश्चिम एशिया कूटनीति, साहेल/अफ्रीकी संकट, यूक्रेन/लाल सागर तनाव, भारतीय सैन्य अभियान और संयुक्त युद्धाभ्यास।"
+              "short_note": "IMEC (India–Middle East–Europe), INSTC (via Chabahar/Iran), Kaladan Multimodal (Myanmar), BBIN, and BRI/CPEC.",
+              "short_note_hi": "IMEC कॉरिडोर, INSTC (चाबहार), कालादान परियोजना (म्यांमार), BBIN और BRI/CPEC।",
+              "sort_order": 2
+            },
+            {
+              "slug": "global-conflict-hotspots",
+              "name": "Global Conflict Hotspots",
+              "name_hi": "वैश्विक संघर्ष क्षेत्र",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "West Asia (Gaza/Levant/Red Sea), Sahel coup belt & Horn of Africa, Ukraine/Black Sea, South China Sea (9-dash line).",
+              "short_note_hi": "पश्चिम एशिया, सहेल व हॉर्न ऑफ अफ्रीका, काला सागर और दक्षिण चीन सागर।",
+              "sort_order": 3
+            },
+            {
+              "slug": "military-exercises",
+              "name": "Military Exercises",
+              "name_hi": "सैन्य अभ्यास",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Country–Exercise pairs: Malabar, Yudh Abhyas, Shakti/Varuna/Garuda (France), Dharma Guardian (Japan), Surya Kiran (Nepal).",
+              "short_note_hi": "प्रमुख सैन्य अभ्यास: मालाबार, युद्ध अभ्यास, शक्ति/वरुण/गरुड़, धर्म गार्जियन और सूर्य किरण।",
+              "sort_order": 4
             }
           ]
         },
@@ -904,34 +2654,54 @@
           "sort_order": 3,
           "micro_themes": [
             {
-              "slug": "places-regions-in-news",
-              "name": "Places & Regions in News (Conflict & Resource Hotspots)",
-              "name_hi": "चर्चा में स्थान एवं क्षेत्र (संघर्ष व संसाधन केंद्र)",
+              "slug": "places-in-news-world",
+              "name": "World Places in News",
+              "name_hi": "चर्चा में रहे विश्व स्थल",
               "priority_tier": "high",
-              "sort_order": 1,
               "is_free_sample": false,
-              "short_note": "Match-the-pair favourite: conflict zones, refugee camps, disputed territories, critical-mineral regions, and European/Asian borderlands.",
-              "short_note_hi": "जोड़े मिलान के प्रमुख प्रश्न: संघर्ष क्षेत्र, शरणार्थी शिविर, विवादित क्षेत्र और महत्वपूर्ण खनिज स्थल।"
+              "short_note": "Country–Region matching for conflict, mineral, port, and climate hotspots asked in UPSC pairs questions.",
+              "short_note_hi": "संघर्ष, खनिज, बंदरगाह व जलवायु कारणों से चर्चा में रहे विश्व स्थलों का देशवार मिलान।",
+              "sort_order": 1
             },
             {
-              "slug": "reports-indices-awards-sports-ca",
-              "name": "Global Reports, Indices, Awards, Sports & National Events",
-              "name_hi": "वैश्विक रिपोर्ट, सूचकांक, पुरस्कार, खेल एवं राष्ट्रीय घटनाएँ",
-              "priority_tier": "medium",
-              "sort_order": 2,
+              "slug": "places-in-news-india",
+              "name": "India Places in News",
+              "name_hi": "चर्चा में रहे भारतीय स्थल",
+              "priority_tier": "high",
               "is_free_sample": false,
-              "short_note": "Publishing bodies of global indices, National Sports Awards, Chess Olympiad/Olympics/Laureus, Books & Authors, and flagship national schemes.",
-              "short_note_hi": "वैश्विक सूचकांक प्रकाशक संस्थाएँ, राष्ट्रीय खेल पुरस्कार, शतरंज ओलंपियाड/ओलंपिक, पुस्तकें एवं प्रमुख राष्ट्रीय पहल।"
+              "short_note": "New Ramsar sites, archaeological excavations, mineral discoveries, strategic tunnels, dams, and ports in India.",
+              "short_note_hi": "नए रामसर स्थल, पुरातत्व उत्खनन, खनिज खोज और रणनीतिक सुरंगें/बंदरगाह।",
+              "sort_order": 2
+            },
+            {
+              "slug": "global-reports-indices",
+              "name": "Global Reports",
+              "name_hi": "वैश्विक रिपोर्ट व सूचकांक",
+              "priority_tier": "high",
+              "is_free_sample": false,
+              "short_note": "Publisher matching: IMF (WEO, GFSR), World Bank (WDR, LPI), UNDP (HDI), WEF (Gender Gap), UNCTAD (WIR), SIPRI.",
+              "short_note_hi": "रिपोर्ट व प्रकाशक मिलान: IMF (WEO), विश्व बैंक (WDR), UNDP (HDI), WEF और UNCTAD।",
+              "sort_order": 3
+            },
+            {
+              "slug": "major-awards",
+              "name": "Major Awards",
+              "name_hi": "प्रमुख पुरस्कार व सम्मान",
+              "priority_tier": "medium",
+              "is_free_sample": false,
+              "short_note": "Bharat Ratna/Padma rules, Nobel Prize categories, Ramon Magsaysay, Booker, and Pritzker/Fields/Abel honours.",
+              "short_note_hi": "भारत रत्न/पद्म पुरस्कार नियम, नोबेल, बुकर और प्रमुख अंतर्राष्ट्रीय सम्मान।",
+              "sort_order": 4
             },
             {
               "slug": "ir-ca-general-misc",
-              "name": "General / Miscellaneous (IR & Current Affairs)",
-              "name_hi": "सामान्य / विविध (अंतर्राष्ट्रीय संबंध एवं समसामयिकी)",
+              "name": "Miscellaneous IR",
+              "name_hi": "विविध अंतर्राष्ट्रीय विषय",
               "priority_tier": "low",
-              "sort_order": 3,
               "is_free_sample": false,
-              "short_note": "Cross-cutting current affairs, international days, global diplomacy terms, and miscellaneous current events.",
-              "short_note_hi": "अंतर-विषयक समसामयिकी, अंतर्राष्ट्रीय दिवस, वैश्विक कूटनीति और विविध समसामयिक घटनाएँ।"
+              "short_note": "Global governance compacts, diaspora initiatives, and miscellaneous international affairs.",
+              "short_note_hi": "वैश्विक शासन पहल, प्रवासी कार्यक्रम और विविध अंतर्राष्ट्रीय विषय।",
+              "sort_order": 5
             }
           ]
         }
