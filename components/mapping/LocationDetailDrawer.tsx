@@ -388,6 +388,52 @@ function getIucnBadgeClass(iucn: string): string {
   return 'border-emerald-700/35 bg-emerald-600/12 text-emerald-800 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300';
 }
 
+
+function getGeologicalClassBadge(mountainType?: string): {
+  label: string;
+  tone: string;
+} | null {
+  if (!mountainType) return null;
+  const s = mountainType.toLowerCase();
+  if (s.includes('volcan') || s.includes('basalt') || s.includes('caldera')) {
+    return {
+      label: 'VOLCANIC',
+      tone: 'border-rose-700/35 bg-rose-700/12 text-rose-900 dark:border-rose-400/40 dark:bg-rose-500/20 dark:text-rose-200',
+    };
+  }
+  if (s.includes('block') || s.includes('horst') || s.includes('fault') || s.includes('escarpment')) {
+    return {
+      label: 'BLOCK / FAULT',
+      tone: 'border-violet-700/35 bg-violet-700/12 text-violet-900 dark:border-violet-400/40 dark:bg-violet-500/20 dark:text-violet-200',
+    };
+  }
+  if (s.includes('residual') || s.includes('relict') || s.includes('old fold') || s.includes('monadnock') || s.includes('precambrian')) {
+    return {
+      label: 'OLD FOLD · RESIDUAL',
+      tone: 'border-amber-700/35 bg-amber-700/12 text-amber-900 dark:border-amber-400/40 dark:bg-amber-500/20 dark:text-amber-200',
+    };
+  }
+  if (s.includes('fold') || s.includes('himalay') || s.includes('alpine') || s.includes('purvanchal')) {
+    return {
+      label: 'YOUNG FOLD',
+      tone: 'border-emerald-700/35 bg-emerald-700/12 text-emerald-900 dark:border-emerald-400/40 dark:bg-emerald-500/20 dark:text-emerald-200',
+    };
+  }
+  return null;
+}
+
+function getPortClassBadge(resourceType?: string): string | null {
+  if (!resourceType) return null;
+  const s = resourceType.toLowerCase();
+  if (s.includes('riverine')) return 'RIVERINE PORT';
+  if (s.includes('tidal')) return 'TIDAL PORT';
+  if (s.includes('transshipment')) return 'DEEPWATER TRANSSHIPMENT';
+  if (s.includes('artificial')) return 'ARTIFICIAL PORT';
+  if (s.includes('natural')) return 'NATURAL HARBOUR';
+  if (s.includes('private') || s.includes('non-major')) return 'PRIVATE / NON-MAJOR';
+  return null;
+}
+
 export default function LocationDetailDrawer({
   location,
   allLocations = [],
@@ -893,11 +939,21 @@ export default function LocationDetailDrawer({
                             ▲ {meta.elevation_m.toLocaleString('en-IN')} m
                           </span>
                         )}
-                        {meta.mountain_type && (
-                          <span className="rounded-md border border-amber-700/30 bg-amber-700/10 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-amber-900 dark:border-amber-400/35 dark:bg-amber-400/15 dark:text-amber-200">
-                            {meta.mountain_type}
-                          </span>
-                        )}
+                        {meta.mountain_type && (() => {
+                          const geoBadge = getGeologicalClassBadge(meta.mountain_type);
+                          return (
+                            <>
+                              {geoBadge && (
+                                <span className={`rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold tracking-wider ${geoBadge.tone}`}>
+                                  {geoBadge.label}
+                                </span>
+                              )}
+                              <span className="rounded-md border border-amber-700/30 bg-amber-700/10 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-amber-900 dark:border-amber-400/35 dark:bg-amber-400/15 dark:text-amber-200">
+                                {meta.mountain_type}
+                              </span>
+                            </>
+                          );
+                        })()}
                       </div>
                     )}
 
@@ -1045,6 +1101,13 @@ export default function LocationDetailDrawer({
                             : 'Human & Economic Dossier')}
                       </span>
 
+                      {meta.feature_type === 'port' &&
+                        getPortClassBadge(meta.resource_type) && (
+                          <span className="rounded-md border border-sky-700/35 bg-sky-700/12 px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase text-sky-900 dark:border-sky-400/40 dark:bg-sky-500/20 dark:text-sky-200">
+                            {getPortClassBadge(meta.resource_type)}
+                          </span>
+                        )}
+
                       {meta.tribe_status && (
                         <span
                           className={`rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold uppercase ${
@@ -1062,7 +1125,21 @@ export default function LocationDetailDrawer({
                       {meta.mineral_or_crop && (
                         <div className="rounded-lg border border-[#DED5C3]/90 bg-[#FBF8F1] p-2.5 dark:border-[#2E2A24] dark:bg-[#141311]">
                           <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
-                            {isHi ? 'खनिज / संसाधन' : 'Mineral / Resource'}
+                            {meta.feature_type === 'port'
+                              ? isHi
+                                ? 'कार्गो व पृष्ठप्रदेश'
+                                : 'Cargo & Hinterland'
+                              : meta.feature_type === 'corridor'
+                                ? isHi
+                                  ? 'व्यापार व उद्देश्य'
+                                  : 'Trade & Purpose'
+                                : meta.feature_type === 'waterway'
+                                  ? isHi
+                                    ? 'प्रमुख कार्गो'
+                                    : 'Key Cargo'
+                                  : isHi
+                                    ? 'खनिज / संसाधन'
+                                    : 'Mineral / Resource'}
                           </div>
                           <div className="mt-0.5 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                             {meta.mineral_or_crop}
@@ -1073,7 +1150,17 @@ export default function LocationDetailDrawer({
                       {meta.state_or_basin && (
                         <div className="rounded-lg border border-[#DED5C3]/90 bg-[#FBF8F1] p-2.5 dark:border-[#2E2A24] dark:bg-[#141311]">
                           <div className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
-                            {isHi ? 'राज्य / बेसिन' : 'State / Basin'}
+                            {meta.feature_type === 'corridor'
+                              ? isHi
+                                ? 'मार्ग व प्रमुख पड़ाव'
+                                : 'Route & Key Stops'
+                              : meta.feature_type === 'port'
+                                ? isHi
+                                  ? 'तट व स्थिति'
+                                  : 'Coast & Position'
+                                : isHi
+                                  ? 'राज्य / बेसिन'
+                                  : 'State / Basin'}
                           </div>
                           <div className="mt-0.5 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                             {meta.state_or_basin}
@@ -1086,7 +1173,13 @@ export default function LocationDetailDrawer({
                       <div className="flex items-center gap-2 rounded-lg border border-sky-700/25 bg-sky-700/[0.06] px-2.5 py-2 text-[11px] dark:border-sky-400/25 dark:bg-sky-400/10">
                         <Waves className="h-3.5 w-3.5 shrink-0 text-sky-700 dark:text-sky-300" />
                         <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
-                          {isHi ? 'नदी / तट:' : 'River / Coast:'}
+                          {meta.feature_type === 'port'
+                            ? isHi
+                              ? 'तट / जल निकाय:'
+                              : 'Coast / Waterbody:'
+                            : isHi
+                              ? 'नदी / तट:'
+                              : 'River / Coast:'}
                         </span>
                         <span className="font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                           {meta.river_or_coast}
@@ -1097,7 +1190,13 @@ export default function LocationDetailDrawer({
                     {meta.strategic_importance && (
                       <div className="rounded-lg border border-[#78350F]/20 bg-[#FBF8F1]/90 p-2.5 text-[11.5px] leading-relaxed text-[#5C564C] dark:border-[#D99B43]/25 dark:bg-[#141311]/90 dark:text-[#D5CEC2]">
                         <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#78350F] dark:text-[#FBBF24]">
-                          {isHi ? 'रणनीतिक महत्व: ' : 'Strategic Importance: '}
+                          {meta.feature_type === 'port' || meta.feature_type === 'corridor'
+                            ? isHi
+                              ? 'कनेक्टिविटी व रणनीतिक महत्व: '
+                              : 'Connectivity & Strategic Role: '
+                            : isHi
+                              ? 'रणनीतिक महत्व: '
+                              : 'Strategic Importance: '}
                         </span>
                         {meta.strategic_importance}
                       </div>

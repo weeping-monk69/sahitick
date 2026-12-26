@@ -580,7 +580,7 @@ function AtlasInlineLabels({
     if (!enabled) return [];
 
     const zoom = viewState.zoom;
-    const isZoomedIn = zoom >= 5.75;
+    const isZoomedIn = zoom >= 6.4;
 
     // Prioritize: hovered/selected > tier 1 > plateau/river/ridge > tier 2
     const prioritized = [...candidates]
@@ -599,11 +599,11 @@ function AtlasInlineLabels({
         return kindWeight[a.kind] - kindWeight[b.kind];
       });
 
-    // Lightweight screen-space bounding-box collision check (extra breathing room at world zoom 2–3)
+    // Minimalist screen-space collision check: keep map uncluttered; hover/click always reveals label
     const isLowWorldZoom = zoom <= 3.5;
-    const padX = isLowWorldZoom ? 10 : 4;
-    const padY = isLowWorldZoom ? 6 : 3;
-    const maxLabels = isLowWorldZoom ? 28 : 120;
+    const padX = isLowWorldZoom ? 18 : 14;
+    const padY = isLowWorldZoom ? 12 : 10;
+    const maxLabels = isLowWorldZoom ? 14 : zoom >= 6.5 ? 38 : 22;
     const occupied: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
     const accepted: InlineLabelCandidate[] = [];
 

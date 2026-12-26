@@ -205,9 +205,11 @@
           "Gulf of Aqaba / Israel & Gaza (East)"
         ],
         "tooltip_hook": "Triangular land bridge making Egypt transcontinental (Asia + Africa); bounded by Gulf of Suez (W) & Gulf of Aqaba (E).",
-        "tooltip_hook_hi": "मिस्र का एशियाई भाग जो अफ्रीका–एशिया सेतु है; पश्चिम में स्वेज़ की खाड़ी व पूर्व में अकाबा की खाड़ी।"
+        "tooltip_hook_hi": "मिस्र का एशियाई भाग जो अफ्रीका–एशिया सेतु है; पश्चिम में स्वेज़ की खाड़ी व पूर्व में अकाबा की खाड़ी।",
+        "mountain_type": "Fault-Block Desert Peninsula (Red Sea–Aqaba Rift)"
       },
       "quick_facts": [
+        "Geological Type: Fault-Block Desert Peninsula (Red Sea–Aqaba Rift).",
         "Triangular peninsula belonging to Egypt — the ONLY part of Egypt situated geographically in Asia (West Asia), bounded by Suez Canal/Gulf of Suez (W) and Gulf of Aqaba (E).",
         "Borders Gaza Strip (Rafah Crossing) and Israel on its northeast; Sharm el-Sheikh (COP27 host) lies at its southern tip.",
         "Southern granitic massif hosts Mount Catherine (Egypt's highest peak) and Mount Sinai."
@@ -286,9 +288,11 @@
           "Armenian Highlands (East)"
         ],
         "tooltip_hook": "Intermontane plateau of Türkiye wedged between Pontic (N) & Taurus (S) fold mountains; Lake Van & North Anatolian Fault.",
-        "tooltip_hook_hi": "तुर्किये का अंतरापर्वतीय पठार (उत्तर में पोंटिक व दक्षिण में टॉरस पर्वत); वान झील व उत्तरी अनातोलियन भ्रंश।"
+        "tooltip_hook_hi": "तुर्किये का अंतरापर्वतीय पठार (उत्तर में पोंटिक व दक्षिण में टॉरस पर्वत); वान झील व उत्तरी अनातोलियन भ्रंश।",
+        "mountain_type": "Intermontane Tectonic Plateau (Pontic–Taurus Fold Belt)"
       },
       "quick_facts": [
+        "Geological Type: Intermontane Tectonic Plateau (Pontic–Taurus Fold Belt).",
         "Classic intermontane plateau occupying Asian Türkiye, sandwiched between the Pontic Mountains (north) and Taurus Mountains (south).",
         "Hosts Lake Van (one of the world's most alkaline/saline lakes) and Lake Tuz; famed for Angora goats (mohair wool).",
         "Bounded by the seismically active North & East Anatolian Faults (epicentre of the catastrophic 2023 Türkiye–Syria earthquake)."
@@ -361,9 +365,11 @@
           "SE Türkiye"
         ],
         "tooltip_hook": "1,600 km young fold belt formed by Arabian–Eurasian collision; giant limestone anticlines trap Persian Gulf oilfields.",
-        "tooltip_hook_hi": "अरब–यूरेशियाई प्लेट टकराव से निर्मित 1,600 किमी वलित पर्वत श्रेणी; फारस की खाड़ी के तेल भंडार यहीं से संबद्ध।"
+        "tooltip_hook_hi": "अरब–यूरेशियाई प्लेट टकराव से निर्मित 1,600 किमी वलित पर्वत श्रेणी; फारस की खाड़ी के तेल भंडार यहीं से संबद्ध।",
+        "mountain_type": "Young Fold Mountain Range (Arabian–Eurasian Collision)"
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Arabian–Eurasian Collision).",
         "Stretches ~1,600 km NW→SE from Kurdistan (Türkiye–Iraq) across western Iran all the way to the Strait of Hormuz.",
         "Formed by collision of the Arabian Plate with the Eurasian Plate — parallel fold anticlines form the world's richest petroleum traps (Khuzestan/Kirkuk).",
         "Separates the Mesopotamian Plain (Tigris–Euphrates) from the arid Iranian Plateau (Elburz Mountains form Iran's northern Caspian wall)."
@@ -426,9 +432,11 @@
           "Southern Türkiye (Mediterranean Coast)"
         ],
         "tooltip_hook": "Southern rim of Anatolian Plateau (Türkiye); headwaters of the Tigris and Euphrates rivers.",
-        "tooltip_hook_hi": "अनातोलिया पठार की दक्षिणी पर्वत दीवार (तुर्किये); दजला (टाइग्रिस) व फरात (यूफ्रेट्स) नदियों का उद्गम क्षेत्र।"
+        "tooltip_hook_hi": "अनातोलिया पठार की दक्षिणी पर्वत दीवार (तुर्किये); दजला (टाइग्रिस) व फरात (यूफ्रेट्स) नदियों का उद्गम क्षेत्र।",
+        "mountain_type": "Young Fold Mountain Range (Alpine–Himalayan Belt)"
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Alpine–Himalayan Belt).",
         "Alpine-Himalayan fold belt running parallel to Türkiye's southern Mediterranean coast, separating the Anatolian Plateau from the sea.",
         "Eastern Taurus Mountains serve as the primary headwaters for BOTH the Euphrates and Tigris rivers.",
         "Cilician Gates pass through the Taurus was the historic overland highway linking Anatolia with the Levant and Mesopotamia."
@@ -1217,9 +1225,11 @@
           "Kyrgyzstan"
         ],
         "tooltip_hook": "Great Himalayan orogenic junction radiating Tian Shan, Kunlun, Karakoram, Himalayas & Hindu Kush; sits above Wakhan Corridor.",
-        "tooltip_hook_hi": "एशिया का प्रमुख पर्वतीय संगम जहाँ से हिमालय, काराकोरम, कुनलुन, तियान शान व हिंदूकुश श्रेणियाँ निकलती हैं।"
+        "tooltip_hook_hi": "एशिया का प्रमुख पर्वतीय संगम जहाँ से हिमालय, काराकोरम, कुनलुन, तियान शान व हिंदूकुश श्रेणियाँ निकलती हैं।",
+        "mountain_type": "Tectonic Mountain Knot (Convergence of Young Fold Belts)"
       },
       "quick_facts": [
+        "Geological Type: Tectonic Mountain Knot (Convergence of Young Fold Belts).",
         "High-altitude mountain junction centered in Tajikistan (\"Bam-i-Dunya\" / Roof of the World) immediately north of Ladakh and Afghanistan's Wakhan Corridor.",
         "Five great Asian mountain chains radiate from the Pamir Knot: Tian Shan (NE), Kunlun Shan (E), Karakoram & Himalayas (SE), and Hindu Kush (SW).",
         "Fedchenko Glacier in the Pamirs (Tajikistan) is the longest glacier in the world outside the polar regions (~77 km)."
@@ -1303,9 +1313,11 @@
           "Qilian & Hengduan Mts (E)"
         ],
         "tooltip_hook": "World's highest & largest intermontane plateau (\"Third Pole\", >4,500 m); summer thermal heating drives the Indian SW Monsoon & TEJ!",
-        "tooltip_hook_hi": "विश्व का सबसे ऊँचा व बड़ा पठार (\"तीसरा ध्रुव\", >4,500 मी); ग्रीष्मकालीन तापन भारतीय मानसून व TEJ को प्रेरित करता है।"
+        "tooltip_hook_hi": "विश्व का सबसे ऊँचा व बड़ा पठार (\"तीसरा ध्रुव\", >4,500 मी); ग्रीष्मकालीन तापन भारतीय मानसून व TEJ को प्रेरित करता है।",
+        "mountain_type": "Tectonic Intermontane Plateau (Collision Uplift)"
       },
       "quick_facts": [
+        "Geological Type: Tectonic Intermontane Plateau (Collision Uplift).",
         "World's largest and highest plateau (~2.5 million km², average elevation >4,500 m) enclosed between the Himalayas (south) and Kunlun Shan (north).",
         "Indian Monsoon link (UPSC favorite!): Intense summer heating of Tibet creates an upper-tropospheric Tibetan High and triggers the Tropical Easterly Jet (TEJ) pulling SW Monsoon winds over India.",
         "\"Water Tower of Asia\" / \"Third Pole\" — headwaters of Indus, Sutlej, Brahmaputra, Yangtze, Huang He, Mekong, and Salween."
@@ -1373,9 +1385,11 @@
           "Tarim Basin / Taklamakan (North)"
         ],
         "tooltip_hook": "Northern tectonic wall of the Tibetan Plateau (~3,000 km) separating Tibet from the Tarim Basin / Taklamakan Desert.",
-        "tooltip_hook_hi": "तिब्बत के पठार की उत्तरी सीमा जो तिब्बत को तारिम बेसिन / तकलामकान मरुस्थल से अलग करती है।"
+        "tooltip_hook_hi": "तिब्बत के पठार की उत्तरी सीमा जो तिब्बत को तारिम बेसिन / तकलामकान मरुस्थल से अलग करती है।",
+        "mountain_type": "Fold Mountain Range (Northern Rim of Tibetan Plateau)"
       },
       "quick_facts": [
+        "Geological Type: Fold Mountain Range (Northern Rim of Tibetan Plateau).",
         "One of Asia's longest mountain chains (~3,000 km), running east from the Pamir Knot along the northern edge of the Tibetan Plateau.",
         "Forms the southern wall of the Tarim Basin (Taklamakan Desert) — remember N→S Central/East Asia order: Altai → Tian Shan → Taklamakan → Kunlun → Tibet → Himalayas!",
         "Rich in historic Khotan nephrite jade along the ancient Silk Road."
@@ -1445,9 +1459,11 @@
           "Uzbekistan"
         ],
         "tooltip_hook": "\"Celestial Mountains\" separating Dzungarian Basin (N) from Taklamakan/Tarim Basin (S); sources Syr Darya & Ili River.",
-        "tooltip_hook_hi": "जंगेरिया बेसिन (उत्तर) व तारिम/तकलामकान (दक्षिण) को अलग करने वाली पर्वत श्रेणी; सिर दरिया का उद्गम।"
+        "tooltip_hook_hi": "जंगेरिया बेसिन (उत्तर) व तारिम/तकलामकान (दक्षिण) को अलग करने वाली पर्वत श्रेणी; सिर दरिया का उद्गम।",
+        "mountain_type": "Rejuvenated Fold & Fault-Block Range (Central Asia)"
       },
       "quick_facts": [
+        "Geological Type: Rejuvenated Fold & Fault-Block Range (Central Asia).",
         "2,500 km fold-and-fault mountain system (\"Mountains of Heaven\") spanning Kyrgyzstan, Kazakhstan, Uzbekistan, and Xinjiang (China).",
         "Separates the Tarim Basin / Taklamakan Desert (south) from the Dzungarian Basin (north); hosts Issyk-Kul (world's 2nd largest alpine lake, never freezes!).",
         "Glacial meltwater feeds the Syr Darya, Ili River (into Lake Balkhash), and Tarim River."
@@ -1513,9 +1529,11 @@
           "Kazakhstan"
         ],
         "tooltip_hook": "4-nation quad-junction (Russia, China, Mongolia, Kazakhstan); headwaters of Ob & Irtysh rivers & Denisova Cave.",
-        "tooltip_hook_hi": "रूस, चीन, मंगोलिया व कज़ाखस्तान का चौमुखा संगम; ओब व इर्तिश नदियों का उद्गम और डेनिसोवा गुफा।"
+        "tooltip_hook_hi": "रूस, चीन, मंगोलिया व कज़ाखस्तान का चौमुखा संगम; ओब व इर्तिश नदियों का उद्गम और डेनिसोवा गुफा।",
+        "mountain_type": "Rejuvenated Old Fold / Fault-Block Mountain Range"
       },
       "quick_facts": [
+        "Geological Type: Rejuvenated Old Fold / Fault-Block Mountain Range.",
         "Central/East Asian mountain range meeting at the 4-nation junction of Russia, China, Mongolia, and Kazakhstan (\"Golden Mountains of Altai\", UNESCO).",
         "Source of the great Siberian Arctic-draining Ob and Irtysh river systems.",
         "Archaeology link: Denisova Cave in the Russian Altai yielded the first fossil evidence of Denisovans (extinct archaic humans)."
@@ -1584,9 +1602,11 @@
           "Kazakhstan (South tip)"
         ],
         "tooltip_hook": "2,500 km old Hercynian fold chain running N→S from Arctic Ocean to Ural River — traditional Europe–Asia boundary; Magnitogorsk iron belt.",
-        "tooltip_hook_hi": "आर्कटिक से यूराल नदी तक उत्तर→दक्षिण फैला प्राचीन वलित पर्वत — यूरोप व एशिया की पारंपरिक सीमा।"
+        "tooltip_hook_hi": "आर्कटिक से यूराल नदी तक उत्तर→दक्षिण फैला प्राचीन वलित पर्वत — यूरोप व एशिया की पारंपरिक सीमा।",
+        "mountain_type": "Old Fold / Residual Mountain Range (Hercynian — Europe/Asia Divide)"
       },
       "quick_facts": [
+        "Geological Type: Old Fold / Residual Mountain Range (Hercynian — Europe/Asia Divide).",
         "Runs ~2,500 km North→South from the Kara Sea (Arctic Ocean) to the Kazakh steppe, forming the traditional physiographic boundary between Europe and Asia.",
         "Old eroded Hercynian (Paleozoic) fold mountains — comparable in age and mineral richness to the Appalachians and Aravallis.",
         "Mineral powerhouse: hosts iron ore (Magnitogorsk), platinum, copper, nickel, bauxite, and emeralds."
@@ -2644,9 +2664,11 @@
           "Andorra (Microstate inside range)"
         ],
         "tooltip_hook": "Natural mountain border separating France from Spain (Iberian Peninsula) between Bay of Biscay & Mediterranean Sea.",
-        "tooltip_hook_hi": "बिस्के की खाड़ी से भूमध्य सागर तक फ्रांस व स्पेन (आइबेरियाई प्रायद्वीप) के बीच प्राकृतिक पर्वतीय सीमा।"
+        "tooltip_hook_hi": "बिस्के की खाड़ी से भूमध्य सागर तक फ्रांस व स्पेन (आइबेरियाई प्रायद्वीप) के बीच प्राकृतिक पर्वतीय सीमा।",
+        "mountain_type": "Young Fold Mountain Range (Iberia–Eurasia Collision)"
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Iberia–Eurasia Collision).",
         "490 km Alpine fold mountain range running from the Bay of Biscay (Atlantic) to the Mediterranean Sea, forming the natural border between France and Spain.",
         "Separates the Iberian Peninsula from the rest of continental Europe and cradles the landlocked microstate of Andorra.",
         "Highest peak is Pico de Aneto (3,404 m) in Spain."
@@ -2718,9 +2740,11 @@
           "Serbia"
         ],
         "tooltip_hook": "1,500 km crescent arc enclosing the Pannonian/Hungarian Plain (Puszta); Europe's largest brown bear & wolf stronghold.",
-        "tooltip_hook_hi": "हंगरी के पुज़्टा मैदान को घेरने वाला 1,500 किमी पर्वतीय चाप (रोमानिया, यूक्रेन, पोलैंड, स्लोवाकिया)।"
+        "tooltip_hook_hi": "हंगरी के पुज़्टा मैदान को घेरने वाला 1,500 किमी पर्वतीय चाप (रोमानिया, यूक्रेन, पोलैंड, स्लोवाकिया)।",
+        "mountain_type": "Young Fold Mountain Range (Alpine Arc)"
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Alpine Arc).",
         "1,500 km crescent-shaped Alpine fold system across Central & Eastern Europe (over half lies in Romania — Transylvanian Alps).",
         "Encloses the fertile Pannonian Basin (Hungarian Plain / Puszta); pierced by the Danube River at the dramatic Iron Gate gorge (Romania–Serbia).",
         "Hosts Europe's largest remaining old-growth forests and populations of brown bears, grey wolves, and Eurasian lynx."
@@ -2787,9 +2811,11 @@
           "San Marino"
         ],
         "tooltip_hook": "1,200 km geological backbone of the Italian Peninsula dividing Tyrrhenian (W) & Adriatic (E) coasts; active seismic/volcanic zone.",
-        "tooltip_hook_hi": "इतालवी प्रायद्वीप की 1,200 किमी लंबी मेरुदंड पर्वत श्रेणी जो एड्रियाटिक व टाइरेनियन तटों को विभाजित करती है।"
+        "tooltip_hook_hi": "इतालवी प्रायद्वीप की 1,200 किमी लंबी मेरुदंड पर्वत श्रेणी जो एड्रियाटिक व टाइरेनियन तटों को विभाजित करती है।",
+        "mountain_type": "Young Fold Mountain Range (Italian Peninsula Spine)"
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Italian Peninsula Spine).",
         "Forms the 1,200 km NW→SE backbone of the Italian Peninsula from Liguria down to Calabria (continuing across Strait of Messina into Sicily).",
         "Divides Italy's Adriatic and Tyrrhenian watersheds; sources the Tiber (Rome) and Arno (Florence) rivers.",
         "Tectonically active limestone/flysch fold belt flanked by active volcanoes (Vesuvius, Stromboli, Etna) along the Tyrrhenian margin."
@@ -2861,9 +2887,11 @@
           "Armenia"
         ],
         "tooltip_hook": "Europe–Asia divide stretching strictly between Black Sea & Caspian Sea; Mount Elbrus (5,642 m, Russia) is Europe's HIGHEST peak (higher than Mont Blanc!).",
-        "tooltip_hook_hi": "काला सागर व कैस्पियन सागर के मध्य यूरोप–एशिया सीमा; माउंट एल्ब्रस (5,642 मी) यूरोप का सर्वोच्च शिखर।"
+        "tooltip_hook_hi": "काला सागर व कैस्पियन सागर के मध्य यूरोप–एशिया सीमा; माउंट एल्ब्रस (5,642 मी) यूरोप का सर्वोच्च शिखर।",
+        "mountain_type": "Young Fold Mountain Range (with Dormant Volcanic Peak Elbrus)"
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (with Dormant Volcanic Peak Elbrus).",
         "Stretches ~1,100 km NW→SE directly between the Black Sea (west) and Caspian Sea (east), forming the southern Europe–Asia boundary.",
         "UPSC trap: Mount Elbrus (5,642 m, dormant twin-cone volcano in Russia's Greater Caucasus) is EUROPE'S HIGHEST PEAK — taller than Mont Blanc (4,808 m in the Alps)!",
         "Lesser Caucasus to the south hosts the Nagorno-Karabakh / Armenia–Azerbaijan geopolitical region and Baku–Tbilisi–Ceyhan oil pipeline."
@@ -2932,9 +2960,11 @@
           "Northern Finland"
         ],
         "tooltip_hook": "Ancient Caledonian fold belt along Norway–Sweden border; Pleistocene glaciers carved Norway's iconic drowned coastal FJORDS.",
-        "tooltip_hook_hi": "नॉर्वे–स्वीडन सीमा पर प्राचीन कैलेडोनियन पर्वत; हिमनद अपरदन से नॉर्वे के प्रसिद्ध फियोर्ड तट बने।"
+        "tooltip_hook_hi": "नॉर्वे–स्वीडन सीमा पर प्राचीन कैलेडोनियन पर्वत; हिमनद अपरदन से नॉर्वे के प्रसिद्ध फियोर्ड तट बने।",
+        "mountain_type": "Old Fold / Residual Mountain Range (Caledonian)"
       },
       "quick_facts": [
+        "Geological Type: Old Fold / Residual Mountain Range (Caledonian).",
         "Ancient Caledonian mountain chain running ~1,700 km along the Scandinavian Peninsula, forming most of the Norway–Sweden border.",
         "Geomorphology classic: Steep Atlantic slopes heavily sculpted by Quaternary glaciers created Norway's deep drowned glacial valleys known as FJORDS (e.g., Sognefjord).",
         "Warm North Atlantic Drift brings heavy orographic rain/snow on the Norwegian side, powering ~90%+ hydropower electricity in Norway."
@@ -4154,9 +4184,11 @@
           "Tunisia (Maghreb)"
         ],
         "tooltip_hook": "Africa's ONLY young Alpine fold mountain chain (2,500 km across Morocco–Algeria–Tunisia); separates Mediterranean coast from Sahara.",
-        "tooltip_hook_hi": "अफ्रीका की एकमात्र नवीन अल्पाइन वलित पर्वत श्रेणी (मोरक्को–अल्जीरिया–ट्यूनीशिया); भूमध्य तट को सहारा से अलग करती है।"
+        "tooltip_hook_hi": "अफ्रीका की एकमात्र नवीन अल्पाइन वलित पर्वत श्रेणी (मोरक्को–अल्जीरिया–ट्यूनीशिया); भूमध्य तट को सहारा से अलग करती है।",
+        "mountain_type": "Young Fold Mountain Range (Africa–Eurasia Collision)"
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Africa–Eurasia Collision).",
         "Stretches ~2,500 km SW→NE across the Maghreb (Morocco, Algeria, Tunisia), separating the fertile Mediterranean/Atlantic coasts from the hyper-arid Sahara Desert.",
         "Africa's ONLY young Alpine fold mountain chain (formed by African–Eurasian plate convergence); highest peak is Mount Toubkal (4,167 m, Morocco).",
         "Rich in phosphates (Morocco holds >70% of world's phosphate reserves!), iron ore, and lead-zinc."
@@ -4197,9 +4229,11 @@
           "Bisected by East African Rift (Afar Triangle)"
         ],
         "tooltip_hook": "\"Roof of Africa\" volcanic basalt trap plateau; Lake Tana sources the Blue Nile (85% of Nile water + GERD Dam) & Coffea arabica origin.",
-        "tooltip_hook_hi": "\"अफ्रीका की छत\" ज्वालामुखीय पठार; ताना झील से नीली नील का उद्गम (नील का 85% जल व GERD बांध); अरेबिका कॉफ़ी का मूल स्थान।"
+        "tooltip_hook_hi": "\"अफ्रीका की छत\" ज्वालामुखीय पठार; ताना झील से नीली नील का उद्गम (नील का 85% जल व GERD बांध); अरेबिका कॉफ़ी का मूल स्थान।",
+        "mountain_type": "Volcanic Flood-Basalt Dome Plateau (East African Rift)"
       },
       "quick_facts": [
+        "Geological Type: Volcanic Flood-Basalt Dome Plateau (East African Rift).",
         "Massive volcanic flood-basalt plateau (\"Roof of Africa\", >80% of Africa's land above 3,000 m), bisected diagonally by the Main Ethiopian Rift into the Afar Triple Junction.",
         "Hosts Lake Tana — source of the Blue Nile (Abbay), which supplies ~85% of the Nile River's water and hosts the Grand Ethiopian Renaissance Dam (GERD).",
         "Botanical origin of Coffea arabica (Arabica coffee) and home to the endemic Ethiopian Wolf and Gelada baboon."
@@ -4259,9 +4293,11 @@
           "Lesotho (Enclave Mountain Kingdom)"
         ],
         "tooltip_hook": "Southern Africa's Great Escarpment (\"Dragon Mountains\") walling off the Velds plateau; sources the Orange River & Tugela Falls.",
-        "tooltip_hook_hi": "दक्षिणी अफ्रीका का महान कगार (दक्षिण अफ्रीका व लेसोथो); ऑरेंज नदी का उद्गम और वेल्ड्स पठार की पूर्वी दीवार।"
+        "tooltip_hook_hi": "दक्षिणी अफ्रीका का महान कगार (दक्षिण अफ्रीका व लेसोथो); ऑरेंज नदी का उद्गम और वेल्ड्स पठार की पूर्वी दीवार।",
+        "mountain_type": "Great Escarpment / Residual Basalt-Capped Mountains"
       },
       "quick_facts": [
+        "Geological Type: Great Escarpment / Residual Basalt-Capped Mountains.",
         "Highest segment of Southern Africa's Great Escarpment (~1,000 km), separating the humid Indian Ocean Natal coast from the interior Highveld plateau.",
         "Cradles the landlocked mountain kingdom of Lesotho (only independent state in the world wholly above 1,000 m!) and sources the Orange River.",
         "Blocks moisture from the warm Agulhas Current, creating a sharp rain-shadow gradient westward toward the Kalahari."
@@ -4298,9 +4334,11 @@
           "NE Tanzania (Just south of Kenya border & Equator)"
         ],
         "tooltip_hook": "Africa's HIGHEST peak (5,895 m, Tanzania) & world's tallest free-standing dormant stratovolcano; equatorial glaciers rapidly retreating.",
-        "tooltip_hook_hi": "अफ्रीका का सर्वोच्च शिखर (5,895 मी, तंजानिया) और विश्व का सबसे ऊँचा स्वतंत्र सुसुप्त ज्वालामुखी पर्वत।"
+        "tooltip_hook_hi": "अफ्रीका का सर्वोच्च शिखर (5,895 मी, तंजानिया) और विश्व का सबसे ऊँचा स्वतंत्र सुसुप्त ज्वालामुखी पर्वत।",
+        "mountain_type": "Volcanic Mountain (Dormant Stratovolcano — Free-Standing)"
       },
       "quick_facts": [
+        "Geological Type: Volcanic Mountain (Dormant Stratovolcano — Free-Standing).",
         "Africa's highest mountain (5,895 m — Uhuru Peak on Kibo cone) and the world's tallest free-standing (non-range) mountain, located wholly in NE TANZANIA.",
         "Dormant stratovolcano formed along the Eastern Rift Valley with 3 volcanic cones: Kibo (dormant), Mawenzi, and Shira (extinct).",
         "Climate change icon: Situated only ~330 km south of the Equator yet capped by glaciers that have lost >85% of their ice area since 1912."
@@ -5340,9 +5378,11 @@
           "SE Canada (Newfoundland)"
         ],
         "tooltip_hook": "Ancient Paleozoic eroded fold mountains (Blue Ridge, Alleghenies) rich in Pittsburgh anthracite & bituminous coal; \"Fall Line\" hydro cities.",
-        "tooltip_hook_hi": "पूर्वी अमेरिका के प्राचीन अवशिष्ट वलित पर्वत; पिट्सबर्ग कोयला भंडार और \"फ़ॉल लाइन\" जलप्रपात नगरों हेतु प्रसिद्ध।"
+        "tooltip_hook_hi": "पूर्वी अमेरिका के प्राचीन अवशिष्ट वलित पर्वत; पिट्सबर्ग कोयला भंडार और \"फ़ॉल लाइन\" जलप्रपात नगरों हेतु प्रसिद्ध।",
+        "mountain_type": "Old Fold / Residual Mountain Range (Caledonian–Hercynian)"
       },
       "quick_facts": [
+        "Geological Type: Old Fold / Residual Mountain Range (Caledonian–Hercynian).",
         "Old eroded Paleozoic (Caledonian–Hercynian) fold mountains stretching ~2,400 km SW→NE along eastern North America — geological sibling of the Scottish Highlands & Urals (from Pangaea!).",
         "Hosts vast Carboniferous coal seams (Pennsylvania anthracite & West Virginia bituminous) that fueled Pittsburgh's \"Steel City\" era.",
         "Its eastern Piedmont edge forms the \"Fall Line\" where rapids powered early American textile/industrial cities (Philadelphia, Baltimore, Washington DC, Richmond)."
@@ -5406,9 +5446,11 @@
           "Great Basin & Mojave Desert (East)"
         ],
         "tooltip_hook": "World's classic textbook FAULT-BLOCK MOUNTAIN (batholith tilt-block); rain shadow creates Great Basin & Death Valley (Mojave)!",
-        "tooltip_hook_hi": "विश्व का प्रसिद्ध \"ब्लॉक पर्वत\" उदाहरण (कैलिफ़ोर्निया); इसके वृष्टि-छाया क्षेत्र में ग्रेट बेसिन व मोजावे (डेथ वैली) स्थित हैं।"
+        "tooltip_hook_hi": "विश्व का प्रसिद्ध \"ब्लॉक पर्वत\" उदाहरण (कैलिफ़ोर्निया); इसके वृष्टि-छाया क्षेत्र में ग्रेट बेसिन व मोजावे (डेथ वैली) स्थित हैं।",
+        "mountain_type": "Block Mountain (Tilted Fault-Block Horst — USA)"
       },
       "quick_facts": [
+        "Geological Type: Block Mountain (Tilted Fault-Block Horst — USA).",
         "Textbook geomorphology example of a FAULT-BLOCK MOUNTAIN (exposed granitic batholith uplifted along its steep eastern fault scarp).",
         "Hosts Mount Whitney (4,421 m — highest peak in the contiguous 48 US states), Yosemite National Park, Lake Tahoe, and Giant Sequoia groves.",
         "Blocks moist Pacific Westerlies, producing an extreme rain shadow to its east (Great Basin Desert & Death Valley — lowest point in N. America at -86 m!)."
@@ -5475,9 +5517,11 @@
           "British Columbia (Canada)"
         ],
         "tooltip_hook": "Active Pacific Ring of Fire volcanic arc (Mt St. Helens, Mt Rainier, Crater Lake) formed by subduction of the Juan de Fuca Plate!",
-        "tooltip_hook_hi": "जुआन डी फूका प्लेट के क्षेपण से निर्मित सक्रिय ज्वालामुखीय श्रेणी (माउंट सेंट हेलेंस, माउंट रेनियर, क्रेटर लेक)।"
+        "tooltip_hook_hi": "जुआन डी फूका प्लेट के क्षेपण से निर्मित सक्रिय ज्वालामुखीय श्रेणी (माउंट सेंट हेलेंस, माउंट रेनियर, क्रेटर लेक)।",
+        "mountain_type": "Volcanic Arc Mountain Range (Subduction Stratovolcanoes)"
       },
       "quick_facts": [
+        "Geological Type: Volcanic Arc Mountain Range (Subduction Stratovolcanoes).",
         "Major Pacific Ring of Fire volcanic mountain arc (~1,100 km) stretching from British Columbia (Canada) through Washington & Oregon to northern California.",
         "Plate Tectonics UPSC gem: Created by oceanic subduction of the small JUAN DE FUCA PLATE beneath the North American Plate (Cascadia Subduction Zone).",
         "Contains active stratovolcanoes Mount Rainier, Mount St. Helens (famous 1980 explosive eruption), Mount Hood, and Crater Lake (caldera)."
@@ -5514,9 +5558,11 @@
           "South-Central Alaska (USA)"
         ],
         "tooltip_hook": "Hosts DENALI / Mt McKinley (6,190 m) — the HIGHEST peak in North America & highest vertical base-to-peak rise on land!",
-        "tooltip_hook_hi": "उत्तरी अमेरिका का सर्वोच्च शिखर माउंट डेनाली / मैकिनले (6,190 मी) इसी श्रेणी में स्थित है।"
+        "tooltip_hook_hi": "उत्तरी अमेरिका का सर्वोच्च शिखर माउंट डेनाली / मैकिनले (6,190 मी) इसी श्रेणी में स्थित है।",
+        "mountain_type": "Young Fold & Plutonic Mountain Range"
       },
       "quick_facts": [
+        "Geological Type: Young Fold & Plutonic Mountain Range.",
         "650 km arc-shaped cordillera in south-central Alaska formed by Pacific–North American plate convergence along the Denali Fault.",
         "Crowned by DENALI (formerly Mount McKinley, 6,190 m) — the highest mountain peak in North America.",
         "Forms a stark climatic barrier separating wet maritime southern Alaska (Gulf of Alaska) from the bitterly cold continental Yukon interior."
@@ -5555,9 +5601,11 @@
           "New Mexico (Four Corners)"
         ],
         "tooltip_hook": "Classic arid intermontane plateau (\"Red Rock Country\") famed for mesas, buttes, Monument Valley & the Grand Canyon.",
-        "tooltip_hook_hi": "दक्षिण-पश्चिमी अमेरिका का अंतरापर्वतीय पठार — मेसा, ब्यूट, मॉन्यूमेंट वैली व ग्रैंड कैन्यन के लिए प्रसिद्ध।"
+        "tooltip_hook_hi": "दक्षिण-पश्चिमी अमेरिका का अंतरापर्वतीय पठार — मेसा, ब्यूट, मॉन्यूमेंट वैली व ग्रैंड कैन्यन के लिए प्रसिद्ध।",
+        "mountain_type": "Uplifted Sedimentary Tableland Plateau (Grand Canyon)"
       },
       "quick_facts": [
+        "Geological Type: Uplifted Sedimentary Tableland Plateau (Grand Canyon).",
         "Classic intermontane plateau (~337,000 km²) centered on the US Four Corners (Utah, Colorado, Arizona, New Mexico) between the Rockies and Great Basin.",
         "Textbook arid-landform showcase: deeply incised canyons (Grand Canyon), flat-topped mesas, buttes, and natural sandstone arches (Arches, Bryce, Zion National Parks).",
         "Rich in uranium, coal, and oil-shale reserves."
@@ -5595,9 +5643,11 @@
           "Trans-Mexican Volcanic Belt (South)"
         ],
         "tooltip_hook": "Intermontane plateau wedged between Sierra Madre Occidental (W) & Oriental (E); makes Mexico the WORLD'S #1 SILVER PRODUCER!",
-        "tooltip_hook_hi": "सिएरा माद्रे ऑक्सीडेंटल (प.) व ओरिएंटल (पू.) के मध्य अंतरापर्वतीय पठार; मेक्सिको को विश्व का #1 चाँदी उत्पादक बनाता है।"
+        "tooltip_hook_hi": "सिएरा माद्रे ऑक्सीडेंटल (प.) व ओरिएंटल (पू.) के मध्य अंतरापर्वतीय पठार; मेक्सिको को विश्व का #1 चाँदी उत्पादक बनाता है।",
+        "mountain_type": "Intermontane Volcanic–Sedimentary Plateau"
       },
       "quick_facts": [
+        "Geological Type: Intermontane Volcanic–Sedimentary Plateau.",
         "Large arid-to-temperate intermontane plateau occupying northern & central Mexico between the Sierra Madre Occidental (west) and Sierra Madre Oriental (east).",
         "Mineral Geography classic: Hosts world-class silver mines (Chihuahua, Zacatecas, Guanajuato) making MEXICO the world's #1 silver producer!",
         "Its southern volcanic basin (Valley of Mexico, ~2,240 m) hosts Mexico City and active volcano Popocatépetl."
@@ -6200,9 +6250,11 @@
           "Brazil (Mato Grosso, Minas Gerais, São Paulo, Bahia)"
         ],
         "tooltip_hook": "Ancient Precambrian shield covering >50% of Brazil; famed for Terra Roxa coffee soils (fazendas), Campos savanna & Minas Gerais iron ore!",
-        "tooltip_hook_hi": "ब्राज़ील के आधे से अधिक भाग में फैला प्राचीन शील्ड पठार; \"टेरा रोक्सा\" कॉफ़ी मिट्टी, कैम्पोस घास व लौह अयस्क हेतु प्रसिद्ध।"
+        "tooltip_hook_hi": "ब्राज़ील के आधे से अधिक भाग में फैला प्राचीन शील्ड पठार; \"टेरा रोक्सा\" कॉफ़ी मिट्टी, कैम्पोस घास व लौह अयस्क हेतु प्रसिद्ध।",
+        "mountain_type": "Ancient Precambrian Shield / Residual Plateau"
       },
       "quick_facts": [
+        "Geological Type: Ancient Precambrian Shield / Residual Plateau.",
         "Vast ancient Precambrian crystalline shield & basaltic lava plateau covering over half of Brazil, ending sharply at the Atlantic \"Great Escarpment\" (Serra do Mar).",
         "Agriculture classic: Decomposed basalt yields dark-red fertile TERRA ROXA soil, making Brazil the world's #1 coffee producer (São Paulo / Santos \"Coffee Port\").",
         "Mineral powerhouse: Minas Gerais (\"General Mines\") holds colossal iron ore (Itabira), manganese, bauxite, and gold reserves; hosts capital Brasília."
@@ -6244,9 +6296,11 @@
           "Northern Brazil"
         ],
         "tooltip_hook": "1.7-billion-year-old Precambrian shield between Orinoco & Amazon; famed for sheer flat-top TEPUIS (Mt Roraima), Angel Falls & bauxite.",
-        "tooltip_hook_hi": "ओरिनोको व अमेज़न के मध्य प्राचीन शील्ड पठार; माउंट रोराइमा (टेपुई), एंजेल जलप्रपात और बॉक्साइट भंडार हेतु प्रसिद्ध।"
+        "tooltip_hook_hi": "ओरिनोको व अमेज़न के मध्य प्राचीन शील्ड पठार; माउंट रोराइमा (टेपुई), एंजेल जलप्रपात और बॉक्साइट भंडार हेतु प्रसिद्ध।",
+        "mountain_type": "Ancient Precambrian Shield Plateau (Tepuis)"
       },
       "quick_facts": [
+        "Geological Type: Ancient Precambrian Shield Plateau (Tepuis).",
         "Ancient Precambrian shield (~1.7 billion years old) located between the Orinoco Basin (north) and Amazon Basin (south) across Venezuela, Guyana, Suriname, and northern Brazil.",
         "Famous for dramatic sheer-sided tabletop sandstone plateaus called TEPUIS (Mount Roraima & Auyán-tepui, from which Angel Falls plunges 979 m!).",
         "Rich in bauxite (Guyana & Suriname), gold, diamonds, and iron ore; offshore Guyana (Essequibo/Stabroek block) is in news for massive oil discoveries & Venezuela territorial dispute."
@@ -6285,9 +6339,11 @@
           "Bolivia, Peru, Chile, Argentina"
         ],
         "tooltip_hook": "World's 2nd-largest high-altitude intermontane plateau (after Tibet, ~3,750 m); hosts Lake Titicaca, Salar de Uyuni (Lithium) & Potosí tin/silver!",
-        "tooltip_hook_hi": "तिब्बत के बाद विश्व का दूसरा सबसे विस्तृत उच्च अंतरापर्वतीय पठार (~3,750 मी); टिटिकाका झील व सालार डी उयूनी (लिथियम) यहीं हैं।"
+        "tooltip_hook_hi": "तिब्बत के बाद विश्व का दूसरा सबसे विस्तृत उच्च अंतरापर्वतीय पठार (~3,750 मी); टिटिकाका झील व सालार डी उयूनी (लिथियम) यहीं हैं।",
+        "mountain_type": "Intermontane Endorheic Plateau (Andean Fold Belt)"
       },
       "quick_facts": [
+        "Geological Type: Intermontane Endorheic Plateau (Andean Fold Belt).",
         "World's SECOND-LARGEST high-altitude intermontane plateau after Tibet (~3,750 m avg), enclosed between the Western and Eastern Cordilleras of the Central Andes.",
         "Endorheic basin containing Lake Titicaca (north) and SALAR DE UYUNI (world's largest salt flat & anchor of the ABC Lithium Triangle!).",
         "Historically famous for Potosí silver & Bolivian tin belt; hosts La Paz (world's highest administrative capital city)."
@@ -6640,9 +6696,11 @@
           "Victoria (Australian Alps)"
         ],
         "tooltip_hook": "3,500 km cordillera parallel to Australia's East Coast (Mt Kosciuszko); blocks SE Trade Winds, creating Australia's arid interior Outback!",
-        "tooltip_hook_hi": "ऑस्ट्रेलिया के पूर्वी तट के समानांतर 3,500 किमी पर्वत श्रेणी (सर्वोच्च शिखर कोसियुस्को); आंतरिक शुष्क आउटबैक का कारण।"
+        "tooltip_hook_hi": "ऑस्ट्रेलिया के पूर्वी तट के समानांतर 3,500 किमी पर्वत श्रेणी (सर्वोच्च शिखर कोसियुस्को); आंतरिक शुष्क आउटबैक का कारण।",
+        "mountain_type": "Old Fold / Residual Mountain Range & Escarpment"
       },
       "quick_facts": [
+        "Geological Type: Old Fold / Residual Mountain Range & Escarpment.",
         "Australia's longest mountain chain (~3,500 km), running from Cape York (Queensland) through the Blue Mountains (NSW) to the Australian Alps (Victoria).",
         "Crowned by Mount Kosciuszko (2,228 m — highest peak on mainland Australia); sources the Murray–Darling river system on its western flank.",
         "Climatic wall: Traps moist SE Trade Winds & East Australian Current rain along the narrow coastal strip (Sydney, Brisbane), casting a vast rain shadow over interior Australia."
@@ -6717,9 +6775,11 @@
           "Northern Territory"
         ],
         "tooltip_hook": "World's LARGEST & deepest confined artesian groundwater basin (~22% of Australia); pressurized water rises naturally to sustain Outback cattle/sheep!",
-        "tooltip_hook_hi": "विश्व का सबसे बड़ा व गहरा संरुद्ध (आर्टेशियन) भूजल बेसिन (~22% ऑस्ट्रेलिया); शुष्क आउटबैक पशुपालन का जीवन स्रोत।"
+        "tooltip_hook_hi": "विश्व का सबसे बड़ा व गहरा संरुद्ध (आर्टेशियन) भूजल बेसिन (~22% ऑस्ट्रेलिया); शुष्क आउटबैक पशुपालन का जीवन स्रोत।",
+        "mountain_type": "Confined Sedimentary Aquifer Basin (Structural)"
       },
       "quick_facts": [
+        "Geological Type: Confined Sedimentary Aquifer Basin (Structural).",
         "World's LARGEST and deepest artesian groundwater aquifer (~1.7 million km², ~22% of the Australian continent) spanning Queensland, NSW, SA, and NT.",
         "Recharged by rainfall percolating into tilted porous sandstone layers along the western edge of the Great Dividing Range — hydrostatic pressure forces water naturally to the surface via artesian bores!",
         "Sole reliable freshwater source enabling sheep & cattle pastoralism across Australia's arid interior."

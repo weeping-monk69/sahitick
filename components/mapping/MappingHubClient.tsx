@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
@@ -188,6 +188,71 @@ function getDefaultLayersForTab(
   return picked.size > 0 ? picked : populated;
 }
 
+
+type MountainTypeFilter = 'all' | 'fold' | 'block' | 'residual' | 'volcanic';
+type PortTypeFilter = 'all' | 'natural' | 'artificial' | 'tidal' | 'riverine';
+
+function matchesMountainTypeFilter(
+  loc: { sub_category: string; metadata?: { mountain_type?: string | null; feature_type?: string | null; resource_type?: string | null } | null },
+  filter: MountainTypeFilter
+): boolean {
+  if (filter === 'all') return true;
+  if (
+    loc.sub_category !== 'mountains_passes' &&
+    loc.sub_category !== 'world_mountains_plateaus'
+  ) {
+    return true;
+  }
+  const mt = String(loc.metadata?.mountain_type ?? '').toLowerCase();
+  if (!mt) return false;
+  if (filter === 'volcanic') {
+    return mt.includes('volcan') || mt.includes('basalt') || mt.includes('caldera');
+  }
+  if (filter === 'block') {
+    return (
+      mt.includes('block') ||
+      mt.includes('horst') ||
+      mt.includes('fault') ||
+      mt.includes('escarpment')
+    );
+  }
+  if (filter === 'residual') {
+    return (
+      mt.includes('residual') ||
+      mt.includes('relict') ||
+      mt.includes('old fold') ||
+      mt.includes('monadnock') ||
+      mt.includes('precambrian')
+    );
+  }
+  if (filter === 'fold') {
+    return (
+      (mt.includes('fold') ||
+        mt.includes('himalay') ||
+        mt.includes('alpine') ||
+        mt.includes('purvanchal')) &&
+      !mt.includes('old fold') &&
+      !mt.includes('relict')
+    );
+  }
+  return true;
+}
+
+function matchesPortTypeFilter(
+  loc: { sub_category: string; metadata?: { mountain_type?: string | null; feature_type?: string | null; resource_type?: string | null } | null },
+  filter: PortTypeFilter
+): boolean {
+  if (filter === 'all') return true;
+  const featureType = String(loc.metadata?.feature_type ?? '').toLowerCase();
+  if (featureType !== 'port') return true;
+  const rt = String(loc.metadata?.resource_type ?? '').toLowerCase();
+  if (filter === 'natural') return rt.includes('natural');
+  if (filter === 'artificial') return rt.includes('artificial');
+  if (filter === 'tidal') return rt.includes('tidal');
+  if (filter === 'riverine') return rt.includes('riverine');
+  return true;
+}
+
 export default function MappingHubClient() {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
@@ -239,6 +304,8 @@ export default function MappingHubClient() {
   const [activeLayers, setActiveLayers] = useState<Set<MapSubCategory>>(
     () => new Set<MapSubCategory>(['rivers'])
   );
+  const [mountainTypeFilter, setMountainTypeFilter] = useState<MountainTypeFilter>('all');
+  const [portTypeFilter, setPortTypeFilter] = useState<PortTypeFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [pyqOnly, setPyqOnly] = useState(false);
   const [mustMemorizeOnly, setMustMemorizeOnly] = useState(false);
@@ -645,6 +712,8 @@ export default function MappingHubClient() {
       if (!activeLayers.has(loc.sub_category)) return false;
       if (pyqOnly && loc.pyq_years.length === 0) return false;
       if (mustMemorizeOnly && !isMustMemorizeLocation(loc)) return false;
+      if (!matchesMountainTypeFilter(loc, mountainTypeFilter)) return false;
+      if (!matchesPortTypeFilter(loc, portTypeFilter)) return false;
       if (searchQuery.trim() && !matchesAtlasSearch(loc, searchQuery)) {
         return false;
       }
@@ -663,6 +732,8 @@ export default function MappingHubClient() {
     overlayPoolLocations,
     pyqOnly,
     mustMemorizeOnly,
+    mountainTypeFilter,
+    portTypeFilter,
     activeLayers,
     searchQuery,
   ]);
@@ -1650,6 +1721,7 @@ export default function MappingHubClient() {
                 </div>
               ) : (
                 /* Explore Mode: Single Slim Translucent Active Layers Summary Chip */
+                <>
                 <div className="relative">
                   <div className="inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 px-2.5 py-1.5 text-[11px] font-semibold text-[#1A1815] shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6]">
                     {activeLayerArray.length === 0 ? (
@@ -1758,6 +1830,72 @@ export default function MappingHubClient() {
                     </div>
                   )}
                 </div>
+
+                  {/* Minimalist Contextual Type Filter Pills (Mountains & Ports) */}
+                  {(activeLayers.has('mountains_passes') ||
+                    activeLayers.has('world_mountains_plateaus')) && (
+                    <div
+                      role="group"
+                      aria-label="Filter mountains by geological type"
+                      className="inline-flex items-center gap-0.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 p-0.5 shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/92"
+                    >
+                      {(
+                        [
+                          { id: 'all', en: 'All', hi: 'सभी' },
+                          { id: 'fold', en: 'Fold', hi: 'वलित' },
+                          { id: 'block', en: 'Block', hi: 'ब्लॉक' },
+                          { id: 'residual', en: 'Residual', hi: 'अवशिष्ट' },
+                          { id: 'volcanic', en: 'Volcanic', hi: 'ज्वालामुखी' },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setMountainTypeFilter(opt.id)}
+                          className={`rounded-lg px-2 py-1 text-[10.5px] font-semibold transition ${
+                            mountainTypeFilter === opt.id
+                              ? 'bg-[#14532D] text-[#FBF8F1] shadow-sm dark:bg-[#34A876] dark:text-[#141311]'
+                              : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                          }`}
+                        >
+                          {isHi ? opt.hi : opt.en}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {(activeLayers.has('ports_waterways') ||
+                    activeLayers.has('world_minerals_industry')) && (
+                    <div
+                      role="group"
+                      aria-label="Filter ports by type"
+                      className="inline-flex items-center gap-0.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 p-0.5 shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/92"
+                    >
+                      {(
+                        [
+                          { id: 'all', en: 'All Ports', hi: 'सभी पोर्ट' },
+                          { id: 'natural', en: 'Natural', hi: 'प्राकृतिक' },
+                          { id: 'artificial', en: 'Artificial', hi: 'कृत्रिम' },
+                          { id: 'tidal', en: 'Tidal', hi: 'ज्वारीय' },
+                          { id: 'riverine', en: 'Riverine', hi: 'नदीय' },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setPortTypeFilter(opt.id)}
+                          className={`rounded-lg px-2 py-1 text-[10.5px] font-semibold transition ${
+                            portTypeFilter === opt.id
+                              ? 'bg-[#0369A1] text-[#FBF8F1] shadow-sm dark:bg-[#38BDF8] dark:text-[#141311]'
+                              : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                          }`}
+                        >
+                          {isHi ? opt.hi : opt.en}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
             </div>
 

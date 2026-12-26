@@ -2689,7 +2689,8 @@
         "tooltip_hook_hi": "नंगा पर्वत से नामचा बरवा तक 2,400 किमी चाप; दक्षिणी ढाल अधिक तीव्र",
         "short_label": "Greater Himalayas",
         "short_label_hi": "वृहद हिमालय",
-        "label_tier": 1
+        "label_tier": 1,
+        "mountain_type": "Young Fold Mountain Range (Alpine–Himalayan Orogeny)"
       },
       "geojson_path": {
         "type": "LineString",
@@ -2781,6 +2782,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Alpine–Himalayan Orogeny).",
         "Young fold mountain arc (~2,400 km) stretching from Nanga Parbat (western syntaxial bend) to Namcha Barwa (eastern syntaxial bend).",
         "Wider in the west (~400 km in Kashmir) and narrower/steeper in the east (~150 km in Arunachal) — causing higher snowline in the eastern Himalayas.",
         "N→S structural zones: Trans-Himalayas (Karakoram–Ladakh–Zanskar) → Greater (Himadri) → Lesser (Himachal) → Outer (Shiwaliks).",
@@ -2827,7 +2829,8 @@
         "tooltip_hook_hi": "6 राज्यों में विस्तार (5 नहीं! 2017 PYQ); ऊँचाई उत्तर से दक्षिण बढ़ती है",
         "short_label": "Western Ghats",
         "short_label_hi": "पश्चिमी घाट",
-        "label_tier": 1
+        "label_tier": 1,
+        "mountain_type": "Block Fault Escarpment (Deccan Western Rim — Not True Fold)"
       },
       "geojson_path": {
         "type": "LineString",
@@ -2911,6 +2914,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Block Fault Escarpment (Deccan Western Rim — Not True Fold).",
         "Block/fault escarpment running ~1,600 km across SIX states: Gujarat, Maharashtra, Goa, Karnataka, Kerala, and Tamil Nadu (UPSC 2017 trap said '5 states'!).",
         "Continuous wall whose average elevation progressively increases from North to South; highest peak is Anamudi (2,695 m, Kerala), second is Doddabetta (Nilgiris).",
         "Meets the Eastern Ghats at the Nilgiri Knot (Nilgiri Biosphere Reserve — India's first Biosphere Reserve, 1986).",
@@ -2957,7 +2961,8 @@
         "tooltip_hook_hi": "महानदी-गोदावरी-कृष्णा-कावेरी द्वारा विच्छेदित; N→S पहाड़ी क्रम UPSC पसंदीदा",
         "short_label": "Eastern Ghats",
         "short_label_hi": "पूर्वी घाट",
-        "label_tier": 1
+        "label_tier": 1,
+        "mountain_type": "Old Fold / Discontinuous Residual Mountain Range"
       },
       "geojson_path": {
         "type": "MultiLineString",
@@ -3035,6 +3040,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Old Fold / Discontinuous Residual Mountain Range.",
         "Discontinuous, heavily eroded ancient mountain chain dissected by major east-flowing rivers (Mahanadi, Godavari, Krishna, Kaveri).",
         "UPSC favorite N→S hill order: Nallamala Hills (AP) → Velikonda/Palkonda/Seshachalam (Red Sanders!) → Javadi Hills (TN) → Shevaroy Hills (TN) → Panchamalai → Sirumalai.",
         "Jindhagada Peak (1,690 m, Araku Valley, AP) is the highest peak; Mahendragiri (Odisha) is another iconic peak.",
@@ -3078,7 +3084,8 @@
         "tooltip_hook_hi": "प्री-कैम्ब्रियन अवशिष्ट पर्वत; अरब सागर मानसून के समानांतर (गुरु शिखर 1,722 मी)",
         "short_label": "Aravalli Range",
         "short_label_hi": "अरावली श्रेणी",
-        "label_tier": 1
+        "label_tier": 1,
+        "mountain_type": "Old Fold / Residual (Relict Precambrian Range)"
       },
       "geojson_path": {
         "type": "LineString",
@@ -3134,6 +3141,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Old Fold / Residual (Relict Precambrian Range).",
         "One of the world's oldest Pre-Cambrian fold mountains (now residual/relict), running SW–NE (~692 km) from Palanpur (Gujarat) to Delhi Ridge.",
         "Runs parallel to the Arabian Sea branch of the SW Monsoon, causing western Rajasthan (Thar Desert) to remain arid.",
         "Highest peak: Guru Shikhar (1,722 m) at Mount Abu (famous for Dilwara Jain Temples); acts as water divide between Ganga & Indus/Luni basins.",
@@ -3177,7 +3185,8 @@
         "tooltip_hook_hi": "नर्मदा भ्रंश घाटी की उत्तरी दीवार; गंगा और नर्मदा बेसिन के बीच जल विभाजक",
         "short_label": "Vindhya Range",
         "short_label_hi": "विंध्य श्रेणी",
-        "label_tier": 1
+        "label_tier": 1,
+        "mountain_type": "Block / Fault-Line Escarpment (Sandstone)"
       },
       "geojson_path": {
         "type": "LineString",
@@ -3233,6 +3242,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Block / Fault-Line Escarpment (Sandstone).",
         "Block/escarpment mountain range stretching ~1,086 km from Jobat (Gujarat) through MP to Sasaram (Bihar) as Bharner & Kaimur Hills.",
         "Forms the northern boundary of the Narmada Rift Valley and the traditional geographic divide between North and Peninsular India.",
         "Acts as the watershed between the Ganga system (Chambal, Betwa, Ken, Son) and the Narmada system.",
@@ -3276,7 +3286,8 @@
         "tooltip_hook_hi": "नर्मदा (उत्तर) व तापी (दक्षिण) के बीच ब्लॉक पर्वत; धूपगढ़ सर्वोच्च शिखर",
         "short_label": "Satpura Range",
         "short_label_hi": "सतपुड़ा श्रेणी",
-        "label_tier": 1
+        "label_tier": 1,
+        "mountain_type": "Block Mountain (Classic Horst between Narmada & Tapi Rifts)"
       },
       "geojson_path": {
         "type": "LineString",
@@ -3328,6 +3339,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Block Mountain (Classic Horst between Narmada & Tapi Rifts).",
         "Classic block mountain (horst) sandwiched strictly between two rift valleys: Narmada (North) and Tapi (South).",
         "W→E constituent hill ranges: Rajpipla Hills → Gawilgarh Hills → Mahadeo Hills → Maikal Range (Amarkantak).",
         "Highest peak: Dhupgarh (1,350 m) near Pachmarhi Biosphere Reserve in the Mahadeo Hills (MP).",
@@ -3367,10 +3379,12 @@
         "tooltip_hook_hi": "NH-1 पर श्रीनगर को द्रास, कारगिल और लेह से जोड़ता है",
         "short_label": "Zoji La",
         "short_label_hi": "ज़ोजिला",
-        "label_tier": 2
+        "label_tier": 2,
+        "mountain_type": "Greater Himalayan High Mountain Pass (Fold Belt)"
       },
       "geojson_path": null,
       "quick_facts": [
+        "Geological Type: Greater Himalayan High Mountain Pass (Fold Belt).",
         "Strategic high mountain pass in the Greater Himalayan/Zanskar axis connecting Srinagar Valley (J&K) to Dras, Kargil & Leh (Ladakh) on NH-1.",
         "Zoji La Tunnel (Asia's longest bi-directional high-altitude tunnel) ensures year-round Ladakh connectivity.",
         "West-to-East order in NW Himalayas: Banihal → Zoji La → Bara Lacha La → Rohtang → Shipki La."
@@ -3409,10 +3423,12 @@
         "tooltip_hook_hi": "लद्दाख श्रेणी में लेह को श्योक/नुब्रा और सियाचिन मार्ग से जोड़ता है",
         "short_label": "Khardung La",
         "short_label_hi": "खारदुंग ला",
-        "label_tier": 2
+        "label_tier": 2,
+        "mountain_type": "Trans-Himalayan Mountain Pass (Ladakh Range)"
       },
       "geojson_path": null,
       "quick_facts": [
+        "Geological Type: Trans-Himalayan Mountain Pass (Ladakh Range).",
         "Located in the Ladakh Range immediately north of Leh; gateway connecting Indus Valley (Leh) to Shyok and Nubra Valleys.",
         "Critical logistical supply route leading northwards toward Siachen Glacier.",
         "Note: Umling La (19,024 ft, eastern Ladakh) surpassed Khardung La as the world's highest motorable pass."
@@ -3452,10 +3468,12 @@
         "tooltip_hook_hi": "कैलाश मानसरोवर यात्रा मार्ग पर कुमाऊँ त्रिसंगम दर्रा (माना→नीति→लिपुलेख)",
         "short_label": "Lipulekh",
         "short_label_hi": "लिपुलेख",
-        "label_tier": 2
+        "label_tier": 2,
+        "mountain_type": "Greater Himalayan Border Pass (Fold Belt)"
       },
       "geojson_path": null,
       "quick_facts": [
+        "Geological Type: Greater Himalayan Border Pass (Fold Belt).",
         "Located in Pithoragarh district (Kumaon, Uttarakhand) near the Kalapani–Limpiyadhura–Lipulekh tri-junction.",
         "Traditional route for Kailash Mansarovar Yatra and Indo-Tibetan border trade.",
         "West-to-East Uttarakhand passes: Mana → Niti → Lipulekh."
@@ -3494,10 +3512,12 @@
         "tooltip_hook_hi": "सिक्किम को तिब्बत की चुंबी घाटी (डोकलाम के निकट) से जोड़ता है",
         "short_label": "Nathu La",
         "short_label_hi": "नाथू ला",
-        "label_tier": 2
+        "label_tier": 2,
+        "mountain_type": "Eastern Himalayan Mountain Pass (Dongkya Range)"
       },
       "geojson_path": null,
       "quick_facts": [
+        "Geological Type: Eastern Himalayan Mountain Pass (Dongkya Range).",
         "Both passes connect Sikkim to Tibet's Chumbi Valley (adjacent to Doklam plateau and Siliguri Corridor).",
         "Nathu La lies on the ancient Silk Route branch and is one of the designated Indo-China border trade posts.",
         "Jelep La lies slightly south of Nathu La, passing through the Chumbi Valley toward Lhasa."
@@ -3536,10 +3556,12 @@
         "tooltip_hook_hi": "सेला सुरंग (2024): तवांग हेतु 13,000 फीट से ऊपर विश्व की सबसे लंबी द्वि-लेन सुरंग",
         "short_label": "Sela Pass",
         "short_label_hi": "सेला दर्रा",
-        "label_tier": 2
+        "label_tier": 2,
+        "mountain_type": "Eastern Himalayan High Mountain Pass (Fold Belt)"
       },
       "geojson_path": null,
       "quick_facts": [
+        "Geological Type: Eastern Himalayan High Mountain Pass (Fold Belt).",
         "Connects Tawang district (bordering Tibet/LAC) to West Kameng and Tezpur (Assam).",
         "Sela Tunnel (inaugurated 2024) is the world's longest bi-lane tunnel above 13,000 feet, ensuring all-weather access to Tawang.",
         "West-to-East Arunachal passes: Bomdi La → Sela → Bum La → Diphu Pass (India–China–Myanmar tri-junction)."
@@ -3578,10 +3600,12 @@
         "tooltip_hook_hi": "नीलगिरि (उत्तर) को अन्नामलाई (दक्षिण) से अलग करता है; पलक्कड़-कोयंबटूर मार्ग",
         "short_label": "Palghat Gap",
         "short_label_hi": "पालघाट दर्रा",
-        "label_tier": 2
+        "label_tier": 2,
+        "mountain_type": "Structural Tectonic Gap (Western Ghats Escarpment)"
       },
       "geojson_path": null,
       "quick_facts": [
+        "Geological Type: Structural Tectonic Gap (Western Ghats Escarpment).",
         "Major ~30 km wide low mountain pass in the Western Ghats separating Nilgiri Hills (North) from Anaimalai Hills (South).",
         "Connects Palakkad (Kerala) to Coimbatore (Tamil Nadu) and channels SW monsoon winds eastward into interior Tamil Nadu.",
         "N→S Western Ghats passes: Thal Ghat (Mumbai–Nashik) → Bhor Ghat (Mumbai–Pune) → Palghat (Kochi–Coimbatore) → Shencottah Gap (Kollam–Madurai)."
@@ -3621,10 +3645,12 @@
         "tooltip_hook_hi": "पूर्वी हिमालय का अंतिम शिखर (गढ़वाल नहीं! 2022 PYQ); ब्रह्मपुत्र यू-टर्न",
         "short_label": "Namcha Barwa",
         "short_label_hi": "नामचा बरवा",
-        "label_tier": 2
+        "label_tier": 2,
+        "mountain_type": "Young Fold Mountain Peak (Eastern Himalayan Syntaxial Bend)"
       },
       "geojson_path": null,
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Peak (Eastern Himalayan Syntaxial Bend).",
         "Eastern anchor peak of the Greater Himalayas (7,782 m) in southeastern Tibet — NOT in Garhwal/Uttarakhand (UPSC 2022 trap!).",
         "Marks the sharp eastern syntaxial bend where the Himalayas swing southward into the Purvanchal Hills.",
         "Yarlung Tsangpo carves the world's deepest canyon around Namcha Barwa before entering Arunachal Pradesh as Siang."
@@ -3664,10 +3690,12 @@
         "tooltip_hook_hi": "पूर्वी काराकोरम में नुब्रा घाटी के ठीक उत्तर में स्थित (UPSC 2020 PYQ)",
         "short_label": "Siachen",
         "short_label_hi": "सियाचिन",
-        "label_tier": 2
+        "label_tier": 2,
+        "mountain_type": "Trans-Himalayan Valley Glacier (Karakoram Fold Belt)"
       },
       "geojson_path": null,
       "quick_facts": [
+        "Geological Type: Trans-Himalayan Valley Glacier (Karakoram Fold Belt).",
         "Located in the eastern Karakoram Range immediately NORTH of Nubra Valley (UPSC 2020 PYQ exact answer!).",
         "Second-longest glacier in the world's non-polar regions (~76 km); feeds the Nubra River (tributary of Shyok → Indus).",
         "Separated from Pakistan-controlled areas by the Actual Ground Position Line (AGPL) running along Saltoro Ridge."
@@ -5442,9 +5470,11 @@
           "Palghat Gap (S)"
         ],
         "tooltip_hook": "Mountain knot where Western & Eastern Ghats meet; Doda Betta (2,637 m), Shola forests & Toda tribe",
-        "tooltip_hook_hi": "पश्चिमी व पूर्वी घाट का मिलन बिंदु; डोडा बेट्टा (2,637 मी), शोला वन और टोडा जनजाति"
+        "tooltip_hook_hi": "पश्चिमी व पूर्वी घाट का मिलन बिंदु; डोडा बेट्टा (2,637 मी), शोला वन और टोडा जनजाति",
+        "mountain_type": "Block / Crystalline Horst Massif (Western–Eastern Ghats Knot)"
       },
       "quick_facts": [
+        "Geological Type: Block / Crystalline Horst Massif (Western–Eastern Ghats Knot).",
         "Orographic knot at the Tamil Nadu–Kerala–Karnataka tri-junction where the Western Ghats and Eastern Ghats converge.",
         "Highest peak: Doda Betta (2,637 m) — 2nd highest peak in South India (after Anamudi).",
         "Famous for tropical montane Shola grasslands, Neelakurinji (blooms once every 12 years), and India’s first Biosphere Reserve (1986).",
@@ -5486,9 +5516,11 @@
           "Cardamom Hills (S)"
         ],
         "tooltip_hook": "Crowned by Anamudi (2,695 m — highest peak in South/Peninsular India) inside Eravikulam NP",
-        "tooltip_hook_hi": "दक्षिण/प्रायद्वीपीय भारत का सर्वोच्च शिखर अनामुडी (2,695 मी), एराविकुलम राष्ट्रीय उद्यान में स्थित"
+        "tooltip_hook_hi": "दक्षिण/प्रायद्वीपीय भारत का सर्वोच्च शिखर अनामुडी (2,695 मी), एराविकुलम राष्ट्रीय उद्यान में स्थित",
+        "mountain_type": "Block Fault Escarpment / Crystalline Horst (Western Ghats)"
       },
       "quick_facts": [
+        "Geological Type: Block Fault Escarpment / Crystalline Horst (Western Ghats).",
         "Known as the \"Elephant Mountains\", situated immediately south of the Palghat (Palakkad) Gap along the Kerala–Tamil Nadu border.",
         "Crowned by Anamudi (2,695 m) inside Eravikulam National Park — the HIGHEST peak in Peninsular India (higher than Doda Betta).",
         "Forms a three-way ridge knot with the Palani Hills (NE) and Cardamom Hills (S); prime Nilgiri Tahr habitat."
@@ -5527,9 +5559,11 @@
           "Shencottah Gap (S)"
         ],
         "tooltip_hook": "Southernmost hill range of Western Ghats (south of Anaimalai); Periyar TR & spice cultivation",
-        "tooltip_hook_hi": "पश्चिमी घाट की दक्षिणतम पहाड़ी शृंखला; पेरियार टाइगर रिज़र्व व मसाला कृषि क्षेत्र"
+        "tooltip_hook_hi": "पश्चिमी घाट की दक्षिणतम पहाड़ी शृंखला; पेरियार टाइगर रिज़र्व व मसाला कृषि क्षेत्र",
+        "mountain_type": "Block Fault Escarpment / Southern Western Ghats"
       },
       "quick_facts": [
+        "Geological Type: Block Fault Escarpment / Southern Western Ghats.",
         "Southernmost major hill range of the Western Ghats in SE Kerala and SW Tamil Nadu (UPSC 2014 trap: NOT on Coromandel Coast!).",
         "Separated from the southernmost Agasthyamalai/Mahendragiri block by the Shencottah Gap.",
         "Hosts Periyar Tiger Reserve, Srivilliputhur-Megamalai TR, and India’s premier cardamom, black pepper & coffee estates."
@@ -5569,9 +5603,11 @@
           "Eastern Ghats"
         ],
         "tooltip_hook": "Central Eastern Ghats range hosting Nagarjunasagar–Srisailam TR (India’s largest) & Chenchu PVTG",
-        "tooltip_hook_hi": "पूर्वी घाट की प्रमुख शृंखला; नागार्जुनसागर–श्रीशैलम टाइगर रिज़र्व (भारत का सबसे बड़ा) और चेंचू जनजाति"
+        "tooltip_hook_hi": "पूर्वी घाट की प्रमुख शृंखला; नागार्जुनसागर–श्रीशैलम टाइगर रिज़र्व (भारत का सबसे बड़ा) और चेंचू जनजाति",
+        "mountain_type": "Old Fold / Residual Range (Eastern Ghats Quartzite)"
       },
       "quick_facts": [
+        "Geological Type: Old Fold / Residual Range (Eastern Ghats Quartzite).",
         "Prominent Cuddapah-system quartzite range of the Eastern Ghats running parallel to the Coromandel Coast between the Krishna and Penner rivers.",
         "Hosts Nagarjunasagar–Srisailam Tiger Reserve (India’s largest Tiger Reserve by area) and the sacred Srisailam Jyotirlinga.",
         "Traditional homeland of the Chenchu tribe (Particularly Vulnerable Tribal Group — PVTG)."
@@ -5611,9 +5647,11 @@
           "Surma / Bangladesh Plains (S)"
         ],
         "tooltip_hook": "W→E sequence Garo → Khasi → Jaintia; Peninsular Block outlier (NOT Purvanchal Himalayas!)",
-        "tooltip_hook_hi": "पश्चिम से पूर्व क्रम: गारो → खासी → जयंतिया; प्रायद्वीपीय खंड का भाग (पूर्वांचल हिमालय नहीं!)"
+        "tooltip_hook_hi": "पश्चिम से पूर्व क्रम: गारो → खासी → जयंतिया; प्रायद्वीपीय खंड का भाग (पूर्वांचल हिमालय नहीं!)",
+        "mountain_type": "Residual Peninsular Plateau Block (Meghalaya — NOT Himalayas)"
       },
       "quick_facts": [
+        "Geological Type: Residual Peninsular Plateau Block (Meghalaya — NOT Himalayas).",
         "West-to-East sequence in Meghalaya: Garo Hills (Nokrek Biosphere) → Khasi Hills (Mawsynram, Cherrapunji, Living Root Bridges) → Jaintia Hills.",
         "Structurally part of the Peninsular Deccan Block (separated by Malda Fault), distinct from the Purvanchal fold hills (Patkai, Naga, Mizo).",
         "Khasi & Garo communities follow matrilineal inheritance traditions; Living Root Bridges (\"Jingkieng Jri\") are on UNESCO Tentative List."
@@ -5654,9 +5692,11 @@
           "Chhattisgarh Basin (E)"
         ],
         "tooltip_hook": "Eastern crescent of Satpura; radial drainage hub (Narmada, Son & Johilla) & Achanakmar–Amarkantak BR",
-        "tooltip_hook_hi": "सतपुड़ा का पूर्वी भाग; अरीय अपवाह केंद्र (नर्मदा, सोन, जोहिला) और अचानकमार–अमरकंटक बायोस्फीयर"
+        "tooltip_hook_hi": "सतपुड़ा का पूर्वी भाग; अरीय अपवाह केंद्र (नर्मदा, सोन, जोहिला) और अचानकमार–अमरकंटक बायोस्फीयर",
+        "mountain_type": "Block Mountain Spur (Eastern Satpura Horst)"
       },
       "quick_facts": [
+        "Geological Type: Block Mountain Spur (Eastern Satpura Horst).",
         "Eastern crescentic extension of the Satpura Range along the MP–Chhattisgarh border connecting Satpura and Vindhya.",
         "Amarkantak Plateau is India’s textbook Radial Drainage hub: Narmada flows west, Son flows north-east, and Johilla/Mahanadi tributaries rise nearby.",
         "Forms the Achanakmar–Amarkantak Biosphere Reserve (UNESCO MAB) and Kanha–Achanakmar tiger corridor."
@@ -5695,9 +5735,11 @@
           "Malda Gap (E)"
         ],
         "tooltip_hook": "Early Cretaceous basaltic traps at NE tip of Peninsular Plateau; forces Ganga to bend south into Bengal",
-        "tooltip_hook_hi": "प्रायद्वीपीय पठार के उत्तर-पूर्वी छोर पर बेसाल्ट पहाड़ियाँ; यहीं से गंगा दक्षिण की ओर मुड़ती है"
+        "tooltip_hook_hi": "प्रायद्वीपीय पठार के उत्तर-पूर्वी छोर पर बेसाल्ट पहाड़ियाँ; यहीं से गंगा दक्षिण की ओर मुड़ती है",
+        "mountain_type": "Volcanic / Residual Basalt Hills (Jurassic Trap)"
       },
       "quick_facts": [
+        "Geological Type: Volcanic / Residual Basalt Hills (Jurassic Trap).",
         "Early Cretaceous (~117 Ma) basaltic lava hills forming the northeastern edge of the Chota Nagpur / Peninsular Plateau in Santhal Pargana (Jharkhand).",
         "Forces the east-flowing Ganga to make a sharp southward bend toward Farakka and the Bay of Bengal.",
         "Marks the western flank of the Malda Fault (Garo–Rajmahal Gap); historically central to the 1855–56 Santhal Rebellion (\"Damin-i-Koh\")."

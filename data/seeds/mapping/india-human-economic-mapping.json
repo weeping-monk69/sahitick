@@ -16,7 +16,10 @@
       "lng": 86.41,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2013, 2019],
+      "pyq_years": [
+        2013,
+        2019
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Jharia (Coal)",
@@ -54,7 +57,9 @@
       "lng": 87.12,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2013],
+      "pyq_years": [
+        2013
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Raniganj (Coal)",
@@ -92,7 +97,9 @@
       "lng": 80.32,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2019],
+      "pyq_years": [
+        2019
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Singareni (Coal)",
@@ -130,7 +137,10 @@
       "lng": 79.49,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2013, 2020],
+      "pyq_years": [
+        2013,
+        2020
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Neyveli (Lignite)",
@@ -168,7 +178,9 @@
       "lng": 75.25,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2015],
+      "pyq_years": [
+        2015
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Kudremukh (Iron)",
@@ -206,7 +218,10 @@
       "lng": 81.24,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2016, 2022],
+      "pyq_years": [
+        2016,
+        2022
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Bailadila (Iron)",
@@ -244,7 +259,10 @@
       "lng": 85.48,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2018, 2023],
+      "pyq_years": [
+        2018,
+        2023
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Singhbhum–Noamundi",
@@ -278,11 +296,14 @@
       "sub_category": "minerals_belts",
       "category": "minerals_belts",
       "state_or_country": "Rajasthan (Jhunjhunu)",
-      "lat": 28.0,
+      "lat": 28,
       "lng": 75.79,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2014, 2021],
+      "pyq_years": [
+        2014,
+        2021
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Khetri (Copper)",
@@ -320,7 +341,9 @@
       "lng": 80.71,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2021],
+      "pyq_years": [
+        2021
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Malanjkhand (Cu)",
@@ -358,7 +381,10 @@
       "lng": 83.02,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2017, 2023],
+      "pyq_years": [
+        2017,
+        2023
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Koraput (Bauxite)",
@@ -396,7 +422,10 @@
       "lng": 86.35,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2015, 2022],
+      "pyq_years": [
+        2015,
+        2022
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Jaduguda (Uranium)",
@@ -434,7 +463,9 @@
       "lng": 78.26,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2022],
+      "pyq_years": [
+        2022
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Tummalapalle (U)",
@@ -472,7 +503,10 @@
       "lng": 76.66,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2016, 2023],
+      "pyq_years": [
+        2016,
+        2023
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Hutti / Kolar (Gold)",
@@ -510,7 +544,9 @@
       "lng": 80.19,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2018],
+      "pyq_years": [
+        2018
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Panna (Diamond)",
@@ -548,7 +584,9 @@
       "lng": 73.71,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2014],
+      "pyq_years": [
+        2014
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Zawar (Lead–Zinc)",
@@ -586,7 +624,10 @@
       "lng": 74.83,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2023, 2024],
+      "pyq_years": [
+        2023,
+        2024
+      ],
       "metadata": {
         "feature_type": "mineral",
         "short_label": "Reasi (Lithium)",
@@ -624,7 +665,9 @@
       "lng": 95.62,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2015],
+      "pyq_years": [
+        2015
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Digboi–Naharkatiya",
@@ -662,7 +705,9 @@
       "lng": 71.33,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2016],
+      "pyq_years": [
+        2016
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Mumbai High",
@@ -700,7 +745,10 @@
       "lng": 82.3,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2019, 2023],
+      "pyq_years": [
+        2019,
+        2023
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "KG-D6 Basin",
@@ -738,7 +786,9 @@
       "lng": 71.39,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2017],
+      "pyq_years": [
+        2017
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Barmer (Mangala)",
@@ -776,7 +826,9 @@
       "lng": 69.87,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2016],
+      "pyq_years": [
+        2016
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Jamnagar Refinery",
@@ -814,7 +866,10 @@
       "lng": 72.66,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2012, 2020],
+      "pyq_years": [
+        2012,
+        2020
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Tarapur (NPP)",
@@ -852,7 +907,9 @@
       "lng": 75.61,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2018],
+      "pyq_years": [
+        2018
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Rawatbhata (NPP)",
@@ -890,7 +947,10 @@
       "lng": 77.71,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2014, 2021],
+      "pyq_years": [
+        2014,
+        2021
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Kudankulam (NPP)",
@@ -928,7 +988,9 @@
       "lng": 74.44,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2019],
+      "pyq_years": [
+        2019
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Kaiga (NPP)",
@@ -966,7 +1028,10 @@
       "lng": 73.35,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2021, 2024],
+      "pyq_years": [
+        2021,
+        2024
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Kakrapar (NPP)",
@@ -1004,7 +1069,10 @@
       "lng": 80.17,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2018, 2024],
+      "pyq_years": [
+        2018,
+        2024
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Kalpakkam (PFBR)",
@@ -1042,7 +1110,9 @@
       "lng": 78.41,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2018],
+      "pyq_years": [
+        2018
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Narora (NPP)",
@@ -1080,7 +1150,9 @@
       "lng": 75.68,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2023],
+      "pyq_years": [
+        2023
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Gorakhpur (Haryana NPP)",
@@ -1118,7 +1190,9 @@
       "lng": 73.35,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2015],
+      "pyq_years": [
+        2015
+      ],
       "metadata": {
         "feature_type": "energy",
         "short_label": "Jaitapur (NPP)",
@@ -1152,11 +1226,14 @@
       "sub_category": "ports_waterways",
       "category": "ports_waterways",
       "state_or_country": "Gujarat (Kutch)",
-      "lat": 23.0,
+      "lat": 23,
       "lng": 70.22,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2013, 2023],
+      "pyq_years": [
+        2013,
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Kandla (Deendayal)",
@@ -1164,21 +1241,23 @@
         "label_tier": 1,
         "tooltip_hook": "Tidal Major Port on Gulf of Kutch; built post-1947 to offset Karachi's loss; Asia's 1st EPZ (1965).",
         "tooltip_hook_hi": "कच्छ की खाड़ी का ज्वारीय प्रमुख बंदरगाह; 1947 के बाद कराची के विकल्प में निर्मित; एशिया का पहला EPZ।",
-        "resource_type": "Major Sea Port (Tidal)",
-        "mineral_or_crop": "Crude Oil, Fertilizers, Bulk Cargo & Salt",
+        "resource_type": "Tidal Major Port (Artificial Creek)",
+        "mineral_or_crop": "Crude Oil, POL, Fertilizers, Salt, Timber & Foodgrains (NW India Hinterland)",
         "state_or_basin": "Gujarat · West Coast (Northernmost Major Port)",
         "river_or_coast": "Gulf of Kutch (Kandla Creek)",
-        "strategic_importance": "Northernmost Major Port of India; consistently ranks among India's top 2 Major Ports by cargo tonnage alongside Paradip."
+        "strategic_importance": "Tidal port on Gulf of Kutch; Connectivity: NH-41 & NH-27 (East–West Corridor), Western Railway & WDFC feeder link serving Punjab, Haryana, Rajasthan, Delhi & J&K."
       },
       "quick_facts": [
         "Developed immediately after Partition (1950s) as a tidal port on the Gulf of Kutch to replace the loss of Karachi Port.",
         "Renamed Deendayal Port in 2017; Kandla became Asia's first Export Processing Zone (EPZ) in 1965.",
-        "Northernmost Major Port of India — serves the vast landlocked hinterland of NW India (Gujarat, Rajasthan, Punjab, Haryana, Delhi, J&K)."
+        "Northernmost Major Port of India — serves the vast landlocked hinterland of NW India (Gujarat, Rajasthan, Punjab, Haryana, Delhi, J&K).",
+        "Connectivity & Hinterland: Linked via NH-27 (EW Corridor), NH-41, and Western DFC feeder rail; serves landlocked NW India (Gujarat, Rajasthan, Punjab, Haryana, NCR)."
       ],
       "quick_facts_hi": [
         "विभाजन के बाद कराची बंदरगाह की कमी पूरी करने हेतु कच्छ की खाड़ी में ज्वारीय बंदरगाह के रूप में विकसित।",
         "2017 में दीनदयाल बंदरगाह नामकरण; 1965 में एशिया का पहला निर्यात प्रसंस्करण क्षेत्र (EPZ) यहीं बना।",
-        "भारत का उत्तरतम प्रमुख बंदरगाह; उत्तर-पश्चिमी भारत के विशाल पृष्ठप्रदेश की सेवा करता है।"
+        "भारत का उत्तरतम प्रमुख बंदरगाह; उत्तर-पश्चिमी भारत के विशाल पृष्ठप्रदेश की सेवा करता है।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: NH-27 (पूर्व-पश्चिम कॉरिडोर), NH-41 व WDFC फीडर रेल से जुड़ा; उत्तर-पश्चिमी भारत (पंजाब, हरियाणा, राजस्थान, दिल्ली) का मुख्य प्रवेश द्वार।"
       ]
     },
     {
@@ -1194,7 +1273,9 @@
       "lng": 72.71,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2024],
+      "pyq_years": [
+        2024
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Vadhavan Port",
@@ -1202,21 +1283,23 @@
         "label_tier": 2,
         "tooltip_hook": "India's upcoming greenfield all-weather deep-draft (~20 m) Major Port (Palghar, MH) linking IMEEC & INSTC.",
         "tooltip_hook_hi": "पालघर (महाराष्ट्र) में भारत का आगामी ग्रीनफील्ड डीप-ड्राफ्ट (~20 मी) प्रमुख बंदरगाह — IMEEC व INSTC कड़ी।",
-        "resource_type": "Greenfield Major Port (Upcoming)",
-        "mineral_or_crop": "Ultra-Large Container Vessels (23.2M TEU planned)",
+        "resource_type": "Natural Deep-Draft Greenfield Major Port (20m Draft)",
+        "mineral_or_crop": "Mega Container Transshipment, Automobiles & IMEC / WDFC Export Cargo",
         "state_or_basin": "Maharashtra · North Konkan Coast",
         "river_or_coast": "Arabian Sea (Dahanu / Palghar)",
-        "strategic_importance": "Cabinet approved in 2024 (74% JNPA + 26% Maharashtra Maritime Board); natural 20 m draft enables world's largest mega-container ships."
+        "strategic_importance": "13th Major Port (20m natural draft for 24,000+ TEU mega-ships); Connectivity: Direct Western DFC rail spur, Mumbai–Vadodara Expressway & NH-48 (key IMEC hub)."
       },
       "quick_facts": [
         "Approved by Union Cabinet in June 2024 in Palghar district (Maharashtra) as India's newest Major Port (joint venture of JNPA & MMB).",
         "Possesses a rare natural ~20-metre draft close to shore, capable of berthing ultra-large container vessels (24,000+ TEU) without heavy dredging.",
-        "Strategically positioned to anchor the India–Middle East–Europe Economic Corridor (IMEEC) and INSTC."
+        "Strategically positioned to anchor the India–Middle East–Europe Economic Corridor (IMEEC) and INSTC.",
+        "Connectivity & Hinterland: Direct Western Dedicated Freight Corridor (WDFC) & Delhi–Mumbai Expressway linkage; positioned as India’s mega-container hub for IMEC."
       ],
       "quick_facts_hi": [
         "जून 2024 में केंद्रीय मंत्रिमंडल द्वारा पालघर (महाराष्ट्र) में भारत के नवीनतम प्रमुख बंदरगाह के रूप में स्वीकृत।",
         "तट के निकट ~20 मीटर प्राकृतिक गहराई (ड्राफ्ट) के कारण विश्व के विशालतम कंटेनर जहाज लंगर डाल सकेंगे।",
-        "भारत–मध्य पूर्व–यूरोप आर्थिक गलियारे (IMEEC) और INSTC का प्रमुख समुद्री प्रवेश द्वार।"
+        "भारत–मध्य पूर्व–यूरोप आर्थिक गलियारे (IMEEC) और INSTC का प्रमुख समुद्री प्रवेश द्वार।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: वेस्टर्न DFC और दिल्ली-मुंबई एक्सप्रेसवे से सीधा जुड़ाव; 20 मी प्राकृतिक गहराई के कारण IMEC का प्रमुख मेगा-कंटेनर हब।"
       ]
     },
     {
@@ -1232,7 +1315,10 @@
       "lng": 72.85,
       "zoom_level": 7,
       "is_free_sample": true,
-      "pyq_years": [2015, 2023],
+      "pyq_years": [
+        2015,
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Mumbai Port",
@@ -1240,21 +1326,23 @@
         "label_tier": 1,
         "tooltip_hook": "India's premier natural deep-water harbour on Salsette Island; historic 'Gateway of India' facing Suez route.",
         "tooltip_hook_hi": "सालसेट द्वीप पर भारत का प्रमुख प्राकृतिक गहरा बंदरगाह; स्वेज नहर मार्ग पर स्थित।",
-        "resource_type": "Major Sea Port (Natural Harbour)",
-        "mineral_or_crop": "POL, Bulk Cargo, Automobiles & Cruise Terminal",
+        "resource_type": "Natural Deep-Water Harbour (Estuarine)",
+        "mineral_or_crop": "Crude Oil, Petroleum Products, Automobiles, Ro-Ro & General Cargo (Maharashtra–MP–Gujarat)",
         "state_or_basin": "Maharashtra · West Coast (Konkan)",
         "river_or_coast": "Arabian Sea (Mumbai Harbour)",
-        "strategic_importance": "Largest natural sheltered harbour on India's West Coast; direct alignment with the Suez Canal sea lane drove Mumbai's commercial rise."
+        "strategic_importance": "India’s largest natural deep-water harbour (sheltered by Elephanta/Salsette); Connectivity: NH-48 (GQ), Central & Western Railways, Atal Setu (MTHL) & Samruddhi corridor link."
       },
       "quick_facts": [
         "Natural deep-water sheltered harbour on the eastern shore of Mumbai (Salsette Island), functioning since 1873.",
         "Direct beneficiary of the Suez Canal opening (1869), making it India's historic gateway to European and West Asian trade.",
-        "Decongested in 1989 by building Jawaharlal Nehru Port (Nhava Sheva) directly across Mumbai Harbour."
+        "Decongested in 1989 by building Jawaharlal Nehru Port (Nhava Sheva) directly across Mumbai Harbour.",
+        "Connectivity & Hinterland: Connected via NH-48 (Golden Quadrilateral), Central/Western Rail, and Atal Setu (MTHL); serves Maharashtra, MP, Gujarat, and Deccan belt."
       ],
       "quick_facts_hi": [
         "मुंबई (सालसेट द्वीप) के पूर्वी तट पर स्थित विशाल प्राकृतिक गहरा बंदरगाह (1873 से सक्रिय)।",
         "1869 में स्वेज नहर खुलने के बाद यूरोप और पश्चिम एशिया से व्यापार का प्रमुख केंद्र बना।",
-        "इसके भार को कम करने हेतु 1989 में खाड़ी के पार जवाहरलाल नेहरू बंदरगाह (न्हावा शेवा) बनाया गया।"
+        "इसके भार को कम करने हेतु 1989 में खाड़ी के पार जवाहरलाल नेहरू बंदरगाह (न्हावा शेवा) बनाया गया।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: NH-48 (स्वर्णिम चतुर्भुज), मध्य/पश्चिम रेलवे और अटल सेतु (MTHL) से जुड़ा; महाराष्ट्र, मध्य प्रदेश व गुजरात का प्रमुख प्राकृतिक बंदरगाह।"
       ]
     },
     {
@@ -1270,7 +1358,9 @@
       "lng": 72.95,
       "zoom_level": 8,
       "is_free_sample": false,
-      "pyq_years": [2023],
+      "pyq_years": [
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "JNPT (Nhava Sheva)",
@@ -1278,21 +1368,23 @@
         "label_tier": 2,
         "tooltip_hook": "India's LARGEST Major Container Port (handling ~50%+ of Major Port container traffic) & first 100% Landlord Port.",
         "tooltip_hook_hi": "भारत का सबसे बड़ा प्रमुख कंटेनर बंदरगाह और पहला 100% लैंडलॉर्ड मॉडल पोर्ट।",
-        "resource_type": "Major Container Port (Landlord Model)",
-        "mineral_or_crop": "Containerized Freight (~6.4M+ TEU)",
+        "resource_type": "Artificial Satellite Major Port (India’s Largest Container Major Port)",
+        "mineral_or_crop": "Containerized Cargo (>50% of Major Port Containers), Textiles, Pharma & Engineering Goods",
         "state_or_basin": "Maharashtra · West Coast",
         "river_or_coast": "Arabian Sea (Across Mumbai Harbour)",
-        "strategic_importance": "Western terminal anchor of the Western Dedicated Freight Corridor (WDFC — Dadri to JNPT); India's first 100% PPP Landlord Major Port."
+        "strategic_importance": "Built to decongest Mumbai Port; Connectivity: Southern terminus of Western DFC (Dadri–JNPT), NH-348, Mumbai–Pune Expressway & Atal Setu; serves NCR–Gujarat–Pune industrial belt."
       },
       "quick_facts": [
         "Commissioned in 1989 at Nhava Sheva (Raigad, Maharashtra) as a satellite port to decongest Mumbai Port.",
         "India's largest container port among Major Ports and became India's first 100% Landlord Model Major Port (all berths operated via PPP).",
-        "Serves as the southern terminus of the 1,506 km Western Dedicated Freight Corridor (Dadri, UP to JNPT)."
+        "Serves as the southern terminus of the 1,506 km Western Dedicated Freight Corridor (Dadri, UP to JNPT).",
+        "Connectivity & Hinterland: Terminal anchor of the Western Dedicated Freight Corridor (WDFC), NH-348, and Mumbai–Pune Expressway; handles containerized exports from Pune, Gujarat & NCR."
       ],
       "quick_facts_hi": [
         "मुंबई पोर्ट का दबाव घटाने हेतु 1989 में न्हावा शेवा (रायगढ़, महाराष्ट्र) में स्थापित सैटेलाइट बंदरगाह।",
         "प्रमुख बंदरगाहों में भारत का सबसे बड़ा कंटेनर पोर्ट और पहला 100% लैंडलॉर्ड मॉडल (PPP) बंदरगाह।",
-        "1,506 किमी लंबे वेस्टर्न डेडिकेटेड फ्रेट कॉरिडोर (दादरी से JNPT) का दक्षिणी छोर।"
+        "1,506 किमी लंबे वेस्टर्न डेडिकेटेड फ्रेट कॉरिडोर (दादरी से JNPT) का दक्षिणी छोर।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: वेस्टर्न DFC का दक्षिणी टर्मिनल, NH-348 व मुंबई-पुणे एक्सप्रेसवे से जुड़ा; पुणे-गुजरात-NCR औद्योगिक पट्टी का सबसे बड़ा कंटेनर बंदरगाह।"
       ]
     },
     {
@@ -1308,7 +1400,9 @@
       "lng": 73.8,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2023],
+      "pyq_years": [
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Mormugao Port",
@@ -1316,21 +1410,23 @@
         "label_tier": 1,
         "tooltip_hook": "Natural estuary harbour at the mouth of the Zuari River (Goa); traditional iron ore export gateway.",
         "tooltip_hook_hi": "गोवा में जुआरी नदी के मुहाने पर स्थित प्राकृतिक ज्वारनदमुखी बंदरगाह; लौह अयस्क निर्यात केंद्र।",
-        "resource_type": "Major Sea Port (Natural Estuary)",
-        "mineral_or_crop": "Iron Ore, Coal, Fertilizers & Cruise",
+        "resource_type": "Natural Estuarine Major Port (Zuari River Mouth)",
+        "mineral_or_crop": "Iron Ore (Goa–Ballari–Chitradurga Belt), Coal, Bauxite & Cruise Tourism",
         "state_or_basin": "Goa · Konkan–Kanara Coast",
         "river_or_coast": "Zuari River Estuary (Arabian Sea)",
-        "strategic_importance": "Natural protected headland harbour linked to Karnataka & Maharashtra via Konkan Railway; historically India's premier iron-ore export port."
+        "strategic_importance": "Natural harbour at Zuari estuary; Connectivity: Konkan Railway, NH-66 (West Coast), NH-748 (Belagavi/Karnataka) & inland Mandovi–Zuari barge waterways."
       },
       "quick_facts": [
         "Natural harbour located at the entrance of the Zuari River estuary in Goa (note: Mandovi & Zuari are Goa's twin lifelines).",
         "Historically handled the bulk of Goa's iron ore exports to Japan; connected to the hinterland via Konkan Railway.",
-        "West Coast Major Ports N→S: Kandla → (Vadhavan) → Mumbai/JNPT → Mormugao → New Mangalore → Kochi."
+        "West Coast Major Ports N→S: Kandla → (Vadhavan) → Mumbai/JNPT → Mormugao → New Mangalore → Kochi.",
+        "Connectivity & Hinterland: Linked by Konkan Railway, NH-66, NH-748 (into Karnataka), and Mandovi–Zuari inland iron-ore barge waterways."
       ],
       "quick_facts_hi": [
         "गोवा में जुआरी नदी के मुहाने (एश्चुअरी) पर स्थित प्राकृतिक बंदरगाह।",
         "पारंपरिक रूप से जापान को गोवा के लौह अयस्क निर्यात का प्रमुख केंद्र; कोंकण रेलवे से जुड़ा।",
-        "पश्चिमी तट उत्तर→दक्षिण क्रम: कांडला → मुंबई/JNPT → मोरमुगाओ → न्यू मंगलौर → कोच्चि।"
+        "पश्चिमी तट उत्तर→दक्षिण क्रम: कांडला → मुंबई/JNPT → मोरमुगाओ → न्यू मंगलौर → कोच्चि।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: कोंकण रेलवे, NH-66, NH-748 व मांडवी-जुआरी अंतर्देशीय जलमार्ग से जुड़ा; गोवा और उत्तरी कर्नाटक का लौह अयस्क निर्यात केंद्र।"
       ]
     },
     {
@@ -1346,7 +1442,9 @@
       "lng": 74.81,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2023],
+      "pyq_years": [
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "New Mangalore",
@@ -1354,21 +1452,23 @@
         "label_tier": 2,
         "tooltip_hook": "Karnataka's ONLY Major Port (Panambur, Kanara Coast) — lagoon-type all-weather port serving MRPL & coffee belt.",
         "tooltip_hook_hi": "कर्नाटक का एकमात्र प्रमुख बंदरगाह (पणंबूर, कनारा तट) — MRPL रिफाइनरी व कॉफी निर्यात केंद्र।",
-        "resource_type": "Major Sea Port (Lagoon Type)",
-        "mineral_or_crop": "POL (MRPL), Coffee, Cashew, Iron Pellets & LPG",
+        "resource_type": "Artificial All-Weather Lagoon Major Port",
+        "mineral_or_crop": "Kudremukh Iron Ore Concentrates, Coorg/Chikmagalur Coffee, Cashew, Granite & MRPL Crude/POL",
         "state_or_basin": "Karnataka · Kanara Coast",
         "river_or_coast": "Gurupura–Netravati Confluence (Arabian Sea)",
-        "strategic_importance": "Karnataka's sole Major Port; primary gateway for Kodagu–Chikkamagaluru coffee exports and Mangalore Refinery (MRPL) crude imports."
+        "strategic_importance": "Karnataka’s only Major Port (deep lagoon basin); Connectivity: NH-66, NH-75 (Hassan–Bengaluru), Konkan Railway & Mangaluru–Hassan rail line."
       },
       "quick_facts": [
         "Located at Panambur north of the Gurupura River confluence — the ONLY Major Port in Karnataka.",
         "Originally developed for exporting Kudremukh iron ore concentrates; today serves MRPL refinery, Karnataka's coffee belt, and cashew exports.",
-        "First Major Port in India to become 100% solar-powered for its port operations."
+        "First Major Port in India to become 100% solar-powered for its port operations.",
+        "Connectivity & Hinterland: Served by NH-66, NH-75 (to Bengaluru), and Konkan Railway; key outlet for Kudremukh iron ore, Western Ghats coffee/spices, and MRPL refinery."
       ],
       "quick_facts_hi": [
         "गुरुपुरा नदी के मुहाने के उत्तर में पणंबूर में स्थित — कर्नाटक का एकमात्र प्रमुख बंदरगाह।",
         "मूलतः कुद्रेमुख लौह अयस्क निर्यात हेतु विकसित; वर्तमान में MRPL रिफाइनरी व कॉफी निर्यात का प्रमुख केंद्र।",
-        "अपने परिचालन हेतु 100% सौर ऊर्जा अपनाने वाला भारत का पहला प्रमुख बंदरगाह।"
+        "अपने परिचालन हेतु 100% सौर ऊर्जा अपनाने वाला भारत का पहला प्रमुख बंदरगाह।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: NH-66, NH-75 (बेंगलुरु मार्ग) व कोंकण रेलवे से जुड़ा; कुद्रेमुख लौह अयस्क, कॉफी व MRPL रिफाइनरी का प्रमुख बंदरगाह।"
       ]
     },
     {
@@ -1384,7 +1484,10 @@
       "lng": 76.27,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2016, 2023],
+      "pyq_years": [
+        2016,
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Kochi Port",
@@ -1392,21 +1495,23 @@
         "label_tier": 1,
         "tooltip_hook": "'Queen of the Arabian Sea' at Vembanad Lake mouth (Willingdon Island); hosts Vallarpadam ICTT transshipment hub.",
         "tooltip_hook_hi": "वेम्बनाड झील के मुहाने (विलिंगडन द्वीप) पर 'अरब सागर की रानी'; वल्लारपदम ट्रांसशिपमेंट हब।",
-        "resource_type": "Major Sea Port (Natural Lagoon Harbour)",
-        "mineral_or_crop": "Spices, Tea, Coffee, Coir, LNG & Transshipment",
+        "resource_type": "Natural Lagoon / Estuarine Major Port (Vembanad Lake)",
+        "mineral_or_crop": "Spices, Tea, Coffee, Coir, Marine Products, Crude (BPCL) & Vallarpadam Container Transshipment",
         "state_or_basin": "Kerala · Malabar Coast",
         "river_or_coast": "Vembanad Kayal Mouth (Arabian Sea)",
-        "strategic_importance": "Southernmost Major Port on the West Coast, lying directly beside the Suez–Colombo–Singapore international maritime trunk route; connects directly to NW-3."
+        "strategic_importance": "“Queen of the Arabian Sea” at Vembanad mouth; Connectivity: Direct terminus of NW-3 (West Coast Canal), NH-66, NH-544 (Palghat Gap to Coimbatore/TN) & Southern Railway."
       },
       "quick_facts": [
         "Natural harbour situated at the mouth of Vembanad Kayal (backwater lagoon) spanning Willingdon Island and Vallarpadam Island.",
         "Hosts India's first International Container Transshipment Terminal (Vallarpadam ICTT) and Kochi Shipyard (builder of INS Vikrant).",
-        "Connected inland via National Waterway 3 (West Coast Canal) and lies close to the main East–West international shipping lane."
+        "Connected inland via National Waterway 3 (West Coast Canal) and lies close to the main East–West international shipping lane.",
+        "Connectivity & Hinterland: Integrated with National Waterway 3 (Kollam–Kottapuram), NH-66, and NH-544 through Palghat Gap into Tamil Nadu’s Coimbatore industrial belt."
       ],
       "quick_facts_hi": [
         "वेम्बनाड कयाल (लैगून) के मुहाने पर विलिंगडन व वल्लारपदम द्वीपों पर स्थित प्राकृतिक बंदरगाह।",
         "भारत के पहले अंतरराष्ट्रीय कंटेनर ट्रांसशिपमेंट टर्मिनल (वल्लारपदम) और कोचीन शिपयार्ड (INS विक्रांत निर्माता) का स्थल।",
-        "राष्ट्रीय जलमार्ग-3 (वेस्ट कोस्ट नहर) से जुड़ा और मुख्य अंतरराष्ट्रीय समुद्री व्यापार मार्ग के अत्यंत निकट।"
+        "राष्ट्रीय जलमार्ग-3 (वेस्ट कोस्ट नहर) से जुड़ा और मुख्य अंतरराष्ट्रीय समुद्री व्यापार मार्ग के अत्यंत निकट।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: राष्ट्रीय जलमार्ग-3 (NW-3), NH-66 व पालघाट दर्रे से NH-544 द्वारा कोयंबटूर-केरल पृष्ठप्रदेश से जुड़ा।"
       ]
     },
     {
@@ -1422,7 +1527,9 @@
       "lng": 78.2,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2023],
+      "pyq_years": [
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Tuticorin (VOC Port)",
@@ -1430,21 +1537,23 @@
         "label_tier": 1,
         "tooltip_hook": "India's SOUTHERNMOST Major Port on the Gulf of Mannar; designated Green Hydrogen Hub port.",
         "tooltip_hook_hi": "मन्नार की खाड़ी में भारत का दक्षिणतम प्रमुख बंदरगाह; हरित हाइड्रोजन हब पोर्ट घोषित।",
-        "resource_type": "Major Sea Port (Artificial Deep-Sea)",
-        "mineral_or_crop": "Coal, Salt, Fertilizers, Cotton & Green Hydrogen",
+        "resource_type": "Artificial Shallow-Water Major Port (Protected by Breakwaters)",
+        "mineral_or_crop": "Thermal Coal, Salt, Textiles (Tiruppur/Madurai), Granite, Fertilizers & Green Hydrogen Hub",
         "state_or_basin": "Tamil Nadu · Gulf of Mannar Coast",
         "river_or_coast": "Gulf of Mannar (Coromandel South)",
-        "strategic_importance": "Southernmost Major Port on the East Coast (and all of India); key maritime link with Sri Lanka and Maldives."
+        "strategic_importance": "Southernmost East Coast Major Port (Gulf of Mannar); Connectivity: NH-44 (North–South Corridor via Madurai), NH-38, NH-138 & Southern Railway."
       },
       "quick_facts": [
         "Artificial deep-sea harbour in Thoothukudi (Tamil Nadu) on the Gulf of Mannar — the southernmost Major Port in India.",
         "Tamil Nadu is the ONLY Indian state with THREE Major Ports: V.O. Chidambaranar (Tuticorin), Chennai, and Kamarajar (Ennore).",
-        "Designated under India's National Green Hydrogen Mission as a flagship Green Hydrogen Hub Port."
+        "Designated under India's National Green Hydrogen Mission as a flagship Green Hydrogen Hub Port.",
+        "Connectivity & Hinterland: Linked to NH-44 (NS Corridor) and NH-138; serves southern Tamil Nadu (Madurai, Tiruppur textiles, coastal salt & thermal power coal)."
       ],
       "quick_facts_hi": [
         "मन्नार की खाड़ी (थूथुकुडी, तमिलनाडु) में स्थित कृत्रिम गहरा बंदरगाह — भारत का दक्षिणतम प्रमुख बंदरगाह।",
         "तमिलनाडु भारत का एकमात्र राज्य है जहाँ तीन प्रमुख बंदरगाह हैं: तूतीकोरिन, चेन्नई और कामराजार (एन्नोर)।",
-        "राष्ट्रीय हरित हाइड्रोजन मिशन के तहत प्रमुख ग्रीन हाइड्रोजन हब पोर्ट के रूप में चिह्नित।"
+        "राष्ट्रीय हरित हाइड्रोजन मिशन के तहत प्रमुख ग्रीन हाइड्रोजन हब पोर्ट के रूप में चिह्नित।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: NH-44 (उत्तर-दक्षिण कॉरिडोर) व NH-138 से जुड़ा; दक्षिणी तमिलनाडु के वस्त्र, नमक व ताप विद्युत कोयला आयात का केंद्र।"
       ]
     },
     {
@@ -1460,7 +1569,9 @@
       "lng": 80.29,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2023],
+      "pyq_years": [
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Chennai Port",
@@ -1468,21 +1579,23 @@
         "label_tier": 1,
         "tooltip_hook": "Oldest artificial harbour on India's East Coast (1881); 'Gateway to South India' & automobile export hub.",
         "tooltip_hook_hi": "भारत के पूर्वी तट का सबसे पुराना कृत्रिम बंदरगाह (1881); दक्षिण भारत का ऑटोमोबाइल निर्यात द्वार।",
-        "resource_type": "Major Sea Port (Artificial Harbour)",
-        "mineral_or_crop": "Automobiles, Containers, Iron Ore & POL",
+        "resource_type": "Artificial Open-Roadstead Major Port (Oldest Artificial Port)",
+        "mineral_or_crop": "Automobiles (Detroit of India), Containers, Leather, Electronics & Iron Ore",
         "state_or_basin": "Tamil Nadu · Coromandel Coast",
         "river_or_coast": "Bay of Bengal (Coromandel Coast)",
-        "strategic_importance": "Second-largest container port among India's Major Ports (after JNPT); anchors the Chennai–Bengaluru industrial & auto corridor."
+        "strategic_importance": "One of India’s oldest artificial ports (1881); Connectivity: Golden Quadrilateral (NH-48 & NH-16), Chennai–Bengaluru Industrial Corridor (CBIC) & Southern Railway."
       },
       "quick_facts": [
         "One of India's oldest artificial harbours (1881) built on the open, shallow Coromandel coast of the Bay of Bengal.",
         "India's second-largest container port among Major Ports and primary export hub for South India's 'Detroit of Asia' automobile cluster.",
-        "Because the east coast is shallow with littoral drift, it requires continuous breakwater protection and dredging."
+        "Because the east coast is shallow with littoral drift, it requires continuous breakwater protection and dredging.",
+        "Connectivity & Hinterland: Anchor of Golden Quadrilateral (NH-48/NH-16) and Chennai–Bengaluru Industrial Corridor (CBIC); serves TN–Rayalaseema–Bengaluru auto/manufacturing belt."
       ],
       "quick_facts_hi": [
         "बंगाल की खाड़ी के कोरोमंडल तट पर बना भारत के सबसे पुराने कृत्रिम बंदरगाहों में से एक (1881)।",
         "प्रमुख बंदरगाहों में भारत का दूसरा सबसे बड़ा कंटेनर पोर्ट और ऑटोमोबाइल निर्यात का प्रमुख केंद्र।",
-        "उथले पूर्वी तट व बालू अपवाह के कारण ब्रेकवॉटर सुरक्षा और नियमित ड्रेजिंग आवश्यक होती है।"
+        "उथले पूर्वी तट व बालू अपवाह के कारण ब्रेकवॉटर सुरक्षा और नियमित ड्रेजिंग आवश्यक होती है।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: स्वर्णिम चतुर्भुज (NH-48/NH-16) और चेन्नई-बेंगलुरु औद्योगिक कॉरिडोर (CBIC) का प्रमुख केंद्र; ऑटोमोबाइल व इलेक्ट्रॉनिक्स निर्यात हब।"
       ]
     },
     {
@@ -1498,7 +1611,9 @@
       "lng": 80.33,
       "zoom_level": 8,
       "is_free_sample": false,
-      "pyq_years": [2023],
+      "pyq_years": [
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Kamarajar (Ennore)",
@@ -1506,21 +1621,23 @@
         "label_tier": 2,
         "tooltip_hook": "UPSC 2023 PYQ: India's ONLY corporatised Major Port (registered under Companies Act, satellite to Chennai).",
         "tooltip_hook_hi": "UPSC 2023 PYQ: भारत का एकमात्र निगमित (corporatised) प्रमुख बंदरगाह (कंपनी अधिनियम के तहत पंजीकृत)।",
-        "resource_type": "Major Sea Port (Corporatised Satellite)",
-        "mineral_or_crop": "Thermal Coal, Automobiles, LNG & Bulk Cargo",
+        "resource_type": "Artificial Corporate Major Port (India’s 1st Corporatized Major Port)",
+        "mineral_or_crop": "Thermal Coal (TANGEDCO), Automobiles, LNG & Bulk Liquid Cargo",
         "state_or_basin": "Tamil Nadu · Coromandel Coast",
         "river_or_coast": "Bay of Bengal (24 km N of Chennai)",
-        "strategic_importance": "First and ONLY Major Port in India incorporated as a public company under the Companies Act (1999); decongests Chennai Port."
+        "strategic_importance": "First Major Port registered as a company under Companies Act (2001) to decongest Chennai; Connectivity: NH-16, Chennai Outer Ring Road & East Coast rail."
       },
       "quick_facts": [
         "UPSC 2023 PYQ highlight: Kamarajar Port (Ennore) is the ONLY Major Port in India registered as a company under the Companies Act (not a Port Authority trust).",
         "Commissioned in 2001 about 24 km north of Chennai Port primarily to handle thermal coal for Tamil Nadu power stations and automobile exports.",
-        "Operates on a landlord model; Chennai Port Authority acquired the Government of India's stake in 2020."
+        "Operates on a landlord model; Chennai Port Authority acquired the Government of India's stake in 2020.",
+        "Connectivity & Hinterland: Connected via NH-16 and Chennai Outer Ring Road; dedicated satellite bulk/auto port serving northern Tamil Nadu thermal plants & auto clusters."
       ],
       "quick_facts_hi": [
         "UPSC 2023 PYQ तथ्य: कामराजार बंदरगाह (एन्नोर) भारत का एकमात्र निगमित प्रमुख बंदरगाह है जो कंपनी अधिनियम के तहत पंजीकृत है।",
         "चेन्नई पोर्ट से 24 किमी उत्तर में 2001 में थर्मल कोयला और ऑटोमोबाइल निर्यात हेतु स्थापित।",
-        "लैंडलॉर्ड मॉडल पर संचालित; तमिलनाडु के तीन प्रमुख बंदरगाहों में सबसे उत्तरी है।"
+        "लैंडलॉर्ड मॉडल पर संचालित; तमिलनाडु के तीन प्रमुख बंदरगाहों में सबसे उत्तरी है।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: भारत का पहला निगमित (कॉर्पोरेट) प्रमुख बंदरगाह; NH-16 व चेन्नई आउटर रिंग रोड से जुड़ा, कोयला व ऑटोमोबाइल हैंडलिंग हेतु।"
       ]
     },
     {
@@ -1536,7 +1653,10 @@
       "lng": 83.29,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2017, 2023],
+      "pyq_years": [
+        2017,
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Visakhapatnam Port",
@@ -1544,21 +1664,23 @@
         "label_tier": 1,
         "tooltip_hook": "India's DEEPEST land-locked natural harbour shielded by Dolphin's Nose hill; exports Bailadila iron ore.",
         "tooltip_hook_hi": "डॉल्फिन्स नोज़ पहाड़ी से सुरक्षित भारत का सबसे गहरा स्थलरुद्ध प्राकृतिक बंदरगाह; बैलाडीला लौह अयस्क निर्यात।",
-        "resource_type": "Major Sea Port (Land-locked Natural)",
-        "mineral_or_crop": "Bailadila Iron Ore, POL, Coking Coal & Steel",
+        "resource_type": "Natural Landlocked Deep-Water Major Port (Protected by Dolphin’s Nose)",
+        "mineral_or_crop": "Bailadila (Chhattisgarh) Iron Ore to Japan/S. Korea, Alumina, Crude & Thermal Coal",
         "state_or_basin": "Andhra Pradesh · Northern Circars",
         "river_or_coast": "Bay of Bengal (Dolphin's Nose Promontory)",
-        "strategic_importance": "Headquarters of the Indian Navy's Eastern Naval Command; primary maritime outlet for Chhattisgarh, Telangana, and Odisha hinterland."
+        "strategic_importance": "Deepest landlocked natural port protected from cyclones by Dolphin’s Nose headland; Connectivity: NH-16 (GQ), KK Line (Kirandul–Kottavalasa rail from Bailadila) & VCIC corridor."
       },
       "quick_facts": [
         "India's deepest land-locked and best-protected natural harbour on the East Coast, shielded from cyclones by the rocky Dolphin's Nose promontory.",
         "Primary export outlet for high-grade Bailadila iron ore (Chhattisgarh) shipped to Japan and South Korea.",
-        "Hosts Hindustan Shipyard Limited and the Eastern Naval Command of the Indian Navy; Andhra Pradesh's sole Major Port."
+        "Hosts Hindustan Shipyard Limited and the Eastern Naval Command of the Indian Navy; Andhra Pradesh's sole Major Port.",
+        "Connectivity & Hinterland: Linked by NH-16 (GQ), Visakhapatnam–Chennai Industrial Corridor (VCIC), and the Kirandul–Kottavalasa (KK) rail line hauling Bailadila iron ore from Chhattisgarh."
       ],
       "quick_facts_hi": [
         "डॉल्फिन्स नोज़ पहाड़ी द्वारा चक्रवातों से सुरक्षित भारत का सबसे गहरा स्थलरुद्ध प्राकृतिक बंदरगाह।",
         "छत्तीसगढ़ के बैलाडीला लौह अयस्क को जापान व दक्षिण कोरिया निर्यात करने का मुख्य द्वार।",
-        "यहाँ हिंदुस्तान शिपयार्ड व भारतीय नौसेना का पूर्वी नौसैनिक कमान स्थित है; आंध्र प्रदेश का एकमात्र प्रमुख बंदरगाह।"
+        "यहाँ हिंदुस्तान शिपयार्ड व भारतीय नौसेना का पूर्वी नौसैनिक कमान स्थित है; आंध्र प्रदेश का एकमात्र प्रमुख बंदरगाह।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: NH-16 (GQ), VCIC कॉरिडोर और किरंदुल-कोट्टावलसा (KK) रेल लाइन से जुड़ा जो छत्तीसगढ़ के बैलाडीला से लौह अयस्क लाती है।"
       ]
     },
     {
@@ -1574,7 +1696,9 @@
       "lng": 86.67,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2023],
+      "pyq_years": [
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Paradip Port",
@@ -1582,21 +1706,23 @@
         "label_tier": 1,
         "tooltip_hook": "Odisha's sole Major Port at Mahanadi–Bay of Bengal confluence; #1 Major Port in cargo volume (FY24).",
         "tooltip_hook_hi": "महानदी–बंगाल की खाड़ी संगम पर ओडिशा का एकमात्र प्रमुख बंदरगाह; कार्गो वॉल्यूम में शीर्ष प्रमुख पोर्ट।",
-        "resource_type": "Major Sea Port (Artificial Lagoon)",
-        "mineral_or_crop": "Iron Ore, Thermal Coal, POL (IOCL) & Aluminium",
+        "resource_type": "Artificial Lagoon Major Port (Mahanadi–Bay of Bengal Confluence)",
+        "mineral_or_crop": "Odisha–Jharkhand Iron Ore, Thermal Coal, Chromite (Sukinda), Aluminium & Fertilizers",
         "state_or_basin": "Odisha · Utkal Coast",
         "river_or_coast": "Mahanadi River Mouth (Bay of Bengal)",
-        "strategic_importance": "First Major Port on the East Coast commissioned after Independence (1966); crossed 145 MT cargo in FY24 to become India's #1 Major Port by tonnage."
+        "strategic_importance": "Top Major Port in India by cargo tonnage; Connectivity: NH-53, East Coast Railway (Daitari–Banspani & Haridaspur–Paradip iron/coal lines) & NW-5 (Brahmani–Mahanadi Delta)."
       },
       "quick_facts": [
         "Situated at the confluence of the Mahanadi River and the Bay of Bengal in Jagatsinghpur district (Odisha).",
         "Became India's highest cargo-handling Major Port in FY 2023–24 (~145 MT), surpassing Deendayal (Kandla).",
-        "Serves the mineral-rich hinterland of Odisha, Jharkhand, and Chhattisgarh (iron ore, chromite, coal, and IOCL Paradip Refinery)."
+        "Serves the mineral-rich hinterland of Odisha, Jharkhand, and Chhattisgarh (iron ore, chromite, coal, and IOCL Paradip Refinery).",
+        "Connectivity & Hinterland: Linked via NH-53, dedicated East Coast mineral rail lines, and NW-5 (Brahmani–Mahanadi); gateway for Odisha, Jharkhand, and Chhattisgarh mineral belt."
       ],
       "quick_facts_hi": [
         "ओडिशा के जगतसिंहपुर जिले में महानदी और बंगाल की खाड़ी के संगम पर स्थित।",
         "वित्त वर्ष 2023–24 में दीनदयाल (कांडला) को पछाड़कर भारत का सर्वाधिक कार्गो संभालने वाला प्रमुख बंदरगाह बना।",
-        "ओडिशा, झारखंड और छत्तीसगढ़ के खनिज पृष्ठप्रदेश व IOCL पारादीप रिफाइनरी की सेवा करता है।"
+        "ओडिशा, झारखंड और छत्तीसगढ़ के खनिज पृष्ठप्रदेश व IOCL पारादीप रिफाइनरी की सेवा करता है।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: NH-53, ईस्ट कोस्ट मिनरल रेल लाइन और NW-5 (ब्राह्मणी-महानदी) से जुड़ा; ओडिशा-झारखंड खनिज पट्टी (लौह, कोयला, क्रोमाइट) का सबसे बड़ा निर्यातक।"
       ]
     },
     {
@@ -1612,7 +1738,10 @@
       "lng": 88.32,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2016, 2023],
+      "pyq_years": [
+        2016,
+        2023
+      ],
       "metadata": {
         "feature_type": "port",
         "short_label": "Kolkata–Haldia Port",
@@ -1620,21 +1749,23 @@
         "label_tier": 1,
         "tooltip_hook": "India's ONLY Riverine Major Port (~128–203 km inland on Hooghly River); oldest operating port (1870) + NW-1 terminus.",
         "tooltip_hook_hi": "हुगली नदी पर स्थित भारत का एकमात्र नदीय प्रमुख बंदरगाह; सबसे पुराना सक्रिय पोर्ट (1870) व NW-1 छोर।",
-        "resource_type": "Major Riverine Port",
-        "mineral_or_crop": "Jute, Tea, Containers, POL (Haldia) & Nepal/Bhutan Transit",
+        "resource_type": "Riverine Tidal Major Port (Hooghly River — Only Riverine Major Port)",
+        "mineral_or_crop": "Jute, Tea (Assam/Darjeeling), Steel, Coal, POL & Transit Cargo for Landlocked Nepal & Bhutan",
         "state_or_basin": "West Bengal · Ganga–Brahmaputra Delta",
         "river_or_coast": "Hooghly River (Distributary of Ganga)",
-        "strategic_importance": "India's ONLY riverine Major Port; serves landlocked Nepal & Bhutan and connects directly with National Waterway 1 (Haldia–Prayagraj)."
+        "strategic_importance": "India’s ONLY Riverine Major Port (Kolkata + deep-draft satellite Haldia); Connectivity: NW-1 (Ganga–Haldia), Eastern DFC (Dankuni), NH-16/19 & Kaladan sea-leg to Sittwe."
       },
       "quick_facts": [
         "India's ONLY riverine Major Port (and oldest operating port, 1870), located on the tidal Hooghly River; renamed Syama Prasad Mookerjee Port in 2020.",
         "Operates twin dock systems: Kolkata Dock System (KDS, inland) and Haldia Dock Complex (HDC, downstream deep-water impounded dock to beat Hooghly siltation).",
-        "Serves as the maritime gateway for landlocked Nepal and Bhutan and the eastern terminus of National Waterway 1 (NW-1)."
+        "Serves as the maritime gateway for landlocked Nepal and Bhutan and the eastern terminus of National Waterway 1 (NW-1).",
+        "Connectivity & Hinterland: Terminus of NW-1 (Ganga) and Eastern DFC (Dankuni), sea-leg origin for Kaladan (to Sittwe), and transit port for landlocked Nepal & Bhutan."
       ],
       "quick_facts_hi": [
         "हुगली नदी पर स्थित भारत का एकमात्र नदीय प्रमुख बंदरगाह (1870 से सक्रिय); 2020 में श्यामा प्रसाद मुखर्जी पोर्ट नामकरण।",
         "गाद की समस्या से निपटने हेतु इसके दो डॉक हैं: कोलकाता डॉक सिस्टम (KDS) और हल्दिया डॉक कॉम्प्लेक्स (HDC)।",
-        "स्थलरुद्ध नेपाल व भूटान का समुद्री प्रवेश द्वार और राष्ट्रीय जलमार्ग-1 (NW-1) का पूर्वी टर्मिनल।"
+        "स्थलरुद्ध नेपाल व भूटान का समुद्री प्रवेश द्वार और राष्ट्रीय जलमार्ग-1 (NW-1) का पूर्वी टर्मिनल।",
+        "कनेक्टिविटी व पृष्ठप्रदेश: भारत का एकमात्र नदीय (Riverine) प्रमुख बंदरगाह; NW-1 (गंगा), ईस्टर्न DFC, कलादान प्रोजेक्ट (सितवे) तथा नेपाल-भूटान के ट्रांजिट व्यापार का केंद्र।"
       ]
     },
     {
@@ -1650,23 +1781,65 @@
       "lng": 85.15,
       "zoom_level": 6,
       "is_free_sample": true,
-      "pyq_years": [2016, 2022],
+      "pyq_years": [
+        2016,
+        2022
+      ],
       "geojson_path": {
         "type": "LineString",
         "coordinates": [
-          [81.85, 25.43],
-          [82.58, 25.15],
-          [83.01, 25.31],
-          [83.98, 25.57],
-          [85.14, 25.61],
-          [86.12, 25.38],
-          [86.98, 25.25],
-          [87.65, 25.24],
-          [87.92, 24.8],
-          [88.26, 24.1],
-          [88.36, 22.9],
-          [88.32, 22.55],
-          [88.06, 22.03]
+          [
+            81.85,
+            25.43
+          ],
+          [
+            82.58,
+            25.15
+          ],
+          [
+            83.01,
+            25.31
+          ],
+          [
+            83.98,
+            25.57
+          ],
+          [
+            85.14,
+            25.61
+          ],
+          [
+            86.12,
+            25.38
+          ],
+          [
+            86.98,
+            25.25
+          ],
+          [
+            87.65,
+            25.24
+          ],
+          [
+            87.92,
+            24.8
+          ],
+          [
+            88.26,
+            24.1
+          ],
+          [
+            88.36,
+            22.9
+          ],
+          [
+            88.32,
+            22.55
+          ],
+          [
+            88.06,
+            22.03
+          ]
         ]
       },
       "metadata": {
@@ -1706,18 +1879,44 @@
       "lng": 92.6,
       "zoom_level": 6,
       "is_free_sample": false,
-      "pyq_years": [2016],
+      "pyq_years": [
+        2016
+      ],
       "geojson_path": {
         "type": "LineString",
         "coordinates": [
-          [95.67, 27.83],
-          [94.91, 27.47],
-          [94.2, 26.86],
-          [93.35, 26.67],
-          [92.8, 26.62],
-          [91.7, 26.17],
-          [90.62, 26.17],
-          [89.98, 26.02]
+          [
+            95.67,
+            27.83
+          ],
+          [
+            94.91,
+            27.47
+          ],
+          [
+            94.2,
+            26.86
+          ],
+          [
+            93.35,
+            26.67
+          ],
+          [
+            92.8,
+            26.62
+          ],
+          [
+            91.7,
+            26.17
+          ],
+          [
+            90.62,
+            26.17
+          ],
+          [
+            89.98,
+            26.02
+          ]
         ]
       },
       "metadata": {
@@ -1757,16 +1956,36 @@
       "lng": 76.33,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2016],
+      "pyq_years": [
+        2016
+      ],
       "geojson_path": {
         "type": "LineString",
         "coordinates": [
-          [76.2, 10.2],
-          [76.27, 9.96],
-          [76.34, 9.68],
-          [76.33, 9.49],
-          [76.49, 9.17],
-          [76.59, 8.89]
+          [
+            76.2,
+            10.2
+          ],
+          [
+            76.27,
+            9.96
+          ],
+          [
+            76.34,
+            9.68
+          ],
+          [
+            76.33,
+            9.49
+          ],
+          [
+            76.49,
+            9.17
+          ],
+          [
+            76.59,
+            8.89
+          ]
         ]
       },
       "metadata": {
@@ -1806,7 +2025,11 @@
       "lng": 92.24,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2013, 2019, 2024],
+      "pyq_years": [
+        2013,
+        2019,
+        2024
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Jarawa / Sentinelese",
@@ -1844,7 +2067,10 @@
       "lng": 76.7,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2013, 2019],
+      "pyq_years": [
+        2013,
+        2019
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Toda & Irula (PVTG)",
@@ -1882,7 +2108,10 @@
       "lng": 83.4,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2019, 2024],
+      "pyq_years": [
+        2019,
+        2024
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Dongria Kondh / Bonda",
@@ -1920,7 +2149,9 @@
       "lng": 78.87,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2019],
+      "pyq_years": [
+        2019
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Chenchu (PVTG)",
@@ -1958,7 +2189,10 @@
       "lng": 80.62,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2019, 2024],
+      "pyq_years": [
+        2019,
+        2024
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Gond & Baiga",
@@ -1996,7 +2230,9 @@
       "lng": 74.4,
       "zoom_level": 6,
       "is_free_sample": false,
-      "pyq_years": [2015],
+      "pyq_years": [
+        2015
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Bhil (Largest ST)",
@@ -2034,7 +2270,10 @@
       "lng": 87.25,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2018, 2020],
+      "pyq_years": [
+        2018,
+        2020
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Santhal & Munda",
@@ -2072,7 +2311,9 @@
       "lng": 78.4,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2014],
+      "pyq_years": [
+        2014
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Changpa (Ladakh)",
@@ -2110,7 +2351,10 @@
       "lng": 93.83,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2016, 2022],
+      "pyq_years": [
+        2016,
+        2022
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Apatani (Ziro Valley)",
@@ -2148,7 +2392,9 @@
       "lng": 93.94,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2024],
+      "pyq_years": [
+        2024
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Naga / Kuki / Meitei",
@@ -2186,7 +2432,9 @@
       "lng": 76.85,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2020],
+      "pyq_years": [
+        2020
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Sahariya (PVTG)",
@@ -2224,7 +2472,10 @@
       "lng": 92.18,
       "zoom_level": 7,
       "is_free_sample": false,
-      "pyq_years": [2020, 2024],
+      "pyq_years": [
+        2020,
+        2024
+      ],
       "metadata": {
         "feature_type": "tribe",
         "short_label": "Bru / Reang (PVTG)",
@@ -2270,36 +2521,102 @@
       "concept_cluster": "Mineral-Site-State Matching",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 58,
-      "signal_tags": ["mapping", "minerals", "how_many_pairs"],
+      "signal_tags": [
+        "mapping",
+        "minerals",
+        "how_many_pairs"
+      ],
       "question_text": "Consider the following pairs of mineral sites and the primary mineral they are renowned for:",
       "question_text_hi": "खनिज स्थलों और उनके लिए प्रसिद्ध प्रमुख खनिज के निम्नलिखित युग्मों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "Bailadila (Chhattisgarh) — High-grade Hematite Iron Ore", "is_correct": true },
-        { "id": "2", "text": "Tummalapalle (Andhra Pradesh) — Bauxite", "is_correct": false },
-        { "id": "3", "text": "Khetri (Rajasthan) — Copper", "is_correct": true },
-        { "id": "4", "text": "Panchpatmali (Odisha) — Bauxite", "is_correct": true }
+        {
+          "id": "1",
+          "text": "Bailadila (Chhattisgarh) — High-grade Hematite Iron Ore",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Tummalapalle (Andhra Pradesh) — Bauxite",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Khetri (Rajasthan) — Copper",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Panchpatmali (Odisha) — Bauxite",
+          "is_correct": true
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "बैलाडीला (छत्तीसगढ़) — उच्च श्रेणी का हेमेटाइट लौह अयस्क", "is_correct": true },
-        { "id": "2", "text": "तुम्मालपल्ले (आंध्र प्रदेश) — बॉक्साइट", "is_correct": false },
-        { "id": "3", "text": "खेतड़ी (राजस्थान) — तांबा", "is_correct": true },
-        { "id": "4", "text": "पंचपटमाली (ओडिशा) — बॉक्साइट", "is_correct": true }
+        {
+          "id": "1",
+          "text": "बैलाडीला (छत्तीसगढ़) — उच्च श्रेणी का हेमेटाइट लौह अयस्क",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "तुम्मालपल्ले (आंध्र प्रदेश) — बॉक्साइट",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "खेतड़ी (राजस्थान) — तांबा",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "पंचपटमाली (ओडिशा) — बॉक्साइट",
+          "is_correct": true
+        }
       ],
       "options": [
-        { "key": "A", "text": "Only one pair" },
-        { "key": "B", "text": "Only two pairs" },
-        { "key": "C", "text": "Only three pairs" },
-        { "key": "D", "text": "All four pairs" }
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल एक युग्म" },
-        { "key": "B", "text": "केवल दो युग्म" },
-        { "key": "C", "text": "केवल तीन युग्म" },
-        { "key": "D", "text": "सभी चार युग्म" }
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
       ],
       "correct_option": "C",
-      "trap_keywords": ["Tummalapalle", "Bauxite"],
-      "trap_keywords_hi": ["तुम्मालपल्ले", "बॉक्साइट"],
+      "trap_keywords": [
+        "Tummalapalle",
+        "Bauxite"
+      ],
+      "trap_keywords_hi": [
+        "तुम्मालपल्ले",
+        "बॉक्साइट"
+      ],
       "explanation": "Pairs 1, 3, and 4 are correctly matched. Tummalapalle in YSR Kadapa district (Andhra Pradesh) is one of the world's largest Uranium reserves — NOT bauxite. Bailadila (Chhattisgarh) yields super high-grade Hematite, Khetri (Rajasthan) is India's classic copper belt, and Panchpatmali (Koraput, Odisha) is India's largest bauxite deposit.",
       "explanation_hi": "युग्म 1, 3 और 4 सही सुमेलित हैं। आंध्र प्रदेश के कडप्पा जिले में स्थित तुम्मालपल्ले विश्व के सबसे बड़े यूरेनियम भंडारों में से एक है, न कि बॉक्साइट। बैलाडीला (लौह अयस्क), खेतड़ी (तांबा) व पंचपटमाली (बॉक्साइट) सही हैं।",
       "step_by_step_logic": [
@@ -2334,34 +2651,92 @@
       "concept_cluster": "Indian Coalfields",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 61,
-      "signal_tags": ["mapping", "coal", "lignite"],
+      "signal_tags": [
+        "mapping",
+        "coal",
+        "lignite"
+      ],
       "question_text": "Which of the following statements regarding India's major coalfields is/are correct?",
       "question_text_hi": "भारत के प्रमुख कोयला क्षेत्रों के संदर्भ में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?",
       "statements": [
-        { "id": "1", "text": "Jharia coalfield in Jharkhand is India's largest reserve of prime coking coal.", "is_correct": true },
-        { "id": "2", "text": "Singareni coalfields are located in the Son River valley of Madhya Pradesh.", "is_correct": false },
-        { "id": "3", "text": "Neyveli in Tamil Nadu is famous for Tertiary-age lignite (brown coal) deposits.", "is_correct": true }
+        {
+          "id": "1",
+          "text": "Jharia coalfield in Jharkhand is India's largest reserve of prime coking coal.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Singareni coalfields are located in the Son River valley of Madhya Pradesh.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Neyveli in Tamil Nadu is famous for Tertiary-age lignite (brown coal) deposits.",
+          "is_correct": true
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "झारखंड का झरिया कोयला क्षेत्र भारत का सबसे बड़ा प्राइम कोकिंग कोयला भंडार है।", "is_correct": true },
-        { "id": "2", "text": "सिंगरेनी कोयला क्षेत्र मध्य प्रदेश की सोन नदी घाटी में स्थित है।", "is_correct": false },
-        { "id": "3", "text": "तमिलनाडु का नेवेली टर्शियरी युग के लिग्नाइट (भूरे कोयले) के भंडार के लिए प्रसिद्ध है।", "is_correct": true }
+        {
+          "id": "1",
+          "text": "झारखंड का झरिया कोयला क्षेत्र भारत का सबसे बड़ा प्राइम कोकिंग कोयला भंडार है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "सिंगरेनी कोयला क्षेत्र मध्य प्रदेश की सोन नदी घाटी में स्थित है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "तमिलनाडु का नेवेली टर्शियरी युग के लिग्नाइट (भूरे कोयले) के भंडार के लिए प्रसिद्ध है।",
+          "is_correct": true
+        }
       ],
       "options": [
-        { "key": "A", "text": "1 only" },
-        { "key": "B", "text": "1 and 3 only" },
-        { "key": "C", "text": "2 and 3 only" },
-        { "key": "D", "text": "1, 2 and 3" }
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल 1" },
-        { "key": "B", "text": "केवल 1 और 3" },
-        { "key": "C", "text": "केवल 2 और 3" },
-        { "key": "D", "text": "1, 2 और 3" }
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
       ],
       "correct_option": "B",
-      "trap_keywords": ["Singareni", "Son River valley"],
-      "trap_keywords_hi": ["सिंगरेनी", "सोन नदी घाटी"],
+      "trap_keywords": [
+        "Singareni",
+        "Son River valley"
+      ],
+      "trap_keywords_hi": [
+        "सिंगरेनी",
+        "सोन नदी घाटी"
+      ],
       "explanation": "Statement 2 is a classic UPSC name-swap trap: Singareni lies in the Pranhita–Godavari Valley of Telangana, whereas Singrauli lies in the Son Valley (MP–UP). Statements 1 and 3 are correct.",
       "explanation_hi": "कथन 2 एक प्रमुख UPSC ट्रैप है: सिंगरेनी तेलंगाना की प्राणहिता–गोदावरी घाटी में है, जबकि सिंगरौली मध्य प्रदेश–यूपी की सोन घाटी में स्थित है। कथन 1 और 3 सही हैं।",
       "step_by_step_logic": [
@@ -2394,36 +2769,103 @@
       "concept_cluster": "Indian Mining Hotspots",
       "selection_tier": "FIFTY_FIFTY",
       "peer_accuracy": 49,
-      "signal_tags": ["mapping", "minerals", "copper", "zinc"],
+      "signal_tags": [
+        "mapping",
+        "minerals",
+        "copper",
+        "zinc"
+      ],
       "question_text": "Consider the following pairs of mines and their respective states:",
       "question_text_hi": "खदानों और उनसे संबंधित राज्यों के निम्नलिखित युग्मों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "Malanjkhand (Copper) — Madhya Pradesh", "is_correct": true },
-        { "id": "2", "text": "Zawar (Lead–Zinc) — Rajasthan", "is_correct": true },
-        { "id": "3", "text": "Hutti (Gold) — Karnataka", "is_correct": true },
-        { "id": "4", "text": "Jaduguda (Uranium) — Odisha", "is_correct": false }
+        {
+          "id": "1",
+          "text": "Malanjkhand (Copper) — Madhya Pradesh",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Zawar (Lead–Zinc) — Rajasthan",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Hutti (Gold) — Karnataka",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Jaduguda (Uranium) — Odisha",
+          "is_correct": false
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "मलजखंड (तांबा) — मध्य प्रदेश", "is_correct": true },
-        { "id": "2", "text": "जावर (सीसा–जस्ता) — राजस्थान", "is_correct": true },
-        { "id": "3", "text": "हट्टी (स्वर्ण) — कर्नाटक", "is_correct": true },
-        { "id": "4", "text": "जादूगोड़ा (यूरेनियम) — ओडिशा", "is_correct": false }
+        {
+          "id": "1",
+          "text": "मलजखंड (तांबा) — मध्य प्रदेश",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "जावर (सीसा–जस्ता) — राजस्थान",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "हट्टी (स्वर्ण) — कर्नाटक",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "जादूगोड़ा (यूरेनियम) — ओडिशा",
+          "is_correct": false
+        }
       ],
       "options": [
-        { "key": "A", "text": "Only one pair" },
-        { "key": "B", "text": "Only two pairs" },
-        { "key": "C", "text": "Only three pairs" },
-        { "key": "D", "text": "All four pairs" }
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल एक युग्म" },
-        { "key": "B", "text": "केवल दो युग्म" },
-        { "key": "C", "text": "केवल तीन युग्म" },
-        { "key": "D", "text": "सभी चार युग्म" }
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
       ],
       "correct_option": "C",
-      "trap_keywords": ["Jaduguda", "Odisha"],
-      "trap_keywords_hi": ["जादूगोड़ा", "ओडिशा"],
+      "trap_keywords": [
+        "Jaduguda",
+        "Odisha"
+      ],
+      "trap_keywords_hi": [
+        "जादूगोड़ा",
+        "ओडिशा"
+      ],
       "explanation": "Jaduguda Uranium Mine is in East Singhbhum district of JHARKHAND (not Odisha). Malanjkhand (Balaghat, MP), Zawar (Udaipur, Rajasthan), and Hutti (Raichur, Karnataka) are all correctly matched.",
       "explanation_hi": "जादूगोड़ा यूरेनियम खदान झारखंड के पूर्वी सिंहभूम जिले में स्थित है, न कि ओडिशा में। मलजखंड (मध्य प्रदेश), जावर (राजस्थान) और हट्टी (कर्नाटक) सही सुमेलित हैं।",
       "step_by_step_logic": [
@@ -2457,34 +2899,90 @@
       "concept_cluster": "Lithium & Strategic Minerals",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 55,
-      "signal_tags": ["mapping", "lithium", "critical_minerals"],
+      "signal_tags": [
+        "mapping",
+        "lithium",
+        "critical_minerals"
+      ],
       "question_text": "With reference to recent mineral discoveries and strategic mines in India, consider the following statements:",
       "question_text_hi": "भारत में हालिया खनिज खोजों और रणनीतिक खदानों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "The Salal–Haimana area of Reasi district in Jammu & Kashmir is associated with inferred Lithium resources identified by the GSI.", "is_correct": true },
-        { "id": "2", "text": "Majhgawan in the Panna belt of Madhya Pradesh is India's only mechanized diamond mine.", "is_correct": true },
-        { "id": "3", "text": "Under the MMDR Amendment Act 2023, Lithium continues to be reserved exclusively for public-sector atomic mineral mining.", "is_correct": false }
+        {
+          "id": "1",
+          "text": "The Salal–Haimana area of Reasi district in Jammu & Kashmir is associated with inferred Lithium resources identified by the GSI.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Majhgawan in the Panna belt of Madhya Pradesh is India's only mechanized diamond mine.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Under the MMDR Amendment Act 2023, Lithium continues to be reserved exclusively for public-sector atomic mineral mining.",
+          "is_correct": false
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "जम्मू-कश्मीर के रियासी जिले का सलाल–हैमाना क्षेत्र GSI द्वारा पहचाने गए अनुमानित लिथियम संसाधनों से संबंधित है।", "is_correct": true },
-        { "id": "2", "text": "मध्य प्रदेश की पन्ना पेटी में मझगवां भारत की एकमात्र यंत्रीकृत हीरा खदान है।", "is_correct": true },
-        { "id": "3", "text": "MMDR संशोधन अधिनियम 2023 के तहत लिथियम अभी भी केवल सार्वजनिक क्षेत्र के परमाणु खनिज खनन के लिए आरक्षित है।", "is_correct": false }
+        {
+          "id": "1",
+          "text": "जम्मू-कश्मीर के रियासी जिले का सलाल–हैमाना क्षेत्र GSI द्वारा पहचाने गए अनुमानित लिथियम संसाधनों से संबंधित है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "मध्य प्रदेश की पन्ना पेटी में मझगवां भारत की एकमात्र यंत्रीकृत हीरा खदान है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "MMDR संशोधन अधिनियम 2023 के तहत लिथियम अभी भी केवल सार्वजनिक क्षेत्र के परमाणु खनिज खनन के लिए आरक्षित है।",
+          "is_correct": false
+        }
       ],
       "options": [
-        { "key": "A", "text": "1 and 2 only" },
-        { "key": "B", "text": "2 and 3 only" },
-        { "key": "C", "text": "1 and 3 only" },
-        { "key": "D", "text": "1, 2 and 3" }
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल 1 और 2" },
-        { "key": "B", "text": "केवल 2 और 3" },
-        { "key": "C", "text": "केवल 1 और 3" },
-        { "key": "D", "text": "1, 2 और 3" }
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
       ],
       "correct_option": "A",
-      "trap_keywords": ["continues to be reserved exclusively"],
-      "trap_keywords_hi": ["केवल सार्वजनिक क्षेत्र के परमाणु खनिज खनन के लिए आरक्षित"],
+      "trap_keywords": [
+        "continues to be reserved exclusively"
+      ],
+      "trap_keywords_hi": [
+        "केवल सार्वजनिक क्षेत्र के परमाणु खनिज खनन के लिए आरक्षित"
+      ],
       "explanation": "The MMDR Amendment Act 2023 specifically REMOVED 6 minerals (including Lithium, Beryllium, Niobium, Titanium, Tantalum, and Zirconium) from the Atomic Minerals list to open them to private sector exploration and auction. Statements 1 and 2 are correct.",
       "explanation_hi": "MMDR संशोधन अधिनियम 2023 ने लिथियम सहित 6 खनिजों को परमाणु खनिजों की सूची से हटाकर निजी क्षेत्र की भागीदारी व नीलामी हेतु खोला है। अतः कथन 3 गलत और कथन 1 व 2 सही हैं।",
       "step_by_step_logic": [
@@ -2518,38 +3016,102 @@
       "concept_cluster": "North to South Nuclear Power Plants",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 52,
-      "signal_tags": ["mapping", "north_to_south", "nuclear"],
+      "signal_tags": [
+        "mapping",
+        "north_to_south",
+        "nuclear"
+      ],
       "question_text": "Arrange the following operational Nuclear Power Plants of India in their correct sequence from NORTH to SOUTH:",
       "question_text_hi": "भारत के निम्नलिखित परिचालन परमाणु ऊर्जा संयंत्रों को उत्तर से दक्षिण के सही क्रम में व्यवस्थित कीजिए:",
       "statements": [
-        { "id": "1", "text": "Kakrapar (Gujarat)" },
-        { "id": "2", "text": "Rawatbhata (Rajasthan)" },
-        { "id": "3", "text": "Kaiga (Karnataka)" },
-        { "id": "4", "text": "Narora (Uttar Pradesh)" },
-        { "id": "5", "text": "Kalpakkam (Tamil Nadu)" }
+        {
+          "id": "1",
+          "text": "Kakrapar (Gujarat)"
+        },
+        {
+          "id": "2",
+          "text": "Rawatbhata (Rajasthan)"
+        },
+        {
+          "id": "3",
+          "text": "Kaiga (Karnataka)"
+        },
+        {
+          "id": "4",
+          "text": "Narora (Uttar Pradesh)"
+        },
+        {
+          "id": "5",
+          "text": "Kalpakkam (Tamil Nadu)"
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "काकरापार (गुजरात)" },
-        { "id": "2", "text": "रावतभाटा (राजस्थान)" },
-        { "id": "3", "text": "कैगा (कर्नाटक)" },
-        { "id": "4", "text": "नरोरा (उत्तर प्रदेश)" },
-        { "id": "5", "text": "कलपक्कम (तमिलनाडु)" }
+        {
+          "id": "1",
+          "text": "काकरापार (गुजरात)"
+        },
+        {
+          "id": "2",
+          "text": "रावतभाटा (राजस्थान)"
+        },
+        {
+          "id": "3",
+          "text": "कैगा (कर्नाटक)"
+        },
+        {
+          "id": "4",
+          "text": "नरोरा (उत्तर प्रदेश)"
+        },
+        {
+          "id": "5",
+          "text": "कलपक्कम (तमिलनाडु)"
+        }
       ],
       "options": [
-        { "key": "A", "text": "4 - 2 - 1 - 3 - 5" },
-        { "key": "B", "text": "4 - 1 - 2 - 3 - 5" },
-        { "key": "C", "text": "2 - 4 - 1 - 5 - 3" },
-        { "key": "D", "text": "4 - 2 - 1 - 5 - 3" }
+        {
+          "key": "A",
+          "text": "4 - 2 - 1 - 3 - 5"
+        },
+        {
+          "key": "B",
+          "text": "4 - 1 - 2 - 3 - 5"
+        },
+        {
+          "key": "C",
+          "text": "2 - 4 - 1 - 5 - 3"
+        },
+        {
+          "key": "D",
+          "text": "4 - 2 - 1 - 5 - 3"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "4 - 2 - 1 - 3 - 5" },
-        { "key": "B", "text": "4 - 1 - 2 - 3 - 5" },
-        { "key": "C", "text": "2 - 4 - 1 - 5 - 3" },
-        { "key": "D", "text": "4 - 2 - 1 - 5 - 3" }
+        {
+          "key": "A",
+          "text": "4 - 2 - 1 - 3 - 5"
+        },
+        {
+          "key": "B",
+          "text": "4 - 1 - 2 - 3 - 5"
+        },
+        {
+          "key": "C",
+          "text": "2 - 4 - 1 - 5 - 3"
+        },
+        {
+          "key": "D",
+          "text": "4 - 2 - 1 - 5 - 3"
+        }
       ],
       "correct_option": "A",
-      "trap_keywords": ["Kaiga", "Kalpakkam"],
-      "trap_keywords_hi": ["कैगा", "कलपक्कम"],
+      "trap_keywords": [
+        "Kaiga",
+        "Kalpakkam"
+      ],
+      "trap_keywords_hi": [
+        "कैगा",
+        "कलपक्कम"
+      ],
       "explanation": "Exact latitudes N→S: Narora (28.16°N, UP) → Rawatbhata (24.87°N, Rajasthan) → Kakrapar (21.24°N, Gujarat) → [Tarapur 19.83°N] → Kaiga (14.86°N, Karnataka) → Kalpakkam (12.56°N, Tamil Nadu) → [Kudankulam 8.17°N]. Hence 4-2-1-3-5.",
       "explanation_hi": "उत्तर से दक्षिण अक्षांशीय क्रम: नरोरा (28.16°N, यूपी) → रावतभाटा (24.87°N, राजस्थान) → काकरापार (21.24°N, गुजरात) → कैगा (14.86°N, कर्नाटक) → कलपक्कम (12.56°N, तमिलनाडु)। अतः सही क्रम 4-2-1-3-5 है।",
       "step_by_step_logic": [
@@ -2584,36 +3146,103 @@
       "concept_cluster": "Indian Nuclear Infrastructure",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 51,
-      "signal_tags": ["mapping", "nuclear", "pfbr", "trap"],
+      "signal_tags": [
+        "mapping",
+        "nuclear",
+        "pfbr",
+        "trap"
+      ],
       "question_text": "Consider the following pairs regarding India's nuclear power infrastructure:",
       "question_text_hi": "भारत के परमाणु ऊर्जा बुनियादी ढाँचे के संदर्भ में निम्नलिखित युग्मों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "Gorakhpur Nuclear Power Project — Uttar Pradesh", "is_correct": false },
-        { "id": "2", "text": "500 MWe Prototype Fast Breeder Reactor (PFBR) — Kalpakkam, Tamil Nadu", "is_correct": true },
-        { "id": "3", "text": "Kudankulam VVER-1000 Reactors — Russian collaboration", "is_correct": true },
-        { "id": "4", "text": "Tarapur Atomic Power Station — India's first commercial nuclear plant", "is_correct": true }
+        {
+          "id": "1",
+          "text": "Gorakhpur Nuclear Power Project — Uttar Pradesh",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "500 MWe Prototype Fast Breeder Reactor (PFBR) — Kalpakkam, Tamil Nadu",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Kudankulam VVER-1000 Reactors — Russian collaboration",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Tarapur Atomic Power Station — India's first commercial nuclear plant",
+          "is_correct": true
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "गोरखपुर परमाणु ऊर्जा परियोजना — उत्तर प्रदेश", "is_correct": false },
-        { "id": "2", "text": "500 MWe प्रोटोटाइप फास्ट ब्रीडर रिएक्टर (PFBR) — कलपक्कम, तमिलनाडु", "is_correct": true },
-        { "id": "3", "text": "कुडनकुलम VVER-1000 रिएक्टर — रूसी सहयोग", "is_correct": true },
-        { "id": "4", "text": "तारापुर परमाणु विद्युत केंद्र — भारत का पहला वाणिज्यिक परमाणु संयंत्र", "is_correct": true }
+        {
+          "id": "1",
+          "text": "गोरखपुर परमाणु ऊर्जा परियोजना — उत्तर प्रदेश",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "500 MWe प्रोटोटाइप फास्ट ब्रीडर रिएक्टर (PFBR) — कलपक्कम, तमिलनाडु",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "कुडनकुलम VVER-1000 रिएक्टर — रूसी सहयोग",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "तारापुर परमाणु विद्युत केंद्र — भारत का पहला वाणिज्यिक परमाणु संयंत्र",
+          "is_correct": true
+        }
       ],
       "options": [
-        { "key": "A", "text": "Only one pair" },
-        { "key": "B", "text": "Only two pairs" },
-        { "key": "C", "text": "Only three pairs" },
-        { "key": "D", "text": "All four pairs" }
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल एक युग्म" },
-        { "key": "B", "text": "केवल दो युग्म" },
-        { "key": "C", "text": "केवल तीन युग्म" },
-        { "key": "D", "text": "सभी चार युग्म" }
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
       ],
       "correct_option": "C",
-      "trap_keywords": ["Gorakhpur", "Uttar Pradesh"],
-      "trap_keywords_hi": ["गोरखपुर", "उत्तर प्रदेश"],
+      "trap_keywords": [
+        "Gorakhpur",
+        "Uttar Pradesh"
+      ],
+      "trap_keywords_hi": [
+        "गोरखपुर",
+        "उत्तर प्रदेश"
+      ],
       "explanation": "Pair 1 is a classic UPSC trap: Gorakhpur Haryana Anu Vidyut Pariyojana (GHAVP) is located in Fatehabad district of HARYANA, not Uttar Pradesh. Pairs 2, 3, and 4 are all correct.",
       "explanation_hi": "युग्म 1 एक प्रमुख UPSC ट्रैप है: गोरखपुर अणु विद्युत परियोजना उत्तर प्रदेश में नहीं, बल्कि हरियाणा के फतेहाबाद जिले में स्थित है। युग्म 2, 3 और 4 सही हैं।",
       "step_by_step_logic": [
@@ -2648,34 +3277,93 @@
       "concept_cluster": "Petroleum Geography of India",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 54,
-      "signal_tags": ["mapping", "oilfields", "pyq_2019", "gas_hydrates"],
+      "signal_tags": [
+        "mapping",
+        "oilfields",
+        "pyq_2019",
+        "gas_hydrates"
+      ],
       "question_text": "Consider the following statements regarding hydrocarbon basins of India:",
       "question_text_hi": "भारत के हाइड्रोकार्बन बेसिनों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "The Krishna–Godavari (KG) Basin is recognized as one of India's richest offshore zones for natural gas and methane gas hydrates.", "is_correct": true },
-        { "id": "2", "text": "Mangala, Bhagyam and Aishwarya (MBA) are major onshore crude oil fields located in the Barmer basin of Rajasthan.", "is_correct": true },
-        { "id": "3", "text": "Digboi in Assam is Asia's oldest continuously operating oil refinery.", "is_correct": true }
+        {
+          "id": "1",
+          "text": "The Krishna–Godavari (KG) Basin is recognized as one of India's richest offshore zones for natural gas and methane gas hydrates.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Mangala, Bhagyam and Aishwarya (MBA) are major onshore crude oil fields located in the Barmer basin of Rajasthan.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Digboi in Assam is Asia's oldest continuously operating oil refinery.",
+          "is_correct": true
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "कृष्णा–गोदावरी (KG) बेसिन प्राकृतिक गैस और मीथेन गैस हाइड्रेट के लिए भारत के सबसे समृद्ध अपतटीय क्षेत्रों में से एक है।", "is_correct": true },
-        { "id": "2", "text": "मंगला, भाग्यम और ऐश्वर्या (MBA) राजस्थान के बाड़मेर बेसिन में स्थित प्रमुख स्थलीय कच्चे तेल के क्षेत्र हैं।", "is_correct": true },
-        { "id": "3", "text": "असम का डिगबोई एशिया की सबसे पुरानी निरंतर संचालित तेल रिफाइनरी है।", "is_correct": true }
+        {
+          "id": "1",
+          "text": "कृष्णा–गोदावरी (KG) बेसिन प्राकृतिक गैस और मीथेन गैस हाइड्रेट के लिए भारत के सबसे समृद्ध अपतटीय क्षेत्रों में से एक है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "मंगला, भाग्यम और ऐश्वर्या (MBA) राजस्थान के बाड़मेर बेसिन में स्थित प्रमुख स्थलीय कच्चे तेल के क्षेत्र हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "असम का डिगबोई एशिया की सबसे पुरानी निरंतर संचालित तेल रिफाइनरी है।",
+          "is_correct": true
+        }
       ],
       "options": [
-        { "key": "A", "text": "1 only" },
-        { "key": "B", "text": "1 and 2 only" },
-        { "key": "C", "text": "2 and 3 only" },
-        { "key": "D", "text": "1, 2 and 3" }
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल 1" },
-        { "key": "B", "text": "केवल 1 और 2" },
-        { "key": "C", "text": "केवल 2 और 3" },
-        { "key": "D", "text": "1, 2 और 3" }
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
       ],
       "correct_option": "D",
-      "trap_keywords": ["gas hydrates", "Mangala"],
-      "trap_keywords_hi": ["गैस हाइड्रेट", "मंगला"],
+      "trap_keywords": [
+        "gas hydrates",
+        "Mangala"
+      ],
+      "trap_keywords_hi": [
+        "गैस हाइड्रेट",
+        "मंगला"
+      ],
       "explanation": "All three statements are correct. KG Basin (alongside Mahanadi and Andaman offshore) holds massive methane hydrate deposits (asked in UPSC 2019), Barmer's MBA fields anchor Rajasthan's onshore crude output, and Digboi refinery (1901) is Asia's oldest operating refinery.",
       "explanation_hi": "तीनों कथन सही हैं। KG बेसिन मीथेन गैस हाइड्रेट व प्राकृतिक गैस हेतु प्रसिद्ध है (UPSC 2019), बाड़मेर के MBA क्षेत्र राजस्थान के प्रमुख स्थलीय तेल क्षेत्र हैं, और डिगबोई (1901) एशिया की सबसे पुरानी संचालित रिफाइनरी है।",
       "step_by_step_logic": [
@@ -2708,36 +3396,100 @@
       "concept_cluster": "Major Ports of India (PYQ 2023)",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 44,
-      "signal_tags": ["mapping", "ports", "pyq_2023"],
+      "signal_tags": [
+        "mapping",
+        "ports",
+        "pyq_2023"
+      ],
       "question_text": "Consider the following pairs of Indian Major Ports and their distinguishing characteristics:",
       "question_text_hi": "भारत के प्रमुख बंदरगाहों और उनकी विशेषताओं के निम्नलिखित युग्मों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "Kamarajar Port (Ennore) — First Major Port in India registered as a company", "is_correct": true },
-        { "id": "2", "text": "Syama Prasad Mookerjee Port (Kolkata) — India's only riverine Major Port", "is_correct": true },
-        { "id": "3", "text": "Visakhapatnam Port — Deepest land-locked natural harbour on the East Coast", "is_correct": true },
-        { "id": "4", "text": "Deendayal Port (Kandla) — Tidal port on the Gulf of Khambhat", "is_correct": false }
+        {
+          "id": "1",
+          "text": "Kamarajar Port (Ennore) — First Major Port in India registered as a company",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Syama Prasad Mookerjee Port (Kolkata) — India's only riverine Major Port",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Visakhapatnam Port — Deepest land-locked natural harbour on the East Coast",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Deendayal Port (Kandla) — Tidal port on the Gulf of Khambhat",
+          "is_correct": false
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "कामराजार बंदरगाह (एन्नोर) — कंपनी के रूप में पंजीकृत भारत का पहला प्रमुख बंदरगाह", "is_correct": true },
-        { "id": "2", "text": "श्यामा प्रसाद मुखर्जी बंदरगाह (कोलकाता) — भारत का एकमात्र नदीय प्रमुख बंदरगाह", "is_correct": true },
-        { "id": "3", "text": "विशाखापत्तनम बंदरगाह — पूर्वी तट का सबसे गहरा स्थलरुद्ध प्राकृतिक बंदरगाह", "is_correct": true },
-        { "id": "4", "text": "दीनदयाल बंदरगाह (कांडला) — खंभात की खाड़ी में स्थित ज्वारीय बंदरगाह", "is_correct": false }
+        {
+          "id": "1",
+          "text": "कामराजार बंदरगाह (एन्नोर) — कंपनी के रूप में पंजीकृत भारत का पहला प्रमुख बंदरगाह",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "श्यामा प्रसाद मुखर्जी बंदरगाह (कोलकाता) — भारत का एकमात्र नदीय प्रमुख बंदरगाह",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "विशाखापत्तनम बंदरगाह — पूर्वी तट का सबसे गहरा स्थलरुद्ध प्राकृतिक बंदरगाह",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "दीनदयाल बंदरगाह (कांडला) — खंभात की खाड़ी में स्थित ज्वारीय बंदरगाह",
+          "is_correct": false
+        }
       ],
       "options": [
-        { "key": "A", "text": "Only one pair" },
-        { "key": "B", "text": "Only two pairs" },
-        { "key": "C", "text": "Only three pairs" },
-        { "key": "D", "text": "All four pairs" }
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल एक युग्म" },
-        { "key": "B", "text": "केवल दो युग्म" },
-        { "key": "C", "text": "केवल तीन युग्म" },
-        { "key": "D", "text": "सभी चार युग्म" }
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
       ],
       "correct_option": "C",
-      "trap_keywords": ["Gulf of Khambhat"],
-      "trap_keywords_hi": ["खंभात की खाड़ी"],
+      "trap_keywords": [
+        "Gulf of Khambhat"
+      ],
+      "trap_keywords_hi": [
+        "खंभात की खाड़ी"
+      ],
       "explanation": "Deendayal Port (Kandla) is a tidal port on the GULF OF KUTCH — NOT the Gulf of Khambhat! Pairs 1 (Kamarajar — UPSC 2023 PYQ), 2 (Kolkata — only riverine Major Port), and 3 (Visakhapatnam — shielded by Dolphin's Nose) are all correct.",
       "explanation_hi": "दीनदयाल बंदरगाह (कांडला) कच्छ की खाड़ी में स्थित ज्वारीय बंदरगाह है, खंभात की खाड़ी में नहीं। युग्म 1 (कामराजार — UPSC 2023), 2 (कोलकाता) और 3 (विशाखापत्तनम) सही हैं।",
       "step_by_step_logic": [
@@ -2773,38 +3525,102 @@
       "concept_cluster": "Spatial Order of Major Ports",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 60,
-      "signal_tags": ["mapping", "ports", "north_to_south"],
+      "signal_tags": [
+        "mapping",
+        "ports",
+        "north_to_south"
+      ],
       "question_text": "Arrange the following Major Ports along India's EAST COAST in their correct sequence from NORTH to SOUTH:",
       "question_text_hi": "भारत के पूर्वी तट पर स्थित निम्नलिखित प्रमुख बंदरगाहों को उत्तर से दक्षिण के सही क्रम में व्यवस्थित कीजिए:",
       "statements": [
-        { "id": "1", "text": "Visakhapatnam" },
-        { "id": "2", "text": "Paradip" },
-        { "id": "3", "text": "Kamarajar (Ennore)" },
-        { "id": "4", "text": "Chennai" },
-        { "id": "5", "text": "V.O. Chidambaranar (Tuticorin)" }
+        {
+          "id": "1",
+          "text": "Visakhapatnam"
+        },
+        {
+          "id": "2",
+          "text": "Paradip"
+        },
+        {
+          "id": "3",
+          "text": "Kamarajar (Ennore)"
+        },
+        {
+          "id": "4",
+          "text": "Chennai"
+        },
+        {
+          "id": "5",
+          "text": "V.O. Chidambaranar (Tuticorin)"
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "विशाखापत्तनम" },
-        { "id": "2", "text": "पारादीप" },
-        { "id": "3", "text": "कामराजार (एन्नोर)" },
-        { "id": "4", "text": "चेन्नई" },
-        { "id": "5", "text": "वी.ओ. चिदंबरनार (तूतीकोरिन)" }
+        {
+          "id": "1",
+          "text": "विशाखापत्तनम"
+        },
+        {
+          "id": "2",
+          "text": "पारादीप"
+        },
+        {
+          "id": "3",
+          "text": "कामराजार (एन्नोर)"
+        },
+        {
+          "id": "4",
+          "text": "चेन्नई"
+        },
+        {
+          "id": "5",
+          "text": "वी.ओ. चिदंबरनार (तूतीकोरिन)"
+        }
       ],
       "options": [
-        { "key": "A", "text": "2 - 1 - 4 - 3 - 5" },
-        { "key": "B", "text": "2 - 1 - 3 - 4 - 5" },
-        { "key": "C", "text": "1 - 2 - 3 - 4 - 5" },
-        { "key": "D", "text": "2 - 3 - 1 - 4 - 5" }
+        {
+          "key": "A",
+          "text": "2 - 1 - 4 - 3 - 5"
+        },
+        {
+          "key": "B",
+          "text": "2 - 1 - 3 - 4 - 5"
+        },
+        {
+          "key": "C",
+          "text": "1 - 2 - 3 - 4 - 5"
+        },
+        {
+          "key": "D",
+          "text": "2 - 3 - 1 - 4 - 5"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "2 - 1 - 4 - 3 - 5" },
-        { "key": "B", "text": "2 - 1 - 3 - 4 - 5" },
-        { "key": "C", "text": "1 - 2 - 3 - 4 - 5" },
-        { "key": "D", "text": "2 - 3 - 1 - 4 - 5" }
+        {
+          "key": "A",
+          "text": "2 - 1 - 4 - 3 - 5"
+        },
+        {
+          "key": "B",
+          "text": "2 - 1 - 3 - 4 - 5"
+        },
+        {
+          "key": "C",
+          "text": "1 - 2 - 3 - 4 - 5"
+        },
+        {
+          "key": "D",
+          "text": "2 - 3 - 1 - 4 - 5"
+        }
       ],
       "correct_option": "B",
-      "trap_keywords": ["Kamarajar", "Chennai"],
-      "trap_keywords_hi": ["कामराजार", "चेन्नई"],
+      "trap_keywords": [
+        "Kamarajar",
+        "Chennai"
+      ],
+      "trap_keywords_hi": [
+        "कामराजार",
+        "चेन्नई"
+      ],
       "explanation": "East Coast Major Ports N→S: Kolkata/Haldia (22.5°N) → Paradip (20.26°N, Odisha) → Visakhapatnam (17.69°N, AP) → Kamarajar/Ennore (13.26°N, 24 km north of Chennai) → Chennai (13.09°N) → V.O. Chidambaranar/Tuticorin (8.76°N, TN). Watch the Ennore vs Chennai micro-order!",
       "explanation_hi": "पूर्वी तट उत्तर→दक्षिण क्रम: कोलकाता → पारादीप (20.26°N) → विशाखापत्तनम (17.69°N) → कामराजार/एन्नोर (13.26°N, चेन्नई से 24 किमी उत्तर) → चेन्नई (13.09°N) → तूतीकोरिन (8.76°N)। अतः सही क्रम 2-1-3-4-5 है।",
       "step_by_step_logic": [
@@ -2838,34 +3654,96 @@
       "concept_cluster": "NW-1, NW-2, NW-3 Matching",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 64,
-      "signal_tags": ["mapping", "waterways", "nw1", "nw2", "nw3"],
+      "signal_tags": [
+        "mapping",
+        "waterways",
+        "nw1",
+        "nw2",
+        "nw3"
+      ],
       "question_text": "Consider the following pairs of National Waterways and their terminal stretches / water systems:",
       "question_text_hi": "राष्ट्रीय जलमार्गों और उनके जल तंत्र / विस्तार के निम्नलिखित युग्मों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "NW-1 — Prayagraj to Haldia (Ganga–Bhagirathi–Hooghly)", "is_correct": true },
-        { "id": "2", "text": "NW-2 — Sadiya to Dhubri (Brahmaputra River)", "is_correct": true },
-        { "id": "3", "text": "NW-3 — Kottapuram to Kollam (West Coast Canal, Kerala)", "is_correct": true }
+        {
+          "id": "1",
+          "text": "NW-1 — Prayagraj to Haldia (Ganga–Bhagirathi–Hooghly)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "NW-2 — Sadiya to Dhubri (Brahmaputra River)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "NW-3 — Kottapuram to Kollam (West Coast Canal, Kerala)",
+          "is_correct": true
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "NW-1 — प्रयागराज से हल्दिया (गंगा–भागीरथी–हुगली)", "is_correct": true },
-        { "id": "2", "text": "NW-2 — सदिया से धुबरी (ब्रह्मपुत्र नदी)", "is_correct": true },
-        { "id": "3", "text": "NW-3 — कोट्टापुरम से कोल्लम (वेस्ट कोस्ट नहर, केरल)", "is_correct": true }
+        {
+          "id": "1",
+          "text": "NW-1 — प्रयागराज से हल्दिया (गंगा–भागीरथी–हुगली)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "NW-2 — सदिया से धुबरी (ब्रह्मपुत्र नदी)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "NW-3 — कोट्टापुरम से कोल्लम (वेस्ट कोस्ट नहर, केरल)",
+          "is_correct": true
+        }
       ],
       "options": [
-        { "key": "A", "text": "Only one pair" },
-        { "key": "B", "text": "Only two pairs" },
-        { "key": "C", "text": "All three pairs" },
-        { "key": "D", "text": "None of the pairs" }
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "All three pairs"
+        },
+        {
+          "key": "D",
+          "text": "None of the pairs"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल एक युग्म" },
-        { "key": "B", "text": "केवल दो युग्म" },
-        { "key": "C", "text": "सभी तीन युग्म" },
-        { "key": "D", "text": "कोई भी युग्म नहीं" }
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी युग्म नहीं"
+        }
       ],
       "correct_option": "C",
-      "trap_keywords": ["Prayagraj", "Sadiya", "Kottapuram"],
-      "trap_keywords_hi": ["प्रयागराज", "सदिया", "कोट्टापुरम"],
+      "trap_keywords": [
+        "Prayagraj",
+        "Sadiya",
+        "Kottapuram"
+      ],
+      "trap_keywords_hi": [
+        "प्रयागराज",
+        "सदिया",
+        "कोट्टापुरम"
+      ],
       "explanation": "All three pairs are accurately matched: NW-1 (1,620 km, Prayagraj–Haldia on Ganga–Bhagirathi–Hooghly, longest NW), NW-2 (891 km, Sadiya–Dhubri on Brahmaputra), and NW-3 (205 km, Kottapuram–Kollam West Coast Canal + Champakara & Udyogamandal canals in Kerala).",
       "explanation_hi": "तीनों युग्म सही सुमेलित हैं: NW-1 (1,620 किमी, प्रयागराज–हल्दिया), NW-2 (891 किमी, सदिया–धुबरी, ब्रह्मपुत्र), और NW-3 (205 किमी, कोट्टापुरम–कोल्लम, केरल वेस्ट कोस्ट नहर)।",
       "step_by_step_logic": [
@@ -2898,36 +3776,103 @@
       "concept_cluster": "PVTG–State Matching",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 50,
-      "signal_tags": ["mapping", "pvtg", "tribes", "pyq_2019"],
+      "signal_tags": [
+        "mapping",
+        "pvtg",
+        "tribes",
+        "pyq_2019"
+      ],
       "question_text": "Consider the following pairs of Particularly Vulnerable Tribal Groups (PVTGs) and the states where they are primarily notified:",
       "question_text_hi": "विशेष रूप से कमजोर जनजातीय समूहों (PVTGs) और उनके प्रमुख राज्यों के निम्नलिखित युग्मों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "Dongria Kondh & Bonda — Odisha", "is_correct": true },
-        { "id": "2", "text": "Chenchu — Nallamala Hills (Andhra Pradesh & Telangana)", "is_correct": true },
-        { "id": "3", "text": "Sahariya — Only PVTG of Rajasthan", "is_correct": true },
-        { "id": "4", "text": "Shompen — Nilgiri Hills (Tamil Nadu)", "is_correct": false }
+        {
+          "id": "1",
+          "text": "Dongria Kondh & Bonda — Odisha",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Chenchu — Nallamala Hills (Andhra Pradesh & Telangana)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Sahariya — Only PVTG of Rajasthan",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "Shompen — Nilgiri Hills (Tamil Nadu)",
+          "is_correct": false
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "डोंगरिया कोंध व बोंडा — ओडिशा", "is_correct": true },
-        { "id": "2", "text": "चेंचू — नल्लामाला पहाड़ियाँ (आंध्र प्रदेश व तेलंगाना)", "is_correct": true },
-        { "id": "3", "text": "सहरिया — राजस्थान का एकमात्र PVTG", "is_correct": true },
-        { "id": "4", "text": "शोम्पेन — नीलगिरि पहाड़ियाँ (तमिलनाडु)", "is_correct": false }
+        {
+          "id": "1",
+          "text": "डोंगरिया कोंध व बोंडा — ओडिशा",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "चेंचू — नल्लामाला पहाड़ियाँ (आंध्र प्रदेश व तेलंगाना)",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "सहरिया — राजस्थान का एकमात्र PVTG",
+          "is_correct": true
+        },
+        {
+          "id": "4",
+          "text": "शोम्पेन — नीलगिरि पहाड़ियाँ (तमिलनाडु)",
+          "is_correct": false
+        }
       ],
       "options": [
-        { "key": "A", "text": "Only one pair" },
-        { "key": "B", "text": "Only two pairs" },
-        { "key": "C", "text": "Only three pairs" },
-        { "key": "D", "text": "All four pairs" }
+        {
+          "key": "A",
+          "text": "Only one pair"
+        },
+        {
+          "key": "B",
+          "text": "Only two pairs"
+        },
+        {
+          "key": "C",
+          "text": "Only three pairs"
+        },
+        {
+          "key": "D",
+          "text": "All four pairs"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल एक युग्म" },
-        { "key": "B", "text": "केवल दो युग्म" },
-        { "key": "C", "text": "केवल तीन युग्म" },
-        { "key": "D", "text": "सभी चार युग्म" }
+        {
+          "key": "A",
+          "text": "केवल एक युग्म"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो युग्म"
+        },
+        {
+          "key": "C",
+          "text": "केवल तीन युग्म"
+        },
+        {
+          "key": "D",
+          "text": "सभी चार युग्म"
+        }
       ],
       "correct_option": "C",
-      "trap_keywords": ["Shompen", "Nilgiri Hills"],
-      "trap_keywords_hi": ["शोम्पेन", "नीलगिरि पहाड़ियाँ"],
+      "trap_keywords": [
+        "Shompen",
+        "Nilgiri Hills"
+      ],
+      "trap_keywords_hi": [
+        "शोम्पेन",
+        "नीलगिरि पहाड़ियाँ"
+      ],
       "explanation": "Shompen are a Mongoloid PVTG inhabiting GREAT NICOBAR ISLAND (Andaman & Nicobar Islands), NOT the Nilgiri Hills (where Toda and Irula live). Pairs 1, 2, and 3 are correct.",
       "explanation_hi": "शोम्पेन ग्रेट निकोबार द्वीप (अंडमान–निकोबार) का मंगोलॉइड PVTG है, न कि नीलगिरि पहाड़ियों का (जहाँ टोडा व इरुला रहते हैं)। युग्म 1, 2 और 3 सही हैं।",
       "step_by_step_logic": [
@@ -2961,34 +3906,91 @@
       "concept_cluster": "Indian Tribes PYQ",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 66,
-      "signal_tags": ["mapping", "tribes", "changpa", "pyq_2014"],
+      "signal_tags": [
+        "mapping",
+        "tribes",
+        "changpa",
+        "pyq_2014"
+      ],
       "question_text": "With reference to 'Changpa' community of India, consider the following statements:",
       "question_text_hi": "भारत के 'चांगपा' समुदाय के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "They live mainly in the Uttarakhand mountains.", "is_correct": false },
-        { "id": "2", "text": "They rear the Pashmina goats that yield fine wool.", "is_correct": true },
-        { "id": "3", "text": "They are kept in the category of Scheduled Tribes.", "is_correct": true }
+        {
+          "id": "1",
+          "text": "They live mainly in the Uttarakhand mountains.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "They rear the Pashmina goats that yield fine wool.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "They are kept in the category of Scheduled Tribes.",
+          "is_correct": true
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "वे मुख्यतः उत्तराखंड के पर्वतीय क्षेत्र में निवास करते हैं।", "is_correct": false },
-        { "id": "2", "text": "वे पश्मीना बकरियाँ पालते हैं जिनसे उत्कृष्ट ऊन प्राप्त होती है।", "is_correct": true },
-        { "id": "3", "text": "उन्हें अनुसूचित जनजाति की श्रेणी में रखा गया है।", "is_correct": true }
+        {
+          "id": "1",
+          "text": "वे मुख्यतः उत्तराखंड के पर्वतीय क्षेत्र में निवास करते हैं।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "वे पश्मीना बकरियाँ पालते हैं जिनसे उत्कृष्ट ऊन प्राप्त होती है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "उन्हें अनुसूचित जनजाति की श्रेणी में रखा गया है।",
+          "is_correct": true
+        }
       ],
       "options": [
-        { "key": "A", "text": "1 only" },
-        { "key": "B", "text": "2 and 3 only" },
-        { "key": "C", "text": "3 only" },
-        { "key": "D", "text": "1, 2 and 3" }
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल 1" },
-        { "key": "B", "text": "केवल 2 और 3" },
-        { "key": "C", "text": "केवल 3" },
-        { "key": "D", "text": "1, 2 और 3" }
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
       ],
       "correct_option": "B",
-      "trap_keywords": ["Uttarakhand"],
-      "trap_keywords_hi": ["उत्तराखंड"],
+      "trap_keywords": [
+        "Uttarakhand"
+      ],
+      "trap_keywords_hi": [
+        "उत्तराखंड"
+      ],
       "explanation": "UPSC CSE 2014 PYQ: Changpa are semi-nomadic pastoralists of the Changthang Plateau in LADAKH (not Uttarakhand — Bhotia/Raji/Tharu inhabit Uttarakhand). They rear Changthangi Pashmina goats and are notified as a Scheduled Tribe (ST).",
       "explanation_hi": "UPSC 2014 PYQ: चांगपा उत्तराखंड में नहीं बल्कि लद्दाख के चांगथांग पठार में निवास करते हैं। वे पश्मीना बकरियाँ पालते हैं और अनुसूचित जनजाति (ST) श्रेणी में हैं।",
       "step_by_step_logic": [
@@ -3021,34 +4023,93 @@
       "concept_cluster": "PVTG & FRA Habitat Rights",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 53,
-      "signal_tags": ["mapping", "pvtg", "fra", "tribes"],
+      "signal_tags": [
+        "mapping",
+        "pvtg",
+        "fra",
+        "tribes"
+      ],
       "question_text": "Consider the following statements regarding tribal communities in India:",
       "question_text_hi": "भारत के जनजातीय समुदायों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "Odisha has the highest number of Particularly Vulnerable Tribal Groups (PVTGs) among Indian states.", "is_correct": true },
-        { "id": "2", "text": "The Baiga tribe of Madhya Pradesh was the first community in India to receive Habitat Rights under the Forest Rights Act, 2006.", "is_correct": true },
-        { "id": "3", "text": "Among the five PVTGs of Andaman & Nicobar Islands, the Shompen belong to the Negrito racial stock.", "is_correct": false }
+        {
+          "id": "1",
+          "text": "Odisha has the highest number of Particularly Vulnerable Tribal Groups (PVTGs) among Indian states.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The Baiga tribe of Madhya Pradesh was the first community in India to receive Habitat Rights under the Forest Rights Act, 2006.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Among the five PVTGs of Andaman & Nicobar Islands, the Shompen belong to the Negrito racial stock.",
+          "is_correct": false
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "भारतीय राज्यों में ओडिशा में विशेष रूप से कमजोर जनजातीय समूहों (PVTGs) की संख्या सर्वाधिक है।", "is_correct": true },
-        { "id": "2", "text": "मध्य प्रदेश की बैगा जनजाति वनाधिकार अधिनियम, 2006 के तहत पर्यावास अधिकार (Habitat Rights) पाने वाला भारत का पहला समुदाय था।", "is_correct": true },
-        { "id": "3", "text": "अंडमान और निकोबार द्वीप समूह के पाँच PVTGs में से शोम्पेन नेग्रिटो प्रजातीय मूल के हैं।", "is_correct": false }
+        {
+          "id": "1",
+          "text": "भारतीय राज्यों में ओडिशा में विशेष रूप से कमजोर जनजातीय समूहों (PVTGs) की संख्या सर्वाधिक है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "मध्य प्रदेश की बैगा जनजाति वनाधिकार अधिनियम, 2006 के तहत पर्यावास अधिकार (Habitat Rights) पाने वाला भारत का पहला समुदाय था।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "अंडमान और निकोबार द्वीप समूह के पाँच PVTGs में से शोम्पेन नेग्रिटो प्रजातीय मूल के हैं।",
+          "is_correct": false
+        }
       ],
       "options": [
-        { "key": "A", "text": "1 and 2 only" },
-        { "key": "B", "text": "2 and 3 only" },
-        { "key": "C", "text": "1 and 3 only" },
-        { "key": "D", "text": "1, 2 and 3" }
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल 1 और 2" },
-        { "key": "B", "text": "केवल 2 और 3" },
-        { "key": "C", "text": "केवल 1 और 3" },
-        { "key": "D", "text": "1, 2 और 3" }
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
       ],
       "correct_option": "A",
-      "trap_keywords": ["Shompen", "Negrito"],
-      "trap_keywords_hi": ["शोम्पेन", "नेग्रिटो"],
+      "trap_keywords": [
+        "Shompen",
+        "Negrito"
+      ],
+      "trap_keywords_hi": [
+        "शोम्पेन",
+        "नेग्रिटो"
+      ],
       "explanation": "Statement 3 is false: While the four Andaman PVTGs (Great Andamanese, Jarawa, Onge, Sentinelese) are of Negrito stock, the Shompen of Great Nicobar belong to the MONGOLOID stock. Statements 1 (Odisha has 13 PVTGs) and 2 (Baiga received Habitat Rights in 2016) are correct.",
       "explanation_hi": "कथन 3 गलत है: अंडमान के चार PVTG (जारवा, ओंगे, सेंटिनलीज़, ग्रेट अंडमानी) नेग्रिटो मूल के हैं, जबकि ग्रेट निकोबार के शोम्पेन मंगोलॉइड मूल के हैं। कथन 1 और 2 सही हैं।",
       "step_by_step_logic": [
@@ -3081,34 +4142,93 @@
       "concept_cluster": "Port Infrastructure CA",
       "selection_tier": "MUST_DO",
       "peer_accuracy": 59,
-      "signal_tags": ["mapping", "ports", "vadhavan", "imeec"],
+      "signal_tags": [
+        "mapping",
+        "ports",
+        "vadhavan",
+        "imeec"
+      ],
       "question_text": "With reference to Vadhavan Port, recently approved as a new Major Port of India, consider the following statements:",
       "question_text_hi": "भारत के नए प्रमुख बंदरगाह के रूप में हाल ही में स्वीकृत वधावन बंदरगाह के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
       "statements": [
-        { "id": "1", "text": "It is being developed as an all-weather greenfield deep-draft port in Palghar district of Maharashtra.", "is_correct": true },
-        { "id": "2", "text": "Its natural ~20-metre draft enables berthing of ultra-large container vessels and strengthens India's IMEEC & INSTC maritime links.", "is_correct": true },
-        { "id": "3", "text": "It is located on the Coromandel Coast of the Bay of Bengal.", "is_correct": false }
+        {
+          "id": "1",
+          "text": "It is being developed as an all-weather greenfield deep-draft port in Palghar district of Maharashtra.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Its natural ~20-metre draft enables berthing of ultra-large container vessels and strengthens India's IMEEC & INSTC maritime links.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "It is located on the Coromandel Coast of the Bay of Bengal.",
+          "is_correct": false
+        }
       ],
       "statements_hi": [
-        { "id": "1", "text": "इसे महाराष्ट्र के पालघर जिले में बारहमासी ग्रीनफील्ड डीप-ड्राफ्ट बंदरगाह के रूप में विकसित किया जा रहा है।", "is_correct": true },
-        { "id": "2", "text": "इसकी ~20 मीटर प्राकृतिक गहराई विशाल कंटेनर जहाजों के लंगर डालने और IMEEC व INSTC संपर्क को सुदृढ़ करेगी।", "is_correct": true },
-        { "id": "3", "text": "यह बंगाल की खाड़ी के कोरोमंडल तट पर स्थित है।", "is_correct": false }
+        {
+          "id": "1",
+          "text": "इसे महाराष्ट्र के पालघर जिले में बारहमासी ग्रीनफील्ड डीप-ड्राफ्ट बंदरगाह के रूप में विकसित किया जा रहा है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इसकी ~20 मीटर प्राकृतिक गहराई विशाल कंटेनर जहाजों के लंगर डालने और IMEEC व INSTC संपर्क को सुदृढ़ करेगी।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "यह बंगाल की खाड़ी के कोरोमंडल तट पर स्थित है।",
+          "is_correct": false
+        }
       ],
       "options": [
-        { "key": "A", "text": "1 only" },
-        { "key": "B", "text": "1 and 2 only" },
-        { "key": "C", "text": "2 and 3 only" },
-        { "key": "D", "text": "1, 2 and 3" }
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "C",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
       ],
       "options_hi": [
-        { "key": "A", "text": "केवल 1" },
-        { "key": "B", "text": "केवल 1 और 2" },
-        { "key": "C", "text": "केवल 2 और 3" },
-        { "key": "D", "text": "1, 2 और 3" }
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "C",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
       ],
       "correct_option": "B",
-      "trap_keywords": ["Coromandel Coast", "Bay of Bengal"],
-      "trap_keywords_hi": ["कोरोमंडल तट", "बंगाल की खाड़ी"],
+      "trap_keywords": [
+        "Coromandel Coast",
+        "Bay of Bengal"
+      ],
+      "trap_keywords_hi": [
+        "कोरोमंडल तट",
+        "बंगाल की खाड़ी"
+      ],
       "explanation": "Vadhavan Port is being built on the KONKAN COAST (Arabian Sea, Palghar district, Maharashtra) — NOT the Coromandel Coast. Statements 1 and 2 are completely accurate.",
       "explanation_hi": "वधावन बंदरगाह महाराष्ट्र के पालघर जिले में अरब सागर के कोंकण तट पर बनाया जा रहा है, न कि कोरोमंडल तट पर। कथन 1 और 2 सही हैं।",
       "step_by_step_logic": [

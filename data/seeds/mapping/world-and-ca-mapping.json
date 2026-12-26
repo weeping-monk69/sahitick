@@ -1276,7 +1276,8 @@
         ],
         "tooltip_hook": "World’s longest continental mountain range (~7,000 km; Nazca–South American subduction); Aconcagua & Altiplano Lithium",
         "tooltip_hook_hi": "विश्व की सबसे लंबी महाद्वीपीय पर्वत शृंखला (~7,000 किमी); एकांकागुआ शिखर व बोलिवियाई अल्टीप्लानो",
-        "continent": "south_america"
+        "continent": "south_america",
+        "mountain_type": "Young Fold Mountain Range (Ocean–Continent Subduction)"
       },
       "geojson_path": {
         "type": "LineString",
@@ -1332,6 +1333,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Ocean–Continent Subduction).",
         "World’s longest continental mountain range (~7,000 km) formed by ocean–continent subduction of the Nazca Plate beneath the South American Plate.",
         "Highest peak: Mt. Aconcagua (6,961 m, Argentina) — highest peak in both the Western and Southern Hemispheres.",
         "Contains the Altiplano plateau (Lake Titicaca — highest navigable lake) and the Lithium Triangle salt flats."
@@ -1375,7 +1377,8 @@
         ],
         "tooltip_hook": "Young fold arc (African–Eurasian collision); Mont Blanc, Foehn warm wind & source of Rhine, Rhone & Po rivers",
         "tooltip_hook_hi": "नवीन वलित पर्वत (माउंट ब्लैंक शिखर); फॉन गर्म पवन तथा राइन, रोन व पो नदियों का उद्गम",
-        "continent": "europe"
+        "continent": "europe",
+        "mountain_type": "Young Fold Mountain Range (Alpine Orogeny)"
       },
       "geojson_path": {
         "type": "LineString",
@@ -1415,6 +1418,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Alpine Orogeny).",
         "Young Alpine fold mountains (~1,200 km across 8 nations) formed by collision of the African and Eurasian tectonic plates.",
         "Source of Europe’s vital rivers (Rhine, Rhone, Po, Inn); famed for the warm downslope Foehn wind on its northern slopes."
       ],
@@ -1449,7 +1453,8 @@
         ],
         "tooltip_hook": "4,800 km Continental Divide of North America; Chinook (\"Snow-Eater\") warm dry wind on eastern Great Plains slopes",
         "tooltip_hook_hi": "उत्तरी अमेरिका का महाद्वीपीय जल-विभाजक (~4,800 किमी); पूर्वी ढाल पर गर्म चिनूक (\"हिम-भक्षी\") पवन",
-        "continent": "north_america"
+        "continent": "north_america",
+        "mountain_type": "Young Fold Mountain Range (Laramide Cordilleran Orogeny)"
       },
       "geojson_path": {
         "type": "LineString",
@@ -1489,6 +1494,7 @@
         ]
       },
       "quick_facts": [
+        "Geological Type: Young Fold Mountain Range (Laramide Cordilleran Orogeny).",
         "Major North American Cordillera range (~4,800 km) forming the Continental Divide separating Pacific and Atlantic/Arctic drainage (Missouri, Colorado, Columbia, Rio Grande).",
         "Famous for the warm dry adiabatic Chinook (\"Snow-Eater\") wind descending its eastern leeward flank onto the Prairies."
       ],
