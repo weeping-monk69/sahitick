@@ -40,11 +40,12 @@ export type SubjectPace = 'slow' | 'normal' | 'pyq_only';
 
 export interface TodayOverride {
   date: string; // IST YYYY-MM-DD
-  energy_mode: EnergyMode;
+  energy_mode?: EnergyMode;
   hours_override?: number;
   focus_subjects?: string[];
   avoid_subjects?: string[];
   mentor_note?: string;
+  completed_slot_ids?: string[];
 }
 
 export type DailyLogOutcome = 'in_progress' | 'done' | 'partial' | 'skipped';
@@ -223,6 +224,7 @@ export interface DailySlotItem {
   truthBadge?: HydratedMicroThemeItem['truthBadge'];
   canMarkStudied: boolean;
   alreadyStudiedToday?: boolean;
+  completed?: boolean;
   isCarriedForward?: boolean;
   tone: 'emerald' | 'amber' | 'rose' | 'slate';
 }
@@ -1611,7 +1613,9 @@ export function buildPlannerDashboard(params: {
       );
     }
 
-    todayQueue.push(buildMistakeOrRealitySlot(35));
+    if (dueVaultCount > 0) {
+      todayQueue.push(buildMistakeOrRealitySlot(35));
+    }
     todayQueue.push(buildMappingSlot(15));
 
     if (todayBudgetMinutes >= 120) {
@@ -1718,7 +1722,8 @@ export function buildPlannerDashboard(params: {
     );
 
     const lightMt = carriedForwardTheme ?? lightCandidates[0] ?? roadmap[0];
-    const mistakeSlot = buildMistakeOrRealitySlot(25);
+    const mistakeSlot =
+      dueVaultCount > 0 ? buildMistakeOrRealitySlot(25) : null;
     const mappingSlot = buildMappingSlot(15);
 
     if (lightMt) {
@@ -1728,7 +1733,7 @@ export function buildPlannerDashboard(params: {
         Math.min(
           pace === 'slow' ? 55 : 45,
           todayBudgetMinutes -
-            mistakeSlot.estimated_minutes -
+            (mistakeSlot ? mistakeSlot.estimated_minutes : 0) -
             mappingSlot.estimated_minutes
         )
       );
@@ -1769,7 +1774,9 @@ export function buildPlannerDashboard(params: {
       );
     }
 
-    todayQueue.push(mistakeSlot);
+    if (mistakeSlot) {
+      todayQueue.push(mistakeSlot);
+    }
     if (
       todayQueue.reduce((s, i) => s + i.estimated_minutes, 0) +
         mappingSlot.estimated_minutes <=
@@ -1860,7 +1867,9 @@ export function buildPlannerDashboard(params: {
       );
     });
 
-    todayQueue.push(buildMistakeOrRealitySlot(25));
+    if (dueVaultCount > 0) {
+      todayQueue.push(buildMistakeOrRealitySlot(25));
+    }
     todayQueue.push(buildMappingSlot(15));
     if (plan.csat_shield_enabled && todayBudgetMinutes >= 120) {
       todayQueue.push(buildCsatSlot());
@@ -1901,10 +1910,11 @@ export function buildPlannerDashboard(params: {
         : null
     );
 
-    // Reserve time for Mistake Recall + Atlas Anchor (+ CSAT if enabled)
+    // Reserve time for Mistake Recall (only when due > 0) + Atlas Anchor (+ CSAT if enabled)
     const csatMins = plan.csat_shield_enabled ? 15 : 0;
     const mapMins = 10;
-    const mistakeMaxMins = mockBand === '70_to_85' ? 30 : 25;
+    const mistakeMaxMins =
+      dueVaultCount > 0 ? (mockBand === '70_to_85' ? 30 : 25) : 0;
     const availableForStatic = Math.max(
       45,
       todayBudgetMinutes - csatMins - mapMins - mistakeMaxMins
@@ -1989,7 +1999,9 @@ export function buildPlannerDashboard(params: {
       );
     });
 
-    todayQueue.push(buildMistakeOrRealitySlot(mistakeMaxMins));
+    if (dueVaultCount > 0) {
+      todayQueue.push(buildMistakeOrRealitySlot(mistakeMaxMins));
+    }
     todayQueue.push(buildMappingSlot(mapMins));
 
     if (plan.csat_shield_enabled) {
@@ -2023,6 +2035,22 @@ export function buildPlannerDashboard(params: {
     0
   );
 
+  // Hydrate per-slot completion from today_override.completed_slot_ids OR linked micro-theme studied today
+  const completedSlotIdSet = new Set<string>(
+    Array.isArray(activeOverride?.completed_slot_ids)
+      ? activeOverride.completed_slot_ids
+      : []
+  );
+  const hydratedQueue: DailySlotItem[] = finalQueue.map((slot) => {
+    const isCompleted =
+      completedSlotIdSet.has(slot.id) || Boolean(slot.alreadyStudiedToday);
+    return {
+      ...slot,
+      completed: isCompleted,
+      alreadyStudiedToday: isCompleted,
+    };
+  });
+
   return {
     plan: {
       ...plan,
@@ -2043,7 +2071,7 @@ export function buildPlannerDashboard(params: {
     gapRecovery,
     todayLog,
     recentCheckins,
-    todayQueue: finalQueue,
+    todayQueue: hydratedQueue,
     roadmap,
     subjects: CANONICAL_SUBJECTS,
     dueVaultCount,

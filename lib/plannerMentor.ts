@@ -985,6 +985,13 @@ export function applyMentorActionsToPlan(params: {
 
   for (const act of actions) {
     if (act.type === 'set_today_override') {
+      const preservedCompleted =
+        nextOverride &&
+        nextOverride.date === todayIST &&
+        Array.isArray(nextOverride.completed_slot_ids) &&
+        nextOverride.completed_slot_ids.length > 0
+          ? nextOverride.completed_slot_ids
+          : undefined;
       nextOverride = {
         date: todayIST,
         energy_mode: act.energy_mode,
@@ -998,6 +1005,7 @@ export function applyMentorActionsToPlan(params: {
           ? { avoid_subjects: act.avoid_subjects }
           : {}),
         ...(act.mentor_note ? { mentor_note: act.mentor_note } : {}),
+        ...(preservedCompleted ? { completed_slot_ids: preservedCompleted } : {}),
       };
 
       const minsTag =

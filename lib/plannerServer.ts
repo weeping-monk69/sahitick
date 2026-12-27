@@ -1,5 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
+  isMistakeDueNow,
+  type RecallStage,
+} from '@/lib/mistakeVaultEngine';
+import {
   buildPlannerDashboard,
   getTodayISTDateString,
   type DailyPlannerLog,
@@ -25,7 +29,8 @@ export interface AdaptivePlannerContext {
 }
 
 export async function loadLivePlannerSignals(
-  userId: string
+  userId: string,
+  now: Date = new Date()
 ): Promise<LivePlannerSignals> {
   const admin = createSupabaseAdminClient();
   const telemetryBySlug: Record<string, MicroThemeTelemetryStats> = {};
@@ -60,18 +65,22 @@ export async function loadLivePlannerSignals(
     attemptList.map((a) => [a.id, a.submitted_at ?? a.started_at])
   );
 
+  const vaultedTelemetryQuestionIds = new Set<string>();
+  const hasExhaustiveAttemptHistory = attemptList.length < 150;
+
   if (attemptIds.length > 0) {
     const allTel: Array<{
       attempt_id: string;
       question_id: string;
       selected_option: string | null;
       is_correct: boolean | null;
+      confidence_tag: string | null;
     }> = [];
 
     for (let i = 0; i < attemptIds.length; i += 80) {
       const { data: rows } = await admin
         .from('question_telemetry')
-        .select('attempt_id, question_id, selected_option, is_correct')
+        .select('attempt_id, question_id, selected_option, is_correct, confidence_tag')
         .in('attempt_id', attemptIds.slice(i, i + 80));
       if (Array.isArray(rows)) {
         allTel.push(
@@ -80,8 +89,19 @@ export async function loadLivePlannerSignals(
             question_id: string;
             selected_option: string | null;
             is_correct: boolean | null;
+            confidence_tag: string | null;
           }>)
         );
+      }
+    }
+
+    for (const t of allTel) {
+      const isWrong = t.is_correct === false;
+      const isLowConfOrFiftyFifty =
+        t.selected_option !== null &&
+        (t.confidence_tag === 'GUESS' || t.confidence_tag === 'FIFTY_FIFTY');
+      if (isWrong || isLowConfOrFiftyFifty) {
+        vaultedTelemetryQuestionIds.add(t.question_id);
       }
     }
 
@@ -159,19 +179,65 @@ export async function loadLivePlannerSignals(
     }
   }
 
-  // 2. Load due Mistake Vault count from `user_mistakes` (graceful fallback if not yet migrated)
-  const nowIso = new Date().toISOString();
-  const { data: mistakeRows, error: mistakeErr } = await admin
-    .from('user_mistakes')
-    .select('id, recall_stage, next_review_at')
-    .eq('user_id', userId)
-    .neq('recall_stage', 'fixed');
+  // 2. Load due Mistake Vault count using the exact same `isMistakeDueNow` logic as `/mistake-vault`
+  const [mistakesRes, revisionsRes] = await Promise.all([
+    admin
+      .from('user_mistakes')
+      .select('question_id, recall_stage, next_review_at, fixed_at')
+      .eq('user_id', userId),
+    admin
+      .from('mistake_revisions')
+      .select('question_id')
+      .eq('user_id', userId),
+  ]);
 
-  if (!mistakeErr && Array.isArray(mistakeRows)) {
-    totalVaultCount = mistakeRows.length;
-    dueVaultCount = (
-      mistakeRows as Array<{ recall_stage: string; next_review_at: string }>
-    ).filter((r) => !r.next_review_at || r.next_review_at <= nowIso).length;
+  const revisedQuestionIds = new Set<string>();
+  if (!revisionsRes.error && Array.isArray(revisionsRes.data)) {
+    for (const rev of revisionsRes.data as Array<{
+      question_id: string | null;
+    }>) {
+      if (rev.question_id) {
+        revisedQuestionIds.add(rev.question_id);
+      }
+    }
+  }
+
+  if (!mistakesRes.error && Array.isArray(mistakesRes.data)) {
+    const rows = mistakesRes.data as Array<{
+      question_id: string;
+      recall_stage: RecallStage | null;
+      next_review_at: string | null;
+      fixed_at: string | null;
+    }>;
+
+    const activeRows = rows.filter((r) => {
+      if (
+        hasExhaustiveAttemptHistory &&
+        !vaultedTelemetryQuestionIds.has(r.question_id)
+      ) {
+        return false;
+      }
+      if (r.fixed_at !== null) return false;
+      const stage: RecallStage =
+        r.recall_stage ??
+        (revisedQuestionIds.has(r.question_id) ? 'fixed' : 'new');
+      if (stage === 'fixed') return false;
+      if (stage === 'new' && revisedQuestionIds.has(r.question_id)) {
+        return false;
+      }
+      return true;
+    });
+
+    totalVaultCount = activeRows.length;
+    dueVaultCount = activeRows.filter((r) =>
+      isMistakeDueNow(
+        {
+          recall_stage: r.recall_stage ?? 'new',
+          next_review_at: r.next_review_at ?? '',
+        },
+        now
+      )
+    ).length;
   }
 
   return { telemetryBySlug, dueVaultCount, totalVaultCount, latestAttemptAt };
@@ -234,7 +300,7 @@ export async function hydratePlannerDashboardServer(params: {
   const todayIST = getTodayISTDateString(now);
 
   const [signals, adaptive] = await Promise.all([
-    loadLivePlannerSignals(userId),
+    loadLivePlannerSignals(userId, now),
     loadAdaptivePlannerContext(supabase, userId, todayIST),
   ]);
 

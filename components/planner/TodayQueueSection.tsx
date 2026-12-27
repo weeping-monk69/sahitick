@@ -32,10 +32,10 @@ interface TodayQueueSectionProps {
   todayPlannedMinutes: number;
   isConsolidationDay: boolean;
   todayLog: DailyPlannerLog | null;
-  markingSlug: string | null;
+  togglingSlotId: string | null;
   switchingEnergy: boolean;
   closingDayOutcome: DailyLogOutcome | null;
-  onMarkStudied: (slug: string) => void;
+  onToggleSlotDone: (slot: DailySlotItem, done: boolean) => void;
   onSelectEnergy: (mode: EnergyMode) => void;
   onResetOverride: () => void;
   onCloseDay: (outcome: 'done' | 'partial' | 'skipped') => void;
@@ -82,10 +82,10 @@ export default function TodayQueueSection({
   todayPlannedMinutes,
   isConsolidationDay,
   todayLog,
-  markingSlug,
+  togglingSlotId,
   switchingEnergy,
   closingDayOutcome,
-  onMarkStudied,
+  onToggleSlotDone,
   onSelectEnergy,
   onResetOverride,
   onCloseDay,
@@ -98,11 +98,23 @@ export default function TodayQueueSection({
       ? todayLog
       : null;
 
+  const hasActiveEnergyOverride = Boolean(
+    todayOverride &&
+      (todayOverride.energy_mode !== undefined ||
+        todayOverride.hours_override !== undefined ||
+        (todayOverride.focus_subjects &&
+          todayOverride.focus_subjects.length > 0) ||
+        (todayOverride.avoid_subjects &&
+          todayOverride.avoid_subjects.length > 0) ||
+        Boolean(todayOverride.mentor_note))
+  );
+
   const totalSlots = items.length;
   const completedSlots =
     todayLog?.outcome === 'done'
       ? totalSlots
-      : items.filter((it) => Boolean(it.alreadyStudiedToday)).length;
+      : items.filter((it) => Boolean(it.completed || it.alreadyStudiedToday))
+          .length;
   const completionPct =
     totalSlots > 0 ? Math.round((completedSlots / totalSlots) * 100) : 0;
 
@@ -160,7 +172,7 @@ export default function TodayQueueSection({
             {formatMinutesCompact(todayPlannedMinutes)} /{' '}
             {formatMinutesCompact(todayBudgetMinutes)}
           </span>
-          {todayOverride && (
+          {hasActiveEnergyOverride && (
             <button
               type="button"
               disabled={switchingEnergy}
@@ -207,11 +219,11 @@ export default function TodayQueueSection({
       <div className="space-y-2.5">
         {items.map((item) => {
           const Icon = getSlotIcon(item.slot_type);
-          const isMarking =
-            Boolean(item.microThemeSlug) && markingSlug === item.microThemeSlug;
+          const isToggling = togglingSlotId === item.id;
           const isHowOpen = Boolean(expandedHow[item.id]);
           const isSlotDone =
-            Boolean(item.alreadyStudiedToday) || todayLog?.outcome === 'done';
+            Boolean(item.completed || item.alreadyStudiedToday) ||
+            todayLog?.outcome === 'done';
 
           const borderAccent =
             item.tone === 'rose'
@@ -308,25 +320,24 @@ export default function TodayQueueSection({
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
 
-                  {item.canMarkStudied && item.microThemeSlug && (
-                    <button
-                      type="button"
-                      disabled={isMarking || item.alreadyStudiedToday}
-                      onClick={() => onMarkStudied(item.microThemeSlug!)}
-                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-65 ${
-                        item.alreadyStudiedToday
-                          ? 'border-[#14532D]/35 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
-                          : 'border-[#DED5C3] bg-[#F6F1E7] text-[#1A1815] hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3]'
-                      }`}
-                    >
-                      {isMarking ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                      )}
-                      {item.alreadyStudiedToday ? 'Done Today' : 'Done'}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    disabled={isToggling}
+                    aria-pressed={isSlotDone}
+                    onClick={() => onToggleSlotDone(item, !isSlotDone)}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition disabled:opacity-65 ${
+                      isSlotDone
+                        ? 'border-[#14532D]/35 bg-[#14532D]/10 text-[#14532D] hover:bg-[#14532D]/15 dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876]/25'
+                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#1A1815] hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] dark:hover:border-[#34A876]/45'
+                    }`}
+                  >
+                    {isToggling ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                    )}
+                    {isSlotDone ? 'Done Today' : 'Mark Done'}
+                  </button>
                 </div>
               </div>
             </article>

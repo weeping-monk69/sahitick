@@ -5,6 +5,7 @@ import {
   CANONICAL_MICRO_THEMES,
   DEFAULT_TARGET_EXAM_DATE,
   getTodayISTDateString,
+  isSameISTDay,
   type SubjectBaselineLevel,
   type TodayOverride,
   type UserMicroThemeProgressRow,
@@ -70,6 +71,14 @@ const SavePlanSchema = z.object({
 });
 
 const PatchPlannerSchema = z.discriminatedUnion('action', [
+  z.object({
+    action: z.literal('toggle_slot_done'),
+    slot_id: z.string().trim().min(1).max(160),
+    micro_theme_slug: z.string().trim().min(1).max(120).nullable().optional(),
+    done: z.boolean(),
+    slots_planned: z.number().int().min(0).max(10).optional(),
+    energy_mode: EnergyModeEnum.optional(),
+  }),
   z.object({
     action: z.literal('mark_studied'),
     microThemeSlug: z.string().trim().min(1).max(120),
@@ -422,7 +431,135 @@ export async function PATCH(request: Request) {
     const nowIso = now.toISOString();
     const todayIST = getTodayISTDateString(now);
 
-    if (parsed.data.action === 'mark_studied') {
+    if (parsed.data.action === 'toggle_slot_done') {
+      const { slot_id, micro_theme_slug, done } = parsed.data;
+
+      const { data: currentPlanRow } = await supabase
+        .from('user_study_plans')
+        .select('today_override')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      const rawExisting = (currentPlanRow?.today_override ??
+        null) as TodayOverride | null;
+      const baseOverride: TodayOverride =
+        rawExisting && rawExisting.date === todayIST
+          ? { ...rawExisting }
+          : { date: todayIST };
+
+      const existingIds = Array.isArray(baseOverride.completed_slot_ids)
+        ? baseOverride.completed_slot_ids.filter(
+            (id): id is string => typeof id === 'string' && id.length > 0
+          )
+        : [];
+
+      const nextCompletedIds = done
+        ? Array.from(new Set([...existingIds, slot_id]))
+        : existingIds.filter((id) => id !== slot_id);
+
+      const mergedOverride: TodayOverride = {
+        ...baseOverride,
+        date: todayIST,
+        completed_slot_ids: nextCompletedIds,
+      };
+
+      const { error: planErr } = await supabase
+        .from('user_study_plans')
+        .update({
+          today_override: mergedOverride,
+          last_active_at: nowIso,
+        })
+        .eq('user_id', user.id);
+
+      if (planErr) {
+        return NextResponse.json(
+          { error: `Failed to update slot status: ${planErr.message}` },
+          { status: 500 }
+        );
+      }
+
+      // Sync linked micro-theme progress when applicable
+      if (
+        micro_theme_slug &&
+        CANONICAL_MICRO_THEME_BY_SLUG.has(micro_theme_slug)
+      ) {
+        const { data: existingProg } = await supabase
+          .from('user_micro_theme_progress')
+          .select('status, last_studied_at')
+          .eq('user_id', user.id)
+          .eq('micro_theme_id', micro_theme_slug)
+          .maybeSingle();
+
+        if (done) {
+          const nextStatus =
+            existingProg?.status === 'pyq_verified'
+              ? 'pyq_verified'
+              : 'self_reported_done';
+          const nextReviewAt = new Date(
+            now.getTime() + 7 * 24 * 60 * 60 * 1000
+          ).toISOString();
+
+          await supabase.from('user_micro_theme_progress').upsert(
+            {
+              user_id: user.id,
+              micro_theme_id: micro_theme_slug,
+              status: nextStatus,
+              effort_remaining_pct: nextStatus === 'pyq_verified' ? 0 : 25,
+              last_studied_at: nowIso,
+              next_review_at: nextReviewAt,
+            },
+            { onConflict: 'user_id,micro_theme_id' }
+          );
+        } else if (
+          existingProg &&
+          isSameISTDay(existingProg.last_studied_at, now)
+        ) {
+          await supabase
+            .from('user_micro_theme_progress')
+            .update({ last_studied_at: null })
+            .eq('user_id', user.id)
+            .eq('micro_theme_id', micro_theme_slug);
+        }
+      }
+
+      // Sync today's daily planner log `slots_completed`
+      const { data: existingLog } = await supabase
+        .from('user_daily_planner_logs')
+        .select('slots_completed, slots_planned, energy_mode, outcome')
+        .eq('user_id', user.id)
+        .eq('log_date', todayIST)
+        .maybeSingle();
+
+      const nextPlanned =
+        typeof parsed.data.slots_planned === 'number' &&
+        parsed.data.slots_planned > 0
+          ? parsed.data.slots_planned
+          : typeof existingLog?.slots_planned === 'number' &&
+              existingLog.slots_planned > 0
+            ? existingLog.slots_planned
+            : Math.max(3, nextCompletedIds.length);
+
+      const nextOutcome =
+        !done && existingLog?.outcome === 'done'
+          ? 'in_progress'
+          : (existingLog?.outcome ?? 'in_progress');
+
+      await supabase.from('user_daily_planner_logs').upsert(
+        {
+          user_id: user.id,
+          log_date: todayIST,
+          energy_mode:
+            parsed.data.energy_mode ??
+            baseOverride.energy_mode ??
+            existingLog?.energy_mode ??
+            'normal',
+          slots_planned: nextPlanned,
+          slots_completed: nextCompletedIds.length,
+          outcome: nextOutcome,
+        },
+        { onConflict: 'user_id,log_date' }
+      );
+    } else if (parsed.data.action === 'mark_studied') {
       const slug = parsed.data.microThemeSlug;
       if (!CANONICAL_MICRO_THEME_BY_SLUG.has(slug)) {
         return NextResponse.json(
@@ -509,12 +646,28 @@ export async function PATCH(request: Request) {
         { onConflict: 'user_id,log_date' }
       );
     } else if (parsed.data.action === 'set_today_energy') {
+      const { data: existingPlan } = await supabase
+        .from('user_study_plans')
+        .select('today_override')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      const prevOverride = (existingPlan?.today_override ??
+        null) as TodayOverride | null;
+      const preservedCompleted =
+        prevOverride &&
+        prevOverride.date === todayIST &&
+        Array.isArray(prevOverride.completed_slot_ids) &&
+        prevOverride.completed_slot_ids.length > 0
+          ? prevOverride.completed_slot_ids
+          : undefined;
+
       const override: TodayOverride = {
         date: todayIST,
         energy_mode: parsed.data.energy_mode,
         ...(parsed.data.hours_override !== undefined
           ? { hours_override: parsed.data.hours_override }
           : {}),
+        ...(preservedCompleted ? { completed_slot_ids: preservedCompleted } : {}),
       };
       const { error: updateErr } = await supabase
         .from('user_study_plans')
@@ -531,6 +684,21 @@ export async function PATCH(request: Request) {
         );
       }
     } else if (parsed.data.action === 'acknowledge_gap') {
+      const { data: existingPlan } = await supabase
+        .from('user_study_plans')
+        .select('today_override')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      const prevOverride = (existingPlan?.today_override ??
+        null) as TodayOverride | null;
+      const preservedCompleted =
+        prevOverride &&
+        prevOverride.date === todayIST &&
+        Array.isArray(prevOverride.completed_slot_ids) &&
+        prevOverride.completed_slot_ids.length > 0
+          ? prevOverride.completed_slot_ids
+          : undefined;
+
       const preset = parsed.data.preset;
       const override: TodayOverride =
         preset === 'warmup'
@@ -539,18 +707,28 @@ export async function PATCH(request: Request) {
               energy_mode: 'warmup',
               hours_override: 1,
               mentor_note: 'Gentle 60-min momentum restart after gap.',
+              ...(preservedCompleted
+                ? { completed_slot_ids: preservedCompleted }
+                : {}),
             }
           : preset === 'catchup'
             ? {
                 date: todayIST,
                 energy_mode: 'deep',
-                mentor_note: 'Focused Tier-1 catch-up sprint — zero Tier-3 clutter.',
+                mentor_note:
+                  'Focused Tier-1 catch-up sprint — zero Tier-3 clutter.',
+                ...(preservedCompleted
+                  ? { completed_slot_ids: preservedCompleted }
+                  : {}),
               }
             : {
                 date: todayIST,
                 energy_mode: 'normal',
                 mentor_note:
                   'Normal balanced rhythm — missed days silently absorbed.',
+                ...(preservedCompleted
+                  ? { completed_slot_ids: preservedCompleted }
+                  : {}),
               };
 
       const updatePayload: Record<string, unknown> = {
@@ -631,9 +809,28 @@ export async function PATCH(request: Request) {
         );
       }
     } else if (parsed.data.action === 'clear_today_override') {
+      const { data: existingPlan } = await supabase
+        .from('user_study_plans')
+        .select('today_override')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      const prevOverride = (existingPlan?.today_override ??
+        null) as TodayOverride | null;
+      const preservedCompleted =
+        prevOverride &&
+        prevOverride.date === todayIST &&
+        Array.isArray(prevOverride.completed_slot_ids) &&
+        prevOverride.completed_slot_ids.length > 0
+          ? prevOverride.completed_slot_ids
+          : null;
+
+      const nextOverride: TodayOverride | null = preservedCompleted
+        ? { date: todayIST, completed_slot_ids: preservedCompleted }
+        : null;
+
       const { error: clearErr } = await supabase
         .from('user_study_plans')
-        .update({ today_override: null, last_active_at: nowIso })
+        .update({ today_override: nextOverride, last_active_at: nowIso })
         .eq('user_id', user.id);
 
       if (clearErr) {

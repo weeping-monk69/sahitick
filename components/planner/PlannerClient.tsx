@@ -26,6 +26,7 @@ import {
   saveGuestPlannerSurveyDraft,
   type DailyLogOutcome,
   type DailyPlannerLog,
+  type DailySlotItem,
   type EnergyMode,
   type GapRecoveryPresetId,
   type PlannerCheckinRecord,
@@ -136,6 +137,7 @@ export default function PlannerClient() {
   const [editingSurvey, setEditingSurvey] = useState(false);
   const [submittingSurvey, setSubmittingSurvey] = useState(false);
   const [markingSlug, setMarkingSlug] = useState<string | null>(null);
+  const [togglingSlotId, setTogglingSlotId] = useState<string | null>(null);
   const [rebalancing, setRebalancing] = useState(false);
   const [switchingEnergy, setSwitchingEnergy] = useState(false);
   const [gapPresetSubmitting, setGapPresetSubmitting] =
@@ -323,6 +325,111 @@ export default function PlannerClient() {
     }
   };
 
+  const handleToggleSlotDone = async (slot: DailySlotItem, done: boolean) => {
+    setTogglingSlotId(slot.id);
+    setErrorMsg(null);
+
+    if (!authenticated && guestDraft) {
+      const todayIST = getTodayISTDateString();
+      const prevOverride =
+        guestRuntime.todayOverride &&
+        guestRuntime.todayOverride.date === todayIST
+          ? guestRuntime.todayOverride
+          : { date: todayIST };
+      const existingIds = Array.isArray(prevOverride.completed_slot_ids)
+        ? prevOverride.completed_slot_ids
+        : [];
+      const nextCompletedIds = done
+        ? Array.from(new Set([...existingIds, slot.id]))
+        : existingIds.filter((id) => id !== slot.id);
+
+      let nextProgress = guestProgress;
+      if (slot.microThemeSlug) {
+        const nowIso = new Date().toISOString();
+        const nextReviewAt = new Date(
+          Date.now() + 7 * 24 * 60 * 60 * 1000
+        ).toISOString();
+        if (done) {
+          nextProgress = [
+            ...guestProgress.filter(
+              (r) => r.micro_theme_id !== slot.microThemeSlug
+            ),
+            {
+              micro_theme_id: slot.microThemeSlug,
+              status: 'self_reported_done',
+              effort_remaining_pct: 25,
+              last_studied_at: nowIso,
+              next_review_at: nextReviewAt,
+            },
+          ];
+        } else {
+          nextProgress = guestProgress.map((r) =>
+            r.micro_theme_id === slot.microThemeSlug
+              ? { ...r, last_studied_at: null }
+              : r
+          );
+        }
+        saveGuestMicroThemeProgress(nextProgress);
+        setGuestProgress(nextProgress);
+      }
+
+      const nextLog: DailyPlannerLog | null =
+        guestRuntime.todayLog &&
+        !done &&
+        guestRuntime.todayLog.outcome === 'done'
+          ? {
+              ...guestRuntime.todayLog,
+              outcome: 'in_progress',
+              slots_completed: nextCompletedIds.length,
+            }
+          : guestRuntime.todayLog;
+
+      const nextRuntime: GuestRuntimeState = {
+        ...guestRuntime,
+        todayLog: nextLog,
+        todayOverride: {
+          ...prevOverride,
+          date: todayIST,
+          completed_slot_ids: nextCompletedIds,
+        },
+      };
+      setGuestRuntime(nextRuntime);
+      setDashboard(
+        buildLocalGuestDashboard(guestDraft, nextProgress, nextRuntime)
+      );
+      setTogglingSlotId(null);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/planner', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'toggle_slot_done',
+          slot_id: slot.id,
+          micro_theme_slug: slot.microThemeSlug ?? null,
+          done,
+          slots_planned: dashboard?.todayQueue.length ?? 4,
+          energy_mode: dashboard?.activeEnergyMode ?? 'normal',
+        }),
+      });
+      const json = (await res.json()) as {
+        dashboard?: PlannerDashboardState;
+        error?: string;
+      };
+      if (!res.ok || !json.dashboard) {
+        setErrorMsg(json.error ?? 'Could not update slot progress.');
+        return;
+      }
+      setDashboard(json.dashboard);
+    } catch {
+      setErrorMsg('Network error while updating slot status.');
+    } finally {
+      setTogglingSlotId(null);
+    }
+  };
+
   const handleMarkStudied = async (microThemeSlug: string) => {
     setMarkingSlug(microThemeSlug);
     setErrorMsg(null);
@@ -434,9 +541,22 @@ export default function PlannerClient() {
 
     if (!authenticated && guestDraft) {
       const todayIST = getTodayISTDateString();
+      const preservedCompleted =
+        guestRuntime.todayOverride &&
+        guestRuntime.todayOverride.date === todayIST &&
+        Array.isArray(guestRuntime.todayOverride.completed_slot_ids) &&
+        guestRuntime.todayOverride.completed_slot_ids.length > 0
+          ? guestRuntime.todayOverride.completed_slot_ids
+          : undefined;
       const nextRuntime: GuestRuntimeState = {
         ...guestRuntime,
-        todayOverride: { date: todayIST, energy_mode: mode },
+        todayOverride: {
+          date: todayIST,
+          energy_mode: mode,
+          ...(preservedCompleted
+            ? { completed_slot_ids: preservedCompleted }
+            : {}),
+        },
       };
       setGuestRuntime(nextRuntime);
       setDashboard(
@@ -473,9 +593,19 @@ export default function PlannerClient() {
     setErrorMsg(null);
 
     if (!authenticated && guestDraft) {
+      const todayIST = getTodayISTDateString();
+      const preservedCompleted =
+        guestRuntime.todayOverride &&
+        guestRuntime.todayOverride.date === todayIST &&
+        Array.isArray(guestRuntime.todayOverride.completed_slot_ids) &&
+        guestRuntime.todayOverride.completed_slot_ids.length > 0
+          ? guestRuntime.todayOverride.completed_slot_ids
+          : null;
       const nextRuntime: GuestRuntimeState = {
         ...guestRuntime,
-        todayOverride: null,
+        todayOverride: preservedCompleted
+          ? { date: todayIST, completed_slot_ids: preservedCompleted }
+          : null,
       };
       setGuestRuntime(nextRuntime);
       setDashboard(
@@ -554,7 +684,7 @@ export default function PlannerClient() {
               (s) =>
                 s.canMarkStudied &&
                 Boolean(s.microThemeSlug) &&
-                !s.alreadyStudiedToday
+                !(s.completed || s.alreadyStudiedToday)
             )
             .map((s) => s.microThemeSlug!)
         : [];
@@ -562,7 +692,9 @@ export default function PlannerClient() {
     const slotsCompleted =
       outcome === 'done'
         ? slotsPlanned
-        : dashboard.todayQueue.filter((s) => s.alreadyStudiedToday).length;
+        : dashboard.todayQueue.filter((s) =>
+            Boolean(s.completed || s.alreadyStudiedToday)
+          ).length;
 
     if (!authenticated && guestDraft) {
       const nextLog: DailyPlannerLog = {
@@ -999,10 +1131,12 @@ export default function PlannerClient() {
               todayPlannedMinutes={dashboard.todayPlannedMinutes}
               isConsolidationDay={dashboard.isConsolidationDay}
               todayLog={dashboard.todayLog}
-              markingSlug={markingSlug}
+              togglingSlotId={togglingSlotId}
               switchingEnergy={switchingEnergy}
               closingDayOutcome={closingDayOutcome}
-              onMarkStudied={(slug) => void handleMarkStudied(slug)}
+              onToggleSlotDone={(slot, done) =>
+                void handleToggleSlotDone(slot, done)
+              }
               onSelectEnergy={(mode) => void handleSelectEnergy(mode)}
               onResetOverride={() => void handleResetOverride()}
               onCloseDay={(outcome) => void handleCloseDay(outcome)}
