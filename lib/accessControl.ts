@@ -40,42 +40,40 @@ export const PLAN_CATALOG: Record<PaidPlanTier, PlanCatalogItem> = {
     tier: 'GS_PRO',
     name: 'GS-1 Foundation Pass',
     shortName: 'GS-1 Foundation',
-    badge: 'GS-1 Core',
+    badge: 'GS-1 OS Core',
     pricePaise: PLAN_PRICING_PAISE.GS_PRO,
     priceRupees: 399,
     mrpPaise: PLAN_MRP_PAISE.GS_PRO,
     mrpDisplay: '₹999',
     tagline:
-      'Core GS-1 Prelims toolkit: 15-Year Verbatim PYQs, 20 Calibrated GS-1 Mocks, 8-Signal Negative-Marking Audit, and Mistake Vault.',
+      'Complete GS-1 Prelims OS: Adaptive 242-topic Planner, 823+ Mapping Atlas, Mistake Vault v2, 1,380+ Canonical GS-1 Questions & Mocks.',
     validity: 'Valid till UPSC Prelims 2027',
     features: [
-      '15-Year Verbatim UPSC CSE GS-1 PYQ Archive Unlocked',
-      '20 Calibrated GS-1 Signature Full-Length Mocks',
-      'GS-1 8-Signal Negative-Marking & Elimination Audit',
-      'Personal Mistake Vault Error Notebook & Revision Tracker',
-      'Unlimited "Fix My Leaks" 15-Q Corrective Retests',
-      'Automated Sunday Weekly Pulse Coaching Briefs',
+      'Full Adaptive Prelims Planner across all 242 GS-1 micro-themes (gap recovery, energy modes & consolidation day)',
+      'Complete Interactive Mapping Atlas (823+ India & World pins + geological, port, river & biodiversity layers + spatial quizzes)',
+      'Auto Mistake Vault v2 (-0.66 leak audit, 50-50 EV diagnosis, spaced recall & unlimited Fix My Leaks drills)',
+      'Complete 1,380+ Canonical GS-1 Question Bank (UPSC PYQs + Static-Around-PYQ + Current Affairs, 100% micro-theme tagged)',
+      'Full GS-1 Sectional & Signature Mocks + Automated Sunday Weekly Diagnostic Reports',
     ],
   },
   COMPLETE_PRO: {
     tier: 'COMPLETE_PRO',
     name: 'Complete Prelims Pass',
     shortName: 'Complete Prelims',
-    badge: 'MOST POPULAR · BEST VALUE',
+    badge: 'RECOMMENDED · BEST VALUE',
     pricePaise: PLAN_PRICING_PAISE.COMPLETE_PRO,
     priceRupees: 699,
     mrpPaise: PLAN_MRP_PAISE.COMPLETE_PRO,
     mrpDisplay: '₹1,296',
     tagline:
-      'The complete end-to-end UPSC Prelims system: Full-Season Current Affairs Engine, Complete CSAT Qualifier Vault, Around-PYQ Theme Drills & Dual-Paper Readiness.',
+      'Everything in ₹399 GS-1 Foundation PLUS Complete CSAT Shield, Unlimited GS-1 + CSAT Mock Series, Priority Expansion Packs & AI Mentor early access.',
     validity: 'Valid till UPSC Prelims 2027',
     features: [
-      'Full-Season Current Affairs Prelims Engine (weekly UPSC-trap drills across Polity, Economy, Environment, IR & Sci-Tech + pre-exam CA revisions)',
-      'Complete CSAT Qualifier Vault (Full-Length CSAT Mocks 160+ Qs, Official 2023–2025 Series A PYQs with pure math/logic explanations & Quant/RC/Reasoning sprints)',
-      'Around-PYQ Theme Drills & Subject-Wise Precision Modules (high-probability peripheral UPSC questions)',
-      'Dual-Paper Readiness (GS-1 8-Signal Negative-Marking Audit + CSAT 66.67% safety tracking)',
-      'Unlimited Re-Attempts & All Upcoming GS-1, CSAT & Weekly CA Drops Free Through Prelims',
-      'Everything in the ₹399 GS-1 Foundation Pass included',
+      'Everything in the ₹399 GS-1 Foundation Pass (Planner, 823+ Mapping Atlas, Mistake Vault v2 & 1,380+ GS-1 Bank)',
+      'Complete CSAT Shield & Qualifier Vault (Full-Length CSAT Mocks 160+ Qs, Official 2023–2025 Series A PYQs & RC/Quant/Reasoning drills)',
+      'Unlimited Full-Length GS-1 + CSAT Mock Series & Dual-Paper 66.67% Safety Analytics',
+      'Full-Season Current Affairs Engine & Priority Access to Upcoming 2015–2019 PYQ Packs, 2026 CA Sprints & New Map Layers',
+      'Early-Access Priority for AI Mentor Check-ins on /planner as rolled out',
     ],
   },
 };
@@ -90,8 +88,15 @@ export function calculateDiscountedPricePaise(
 } {
   const originalPaise = PLAN_PRICING_PAISE[planTier];
   const clampedPct = Math.max(0, Math.min(100, Math.round(discountPercent)));
+  if (clampedPct >= 100) {
+    return {
+      originalPaise,
+      discountPaise: originalPaise,
+      finalPaise: 0,
+    };
+  }
   const rawDiscount = Math.round((originalPaise * clampedPct) / 100);
-  // Razorpay requires a minimum payable amount of ₹1 (100 paise) for live orders
+  // Razorpay requires a minimum payable amount of ₹1 (100 paise) for non-free paid orders
   const finalPaise = Math.max(100, originalPaise - rawDiscount);
   const discountPaise = originalPaise - finalPaise;
 

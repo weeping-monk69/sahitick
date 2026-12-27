@@ -24,6 +24,10 @@ import {
   getRemainingFreeTrials,
   isProProfile,
 } from '@/lib/accessControl';
+import {
+  buildOAuthCallbackUrl,
+  sanitizeReturnTo,
+} from '@/lib/authRedirect';
 import { uiCopy } from '@/lib/i18n/uiCopy';
 import {
   getActiveProfile,
@@ -32,13 +36,6 @@ import {
   signOutActiveUser,
 } from '@/lib/supabaseClient';
 import type { Profile } from '@/types/diagnostic';
-
-function sanitizeNext(nextParam: string | null): string {
-  if (!nextParam || !nextParam.startsWith('/') || nextParam.startsWith('//')) {
-    return '/';
-  }
-  return nextParam;
-}
 
 function LoginPageInner() {
   const router = useRouter();
@@ -52,7 +49,10 @@ function LoginPageInner() {
     : 'font-serif font-medium tracking-[-0.02em]';
   const bodyLangFont = isHi ? 'font-devanagari' : '';
 
-  const nextPath = sanitizeNext(searchParams.get('next'));
+  const nextPath = sanitizeReturnTo(
+    searchParams.get('returnTo') ?? searchParams.get('next'),
+    '/'
+  );
   const urlError = searchParams.get('error');
 
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -91,9 +91,10 @@ function LoginPageInner() {
 
     setGoogleLoading(true);
     try {
-      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(
+      const redirectTo = buildOAuthCallbackUrl(
+        window.location.origin,
         nextPath
-      )}`;
+      );
       const { error } = await client.auth.signInWithOAuth({
         provider: 'google',
         options: {

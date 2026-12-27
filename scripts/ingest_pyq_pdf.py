@@ -14,11 +14,25 @@ import requests
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from taxonomy_registry import (
+    format_slug_catalog_for_prompt,
+    load_canonical_taxonomy,
+    validate_micro_theme_slug,
+)
+
 RAW_DIR = ROOT / "raw_pyqs"
 OUT_DIR = ROOT / "content_bank"
 RAW_DIR.mkdir(exist_ok=True)
 OUT_DIR.mkdir(exist_ok=True)
 load_dotenv(ROOT / ".env.local")
+
+CANONICAL_MICRO_THEMES, _ = load_canonical_taxonomy()
+FULL_TAXONOMY_CATALOG = format_slug_catalog_for_prompt()
+print(f"[INFO] Loaded {len(CANONICAL_MICRO_THEMES)} canonical GS-1 micro-themes from data/seeds/gs1-full-taxonomy.json")
 
 API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
 DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -181,15 +195,20 @@ STRICT RULES:
 2. CRITICAL (NO DUPLICATION): For multi-statement questions (1., 2., 3. or Statement-I / Statement-II), NEVER repeat the numbered statements inside `question_text` or `question_text_hi`. Put ONLY the intro + closing question in `question_text` (e.g., "Consider the following statements. Which of the statements given above is/are correct?") and put the statements ONLY inside `statements` / `statements_hi`. For direct single-stem questions, keep `statements` as `[]`.
 3. BILINGUAL HINDI: If official Hindi text is visible on the same page, use it verbatim; otherwise translate faithfully into crisp official UPSC Hindi.
 4. METADATA:
+   - `micro_theme_slug`: REQUIRED. Choose EXACTLY ONE canonical slug verbatim from the 242-slug GS-1 catalog below. NEVER invent, abbreviate, or modify a slug.
    - `subject`: One of "Polity", "Economy", "Environment", "History", "Geography", "Science & Tech", "Current Affairs & IR".
    - `selection_tier`: "MUST_DO" (peer_accuracy 65-86), "FIFTY_FIFTY" (38-58), or "BOUNCER" (15-34).
    - `signal_tags`: 1 to 2 codes STRICTLY from {json.dumps(VALID_SIGNALS)}.
    - `explanation` & `explanation_hi`: Sharp 3-4 line UPSC post-mortem explaining each statement and the elimination logic.
 
+CANONICAL GS-1 MICRO-THEME SLUGS (pick EXACTLY ONE slug for `micro_theme_slug`):
+{FULL_TAXONOMY_CATALOG}
+
 RETURN STRICT JSON ARRAY:
 [
   {{
     "question_number": 1,
+    "micro_theme_slug": "parliament-sessions-motions-bills",
     "subject": "Polity",
     "module_name": "Parliament & Executive",
     "topic": "Specific topic",
@@ -307,8 +326,13 @@ def normalize_pyq(raw: dict, year: int, official_keys: dict, now_iso: str):
     if not sigs:
         sigs = [VALID_SIGNALS[0]]
 
-    subject = str(raw.get("subject") or "Polity").strip()[:60]
-    module_name = str(raw.get("module_name") or subject).strip()[:100]
+    canonical_mt = validate_micro_theme_slug(
+        raw.get("micro_theme_slug"),
+        context=f"PYQ CSE {year} Q{qnum}",
+    )
+
+    subject = str(raw.get("subject") or canonical_mt["subject_display"]).strip()[:60]
+    module_name = str(raw.get("module_name") or canonical_mt["theme_name"]).strip()[:100]
     periph = [str(x).strip() for x in (raw.get("peripheral_angles") or []) if str(x).strip()][:4] or [module_name]
     traps = [str(x).strip() for x in (raw.get("trap_keywords") or []) if str(x).strip()][:4]
     traps_hi = [str(x).strip() for x in (raw.get("trap_keywords_hi") or []) if str(x).strip()][:4]
@@ -321,6 +345,9 @@ def normalize_pyq(raw: dict, year: int, official_keys: dict, now_iso: str):
         "parent_pyq_id": None,
         "year": year,
         "subject": subject,
+        "subject_slug": canonical_mt["subject_slug"],
+        "theme_slug": canonical_mt["theme_slug"],
+        "micro_theme_slug": canonical_mt["slug"],
         "module_name": module_name,
         "topic": str(raw.get("topic") or module_name).strip()[:120],
         "concept_cluster": str(raw.get("concept_cluster") or module_name).strip()[:140],

@@ -6,12 +6,13 @@ import {
   PLAN_PRICING_PAISE,
   type PaidPlanTier,
 } from '@/lib/accessControl';
+import { validateCouponServerSide } from '@/lib/couponValidation';
 import {
   createSupabaseAdminClient,
   getServerAuthContext,
   isSupabaseServerConfigured,
 } from '@/lib/supabaseServer';
-import type { Coupon, Profile } from '@/types/diagnostic';
+import type { Profile } from '@/types/diagnostic';
 
 const CreateOrderSchema = z.object({
   planTier: z.enum(['GS_PRO', 'COMPLETE_PRO']),
@@ -62,17 +63,12 @@ export async function POST(request: Request) {
     const razorpayKeySecret = process.env.RAZORPAY_KEY_SECRET?.trim() || '';
     const admin = createSupabaseAdminClient();
 
-    if (
-      !isSupabaseServerConfigured() ||
-      !admin ||
-      !razorpayKeyId ||
-      !razorpayKeySecret
-    ) {
+    if (!isSupabaseServerConfigured() || !admin) {
       return NextResponse.json(
         {
           code: 'BILLING_NOT_CONFIGURED',
           error:
-            'Live Razorpay checkout requires NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_ID, and RAZORPAY_KEY_SECRET in .env.local.',
+            'Live checkout requires NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in .env.local.',
         },
         { status: 503 }
       );
@@ -90,8 +86,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2b. Guarantee public.profiles row exists via service_role before creating Razorpay order
-    //     so payments.user_id FK never fails 500 or leaves an orphaned gateway order.
+    // 2b. Guarantee public.profiles row exists via service_role before creating payment order
     let effectiveProfile: Profile | null = profile;
     if (!effectiveProfile) {
       const { data: existingAdminProfile, error: lookupProfileErr } = await admin
@@ -175,34 +170,31 @@ export async function POST(request: Request) {
       }
     }
 
-    // 3. Authoritative server-side pricing & coupon validation
+    // 3. Authoritative server-side pricing & coupon validation (never trust client price)
     let validCouponCode: string | null = null;
     let discountPercent = 0;
 
     if (rawCoupon) {
-      const { data: couponRow, error: couponErr } = await admin
-        .from('coupons')
-        .select('code, discount_percent, max_uses, used_count, active')
-        .eq('code', rawCoupon)
-        .maybeSingle();
+      const couponCheck = await validateCouponServerSide({
+        admin,
+        rawCode: rawCoupon,
+        planTier,
+        userId: user.id,
+      });
 
-      if (couponErr) {
+      if (!couponCheck.valid || !couponCheck.code) {
         return NextResponse.json(
-          { error: 'Unable to validate coupon code on server.' },
-          { status: 500 }
+          {
+            error:
+              couponCheck.error ??
+              `Coupon "${rawCoupon}" is invalid, inactive, or exhausted.`,
+          },
+          { status: couponCheck.statusCode }
         );
       }
 
-      const coupon = couponRow as Coupon | null;
-      if (!coupon || !coupon.active || coupon.used_count >= coupon.max_uses) {
-        return NextResponse.json(
-          { error: `Coupon "${rawCoupon}" is invalid, inactive, or exhausted.` },
-          { status: 400 }
-        );
-      }
-
-      validCouponCode = coupon.code;
-      discountPercent = coupon.discount_percent;
+      validCouponCode = couponCheck.code;
+      discountPercent = couponCheck.discountPercent ?? 0;
     }
 
     const baseAmountPaise = PLAN_PRICING_PAISE[planTier];
@@ -210,6 +202,30 @@ export async function POST(request: Request) {
       planTier,
       discountPercent
     );
+
+    // 3b. If 100% discount coupon yields ₹0, route to server-verified Free Bypass (never call Razorpay with ₹0)
+    if (amountPaise === 0 && validCouponCode) {
+      return NextResponse.json({
+        freeBypassRequired: true,
+        code: 'FREE_BYPASS_REQUIRED',
+        planTier,
+        couponCode: validCouponCode,
+        discountPercent: 100,
+        originalAmountPaise: baseAmountPaise,
+        amount: 0,
+      });
+    }
+
+    if (!razorpayKeyId || !razorpayKeySecret) {
+      return NextResponse.json(
+        {
+          code: 'BILLING_NOT_CONFIGURED',
+          error:
+            'Live Razorpay checkout requires RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.local.',
+        },
+        { status: 503 }
+      );
+    }
 
     // 4. Create Razorpay Order via official Node SDK
     const razorpay = new Razorpay({

@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import type { PaidPlanTier } from '@/lib/accessControl';
+import { PLAN_PRICING_PAISE, type PaidPlanTier } from '@/lib/accessControl';
 import { createSupabaseAdminClient } from '@/lib/supabaseServer';
 import type { Payment } from '@/types/diagnostic';
 
@@ -138,7 +138,7 @@ export async function fulfillVerifiedPayment(params: {
     try {
       const { data: couponRow, error: couponFetchErr } = await admin
         .from('coupons')
-        .select('code, used_count')
+        .select('code, used_count, discount_percent')
         .eq('code', payment.coupon_code)
         .maybeSingle();
 
@@ -163,6 +163,21 @@ export async function fulfillVerifiedPayment(params: {
             couponUpdateErr
           );
         }
+
+        // Also record per-user coupon_redemptions ledger row (non-blocking if table not yet migrated)
+        await admin.from('coupon_redemptions').upsert(
+          {
+            coupon_code: payment.coupon_code,
+            user_id: payment.user_id,
+            plan_tier: payment.plan_tier,
+            discount_percent: Number(couponRow.discount_percent ?? 1) || 1,
+            original_amount_paise: PLAN_PRICING_PAISE[payment.plan_tier],
+            final_amount_paise: payment.amount_paise,
+            payment_id: payment.id,
+            is_free_bypass: payment.amount_paise === 0,
+          },
+          { onConflict: 'coupon_code,user_id', ignoreDuplicates: true }
+        );
       }
     } catch (couponErr) {
       console.error(

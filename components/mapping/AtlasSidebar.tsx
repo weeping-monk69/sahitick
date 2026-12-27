@@ -451,75 +451,50 @@ export default function AtlasSidebar({
               )}
             </div>
 
-            <div
-              role="tablist"
-              aria-label="UPSC Atlas domains"
-              className="flex flex-wrap gap-1"
-            >
-              {DOMAIN_TABS.map(({ key, label, labelHi, Icon }) => {
-                const active = atlasTab === key;
-                const tabActiveCount = TAB_LAYERS[key].filter((sc) =>
-                  activeLayers.has(sc)
-                ).length;
-                return (
-                  <button
-                    key={key}
-                    role="tab"
-                    type="button"
-                    aria-selected={active}
-                    onClick={() => onAtlasTabChange(key)}
-                    className={`relative inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
-                      active
-                        ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] shadow-sm dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
-                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                    }`}
-                  >
-                    <Icon className="h-3 w-3 shrink-0" />
-                    <span className="whitespace-nowrap">
+            {/* Compact Domain Selector Dropdown */}
+            <div className="relative">
+              <select
+                aria-label="Select UPSC Atlas domain"
+                value={atlasTab}
+                onChange={(e) => onAtlasTabChange(e.target.value as AtlasTab)}
+                className={`w-full appearance-none rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-1.5 pl-3 pr-8 text-xs font-semibold text-[#1A1815] transition focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:focus:border-[#34A876] ${langFont}`}
+              >
+                {DOMAIN_TABS.map(({ key, label, labelHi }) => {
+                  const tabActiveCount = TAB_LAYERS[key].filter((sc) =>
+                    activeLayers.has(sc)
+                  ).length;
+                  return (
+                    <option key={key} value={key}>
                       {isHi ? labelHi : label}
-                    </span>
-                    {tabActiveCount > 0 && !active && (
-                      <span
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#14532D] dark:bg-[#34A876]"
-                        title={`${tabActiveCount} active layer(s)`}
-                      />
-                    )}
-                  </button>
-                );
-              })}
+                      {tabActiveCount > 0 ? ` (${tabActiveCount})` : ''}
+                    </option>
+                  );
+                })}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
             </div>
 
-            {/* World Atlas Continent Pill Strip */}
+            {/* World Atlas Continent Dropdown */}
             {atlasTab === 'world' && (
-              <div className="space-y-1">
-                <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
-                  {isHi ? 'महाद्वीप फ़िल्टर' : 'Continent Focus'}
-                </div>
-                <div
-                  role="group"
+              <div className="relative">
+                <select
                   aria-label="World continent filter"
-                  className="flex flex-wrap gap-1"
+                  value={worldContinent}
+                  onChange={(e) =>
+                    onWorldContinentChange(e.target.value as WorldContinent)
+                  }
+                  className={`w-full appearance-none rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-1.5 pl-3 pr-8 text-xs font-medium text-[#1A1815] transition focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:focus:border-[#34A876] ${langFont}`}
                 >
                   {WORLD_CONTINENT_ORDER.map((cKey) => {
                     const cMeta = WORLD_CONTINENT_META[cKey];
-                    const isSelected = worldContinent === cKey;
                     return (
-                      <button
-                        key={cKey}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => onWorldContinentChange(cKey)}
-                        className={`rounded-full border px-2 py-0.5 text-[10.5px] font-semibold transition ${
-                          isSelected
-                            ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
-                            : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                        }`}
-                      >
-                        {isHi ? cMeta.label_hi : cMeta.label}
-                      </button>
+                      <option key={cKey} value={cKey}>
+                        {isHi ? `महाद्वीप: ${cMeta.label_hi}` : `Region: ${cMeta.label}`}
+                      </option>
                     );
                   })}
-                </div>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
               </div>
             )}
 

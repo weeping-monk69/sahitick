@@ -24,12 +24,17 @@ export type LeakPoolQuestion = Pick<
   | 'selection_tier'
   | 'trap_keywords'
   | 'paper_type'
+  | 'micro_theme_id'
 >;
 
 export interface FixMyLeaksPlanInput {
   pool: LeakPoolQuestion[];
   /** Question ids the user has already attempted (used to prefer fresh ones). */
   attemptedIds: ReadonlySet<string>;
+  /** Due Mistake Vault question IDs (ordered most overdue / highest wrong_count first). */
+  dueMistakeIds?: string[];
+  /** Weakest atomic micro_theme_ids (worst first). */
+  weakMicroThemeIds?: string[];
   /** Weakest clusters, worst first. */
   weakClusters: string[];
   habit: WeeklyRootCauseCode;
@@ -134,9 +139,30 @@ export function planFixMyLeaksQuestions(
   };
 
   const fresh = (q: LeakPoolQuestion) => !input.attemptedIds.has(q.id);
+  const poolById = new Map(pool.map((q) => [q.id, q]));
+
+  // ---- Priority 0: Due Mistake Vault spaced-recall items (up to ~40% of drill) ----
+  const dueRecallIds: string[] = [];
+  const dueCap = Math.min(6, Math.max(3, Math.floor(total * 0.4)));
+  for (const id of input.dueMistakeIds ?? []) {
+    if (dueRecallIds.length >= dueCap) break;
+    if (used.has(id) || !poolById.has(id)) continue;
+    used.add(id);
+    dueRecallIds.push(id);
+  }
+
+  // ---- Priority 1: Weakest atomic micro_theme_ids + weak clusters ----
+  const freshIds: string[] = [...dueRecallIds];
+  const weakMtSet = new Set(input.weakMicroThemeIds ?? []);
+  if (weakMtSet.size > 0) {
+    const inWeakMt = pool.filter(
+      (q) => Boolean(q.micro_theme_id) && weakMtSet.has(q.micro_theme_id!)
+    );
+    take(inWeakMt.filter(fresh), freshTarget, freshIds);
+    take(inWeakMt, freshTarget, freshIds);
+  }
 
   // ---- 60%: fresh STATIC_AROUND_PYQ / WEEKLY_CA from worst clusters ----
-  const freshIds: string[] = [];
   const staticOrCa = pool.filter(isFreshSource);
   const inWeak = staticOrCa.filter((q) => weakSet.has(q.concept_cluster));
   take(interleaveByCluster(inWeak.filter(fresh), weak), freshTarget, freshIds);
@@ -221,14 +247,55 @@ export async function createFixMyLeaksQuizForUser(
   const { data: poolData, error: poolError } = await admin
     .from('questions')
     .select(
-      'id, source_type, concept_cluster, subject, selection_tier, trap_keywords, paper_type'
+      'id, source_type, concept_cluster, subject, selection_tier, trap_keywords, paper_type, micro_theme_id'
     )
     .eq('paper_type', 'GS_1')
-    .limit(2000);
+    .limit(2500);
   if (poolError) throw new Error(`question pool query failed: ${poolError.message}`);
   const pool = (poolData ?? []) as LeakPoolQuestion[];
+  const poolById = new Map(pool.map((q) => [q.id, q]));
 
-  // Everything the user has ever attempted (to serve fresh questions first)
+  // Pull due Mistake Vault items (`public.user_mistakes`) prioritized by due date + wrong_count
+  const dueMistakeIds: string[] = [];
+  const weakMtCounts = new Map<string, number>();
+  try {
+    const nowIso = new Date().toISOString();
+    const { data: dueRows, error: dueErr } = await admin
+      .from('user_mistakes')
+      .select('question_id, micro_theme_id, wrong_count, next_review_at, recall_stage')
+      .eq('user_id', userId)
+      .neq('recall_stage', 'fixed')
+      .order('next_review_at', { ascending: true })
+      .limit(50);
+
+    if (!dueErr && Array.isArray(dueRows)) {
+      const typedDue = dueRows as Array<{
+        question_id: string;
+        micro_theme_id: string | null;
+        wrong_count: number;
+        next_review_at: string;
+        recall_stage: string;
+      }>;
+      const dueNow = typedDue
+        .filter((r) => r.recall_stage === 'new' || r.next_review_at <= nowIso)
+        .sort((a, b) => b.wrong_count - a.wrong_count);
+      for (const r of dueNow) {
+        dueMistakeIds.push(r.question_id);
+      }
+      for (const r of typedDue) {
+        if (r.micro_theme_id) {
+          weakMtCounts.set(
+            r.micro_theme_id,
+            (weakMtCounts.get(r.micro_theme_id) ?? 0) + (r.wrong_count || 1)
+          );
+        }
+      }
+    }
+  } catch {
+    // Graceful fallback if user_mistakes table is not migrated yet
+  }
+
+  // Everything the user has ever attempted (to serve fresh questions first + detect weak micro-themes)
   const attemptedIds = new Set<string>();
   const { data: attemptRows } = await admin
     .from('attempts')
@@ -238,16 +305,32 @@ export async function createFixMyLeaksQuizForUser(
   for (let i = 0; i < attemptIds.length; i += 100) {
     const { data: telRows } = await admin
       .from('question_telemetry')
-      .select('question_id')
+      .select('question_id, is_correct')
       .in('attempt_id', attemptIds.slice(i, i + 100));
-    for (const row of (telRows ?? []) as { question_id: string }[]) {
+    for (const row of (telRows ?? []) as Array<{
+      question_id: string;
+      is_correct: boolean | null;
+    }>) {
       attemptedIds.add(row.question_id);
+      if (row.is_correct === false) {
+        const mtId = poolById.get(row.question_id)?.micro_theme_id;
+        if (mtId) {
+          weakMtCounts.set(mtId, (weakMtCounts.get(mtId) ?? 0) + 1);
+        }
+      }
     }
   }
+
+  const weakMicroThemeIds = Array.from(weakMtCounts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([mtId]) => mtId);
 
   const plan = planFixMyLeaksQuestions({
     pool,
     attemptedIds,
+    dueMistakeIds,
+    weakMicroThemeIds,
     weakClusters: analysis.top_leaking_clusters.map((c) => c.concept_cluster),
     habit: analysis.habit_focus,
   });

@@ -31,7 +31,7 @@ export async function POST() {
     }
 
     const analysis = await analyzeUserWeek(admin, user.id);
-    const { quiz, url } = await createFixMyLeaksQuizForUser(
+    const { quiz, plan, url } = await createFixMyLeaksQuizForUser(
       admin,
       user.id,
       analysis
@@ -42,6 +42,8 @@ export async function POST() {
       url,
       questionCount: quiz.question_ids.length,
       habit: analysis.habit_focus,
+      freshCount: plan.fresh_ids.length,
+      habitCount: plan.habit_ids.length,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';

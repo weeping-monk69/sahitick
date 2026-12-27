@@ -1,39 +1,25 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
 import {
   AlertTriangle,
-  Award,
-  BookOpen,
-  Calendar,
+  Check,
   ChevronDown,
   ChevronUp,
-  Compass,
-  Cpu,
   Flame,
-  Globe2,
-  Landmark,
-  Layers,
-  Leaf,
   Loader2,
   Lock,
   Play,
-  Scale,
-  ScrollText,
   Search,
+  SlidersHorizontal,
   Sparkles,
-  Target,
-  TrendingUp,
+  X,
 } from 'lucide-react';
 import Footer from '@/components/Footer';
 import SiteNavbar from '@/components/SiteNavbar';
 import UpgradeModal from '@/components/billing/UpgradeModal';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
-import {
-  canAccessMicroTheme,
-  isProProfile,
-} from '@/lib/accessControl';
+import { canAccessMicroTheme, isProProfile } from '@/lib/accessControl';
 import {
   MISTAKE_CATEGORY_META,
   type DiagnosticEngineOutput,
@@ -53,9 +39,10 @@ import {
 import { getActiveProfile, isSupabaseConfigured } from '@/lib/supabaseClient';
 import type { Profile } from '@/types/diagnostic';
 import type {
-  ExploreModeTab,
   ExplorePracticeSessionSpec,
   MicroThemeNode,
+  PracticeModeFilter,
+  PriorityTier,
   SubjectNode,
   ThemeNode,
   YearFilterValue,
@@ -63,29 +50,15 @@ import type {
 import InlinePracticeRunner from './InlinePracticeRunner';
 import YearHeatmapStrip from './YearHeatmapStrip';
 
-type ExploreFilterKey = 'ALL' | 'HIGH_YIELD' | 'WEAK' | 'UNATTEMPTED';
+type ExploreSourceFilter = 'ALL' | 'PYQ' | 'STATIC' | 'CA';
+type ExploreStatusFilter = 'ALL' | 'WEAK' | 'UNATTEMPTED';
 
-function getSubjectIcon(iconName: string) {
-  switch (iconName) {
-    case 'Landmark':
-      return Landmark;
-    case 'TrendingUp':
-      return TrendingUp;
-    case 'Leaf':
-      return Leaf;
-    case 'Compass':
-      return Compass;
-    case 'ScrollText':
-      return ScrollText;
-    case 'Cpu':
-      return Cpu;
-    case 'Globe2':
-      return Globe2;
-    case 'Scale':
-      return Scale;
-    default:
-      return BookOpen;
-  }
+const CA_HINT_RE =
+  /current|affairs|news|scheme|mission|index|report|summit|treaty|convention|cop|rbi|budget|survey|policy|act|bill|space|ai|quantum|defence|defense|biotech|vaccine|energy|climate|species|international|organization|organisation|grouping|corridor|portal|digital/i;
+
+function isCurrentAffairsTopic(mt: MicroThemeNode, themeName: string): boolean {
+  const hay = `${themeName} ${mt.name} ${mt.short_note ?? ''}`;
+  return CA_HINT_RE.test(hay);
 }
 
 function formatYearFilterLabel(
@@ -113,17 +86,28 @@ export default function ExploreHubClient() {
   );
   const [loading, setLoading] = useState(true);
 
-  // Primary Mode: Official PYQs vs Practice Mocks
-  const [activeMode, setActiveMode] = useState<ExploreModeTab>('PYQ');
+  // Compact Dropdown Filter State
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>('');
+  const [selectedMicroThemeId, setSelectedMicroThemeId] =
+    useState<string>('ALL');
+  const [sourceFilter, setSourceFilter] = useState<ExploreSourceFilter>('ALL');
   const [selectedYear, setSelectedYear] = useState<YearFilterValue>('ALL');
-  const [filter, setFilter] = useState<ExploreFilterKey>('ALL');
+  const [tierFilter, setTierFilter] = useState<'ALL' | PriorityTier>('ALL');
+  const [statusFilter, setStatusFilter] = useState<ExploreStatusFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Popover & Progressive Disclosure State
+  const [mtDropdownOpen, setMtDropdownOpen] = useState(false);
+  const [mtSearchQuery, setMtSearchQuery] = useState('');
+  const [filtersPopoverOpen, setFiltersPopoverOpen] = useState(false);
   const [expandedThemes, setExpandedThemes] = useState<Record<string, boolean>>(
     {}
   );
+  const [expandedDetails, setExpandedDetails] = useState<
+    Record<string, boolean>
+  >({});
 
-  // Contextual inline upgrade state (no jarring popups)
+  // Contextual inline upgrade state
   const [inlineLockedMtId, setInlineLockedMtId] = useState<string | null>(null);
   const [upgradeModal, setUpgradeModal] = useState<{
     open: boolean;
@@ -138,7 +122,11 @@ export default function ExploreHubClient() {
     useState<ExplorePracticeSessionSpec | null>(null);
   const [resumeQuestionIndex, setResumeQuestionIndex] = useState<number>(0);
   const [launchError, setLaunchError] = useState<string | null>(null);
+
   const hasCheckedResumeRef = useRef(false);
+  const hasCheckedDeepLinkRef = useRef(false);
+  const mtDropdownRef = useRef<HTMLDivElement | null>(null);
+  const filtersPopoverRef = useRef<HTMLDivElement | null>(null);
 
   const authenticatedProfile: Profile | null =
     !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
@@ -161,17 +149,6 @@ export default function ExploreHubClient() {
           ? prev
           : res.subjects[0].id
       );
-
-      setExpandedThemes((prev) => {
-        if (Object.keys(prev).length > 0) return prev;
-        const next: Record<string, boolean> = {};
-        for (const s of res.subjects) {
-          s.themes.forEach((t, idx) => {
-            next[t.id] = idx < 2;
-          });
-        }
-        return next;
-      });
     }
     setLoading(false);
   }, []);
@@ -180,16 +157,38 @@ export default function ExploreHubClient() {
     void loadTrends(false);
   }, [loadTrends]);
 
-  // Global totals for the top mode switch badges
-  const globalTotals = useMemo(() => {
-    let totalPyqs = 0;
-    let totalMocks = 0;
-    for (const s of subjects) {
-      totalPyqs += s.total_pyqs;
-      totalMocks += s.total_mocks;
-    }
-    return { totalPyqs, totalMocks };
-  }, [subjects]);
+  // Close dropdown popovers on click-outside or Escape
+  useEffect(() => {
+    if (!mtDropdownOpen && !filtersPopoverOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (
+        mtDropdownOpen &&
+        mtDropdownRef.current &&
+        !mtDropdownRef.current.contains(e.target as Node)
+      ) {
+        setMtDropdownOpen(false);
+      }
+      if (
+        filtersPopoverOpen &&
+        filtersPopoverRef.current &&
+        !filtersPopoverRef.current.contains(e.target as Node)
+      ) {
+        setFiltersPopoverOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMtDropdownOpen(false);
+        setFiltersPopoverOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mtDropdownOpen, filtersPopoverOpen]);
 
   const activeSubject = useMemo(
     () =>
@@ -197,9 +196,37 @@ export default function ExploreHubClient() {
     [subjects, selectedSubjectId]
   );
 
-  // Dynamically discover available PYQ years (>= 2020 descending) from DB,
-  // plus whether Pre-2020 starter PYQs exist in the active subject.
-  const availableYearPills = useMemo(() => {
+  // All micro-themes in active subject (for cascading dropdown)
+  const subjectMicroThemes = useMemo(() => {
+    if (!activeSubject) return [];
+    const list: Array<{ mt: MicroThemeNode; theme: ThemeNode }> = [];
+    for (const theme of activeSubject.themes) {
+      for (const mt of theme.micro_themes) {
+        list.push({ mt, theme });
+      }
+    }
+    return list;
+  }, [activeSubject]);
+
+  const selectedMicroThemeObj = useMemo(() => {
+    if (selectedMicroThemeId === 'ALL') return null;
+    return (
+      subjectMicroThemes.find((entry) => entry.mt.id === selectedMicroThemeId)
+        ?.mt ?? null
+    );
+  }, [selectedMicroThemeId, subjectMicroThemes]);
+
+  const filteredDropdownMicroThemes = useMemo(() => {
+    const q = mtSearchQuery.trim().toLowerCase();
+    if (!q) return subjectMicroThemes;
+    return subjectMicroThemes.filter(({ mt, theme }) => {
+      const hay = `${mt.name} ${mt.name_hi ?? ''} ${theme.name}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [subjectMicroThemes, mtSearchQuery]);
+
+  // Available PYQ years across syllabus
+  const availableYearOptions = useMemo(() => {
     const recentYearsSet = new Set<number>();
     for (const s of subjects) {
       for (const [yrStr, cnt] of Object.entries(s.year_counts)) {
@@ -217,93 +244,68 @@ export default function ExploreHubClient() {
           'PRE_2020'
         )
       : 0;
-
     return {
       recentYears,
-      hasPre2020ForSubject: activePre2020Count > 0,
-      activePre2020Count,
+      hasPre2020: activePre2020Count > 0,
     };
   }, [subjects, activeSubject]);
 
-  // Heatmap columns dynamically reflect available recent years ascending (e.g. 2020..2025)
   const heatmapYearsAsc = useMemo(() => {
-    if (availableYearPills.recentYears.length === 0) {
+    if (availableYearOptions.recentYears.length === 0) {
       return [2020, 2021, 2022, 2023, 2024, 2025];
     }
-    return [...availableYearPills.recentYears].sort((a, b) => a - b);
-  }, [availableYearPills.recentYears]);
+    return [...availableYearOptions.recentYears].sort((a, b) => a - b);
+  }, [availableYearOptions.recentYears]);
 
-  // Reset Pre-2020 selection if user switches to a subject without Pre-2020 PYQs
   useEffect(() => {
-    if (
-      selectedYear === 'PRE_2020' &&
-      !availableYearPills.hasPre2020ForSubject
-    ) {
+    if (selectedYear === 'PRE_2020' && !availableYearOptions.hasPre2020) {
       setSelectedYear('ALL');
     }
-  }, [selectedYear, availableYearPills.hasPre2020ForSubject]);
+  }, [selectedYear, availableYearOptions.hasPre2020]);
 
-  const handleModeChange = (mode: ExploreModeTab) => {
-    setActiveMode(mode);
-    setLaunchError(null);
-    setInlineLockedMtId(null);
-  };
+  const effectivePracticeMode: PracticeModeFilter = useMemo(() => {
+    if (sourceFilter === 'PYQ') return 'PYQ';
+    if (sourceFilter === 'STATIC' || sourceFilter === 'CA') return 'MOCK';
+    if (selectedYear !== 'ALL') return 'PYQ';
+    return 'MIXED';
+  }, [sourceFilter, selectedYear]);
 
-  const handleSelectSubject = (subjectId: string) => {
-    setSelectedSubjectId(subjectId);
-    setLaunchError(null);
-    setInlineLockedMtId(null);
-  };
-
-  // Mode-aware micro-theme count helper
   const getMicroThemeActiveCount = useCallback(
     (mt: MicroThemeNode): number => {
-      if (activeMode === 'MOCK') return mt.total_mocks;
-      return getCountForYearFilter(mt.year_counts, mt.total_pyqs, selectedYear);
+      if (sourceFilter === 'STATIC' || sourceFilter === 'CA') {
+        return mt.total_mocks;
+      }
+      if (sourceFilter === 'PYQ' || selectedYear !== 'ALL') {
+        return getCountForYearFilter(mt.year_counts, mt.total_pyqs, selectedYear);
+      }
+      return mt.total_pyqs + mt.total_mocks;
     },
-    [activeMode, selectedYear]
+    [sourceFilter, selectedYear]
   );
 
   const getThemeActiveCount = useCallback(
     (theme: ThemeNode): number => {
-      if (activeMode === 'MOCK') return theme.total_mocks;
-      return getCountForYearFilter(
-        theme.year_counts,
-        theme.total_pyqs,
-        selectedYear
-      );
+      if (sourceFilter === 'STATIC' || sourceFilter === 'CA') {
+        return theme.total_mocks;
+      }
+      if (sourceFilter === 'PYQ' || selectedYear !== 'ALL') {
+        return getCountForYearFilter(
+          theme.year_counts,
+          theme.total_pyqs,
+          selectedYear
+        );
+      }
+      return theme.total_pyqs + theme.total_mocks;
     },
-    [activeMode, selectedYear]
+    [sourceFilter, selectedYear]
   );
 
-  // Actionable micro-themes for the active subject + mode + year
   const modeVisibleMicroThemes = useMemo(() => {
     if (!activeSubject) return [];
     return activeSubject.themes
       .flatMap((t) => t.micro_themes)
       .filter((mt) => getMicroThemeActiveCount(mt) > 0);
   }, [activeSubject, getMicroThemeActiveCount]);
-
-  const filterCounts = useMemo(() => {
-    let highYield = 0;
-    let weak = 0;
-    let unattempted = 0;
-    for (const mt of modeVisibleMicroThemes) {
-      const isHighYield =
-        activeMode === 'PYQ'
-          ? mt.total_pyqs >= 3 || mt.recent_5yr_active_years >= 3
-          : mt.priority_tier === 'high';
-      if (isHighYield) highYield += 1;
-      if (mt.weak_flag) weak += 1;
-      if (mt.attempted_count === 0) unattempted += 1;
-    }
-    return {
-      all: modeVisibleMicroThemes.length,
-      highYield,
-      weak,
-      unattempted,
-    };
-  }, [modeVisibleMicroThemes, activeMode]);
 
   const filteredThemes = useMemo(() => {
     if (!activeSubject) return [];
@@ -312,20 +314,22 @@ export default function ExploreHubClient() {
     return activeSubject.themes
       .map((theme) => {
         const matchingMts = theme.micro_themes.filter((mt) => {
+          if (selectedMicroThemeId !== 'ALL' && mt.id !== selectedMicroThemeId) {
+            return false;
+          }
           const activeCnt = getMicroThemeActiveCount(mt);
           if (activeCnt <= 0) return false;
 
-          if (filter === 'HIGH_YIELD') {
-            const isHighYield =
-              activeMode === 'PYQ'
-                ? mt.total_pyqs >= 3 || mt.recent_5yr_active_years >= 3
-                : mt.priority_tier === 'high';
-            if (!isHighYield) return false;
-          }
-          if (filter === 'WEAK' && !mt.weak_flag) {
+          if (sourceFilter === 'CA' && !isCurrentAffairsTopic(mt, theme.name)) {
             return false;
           }
-          if (filter === 'UNATTEMPTED' && mt.attempted_count > 0) {
+          if (tierFilter !== 'ALL' && mt.priority_tier !== tierFilter) {
+            return false;
+          }
+          if (statusFilter === 'WEAK' && !mt.weak_flag) {
+            return false;
+          }
+          if (statusFilter === 'UNATTEMPTED' && mt.attempted_count > 0) {
             return false;
           }
           if (q) {
@@ -351,13 +355,54 @@ export default function ExploreHubClient() {
       .filter((t) => t.micro_themes.length > 0);
   }, [
     activeSubject,
-    activeMode,
-    filter,
+    selectedMicroThemeId,
+    sourceFilter,
+    tierFilter,
+    statusFilter,
     searchQuery,
     getMicroThemeActiveCount,
   ]);
 
-  // Launch Micro-Theme Drill (PYQ with optional year filter, or Mock)
+  const secondaryFilterCount =
+    (selectedYear !== 'ALL' ? 1 : 0) +
+    (tierFilter !== 'ALL' ? 1 : 0) +
+    (statusFilter !== 'ALL' ? 1 : 0);
+
+  const hasAnyActiveFilter =
+    selectedMicroThemeId !== 'ALL' ||
+    sourceFilter !== 'ALL' ||
+    secondaryFilterCount > 0 ||
+    searchQuery.trim().length > 0;
+
+  const handleSelectSubject = (subjectId: string) => {
+    setSelectedSubjectId(subjectId);
+    setSelectedMicroThemeId('ALL');
+    setMtSearchQuery('');
+    setExpandedThemes({});
+    setLaunchError(null);
+    setInlineLockedMtId(null);
+  };
+
+  const handleSelectMicroTheme = (mtId: string, parentThemeId?: string) => {
+    setSelectedMicroThemeId(mtId);
+    setMtDropdownOpen(false);
+    setMtSearchQuery('');
+    if (mtId !== 'ALL' && parentThemeId) {
+      setExpandedThemes((prev) => ({ ...prev, [parentThemeId]: true }));
+    }
+  };
+
+  const handleResetFilters = () => {
+    setSelectedMicroThemeId('ALL');
+    setSourceFilter('ALL');
+    setSelectedYear('ALL');
+    setTierFilter('ALL');
+    setStatusFilter('ALL');
+    setSearchQuery('');
+    setFiltersPopoverOpen(false);
+  };
+
+  // Launch Micro-Theme Drill
   const handleLaunchMicroThemeDrill = useCallback(
     async (mt: MicroThemeNode) => {
       if (!canAccessMicroTheme(authenticatedProfile, mt)) {
@@ -367,15 +412,15 @@ export default function ExploreHubClient() {
 
       setInlineLockedMtId(null);
       const yearToUse: YearFilterValue =
-        activeMode === 'PYQ' ? selectedYear : 'ALL';
-      const key = `mt:${mt.id}:${activeMode}:${yearToUse}`;
+        effectivePracticeMode === 'PYQ' ? selectedYear : 'ALL';
+      const key = `mt:${mt.id}:${effectivePracticeMode}:${yearToUse}`;
       setLaunchingKey(key);
       setLaunchError(null);
 
       try {
         const { questions } = await fetchMicroThemeQuestions(
           mt.id,
-          activeMode,
+          effectivePracticeMode,
           yearToUse
         );
         if (questions.length === 0) {
@@ -388,17 +433,19 @@ export default function ExploreHubClient() {
         }
 
         const modeLabel =
-          activeMode === 'PYQ'
+          effectivePracticeMode === 'PYQ'
             ? yearToUse === 'ALL'
               ? 'Official PYQs'
               : yearToUse === 'PRE_2020'
                 ? 'Pre-2020 PYQs'
                 : `UPSC ${yearToUse} PYQs`
-            : 'Practice Mocks';
+            : effectivePracticeMode === 'MOCK'
+              ? 'Practice Mocks'
+              : 'PYQs & Practice';
 
         setResumeQuestionIndex(0);
         setActiveSession({
-          id: `mt-${mt.slug}-${activeMode}-${yearToUse}-${Date.now()}`,
+          id: `mt-${mt.slug}-${effectivePracticeMode}-${yearToUse}-${Date.now()}`,
           title: `${mt.name} — ${modeLabel}`,
           title_hi: mt.name_hi ? `${mt.name_hi} — ${modeLabel}` : null,
           source: 'MICRO_THEME',
@@ -407,7 +454,7 @@ export default function ExploreHubClient() {
           subjectName: mt.subject_name,
           themeId: mt.theme_id,
           themeName: mt.theme_name,
-          modeFilter: activeMode,
+          modeFilter: effectivePracticeMode,
           yearFilter: yearToUse,
           questions,
           isFreeSample: mt.is_free_sample,
@@ -422,29 +469,28 @@ export default function ExploreHubClient() {
         setLaunchingKey(null);
       }
     },
-    [authenticatedProfile, activeMode, selectedYear, isHi]
+    [authenticatedProfile, effectivePracticeMode, selectedYear, isHi]
   );
 
-  // Launch Theme-Level Drill (all PYQs/year PYQs or all Mocks under a Theme)
+  // Launch Theme-Level Drill
   const handleLaunchThemeDrill = useCallback(
     async (theme: ThemeNode) => {
       const yearToUse: YearFilterValue =
-        activeMode === 'PYQ' ? selectedYear : 'ALL';
+        effectivePracticeMode === 'PYQ' ? selectedYear : 'ALL';
       const count = getThemeActiveCount(theme);
       if (count <= 0) return;
 
-      // Free users can access a Theme-level drill only if every active micro-theme inside is a free sample
       const allActiveAreFree = theme.micro_themes.every((mt) =>
         canAccessMicroTheme(authenticatedProfile, mt)
       );
 
       if (!userIsPro && !allActiveAreFree) {
         const label =
-          activeMode === 'PYQ'
+          effectivePracticeMode === 'PYQ'
             ? yearToUse === 'ALL'
               ? `${count} Official PYQs`
               : `${count} UPSC ${formatYearFilterLabel(yearToUse, false)} PYQs`
-            : `${count} Practice Mocks`;
+            : `${count} Questions`;
         setUpgradeModal({
           open: true,
           lockedTitle: theme.name,
@@ -454,14 +500,14 @@ export default function ExploreHubClient() {
       }
 
       setInlineLockedMtId(null);
-      const key = `theme:${theme.id}:${activeMode}:${yearToUse}`;
+      const key = `theme:${theme.id}:${effectivePracticeMode}:${yearToUse}`;
       setLaunchingKey(key);
       setLaunchError(null);
 
       try {
         const { questions } = await fetchThemeQuestions(
           theme.id,
-          activeMode,
+          effectivePracticeMode,
           yearToUse
         );
         if (questions.length === 0) {
@@ -474,17 +520,19 @@ export default function ExploreHubClient() {
         }
 
         const modeLabel =
-          activeMode === 'PYQ'
+          effectivePracticeMode === 'PYQ'
             ? yearToUse === 'ALL'
               ? 'All Theme PYQs'
               : yearToUse === 'PRE_2020'
                 ? 'Pre-2020 PYQs'
                 : `UPSC ${yearToUse} PYQs`
-            : 'All Theme Mocks';
+            : effectivePracticeMode === 'MOCK'
+              ? 'Theme Mocks'
+              : 'Theme PYQs & Mocks';
 
         setResumeQuestionIndex(0);
         setActiveSession({
-          id: `theme-${theme.slug}-${activeMode}-${yearToUse}-${Date.now()}`,
+          id: `theme-${theme.slug}-${effectivePracticeMode}-${yearToUse}-${Date.now()}`,
           title: `${theme.name} — ${modeLabel}`,
           title_hi: theme.name_hi ? `${theme.name_hi} — ${modeLabel}` : null,
           source: 'MICRO_THEME',
@@ -493,7 +541,7 @@ export default function ExploreHubClient() {
           subjectName: activeSubject?.name ?? null,
           themeId: theme.id,
           themeName: theme.name,
-          modeFilter: activeMode,
+          modeFilter: effectivePracticeMode,
           yearFilter: yearToUse,
           questions,
           isFreeSample: allActiveAreFree,
@@ -509,7 +557,7 @@ export default function ExploreHubClient() {
       }
     },
     [
-      activeMode,
+      effectivePracticeMode,
       selectedYear,
       getThemeActiveCount,
       authenticatedProfile,
@@ -519,7 +567,7 @@ export default function ExploreHubClient() {
     ]
   );
 
-  // Auto-resume exact Explore PYQ question after Google/Email sign-in from the 5-question guest gate
+  // Auto-resume exact Explore PYQ question after Google/Email sign-in
   useEffect(() => {
     if (loading || subjects.length === 0 || hasCheckedResumeRef.current) return;
     hasCheckedResumeRef.current = true;
@@ -528,7 +576,6 @@ export default function ExploreHubClient() {
     if (params.get('resume') !== '1') return;
 
     const saved = consumeGuestResumeState('/explore');
-    // Clean `?resume=1` from URL bar without reload
     params.delete('resume');
     const cleanQuery = params.toString();
     window.history.replaceState(
@@ -541,7 +588,7 @@ export default function ExploreHubClient() {
     if (saved.subjectId && subjects.some((s) => s.id === saved.subjectId)) {
       setSelectedSubjectId(saved.subjectId);
     }
-    setActiveMode(saved.mode);
+    setSourceFilter(saved.mode === 'MOCK' ? 'STATIC' : 'PYQ');
     setSelectedYear(saved.yearFilter);
 
     const runResume = async () => {
@@ -621,6 +668,87 @@ export default function ExploreHubClient() {
     void runResume();
   }, [loading, subjects, authenticatedProfile, activeSubject]);
 
+  // Deep-link support for `/explore?microTheme=<slug>` and `/explore?subject=<slug>`
+  useEffect(() => {
+    if (loading || subjects.length === 0 || hasCheckedDeepLinkRef.current) {
+      return;
+    }
+    hasCheckedDeepLinkRef.current = true;
+    if (typeof window === 'undefined') return;
+
+    const params = new URLSearchParams(window.location.search);
+    const mtSlug = params.get('microTheme')?.trim().toLowerCase() ?? '';
+    const subjSlug = params.get('subject')?.trim().toLowerCase() ?? '';
+
+    if (mtSlug) {
+      for (const s of subjects) {
+        for (const t of s.themes) {
+          const matchedMt = t.micro_themes.find(
+            (m) => m.slug.toLowerCase() === mtSlug
+          );
+          if (matchedMt) {
+            setSelectedSubjectId(s.id);
+            setSelectedMicroThemeId(matchedMt.id);
+            setExpandedThemes({ [t.id]: true });
+            if (matchedMt.total_pyqs === 0 && matchedMt.total_mocks > 0) {
+              setSourceFilter('STATIC');
+            } else {
+              setSourceFilter('ALL');
+            }
+            return;
+          }
+        }
+      }
+    }
+
+    if (subjSlug) {
+      const matchedSubject = subjects.find(
+        (s) => s.slug.toLowerCase() === subjSlug
+      );
+      if (matchedSubject) {
+        setSelectedSubjectId(matchedSubject.id);
+      }
+    }
+  }, [loading, subjects]);
+
+  // Live Ctrl+K Command Palette selection when already on /explore
+  useEffect(() => {
+    if (subjects.length === 0) return;
+    const onSelectMicroThemeEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<{ slug?: string }>;
+      const mtSlug = customEvent.detail?.slug?.trim().toLowerCase() ?? '';
+      if (!mtSlug) return;
+      for (const s of subjects) {
+        for (const t of s.themes) {
+          const matchedMt = t.micro_themes.find(
+            (m) => m.slug.toLowerCase() === mtSlug
+          );
+          if (matchedMt) {
+            setSelectedSubjectId(s.id);
+            setSelectedMicroThemeId(matchedMt.id);
+            setExpandedThemes({ [t.id]: true });
+            setSearchQuery('');
+            if (matchedMt.total_pyqs === 0 && matchedMt.total_mocks > 0) {
+              setSourceFilter('STATIC');
+            } else {
+              setSourceFilter('ALL');
+            }
+            return;
+          }
+        }
+      }
+    };
+    window.addEventListener(
+      'sahitick:select-micro-theme',
+      onSelectMicroThemeEvent
+    );
+    return () =>
+      window.removeEventListener(
+        'sahitick:select-micro-theme',
+        onSelectMicroThemeEvent
+      );
+  }, [subjects]);
+
   const renderPostSampleUpgradeCard = useCallback(
     (diagnostic: DiagnosticEngineOutput) => {
       if (userIsPro) return null;
@@ -636,7 +764,7 @@ export default function ExploreHubClient() {
         recoverable > 0
           ? `You left +${recoverable.toFixed(2)} marks on the table in this drill${
               domLabel ? ` (driven by ${domLabel})` : ''
-            }. Unlock all 7 subjects & 65 micro-themes to eliminate these leaks before Prelims.`
+            }. Unlock all 7 subjects & 242 micro-themes to eliminate these leaks before Prelims.`
           : bleed > 0
             ? `You bled -${bleed.toFixed(2)} marks to negative marking in this sample drill. Unlock unlimited micro-theme PYQ & Mock drills across all 7 subjects.`
             : `Great sample score! Unlock all high-yield themes across all 7 GS-1 subjects, Interactive Mapping, and Mistake Vault tracking.`;
@@ -694,434 +822,405 @@ export default function ExploreHubClient() {
     setExpandedThemes((prev) => ({ ...prev, [themeId]: !prev[themeId] }));
   };
 
+  const toggleDetails = (mtId: string) => {
+    setExpandedDetails((prev) => ({ ...prev, [mtId]: !prev[mtId] }));
+  };
+
   const yearLabel = formatYearFilterLabel(selectedYear, isHi);
+  const autoExpandAll =
+    selectedMicroThemeId !== 'ALL' || searchQuery.trim().length > 0;
 
   return (
     <div className="bg-paper-grid flex min-h-screen flex-col overflow-x-hidden bg-[#F6F1E7] text-[#1A1815] dark:bg-[#141311] dark:text-[#F3EFE6]">
       <SiteNavbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
-        {/* Hero Header */}
-        <section className="relative overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 shadow-sm dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-6">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#14532D] via-[#B45309] to-[#14532D] dark:from-[#34A876] dark:via-[#D99B43] dark:to-[#34A876]"
-          />
-
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/30 bg-[#14532D]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
-                <TrendingUp className="h-3 w-3" />
-                {isHi
-                  ? 'UPSC GS-1 पूर्ण सिलेबस मैट्रिक्स · 7 विषय'
-                  : 'UPSC GS-1 SYLLABUS MATRIX · ALL 7 SUBJECTS'}
-              </div>
-
-              <h1
-                className={`mt-2.5 text-2xl text-[#1A1815] dark:text-[#F3EFE6] sm:text-3xl ${displayFont}`}
-              >
-                {isHi
-                  ? 'विषय → थीम → माइक्रो-थीम प्रैक्टिस इंजन'
-                  : 'Subject → Theme → Micro-Theme Practice Engine'}
-              </h1>
-
-              <p
-                className={`mt-1.5 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] sm:text-sm ${langFont}`}
-              >
-                {activeMode === 'PYQ'
-                  ? isHi
-                    ? 'वर्ष-वार UPSC PYQ हीटमैप के साथ सभी 7 विषयों के आधिकारिक प्रश्न हल करें और तुरंत 8-Signal ऑडिट रिपोर्ट पाएँ।'
-                    : 'Browse official UPSC GS-1 PYQs by subject, theme, micro-theme, and exam year — with instant 8-Factor Negative-Marking Audit.'
-                  : isHi
-                    ? 'बिना किसी वर्ष-फ़िल्टर के, सभी विषयों के ट्रैप-रिच SahiTick प्रैक्टिस मॉक्स थीम व माइक्रो-थीम के अनुसार हल करें।'
-                    : 'Practice trap-calibrated SahiTick Mocks organized cleanly by Subject, Theme & Micro-Theme — synced straight to your Mistake Vault.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href="/mapping"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3.5 py-2 text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
-              >
-                <Compass className="h-3.5 w-3.5 text-[#14532D] dark:text-[#34A876]" />
-                {isHi ? 'इंटरैक्टिव मैपिंग हब' : 'Interactive Mapping Hub'}
-              </Link>
-              <Link
-                href="/mistake-vault"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3.5 py-2 text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
-              >
-                <Target className="h-3.5 w-3.5 text-[#B45309] dark:text-[#D99B43]" />
-                {isHi ? 'मिस्टेक वॉल्ट' : 'Mistake Vault'}
-              </Link>
-            </div>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        {/* Quiet Editorial Header */}
+        <div className="flex flex-col justify-between gap-2 pb-5 sm:flex-row sm:items-end">
+          <div>
+            <h1
+              className={`text-2xl text-[#1A1815] dark:text-[#F3EFE6] sm:text-3xl ${displayFont}`}
+            >
+              {isHi ? 'टॉपिक एक्सप्लोरर' : 'Topic Explorer'}
+            </h1>
+            <p
+              className={`mt-1 text-xs text-[#5C564C] dark:text-[#A39B8E] sm:text-sm ${langFont}`}
+            >
+              {isHi
+                ? '7 GS-1 विषयों के 242 माइक्रो-थीम, आधिकारिक UPSC PYQs और प्रैक्टिस ड्रिल्स।'
+                : '242 canonical GS-1 micro-themes · Official UPSC PYQs & calibrated drills.'}
+            </p>
           </div>
-        </section>
 
-        {/* Loading State */}
+          {activeSubject && !loading && (
+            <div className="metric-num flex items-center gap-3 font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+              <span>
+                {isHi ? 'मास्टरी' : 'Mastery'}:{' '}
+                <strong className="text-[#14532D] dark:text-[#6EE7B7]">
+                  {activeSubject.mastery_pct}%
+                </strong>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {activeSubject.total_pyqs} PYQs · {activeSubject.total_mocks}{' '}
+                Mocks
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Loading / Empty */}
         {loading ? (
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] py-16 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
-            <Loader2 className="h-6 w-6 animate-spin text-[#14532D] dark:text-[#34A876]" />
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] py-16 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+            <Loader2 className="h-5 w-5 animate-spin text-[#14532D] dark:text-[#34A876]" />
             <p className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
               {isHi
-                ? '7-विषय सिलेबस ट्रेंड मैट्रिक्स लोड हो रहा है…'
-                : 'Loading 7-Subject UPSC Question Bank & Trend Matrix…'}
+                ? 'सिलेबस मैट्रिक्स लोड हो रहा है…'
+                : 'Loading GS-1 syllabus matrix…'}
             </p>
           </div>
         ) : subjects.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-10 text-center text-sm text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]">
+          <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-10 text-center text-sm text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]">
             No syllabus taxonomy available yet.
           </div>
         ) : (
           <>
-            {/* 1. PRIMARY MODE SWITCH: [ Official PYQs ] vs [ Practice Mocks ] */}
+            {/* Single Compact Dropdown Filter Toolbar */}
             <section
-              className="mt-5"
-              aria-label="Primary Practice Mode Switch"
+              aria-label="Topic filters"
+              className="rounded-2xl border border-stone-200/80 bg-[#FBF8F1] p-2.5 shadow-[0_1px_2px_rgba(26,24,21,0.03)] dark:border-zinc-800/80 dark:bg-[#1D1B18]"
             >
-              <div
-                role="tablist"
-                aria-label="Choose between Official PYQs and Practice Mocks"
-                className="grid grid-cols-2 gap-2 rounded-2xl border border-[#DED5C3] bg-[#EDE6D6]/75 p-1.5 shadow-sm dark:border-[#2E2A24] dark:bg-[#1A1815]"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeMode === 'PYQ'}
-                  onClick={() => handleModeChange('PYQ')}
-                  className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-bold transition sm:px-5 sm:text-sm ${
-                    activeMode === 'PYQ'
-                      ? 'bg-[#14532D] text-[#FBF8F1] shadow-md dark:bg-[#34A876] dark:text-[#141311]'
-                      : 'text-[#5C564C] hover:bg-[#FBF8F1]/70 hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:bg-[#26231E] dark:hover:text-[#F3EFE6]'
-                  } ${langFont}`}
-                >
-                  <Award className="h-4 w-4 shrink-0" />
-                  <span>{isHi ? 'आधिकारिक PYQs' : 'Official PYQs'}</span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
-                      activeMode === 'PYQ'
-                        ? 'bg-white/20 text-current dark:bg-black/20'
-                        : 'bg-[#FBF8F1] text-[#1A1815] dark:bg-[#26231E] dark:text-[#E5DFD3]'
-                    }`}
+              <div className="flex flex-wrap items-center gap-2">
+                {/* 1. Subject Dropdown */}
+                <div className="relative min-w-[155px] flex-1 sm:flex-none">
+                  <select
+                    aria-label="Select Subject"
+                    value={activeSubject?.id ?? ''}
+                    onChange={(e) => handleSelectSubject(e.target.value)}
+                    className={`w-full appearance-none rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2 pl-3 pr-8 text-xs font-semibold text-[#1A1815] transition focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:focus:border-[#34A876] ${langFont}`}
                   >
-                    {globalTotals.totalPyqs}
-                  </span>
-                </button>
+                    {subjects.map((subject) => (
+                      <option key={subject.id} value={subject.id}>
+                        {pickLang(lang, subject.name, subject.name_hi)} (
+                        {subject.total_pyqs + subject.total_mocks})
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
+                </div>
 
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeMode === 'MOCK'}
-                  onClick={() => handleModeChange('MOCK')}
-                  className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-bold transition sm:px-5 sm:text-sm ${
-                    activeMode === 'MOCK'
-                      ? 'bg-[#14532D] text-[#FBF8F1] shadow-md dark:bg-[#34A876] dark:text-[#141311]'
-                      : 'text-[#5C564C] hover:bg-[#FBF8F1]/70 hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:bg-[#26231E] dark:hover:text-[#F3EFE6]'
-                  } ${langFont}`}
+                {/* 2. Cascading Searchable Micro-Theme Dropdown */}
+                <div
+                  ref={mtDropdownRef}
+                  className="relative min-w-[175px] flex-1 sm:max-w-[230px]"
                 >
-                  <Flame className="h-4 w-4 shrink-0" />
-                  <span>{isHi ? 'प्रैक्टिस मॉक्स' : 'Practice Mocks'}</span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
-                      activeMode === 'MOCK'
-                        ? 'bg-white/20 text-current dark:bg-black/20'
-                        : 'bg-[#FBF8F1] text-[#1A1815] dark:bg-[#26231E] dark:text-[#E5DFD3]'
-                    }`}
+                  <button
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={mtDropdownOpen}
+                    onClick={() => setMtDropdownOpen((prev) => !prev)}
+                    className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition ${
+                      selectedMicroThemeId !== 'ALL'
+                        ? 'border-[#14532D]/45 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/45 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#1A1815] hover:border-[#14532D]/40 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]'
+                    } ${langFont}`}
                   >
-                    {globalTotals.totalMocks}
-                  </span>
-                </button>
-              </div>
-            </section>
-
-            {/* 2. SUBJECT STRIP (All 7 UPSC GS-1 Subjects — Mobile Horizontal Scroll, Desktop Grid) */}
-            <section className="mt-5" aria-label="UPSC GS-1 Subjects">
-              <div className="flex snap-x gap-2.5 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 lg:grid-cols-4">
-                {subjects.map((subject) => {
-                  const Icon = getSubjectIcon(subject.icon);
-                  const isSelected = activeSubject?.id === subject.id;
-                  const modeCount =
-                    activeMode === 'PYQ'
-                      ? getCountForYearFilter(
-                          subject.year_counts,
-                          subject.total_pyqs,
-                          selectedYear
-                        )
-                      : subject.total_mocks;
-                  const modeUnit =
-                    activeMode === 'PYQ'
-                      ? selectedYear === 'ALL'
-                        ? 'PYQs'
-                        : `${formatYearFilterLabel(selectedYear, false)} PYQs`
-                      : 'Mocks';
-
-                  return (
-                    <button
-                      key={subject.id}
-                      type="button"
-                      onClick={() => handleSelectSubject(subject.id)}
-                      className={`group flex min-w-[215px] shrink-0 snap-start flex-col justify-between rounded-2xl border p-3.5 text-left transition md:min-w-0 ${
-                        isSelected
-                          ? 'border-[#14532D] bg-[#FBF8F1] shadow-[0_6px_20px_rgba(20,83,45,0.10)] ring-1 ring-[#14532D]/25 dark:border-[#34A876] dark:bg-[#1D1B18] dark:ring-[#34A876]/30'
-                          : 'border-[#DED5C3] bg-[#FBF8F1]/80 hover:border-[#14532D]/40 dark:border-[#2E2A24] dark:bg-[#1D1B18]/75 dark:hover:border-[#34A876]/40'
+                    <span className="truncate">
+                      {selectedMicroThemeObj
+                        ? pickLang(
+                            lang,
+                            selectedMicroThemeObj.name,
+                            selectedMicroThemeObj.name_hi
+                          )
+                        : isHi
+                          ? 'सभी माइक्रो-थीम'
+                          : 'Micro-Theme: All'}
+                    </span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 shrink-0 opacity-75 transition-transform ${
+                        mtDropdownOpen ? 'rotate-180' : ''
                       }`}
-                    >
-                      <div className="flex items-start gap-2.5">
-                        <div
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${
-                            isSelected
-                              ? 'border-[#14532D]/30 bg-[#14532D]/12 text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
-                              : 'border-[#DED5C3] bg-[#EDE6D6]/70 text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]'
-                          }`}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div
-                            className={`truncate text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6] sm:text-[13px] ${langFont}`}
-                            title={pickLang(lang, subject.name, subject.name_hi)}
-                          >
-                            {pickLang(lang, subject.name, subject.name_hi)}
-                          </div>
-                          <div className="mt-1 flex items-center gap-1.5">
-                            <span
-                              className={`inline-flex items-center rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
-                                modeCount > 0
-                                  ? isSelected
-                                    ? 'bg-[#14532D]/12 text-[#14532D] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]'
-                                    : 'bg-[#EDE6D6] text-[#1A1815] dark:bg-[#26231E] dark:text-[#E5DFD3]'
-                                  : 'bg-[#EDE6D6]/50 text-[#8A8275] dark:bg-[#26231E]/50 dark:text-[#665F55]'
-                              }`}
-                            >
-                              {modeCount} {modeUnit}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
+                    />
+                  </button>
 
-                      {/* User Mastery Progress Bar */}
-                      <div className="mt-3">
-                        <div className="flex items-center justify-between font-mono text-[10px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
-                          <span>{isHi ? 'मास्टरी' : 'Mastery'}</span>
-                          <span className="font-semibold text-[#14532D] dark:text-[#6EE7B7]">
-                            {subject.mastery_pct}%
-                          </span>
-                        </div>
-                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#EDE6D6] dark:bg-[#26231E]">
-                          <div
-                            className="h-full rounded-full bg-[#14532D] transition-all duration-300 dark:bg-[#34A876]"
-                            style={{ width: `${subject.mastery_pct}%` }}
+                  {mtDropdownOpen && (
+                    <div className="animate-popover-in absolute left-0 top-full z-40 mt-1.5 w-72 overflow-hidden rounded-xl border border-stone-200/80 bg-[#FBF8F1] shadow-[0_10px_28px_rgba(26,24,21,0.09)] dark:border-zinc-800/80 dark:bg-[#1D1B18] dark:shadow-[0_14px_34px_rgba(0,0,0,0.42)] sm:w-80">
+                      <div className="border-b border-[#DED5C3]/80 p-2 dark:border-[#2E2A24]">
+                        <div className="relative">
+                          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
+                          <input
+                            type="text"
+                            value={mtSearchQuery}
+                            onChange={(e) => setMtSearchQuery(e.target.value)}
+                            placeholder={
+                              isHi
+                                ? 'माइक्रो-थीम खोजें…'
+                                : 'Filter micro-themes…'
+                            }
+                            className="w-full rounded-lg border border-[#DED5C3] bg-[#F6F1E7] py-1.5 pl-8 pr-2.5 text-xs text-[#1A1815] placeholder:text-[#5C564C] focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E]"
                           />
                         </div>
                       </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
 
-            {/* 3. YEAR FILTER BAR (ONLY IN OFFICIAL PYQs MODE — COMPLETELY HIDDEN IN MOCKS MODE) */}
-            {activeMode === 'PYQ' && activeSubject && (
-              <section
-                className="mt-5 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-3.5 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-4"
-                aria-label="UPSC Exam Year Filter"
-              >
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
-                    <Calendar className="h-3.5 w-3.5 text-[#B45309] dark:text-[#D99B43]" />
-                    {isHi ? 'परीक्षा वर्ष:' : 'Exam Year:'}
-                  </span>
-
-                  {/* [ All Years ] */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedYear('ALL')}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                      selectedYear === 'ALL'
-                        ? 'border-[#B45309] bg-[#B45309] text-[#FBF8F1] shadow-sm dark:border-[#D99B43] dark:bg-[#D99B43] dark:text-[#141311]'
-                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#B45309]/50 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                    }`}
-                  >
-                    <span>{isHi ? 'सभी वर्ष' : 'All Years'}</span>
-                    <span
-                      className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
-                        selectedYear === 'ALL'
-                          ? 'bg-white/20 text-current dark:bg-black/20'
-                          : 'bg-[#EDE6D6] text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]'
-                      }`}
-                    >
-                      {activeSubject.total_pyqs}
-                    </span>
-                  </button>
-
-                  {/* [ 2025 ] [ 2024 ] [ 2023 ] [ 2022 ] [ 2021 ] [ 2020 ] */}
-                  {availableYearPills.recentYears.map((yr) => {
-                    const cnt = Number(activeSubject.year_counts[String(yr)] ?? 0);
-                    const isSelected = selectedYear === yr;
-                    return (
-                      <button
-                        key={yr}
-                        type="button"
-                        onClick={() => setSelectedYear(yr)}
-                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums transition ${
-                          isSelected
-                            ? 'border-[#B45309] bg-[#B45309] text-[#FBF8F1] shadow-sm dark:border-[#D99B43] dark:bg-[#D99B43] dark:text-[#141311]'
-                            : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#B45309]/50 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                        }`}
-                      >
-                        <span>{yr}</span>
-                        <span
-                          className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                            isSelected
-                              ? 'bg-white/20 text-current dark:bg-black/20'
-                              : 'bg-[#EDE6D6] text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]'
+                      <div className="max-h-64 overflow-y-auto p-1">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectMicroTheme('ALL')}
+                          className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium transition ${
+                            selectedMicroThemeId === 'ALL'
+                              ? 'bg-[#14532D]/10 text-[#14532D] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                              : 'text-[#1A1815] hover:bg-[#EDE6D6]/70 dark:text-[#E5DFD3] dark:hover:bg-[#26231E]'
                           }`}
                         >
-                          {cnt}
-                        </span>
-                      </button>
-                    );
-                  })}
+                          <span>
+                            {isHi
+                              ? `सभी माइक्रो-थीम (${subjectMicroThemes.length})`
+                              : `All Micro-Themes (${subjectMicroThemes.length})`}
+                          </span>
+                          {selectedMicroThemeId === 'ALL' && (
+                            <Check className="h-3.5 w-3.5" />
+                          )}
+                        </button>
 
-                  {/* Optional [ Pre-2020 ] grouped pill when subject has pre-2020 PYQs */}
-                  {availableYearPills.hasPre2020ForSubject && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedYear('PRE_2020')}
-                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums transition ${
-                        selectedYear === 'PRE_2020'
-                          ? 'border-[#B45309] bg-[#B45309] text-[#FBF8F1] shadow-sm dark:border-[#D99B43] dark:bg-[#D99B43] dark:text-[#141311]'
-                          : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#B45309]/50 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                      }`}
-                    >
-                      <span>{isHi ? '2020 से पूर्व' : 'Pre-2020'}</span>
-                      <span
-                        className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                          selectedYear === 'PRE_2020'
-                            ? 'bg-white/20 text-current dark:bg-black/20'
-                            : 'bg-[#EDE6D6] text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]'
-                        }`}
-                      >
-                        {availableYearPills.activePre2020Count}
-                      </span>
-                    </button>
+                        {filteredDropdownMicroThemes.map(({ mt, theme }) => {
+                          const active = selectedMicroThemeId === mt.id;
+                          return (
+                            <button
+                              key={mt.id}
+                              type="button"
+                              onClick={() =>
+                                handleSelectMicroTheme(mt.id, theme.id)
+                              }
+                              className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs transition ${
+                                active
+                                  ? 'bg-[#14532D]/10 font-semibold text-[#14532D] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                                  : 'text-[#1A1815] hover:bg-[#EDE6D6]/70 dark:text-[#E5DFD3] dark:hover:bg-[#26231E]'
+                              }`}
+                            >
+                              <span className="min-w-0">
+                                <span className="block truncate">
+                                  {pickLang(lang, mt.name, mt.name_hi)}
+                                </span>
+                                <span className="block truncate text-[10px] text-[#5C564C] dark:text-[#A39B8E]">
+                                  {pickLang(lang, theme.name, theme.name_hi)}
+                                </span>
+                              </span>
+                              <span className="shrink-0 font-mono text-[10px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                                {getMicroThemeActiveCount(mt)}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   )}
                 </div>
-              </section>
-            )}
 
-            {/* 4. FILTER BAR + SEARCH (+ HEATMAP LEGEND ONLY IN PYQ MODE) */}
-            <section className="mt-4 flex flex-col gap-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-3.5 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-4">
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                {/* Filter Pills */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {(
-                    [
-                      {
-                        key: 'ALL',
-                        label: isHi ? 'सभी' : 'All',
-                        count: filterCounts.all,
-                      },
-                      {
-                        key: 'HIGH_YIELD',
-                        label:
-                          activeMode === 'PYQ'
-                            ? isHi
-                              ? 'हाई-यील्ड (3+ PYQs)'
-                              : 'High-Yield (3+ PYQs)'
-                            : isHi
-                              ? 'हाई-प्रायोरिटी'
-                              : 'High-Priority',
-                        count: filterCounts.highYield,
-                      },
-                      {
-                        key: 'WEAK',
-                        label: isHi
-                          ? 'मेरे कमज़ोर माइक्रो-थीम'
-                          : 'My Weak Areas',
-                        count: filterCounts.weak,
-                      },
-                      {
-                        key: 'UNATTEMPTED',
-                        label: isHi ? 'अप्रयासित' : 'Unattempted',
-                        count: filterCounts.unattempted,
-                      },
-                    ] as const
-                  ).map((item) => {
-                    const active = filter === item.key;
-                    return (
-                      <button
-                        key={item.key}
-                        type="button"
-                        onClick={() => setFilter(item.key)}
-                        className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                          active
-                            ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
-                            : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                        } ${langFont}`}
-                      >
-                        <span>{item.label}</span>
-                        <span
-                          className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
-                            active
-                              ? 'bg-white/20 text-current dark:bg-black/20'
-                              : 'bg-[#EDE6D6] text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]'
-                          }`}
-                        >
-                          {item.count}
-                        </span>
-                      </button>
-                    );
-                  })}
+                {/* 3. Source Dropdown */}
+                <div className="relative min-w-[138px] flex-1 sm:flex-none">
+                  <select
+                    aria-label="Select Question Source"
+                    value={sourceFilter}
+                    onChange={(e) => {
+                      const val = e.target.value as ExploreSourceFilter;
+                      setSourceFilter(val);
+                      if (val === 'STATIC' || val === 'CA') {
+                        setSelectedYear('ALL');
+                      }
+                    }}
+                    className={`w-full appearance-none rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2 pl-3 pr-8 text-xs font-medium text-[#1A1815] transition focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:focus:border-[#34A876] ${langFont}`}
+                  >
+                    <option value="ALL">
+                      {isHi ? 'स्रोत: सभी' : 'Source: All'}
+                    </option>
+                    <option value="PYQ">
+                      {isHi ? 'UPSC PYQs' : 'UPSC PYQs'}
+                    </option>
+                    <option value="STATIC">
+                      {isHi ? 'स्टैटिक (PYQ आधारित)' : 'Static Around PYQ'}
+                    </option>
+                    <option value="CA">
+                      {isHi ? 'करंट अफेयर्स' : 'Current Affairs'}
+                    </option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
                 </div>
 
-                {/* Search Input */}
-                <div className="relative w-full lg:w-64">
+                {/* 4. Secondary Filters Popover */}
+                <div ref={filtersPopoverRef} className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={filtersPopoverOpen}
+                    onClick={() => setFiltersPopoverOpen((prev) => !prev)}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${
+                      secondaryFilterCount > 0 || filtersPopoverOpen
+                        ? 'border-[#14532D]/45 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/45 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                    }`}
+                  >
+                    <SlidersHorizontal className="h-3.5 w-3.5" />
+                    <span>
+                      {isHi ? 'फ़िल्टर' : 'Filters'}
+                      {secondaryFilterCount > 0
+                        ? ` (${secondaryFilterCount})`
+                        : ''}
+                    </span>
+                    <ChevronDown
+                      className={`h-3 w-3 opacity-70 transition-transform ${
+                        filtersPopoverOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {filtersPopoverOpen && (
+                    <div className="animate-popover-in absolute right-0 top-full z-40 mt-1.5 w-64 space-y-3 rounded-xl border border-stone-200/80 bg-[#FBF8F1] p-3 shadow-[0_10px_28px_rgba(26,24,21,0.09)] dark:border-zinc-800/80 dark:bg-[#1D1B18] dark:shadow-[0_14px_34px_rgba(0,0,0,0.42)]">
+                      {/* Exam Year (PYQ / All) */}
+                      {(sourceFilter === 'ALL' || sourceFilter === 'PYQ') && (
+                        <div>
+                          <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                            {isHi ? 'परीक्षा वर्ष' : 'Exam Year'}
+                          </label>
+                          <select
+                            value={String(selectedYear)}
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              if (raw === 'ALL' || raw === 'PRE_2020') {
+                                setSelectedYear(raw);
+                              } else {
+                                setSelectedYear(Number(raw));
+                              }
+                            }}
+                            className="mt-1 w-full rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 text-xs text-[#1A1815] focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
+                          >
+                            <option value="ALL">
+                              {isHi ? 'सभी वर्ष' : 'All Years'}
+                            </option>
+                            {availableYearOptions.recentYears.map((yr) => (
+                              <option key={yr} value={String(yr)}>
+                                {yr} (
+                                {Number(
+                                  activeSubject?.year_counts[String(yr)] ?? 0
+                                )}
+                                )
+                              </option>
+                            ))}
+                            {availableYearOptions.hasPre2020 && (
+                              <option value="PRE_2020">
+                                {isHi ? '2020 से पूर्व' : 'Pre-2020'}
+                              </option>
+                            )}
+                          </select>
+                        </div>
+                      )}
+
+                      {/* Priority Tier */}
+                      <div>
+                        <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                          {isHi ? 'प्रायोरिटी टियर' : 'Priority Tier'}
+                        </label>
+                        <select
+                          value={tierFilter}
+                          onChange={(e) =>
+                            setTierFilter(
+                              e.target.value as 'ALL' | PriorityTier
+                            )
+                          }
+                          className="mt-1 w-full rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 text-xs text-[#1A1815] focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
+                        >
+                          <option value="ALL">
+                            {isHi ? 'सभी टियर' : 'All Tiers'}
+                          </option>
+                          <option value="high">
+                            {isHi ? 'हाई-यील्ड (Tier 1)' : 'Tier 1 · High Yield'}
+                          </option>
+                          <option value="medium">
+                            {isHi ? 'मीडियम (Tier 2)' : 'Tier 2 · Medium'}
+                          </option>
+                          <option value="low">
+                            {isHi ? 'लो-ROI (Tier 3)' : 'Tier 3 · Low ROI'}
+                          </option>
+                        </select>
+                      </div>
+
+                      {/* Attempt Status */}
+                      <div>
+                        <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                          {isHi ? 'अभ्यास स्थिति' : 'Practice Status'}
+                        </label>
+                        <select
+                          value={statusFilter}
+                          onChange={(e) =>
+                            setStatusFilter(
+                              e.target.value as ExploreStatusFilter
+                            )
+                          }
+                          className="mt-1 w-full rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 text-xs text-[#1A1815] focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
+                        >
+                          <option value="ALL">
+                            {isHi ? 'सभी विषय' : 'All Topics'}
+                          </option>
+                          <option value="WEAK">
+                            {isHi ? 'कमज़ोर माइक्रो-थीम' : 'Weak Areas Only'}
+                          </option>
+                          <option value="UNATTEMPTED">
+                            {isHi ? 'अप्रयासित' : 'Unattempted Only'}
+                          </option>
+                        </select>
+                      </div>
+
+                      {secondaryFilterCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedYear('ALL');
+                            setTierFilter('ALL');
+                            setStatusFilter('ALL');
+                          }}
+                          className="w-full rounded-lg border border-[#DED5C3] bg-[#F6F1E7] py-1.5 text-xs font-semibold text-[#5C564C] transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                        >
+                          {isHi ? 'फ़िल्टर साफ़ करें' : 'Clear Filters'}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* 5. Clean Inline Search Input */}
+                <div className="relative min-w-[160px] flex-1">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={
-                      isHi
-                        ? 'माइक्रो-थीम खोजें (जैसे रिट, RBI, मानसून)...'
-                        : 'Search micro-themes (e.g. Writs, RBI, Monsoon)…'
+                      isHi ? 'टॉपिक खोजें…' : 'Search Writs, RBI, Monsoon…'
                     }
-                    className="w-full rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2 pl-9 pr-3 text-xs text-[#1A1815] placeholder:text-[#5C564C] focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E] dark:focus:border-[#34A876]"
+                    className="w-full rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2 pl-8 pr-7 text-xs text-[#1A1815] placeholder:text-[#5C564C] focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E] dark:focus:border-[#34A876]"
                   />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Clear search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E]"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                 </div>
-              </div>
 
-              {/* Heatmap Intensity Legend — ONLY in Official PYQs mode */}
-              {activeMode === 'PYQ' && (
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DED5C3]/70 pt-2.5 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:text-[#A39B8E]">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider">
-                      {isHi ? 'PYQ हीटमैप तीव्रता:' : 'PYQ Heatmap Intensity:'}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-3 w-3 rounded border border-[#DED5C3] bg-[#EDE6D6]/50 dark:border-[#2E2A24] dark:bg-[#141311]" />
-                      0
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-3 w-3 rounded border border-[#14532D]/35 bg-[#14532D]/15 dark:border-[#34A876]/40 dark:bg-[#34A876]/25" />
-                      1 Q
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-3 w-3 rounded border border-[#14532D]/60 bg-[#14532D]/35 dark:border-[#34A876]/65 dark:bg-[#34A876]/45" />
-                      2 Qs
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <span className="h-3 w-3 rounded bg-[#14532D] dark:bg-[#34A876]" />
-                      3+ Qs
-                    </span>
-                  </div>
-                  <span className="font-mono text-[10px] opacity-80">
-                    {dataSource === 'supabase'
-                      ? 'Live Question Bank Sync'
-                      : 'SahiTick Local Mode'}
-                  </span>
-                </div>
-              )}
+                {/* 1-Click Clear when filters active */}
+                {hasAnyActiveFilter && (
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-medium text-[#5C564C] transition hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                  >
+                    <X className="h-3 w-3" />
+                    {isHi ? 'साफ़ करें' : 'Clear'}
+                  </button>
+                )}
+              </div>
             </section>
 
             {launchError && (
@@ -1130,172 +1229,113 @@ export default function ExploreHubClient() {
               </div>
             )}
 
-            {/* 5. EXPANDABLE THEME ACCORDIONS -> MICRO-THEME CARDS */}
-            <section className="mt-5 space-y-4">
+            {/* Calm Collapsible Theme Accordions */}
+            <section className="mt-5 space-y-2.5">
               {filteredThemes.length === 0 ? (
                 <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-10 text-center dark:border-[#2E2A24] dark:bg-[#1D1B18]">
                   <p
                     className={`text-sm font-medium text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
                   >
-                    {activeMode === 'PYQ' && selectedYear !== 'ALL'
-                      ? isHi
-                        ? `${yearLabel} में इस फ़िल्टर के लिए कोई PYQ नहीं मिला।`
-                        : `No ${yearLabel} PYQs matched this filter for ${activeSubject?.name ?? 'this subject'}.`
-                      : activeMode === 'MOCK'
-                        ? isHi
-                          ? 'इस फ़िल्टर के लिए अभी कोई मॉक प्रश्न नहीं मिला।'
-                          : 'No practice mocks match this filter yet.'
-                        : isHi
-                          ? 'इस फ़िल्टर से मेल खाने वाला कोई माइक्रो-थीम नहीं मिला।'
-                          : 'No micro-themes match this filter yet.'}
+                    {isHi
+                      ? 'इस फ़िल्टर के लिए कोई माइक्रो-थीम नहीं मिला।'
+                      : 'No micro-themes match the current filters.'}
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-                    {activeMode === 'PYQ' && selectedYear !== 'ALL' && (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedYear('ALL')}
-                        className="rounded-xl bg-[#14532D] px-3.5 py-2 text-xs font-semibold text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]"
-                      >
-                        {isHi ? 'सभी वर्ष देखें' : 'Show All Years'}
-                      </button>
-                    )}
-                    {filter !== 'ALL' && (
-                      <button
-                        type="button"
-                        onClick={() => setFilter('ALL')}
-                        className="rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3.5 py-2 text-xs font-semibold text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
-                      >
-                        {isHi ? 'फ़िल्टर रीसेट करें' : 'Reset Filter'}
-                      </button>
-                    )}
-                    {activeMode === 'MOCK' && (
-                      <button
-                        type="button"
-                        onClick={() => handleModeChange('PYQ')}
-                        className="rounded-xl bg-[#14532D] px-3.5 py-2 text-xs font-semibold text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]"
-                      >
-                        {isHi
-                          ? 'आधिकारिक PYQs देखें'
-                          : 'Browse Official PYQs'}
-                      </button>
-                    )}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="mt-3 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3.5 py-2 text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
+                  >
+                    {isHi ? 'सभी फ़िल्टर रीसेट करें' : 'Reset Filters'}
+                  </button>
                 </div>
               ) : (
                 filteredThemes.map((theme) => {
-                  const isExpanded = Boolean(expandedThemes[theme.id]);
+                  const isExpanded =
+                    autoExpandAll || Boolean(expandedThemes[theme.id]);
                   const themeActiveCount = getThemeActiveCount(theme);
-                  const themeLaunchKey = `theme:${theme.id}:${activeMode}:${activeMode === 'PYQ' ? selectedYear : 'ALL'}`;
+                  const themeLaunchKey = `theme:${theme.id}:${effectivePracticeMode}:${effectivePracticeMode === 'PYQ' ? selectedYear : 'ALL'}`;
                   const themeUnlocked =
                     userIsPro ||
                     theme.micro_themes.every((mt) =>
                       canAccessMicroTheme(authenticatedProfile, mt)
                     );
 
-                  const themePracticeLabel =
-                    activeMode === 'PYQ'
-                      ? selectedYear === 'ALL'
-                        ? isHi
-                          ? `सभी थीम PYQs हल करें (${themeActiveCount})`
-                          : `Practice All Theme PYQs (${themeActiveCount})`
-                        : isHi
-                          ? `${yearLabel} PYQs हल करें (${themeActiveCount})`
-                          : `Practice ${yearLabel} PYQs (${themeActiveCount})`
-                      : isHi
-                        ? `सभी थीम मॉक्स हल करें (${themeActiveCount})`
-                        : `Practice All Theme Mocks (${themeActiveCount})`;
-
                   return (
                     <div
                       key={theme.id}
-                      className="overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] shadow-sm dark:border-[#2E2A24] dark:bg-[#1D1B18]"
+                      className="overflow-hidden rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] transition dark:border-[#2E2A24] dark:bg-[#1D1B18]"
                     >
-                      {/* Theme Accordion Header */}
-                      <div className="flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+                      {/* Theme Row (Collapsed by Default) */}
+                      <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                         <button
                           type="button"
                           onClick={() => toggleTheme(theme.id)}
                           aria-expanded={isExpanded}
-                          className="min-w-0 flex-1 text-left transition hover:opacity-90"
+                          className="flex min-w-0 flex-1 items-center gap-3 text-left"
                         >
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1 rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
-                              <Layers className="h-3 w-3" />
-                              {theme.micro_themes.length}{' '}
-                              {isHi ? 'माइक्रो-थीम' : 'Micro-Themes'}
-                            </span>
-                            <span className="font-mono text-[11px] font-semibold text-[#14532D] tabular-nums dark:text-[#6EE7B7]">
-                              {activeMode === 'PYQ'
-                                ? selectedYear === 'ALL'
-                                  ? `${themeActiveCount} PYQs`
-                                  : `${themeActiveCount} PYQs (${yearLabel})`
-                                : `${themeActiveCount} Mocks`}
-                            </span>
-                            {theme.accuracy_pct !== null && (
-                              <span className="rounded-md bg-[#14532D]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#14532D] tabular-nums dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
-                                {theme.accuracy_pct}% acc
-                              </span>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
+                            {isExpanded ? (
+                              <ChevronUp className="h-3.5 w-3.5" />
+                            ) : (
+                              <ChevronDown className="h-3.5 w-3.5" />
                             )}
+                          </span>
+                          <div className="min-w-0">
+                            <h2
+                              className={`truncate text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] sm:text-[15px] ${langFont}`}
+                            >
+                              {pickLang(lang, theme.name, theme.name_hi)}
+                            </h2>
+                            <div className="mt-0.5 flex items-center gap-2 font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                              <span>
+                                {theme.micro_themes.length}{' '}
+                                {isHi ? 'माइक्रो-थीम' : 'micro-themes'}
+                              </span>
+                              <span>·</span>
+                              <span>
+                                {themeActiveCount}{' '}
+                                {selectedYear !== 'ALL'
+                                  ? `${yearLabel} Qs`
+                                  : 'Qs'}
+                              </span>
+                              {theme.accuracy_pct !== null && (
+                                <>
+                                  <span>·</span>
+                                  <span className="text-[#14532D] dark:text-[#6EE7B7]">
+                                    {theme.accuracy_pct}% acc
+                                  </span>
+                                </>
+                              )}
+                            </div>
                           </div>
-
-                          <h2
-                            className={`mt-1.5 text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6] sm:text-lg ${langFont}`}
-                          >
-                            {pickLang(lang, theme.name, theme.name_hi)}
-                          </h2>
                         </button>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2.5 lg:justify-end">
-                          {/* Year-Wise Heatmap ONLY in Official PYQs mode */}
-                          {activeMode === 'PYQ' && (
-                            <YearHeatmapStrip
-                              yearCounts={theme.year_counts}
-                              years={heatmapYearsAsc}
-                              selectedYear={selectedYear}
-                              compact
-                            />
+                        <button
+                          type="button"
+                          disabled={
+                            themeActiveCount === 0 || launchingKey !== null
+                          }
+                          onClick={() => void handleLaunchThemeDrill(theme)}
+                          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-1.5 text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 hover:text-[#14532D] disabled:opacity-45 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] dark:hover:border-[#34A876]/45 dark:hover:text-[#6EE7B7]"
+                        >
+                          {launchingKey === themeLaunchKey ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : themeUnlocked ? (
+                            <Play className="h-3 w-3 fill-current" />
+                          ) : (
+                            <Lock className="h-3 w-3" />
                           )}
-
-                          {/* Theme-level Practice CTA */}
-                          <button
-                            type="button"
-                            disabled={
-                              themeActiveCount === 0 || launchingKey !== null
-                            }
-                            onClick={() => void handleLaunchThemeDrill(theme)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#14532D]/35 bg-[#14532D]/10 px-3 py-2 text-xs font-semibold text-[#14532D] transition hover:bg-[#14532D] hover:text-[#FBF8F1] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876] dark:hover:text-[#141311]"
-                          >
-                            {launchingKey === themeLaunchKey ? (
-                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                            ) : themeUnlocked ? (
-                              <Play className="h-3.5 w-3.5 fill-current" />
-                            ) : (
-                              <Lock className="h-3.5 w-3.5" />
-                            )}
-                            <span>{themePracticeLabel}</span>
-                          </button>
-
-                          {/* Expand/Collapse Chevron */}
-                          <button
-                            type="button"
-                            onClick={() => toggleTheme(theme.id)}
-                            aria-label={
-                              isExpanded ? 'Collapse theme' : 'Expand theme'
-                            }
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]"
-                          >
-                            {isExpanded ? (
-                              <ChevronUp className="h-4 w-4" />
-                            ) : (
-                              <ChevronDown className="h-4 w-4" />
-                            )}
-                          </button>
-                        </div>
+                          <span>
+                            {isHi
+                              ? `अभ्यास (${themeActiveCount})`
+                              : `Practice (${themeActiveCount})`}
+                          </span>
+                        </button>
                       </div>
 
-                      {/* Micro-Theme Rows */}
+                      {/* Expanded Micro-Themes List */}
                       {isExpanded && (
-                        <div className="divide-y divide-[#DED5C3] border-t border-[#DED5C3] dark:divide-[#2E2A24] dark:border-[#2E2A24]">
+                        <div className="divide-y divide-[#DED5C3]/80 border-t border-[#DED5C3] dark:divide-[#2E2A24] dark:border-[#2E2A24]">
                           {theme.micro_themes.map((mt) => {
                             const mtActiveCount = getMicroThemeActiveCount(mt);
                             const isUnlocked = canAccessMicroTheme(
@@ -1304,148 +1344,153 @@ export default function ExploreHubClient() {
                             );
                             const showInlineLock =
                               inlineLockedMtId === mt.id && !isUnlocked;
-                            const mtLaunchKey = `mt:${mt.id}:${activeMode}:${activeMode === 'PYQ' ? selectedYear : 'ALL'}`;
-
-                            const mtButtonLabel =
-                              activeMode === 'PYQ'
-                                ? selectedYear === 'ALL'
-                                  ? isHi
-                                    ? `PYQs हल करें (${mtActiveCount})`
-                                    : `Practice PYQs (${mtActiveCount})`
-                                  : isHi
-                                    ? `${yearLabel} PYQs हल करें (${mtActiveCount})`
-                                    : `Practice ${yearLabel} PYQs (${mtActiveCount})`
-                                : isHi
-                                  ? `मॉक्स हल करें (${mtActiveCount})`
-                                  : `Practice Mocks (${mtActiveCount})`;
+                            const mtLaunchKey = `mt:${mt.id}:${effectivePracticeMode}:${effectivePracticeMode === 'PYQ' ? selectedYear : 'ALL'}`;
+                            const detailsOpen = Boolean(expandedDetails[mt.id]);
 
                             return (
                               <div
                                 key={mt.id}
-                                className="flex flex-col gap-3.5 bg-[#F6F1E7]/50 p-4 dark:bg-[#141311]/45 sm:p-5"
+                                className="bg-[#F6F1E7]/45 px-4 py-3.5 dark:bg-[#141311]/45 sm:px-5"
                               >
-                                <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-start">
-                                  <div className="min-w-0 flex-1 space-y-1.5">
-                                    {/* Badges Row */}
-                                    <div className="flex flex-wrap items-center gap-1.5">
-                                      {mt.priority_tier === 'high' && (
-                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#B45309]/35 bg-[#B45309]/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#B45309] dark:border-[#D99B43]/40 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
-                                          <Flame className="h-3 w-3" />
-                                          HIGH YIELD
+                                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                                  <div className="min-w-0 flex-1">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <h3
+                                        className={`text-sm font-medium text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                                      >
+                                        {pickLang(lang, mt.name, mt.name_hi)}
+                                      </h3>
+
+                                      {/* Max 2 quiet metadata tags */}
+                                      {mt.weak_flag ? (
+                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#B91C1C]/30 bg-[#B91C1C]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#B91C1C] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
+                                          <AlertTriangle className="h-2.5 w-2.5" />
+                                          Weak
                                         </span>
-                                      )}
-                                      {mt.is_free_sample ? (
-                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#14532D]/35 bg-[#14532D]/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#14532D] dark:border-[#34A876]/40 dark:bg-[#34A876]/18 dark:text-[#6EE7B7]">
-                                          <Sparkles className="h-3 w-3" />
-                                          FREE SAMPLE
-                                        </span>
-                                      ) : !isUnlocked ? (
-                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#DED5C3] bg-[#EDE6D6] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
-                                          <Lock className="h-2.5 w-2.5" />
-                                          PRO DRILL
+                                      ) : mt.priority_tier === 'high' ? (
+                                        <span className="rounded-md border border-[#DED5C3] bg-[#FBF8F1] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#B45309] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#D99B43]">
+                                          High Yield
                                         </span>
                                       ) : null}
 
-                                      {/* PYQ Trend Badge ONLY in PYQ mode */}
-                                      {activeMode === 'PYQ' && mt.trend_badge && (
-                                        <span className="rounded-md border border-[#DED5C3] bg-[#FBF8F1] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3]">
-                                          {mt.trend_badge}
+                                      {mt.is_free_sample ? (
+                                        <span className="rounded-md border border-[#14532D]/30 bg-[#14532D]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                                          Free
                                         </span>
-                                      )}
-
-                                      {/* Mock Count Badge in Mock mode */}
-                                      {activeMode === 'MOCK' && (
-                                        <span className="rounded-md border border-[#DED5C3] bg-[#FBF8F1] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1A1815] tabular-nums dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3]">
-                                          {mt.total_mocks} SahiTick Mocks
+                                      ) : !isUnlocked ? (
+                                        <span className="inline-flex items-center gap-0.5 rounded-md border border-[#DED5C3] bg-[#EDE6D6]/70 px-1.5 py-0.5 font-mono text-[10px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
+                                          <Lock className="h-2.5 w-2.5" />
+                                          Pro
                                         </span>
-                                      )}
-
-                                      {/* User Accuracy / Negative Bleed Indicator */}
-                                      {mt.weak_flag && (
-                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#B91C1C]/35 bg-[#B91C1C]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#B91C1C] dark:border-[#E06C65]/40 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
-                                          <AlertTriangle className="h-3 w-3" />
-                                          Weak · -
-                                          {mt.negative_bleed_marks.toFixed(2)}M
-                                        </span>
-                                      )}
-                                      {!mt.weak_flag &&
-                                        mt.attempted_count > 0 &&
-                                        mt.accuracy_pct !== null && (
-                                          <span className="rounded-md border border-[#14532D]/25 bg-[#14532D]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#14532D] tabular-nums dark:border-[#34A876]/30 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
-                                            {mt.accuracy_pct}% (
-                                            {mt.correct_count}/
-                                            {mt.attempted_count})
-                                          </span>
-                                        )}
+                                      ) : null}
                                     </div>
 
-                                    {/* Title & Crisp Examiner Note */}
-                                    <h3
-                                      className={`text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] sm:text-[15px] ${langFont}`}
-                                    >
-                                      {pickLang(lang, mt.name, mt.name_hi)}
-                                    </h3>
-
-                                    {(mt.short_note || mt.short_note_hi) && (
-                                      <p
-                                        className={`text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
-                                      >
-                                        {pickLang(
-                                          lang,
-                                          mt.short_note ?? '',
-                                          mt.short_note_hi
+                                    <div className="mt-1 flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                                      <span>
+                                        {mt.total_pyqs} PYQs · {mt.total_mocks}{' '}
+                                        Mocks
+                                      </span>
+                                      {mt.attempted_count > 0 &&
+                                        mt.accuracy_pct !== null && (
+                                          <>
+                                            <span>·</span>
+                                            <span className="text-[#14532D] dark:text-[#6EE7B7]">
+                                              {mt.accuracy_pct}% (
+                                              {mt.correct_count}/
+                                              {mt.attempted_count})
+                                            </span>
+                                          </>
                                         )}
-                                      </p>
-                                    )}
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleDetails(mt.id)}
+                                        className="inline-flex items-center gap-0.5 font-sans text-[11px] font-medium text-[#5C564C] underline-offset-2 hover:text-[#1A1815] hover:underline dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                                      >
+                                        {detailsOpen
+                                          ? isHi
+                                            ? 'विवरण छुपाएँ'
+                                            : 'Hide trend'
+                                          : isHi
+                                            ? 'नोट व ट्रेंड'
+                                            : 'Trend & note'}
+                                        <ChevronDown
+                                          className={`h-3 w-3 transition-transform ${
+                                            detailsOpen ? 'rotate-180' : ''
+                                          }`}
+                                        />
+                                      </button>
+                                    </div>
                                   </div>
 
-                                  {/* Right Side: Year Heatmap ONLY in PYQs Mode; Clean Direct CTA in Mocks Mode */}
-                                  <div className="flex shrink-0 flex-col items-start gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-end">
-                                    {activeMode === 'PYQ' && (
-                                      <YearHeatmapStrip
-                                        yearCounts={mt.year_counts}
-                                        years={heatmapYearsAsc}
-                                        selectedYear={selectedYear}
-                                        compact
-                                      />
+                                  <button
+                                    type="button"
+                                    disabled={
+                                      mtActiveCount === 0 ||
+                                      launchingKey !== null
+                                    }
+                                    onClick={() =>
+                                      void handleLaunchMicroThemeDrill(mt)
+                                    }
+                                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#14532D] px-3.5 py-2 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#114526] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#34A876] dark:text-[#141311] dark:hover:bg-[#2E996B]"
+                                  >
+                                    {launchingKey === mtLaunchKey ? (
+                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                    ) : isUnlocked ? (
+                                      <Play className="h-3 w-3 fill-current" />
+                                    ) : (
+                                      <Lock className="h-3 w-3" />
                                     )}
-
-                                    <button
-                                      type="button"
-                                      disabled={
-                                        mtActiveCount === 0 ||
-                                        launchingKey !== null
-                                      }
-                                      onClick={() =>
-                                        void handleLaunchMicroThemeDrill(mt)
-                                      }
-                                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#14532D] px-4 py-2 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#114526] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#34A876] dark:text-[#141311] dark:hover:bg-[#2E996B]"
-                                    >
-                                      {launchingKey === mtLaunchKey ? (
-                                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                      ) : isUnlocked ? (
-                                        <Play className="h-3.5 w-3.5 fill-current" />
-                                      ) : (
-                                        <Lock className="h-3.5 w-3.5" />
-                                      )}
-                                      <span>{mtButtonLabel}</span>
-                                    </button>
-                                  </div>
+                                    <span>
+                                      {isHi
+                                        ? `अभ्यास (${mtActiveCount})`
+                                        : `Practice (${mtActiveCount})`}
+                                    </span>
+                                  </button>
                                 </div>
 
-                                {/* Clean Contextual Inline Upgrade Banner (only when user clicks a locked micro-theme) */}
+                                {/* Progressive Disclosure: Examiner Note & PYQ Year Heatmap */}
+                                {detailsOpen && (
+                                  <div className="mt-3 flex flex-col justify-between gap-3 rounded-xl border border-[#DED5C3]/80 bg-[#FBF8F1] p-3 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:flex-row sm:items-center">
+                                    <div className="min-w-0 flex-1 space-y-1">
+                                      {mt.trend_badge && (
+                                        <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#14532D] dark:text-[#6EE7B7]">
+                                          {mt.trend_badge}
+                                        </div>
+                                      )}
+                                      {(mt.short_note || mt.short_note_hi) && (
+                                        <p
+                                          className={`text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
+                                        >
+                                          {pickLang(
+                                            lang,
+                                            mt.short_note ?? '',
+                                            mt.short_note_hi
+                                          )}
+                                        </p>
+                                      )}
+                                    </div>
+                                    <YearHeatmapStrip
+                                      yearCounts={mt.year_counts}
+                                      years={heatmapYearsAsc}
+                                      selectedYear={selectedYear}
+                                      compact
+                                    />
+                                  </div>
+                                )}
+
+                                {/* Contextual Inline Upgrade Notice (only when locked row clicked) */}
                                 {showInlineLock && (
-                                  <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#B45309]/35 bg-[#B45309]/[0.07] p-3.5 dark:border-[#D99B43]/40 dark:bg-[#D99B43]/10 sm:flex-row sm:items-center">
+                                  <div className="mt-3 flex flex-col justify-between gap-3 rounded-xl border border-[#B45309]/35 bg-[#B45309]/[0.07] p-3.5 dark:border-[#D99B43]/40 dark:bg-[#D99B43]/10 sm:flex-row sm:items-center">
                                     <div className="min-w-0 text-xs">
                                       <div className="font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                                         {isHi
-                                          ? 'यह हाई-यील्ड माइक्रो-थीम Pro पास में शामिल है'
+                                          ? 'यह माइक्रो-थीम Pro पास में शामिल है'
                                           : `Unlock "${mt.name}" (${mt.total_pyqs} PYQs · ${mt.total_mocks} Mocks)`}
                                       </div>
                                       <p className="mt-0.5 text-[11px] text-[#5C564C] dark:text-[#C5BEB2]">
                                         {isHi
-                                          ? 'ईयर-वाइज़ हीटमैप और हर विषय का 1 सैंपल माइक्रो-थीम निःशुल्क है। सभी 7 विषयों के माइक्रो-थीम्स अनलॉक करें।'
-                                          : 'The Year-Wise PYQ Heatmap and 1 Free Sample micro-theme per subject (all 7 subjects) are free. Upgrade once for full access.'}
+                                          ? 'हर विषय का 1 सैंपल माइक्रो-थीम निःशुल्क है। सभी 242 माइक्रो-थीम अनलॉक करें।'
+                                          : '1 Free Sample micro-theme per subject is open. Upgrade once to unlock all 242 GS-1 micro-themes.'}
                                       </p>
                                     </div>
                                     <button
@@ -1476,6 +1521,20 @@ export default function ExploreHubClient() {
                 })
               )}
             </section>
+
+            {/* Quiet Sync Footnote */}
+            <div className="mt-6 flex items-center justify-between text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+              <span>
+                {isHi
+                  ? `${filteredThemes.length} थीम दिख रही हैं`
+                  : `${filteredThemes.length} theme${filteredThemes.length === 1 ? '' : 's'} shown`}
+              </span>
+              <span className="font-mono text-[10px] opacity-80">
+                {dataSource === 'supabase'
+                  ? 'Live Question Bank Sync'
+                  : 'Local Seed Mode'}
+              </span>
+            </div>
           </>
         )}
       </main>
@@ -1488,14 +1547,32 @@ export default function ExploreHubClient() {
           session={activeSession}
           isGuest={isGuest}
           initialQuestionIndex={resumeQuestionIndex}
-          guestReturnPath="/explore?resume=1"
+          guestReturnPath={(() => {
+            const params = new URLSearchParams();
+            if (activeSession.microThemeId) {
+              const allMts = subjects.flatMap((s) =>
+                s.themes.flatMap((t) => t.micro_themes)
+              );
+              const matched = allMts.find(
+                (m) => m.id === activeSession.microThemeId
+              );
+              if (matched?.slug) {
+                params.set('microTheme', matched.slug);
+              }
+            } else if (activeSubject?.slug) {
+              params.set('subject', activeSubject.slug);
+            }
+            params.set('resume', '1');
+            return `/explore?${params.toString()}`;
+          })()}
           onBeforeGuestAuthRedirect={(questionIndex, questionId) => {
             saveGuestResumeState({
               route: '/explore',
               subjectId: selectedSubjectId || activeSubject?.id || null,
               microThemeId: activeSession.microThemeId ?? null,
               themeId: activeSession.themeId ?? null,
-              mode: activeSession.modeFilter === 'MOCK' ? 'MOCK' : 'PYQ',
+              mode:
+                activeSession.modeFilter === 'MOCK' ? 'MOCK' : 'PYQ',
               yearFilter: activeSession.yearFilter ?? selectedYear,
               questionIndex,
               questionId,

@@ -416,8 +416,12 @@ export interface Coupon {
   code: string;
   discount_percent: number;
   max_uses: number;
+  max_redemptions?: number | null;
   used_count: number;
   active: boolean;
+  expires_at?: string | null;
+  eligible_plans?: Array<Exclude<PlanTier, 'FREE'>> | null;
+  description?: string | null;
 }
 
 export interface WeeklyReport {

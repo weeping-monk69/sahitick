@@ -11,6 +11,10 @@ import {
   X,
 } from 'lucide-react';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
+import {
+  buildOAuthCallbackUrl,
+  sanitizeReturnTo,
+} from '@/lib/authRedirect';
 import { GUEST_FREE_QUESTION_LIMIT } from '@/lib/guestGate';
 import {
   getSupabaseBrowserClient,
@@ -20,11 +24,14 @@ import {
 interface GuestSignInGateModalProps {
   open: boolean;
   onClose: () => void;
-  /** Internal path (e.g., `/explore?resume=1`) to return to directly after sign-in. */
-  returnPath: string;
+  /** Internal path + query string (e.g., `/explore?microTheme=preamble&resume=1`) to return to directly after sign-in. */
+  returnPath?: string;
   /** Optional callback run right before OAuth navigation to save exact question resume state. */
   onBeforeAuthRedirect?: () => void;
   attemptedCount?: number;
+  customBadge?: string;
+  customTitle?: string;
+  customSubtitle?: string;
 }
 
 export default function GuestSignInGateModal({
@@ -33,6 +40,9 @@ export default function GuestSignInGateModal({
   returnPath,
   onBeforeAuthRedirect,
   attemptedCount = GUEST_FREE_QUESTION_LIMIT,
+  customBadge,
+  customTitle,
+  customSubtitle,
 }: GuestSignInGateModalProps) {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
@@ -46,10 +56,14 @@ export default function GuestSignInGateModal({
 
   if (!open) return null;
 
-  const safeReturnPath =
-    returnPath && returnPath.startsWith('/') && !returnPath.startsWith('//')
-      ? returnPath
+  const currentUrlPath =
+    typeof window !== 'undefined'
+      ? `${window.location.pathname}${window.location.search}`
       : '/explore';
+  const safeReturnPath = sanitizeReturnTo(
+    returnPath ?? currentUrlPath,
+    '/explore'
+  );
 
   const handleGoogleSignIn = async () => {
     setErrorMsg(null);
@@ -75,9 +89,10 @@ export default function GuestSignInGateModal({
     setOauthLoading(true);
     try {
       onBeforeAuthRedirect?.();
-      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(
+      const redirectTo = buildOAuthCallbackUrl(
+        window.location.origin,
         safeReturnPath
-      )}`;
+      );
       const { error } = await client.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -130,9 +145,10 @@ export default function GuestSignInGateModal({
         {/* Warm Status Pill */}
         <div className="inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/25 bg-[#14532D]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
           <Sparkles className="h-3 w-3" />
-          {isHi
-            ? `निःशुल्क खाता · ${Math.min(attemptedCount, GUEST_FREE_QUESTION_LIMIT)}/${GUEST_FREE_QUESTION_LIMIT} निःशुल्क प्रश्न पूर्ण`
-            : `FREE ACCOUNT · ${Math.min(attemptedCount, GUEST_FREE_QUESTION_LIMIT)}/${GUEST_FREE_QUESTION_LIMIT} FREE QUESTIONS TRIED`}
+          {customBadge ??
+            (isHi
+              ? `निःशुल्क खाता · ${Math.min(attemptedCount, GUEST_FREE_QUESTION_LIMIT)}/${GUEST_FREE_QUESTION_LIMIT} निःशुल्क प्रश्न पूर्ण`
+              : `FREE ACCOUNT · ${Math.min(attemptedCount, GUEST_FREE_QUESTION_LIMIT)}/${GUEST_FREE_QUESTION_LIMIT} FREE QUESTIONS TRIED`)}
         </div>
 
         {/* Headline */}
@@ -140,18 +156,20 @@ export default function GuestSignInGateModal({
           id="guest-gate-title"
           className={`mt-4 text-2xl leading-snug text-[#1A1815] dark:text-[#F3EFE6] ${displayFont}`}
         >
-          {isHi
-            ? 'अभ्यास जारी रखने के लिए साइन इन करें — यह निःशुल्क है'
-            : "Sign in to keep practicing — it's free"}
+          {customTitle ??
+            (isHi
+              ? 'अभ्यास जारी रखने के लिए साइन इन करें — यह निःशुल्क है'
+              : "Sign in to keep practicing — it's free")}
         </h2>
 
         {/* Subtitle */}
         <p
           className={`mt-2.5 text-sm leading-relaxed text-[#5C564C] dark:text-[#C5BEB2] ${langFont}`}
         >
-          {isHi
-            ? 'अपनी PYQ प्रगति, सटीकता बनाम संभावित स्कोर और ऑटो मिस्टेक वॉल्ट को सभी डिवाइस पर सुरक्षित रखें।'
-            : 'Save your PYQ progress, Accuracy vs Potential score, and Auto Mistake Vault across devices.'}
+          {customSubtitle ??
+            (isHi
+              ? 'अपनी PYQ प्रगति, सटीकता बनाम संभावित स्कोर और ऑटो मिस्टेक वॉल्ट को सभी डिवाइस पर सुरक्षित रखें।'
+              : 'Save your PYQ progress, Accuracy vs Potential score, and Auto Mistake Vault across devices.')}
         </p>
 
         {/* Calm Editorial Value Points */}

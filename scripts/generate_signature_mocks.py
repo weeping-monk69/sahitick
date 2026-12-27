@@ -11,9 +11,23 @@ import requests
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from taxonomy_registry import (
+    format_slug_catalog_for_prompt,
+    load_canonical_taxonomy,
+    resolve_subject_slug,
+    validate_micro_theme_slug,
+)
+
 OUT_DIR = ROOT / "content_bank"
 OUT_DIR.mkdir(exist_ok=True)
 load_dotenv(ROOT / ".env.local")
+
+CANONICAL_MICRO_THEMES, _ = load_canonical_taxonomy()
+print(f"[INFO] Loaded {len(CANONICAL_MICRO_THEMES)} canonical GS-1 micro-themes from data/seeds/gs1-full-taxonomy.json")
 
 API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
 DEFAULT_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
@@ -214,7 +228,34 @@ def call_gemini(prompt: str, model: str) -> list:
     raise RuntimeError("Gemini API failed after 4 retries.")
 
 
+def select_subject_filters_for_batch(subject: str, module_name: str) -> list:
+    filters = []
+    primary = resolve_subject_slug(subject)
+    if primary:
+        filters.append(primary)
+    mod_lower = module_name.lower()
+    if "ir" in mod_lower or "international" in mod_lower or "bodies" in mod_lower:
+        if "international-relations-ca" not in filters:
+            filters.append("international-relations-ca")
+    if "science" in mod_lower and "science-technology" not in filters:
+        filters.append("science-technology")
+    if "policy" in mod_lower and "2026" in mod_lower and "international-relations-ca" not in filters:
+        filters.append("international-relations-ca")
+    return filters
+
+
 def build_prompt(subject: str, module_name: str, count: int, theme: str, mock_label: str) -> str:
+    subject_filters = select_subject_filters_for_batch(subject, module_name)
+    slug_catalog = format_slug_catalog_for_prompt(subject_filters)
+    example_slug = next(
+        (
+            slug
+            for slug, rec in CANONICAL_MICRO_THEMES.items()
+            if not subject_filters or rec["subject_slug"] in subject_filters
+        ),
+        "parliament-sessions-motions-bills",
+    )
+
     return f"""You are a senior UPSC CSE Prelims question-setter and fact-checker creating original, 100% factually verified GS Paper-I MCQs for SahiTick.
 
 TASK: Generate EXACTLY {count} original UPSC CSE Prelims GS-1 questions for:
@@ -230,13 +271,18 @@ STRICT QUALITY & ACCURACY RULES:
    - Mix classic statement questions (2 or 3 statements), "How many of the above statements/pairs are correct?", Statement-I / Statement-II, and crisp direct conceptual questions.
    - CRITICAL (NO DUPLICATION): For multi-statement questions, NEVER put the numbered statements (1., 2., 3.) inside `question_text` or `question_text_hi`. Put ONLY the short lead-in + closing question in `question_text` (e.g., "Consider the following statements regarding Fundamental Duties. How many of the above statements are correct?") and put the actual statements ONLY inside `statements` / `statements_hi`. For single direct questions with no numbered statements, keep `statements` as `[]`.
 3. BILINGUAL QUALITY: Provide crisp, natural exam-standard Hindi (`question_text_hi`, `statements_hi`, `options_hi`, `explanation_hi`, `trap_keywords_hi`) matching official UPSC Hindi paper style.
-4. `signal_tags`: Pick 1 to 2 codes STRICTLY from this exact list: {json.dumps(VALID_SIGNALS)}
-5. `trap_keywords`: 1 to 3 exact tricky words/phrases appearing in the question/statements (e.g. "only", "exclusively", "all", swapped ministry/body names).
-6. `explanation`: Concise 3-4 line UPSC post-mortem stating clearly why each statement is right/wrong and the elimination anchor.
+4. `micro_theme_slug`: REQUIRED. Pick EXACTLY ONE canonical slug verbatim from the allowed catalog below. NEVER invent or alter a slug.
+5. `signal_tags`: Pick 1 to 2 codes STRICTLY from this exact list: {json.dumps(VALID_SIGNALS)}
+6. `trap_keywords`: 1 to 3 exact tricky words/phrases appearing in the question/statements (e.g. "only", "exclusively", "all", swapped ministry/body names).
+7. `explanation`: Concise 3-4 line UPSC post-mortem stating clearly why each statement is right/wrong and the elimination anchor.
+
+ALLOWED CANONICAL MICRO-THEME SLUGS FOR THIS BATCH:
+{slug_catalog}
 
 RETURN STRICT JSON: an array of EXACTLY {count} objects with these exact keys:
 [
   {{
+    "micro_theme_slug": "{example_slug}",
     "topic": "Short specific topic",
     "concept_cluster": "Core UPSC concept cluster",
     "peripheral_angles": ["Related angle 1", "Related angle 2", "Related angle 3"],
@@ -371,6 +417,11 @@ def normalize_question(raw: dict, spec: dict, subject: str, module_name: str, q_
     if not periph:
         periph = [module_name, subject]
 
+    canonical_mt = validate_micro_theme_slug(
+        raw.get("micro_theme_slug"),
+        context=f"{spec['slug']} Q{q_num}",
+    )
+
     traps = [str(x).strip() for x in (raw.get("trap_keywords") or []) if str(x).strip()][:4]
     traps_hi = [str(x).strip() for x in (raw.get("trap_keywords_hi") or []) if str(x).strip()][:4]
 
@@ -381,7 +432,10 @@ def normalize_question(raw: dict, spec: dict, subject: str, module_name: str, q_
         "exam_source": "GENERATED",
         "parent_pyq_id": None,
         "year": 2026,
-        "subject": subject,
+        "subject": canonical_mt["subject_display"] or subject,
+        "subject_slug": canonical_mt["subject_slug"],
+        "theme_slug": canonical_mt["theme_slug"],
+        "micro_theme_slug": canonical_mt["slug"],
         "module_name": module_name,
         "topic": str(raw.get("topic") or module_name).strip()[:120],
         "concept_cluster": str(raw.get("concept_cluster") or module_name).strip()[:140],

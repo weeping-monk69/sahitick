@@ -1,12 +1,11 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { SEED_COUPONS } from '@/data/seed_data';
+import type { PaidPlanTier } from '@/lib/accessControl';
+import { validateCouponServerSide } from '@/lib/couponValidation';
 import {
-  calculateDiscountedPricePaise,
-  type PaidPlanTier,
-} from '@/lib/accessControl';
-import { createSupabaseAdminClient } from '@/lib/supabaseServer';
-import type { Coupon } from '@/types/diagnostic';
+  createSupabaseAdminClient,
+  getServerAuthContext,
+} from '@/lib/supabaseServer';
 
 const ValidateCouponSchema = z.object({
   code: z.string().trim().min(1, 'Coupon code is required').max(64),
@@ -28,96 +27,45 @@ export async function POST(request: Request) {
       );
     }
 
-    const normalizedCode = parsed.data.code.toUpperCase();
     const requestedTier: PaidPlanTier = parsed.data.planTier ?? 'COMPLETE_PRO';
-
-    let matchedCoupon: Coupon | null = null;
-    let source: 'supabase' | 'local_demo' = 'local_demo';
-
     const admin = createSupabaseAdminClient();
-    if (admin) {
-      source = 'supabase';
-      const { data, error } = await admin
-        .from('coupons')
-        .select('code, discount_percent, max_uses, used_count, active')
-        .eq('code', normalizedCode)
-        .maybeSingle();
+    const { user } = await getServerAuthContext();
 
-      if (error) {
-        return NextResponse.json(
-          {
-            valid: false,
-            error: 'Unable to validate coupon right now. Please try again.',
-          },
-          { status: 500 }
-        );
-      }
+    const result = await validateCouponServerSide({
+      admin,
+      rawCode: parsed.data.code,
+      planTier: requestedTier,
+      userId: user?.id ?? null,
+    });
 
-      if (data) {
-        matchedCoupon = data as Coupon;
-      }
-    } else {
-      // Local Demo Mode fallback (when Supabase env vars are absent)
-      matchedCoupon =
-        SEED_COUPONS.find((c) => c.code.toUpperCase() === normalizedCode) ??
-        null;
-    }
-
-    if (!matchedCoupon) {
+    if (!result.valid || !result.pricesByPlan || !result.code) {
       return NextResponse.json(
         {
           valid: false,
-          error: `Coupon "${normalizedCode}" is invalid or was not found.`,
+          error: result.error ?? 'Coupon code is not valid.',
+          eligiblePlans: result.eligiblePlans,
         },
-        { status: 404 }
+        { status: result.statusCode }
       );
     }
 
-    if (!matchedCoupon.active) {
-      return NextResponse.json(
-        {
-          valid: false,
-          error: `Coupon "${normalizedCode}" is no longer active.`,
-        },
-        { status: 400 }
-      );
-    }
-
-    if (matchedCoupon.used_count >= matchedCoupon.max_uses) {
-      return NextResponse.json(
-        {
-          valid: false,
-          error: `Coupon "${normalizedCode}" has reached its redemption limit.`,
-        },
-        { status: 400 }
-      );
-    }
-
-    const gsPricing = calculateDiscountedPricePaise(
-      'GS_PRO',
-      matchedCoupon.discount_percent
-    );
-    const completePricing = calculateDiscountedPricePaise(
-      'COMPLETE_PRO',
-      matchedCoupon.discount_percent
-    );
-    const selectedPricing =
-      requestedTier === 'GS_PRO' ? gsPricing : completePricing;
+    const selectedPricing = result.pricesByPlan[requestedTier];
 
     return NextResponse.json({
       valid: true,
-      source,
-      code: matchedCoupon.code,
-      discountPercent: matchedCoupon.discount_percent,
+      source: result.source,
+      code: result.code,
+      discountPercent: result.discountPercent,
       planTier: requestedTier,
+      isFreeBypass: selectedPricing.isFreeBypass,
+      eligiblePlans: result.eligiblePlans,
+      expiresAt: result.expiresAt,
+      remainingUses: result.remainingUses,
       originalAmountPaise: selectedPricing.originalPaise,
       discountPaise: selectedPricing.discountPaise,
       discountedPricePaise: selectedPricing.finalPaise,
       finalAmountPaise: selectedPricing.finalPaise,
-      pricesByPlan: {
-        GS_PRO: gsPricing,
-        COMPLETE_PRO: completePricing,
-      },
+      pricesByPlan: result.pricesByPlan,
     });
   } catch {
     return NextResponse.json(

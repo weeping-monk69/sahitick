@@ -137,6 +137,10 @@ export interface ValidatedCouponResponse {
   source?: 'supabase' | 'local_demo';
   code?: string;
   discountPercent?: number;
+  isFreeBypass?: boolean;
+  eligiblePlans?: PaidPlanTier[];
+  expiresAt?: string | null;
+  remainingUses?: number;
   originalAmountPaise?: number;
   discountPaise?: number;
   discountedPricePaise?: number;
@@ -147,9 +151,34 @@ export interface ValidatedCouponResponse {
       originalPaise: number;
       discountPaise: number;
       finalPaise: number;
+      isFreeBypass?: boolean;
     }
   >;
   error?: string;
+}
+
+export interface FreeBypassRedeemResponse {
+  activated: boolean;
+  freeBypass?: boolean;
+  planTier?: PaidPlanTier;
+  orderId?: string;
+  paymentId?: string;
+  couponCode?: string;
+  code?: string;
+  error?: string;
+}
+
+export async function redeemFreeCouponPass(
+  planTier: PaidPlanTier,
+  couponCode: string
+): Promise<{ status: number; data: FreeBypassRedeemResponse }> {
+  const res = await fetch('/api/payments/redeem-free', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ planTier, couponCode }),
+  });
+  const data = (await res.json()) as FreeBypassRedeemResponse;
+  return { status: res.status, data };
 }
 
 export async function validateCouponCode(
@@ -210,6 +239,8 @@ export async function launchRazorpayCheckout(
     });
 
     const orderJson = (await orderRes.json()) as {
+      freeBypassRequired?: boolean;
+      couponCode?: string | null;
       orderId?: string;
       amount?: number;
       currency?: string;
@@ -230,6 +261,39 @@ export async function launchRazorpayCheckout(
         orderJson.error ??
           'Razorpay/Supabase credentials are not configured in this local environment.'
       );
+      return;
+    }
+
+    // Server-verified 100% Free Coupon Bypass (never opens Razorpay modal)
+    if (
+      orderRes.ok &&
+      (orderJson.freeBypassRequired || orderJson.code === 'FREE_BYPASS_REQUIRED')
+    ) {
+      const codeToRedeem = orderJson.couponCode ?? couponCode ?? '';
+      const freeRes = await redeemFreeCouponPass(planTier, codeToRedeem);
+      if (freeRes.status === 401 || freeRes.data.code === 'AUTH_REQUIRED') {
+        onAuthRequired();
+        return;
+      }
+      if (
+        freeRes.status === 503 ||
+        freeRes.data.code === 'BILLING_NOT_CONFIGURED'
+      ) {
+        onBillingNotConfigured(
+          freeRes.data.error ??
+            'Supabase credentials are required for server-verified free activation.'
+        );
+        return;
+      }
+      if (!freeRes.data.activated) {
+        onError(freeRes.data.error ?? 'Could not activate 100% free coupon pass.');
+        return;
+      }
+      await onSuccess({
+        planTier: freeRes.data.planTier ?? planTier,
+        orderId: freeRes.data.orderId ?? `free_coupon_${codeToRedeem}`,
+        paymentId: freeRes.data.paymentId ?? `free_bypass_${codeToRedeem}`,
+      });
       return;
     }
 

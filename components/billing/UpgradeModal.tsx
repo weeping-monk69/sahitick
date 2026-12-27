@@ -32,6 +32,7 @@ import {
   getPersonalizedLeakHook,
   updateLocalDemoProfileTier,
 } from '@/lib/attemptStore';
+import { buildLoginUrl } from '@/lib/authRedirect';
 import { uiCopy } from '@/lib/i18n/uiCopy';
 import {
   launchRazorpayCheckout,
@@ -187,6 +188,7 @@ export default function UpgradeModal({
   const [appliedCoupon, setAppliedCoupon] = useState<{
     code: string;
     discountPercent: number;
+    eligiblePlans: PaidPlanTier[];
   } | null>(null);
   const [couponLoading, setCouponLoading] = useState(false);
   const [couponError, setCouponError] = useState<string | null>(null);
@@ -261,11 +263,25 @@ export default function UpgradeModal({
       : autoHook);
 
   const headline = FEATURE_HEADLINES[triggerFeature][lang];
-  const discountPct = appliedCoupon?.discountPercent ?? 0;
-  const gsPrice = calculateDiscountedPricePaise('GS_PRO', discountPct);
+  const gsDiscountPct =
+    !appliedCoupon || appliedCoupon.eligiblePlans.includes('GS_PRO')
+      ? (appliedCoupon?.discountPercent ?? 0)
+      : 0;
+  const completeDiscountPct =
+    !appliedCoupon || appliedCoupon.eligiblePlans.includes('COMPLETE_PRO')
+      ? (appliedCoupon?.discountPercent ?? 0)
+      : 0;
+  const discountPct = Math.max(gsDiscountPct, completeDiscountPct);
+  const gsPrice = calculateDiscountedPricePaise('GS_PRO', gsDiscountPct);
   const completePrice = calculateDiscountedPricePaise(
     'COMPLETE_PRO',
-    discountPct
+    completeDiscountPct
+  );
+
+  const currentReturnHref = buildLoginUrl(
+    typeof window !== 'undefined'
+      ? `${window.location.pathname}${window.location.search}`
+      : '/pricing'
   );
 
   async function handleApplyCoupon(e: React.FormEvent) {
@@ -280,7 +296,15 @@ export default function UpgradeModal({
     setCouponLoading(true);
     setCouponError(null);
     try {
-      const res = await validateCouponCode(cleaned, defaultTier);
+      let res = await validateCouponCode(cleaned, defaultTier);
+      if (
+        !res.valid &&
+        Array.isArray(res.eligiblePlans) &&
+        res.eligiblePlans.length > 0 &&
+        !res.eligiblePlans.includes(defaultTier)
+      ) {
+        res = await validateCouponCode(cleaned, res.eligiblePlans[0]);
+      }
       if (!res.valid || !res.code || typeof res.discountPercent !== 'number') {
         setAppliedCoupon(null);
         setCouponError(res.error ?? copy.invalidCoupon);
@@ -288,6 +312,10 @@ export default function UpgradeModal({
         setAppliedCoupon({
           code: res.code,
           discountPercent: res.discountPercent,
+          eligiblePlans:
+            res.eligiblePlans && res.eligiblePlans.length > 0
+              ? res.eligiblePlans
+              : ['GS_PRO', 'COMPLETE_PRO'],
         });
         setCouponError(null);
       }
@@ -307,15 +335,20 @@ export default function UpgradeModal({
     if (isSupabaseConfigured && profileLoaded && profileSource !== 'supabase') {
       setAuthRequiredPrompt(true);
       onClose();
-      router.push('/login?next=/pricing');
+      router.push(currentReturnHref);
       return;
     }
+
+    const couponForTier =
+      appliedCoupon && appliedCoupon.eligiblePlans.includes(planTier)
+        ? appliedCoupon.code
+        : null;
 
     setCheckoutLoadingTier(planTier);
 
     await launchRazorpayCheckout({
       planTier,
-      couponCode: appliedCoupon?.code ?? null,
+      couponCode: couponForTier,
       onSuccess: async ({ planTier: activatedTier }) => {
         setCheckoutLoadingTier(null);
         setVerifiedPlan(activatedTier);
@@ -499,7 +532,7 @@ export default function UpgradeModal({
                       {copy.signInNotice}
                     </div>
                     <Link
-                      href="/login?next=/pricing"
+                      href={currentReturnHref}
                       onClick={onClose}
                       className={`inline-flex shrink-0 items-center justify-center rounded-lg bg-[#1A1815] px-3.5 py-2 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311] ${bodyLangFont}`}
                     >
@@ -592,10 +625,14 @@ export default function UpgradeModal({
                       {checkoutLoadingTier === 'GS_PRO' ? (
                         <>
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          {copy.openingRazorpay}
+                          {gsPrice.finalPaise === 0
+                            ? 'Activating Free Pass…'
+                            : copy.openingRazorpay}
                         </>
                       ) : isProProfile(authenticatedProfile) ? (
                         copy.activePlan
+                      ) : gsPrice.finalPaise === 0 ? (
+                        'Activate Free GS-1 Pass (₹0)'
                       ) : (
                         `${copy.gsCtaPrefix} ${formatPaiseAsRupees(
                           gsPrice.finalPaise
@@ -705,10 +742,14 @@ export default function UpgradeModal({
                         {checkoutLoadingTier === 'COMPLETE_PRO' ? (
                           <>
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                            {copy.openingRazorpay}
+                            {completePrice.finalPaise === 0
+                              ? 'Activating Free Pass…'
+                              : copy.openingRazorpay}
                           </>
                         ) : isCompleteProProfile(authenticatedProfile) ? (
                           copy.activePlan
+                        ) : completePrice.finalPaise === 0 ? (
+                          'Activate Free Complete Pass (₹0)'
                         ) : (
                           `${copy.completeCtaPrefix} ${formatPaiseAsRupees(
                             completePrice.finalPaise

@@ -8,7 +8,9 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Eye,
+  Minimize2,
   RotateCcw,
   Send,
   Timer,
@@ -23,7 +25,7 @@ import { submitQuizAttempt } from '@/lib/attemptStore';
 import { uiCopy } from '@/lib/i18n/uiCopy';
 import { formatQuestionForDisplay } from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
-import type { Question, Quiz, RoundTag } from '@/types/diagnostic';
+import type { OptionKey, Question, Quiz, RoundTag } from '@/types/diagnostic';
 import ConfidenceSelector from './ConfidenceSelector';
 import OptionEliminator from './OptionEliminator';
 import PracticeRevealPanel from './PracticeRevealPanel';
@@ -54,6 +56,7 @@ export default function QuizPlayer({
 
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [autoSubmitNotice, setAutoSubmitNotice] = useState(false);
@@ -127,19 +130,75 @@ export default function QuizPlayer({
 
   handleFinalSubmitRef.current = handleFinalSubmit;
 
-  // Keyboard navigation on desktop (ArrowLeft / ArrowRight)
+  // Sync global Zen / Focus Mode class and ALWAYS reset on unmount
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.body.classList.toggle('sahitick-focus-mode', focusMode);
+    return () => {
+      document.body.classList.remove('sahitick-focus-mode');
+    };
+  }, [focusMode]);
+
+  // Keyboard shortcuts on desktop (1-4 / A-D select, Enter check/next, Arrows navigate, Esc exits Focus)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (confirmOpen || mobilePaletteOpen || isSubmitting) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
       const target = e.target as HTMLElement | null;
       if (
         target &&
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
           target.isContentEditable)
       ) {
         return;
       }
+
+      if (e.key === 'Escape' && focusMode) {
+        e.preventDefault();
+        setFocusMode(false);
+        return;
+      }
+
+      const activeQ = telemetry.currentQuestion;
+      const activeT = telemetry.currentTelemetry;
+      const activeRevealed =
+        mode === 'practice' && Boolean(activeT?.practice_checked);
+
+      const lowerKey = e.key.toLowerCase();
+      const optionKeyMap: Record<string, OptionKey> = {
+        '1': 'A',
+        '2': 'B',
+        '3': 'C',
+        '4': 'D',
+        a: 'A',
+        b: 'B',
+        c: 'C',
+        d: 'D',
+      };
+      const mappedOpt = optionKeyMap[lowerKey];
+      if (mappedOpt && activeQ && !activeRevealed) {
+        if (activeQ.options.some((o) => o.key === mappedOpt)) {
+          e.preventDefault();
+          telemetry.selectOption(activeQ.id, mappedOpt);
+        }
+        return;
+      }
+
+      if (e.key === 'Enter' && activeQ) {
+        e.preventDefault();
+        if (mode === 'practice' && !activeRevealed && activeT?.selected_option) {
+          telemetry.markPracticeChecked(activeQ.id);
+        } else if (telemetry.currentIndex < questions.length - 1) {
+          telemetry.goToQuestion(telemetry.currentIndex + 1);
+        } else {
+          setConfirmOpen(true);
+        }
+        return;
+      }
+
       if (
         e.key === 'ArrowRight' &&
         telemetry.currentIndex < questions.length - 1
@@ -155,6 +214,8 @@ export default function QuizPlayer({
     confirmOpen,
     mobilePaletteOpen,
     isSubmitting,
+    focusMode,
+    mode,
     telemetry,
     questions.length,
   ]);
@@ -211,9 +272,40 @@ export default function QuizPlayer({
         answeredCount={telemetry.summaryCounts.answered}
         totalQuestions={telemetry.summaryCounts.total}
         isSubmitting={isSubmitting}
+        focusMode={focusMode}
+        onToggleFocusMode={() => setFocusMode((prev) => !prev)}
         onOpenMobilePalette={() => setMobilePaletteOpen(true)}
         onRequestSubmit={() => setConfirmOpen(true)}
       />
+
+      {/* Floating Exit Focus Pill (Zen Mode Only) */}
+      {focusMode && (
+        <div className="animate-popover-in fixed right-4 top-3 z-40 flex items-center gap-2">
+          <span className="metric-num inline-flex items-center gap-1.5 rounded-full border border-stone-200/80 bg-[#FBF8F1]/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#1A1815] shadow-sm backdrop-blur-md dark:border-zinc-800/80 dark:bg-[#1D1B18]/95 dark:text-[#F3EFE6]">
+            {mode === 'exam' ? (
+              <>
+                <Clock className="h-3 w-3 text-[#14532D] dark:text-[#34A876]" />
+                {formatClock(telemetry.remainingSeconds)}
+              </>
+            ) : (
+              <>
+                <Timer className="h-3 w-3 text-[#14532D] dark:text-[#34A876]" />
+                {formatClock(
+                  Math.floor(telemetry.activeQuestionElapsedMs / 1000)
+                )}
+              </>
+            )}
+          </span>
+          <button
+            type="button"
+            onClick={() => setFocusMode(false)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-stone-200/80 bg-[#FBF8F1]/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#1A1815] shadow-sm backdrop-blur-md transition hover:border-[#14532D]/50 hover:text-[#14532D] dark:border-zinc-800/80 dark:bg-[#1D1B18]/95 dark:text-[#F3EFE6] dark:hover:border-[#34A876]/50 dark:hover:text-[#6EE7B7]"
+          >
+            <Minimize2 className="h-3 w-3" />
+            <span>{isHi ? 'फोकस बंद (Esc)' : 'Exit Focus (Esc)'}</span>
+          </button>
+        </div>
+      )}
 
       {/* Auto-Submit Banner (Exam Mode Expiry) */}
       {autoSubmitNotice && (
@@ -251,15 +343,23 @@ export default function QuizPlayer({
       )}
 
       {/* Main 2-Column Exam Workspace */}
-      <main className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
+      <main
+        className={`mx-auto max-w-6xl px-4 sm:px-6 ${
+          focusMode ? 'pt-14 sm:pt-12' : 'pt-4 sm:pt-6'
+        }`}
+      >
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Left Column: Active Question Sheet */}
-          <section className="lg:col-span-8">
-            <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 shadow-[0_1px_2px_rgba(26,24,21,0.05)] dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-6 lg:p-8">
+          <section
+            className={
+              focusMode ? 'mx-auto w-full max-w-3xl lg:col-span-12' : 'lg:col-span-8'
+            }
+          >
+            <div className="editorial-card rounded-2xl border border-stone-200/80 bg-[#FBF8F1] p-4 dark:border-zinc-800/80 dark:bg-[#1D1B18] sm:p-6 lg:p-8">
               {/* Question Top Metadata Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C3] pb-3.5 dark:border-[#2E2A24]">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#14532D] tabular-nums dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                  <span className="metric-num rounded-lg border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                     Q {telemetry.currentIndex + 1} / {questions.length}
                   </span>
                   <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[11px] font-medium text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
@@ -278,7 +378,7 @@ export default function QuizPlayer({
 
                 <div className="flex items-center gap-2">
                   {/* Mobile Per-Question Timer */}
-                  <span className="inline-flex items-center gap-1 rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-1 font-mono text-[11px] text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] md:hidden">
+                  <span className="metric-num inline-flex items-center gap-1 rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-1 font-mono text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] md:hidden">
                     <Timer className="h-3 w-3" />
                     {formatClock(
                       Math.floor(telemetry.activeQuestionElapsedMs / 1000)
@@ -541,11 +641,39 @@ export default function QuizPlayer({
                   )}
                 </div>
               </div>
+
+              {/* Quiet Desktop Keyboard Shortcut Hint */}
+              <div className="mt-3 hidden items-center justify-between font-mono text-[10.5px] text-[#5C564C]/80 dark:text-[#A39B8E]/75 lg:flex">
+                <span>
+                  {isHi
+                    ? 'कीबोर्ड: 1–4 चुनें · Enter आगे · ←/→ बदलें · Esc फोकस'
+                    : 'Keys: 1–4 select · Enter next · Esc focus'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setFocusMode((prev) => !prev)}
+                  className="underline-offset-2 transition hover:text-[#1A1815] hover:underline dark:hover:text-[#F3EFE6]"
+                >
+                  {focusMode
+                    ? isHi
+                      ? 'फोकस बंद करें'
+                      : 'Exit Focus'
+                    : isHi
+                      ? 'ज़ेन फोकस मोड'
+                      : 'Zen Focus Mode'}
+                </button>
+              </div>
             </div>
           </section>
 
           {/* Right Column: Sticky Desktop Question Palette */}
-          <aside className="hidden lg:sticky lg:top-20 lg:col-span-4 lg:block">
+          <aside
+            className={
+              focusMode
+                ? 'hidden'
+                : 'hidden lg:sticky lg:top-20 lg:col-span-4 lg:block'
+            }
+          >
             <QuestionPalette
               questions={questions}
               currentIndex={telemetry.currentIndex}

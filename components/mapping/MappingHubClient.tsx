@@ -13,6 +13,8 @@ import {
   Loader2,
   Lock,
   MapPin,
+  Maximize2,
+  Minimize2,
   Mountain,
   PanelLeftOpen,
   Satellite,
@@ -292,8 +294,13 @@ export default function MappingHubClient() {
     useState<ExplorePracticeSessionSpec | null>(null);
   const [guestGateOpen, setGuestGateOpen] = useState(false);
   const [guestGateCount, setGuestGateCount] = useState(0);
+  const [guestGateReason, setGuestGateReason] = useState<
+    'QUESTION_LIMIT' | 'TOUR_COMPLETED'
+  >('QUESTION_LIMIT');
   const [pendingResumeQuestionIdx, setPendingResumeQuestionIdx] = useState(0);
   const hasCheckedMapResumeRef = useRef(false);
+  const hasCheckedMapDeepLinkRef = useRef(false);
+  const promptedTourIdsRef = useRef<Set<string>>(new Set());
 
   // Editorial Atlas Workspace Layout & Navigation State
   const [atlasTab, setAtlasTab] = useState<AtlasTab>('india_geo');
@@ -301,6 +308,8 @@ export default function MappingHubClient() {
   const [newsScope, setNewsScope] = useState<NewsRegionFilter>('all');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
+  const prevSidebarBeforeFocusRef = useRef<boolean>(true);
   const [activeLayers, setActiveLayers] = useState<Set<MapSubCategory>>(
     () => new Set<MapSubCategory>(['rivers'])
   );
@@ -443,6 +452,53 @@ export default function MappingHubClient() {
       }
     }
   }, [loading, locations, lockedLocationIds]);
+
+  // Deep-link support for `/mapping?tab=...&layer=...&tour=...` (used by /planner Atlas Anchors & auth returnTo)
+  useEffect(() => {
+    if (loading || locations.length === 0 || hasCheckedMapDeepLinkRef.current) {
+      return;
+    }
+    hasCheckedMapDeepLinkRef.current = true;
+    if (typeof window === 'undefined') return;
+
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab') as AtlasTab | null;
+    const layerParam = params.get('layer') as MapSubCategory | null;
+    const tourParam = params.get('tour');
+
+    const validTabs: AtlasTab[] = [
+      'india_geo',
+      'human_econ',
+      'environment',
+      'history',
+      'world',
+      'news',
+    ];
+    if (tabParam && validTabs.includes(tabParam)) {
+      setAtlasTab(tabParam);
+      if (layerParam && Object.prototype.hasOwnProperty.call(SUB_CATEGORY_META, layerParam)) {
+        setActiveLayers(new Set<MapSubCategory>([layerParam]));
+      } else {
+        const tabLocs = getLocationsForTab(tabParam, locations, 'all', 'all');
+        setActiveLayers(getDefaultLayersForTab(tabParam, tabLocs));
+      }
+    } else if (
+      layerParam &&
+      Object.prototype.hasOwnProperty.call(SUB_CATEGORY_META, layerParam)
+    ) {
+      setActiveLayers(new Set<MapSubCategory>([layerParam]));
+    }
+
+    if (tourParam) {
+      const matchedTour = ATLAS_STORY_TOURS.find((t) => t.id === tourParam);
+      if (matchedTour && (matchedTour.isFree || userIsPro)) {
+        setAtlasTab(matchedTour.targetTab);
+        setActiveLayers(new Set(matchedTour.requiredLayers));
+        setActiveTourId(matchedTour.id);
+        setTourStopIndex(0);
+      }
+    }
+  }, [loading, locations, userIsPro]);
 
   // Locations scoped to the active sidebar tab (for sidebar layer counts & topic recall)
   const tabLocations = useMemo(
@@ -791,6 +847,12 @@ export default function MappingHubClient() {
       tourStopIndex >= resolvedTourStops.length - 1
     ) {
       setMastery(recordAtlasTourCompleted(userScopeKey, activeTour.id));
+      if (isGuest && !promptedTourIdsRef.current.has(activeTour.id)) {
+        promptedTourIdsRef.current.add(activeTour.id);
+        setGuestGateReason('TOUR_COMPLETED');
+        setGuestGateCount(getGuestAttemptCount());
+        setGuestGateOpen(true);
+      }
     }
   }, [
     isTourActive,
@@ -799,6 +861,7 @@ export default function MappingHubClient() {
     resolvedTourStops.length,
     tourStopIndex,
     userScopeKey,
+    isGuest,
   ]);
 
   // Auto-highlight linked rivers whenever user selects a new location
@@ -1403,6 +1466,61 @@ export default function MappingHubClient() {
     setHudPopover(null);
   }, []);
 
+  const handleToggleFocusMode = useCallback(() => {
+    setFocusMode((prev) => {
+      if (!prev) {
+        prevSidebarBeforeFocusRef.current = sidebarOpen;
+        setSidebarOpen(false);
+        setHudPopover(null);
+        return true;
+      }
+      setSidebarOpen(prevSidebarBeforeFocusRef.current);
+      return false;
+    });
+  }, [sidebarOpen]);
+
+  const handleExitFocusMode = useCallback(() => {
+    setFocusMode(false);
+    setSidebarOpen(prevSidebarBeforeFocusRef.current);
+  }, []);
+
+  // Sync global Zen / Focus Mode class and ALWAYS clean up on unmount
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.body.classList.toggle('sahitick-focus-mode', focusMode);
+    return () => {
+      document.body.classList.remove('sahitick-focus-mode');
+    };
+  }, [focusMode]);
+
+  useEffect(() => {
+    if (!focusMode) return;
+    const onFocusKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (
+        hudPopover ||
+        activePracticeSession ||
+        upgradeModal.open ||
+        guestGateOpen ||
+        selectedLocation
+      ) {
+        return;
+      }
+      e.preventDefault();
+      handleExitFocusMode();
+    };
+    window.addEventListener('keydown', onFocusKeyDown);
+    return () => window.removeEventListener('keydown', onFocusKeyDown);
+  }, [
+    focusMode,
+    hudPopover,
+    activePracticeSession,
+    upgradeModal.open,
+    guestGateOpen,
+    selectedLocation,
+    handleExitFocusMode,
+  ]);
+
   useEffect(() => {
     if (!hudPopover) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -1482,7 +1600,13 @@ export default function MappingHubClient() {
       {/* ================================================================== */}
       {/* Full-Viewport SahiTick Atlas Workspace (`h-[calc(100vh-64px)]`)    */}
       {/* ================================================================== */}
-      <div className="relative flex h-[calc(100dvh-64px)] w-full flex-1 overflow-hidden md:h-[calc(100vh-64px)]">
+      <div
+        className={`relative flex w-full flex-1 overflow-hidden ${
+          focusMode
+            ? 'h-[100dvh]'
+            : 'h-[calc(100dvh-64px)] md:h-[calc(100vh-64px)]'
+        }`}
+      >
         {/* Desktop Collapsible Syllabus Sidebar (~310px) */}
         <div
           className={`hidden h-full shrink-0 overflow-hidden transition-[width] duration-200 ease-out lg:block ${
@@ -1781,7 +1905,7 @@ export default function MappingHubClient() {
 
                   {/* Expandable Active Layers Dropdown (only when >1 layer active) */}
                   {hudPopover === 'layers' && activeLayerArray.length > 1 && (
-                    <div className="absolute left-0 top-full mt-1.5 w-60 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 p-2.5 shadow-xl backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
+                    <div className="animate-popover-in absolute left-0 top-full mt-1.5 w-60 rounded-2xl border border-stone-200/80 bg-[#FBF8F1]/97 p-2.5 shadow-[0_12px_32px_rgba(26,24,21,0.12)] backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#1D1B18]/97 dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
                       <div className="mb-1.5 flex items-center justify-between px-1">
                         <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
                           {isHi
@@ -1831,68 +1955,68 @@ export default function MappingHubClient() {
                   )}
                 </div>
 
-                  {/* Minimalist Contextual Type Filter Pills (Mountains & Ports) */}
+                  {/* Compact Geological & Port Dropdown Selectors (Replaces Multi-Button Pill Strips) */}
                   {(activeLayers.has('mountains_passes') ||
                     activeLayers.has('world_mountains_plateaus')) && (
-                    <div
-                      role="group"
-                      aria-label="Filter mountains by geological type"
-                      className="inline-flex items-center gap-0.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 p-0.5 shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/92"
-                    >
-                      {(
-                        [
-                          { id: 'all', en: 'All', hi: 'सभी' },
-                          { id: 'fold', en: 'Fold', hi: 'वलित' },
-                          { id: 'block', en: 'Block', hi: 'ब्लॉक' },
-                          { id: 'residual', en: 'Residual', hi: 'अवशिष्ट' },
-                          { id: 'volcanic', en: 'Volcanic', hi: 'ज्वालामुखी' },
-                        ] as const
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setMountainTypeFilter(opt.id)}
-                          className={`rounded-lg px-2 py-1 text-[10.5px] font-semibold transition ${
-                            mountainTypeFilter === opt.id
-                              ? 'bg-[#14532D] text-[#FBF8F1] shadow-sm dark:bg-[#34A876] dark:text-[#141311]'
-                              : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                          }`}
-                        >
-                          {isHi ? opt.hi : opt.en}
-                        </button>
-                      ))}
+                    <div className="relative">
+                      <select
+                        aria-label="Filter mountains by geological type"
+                        value={mountainTypeFilter}
+                        onChange={(e) =>
+                          setMountainTypeFilter(
+                            e.target.value as MountainTypeFilter
+                          )
+                        }
+                        className="appearance-none rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 py-1.5 pl-2.5 pr-7 text-[11px] font-semibold text-[#1A1815] shadow-md backdrop-blur-md focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6]"
+                      >
+                        <option value="all">
+                          {isHi ? 'पर्वत: सभी' : 'Mountains: All'}
+                        </option>
+                        <option value="fold">
+                          {isHi ? 'वलित (Fold)' : 'Fold'}
+                        </option>
+                        <option value="block">
+                          {isHi ? 'ब्लॉक (Block)' : 'Block'}
+                        </option>
+                        <option value="residual">
+                          {isHi ? 'अवशिष्ट (Residual)' : 'Residual'}
+                        </option>
+                        <option value="volcanic">
+                          {isHi ? 'ज्वालामुखी (Volcanic)' : 'Volcanic'}
+                        </option>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
                     </div>
                   )}
 
                   {(activeLayers.has('ports_waterways') ||
                     activeLayers.has('world_minerals_industry')) && (
-                    <div
-                      role="group"
-                      aria-label="Filter ports by type"
-                      className="inline-flex items-center gap-0.5 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 p-0.5 shadow-md backdrop-blur-md dark:border-[#2E2A24] dark:bg-[#1D1B18]/92"
-                    >
-                      {(
-                        [
-                          { id: 'all', en: 'All Ports', hi: 'सभी पोर्ट' },
-                          { id: 'natural', en: 'Natural', hi: 'प्राकृतिक' },
-                          { id: 'artificial', en: 'Artificial', hi: 'कृत्रिम' },
-                          { id: 'tidal', en: 'Tidal', hi: 'ज्वारीय' },
-                          { id: 'riverine', en: 'Riverine', hi: 'नदीय' },
-                        ] as const
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setPortTypeFilter(opt.id)}
-                          className={`rounded-lg px-2 py-1 text-[10.5px] font-semibold transition ${
-                            portTypeFilter === opt.id
-                              ? 'bg-[#0369A1] text-[#FBF8F1] shadow-sm dark:bg-[#38BDF8] dark:text-[#141311]'
-                              : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                          }`}
-                        >
-                          {isHi ? opt.hi : opt.en}
-                        </button>
-                      ))}
+                    <div className="relative">
+                      <select
+                        aria-label="Filter ports by type"
+                        value={portTypeFilter}
+                        onChange={(e) =>
+                          setPortTypeFilter(e.target.value as PortTypeFilter)
+                        }
+                        className="appearance-none rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/92 py-1.5 pl-2.5 pr-7 text-[11px] font-semibold text-[#1A1815] shadow-md backdrop-blur-md focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6]"
+                      >
+                        <option value="all">
+                          {isHi ? 'पोर्ट: सभी' : 'Ports: All'}
+                        </option>
+                        <option value="natural">
+                          {isHi ? 'प्राकृतिक (Natural)' : 'Natural'}
+                        </option>
+                        <option value="artificial">
+                          {isHi ? 'कृत्रिम (Artificial)' : 'Artificial'}
+                        </option>
+                        <option value="tidal">
+                          {isHi ? 'ज्वारीय (Tidal)' : 'Tidal'}
+                        </option>
+                        <option value="riverine">
+                          {isHi ? 'नदीय (Riverine)' : 'Riverine'}
+                        </option>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
                     </div>
                   )}
                 </>
@@ -1931,7 +2055,7 @@ export default function MappingHubClient() {
                   </button>
 
                   {hudPopover === 'filter' && (
-                    <div className="absolute right-0 top-full mt-1.5 w-56 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 p-2 shadow-xl backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
+                    <div className="animate-popover-in absolute right-0 top-full mt-1.5 w-56 rounded-2xl border border-stone-200/80 bg-[#FBF8F1]/97 p-2 shadow-[0_12px_32px_rgba(26,24,21,0.12)] backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#1D1B18]/97 dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
                       <div className="mb-1 px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
                         {isHi ? 'स्थान फ़िल्टर' : 'Filter Pins'}
                       </div>
@@ -2026,7 +2150,7 @@ export default function MappingHubClient() {
                 </button>
 
                 {hudPopover === 'controls' && (
-                  <div className="absolute right-0 top-full mt-1.5 w-[276px] space-y-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 p-3 shadow-xl backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
+                  <div className="animate-popover-in absolute right-0 top-full mt-1.5 w-[276px] space-y-3 rounded-2xl border border-stone-200/80 bg-[#FBF8F1]/97 p-3 shadow-[0_12px_32px_rgba(26,24,21,0.12)] backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#1D1B18]/97 dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
                     {/* Basemap Switcher */}
                     <div>
                       <div className="mb-1.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
@@ -2218,6 +2342,33 @@ export default function MappingHubClient() {
                   </div>
                 )}
               </div>
+
+              {/* 3. Subtle Zen / Focus Mode Toggle */}
+              {!focusMode ? (
+                <button
+                  type="button"
+                  onClick={handleToggleFocusMode}
+                  aria-pressed={false}
+                  title={
+                    isHi ? 'फोकस मोड (पूर्ण-स्क्रीन मैप)' : 'Enter Focus Mode'
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200/80 bg-[#FBF8F1]/92 px-3 py-1.5 text-[11px] font-semibold text-[#1A1815] shadow-sm backdrop-blur-md transition hover:border-[#14532D]/45 dark:border-zinc-800/80 dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6] dark:hover:border-[#34A876]/45"
+                >
+                  <Maximize2 className="h-3.5 w-3.5 text-[#5C564C] dark:text-[#A39B8E]" />
+                  <span className="hidden sm:inline">
+                    {isHi ? 'फोकस' : 'Focus'}
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleExitFocusMode}
+                  className="animate-popover-in inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/40 bg-[#FBF8F1]/96 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#14532D] shadow-sm backdrop-blur-md transition hover:bg-[#14532D] hover:text-[#FBF8F1] dark:border-[#34A876]/45 dark:bg-[#1D1B18]/96 dark:text-[#6EE7B7] dark:hover:bg-[#34A876] dark:hover:text-[#141311]"
+                >
+                  <Minimize2 className="h-3 w-3" />
+                  <span>{isHi ? 'फोकस बंद (Esc)' : 'Exit Focus (Esc)'}</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -2403,6 +2554,7 @@ export default function MappingHubClient() {
                 onRevealStateChange={setRecallRevealedId}
                 isGuest={isGuest}
                 onRequestGuestSignIn={(ctx) => {
+                  setGuestGateReason('QUESTION_LIMIT');
                   setPendingResumeQuestionIdx(ctx?.questionIndex ?? recallIndex);
                   setGuestGateCount(getGuestAttemptCount());
                   setGuestGateOpen(true);
@@ -2572,6 +2724,7 @@ export default function MappingHubClient() {
                   }}
                   isGuest={isGuest}
                   onRequestGuestSignIn={(ctx) => {
+                    setGuestGateReason('QUESTION_LIMIT');
                     setPendingResumeQuestionIdx(ctx?.questionIndex ?? 0);
                     setGuestGateCount(getGuestAttemptCount());
                     setGuestGateOpen(true);
@@ -2588,7 +2741,7 @@ export default function MappingHubClient() {
         <InlinePracticeRunner
           session={activePracticeSession}
           isGuest={isGuest}
-          guestReturnPath="/mapping?resume=1"
+          guestReturnPath={`/mapping?tab=${encodeURIComponent(atlasTab)}&resume=1`}
           onBeforeGuestAuthRedirect={(questionIndex) => {
             saveGuestResumeState({
               route: '/mapping',
@@ -2605,12 +2758,37 @@ export default function MappingHubClient() {
         />
       )}
 
-      {/* Calm 5-Question Soft Sign-In Gate for Logged-Out Guest Users */}
+      {/* Calm Soft Sign-In Gate for Logged-Out Guest Users (6th drill or Tour Completion) */}
       <GuestSignInGateModal
         open={guestGateOpen}
         onClose={() => setGuestGateOpen(false)}
-        returnPath="/mapping?resume=1"
+        returnPath={
+          guestGateReason === 'TOUR_COMPLETED' && activeTourId
+            ? `/mapping?tab=${encodeURIComponent(atlasTab)}&tour=${encodeURIComponent(activeTourId)}&resume=1`
+            : `/mapping?tab=${encodeURIComponent(atlasTab)}&resume=1`
+        }
         attemptedCount={guestGateCount}
+        customBadge={
+          guestGateReason === 'TOUR_COMPLETED'
+            ? isHi
+              ? 'टूर पूर्ण · अपनी प्रगति सुरक्षित करें'
+              : 'TOUR COMPLETED · SAVE YOUR ATLAS PROGRESS'
+            : undefined
+        }
+        customTitle={
+          guestGateReason === 'TOUR_COMPLETED'
+            ? isHi
+              ? 'अपना मैपिंग टूर व मास्टरी सेव करने के लिए साइन इन करें'
+              : 'Sign in with Google to save your completed tour'
+            : undefined
+        }
+        customSubtitle={
+          guestGateReason === 'TOUR_COMPLETED'
+            ? isHi
+              ? 'आपका पूरा किया गया एटलस टूर, कमज़ोर स्थान और मिस्टेक वॉल्ट सिंक तुरंत सुरक्षित हो जाएगा — और आप यहीं लौटेंगे।'
+              : 'Keep your completed Story Tours, Weak Atlas Deck, and Mistake Vault synced across devices — you will return right here.'
+            : undefined
+        }
         onBeforeAuthRedirect={() => {
           saveGuestResumeState({
             route: '/mapping',

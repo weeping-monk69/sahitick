@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Clock, Grid2x2, Send, Timer } from 'lucide-react';
+import { ArrowLeft, Clock, Grid2x2, Maximize2, Send, Timer } from 'lucide-react';
 import SahiTickLogo from '@/components/brand/SahiTickLogo';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import { LanguageToggle } from '@/components/i18n/LanguageToggle';
@@ -19,6 +19,8 @@ interface QuizHeaderProps {
   answeredCount: number;
   totalQuestions: number;
   isSubmitting: boolean;
+  focusMode?: boolean;
+  onToggleFocusMode?: () => void;
   onOpenMobilePalette: () => void;
   onRequestSubmit: () => void;
 }
@@ -43,6 +45,8 @@ export default function QuizHeader({
   answeredCount,
   totalQuestions,
   isSubmitting,
+  focusMode = false,
+  onToggleFocusMode,
   onOpenMobilePalette,
   onRequestSubmit,
 }: QuizHeaderProps) {
@@ -55,7 +59,15 @@ export default function QuizHeader({
   const localizedTitle = pickLang(lang, quiz.title, quiz.title_hi);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#DED5C3] bg-[#F6F1E7]/90 text-[#1A1815] backdrop-blur-xl transition-colors dark:border-[#2E2A24] dark:bg-[#141311]/90 dark:text-[#F3EFE6]">
+    <header
+      data-focus-hide="true"
+      aria-hidden={focusMode}
+      className={`sticky top-0 z-30 border-b border-stone-200/80 bg-[#F6F1E7]/90 text-[#1A1815] backdrop-blur-xl transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] dark:border-zinc-800/80 dark:bg-[#141311]/90 dark:text-[#F3EFE6] ${
+        focusMode
+          ? 'pointer-events-none max-h-0 -translate-y-2 overflow-hidden border-b-0 opacity-0'
+          : 'max-h-20 translate-y-0 opacity-100'
+      }`}
+    >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6 lg:px-8">
         {/* Left: Exit + Brand + Quiz Title */}
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
@@ -85,7 +97,7 @@ export default function QuizHeader({
               >
                 {mode === 'exam' ? copy.examMode : copy.practiceMode}
               </span>
-              <span className="hidden rounded border border-[#DED5C3] bg-[#FBF8F1] px-1.5 py-0.5 font-mono text-[10px] text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] md:inline-block">
+              <span className="metric-num hidden rounded border border-[#DED5C3] bg-[#FBF8F1] px-1.5 py-0.5 font-mono text-[10px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] md:inline-block">
                 {quiz.paper_type === 'GS_1'
                   ? 'GS-1 (+2.0 / -0.66)'
                   : 'CSAT (+2.5 / -0.83)'}
@@ -101,14 +113,29 @@ export default function QuizHeader({
           </div>
         </div>
 
-        {/* Right: Language + Theme Toggle + Timers + Mobile Palette Trigger + Desktop Submit */}
+        {/* Right: Language + Theme Toggle + Focus + Timers + Mobile Palette Trigger + Desktop Submit */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LanguageToggle compact />
           <ThemeToggle compact />
 
+          {onToggleFocusMode && (
+            <button
+              type="button"
+              onClick={onToggleFocusMode}
+              aria-pressed={focusMode}
+              title={isHi ? 'फोकस मोड (ध्यान भटकाव रहित)' : 'Enter Zen Focus Mode'}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-stone-200/80 bg-[#FBF8F1] px-2.5 text-xs font-medium text-[#5C564C] transition hover:border-[#14532D]/45 hover:text-[#1A1815] dark:border-zinc-800/80 dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:border-[#34A876]/45 dark:hover:text-[#F3EFE6]"
+            >
+              <Maximize2 className="h-3.5 w-3.5" />
+              <span className={`hidden sm:inline ${isHi ? 'font-devanagari' : ''}`}>
+                {isHi ? 'फोकस' : 'Focus'}
+              </span>
+            </button>
+          )}
+
           {/* Active Question Stopwatch (Desktop) */}
           <div
-            className="hidden items-center gap-1.5 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1.5 font-mono text-xs text-[#5C564C] tabular-nums dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] md:flex"
+            className="metric-num hidden items-center gap-1.5 rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-2.5 py-1.5 font-mono text-xs text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] md:flex"
             title="Accumulated time on this question"
           >
             <Timer className="h-3.5 w-3.5 text-[#5C564C] dark:text-[#A39B8E]" />
@@ -118,7 +145,7 @@ export default function QuizHeader({
           {/* Exam Strict Countdown Timer */}
           {mode === 'exam' ? (
             <div
-              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-semibold tabular-nums sm:px-3 sm:text-sm ${
+              className={`metric-num flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-semibold sm:px-3 sm:text-sm ${
                 isCriticalTime
                   ? 'animate-pulse border-[#B91C1C]/45 bg-[#B91C1C]/10 text-[#B91C1C] dark:border-[#E06C65]/50 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]'
                   : isLowTime
