@@ -1,5 +1,6 @@
 import argparse
 import base64
+import difflib
 import json
 import os
 import py_compile
@@ -9,7 +10,10 @@ import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-import fitz  # pymupdf
+try:
+    import pymupdf as fitz
+except ImportError:
+    import fitz
 import requests
 from dotenv import load_dotenv
 
@@ -21,6 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from taxonomy_registry import (
     format_slug_catalog_for_prompt,
     load_canonical_taxonomy,
+    resolve_subject_slug,
     validate_micro_theme_slug,
 )
 
@@ -30,7 +35,8 @@ RAW_DIR.mkdir(exist_ok=True)
 OUT_DIR.mkdir(exist_ok=True)
 load_dotenv(ROOT / ".env.local")
 
-CANONICAL_MICRO_THEMES, _ = load_canonical_taxonomy()
+CANONICAL_MICRO_THEMES, CANONICAL_BY_SUBJECT = load_canonical_taxonomy()
+CANONICAL_MICRO_THEMES_LIST = list(CANONICAL_MICRO_THEMES.values())
 FULL_TAXONOMY_CATALOG = format_slug_catalog_for_prompt()
 print(f"[INFO] Loaded {len(CANONICAL_MICRO_THEMES)} canonical GS-1 micro-themes from data/seeds/gs1-full-taxonomy.json")
 
@@ -104,6 +110,151 @@ def strip_duplicate_statements(q_text: str, stmts: list, is_hi: bool = False) ->
     return text
 
 
+_FALLBACK_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "consider", "correct",
+    "following", "for", "from", "given", "how", "in", "into", "is", "it",
+    "not", "of", "on", "one", "only", "or", "reference", "select", "statement",
+    "statements", "that", "the", "these", "this", "to", "two", "using",
+    "was", "were", "what", "which", "who", "with", "above", "below", "code",
+}
+
+_SUBJECT_KEYWORD_HINTS = (
+    ("indian-polity", ("polity", "constitution", "parliament", "judiciary", "governance", "panchayat", "federal")),
+    ("indian-economy", ("econom", "fiscal", "monetary", "banking", "budget", "inflation", "gdp", "rbi", "tax")),
+    ("environment-ecology", ("environ", "ecolog", "biodivers", "climate", "wildlife", "forest", "pollution", "species", "wetland")),
+    ("geography", ("geograph", "geomorph", "climatolog", "ocean", "monsoon", "river", "soil", "mapping", "plate")),
+    ("history-art-culture", ("histor", "art", "culture", "mughal", "vedic", "buddh", "jain", "ancient", "medieval", "modern", "bhakti", "freedom")),
+    ("science-technology", ("science", "tech", "biotech", "space", "isro", "defence", "cyber", "quantum", "disease", "vaccine")),
+    ("international-relations-ca", ("international", "current", "global", "treaty", "summit", "bilateral", "diplomac", "geopolit")),
+)
+
+SAFETY_SETTINGS_BLOCK_NONE = [
+    {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
+    {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
+    {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
+    {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
+]
+
+NON_RETRYABLE_FINISH_REASONS = {
+    "SAFETY",
+    "RECITATION",
+    "PROHIBITED_CONTENT",
+    "BLOCKLIST",
+    "SPII",
+    "MAX_TOKENS",
+}
+
+
+class GeminiNonRetryableError(RuntimeError):
+    """Raised when retrying the exact same PDF chunk will not succeed (e.g. SAFETY/RECITATION/MAX_TOKENS)."""
+
+
+def _tokenize_for_slug(text) -> set:
+    return {
+        w
+        for w in re.findall(r"[a-z0-9]+", str(text or "").lower())
+        if len(w) >= 2 and w not in _FALLBACK_STOPWORDS
+    }
+
+
+def _infer_subject_slug(subject, raw_slug) -> str:
+    direct = resolve_subject_slug(subject)
+    if direct:
+        return direct
+    for probe in (str(subject or "").lower(), str(raw_slug or "").lower()):
+        if not probe:
+            continue
+        for subj_slug, hints in _SUBJECT_KEYWORD_HINTS:
+            if any(h in probe for h in hints):
+                return subj_slug
+    return ""
+
+
+def resolve_fallback_canonical_slug(raw_slug, subject, topic, question_text) -> dict:
+    """Deterministically map any non-canonical micro_theme_slug to one of the 242 canonical slugs."""
+    raw_slug_clean = re.sub(r"[^a-z0-9]+", "-", str(raw_slug or "").strip().lower()).strip("-")
+    if raw_slug_clean and raw_slug_clean in CANONICAL_MICRO_THEMES:
+        return CANONICAL_MICRO_THEMES[raw_slug_clean]
+
+    target_subject_slug = _infer_subject_slug(subject, raw_slug_clean)
+    same_subject_records = CANONICAL_BY_SUBJECT.get(target_subject_slug, []) if target_subject_slug else []
+
+    slug_tokens = _tokenize_for_slug(raw_slug_clean)
+    topic_tokens = _tokenize_for_slug(topic)
+    q_tokens = _tokenize_for_slug(question_text)
+
+    close_same = (
+        difflib.get_close_matches(raw_slug_clean, [r["slug"] for r in same_subject_records], n=5, cutoff=0.45)
+        if (raw_slug_clean and same_subject_records)
+        else []
+    )
+    close_all = (
+        difflib.get_close_matches(raw_slug_clean, list(CANONICAL_MICRO_THEMES.keys()), n=5, cutoff=0.55)
+        if raw_slug_clean
+        else []
+    )
+    title_to_slug = {
+        re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-"): r["slug"]
+        for r in CANONICAL_MICRO_THEMES_LIST
+    }
+    close_titles = (
+        [title_to_slug[t] for t in difflib.get_close_matches(raw_slug_clean, list(title_to_slug.keys()), n=5, cutoff=0.55)]
+        if raw_slug_clean
+        else []
+    )
+
+    best_rec = None
+    best_total = -1.0
+    best_content = -1.0
+
+    for rec in CANONICAL_MICRO_THEMES_LIST:
+        rec_slug = rec["slug"]
+        rec_slug_tokens = _tokenize_for_slug(rec_slug)
+        rec_title_tokens = _tokenize_for_slug(f"{rec['name']} {rec['theme_name']}")
+        rec_all_tokens = rec_slug_tokens | rec_title_tokens
+
+        content_score = 0.0
+        if slug_tokens:
+            content_score += 4.0 * len(slug_tokens & rec_all_tokens)
+            content_score += 2.5 * (len(slug_tokens & rec_slug_tokens) / len(slug_tokens))
+        if topic_tokens:
+            content_score += 2.5 * len(topic_tokens & rec_all_tokens)
+        if q_tokens:
+            content_score += 1.0 * min(len(q_tokens & rec_all_tokens), 6)
+
+        if raw_slug_clean:
+            slug_sim = difflib.SequenceMatcher(None, raw_slug_clean, rec_slug).ratio()
+            name_norm = re.sub(r"[^a-z0-9]+", "-", rec["name"].lower()).strip("-")
+            title_sim = difflib.SequenceMatcher(None, raw_slug_clean, name_norm).ratio()
+            content_score += 4.0 * max(slug_sim, title_sim)
+
+        if rec_slug in close_same:
+            content_score += 3.5 - 0.4 * close_same.index(rec_slug)
+        if rec_slug in close_all:
+            content_score += 2.5 - 0.3 * close_all.index(rec_slug)
+        if rec_slug in close_titles:
+            content_score += 2.0 - 0.25 * close_titles.index(rec_slug)
+
+        subject_bonus = 3.5 if (target_subject_slug and rec["subject_slug"] == target_subject_slug) else 0.0
+        total_score = content_score + subject_bonus
+
+        if total_score > best_total or (total_score == best_total and content_score > best_content):
+            best_total = total_score
+            best_content = content_score
+            best_rec = rec
+
+    if best_rec is not None and best_content >= 1.5:
+        return best_rec
+
+    if same_subject_records:
+        for rec in same_subject_records:
+            if rec.get("priority_tier") == "high":
+                return rec
+        return same_subject_records[0]
+
+    return CANONICAL_MICRO_THEMES_LIST[0]
+
+
 def call_gemini_pdf(pdf_bytes: bytes, prompt: str, model: str):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={API_KEY}"
     b64 = base64.b64encode(pdf_bytes).decode("ascii")
@@ -116,11 +267,13 @@ def call_gemini_pdf(pdf_bytes: bytes, prompt: str, model: str):
                 ]
             }
         ],
+        "safetySettings": SAFETY_SETTINGS_BLOCK_NONE,
         "generationConfig": {
             "temperature": 0.1,
             "responseMimeType": "application/json",
         },
     }
+    last_err = None
     for attempt in range(1, 5):
         try:
             r = requests.post(url, json=payload, timeout=150)
@@ -130,16 +283,54 @@ def call_gemini_pdf(pdf_bytes: bytes, prompt: str, model: str):
                 time.sleep(wait)
                 continue
             if r.status_code != 200:
-                print(f"  [WARN] HTTP {r.status_code}: {r.text[:250]}")
+                last_err = f"HTTP {r.status_code}: {r.text[:250]}"
+                print(f"  [WARN] {last_err}")
                 time.sleep(5 * attempt)
                 continue
-            body = r.json()
-            text = body["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(text)
+            data = r.json()
+            prompt_feedback = data.get("promptFeedback")
+            candidates = data.get("candidates") or []
+            if not candidates:
+                msg = f"Gemini returned no candidates (finishReason=NONE, promptFeedback={prompt_feedback})"
+                if isinstance(prompt_feedback, dict) and prompt_feedback.get("blockReason"):
+                    raise GeminiNonRetryableError(msg)
+                raise RuntimeError(msg)
+
+            cand = candidates[0] if isinstance(candidates[0], dict) else {}
+            finish_reason = cand.get("finishReason", "UNKNOWN")
+            parts = (cand.get("content") or {}).get("parts") or []
+            text_chunks = [
+                p.get("text", "")
+                for p in parts
+                if isinstance(p, dict) and isinstance(p.get("text"), str) and p.get("text").strip()
+            ]
+            if not text_chunks:
+                msg = f"Gemini returned empty parts/text (finishReason={finish_reason}, promptFeedback={prompt_feedback})"
+                if finish_reason in NON_RETRYABLE_FINISH_REASONS:
+                    raise GeminiNonRetryableError(msg)
+                raise RuntimeError(msg)
+
+            text = "\n".join(text_chunks).strip()
+            if text.startswith("```"):
+                text = re.sub(r"^```(?:json)?\s*", "", text)
+                text = re.sub(r"\s*```$", "", text)
+            try:
+                return json.loads(text)
+            except json.JSONDecodeError as je:
+                if finish_reason == "MAX_TOKENS":
+                    raise GeminiNonRetryableError(
+                        f"Gemini truncated JSON output (finishReason=MAX_TOKENS, promptFeedback={prompt_feedback}): {je}"
+                    )
+                raise RuntimeError(f"Invalid JSON from Gemini (finishReason={finish_reason}): {je}")
+        except GeminiNonRetryableError as e:
+            print(f"  [WARN] Non-retryable Gemini response: {e}")
+            raise
         except Exception as e:
+            last_err = e
             print(f"  [WARN] Attempt {attempt} error: {e}")
-            time.sleep(5 * attempt)
-    raise RuntimeError("Gemini PDF API failed after 4 retries.")
+            if attempt < 4:
+                time.sleep(5 * attempt)
+    raise RuntimeError(f"Gemini PDF API failed after 4 retries: {last_err}")
 
 
 def slice_pdf_bytes(doc, start_page: int, end_page: int) -> bytes:
@@ -150,13 +341,25 @@ def slice_pdf_bytes(doc, start_page: int, end_page: int) -> bytes:
     return data
 
 
-def extract_answer_key(key_path: Path, series: str, model: str) -> dict:
+def extract_answer_key(key_path: Path, year: int, series: str, model: str) -> dict:
+    series_code = str(series or "A").strip().upper()
+    cache_path = RAW_DIR / f".cache_{year}_{series_code}_keys.json"
+    if cache_path.exists():
+        try:
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(cached, dict) and cached:
+                cleaned = {int(k): str(v) for k, v in cached.items()}
+                print(f"[KEY-CACHE] Loaded {len(cleaned)} cached keys from {cache_path.name}.")
+                return cleaned
+        except Exception as e:
+            print(f"[WARN] Could not read key cache {cache_path.name} ({e}); re-parsing key PDF.")
+
     if not key_path.exists():
         print(f"[INFO] No official answer key found at {key_path.name}; marking answers PROVISIONAL.")
         return {}
-    print(f"[KEY] Parsing official answer key: {key_path.name} (Series {series})...")
+    print(f"[KEY] Parsing official answer key: {key_path.name} (Series {series_code})...")
     prompt = f"""This is an official UPSC CSE Prelims GS Paper-I Answer Key PDF.
-Extract the answer for EVERY question (1 to 100) for Booklet Series '{series}' (if only one series is shown, extract that series).
+Extract the answer for EVERY question (1 to 100) for Booklet Series '{series_code}' (if only one series is shown, extract that series).
 If a question is officially dropped (marked X, *, Dropped, etc.), set its value to "DROPPED".
 Return STRICT JSON object mapping question number strings to "A", "B", "C", "D", or "DROPPED":
 {{"1": "A", "2": "C", "3": "DROPPED"}}"""
@@ -174,6 +377,14 @@ Return STRICT JSON object mapping question number strings to "A", "B", "C", "D",
             elif "DROP" in val or val in ("X", "*"):
                 cleaned[qnum] = "DROPPED"
     print(f"[KEY] Extracted {len(cleaned)} official keys.")
+    if cleaned:
+        try:
+            cache_path.write_text(
+                json.dumps({str(k): v for k, v in sorted(cleaned.items())}, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        except Exception as e:
+            print(f"[WARN] Failed to write key cache {cache_path.name}: {e}")
     return cleaned
 
 
@@ -326,10 +537,20 @@ def normalize_pyq(raw: dict, year: int, official_keys: dict, now_iso: str):
     if not sigs:
         sigs = [VALID_SIGNALS[0]]
 
-    canonical_mt = validate_micro_theme_slug(
-        raw.get("micro_theme_slug"),
-        context=f"PYQ CSE {year} Q{qnum}",
-    )
+    raw_slug = raw.get("micro_theme_slug")
+    try:
+        canonical_mt = validate_micro_theme_slug(
+            raw_slug,
+            context=f"PYQ CSE {year} Q{qnum}",
+        )
+    except ValueError:
+        canonical_mt = resolve_fallback_canonical_slug(
+            raw_slug=raw_slug,
+            subject=raw.get("subject"),
+            topic=raw.get("topic") or raw.get("module_name"),
+            question_text=q_text,
+        )
+        print(f"  [SLUG-FALLBACK] Q{qnum}: '{raw_slug}' -> '{canonical_mt['slug']}'")
 
     subject = str(raw.get("subject") or canonical_mt["subject_display"]).strip()[:60]
     module_name = str(raw.get("module_name") or canonical_mt["theme_name"]).strip()[:100]
@@ -373,17 +594,227 @@ def normalize_pyq(raw: dict, year: int, official_keys: dict, now_iso: str):
     }
 
 
+def _compute_contiguous_end(by_qnum: dict) -> int:
+    end = 0
+    while (end + 1) in by_qnum:
+        end += 1
+    return end
+
+
+def _analyze_pdf_pages(doc, total_pages: int):
+    """Extract embedded text per page and flag obvious cover/rough-work/Hindi-only pages."""
+    page_texts = [doc[i].get_text("text") or "" for i in range(total_pages)]
+    english_pages = sum(1 for t in page_texts if len(re.findall(r"[A-Za-z]{3,}", t)) >= 20)
+    has_text_layer = english_pages >= max(3, total_pages // 5)
+
+    skip_pages = set()
+    if has_text_layer:
+        for i in range(total_pages):
+            text = page_texts[i]
+            upper = text.upper()
+            eng_words = re.findall(r"[A-Za-z]{3,}", text)
+            dev_chars = re.findall(r"[\u0900-\u097F]", text)
+            has_options = bool(re.search(r"\(\s*[aA]\s*\)", text))
+            has_q_cue = bool(re.search(r"(?i)which of the following|consider the following", text))
+
+            if "SPACE FOR ROUGH WORK" in upper and len(eng_words) < 35:
+                skip_pages.add(i)
+            elif ("DO NOT OPEN THIS TEST BOOKLET" in upper or "INSTRUCTIONS" in upper) and not has_options and not has_q_cue:
+                skip_pages.add(i)
+            elif len(eng_words) < 12 and (len(dev_chars) >= 60 or (len(text.strip()) < 20 and len(doc[i].get_images()) == 0)):
+                skip_pages.add(i)
+
+    return page_texts, has_text_layer, skip_pages
+
+
+def _find_resume_start_page(
+    by_qnum: dict,
+    page_texts: list,
+    has_text_layer: bool,
+    skip_pages: set,
+    total_pages: int,
+    progress_path: Path,
+    max_pages: int,
+) -> int:
+    if max_pages > 0 or not by_qnum:
+        return 0
+
+    contiguous_end = _compute_contiguous_end(by_qnum)
+    if contiguous_end == 0:
+        return 0
+
+    if progress_path.exists():
+        try:
+            prog = json.loads(progress_path.read_text(encoding="utf-8"))
+            cached_end = int(prog.get("contiguous_end", 0))
+            cached_next = int(prog.get("next_start", 0))
+            if cached_end == contiguous_end and 0 < cached_next < total_pages:
+                print(
+                    f"[RESUME] Using progress cache ({progress_path.name}): "
+                    f"Q1..Q{contiguous_end} complete; starting from page {cached_next + 1}/{total_pages}."
+                )
+                return cached_next
+        except Exception:
+            pass
+
+    if has_text_layer:
+        anchor_q = by_qnum[contiguous_end]
+        parts = [str(anchor_q.get("question_text", ""))]
+        parts.extend(str(s.get("text", "")) for s in (anchor_q.get("statements") or []))
+        parts.extend(str(o.get("text", "")) for o in (anchor_q.get("options") or []))
+        q_tokens = {
+            w
+            for w in re.findall(r"[a-z]{4,}", " ".join(parts).lower())
+            if w not in _FALLBACK_STOPWORDS
+        }
+        if len(q_tokens) >= 4:
+            best_page = -1
+            best_ratio = 0.0
+            for idx, txt in enumerate(page_texts):
+                if idx in skip_pages:
+                    continue
+                p_tokens = set(re.findall(r"[a-z]{4,}", txt.lower()))
+                if not p_tokens:
+                    continue
+                ratio = len(q_tokens & p_tokens) / len(q_tokens)
+                if ratio > best_ratio:
+                    best_ratio = ratio
+                    best_page = idx
+            if best_page >= 0 and best_ratio >= 0.55:
+                resume_start = max(0, best_page - 1)
+                print(
+                    f"[RESUME] Anchored Q{contiguous_end} at page {best_page + 1}/{total_pages} "
+                    f"(match={best_ratio:.0%}); resuming from page {resume_start + 1} (1-page overlap)."
+                )
+                return resume_start
+
+    conservative_start = max(0, (contiguous_end // 6) - 1)
+    if conservative_start >= total_pages:
+        return 0
+    if conservative_start > 0:
+        print(
+            f"[RESUME] Contiguous Q1..Q{contiguous_end} already saved; "
+            f"resuming conservatively from page {conservative_start + 1}/{total_pages}."
+        )
+    return conservative_start
+
+
+def _extract_raw_qnums(items: list) -> list:
+    qns = []
+    for it in items:
+        if isinstance(it, dict):
+            try:
+                qn = int(it.get("question_number", 0))
+                if 1 <= qn <= 100:
+                    qns.append(qn)
+            except Exception:
+                pass
+    return qns
+
+
+def extract_chunk_with_fallback(
+    doc,
+    start: int,
+    end: int,
+    total_pages: int,
+    prompt: str,
+    model: str,
+    failed_single_pages: set,
+    succeeded_single_pages: set,
+):
+    """Extract questions for pages [start..end] (0-based inclusive).
+
+    On failure, automatically splits 4-page chunks -> 2-page sub-chunks -> 1-page retries,
+    logging [SKIP] only if even a single page fails.
+    """
+    span = end - start + 1
+    if span == 1 and (start in failed_single_pages or start in succeeded_single_pages):
+        return [], (start in failed_single_pages)
+
+    label = f"Page {start + 1}/{total_pages}" if span == 1 else f"Pages {start + 1}-{end + 1}/{total_pages}"
+    print(f"  [PDF] {label}...")
+    try:
+        sub_bytes = slice_pdf_bytes(doc, start, end)
+        raw = call_gemini_pdf(sub_bytes, prompt, model)
+        if isinstance(raw, dict) and "questions" in raw:
+            raw = raw["questions"]
+        if not isinstance(raw, list):
+            raw = []
+        if span == 1:
+            succeeded_single_pages.add(start)
+        return raw, False
+    except Exception as e:
+        if span == 1:
+            failed_single_pages.add(start)
+            print(f"  [SKIP] Page {start + 1}/{total_pages} failed even on single-page retry: {e}")
+            return [], True
+
+        if span == 2:
+            print(f"  [RETRY-SPLIT] Pages {start + 1}-{end + 1} failed ({e}). Retrying 1 page at a time...")
+            combined = []
+            had_skip = False
+            for p in (start, end):
+                sub_items, sub_skip = extract_chunk_with_fallback(
+                    doc, p, p, total_pages, prompt, model, failed_single_pages, succeeded_single_pages
+                )
+                combined.extend(sub_items)
+                had_skip = had_skip or sub_skip
+                time.sleep(0.8)
+            return combined, had_skip
+
+        print(f"  [RETRY-SPLIT] Pages {start + 1}-{end + 1} failed ({e}). Splitting into 2-page sub-chunks...")
+        combined = []
+        had_skip = False
+        if span == 3:
+            for s, e_sub in ((start, start + 1), (start + 1, end)):
+                if s in failed_single_pages and e_sub in failed_single_pages:
+                    had_skip = True
+                    continue
+                sub_items, sub_skip = extract_chunk_with_fallback(
+                    doc, s, e_sub, total_pages, prompt, model, failed_single_pages, succeeded_single_pages
+                )
+                combined.extend(sub_items)
+                had_skip = had_skip or sub_skip
+                time.sleep(1.0)
+            return combined, had_skip
+
+        mid = start + (span // 2) - 1
+        left_items, left_skip = extract_chunk_with_fallback(
+            doc, start, mid, total_pages, prompt, model, failed_single_pages, succeeded_single_pages
+        )
+        combined.extend(left_items)
+        had_skip = had_skip or left_skip
+        time.sleep(1.0)
+
+        right_items, right_skip = extract_chunk_with_fallback(
+            doc, mid + 1, end, total_pages, prompt, model, failed_single_pages, succeeded_single_pages
+        )
+        combined.extend(right_items)
+        had_skip = had_skip or right_skip
+
+        left_qns = _extract_raw_qnums(left_items)
+        right_qns = _extract_raw_qnums(right_items)
+        boundary_contiguous = bool(left_qns and right_qns and min(right_qns) <= max(left_qns) + 1)
+        if not boundary_contiguous and mid not in failed_single_pages and (mid + 1) not in failed_single_pages:
+            time.sleep(1.0)
+            bridge_items, bridge_skip = extract_chunk_with_fallback(
+                doc, mid, mid + 1, total_pages, prompt, model, failed_single_pages, succeeded_single_pages
+            )
+            combined.extend(bridge_items)
+            had_skip = had_skip or bridge_skip
+
+        return combined, had_skip
+
+
 def ingest_year(year: int, series: str, model: str, free: bool, max_pages: int = 0, chunk_size: int = 4):
     paper_path = RAW_DIR / f"{year}_paper.pdf"
     key_path = RAW_DIR / f"{year}_key.pdf"
     out_path = OUT_DIR / f"pyq_{year}_gs1.json"
+    progress_path = RAW_DIR / f".cache_{year}_progress.json"
 
     if not paper_path.exists():
         print(f"[ERR] Missing file: {paper_path}")
         sys.exit(1)
-
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    official_keys = extract_answer_key(key_path, series, model)
 
     by_qnum = {}
     if out_path.exists():
@@ -393,20 +824,39 @@ def ingest_year(year: int, series: str, model: str, free: bool, max_pages: int =
                 by_qnum[int(q["question_number"])] = q
         print(f"[RESUME] Loaded {len(by_qnum)} already extracted questions from {out_path.name}.")
 
+    if len(by_qnum) >= 100 and max_pages == 0:
+        print(f"[SKIP] {year} already has 100/100 Qs")
+        return
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    official_keys = extract_answer_key(key_path, year, series, model)
+
     doc = fitz.open(paper_path)
     total_pages = min(len(doc), max_pages) if max_pages > 0 else len(doc)
     step = max(1, chunk_size - 1)  # 1-page overlap so cross-page questions are never lost
 
+    page_texts, has_text_layer, skip_pages = _analyze_pdf_pages(doc, total_pages)
+    resume_start = _find_resume_start_page(
+        by_qnum, page_texts, has_text_layer, skip_pages, total_pages, progress_path, max_pages
+    )
+    chunk_prompt = build_chunk_prompt(year, official_keys)
+    failed_single_pages = set()
+    succeeded_single_pages = set()
+
     print(f"\n=== Ingesting UPSC CSE {year} GS-1 ({total_pages} pages, model={model}) ===")
-    for start in range(0, total_pages, step):
+    for start in range(resume_start, total_pages, step):
         end = min(total_pages - 1, start + chunk_size - 1)
-        print(f"  [PDF] Pages {start + 1}-{end + 1}/{total_pages}...")
-        sub_bytes = slice_pdf_bytes(doc, start, end)
-        raw = call_gemini_pdf(sub_bytes, build_chunk_prompt(year, official_keys), model)
-        if isinstance(raw, dict) and "questions" in raw:
-            raw = raw["questions"]
-        if not isinstance(raw, list):
-            raw = []
+        if has_text_layer and all(p in skip_pages for p in range(start, end + 1)):
+            print(f"  [SKIP-CHUNK] Pages {start + 1}-{end + 1}/{total_pages} (cover/rough-work/non-English)")
+            continue
+
+        try:
+            raw, had_skip = extract_chunk_with_fallback(
+                doc, start, end, total_pages, chunk_prompt, model, failed_single_pages, succeeded_single_pages
+            )
+        except Exception as e:
+            print(f"  [SKIP] Unexpected chunk error on pages {start + 1}-{end + 1}: {e}")
+            raw, had_skip = [], True
 
         added = 0
         for item in raw:
@@ -439,6 +889,21 @@ def ingest_year(year: int, series: str, model: str, free: bool, max_pages: int =
             json.dumps({"quizzes": [quiz_row], "questions": ordered}, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+        if max_pages == 0 and not had_skip:
+            try:
+                progress_path.write_text(
+                    json.dumps(
+                        {
+                            "contiguous_end": _compute_contiguous_end(by_qnum),
+                            "next_start": min(total_pages, start + step),
+                            "total_pages": total_pages,
+                        },
+                        indent=2,
+                    ),
+                    encoding="utf-8",
+                )
+            except Exception:
+                pass
         print(f"  [SAVED] +{added} new (total {len(ordered)}/100 Qs in {out_path.name})")
         if len(ordered) >= 100:
             print("  [COMPLETE] All 100 questions captured!")

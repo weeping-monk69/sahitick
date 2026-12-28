@@ -1,0 +1,1922 @@
+{
+  "quizzes": [
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40100",
+      "title": "High-Yield Core Themes Drill — IR, Environment & Culture",
+      "title_hi": "हाई-यील्ड कोर थीम्स ड्रिल — अंतर्राष्ट्रीय संबंध, पर्यावरण एवं संस्कृति",
+      "description": "17-question precision drill closing the final high-yield GS-1 taxonomy gaps across International Relations, Environment, Geography, History & Art/Culture, and Science & Technology.",
+      "description_hi": "अंतर्राष्ट्रीय संबंध, पर्यावरण, भूगोल, इतिहास एवं कला-संस्कृति तथा विज्ञान एवं प्रौद्योगिकी के प्रमुख GS-1 विषयों पर आधारित 17 प्रश्नों का सटीक अभ्यास ड्रिल।",
+      "quiz_tier": "MINI_DRILL",
+      "paper_type": "GS_1",
+      "subject_filter": null,
+      "module_filter": null,
+      "duration_seconds": 1260,
+      "is_free_trial": false,
+      "question_ids": [
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40101",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40102",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40103",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40104",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40105",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40106",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40107",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40108",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40109",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010a",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010b",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010c",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010d",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010e",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010f",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40110",
+        "7f3c91a0-e4b2-4d85-9a16-5c0e82d40111"
+      ],
+      "created_at": "2026-12-28T10:00:00Z",
+      "release_date": "2026-12-28T10:00:00Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40101",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Current Affairs & IR",
+      "subject_slug": "international-relations-ca",
+      "theme_slug": "international-orgs-groupings",
+      "micro_theme_slug": "quad",
+      "module_name": "International Organizations & Groupings",
+      "topic": "Quad",
+      "concept_cluster": "Quad Institutional Architecture & Evolution",
+      "peripheral_angles": [
+        "Non-treaty Indo-Pacific partnership",
+        "2004 Tsunami Core Group genesis",
+        "Malabar naval exercise participation"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Quadrilateral Security Dialogue (Quad), consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "क्वाड्रिलैटरल सिक्योरिटी डायलॉग (क्वाड) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Quad is a formal treaty-based collective defence alliance similar to NATO, requiring mutual military intervention if any member state is attacked.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Its origins trace back to the Tsunami Core Group formed by India, the United States, Japan, and Australia to coordinate humanitarian assistance and disaster relief after the 2004 Indian Ocean tsunami.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "All four Quad countries participate together in the annual Malabar naval exercise.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "क्वाड नाटो (NATO) के समान एक औपचारिक संधि-आधारित सामूहिक रक्षा गठबंधन है, जो किसी भी सदस्य देश पर आक्रमण होने की स्थिति में पारस्परिक सैन्य हस्तक्षेप को अनिवार्य बनाता है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "इसकी उत्पत्ति 2004 की हिंद महासागर सुनामी के बाद मानवीय सहायता और आपदा राहत के समन्वय के लिए भारत, संयुक्त राज्य अमेरिका, जापान और ऑस्ट्रेलिया द्वारा गठित सुनामी कोर ग्रुप से जुड़ी है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "क्वाड के सभी चार देश वार्षिक मालाबार नौसैनिक अभ्यास में एक साथ भाग लेते हैं।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect: Quad (India, US, Japan, Australia) is an informal, non-treaty diplomatic partnership for a free and open Indo-Pacific, with no collective defence clause like NATO's Article 5. Statement 2 is correct: its genesis lies in the 2004 Tsunami Core Group for HADR, followed by the 2007 dialogue initiated by Shinzo Abe and its revival in 2017. Statement 3 is correct: since Australia rejoined Malabar in 2020, all four Quad navies participate together in the annual Malabar exercise.",
+      "explanation_hi": "कथन 1 गलत है: क्वाड (भारत, अमेरिका, जापान, ऑस्ट्रेलिया) एक मुक्त और खुले हिंद-प्रशांत के लिए एक अनौपचारिक, गैर-संधि राजनयिक साझेदारी है, जिसमें नाटो के अनुच्छेद 5 जैसा कोई सामूहिक रक्षा प्रावधान नहीं है। कथन 2 सही है: इसकी शुरुआत 2004 के सुनामी कोर ग्रुप (मानवीय सहायता एवं आपदा राहत) से हुई थी, जिसके बाद 2007 में संवाद शुरू हुआ और 2017 में इसे पुनर्जीवित किया गया। कथन 3 सही है: 2020 में ऑस्ट्रेलिया के पुनः जुड़ने के बाद से क्वाड के सभी चार देश वार्षिक मालाबार नौसैनिक अभ्यास में एक साथ भाग लेते हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "formal treaty-based collective defence alliance",
+        "similar to NATO"
+      ],
+      "trap_keywords_hi": [
+        "औपचारिक संधि-आधारित सामूहिक रक्षा गठबंधन",
+        "नाटो के समान"
+      ],
+      "peer_accuracy": 68.4,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP",
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40102",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Current Affairs & IR",
+      "subject_slug": "international-relations-ca",
+      "theme_slug": "international-orgs-groupings",
+      "micro_theme_slug": "quad",
+      "module_name": "International Organizations & Groupings",
+      "topic": "Quad",
+      "concept_cluster": "Quad Maritime & Technology Initiatives",
+      "peripheral_angles": [
+        "Indo-Pacific Maritime Domain Awareness (IPMDA)",
+        "Quad Fellowship scope and ASEAN expansion",
+        "MAITRI and Quad-at-Sea Ship Observer Mission"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding flagship initiatives of the Quad. How many of the above statements are correct?",
+      "question_text_hi": "क्वाड की प्रमुख पहलों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Indo-Pacific Maritime Domain Awareness (IPMDA) initiative provides near-real-time maritime tracking data, including on dark shipping and illegal, unreported, and unregulated (IUU) fishing, to regional partners.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The Quad Fellowship is a STEM graduate scholarship programme funded exclusively by the governments of the four Quad nations and restricted strictly to citizens of the four member countries.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The Quad-at-Sea Ship Observer Mission and the Maritime Initiative for Training in the Indo-Pacific (MAITRI) aim to strengthen coast guard interoperability and maritime law-enforcement capacity in the region.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "इंडो-पैसिफिक मैरीटाइम डोमेन अवेयरनेस (IPMDA) पहल क्षेत्रीय साझेदारों को डार्क शिपिंग तथा अवैध, गैर-सूचित और अनियमित (IUU) मछली पकड़ने सहित लगभग वास्तविक समय का समुद्री ट्रैकिंग डेटा प्रदान करती है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "क्वाड फेलोशिप एक STEM स्नातकोत्तर छात्रवृत्ति कार्यक्रम है, जिसे विशेष रूप से चारों क्वाड देशों की सरकारों द्वारा वित्तपोषित किया जाता है और जो कड़ाई से केवल चार सदस्य देशों के नागरिकों तक ही सीमित है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "क्वाड-एट-सी शिप ऑब्जर्वर मिशन और मैरीटाइम इनिशिएटिव फॉर ट्रेनिंग इन द इंडो-पैसिफिक (MAITRI) का उद्देश्य क्षेत्र में तटरक्षक बल की अंतर-संचालनीयता और समुद्री कानून-प्रवर्तन क्षमता को मजबूत करना है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct: launched at the 2022 Tokyo Summit and later expanded to the Indian Ocean Region, IPMDA uses commercial satellite technology to share near-real-time maritime tracking of dark vessels and IUU fishing. Statement 2 is incorrect: the Quad Fellowship is backed by philanthropic and private-sector sponsors (not exclusively government-funded) and was expanded to include students from ASEAN nations (not restricted strictly to the four Quad countries). Statement 3 is correct: both the Quad-at-Sea Ship Observer Mission and MAITRI (hosted by India) strengthen Indo-Pacific maritime law enforcement and coast guard interoperability.",
+      "explanation_hi": "कथन 1 सही है: 2022 के टोक्यो शिखर सम्मेलन में शुरू की गई और बाद में हिंद महासागर क्षेत्र तक विस्तारित IPMDA पहल डार्क वेसल्स और IUU मछली पकड़ने की निगरानी हेतु वाणिज्यिक उपग्रह डेटा साझा करती है। कथन 2 गलत है: क्वाड फेलोशिप परोपकारी और निजी क्षेत्र के प्रायोजकों द्वारा समर्थित है (केवल सरकारी वित्तपोषण नहीं) और इसका विस्तार आसियान देशों के छात्रों तक किया गया है। कथन 3 सही है: क्वाड-एट-सी शिप ऑब्जर्वर मिशन और MAITRI (भारत द्वारा आयोजित) समुद्री कानून प्रवर्तन व तटरक्षक सहयोग को सुदृढ़ करते हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "funded exclusively by the governments",
+        "restricted strictly to citizens"
+      ],
+      "trap_keywords_hi": [
+        "विशेष रूप से... सरकारों द्वारा वित्तपोषित",
+        "कड़ाई से केवल चार सदस्य देशों के नागरिकों तक"
+      ],
+      "peer_accuracy": 44.2,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40103",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Current Affairs & IR",
+      "subject_slug": "international-relations-ca",
+      "theme_slug": "international-orgs-groupings",
+      "micro_theme_slug": "quad",
+      "module_name": "International Organizations & Groupings",
+      "topic": "Quad",
+      "concept_cluster": "Quad vs AUKUS & Institutional Structure",
+      "peripheral_angles": [
+        "Absence of Quad permanent secretariat",
+        "Quad Critical & Emerging Technology Working Group",
+        "AUKUS nuclear-powered submarine distinction"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Quad and Indo-Pacific strategic groupings. Which one of the following is correct in respect of the above statements?",
+      "question_text_hi": "क्वाड और हिंद-प्रशांत रणनीतिक समूहों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Statement-I: The Quad does not maintain a permanent secretariat or a legally binding founding charter, unlike regional organisations such as ASEAN and BIMSTEC.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Statement-II: Under the Quad Critical and Emerging Technology Working Group, member nations are legally obligated to share nuclear-powered submarine propulsion technology with one another.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "कथन-I: आसियान (ASEAN) और बिम्सटेक (BIMSTEC) जैसे क्षेत्रीय संगठनों के विपरीत, क्वाड का कोई स्थायी सचिवालय या कानूनी रूप से बाध्यकारी संस्थापक चार्टर नहीं है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "कथन-II: क्वाड क्रिटिकल एंड इमर्जिंग टेक्नोलॉजी वर्किंग ग्रुप के तहत, सदस्य देश एक-दूसरे के साथ परमाणु-संचालित पनडुब्बी प्रणोदन तकनीक साझा करने के लिए कानूनी रूप से बाध्य हैं।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I"
+        },
+        {
+          "key": "B",
+          "text": "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I"
+        },
+        {
+          "key": "C",
+          "text": "Statement-I is correct but Statement-II is incorrect"
+        },
+        {
+          "key": "D",
+          "text": "Statement-I is incorrect but Statement-II is correct"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या है"
+        },
+        {
+          "key": "B",
+          "text": "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या नहीं है"
+        },
+        {
+          "key": "C",
+          "text": "कथन-I सही है किंतु कथन-II गलत है"
+        },
+        {
+          "key": "D",
+          "text": "कथन-I गलत है किंतु कथन-II सही है"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Statement-I is correct: ASEAN (Jakarta secretariat, ASEAN Charter) and BIMSTEC (Dhaka secretariat, BIMSTEC Charter) are institutionalised organisations, whereas the Quad has no permanent secretariat or founding treaty. Statement-II is incorrect: sharing nuclear-powered submarine propulsion technology is Pillar I of AUKUS (Australia, UK, US), NOT the Quad. The Quad Critical and Emerging Technology Working Group focuses on Open RAN telecom networks, semiconductors, AI, biotechnology, and supply chain resilience.",
+      "explanation_hi": "कथन-I सही है: आसियान (जकार्ता सचिवालय, चार्टर) और बिम्सटेक (ढाका सचिवालय, चार्टर) संस्थागत संगठन हैं, जबकि क्वाड का कोई स्थायी सचिवालय या संधि-चार्टर नहीं है। कथन-II गलत है: परमाणु-संचालित पनडुब्बी प्रणोदन तकनीक साझा करना AUKUS (ऑस्ट्रेलिया, यूके, अमेरिका) का स्तंभ-I है, न कि क्वाड का। क्वाड का क्रिटिकल एंड इमर्जिंग टेक्नोलॉजी वर्किंग ग्रुप ओपन RAN, सेमीकंडक्टर, एआई और जैव-प्रौद्योगिकी पर केंद्रित है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "legally obligated",
+        "nuclear-powered submarine propulsion technology"
+      ],
+      "trap_keywords_hi": [
+        "कानूनी रूप से बाध्य",
+        "परमाणु-संचालित पनडुब्बी प्रणोदन तकनीक"
+      ],
+      "peer_accuracy": 53.6,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP",
+        "CONTRAST_FLAWED_REASON"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40104",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "subject_slug": "environment-ecology",
+      "theme_slug": "climate-change-conventions",
+      "micro_theme_slug": "basel-convention",
+      "module_name": "Climate Change & International Conventions",
+      "topic": "Basel Convention",
+      "concept_cluster": "Basel Convention Scope, Exclusions & PIC Procedure",
+      "peripheral_angles": [
+        "Transboundary hazardous waste control",
+        "Exclusion of radioactive and ship-operational wastes",
+        "Prior Informed Consent (PIC) legal mechanism"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements with reference to the Basel Convention (1989). How many of the above statements are correct?",
+      "question_text_hi": "बेसल अभिसमय (1989) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It regulates the transboundary movements of hazardous wastes and other wastes and obligates parties to ensure their environmentally sound management.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Radioactive wastes subject to other international control systems and wastes derived from the normal operations of a ship are excluded from its scope.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "It mandates a Prior Informed Consent (PIC) procedure requiring written consent from importing and transit states before shipping covered hazardous wastes.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह खतरनाक अपशिष्टों और अन्य अपशिष्टों के सीमा-पार संचलन को विनियमित करता है तथा पक्षकारों को उनके पर्यावरण-अनुकूल प्रबंधन को सुनिश्चित करने के लिए बाध्य करता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "अन्य अंतर्राष्ट्रीय नियंत्रण प्रणालियों के अधीन आने वाले रेडियोधर्मी अपशिष्ट और जहाजों के सामान्य संचालन से उत्पन्न अपशिष्ट इसके दायरे से बाहर रखे गए हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "यह पूर्व सूचित सहमति (PIC) प्रक्रिया को अनिवार्य बनाता है, जिसके तहत शामिल खतरनाक अपशिष्टों के निर्यात से पहले आयातक और पारगमन देशों की लिखित सहमति आवश्यक है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "All three statements are correct. Statement 1 reflects the core mandate of the Basel Convention (adopted 1989, in force 1992). Statement 2 is a classic UPSC trap-buster: Article 1(3) and 1(4) explicitly exclude radioactive wastes (governed under IAEA regimes) and ship-operational wastes (governed under MARPOL). Statement 3 is correct: Article 6 establishes the strict Prior Informed Consent (PIC) procedure requiring written notification and consent from both importing and transit states.",
+      "explanation_hi": "तीनों कथन सही हैं। कथन 1 बेसल अभिसमय (1989 में अंगीकृत, 1992 में प्रभावी) का मूल उद्देश्य दर्शाता है। कथन 2 एक प्रमुख UPSC बिंदु है: अनुच्छेद 1(3) और 1(4) स्पष्ट रूप से रेडियोधर्मी अपशिष्ट (IAEA के अधीन) और जहाजों के सामान्य संचालन से उत्पन्न अपशिष्ट (MARPOL के अधीन) को इसके दायरे से बाहर रखते हैं। कथन 3 सही है: अनुच्छेद 6 के तहत आयातक और पारगमन देशों की लिखित पूर्व सूचित सहमति (PIC) अनिवार्य है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "Radioactive wastes",
+        "excluded from its scope",
+        "Prior Informed Consent"
+      ],
+      "trap_keywords_hi": [
+        "रेडियोधर्मी अपशिष्ट",
+        "दायरे से बाहर",
+        "पूर्व सूचित सहमति"
+      ],
+      "peer_accuracy": 29.8,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "BALANCED_POSSIBILITY_CLUE",
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40105",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "subject_slug": "environment-ecology",
+      "theme_slug": "climate-change-conventions",
+      "micro_theme_slug": "basel-convention",
+      "module_name": "Climate Change & International Conventions",
+      "topic": "Basel Convention",
+      "concept_cluster": "Basel Ban, Plastic/E-Waste Amendments vs Stockholm",
+      "peripheral_angles": [
+        "Basel Ban Amendment (Annex VII to non-Annex VII)",
+        "2019 Plastic Waste & 2022 E-Waste Amendments",
+        "Distinction between Basel and Stockholm Conventions"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to amendments under the Basel Convention, consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "बेसल अभिसमय के तहत संशोधनों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The Basel Ban Amendment prohibits the export of hazardous wastes from Annex VII (OECD, EU, and Liechtenstein) countries to non-Annex VII developing countries for final disposal or recycling.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The 2019 Plastic Waste Amendments brought mixed and contaminated plastic scrap under the Prior Informed Consent framework, fulfilling the Basel Convention's primary mandate to eliminate Persistent Organic Pollutants (POPs).",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बेसल प्रतिबंध संशोधन (Basel Ban Amendment) अंतिम निपटान या पुनर्चक्रण के लिए अनुबंध VII (OECD, यूरोपीय संघ और लिकटेंस्टीन) के देशों से गैर-अनुबंध VII विकासशील देशों को खतरनाक अपशिष्ट के निर्यात को प्रतिबंधित करता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "2019 के प्लास्टिक अपशिष्ट संशोधनों ने मिश्रित और दूषित प्लास्टिक कचरे को पूर्व सूचित सहमति (PIC) ढांचे के अंतर्गत लाया, जिससे दीर्घस्थायी कार्बनिक प्रदूषकों (POPs) को समाप्त करने का बेसल अभिसमय का प्राथमिक उद्देश्य पूरा हुआ।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 only"
+        },
+        {
+          "key": "C",
+          "text": "Both 1 and 2"
+        },
+        {
+          "key": "D",
+          "text": "Neither 1 nor 2"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2"
+        },
+        {
+          "key": "C",
+          "text": "1 और 2 दोनों"
+        },
+        {
+          "key": "D",
+          "text": "न तो 1, न ही 2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct: the Basel Ban Amendment (adopted 1995, entered into force December 2019) prohibits hazardous waste exports from Annex VII developed states to non-Annex VII developing states. Statement 2 is incorrect because of a classic UPSC treaty-swap trap: while the 2019 Plastic Waste Amendments (effective 2021; followed by 2022 E-Waste Amendments effective 2025) did bring contaminated/mixed plastic scrap under PIC, eliminating Persistent Organic Pollutants (POPs) is the primary mandate of the Stockholm Convention, NOT the Basel Convention.",
+      "explanation_hi": "कथन 1 सही है: बेसल प्रतिबंध संशोधन (1995 में अंगीकृत, दिसंबर 2019 से प्रभावी) अनुबंध VII के विकसित देशों से गैर-अनुबंध VII विकासशील देशों को खतरनाक अपशिष्ट निर्यात पर रोक लगाता है। कथन 2 गलत है क्योंकि इसमें संधि-परिवर्तन का ट्रैप है: यद्यपि 2019 के प्लास्टिक अपशिष्ट संशोधनों (और 2022 के ई-कचरा संशोधनों) ने दूषित प्लास्टिक कचरे को PIC के तहत लाया, किंतु दीर्घस्थायी कार्बनिक प्रदूषकों (POPs) को समाप्त करना स्टॉकहोम अभिसमय का प्राथमिक उद्देश्य है, न कि बेसल अभिसमय का।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "primary mandate to eliminate Persistent Organic Pollutants"
+      ],
+      "trap_keywords_hi": [
+        "दीर्घस्थायी कार्बनिक प्रदूषकों (POPs) को समाप्त करने का... प्राथमिक उद्देश्य"
+      ],
+      "peer_accuracy": 46.5,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40106",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Current Affairs & IR",
+      "subject_slug": "international-relations-ca",
+      "theme_slug": "international-orgs-groupings",
+      "micro_theme_slug": "bimstec",
+      "module_name": "International Organizations & Groupings",
+      "topic": "BIMSTEC",
+      "concept_cluster": "BIMSTEC Membership, Genesis & Headquarters",
+      "peripheral_angles": [
+        "Seven member states (excludes Pakistan & Maldives)",
+        "1997 Bangkok Declaration origin",
+        "Dhaka Secretariat vs SAARC Kathmandu trap"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation (BIMSTEC), consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "बंगाल की खाड़ी बहु-क्षेत्रीय तकनीकी और आर्थिक सहयोग पहल (बिम्सटेक) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "BIMSTEC comprises seven member states, including landlocked Nepal and Bhutan, while excluding Pakistan and Maldives.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "It was originally founded in 1997 through the Bangkok Declaration as BIST-EC before Myanmar, Nepal, and Bhutan joined subsequently.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The permanent Secretariat of BIMSTEC is headquartered in Kathmandu, Nepal.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बिम्सटेक में सात सदस्य देश शामिल हैं, जिनमें स्थलरुद्ध नेपाल और भूटान शामिल हैं, जबकि पाकिस्तान और मालदीव इसमें शामिल नहीं हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इसकी स्थापना मूल रूप से 1997 में बैंकॉक घोषणा के माध्यम से BIST-EC के रूप में हुई थी, जिसके बाद म्यांमार, नेपाल और भूटान इसमें शामिल हुए।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बिम्सटेक का स्थायी सचिवालय काठमांडू, नेपाल में स्थित है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct: BIMSTEC has 7 members — Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka, and Thailand; Pakistan, Maldives, and Afghanistan are NOT members. Statement 2 is correct: established on 6 June 1997 via the Bangkok Declaration (BIST-EC: Bangladesh, India, Sri Lanka, Thailand), Myanmar joined in December 1997, and Nepal and Bhutan joined in February 2004. Statement 3 is incorrect: the BIMSTEC Secretariat is in Dhaka, Bangladesh (Kathmandu hosts the SAARC Secretariat — a frequent UPSC headquarters swap trap).",
+      "explanation_hi": "कथन 1 सही है: बिम्सटेक में 7 सदस्य देश हैं — बांग्लादेश, भूटान, भारत, म्यांमार, नेपाल, श्रीलंका और थाईलैंड; पाकिस्तान, मालदीव और अफगानिस्तान इसके सदस्य नहीं हैं। कथन 2 सही है: 6 जून 1997 को बैंकॉक घोषणा द्वारा BIST-EC के रूप में स्थापित, जिसमें बाद में म्यांमार (1997) तथा नेपाल व भूटान (2004) शामिल हुए। कथन 3 गलत है: बिम्सटेक का स्थायी सचिवालय ढाका (बांग्लादेश) में है, जबकि काठमांडू में सार्क (SAARC) का सचिवालय स्थित है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "headquartered in Kathmandu",
+        "excluding Pakistan and Maldives"
+      ],
+      "trap_keywords_hi": [
+        "काठमांडू, नेपाल में स्थित",
+        "पाकिस्तान और मालदीव इसमें शामिल नहीं"
+      ],
+      "peer_accuracy": 71.3,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40107",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Current Affairs & IR",
+      "subject_slug": "international-relations-ca",
+      "theme_slug": "international-orgs-groupings",
+      "micro_theme_slug": "bimstec",
+      "module_name": "International Organizations & Groupings",
+      "topic": "BIMSTEC",
+      "concept_cluster": "BIMSTEC Charter, Pillars & ASEAN Bridge",
+      "peripheral_angles": [
+        "BIMSTEC Charter entry into force (May 2024)",
+        "India's Security pillar leadership",
+        "South Asia–Southeast Asia regional bridge"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the institutional framework of BIMSTEC. How many of the above statements are correct?",
+      "question_text_hi": "बिम्सटेक के संस्थागत ढांचे के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "The BIMSTEC Charter entered into force in 2024, conferring legal personality on the organisation and enabling it to admit new members and observers.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Under BIMSTEC's streamlined seven-pillar cooperation structure, India is the lead country for the Security pillar, which encompasses counter-terrorism, transnational crime, disaster management, and energy.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "All member states of BIMSTEC are also full members of the Association of Southeast Asian Nations (ASEAN).",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "बिम्सटेक चार्टर 2024 में लागू हुआ, जिसने संगठन को कानूनी व्यक्तित्व (legal personality) प्रदान किया और इसे नए सदस्यों व पर्यवेक्षकों को शामिल करने में सक्षम बनाया।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "बिम्सटेक की सात-स्तंभीय सहयोग संरचना के अंतर्गत भारत 'सुरक्षा' (Security) स्तंभ का नेतृत्वकर्ता देश है, जिसमें आतंकवाद-निरोध, अंतर्राष्ट्रीय अपराध, आपदा प्रबंधन और ऊर्जा शामिल हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "बिम्सटेक के सभी सदस्य देश दक्षिण-पूर्व एशियाई राष्ट्र संघ (आसियान) के भी पूर्ण सदस्य हैं।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct: signed at the 5th Colombo Summit (2022), the BIMSTEC Charter entered into force on 20 May 2024, granting legal personality and opening provisions for new members and observers. Statement 2 is correct: among the 7 reorganised sectors (one led by each member), India leads the Security pillar covering Counter-Terrorism & Transnational Crime, Disaster Management, and Energy. Statement 3 is incorrect: BIMSTEC bridges South Asia and Southeast Asia — only two members (Myanmar and Thailand) belong to ASEAN, while the other five belong to South Asia.",
+      "explanation_hi": "कथन 1 सही है: 5वें कोलंबो शिखर सम्मेलन (2022) में हस्ताक्षरित बिम्सटेक चार्टर 20 मई 2024 को लागू हुआ, जिससे इसे कानूनी व्यक्तित्व प्राप्त हुआ। कथन 2 सही है: सात पुनर्गठित क्षेत्रों में से भारत सुरक्षा स्तंभ का नेतृत्व करता है, जिसके अंतर्गत आतंकवाद-निरोध, अंतर्राष्ट्रीय अपराध, आपदा प्रबंधन और ऊर्जा उप-क्षेत्र आते हैं। कथन 3 गलत है: बिम्सटेक के केवल दो सदस्य (म्यांमार और थाईलैंड) आसियान के सदस्य हैं, जबकि शेष पाँच दक्षिण एशियाई देश हैं।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "All member states",
+        "full members of ASEAN"
+      ],
+      "trap_keywords_hi": [
+        "सभी सदस्य देश",
+        "आसियान के भी पूर्ण सदस्य"
+      ],
+      "peer_accuracy": 52.1,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40108",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "subject_slug": "environment-ecology",
+      "theme_slug": "climate-change-conventions",
+      "micro_theme_slug": "stockholm-convention",
+      "module_name": "Climate Change & International Conventions",
+      "topic": "Stockholm Convention",
+      "concept_cluster": "Persistent Organic Pollutants (POPs) & Treaty Annexes",
+      "peripheral_angles": [
+        "Bioaccumulation & long-range transport of POPs",
+        "Annex A (Elimination) vs Annex B (Restriction — DDT)",
+        "Stockholm (POPs) vs Minamata (Mercury) distinction"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Stockholm Convention on Persistent Organic Pollutants (POPs). How many of the above statements are correct?",
+      "question_text_hi": "दीर्घस्थायी कार्बनिक प्रदूषकों (POPs) पर स्टॉकहोम अभिसमय के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "It is a legally binding global treaty aimed at eliminating or restricting the production and use of Persistent Organic Pollutants that bioaccumulate in fatty tissues and undergo long-range environmental transport.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Under the Convention, Annex A lists chemicals slated for elimination (with specific exemptions), whereas Annex B lists chemicals such as DDT whose production and use are restricted for disease vector control.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Anthropogenic emissions of mercury and mercury compounds are primarily regulated under Annex A of the Stockholm Convention rather than a separate international treaty.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "यह एक कानूनी रूप से बाध्यकारी वैश्विक संधि है, जिसका उद्देश्य ऐसे दीर्घस्थायी कार्बनिक प्रदूषकों (POPs) के उत्पादन और उपयोग को समाप्त या प्रतिबंधित करना है जो वसा ऊतकों में जैव-संचित होते हैं और लंबी दूरी तक पर्यावरणीय संचरण करते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "इस अभिसमय के तहत अनुबंध A में समाप्ति (उन्मूलन) के लिए निर्धारित रसायन सूचीबद्ध हैं (विशिष्ट छूटों के साथ), जबकि अनुबंध B में DDT जैसे रसायन शामिल हैं जिनका उत्पादन और उपयोग रोग वाहक नियंत्रण के लिए सीमित किया गया है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "पारे और पारा यौगिकों के मानवजनित उत्सर्जन को किसी अलग अंतर्राष्ट्रीय संधि के बजाय मुख्य रूप से स्टॉकहोम अभिसमय के अनुबंध A के तहत विनियमित किया जाता है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct: adopted in 2001 (in force 2004; India ratified in 2006), the Stockholm Convention legally targets carbon-based POPs (starting with the 'Dirty Dozen') that persist in the environment, bioaccumulate in lipid tissues, and travel long distances. Statement 2 is correct: Annex A covers Elimination, Annex B covers Restriction (e.g., DDT for malaria vector control, PFOS), and Annex C covers Unintentional Production (dioxins/furans). Statement 3 is incorrect: mercury is an inorganic heavy metal regulated under the dedicated Minamata Convention on Mercury, NOT the Stockholm Convention.",
+      "explanation_hi": "कथन 1 सही है: 2001 में अंगीकृत (2004 में प्रभावी; भारत ने 2006 में अनुसमर्थन किया) स्टॉकहोम अभिसमय कानूनी रूप से बाध्यकारी है और जैव-संचयी POPs को लक्षित करता है। कथन 2 सही है: अनुबंध A उन्मूलन से, अनुबंध B प्रतिबंध (जैसे मलेरिया नियंत्रण हेतु DDT) से और अनुबंध C अनजाने उत्पादन (डाइऑक्सिन/फ्यूरान) से संबंधित है। कथन 3 गलत है: पारा एक अकार्बनिक भारी धातु है जिसे स्टॉकहोम नहीं, बल्कि मिनामाता अभिसमय के तहत विनियमित किया जाता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "mercury and mercury compounds",
+        "Annex A of the Stockholm Convention"
+      ],
+      "trap_keywords_hi": [
+        "पारे और पारा यौगिकों",
+        "स्टॉकहोम अभिसमय के अनुबंध A"
+      ],
+      "peer_accuracy": 63.7,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40109",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Geography",
+      "subject_slug": "geography",
+      "theme_slug": "world-physical-climatology",
+      "micro_theme_slug": "tropical-cyclones",
+      "module_name": "World Physical Geography & Climatology",
+      "topic": "Tropical Cyclones",
+      "concept_cluster": "Tropical Cyclogenesis & Eye Dynamics",
+      "peripheral_angles": [
+        "Coriolis force absence near Equator",
+        "Low vertical wind shear requirement",
+        "Subsiding air inside the cyclone eye"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the formation and structure of tropical cyclones, consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "उष्णकटिबंधीय चक्रवातों के निर्माण और संरचना के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Tropical cyclones rarely originate within 5° latitude of the Equator because the Coriolis force is negligible there, preventing the development of cyclonic circulation.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "High vertical wind shear between the lower and upper troposphere is essential for the rapid intensification of a tropical cyclone.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The eye of a mature tropical cyclone is a zone of gently subsiding air, calm winds, and relatively clear skies, surrounded by the eyewall where the strongest winds and heaviest rainfall occur.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "उष्णकटिबंधीय चक्रवात भूमध्य रेखा के 5° अक्षांश के भीतर शायद ही कभी उत्पन्न होते हैं क्योंकि वहाँ कोरिओलिस बल नगण्य होता है, जिससे चक्रवाती परिसंचरण विकसित नहीं हो पाता।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "निचले और ऊपरी क्षोभमंडल के बीच उच्च ऊर्ध्वाधर पवन अपरूपण (high vertical wind shear) उष्णकटिबंधीय चक्रवात की तीव्रता में तेजी से वृद्धि के लिए अनिवार्य है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "परिपक्व उष्णकटिबंधीय चक्रवात की 'आँख' मंद अवतलन करती वायु (subsiding air), शांत पवनों और अपेक्षाकृत स्वच्छ आकाश का क्षेत्र होती है, जो आईवॉल से घिरी होती है जहाँ सबसे तेज पवनें और सर्वाधिक वर्षा होती है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Statement 1 is correct: Coriolis force is zero at the Equator and too weak within 5° latitude to impart cyclonic spin, so low-pressure troughs simply fill rather than spiralling. Statement 2 is incorrect: LOW vertical wind shear is required; high vertical wind shear tilts and rips apart the cyclone's warm-core vertical column, inhibiting intensification. Statement 3 is correct: inside the eye, air gently descends (adiabatic warming, calm, clear skies), whereas intense convective ascent occurs in the surrounding eyewall.",
+      "explanation_hi": "कथन 1 सही है: भूमध्य रेखा पर कोरिओलिस बल शून्य और 5° अक्षांश के भीतर अत्यंत क्षीण होता है, इसलिए चक्रवाती घूर्णन विकसित नहीं हो पाता। कथन 2 गलत है: चक्रवात के तीव्र होने के लिए निम्न (low) ऊर्ध्वाधर पवन अपरूपण आवश्यक है; उच्च पवन अपरूपण चक्रवात की ऊर्ध्वाधर उष्ण-क्रोड संरचना को तोड़ देता है। कथन 3 सही है: चक्रवात की आँख में वायु का अवतलन होता है (शांत और स्वच्छ आकाश), जबकि चारों ओर स्थित आईवॉल में तीव्र संवहन, सर्वाधिक वर्षा और तेज पवनें होती हैं।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "High vertical wind shear",
+        "gently subsiding air"
+      ],
+      "trap_keywords_hi": [
+        "उच्च ऊर्ध्वाधर पवन अपरूपण",
+        "मंद अवतलन करती वायु"
+      ],
+      "peer_accuracy": 61.9,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010a",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "History",
+      "subject_slug": "history-art-culture",
+      "theme_slug": "ancient-india-early-history",
+      "micro_theme_slug": "post-mauryan-dynasties",
+      "module_name": "Ancient India (IVC, Vedic, Mauryan & Gupta)",
+      "topic": "Post-Mauryan Dynasties",
+      "concept_cluster": "Post-Mauryan Numismatics, Epigraphy & Land Grants",
+      "peripheral_angles": [
+        "Rudradaman I Junagadh Sanskrit inscription",
+        "Indo-Greeks vs Kushanas gold coin trap",
+        "Satavahana earliest epigraphic land grants"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following pairs regarding Post-Mauryan dynasties and their historical contributions. How many of the pairs given above are correctly matched?",
+      "question_text_hi": "मौर्योत्तर राजवंशों और उनके ऐतिहासिक योगदानों के संदर्भ में निम्नलिखित युग्मों पर विचार कीजिए। उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Junagadh Rock Inscription (earliest long inscription in chaste Sanskrit) — Rudradaman I (Shaka Kshatrapa)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "First rulers in India to issue coins definitively attributable to specific kings and the first to issue gold coins — Kushanas",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "Earliest epigraphic evidence of tax-free land grants to Brahmanas and Buddhist monks — Satavahanas",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "जूनागढ़ शिलालेख (विशुद्ध संस्कृत में प्राचीनतम दीर्घ अभिलेख) — रुद्रदामन प्रथम (शक क्षत्रप)",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "भारत में निश्चित रूप से विशिष्ट राजाओं के नाम वाले सिक्के तथा सर्वप्रथम स्वर्ण सिक्के जारी करने वाले शासक — कुषाण",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "ब्राह्मणों और बौद्ध भिक्षुओं को कर-मुक्त भूमि अनुदान का प्राचीनतम अभिलेखीय साक्ष्य — सातवाहन",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Pair 1 is correctly matched: Shaka ruler Rudradaman I issued the Junagadh inscription (c. 150 CE) in chaste Sanskrit, recording the repair of the Sudarshana Lake. Pair 2 is incorrectly matched (classic NCERT swap trap): the Indo-Greeks were the FIRST rulers in India to issue coins definitively attributable to specific kings and the FIRST to issue gold coins; the Kushanas issued gold coins on a much wider scale and of high purity later. Pair 3 is correctly matched: Satavahana inscriptions (such as at Nasik) preserve the earliest epigraphic records of tax-free land grants to Brahmanas and Buddhist monks.",
+      "explanation_hi": "युग्म 1 सही सुमेलित है: शक शासक रुद्रदामन प्रथम का जूनागढ़ अभिलेख (लगभग 150 ई.) विशुद्ध संस्कृत में पहला लंबा अभिलेख है, जिसमें सुदर्शन झील की मरम्मत का उल्लेख है। युग्म 2 गलत सुमेलित है: भारत में विशिष्ट राजाओं से जोड़े जा सकने वाले सिक्के और सर्वप्रथम स्वर्ण सिक्के हिंद-यवन (Indo-Greeks) शासकों ने जारी किए थे; कुषाणों ने बाद में बड़े पैमाने पर और उच्च शुद्धता के स्वर्ण सिक्के चलाए। युग्म 3 सही सुमेलित है: सातवाहन अभिलेखों में ब्राह्मणों व बौद्ध भिक्षुओं को कर-मुक्त भूमि अनुदान का प्राचीनतम अभिलेखीय साक्ष्य मिलता है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "first to issue gold coins — Kushanas"
+      ],
+      "trap_keywords_hi": [
+        "सर्वप्रथम स्वर्ण सिक्के... कुषाण"
+      ],
+      "peer_accuracy": 43.8,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "OPTION_PAIR_STRUCTURE",
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010b",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "History",
+      "subject_slug": "history-art-culture",
+      "theme_slug": "art-architecture-literature",
+      "micro_theme_slug": "buddhist-stupas",
+      "module_name": "Art, Architecture & Cultural Heritage",
+      "topic": "Buddhist Stupas",
+      "concept_cluster": "Stupa Architectural Anatomy & Chronology",
+      "peripheral_angles": [
+        "Anda, Harmika, Yashti and Chattra",
+        "Ayaka platforms & pillars of Andhra stupas",
+        "Sanchi Torana chronology (Satavahanas vs Ashoka)"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to ancient Buddhist stupa architecture in India, consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "भारत में प्राचीन बौद्ध स्तूप वास्तुकला के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "In a classical stupa, the hemispherical dome (anda) is surmounted by a square balcony-like enclosure called the harmika, from which rises the central mast (yashti) supporting parasols (chattras).",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Unlike the Great Stupa at Sanchi, the Amaravati Stupa featured projecting ayaka platforms at the four cardinal points, each surmounted by five freestanding ayaka pillars.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "The four richly carved stone gateways (toranas) of the Great Stupa at Sanchi were constructed directly under Emperor Ashoka in the 3rd century BCE.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "एक शास्त्रीय स्तूप में अर्धगोलाकार गुंबद (अंड) के शीर्ष पर एक वर्गाकार छज्जे जैसी संरचना होती है जिसे हर्मिका कहते हैं, जिससे केंद्रीय मस्तूल (यष्टि) निकलता है जिस पर छत्र (छत्रावली) लगे होते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "साँची के महास्तूप के विपरीत, अमरावती स्तूप में चारों मुख्य दिशाओं पर उभरे हुए आयक मंच (ayaka platforms) बने थे, जिनमें से प्रत्येक पर पाँच स्वतंत्र आयक स्तंभ स्थापित थे।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "साँची के महास्तूप के चारों अलंकृत पाषाण तोरण द्वारों (toranas) का निर्माण तीसरी शताब्दी ईसा पूर्व में सीधे सम्राट अशोक द्वारा करवाया गया था।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 and 2 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1 और 2"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct: standard stupa elevation comprises the medhi (terrace), anda (dome), harmika (sacred square railing), yashti (mast), and chattras (umbrellas). Statement 2 is correct: projecting ayaka platforms topped with five ayaka pillars at the four cardinal directions are a hallmark of Andhra/Vengi stupas such as Amaravati and Nagarjunakonda, absent at Sanchi. Statement 3 is incorrect: Ashoka built the original brick core at Sanchi (3rd century BCE), the Shungas enlarged and encased it in stone, and the four carved stone toranas were added later during the Satavahana period (1st century BCE).",
+      "explanation_hi": "कथन 1 सही है: पारंपरिक स्तूप के मुख्य अंग मेधि, अंड, हर्मिका, यष्टि और छत्र हैं। कथन 2 सही है: चारों दिशाओं में पांच आयक स्तंभों वाले आयक मंच अमरावती और नागार्जुनकोंडा जैसे आंध्र स्तूपों की विशिष्ट पहचान हैं, जो साँची में नहीं मिलते। कथन 3 गलत है: अशोक ने साँची के मूल ईंट-स्तूप का निर्माण कराया था; शुंग काल में इसका विस्तार व पाषाण आवरण हुआ और चारों अलंकृत तोरण द्वार बाद में सातवाहन काल (पहली शताब्दी ईसा पूर्व) में जोड़े गए।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "toranas",
+        "constructed directly under Emperor Ashoka"
+      ],
+      "trap_keywords_hi": [
+        "तोरण द्वारों",
+        "सीधे सम्राट अशोक द्वारा"
+      ],
+      "peer_accuracy": 47.2,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010c",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "History",
+      "subject_slug": "history-art-culture",
+      "theme_slug": "art-architecture-literature",
+      "micro_theme_slug": "indian-sculpture",
+      "module_name": "Art, Architecture & Cultural Heritage",
+      "topic": "Indian Sculpture Schools",
+      "concept_cluster": "Gandhara, Mathura & Amaravati Schools Comparison",
+      "peripheral_angles": [
+        "Material & stylistic contrast (schist vs red sandstone)",
+        "Religious scope of Mathura (all three faiths)",
+        "Amaravati patronage & white limestone narrative art"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements comparing the major ancient Indian schools of sculpture. How many of the above statements are correct?",
+      "question_text_hi": "प्राचीन भारत की प्रमुख मूर्तिकला शैलियों की तुलना के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "While the Gandhara School absorbed strong Greco-Roman stylistic influences and primarily used bluish-grey schist and stucco, the Mathura School evolved indigenously using spotted red sandstone.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "The Mathura School was exclusively Buddhist in its iconography and did not produce sculptures of Jain Tirthankaras or Brahmanical deities.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The Amaravati School flourished in the lower Krishna-Godavari valley under the patronage of the Gupta rulers and exclusively used black basalt stone.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "जहाँ गांधार शैली ने गहरे ग्रीको-रोमन शैलीगत प्रभावों को आत्मसात किया और मुख्यतः नीले-भूरे शिस्ट तथा स्टको का उपयोग किया, वहीं मथुरा शैली चित्तीदार लाल बलुआ पत्थर के उपयोग से स्वदेशी रूप से विकसित हुई।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "मथुरा शैली अपनी प्रतिमा-विज्ञान में विशेष रूप से बौद्ध धर्म तक सीमित थी और इसमें जैन तीर्थंकरों या ब्राह्मणवादी देवताओं की मूर्तियाँ नहीं बनाई गईं।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "अमरावती शैली निचली कृष्णा-गोदावरी घाटी में गुप्त शासकों के संरक्षण में फली-फूली और इसमें विशेष रूप से काले बेसाल्ट पत्थर का उपयोग किया गया।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Statement 1 is correct: Gandhara (Greco-Roman wavy hair, heavy drapery, bluish-grey schist/stucco) contrasts sharply with indigenous Mathura (spotted red sandstone, smiling Buddha). Statement 2 is incorrect: Mathura was multi-religious, producing iconic sculptures for Buddhism, Jainism (Tirthankaras), and Brahmanical faiths (Shiva, Vishnu, Yakshas), whereas Gandhara was predominantly Buddhist. Statement 3 is incorrect: Amaravati flourished under the Satavahanas and Ikshvakus (NOT the Guptas) and used white limestone (Palnad marble), NOT black basalt (which is associated with Pala sculpture).",
+      "explanation_hi": "कथन 1 सही है: गांधार शैली (ग्रीको-रोमन प्रभाव, नीला-भूरा शिस्ट/स्टको) और स्वदेशी मथुरा शैली (चित्तीदार लाल बलुआ पत्थर) के बीच यह मूल अंतर है। कथन 2 गलत है: मथुरा शैली में तीनों धर्मों — बौद्ध, जैन (तीर्थंकर) और ब्राह्मणवादी देवताओं — की मूर्तियाँ बनीं। कथन 3 गलत है: अमरावती शैली सातवाहन और इक्ष्वाकु शासकों के संरक्षण में विकसित हुई (गुप्त नहीं) और इसमें सफेद चूना पत्थर (संगमरमर सदृश) का उपयोग हुआ, न कि काले बेसाल्ट का (जो पाल मूर्तिकला की विशेषता है)।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "exclusively Buddhist",
+        "Gupta rulers",
+        "black basalt stone"
+      ],
+      "trap_keywords_hi": [
+        "विशेष रूप से बौद्ध धर्म तक सीमित",
+        "गुप्त शासकों",
+        "काले बेसाल्ट पत्थर"
+      ],
+      "peer_accuracy": 58.6,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP",
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010d",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Science & Tech",
+      "subject_slug": "science-technology",
+      "theme_slug": "biotechnology-health-medicine",
+      "micro_theme_slug": "immunology-cart",
+      "module_name": "Biotechnology & Health Sciences",
+      "topic": "Immunology (CAR-T)",
+      "concept_cluster": "CAR-T Cell Therapy Mechanism & NexCAR19",
+      "peripheral_angles": [
+        "Autologous T-cell genetic engineering",
+        "Adaptive T-lymphocytes vs innate RBC trap",
+        "Indigenous NexCAR19 (IIT Bombay, TMC, ImmunoACT)"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to Chimeric Antigen Receptor T-cell (CAR-T) therapy, consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "काइमेरिक एंटीजन रिसेप्टर टी-सेल (CAR-T) थेरेपी के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "In autologous CAR-T therapy, a patient's own T-lymphocytes are collected, genetically engineered in a laboratory to express synthetic receptors targeting specific tumour antigens, and reinfused into the patient.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "CAR-T therapy operates exclusively through the innate immune system by reprogramming red blood cells to engulf malignant tumour cells.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "NexCAR19, India's first indigenously developed CAR-T cell therapy approved by the CDSCO for certain B-cell blood cancers, was developed jointly by IIT Bombay, Tata Memorial Centre, and ImmunoACT.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "ऑटोलॉगस CAR-T थेरेपी में रोगी की अपनी टी-लिम्फोसाइट कोशिकाओं को एकत्र कर प्रयोगशाला में विशिष्ट ट्यूमर एंटीजन को लक्षित करने वाले कृत्रिम रिसेप्टर व्यक्त करने हेतु आनुवंशिक रूप से संशोधित किया जाता है और पुनः रोगी के शरीर में प्रविष्ट कराया जाता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "CAR-T थेरेपी घातक ट्यूमर कोशिकाओं को नष्ट करने के लिए लाल रक्त कोशिकाओं (RBCs) को पुनर्रचित कर विशेष रूप से सहज प्रतिरक्षा प्रणाली (innate immune system) के माध्यम से कार्य करती है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "NexCAR19, जो कुछ B-सेल रक्त कैंसर के लिए CDSCO द्वारा अनुमोदित भारत की पहली स्वदेशी CAR-T सेल थेरेपी है, को IIT बॉम्बे, टाटा मेमोरियल सेंटर और इम्यूनोएक्ट (ImmunoACT) द्वारा संयुक्त रूप से विकसित किया गया है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Statement 1 is correct: CAR-T is a personalised 'living drug' immunotherapy where a patient's T-cells are harvested (leukapheresis), modified using viral vectors to express Chimeric Antigen Receptors (e.g., targeting CD19 on B-cells), expanded, and reinfused. Statement 2 is incorrect: T-lymphocytes are white blood cells belonging to the ADAPTIVE (cell-mediated) immune system, not the innate system, and mature red blood cells lack nuclei and play no role in CAR-T. Statement 3 is correct: NexCAR19 (Actalycabtagene autoleucel), approved by CDSCO in October 2023, was developed by IIT Bombay, Tata Memorial Centre, and ImmunoACT.",
+      "explanation_hi": "कथन 1 सही है: CAR-T एक व्यक्तिगत 'जीवित औषधि' इम्यूनोथेरेपी है जिसमें रोगी की टी-कोशिकाओं को आनुवंशिक रूप से संशोधित कर कैंसर एंटीजन (जैसे CD19) को लक्षित करने योग्य बनाया जाता है। कथन 2 गलत है: टी-लिम्फोसाइट श्वेत रक्त कोशिकाएँ हैं जो उपार्जित (adaptive) प्रतिरक्षा प्रणाली का भाग हैं, न कि सहज प्रतिरक्षा का; साथ ही लाल रक्त कोशिकाओं में केंद्रक नहीं होता और उनका इसमें उपयोग नहीं होता। कथन 3 सही है: अक्टूबर 2023 में CDSCO द्वारा अनुमोदित स्वदेशी NexCAR19 थेरेपी IIT बॉम्बे, टाटा मेमोरियल सेंटर और ImmunoACT द्वारा विकसित की गई है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "innate immune system",
+        "reprogramming red blood cells"
+      ],
+      "trap_keywords_hi": [
+        "सहज प्रतिरक्षा प्रणाली",
+        "लाल रक्त कोशिकाओं (RBCs) को पुनर्रचित"
+      ],
+      "peer_accuracy": 66.1,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP",
+        "EXTREME_SCOPE_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010e",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Science & Tech",
+      "subject_slug": "science-technology",
+      "theme_slug": "biotechnology-health-medicine",
+      "micro_theme_slug": "antimicrobial-resistance",
+      "module_name": "Biotechnology & Health Sciences",
+      "topic": "Antimicrobial Resistance (AMR)",
+      "concept_cluster": "AMR Mechanisms, Horizontal Gene Transfer & Colistin Ban",
+      "peripheral_angles": [
+        "Microbes vs human body developing resistance",
+        "Plasmids and horizontal gene transfer",
+        "India's Colistin ban in poultry/animal feed"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding Antimicrobial Resistance (AMR). How many of the above statements are correct?",
+      "question_text_hi": "एंटीमाइक्रोबियल प्रतिरोध (AMR) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Antimicrobial resistance occurs when the human or animal body develops immunity to antibiotics, preventing the drugs from entering the bloodstream.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Bacteria can acquire resistance genes not only through spontaneous mutations but also from other bacterial species via horizontal gene transfer mechanisms such as plasmids.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "India has banned the manufacture, sale, and distribution of the last-resort antibiotic Colistin and its formulations for food-producing animals, poultry, aqua farming, and animal feed supplements.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "एंटीमाइक्रोबियल प्रतिरोध तब उत्पन्न होता है जब मानव या पशु का शरीर एंटीबायोटिक दवाओं के प्रति प्रतिरक्षा विकसित कर लेता है, जिससे दवाएँ रक्तप्रवाह में प्रवेश नहीं कर पातीं।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "जीवाणु केवल स्वतःस्फूर्त उत्परिवर्तन से ही नहीं, बल्कि प्लाज्मिड जैसे क्षैतिज जीन स्थानांतरण (horizontal gene transfer) तंत्रों के माध्यम से अन्य जीवाणु प्रजातियों से भी प्रतिरोधक जीन प्राप्त कर सकते हैं।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "भारत ने खाद्य-उत्पादक पशुओं, पोल्ट्री, जलीय कृषि और पशु आहार पूरकों के लिए अंतिम विकल्प वाले एंटीबायोटिक कोलिस्टिन तथा इसके फॉर्मूलेशन के निर्माण, बिक्री और वितरण पर प्रतिबंध लगा दिया है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is incorrect (a classic WHO/UPSC conceptual misconception): it is the MICROORGANISMS (bacteria, viruses, fungi, parasites) — NOT the human or animal body — that evolve resistance to antimicrobial drugs. Statement 2 is correct: bacteria share resistance genes rapidly across species via horizontal gene transfer (conjugation via plasmids, transformation, transduction). Statement 3 is correct: in July 2019, the Health Ministry banned Colistin (a last-resort antibiotic) in food-producing animals, poultry, and aquaculture under the One Health approach to curb AMR.",
+      "explanation_hi": "कथन 1 गलत है (यह एक प्रमुख वैचारिक भ्रांति है): एंटीमाइक्रोबियल दवाओं के प्रति प्रतिरोध मानव या पशु के शरीर में नहीं, बल्कि सूक्ष्मजीवों (जीवाणु, विषाणु, कवक, परजीवी) में विकसित होता है। कथन 2 सही है: जीवाणु प्लाज्मिड (संयुग्मन), रूपांतरण और पारक्रमण जैसे क्षैतिज जीन स्थानांतरण के माध्यम से अन्य प्रजातियों से प्रतिरोधक जीन ग्रहण कर सकते हैं। कथन 3 सही है: भारत ने 'वन हेल्थ' दृष्टिकोण के तहत जुलाई 2019 में खाद्य-उत्पादक पशुओं, पोल्ट्री और एक्वाकल्चर में कोलिस्टिन पर प्रतिबंध लगाया था।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "human or animal body develops immunity"
+      ],
+      "trap_keywords_hi": [
+        "मानव या पशु का शरीर... प्रतिरक्षा विकसित कर लेता है"
+      ],
+      "peer_accuracy": 55.4,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d4010f",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Current Affairs & IR",
+      "subject_slug": "international-relations-ca",
+      "theme_slug": "international-orgs-groupings",
+      "micro_theme_slug": "unclos-maritime-law",
+      "module_name": "International Organizations & Groupings",
+      "topic": "UNCLOS Maritime Law",
+      "concept_cluster": "UNCLOS Maritime Zones & International Seabed Authority",
+      "peripheral_angles": [
+        "12 NM Territorial Sea & innocent passage",
+        "200 NM EEZ sovereign rights vs full sovereignty trap",
+        "International Seabed Authority (ISA) in Kingston"
+      ],
+      "csat_category": null,
+      "question_text": "With reference to the United Nations Convention on the Law of the Sea (UNCLOS), consider the following statements. Which of the statements given above is/are correct?",
+      "question_text_hi": "समुद्र के कानून पर संयुक्त राष्ट्र अभिसमय (UNCLOS) के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "A coastal state's Territorial Sea extends up to 12 nautical miles from its baselines, within which it exercises sovereignty subject to the right of innocent passage for foreign vessels.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Within its Exclusive Economic Zone (EEZ) extending up to 200 nautical miles from the baselines, a coastal state exercises full territorial sovereignty identical to its land territory, including the right to prohibit foreign commercial navigation and overflight.",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "The International Seabed Authority (ISA), headquartered in Kingston, Jamaica, regulates mineral-related activities in the deep seabed beyond the limits of national jurisdiction.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "किसी तटीय राज्य का क्षेत्रीय सागर (Territorial Sea) उसकी आधार रेखा से 12 समुद्री मील तक विस्तृत होता है, जिसके भीतर वह विदेशी जहाजों के निर्दोष मार्ग (innocent passage) के अधिकार के अधीन संप्रभुता का प्रयोग करता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "आधार रेखा से 200 समुद्री मील तक विस्तृत अपने अनन्य आर्थिक क्षेत्र (EEZ) के भीतर, तटीय राज्य अपने भू-क्षेत्र के समान पूर्ण क्षेत्रीय संप्रभुता का प्रयोग करता है, जिसमें विदेशी वाणिज्यिक नौवहन और उड़ान (overflight) को प्रतिबंधित करने का अधिकार शामिल है।",
+          "is_correct": false
+        },
+        {
+          "id": "3",
+          "text": "किंग्स्टन (जमैका) में मुख्यालय वाला अंतर्राष्ट्रीय समुद्रतल प्राधिकरण (ISA) राष्ट्रीय अधिकार क्षेत्र की सीमाओं से परे गहरे समुद्रतल में खनिज-संबंधी गतिविधियों को विनियमित करता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3 only"
+        },
+        {
+          "key": "C",
+          "text": "1 and 3 only"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 and 3"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल 1"
+        },
+        {
+          "key": "B",
+          "text": "केवल 2 और 3"
+        },
+        {
+          "key": "C",
+          "text": "केवल 1 और 3"
+        },
+        {
+          "key": "D",
+          "text": "1, 2 और 3"
+        }
+      ],
+      "correct_option": "C",
+      "explanation": "Statement 1 is correct: under UNCLOS (Articles 2, 3, 17), the Territorial Sea extends up to 12 NM from baselines with sovereignty subject to innocent passage. Statement 2 is incorrect (high-frequency UPSC trap): within the 200 NM EEZ, a coastal state has 'sovereign rights' for exploring and exploiting natural resources — NOT full territorial sovereignty — and foreign states retain freedom of navigation, overflight, and laying submarine cables/pipelines (Article 58). Statement 3 is correct: the ISA (headquartered in Kingston, Jamaica) manages mineral resources in 'the Area' as the common heritage of mankind.",
+      "explanation_hi": "कथन 1 सही है: UNCLOS के तहत क्षेत्रीय सागर आधार रेखा से 12 समुद्री मील तक होता है, जहाँ विदेशी जहाजों के निर्दोष मार्ग के अधीन तटीय राज्य की संप्रभुता होती है। कथन 2 गलत है: 200 समुद्री मील के EEZ में तटीय राज्य को प्राकृतिक संसाधनों के दोहन के 'संप्रभु अधिकार' प्राप्त होते हैं, पूर्ण क्षेत्रीय संप्रभुता नहीं; विदेशी राज्यों को यहाँ नौवहन, उड़ान (overflight) और समुद्र के भीतर केबल बिछाने की स्वतंत्रता प्राप्त रहती है। कथन 3 सही है: किंग्स्टन (जमैका) स्थित ISA राष्ट्रीय क्षेत्राधिकार से परे गहरे समुद्रतल ('द एरिया') में खनिज गतिविधियों का नियमन करता है।",
+      "selection_tier": "MUST_DO",
+      "trap_keywords": [
+        "full territorial sovereignty",
+        "prohibit foreign commercial navigation and overflight"
+      ],
+      "trap_keywords_hi": [
+        "पूर्ण क्षेत्रीय संप्रभुता",
+        "विदेशी वाणिज्यिक नौवहन और उड़ान को प्रतिबंधित"
+      ],
+      "peer_accuracy": 64.5,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "EXTREME_SCOPE_TRAP",
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40110",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "subject_slug": "environment-ecology",
+      "theme_slug": "pollution-renewable-energy-esg",
+      "micro_theme_slug": "eia-process",
+      "module_name": "Pollution, Environmental Laws & Clean Energy",
+      "topic": "Environmental Impact Assessment (EIA)",
+      "concept_cluster": "EIA Notification 2006 — Statutory Basis & Stages",
+      "peripheral_angles": [
+        "Environment (Protection) Act 1986 statutory backing",
+        "Screening applies only to Category B projects",
+        "Category B2 exemption from Public Hearing"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements regarding the Environmental Impact Assessment (EIA) framework in India. How many of the above statements are correct?",
+      "question_text_hi": "भारत में पर्यावरण प्रभाव आकलन (EIA) ढांचे के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त में से कितने कथन सही हैं?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "EIA in India derives its statutory backing from the Environment (Protection) Act, 1986, which empowers the Central Government to notify rules governing prior environmental clearance.",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "Under the EIA Notification 2006, Category A projects are appraised at the Central level by the Expert Appraisal Committee (EAC) for clearance from the MoEFCC without undergoing the screening stage.",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "Category B2 projects are mandated to undergo a Public Hearing conducted by the State Pollution Control Board before environmental clearance is granted.",
+          "is_correct": false
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "भारत में EIA को पर्यावरण (संरक्षण) अधिनियम, 1986 से वैधानिक आधार प्राप्त है, जो केंद्र सरकार को पूर्व पर्यावरणीय स्वीकृति से संबंधित नियम अधिसूचित करने का अधिकार देता है।",
+          "is_correct": true
+        },
+        {
+          "id": "2",
+          "text": "EIA अधिसूचना 2006 के तहत, श्रेणी A की परियोजनाओं का मूल्यांकन केंद्रीय स्तर पर विशेषज्ञ मूल्यांकन समिति (EAC) द्वारा पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय (MoEFCC) की स्वीकृति हेतु बिना स्क्रीनिंग चरण से गुजरे किया जाता है।",
+          "is_correct": true
+        },
+        {
+          "id": "3",
+          "text": "श्रेणी B2 की परियोजनाओं के लिए पर्यावरणीय स्वीकृति दिए जाने से पहले राज्य प्रदूषण नियंत्रण बोर्ड द्वारा जन सुनवाई (Public Hearing) कराना अनिवार्य है।",
+          "is_correct": false
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one"
+        },
+        {
+          "key": "B",
+          "text": "Only two"
+        },
+        {
+          "key": "C",
+          "text": "All three"
+        },
+        {
+          "key": "D",
+          "text": "None"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "केवल एक"
+        },
+        {
+          "key": "B",
+          "text": "केवल दो"
+        },
+        {
+          "key": "C",
+          "text": "सभी तीन"
+        },
+        {
+          "key": "D",
+          "text": "कोई भी नहीं"
+        }
+      ],
+      "correct_option": "B",
+      "explanation": "Statement 1 is correct: EIA Notifications (1994 and 2006) were issued under Section 3 of the Environment (Protection) Act, 1986. Statement 2 is correct: Category A projects automatically require a full EIA and Central clearance via EAC/MoEFCC, bypassing Stage 1 (Screening) — Screening applies ONLY to Category B projects to divide them into B1 (requires EIA) and B2 (exempt). Statement 3 is incorrect: Category B2 projects are exempt from both the full EIA report and Public Consultation/Hearing.",
+      "explanation_hi": "कथन 1 सही है: EIA अधिसूचनाएँ (1994 एवं 2006) पर्यावरण (संरक्षण) अधिनियम, 1986 की धारा 3 के अंतर्गत जारी की गई हैं। कथन 2 सही है: श्रेणी A की परियोजनाओं के लिए स्वतः ही पूर्ण EIA और MoEFCC की स्वीकृति अनिवार्य होती है, अतः वे स्क्रीनिंग चरण से नहीं गुजरतीं (स्क्रीनिंग केवल श्रेणी B को B1 व B2 में बाँटने के लिए होती है)। कथन 3 गलत है: श्रेणी B2 की परियोजनाओं को पूर्ण EIA रिपोर्ट और जन सुनवाई (Public Hearing) दोनों से छूट प्राप्त होती है।",
+      "selection_tier": "FIFTY_FIFTY",
+      "trap_keywords": [
+        "without undergoing the screening stage",
+        "Category B2 projects",
+        "mandated to undergo a Public Hearing"
+      ],
+      "trap_keywords_hi": [
+        "बिना स्क्रीनिंग चरण से गुजरे",
+        "श्रेणी B2 की परियोजनाओं",
+        "जन सुनवाई... अनिवार्य"
+      ],
+      "peer_accuracy": 38.9,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP"
+      ]
+    },
+    {
+      "id": "7f3c91a0-e4b2-4d85-9a16-5c0e82d40111",
+      "paper_type": "GS_1",
+      "source_type": "STATIC_AROUND_PYQ",
+      "exam_source": "GENERATED",
+      "parent_pyq_id": null,
+      "year": 2026,
+      "subject": "Environment",
+      "subject_slug": "environment-ecology",
+      "theme_slug": "pollution-renewable-energy-esg",
+      "micro_theme_slug": "eia-process",
+      "module_name": "Pollution, Environmental Laws & Clean Energy",
+      "topic": "Environmental Impact Assessment (EIA)",
+      "concept_cluster": "SEIAA Constitution & EIA General Condition",
+      "peripheral_angles": [
+        "Central Government notification of SEIAA under EPA 1986",
+        "General Condition elevating Category B to Category A",
+        "Protected Areas & inter-state boundary trigger"
+      ],
+      "csat_category": null,
+      "question_text": "Consider the following statements with reference to Environmental Clearance authorities under the EIA Notification 2006. Which one of the following is correct in respect of the above statements?",
+      "question_text_hi": "EIA अधिसूचना 2006 के अंतर्गत पर्यावरणीय स्वीकृति प्राधिकरणों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए। उपर्युक्त कथनों के संबंध में निम्नलिखित में से कौन-सा एक सही है?",
+      "statements": [
+        {
+          "id": "1",
+          "text": "Statement-I: The State Environment Impact Assessment Authority (SEIAA), which grants environmental clearance for Category B projects, is constituted independently by the respective State Government without any notification from the Central Government.",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "Statement-II: Under the General Condition of the EIA Notification 2006, a Category B project located within the notified threshold distance of a Protected Area under the Wildlife (Protection) Act, 1972, a Critically Polluted Area, or an inter-state boundary is treated and appraised as a Category A project at the Central level.",
+          "is_correct": true
+        }
+      ],
+      "statements_hi": [
+        {
+          "id": "1",
+          "text": "कथन-I: राज्य पर्यावरण प्रभाव आकलन प्राधिकरण (SEIAA), जो श्रेणी B की परियोजनाओं को पर्यावरणीय स्वीकृति प्रदान करता है, का गठन केंद्र सरकार की किसी अधिसूचना के बिना संबंधित राज्य सरकार द्वारा स्वतंत्र रूप से किया जाता है।",
+          "is_correct": false
+        },
+        {
+          "id": "2",
+          "text": "कथन-II: EIA अधिसूचना 2006 की 'सामान्य शर्त' (General Condition) के अंतर्गत, वन्यजीव (संरक्षण) अधिनियम, 1972 के तहत अधिसूचित संरक्षित क्षेत्र, अत्यधिक प्रदूषित क्षेत्र या अंतर-राज्यीय सीमा की निर्धारित दूरी के भीतर स्थित श्रेणी B की परियोजना को श्रेणी A की परियोजना मानकर केंद्रीय स्तर पर मूल्यांकित किया जाता है।",
+          "is_correct": true
+        }
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Both Statement-I and Statement-II are correct and Statement-II is the correct explanation for Statement-I"
+        },
+        {
+          "key": "B",
+          "text": "Both Statement-I and Statement-II are correct and Statement-II is not the correct explanation for Statement-I"
+        },
+        {
+          "key": "C",
+          "text": "Statement-I is correct but Statement-II is incorrect"
+        },
+        {
+          "key": "D",
+          "text": "Statement-I is incorrect but Statement-II is correct"
+        }
+      ],
+      "options_hi": [
+        {
+          "key": "A",
+          "text": "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या है"
+        },
+        {
+          "key": "B",
+          "text": "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या नहीं है"
+        },
+        {
+          "key": "C",
+          "text": "कथन-I सही है किंतु कथन-II गलत है"
+        },
+        {
+          "key": "D",
+          "text": "कथन-I गलत है किंतु कथन-II सही है"
+        }
+      ],
+      "correct_option": "D",
+      "explanation": "Statement-I is incorrect: under Section 3(3) of the Environment (Protection) Act, 1986 and the EIA Notification 2006, the SEIAA is constituted by the CENTRAL Government (MoEFCC) in consultation with the respective State Government — not independently by the State Government. Statement-II is correct: the General Condition elevates any Category B project situated within the notified proximity of a Protected Area (WPA 1972), Critically Polluted Area, Eco-Sensitive Area, or inter-state/international boundary to Category A for Central appraisal.",
+      "explanation_hi": "कथन-I गलत है: पर्यावरण (संरक्षण) अधिनियम, 1986 की धारा 3(3) और EIA अधिसूचना 2006 के तहत, SEIAA का गठन संबंधित राज्य सरकार के परामर्श से केंद्र सरकार (MoEFCC) द्वारा अधिसूचित किया जाता है, न कि राज्य सरकार द्वारा स्वतंत्र रूप से। कथन-II सही है: 'सामान्य शर्त' (General Condition) के तहत संरक्षित क्षेत्र (WPA 1972), अत्यधिक प्रदूषित क्षेत्र, इको-सेंसिटिव क्षेत्र या अंतर-राज्यीय/अंतर्राष्ट्रीय सीमा की निर्धारित दूरी के भीतर आने वाली श्रेणी B की परियोजना को केंद्रीय मूल्यांकन हेतु श्रेणी A माना जाता है।",
+      "selection_tier": "BOUNCER",
+      "trap_keywords": [
+        "constituted independently by the respective State Government",
+        "without any notification from the Central Government"
+      ],
+      "trap_keywords_hi": [
+        "संबंधित राज्य सरकार द्वारा स्वतंत्र रूप से",
+        "केंद्र सरकार की किसी अधिसूचना के बिना"
+      ],
+      "peer_accuracy": 31.7,
+      "created_at": "2026-12-28T10:00:00Z",
+      "question_number": null,
+      "official_key_status": "PROVISIONAL",
+      "signal_tags": [
+        "FACT_DATA_SWAP_TRAP",
+        "CONTRAST_FLAWED_REASON"
+      ]
+    }
+  ]
+}
