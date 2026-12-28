@@ -28,6 +28,10 @@ import {
   buildPinDropChallenges,
   type PinDropChallenge,
 } from '@/lib/mappingData';
+import {
+  getQuestionBadgeClasses,
+  getQuestionSourceBadge,
+} from '@/lib/questionBadge';
 import { formatQuestionForDisplay } from '@/lib/questionFormatter';
 import {
   recordGuestAttempt,
@@ -61,6 +65,8 @@ function isPairMatchQuestion(q: Question): boolean {
     .join(' ')
     .toLowerCase();
 
+  const resolvedYear = q.exam_year ?? q.year ?? null;
+
   return (
     hay.includes('how many of the above pairs') ||
     hay.includes('pairs given above') ||
@@ -68,7 +74,9 @@ function isPairMatchQuestion(q: Question): boolean {
     hay.includes('only one pair') ||
     hay.includes('only two pairs') ||
     hay.includes('only three pairs') ||
-    (typeof q.exam_year === 'number' && q.exam_year >= 2023)
+    (q.source_type === 'PYQ_15YR' &&
+      typeof resolvedYear === 'number' &&
+      resolvedYear >= 2023)
   );
 }
 
@@ -751,15 +759,32 @@ export default function MapQuizEngine({
                   <span className="font-semibold text-[#14532D] dark:text-[#6EE7B7]">
                     Q {mcqIndex + 1} / {activeMcqPool.length}
                   </span>
-                  {activeMcq.exam_year ? (
-                    <span className="rounded bg-[#B45309]/12 px-1.5 py-0.5 text-[10px] font-bold text-[#B45309] dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
-                      UPSC {activeMcq.exam_year}
-                    </span>
-                  ) : (
-                    <span className="rounded bg-[#EDE6D6] px-1.5 py-0.5 text-[10px] font-semibold text-[#1A1815] dark:bg-[#26231E] dark:text-[#E5DFD3]">
-                      {pairMatchOnly ? 'PAIR-MATCH' : 'SPATIAL DRILL'}
-                    </span>
-                  )}
+                  {(() => {
+                    const badge = getQuestionSourceBadge({
+                      source_type: activeMcq.source_type,
+                      exam_year: activeMcq.exam_year,
+                      year: activeMcq.year,
+                      lang,
+                    });
+                    if (badge) {
+                      return (
+                        <span
+                          className={getQuestionBadgeClasses(
+                            badge.isOfficialPyq
+                          )}
+                        >
+                          {badge.isOfficialPyq
+                            ? badge.label
+                            : badge.compactLabel}
+                        </span>
+                      );
+                    }
+                    return (
+                      <span className={getQuestionBadgeClasses(false)}>
+                        {pairMatchOnly ? 'PAIR-MATCH' : 'SPATIAL DRILL'}
+                      </span>
+                    );
+                  })()}
                 </div>
 
               <div

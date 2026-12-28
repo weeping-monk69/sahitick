@@ -32,6 +32,10 @@ import {
   type PaidPlanTier,
 } from '@/lib/accessControl';
 import { uiCopy } from '@/lib/i18n/uiCopy';
+import {
+  getQuestionBadgeClasses,
+  getQuestionSourceBadge,
+} from '@/lib/questionBadge';
 import { formatQuestionForDisplay } from '@/lib/questionFormatter';
 import {
   getActiveProfile,
@@ -735,13 +739,22 @@ export default function TestHub({
                 <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6] px-2 py-0.5 font-medium text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
                   {currentQuestion.subject} • {currentQuestion.topic}
                 </span>
-                <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 font-mono text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
-                  {currentQuestion.source_type === 'PYQ_15YR'
-                    ? `UPSC CSE ${currentQuestion.year ?? ''} Verbatim`
-                    : currentQuestion.source_type === 'STATIC_AROUND_PYQ'
-                      ? 'Around-PYQ Satellite'
-                      : 'Weekly CA Linkage'}
-                </span>
+                {(() => {
+                  const badge = getQuestionSourceBadge({
+                    source_type: currentQuestion.source_type,
+                    exam_year: currentQuestion.exam_year,
+                    year: currentQuestion.year,
+                    lang,
+                  });
+                  if (!badge) return null;
+                  return (
+                    <span
+                      className={getQuestionBadgeClasses(badge.isOfficialPyq)}
+                    >
+                      {badge.label}
+                    </span>
+                  );
+                })()}
                 <span
                   className={`rounded-md px-2 py-0.5 font-mono font-medium ${
                     currentQuestion.selection_tier === 'MUST_DO'
@@ -762,7 +775,8 @@ export default function TestHub({
                   <Link2 className="mt-0.5 h-4 w-4 shrink-0" />
                   <div>
                     <span className="font-semibold">
-                      Anchored to UPSC CSE {parentPyq.year} PYQ:
+                      Anchored to UPSC CSE{' '}
+                      {parentPyq.exam_year ?? parentPyq.year ?? ''} PYQ:
                     </span>{' '}
                     {parentPyq.topic} ({parentPyq.concept_cluster})
                   </div>

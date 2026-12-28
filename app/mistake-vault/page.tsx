@@ -36,6 +36,10 @@ import { SignalPill } from '@/components/signals/SignalPill';
 import { QUIZ_IDS, SEED_QUESTIONS, SEED_QUIZZES } from '@/data/seed_data';
 import { canAccessMistakeVault } from '@/lib/accessControl';
 import {
+  getQuestionBadgeClasses,
+  getQuestionSourceBadge,
+} from '@/lib/questionBadge';
+import {
   buildDemoDiagnosticAttempt,
   createFixMyLeaksQuiz,
   DEMO_ATTEMPT_ID,
@@ -1279,6 +1283,24 @@ export default function MistakeVaultPage() {
                                         <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
                                           {question.subject} · {question.topic}
                                         </span>
+                                        {(() => {
+                                          const badge = getQuestionSourceBadge({
+                                            source_type: question.source_type,
+                                            exam_year: question.exam_year,
+                                            year: question.year,
+                                            lang,
+                                          });
+                                          if (!badge) return null;
+                                          return (
+                                            <span
+                                              className={getQuestionBadgeClasses(
+                                                badge.isOfficialPyq
+                                              )}
+                                            >
+                                              {badge.compactLabel}
+                                            </span>
+                                          );
+                                        })()}
                                         <span className="inline-flex items-center gap-1 rounded-md border border-[#B91C1C]/25 bg-[#B91C1C]/[0.07] px-2 py-0.5 font-semibold text-[#991B1B] dark:border-[#E06C65]/30 dark:bg-[#E06C65]/12 dark:text-[#F2ABA6]">
                                           <AlertCircle className="h-3 w-3" />
                                           {mistakeMeta.shortLabel}
@@ -1601,8 +1623,10 @@ export default function MistakeVaultPage() {
                                         <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#34A876]">
                                           <GitBranch className="h-3.5 w-3.5" />
                                           Linked Parent UPSC PYQ (
-                                          {parentPyq.year ?? 'Archive'}) —{' '}
-                                          {parentPyq.topic}
+                                          {parentPyq.exam_year ??
+                                            parentPyq.year ??
+                                            'Archive'}
+                                          ) — {parentPyq.topic}
                                         </div>
                                         <p className="mt-1 text-xs text-[#1A1815] dark:text-[#E5DFD3]">
                                           {parentPyq.question_text}

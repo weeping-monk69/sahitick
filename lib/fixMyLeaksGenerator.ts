@@ -19,6 +19,8 @@ export type LeakPoolQuestion = Pick<
   Question,
   | 'id'
   | 'source_type'
+  | 'year'
+  | 'exam_year'
   | 'concept_cluster'
   | 'subject'
   | 'selection_tier'
@@ -247,7 +249,7 @@ export async function createFixMyLeaksQuizForUser(
   const { data: poolData, error: poolError } = await admin
     .from('questions')
     .select(
-      'id, source_type, concept_cluster, subject, selection_tier, trap_keywords, paper_type, micro_theme_id'
+      'id, source_type, year, exam_year, concept_cluster, subject, selection_tier, trap_keywords, paper_type, micro_theme_id'
     )
     .eq('paper_type', 'GS_1')
     .limit(2500);

@@ -154,7 +154,8 @@ export default function PracticeRevealPanel({
             {parentPyq ? (
               <p className="opacity-90">
                 <strong>
-                  UPSC {parentPyq.exam_source} {parentPyq.year ?? ''}
+                  UPSC {parentPyq.exam_source}{' '}
+                  {parentPyq.exam_year ?? parentPyq.year ?? ''}
                 </strong>{' '}
                 — {parentPyq.topic} ({parentPyq.concept_cluster})
               </p>

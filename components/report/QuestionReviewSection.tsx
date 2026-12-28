@@ -16,6 +16,10 @@ import {
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import TrapHighlighter from '@/components/quiz/TrapHighlighter';
 import { SignalPill } from '@/components/signals/SignalPill';
+import {
+  getQuestionBadgeClasses,
+  getQuestionSourceBadge,
+} from '@/lib/questionBadge';
 import { formatQuestionForDisplay } from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import { getQuestionSignals } from '@/lib/signals';
@@ -40,13 +44,6 @@ interface QuestionReviewSectionProps {
   tierFilter: 'ALL' | SelectionTier;
   onTierFilterChange: (val: 'ALL' | SelectionTier) => void;
 }
-
-const SOURCE_LABELS: Record<Question['source_type'], string> = {
-  PYQ_15YR: 'Verbatim PYQ',
-  STATIC_AROUND_PYQ: 'Around-PYQ Static',
-  WEEKLY_CA: 'Weekly CA Linkage',
-  REF_STYLE_ONLY: 'UPSC Pattern',
-};
 
 function getTierBadgeClasses(tier: SelectionTier): string {
   if (tier === 'MUST_DO') {
@@ -288,10 +285,25 @@ export default function QuestionReviewSection({
                     <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-slate-300">
                       {question.subject} • {question.topic}
                     </span>
-                    <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-300">
-                      {SOURCE_LABELS[question.source_type]}
-                      {question.year ? ` (${question.year})` : ''}
-                    </span>
+                    {(() => {
+                      const badge = getQuestionSourceBadge({
+                        source_type: question.source_type,
+                        exam_year: question.exam_year,
+                        year: question.year,
+                        lang,
+                      });
+                      if (!badge) return null;
+                      return (
+                        <span
+                          className={getQuestionBadgeClasses(
+                            badge.isOfficialPyq,
+                            'slate'
+                          )}
+                        >
+                          {badge.compactLabel}
+                        </span>
+                      );
+                    })()}
                     <span
                       className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${getTierBadgeClasses(
                         question.selection_tier
@@ -569,8 +581,9 @@ export default function QuestionReviewSection({
                     <div className="rounded-xl border border-indigo-500/30 bg-indigo-950/20 p-3.5">
                       <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-300">
                         <GitBranch className="h-3.5 w-3.5" />
-                        Linked Parent UPSC CSE PYQ ({parentPyq.year ?? 'Archive'}
-                        ) — {parentPyq.topic}
+                        Linked Parent UPSC CSE PYQ (
+                        {parentPyq.exam_year ?? parentPyq.year ?? 'Archive'}) —{' '}
+                        {parentPyq.topic}
                       </div>
                       <p className="mt-1 text-xs text-slate-300">
                         {parentPyq.question_text}{' '}

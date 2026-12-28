@@ -27,6 +27,10 @@ import {
   SELECTION_VERDICT_META,
   type DiagnosticEngineOutput,
 } from '@/lib/diagnosticEngine';
+import {
+  getQuestionBadgeClasses,
+  getQuestionSourceBadge,
+} from '@/lib/questionBadge';
 import { formatQuestionForDisplay } from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { MistakeCategory, Question } from '@/types/diagnostic';
@@ -430,15 +434,24 @@ export default function InlineAuditReport({
                         Picked {res.telemetry.selected_option} · Key: {q.correct_option}
                       </span>
                     )}
-                    {q.source_type === 'PYQ_15YR' ? (
-                      <span className="rounded border border-[#B45309]/35 bg-[#B45309]/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#B45309] dark:border-[#D99B43]/40 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
-                        UPSC {q.exam_year ?? q.year ?? 'PYQ'}
-                      </span>
-                    ) : (
-                      <span className="rounded bg-[#EDE6D6] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#1A1815] dark:bg-[#26231E] dark:text-[#E5DFD3]">
-                        SAHITICK MOCK
-                      </span>
-                    )}
+                    {(() => {
+                      const badge = getQuestionSourceBadge({
+                        source_type: q.source_type,
+                        exam_year: q.exam_year,
+                        year: q.year,
+                        lang,
+                      });
+                      if (!badge) return null;
+                      return (
+                        <span
+                          className={getQuestionBadgeClasses(
+                            badge.isOfficialPyq
+                          )}
+                        >
+                          {badge.compactLabel}
+                        </span>
+                      );
+                    })()}
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {res.mistake_category && (

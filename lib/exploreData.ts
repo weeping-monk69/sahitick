@@ -569,9 +569,13 @@ export async function fetchMicroThemeQuestions(
         if (modeFilter === 'PYQ') {
           query = query.eq('source_type', 'PYQ_15YR');
           if (yearFilter === 'PRE_2020') {
-            query = query.lt('exam_year', RECENT_PYQ_MIN_YEAR);
+            query = query.or(
+              `exam_year.lt.${RECENT_PYQ_MIN_YEAR},and(exam_year.is.null,year.lt.${RECENT_PYQ_MIN_YEAR})`
+            );
           } else if (typeof yearFilter === 'number') {
-            query = query.eq('exam_year', yearFilter);
+            query = query.or(
+              `exam_year.eq.${yearFilter},and(exam_year.is.null,year.eq.${yearFilter})`
+            );
           }
         } else if (modeFilter === 'MOCK') {
           query = query.neq('source_type', 'PYQ_15YR');
@@ -582,8 +586,11 @@ export async function fetchMicroThemeQuestions(
           .limit(60);
 
         if (!error && Array.isArray(data)) {
+          const sortedSupabase = [...(data as Question[])].sort(
+            (a, b) => (b.exam_year ?? b.year ?? 0) - (a.exam_year ?? a.year ?? 0)
+          );
           return {
-            questions: data as Question[],
+            questions: sortedSupabase,
             source: 'supabase',
           };
         }
@@ -608,7 +615,7 @@ export async function fetchMicroThemeQuestions(
         : allLocal;
 
   const sorted = [...filtered]
-    .sort((a, b) => (b.exam_year ?? 0) - (a.exam_year ?? 0))
+    .sort((a, b) => (b.exam_year ?? b.year ?? 0) - (a.exam_year ?? a.year ?? 0))
     .slice(0, 60);
 
   return {
@@ -639,9 +646,13 @@ export async function fetchThemeQuestions(
         if (modeFilter === 'PYQ') {
           query = query.eq('source_type', 'PYQ_15YR');
           if (yearFilter === 'PRE_2020') {
-            query = query.lt('exam_year', RECENT_PYQ_MIN_YEAR);
+            query = query.or(
+              `exam_year.lt.${RECENT_PYQ_MIN_YEAR},and(exam_year.is.null,year.lt.${RECENT_PYQ_MIN_YEAR})`
+            );
           } else if (typeof yearFilter === 'number') {
-            query = query.eq('exam_year', yearFilter);
+            query = query.or(
+              `exam_year.eq.${yearFilter},and(exam_year.is.null,year.eq.${yearFilter})`
+            );
           }
         } else if (modeFilter === 'MOCK') {
           query = query.neq('source_type', 'PYQ_15YR');
@@ -652,8 +663,11 @@ export async function fetchThemeQuestions(
           .limit(100);
 
         if (!error && Array.isArray(data)) {
+          const sortedSupabase = [...(data as Question[])].sort(
+            (a, b) => (b.exam_year ?? b.year ?? 0) - (a.exam_year ?? a.year ?? 0)
+          );
           return {
-            questions: data as Question[],
+            questions: sortedSupabase,
             source: 'supabase',
           };
         }
@@ -678,7 +692,7 @@ export async function fetchThemeQuestions(
         : allLocal;
 
   const sorted = [...filtered]
-    .sort((a, b) => (b.exam_year ?? 0) - (a.exam_year ?? 0))
+    .sort((a, b) => (b.exam_year ?? b.year ?? 0) - (a.exam_year ?? a.year ?? 0))
     .slice(0, 100);
 
   return {

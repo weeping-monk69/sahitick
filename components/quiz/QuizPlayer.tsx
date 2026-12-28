@@ -23,6 +23,10 @@ import { useLanguage } from '@/components/i18n/LanguageProvider';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { submitQuizAttempt } from '@/lib/attemptStore';
 import { uiCopy } from '@/lib/i18n/uiCopy';
+import {
+  getQuestionBadgeClasses,
+  getQuestionSourceBadge,
+} from '@/lib/questionBadge';
 import { formatQuestionForDisplay } from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { OptionKey, Question, Quiz, RoundTag } from '@/types/diagnostic';
@@ -368,12 +372,22 @@ export default function QuizPlayer({
                   <span className="hidden rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] sm:inline-block">
                     {currentQuestion.topic}
                   </span>
-                  {currentQuestion.source_type === 'PYQ_15YR' &&
-                    currentQuestion.year && (
-                      <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6] px-2 py-0.5 font-mono text-[10px] font-medium text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
-                        CSE {currentQuestion.year}
+                  {(() => {
+                    const badge = getQuestionSourceBadge({
+                      source_type: currentQuestion.source_type,
+                      exam_year: currentQuestion.exam_year,
+                      year: currentQuestion.year,
+                      lang,
+                    });
+                    if (!badge) return null;
+                    return (
+                      <span
+                        className={getQuestionBadgeClasses(badge.isOfficialPyq)}
+                      >
+                        {badge.label}
                       </span>
-                    )}
+                    );
+                  })()}
                 </div>
 
                 <div className="flex items-center gap-2">

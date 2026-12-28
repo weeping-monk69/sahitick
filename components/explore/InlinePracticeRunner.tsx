@@ -29,6 +29,10 @@ import {
   recordGuestAttempt,
   shouldTriggerGuestSignInGate,
 } from '@/lib/guestGate';
+import {
+  getQuestionBadgeClasses,
+  getQuestionSourceBadge,
+} from '@/lib/questionBadge';
 import { formatQuestionForDisplay } from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { Question } from '@/types/diagnostic';
@@ -377,15 +381,24 @@ function InlinePracticeRunnerCore({
                     <span className="rounded-md border border-[#14532D]/30 bg-[#14532D]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#14532D] tabular-nums dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                       Q {telemetry.currentIndex + 1} / {session.questions.length}
                     </span>
-                    {currentQuestion.source_type === 'PYQ_15YR' ? (
-                      <span className="rounded-md border border-[#B45309]/40 bg-[#B45309]/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[#B45309] dark:border-[#D99B43]/45 dark:bg-[#D99B43]/18 dark:text-[#D99B43]">
-                        UPSC {currentQuestion.exam_year ?? currentQuestion.year ?? 'PYQ'}
-                      </span>
-                    ) : (
-                      <span className="rounded-md border border-[#14532D]/30 bg-[#EDE6D6] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[#1A1815] dark:border-[#34A876]/35 dark:bg-[#26231E] dark:text-[#E5DFD3]">
-                        SAHITICK MOCK
-                      </span>
-                    )}
+                    {(() => {
+                      const badge = getQuestionSourceBadge({
+                        source_type: currentQuestion.source_type,
+                        exam_year: currentQuestion.exam_year,
+                        year: currentQuestion.year,
+                        lang,
+                      });
+                      if (!badge) return null;
+                      return (
+                        <span
+                          className={getQuestionBadgeClasses(
+                            badge.isOfficialPyq
+                          )}
+                        >
+                          {badge.compactLabel}
+                        </span>
+                      );
+                    })()}
                     <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
                       {currentQuestion.topic}
                     </span>
