@@ -37,7 +37,7 @@ import {
   findLinkedRiversForLocation,
   isMustMemorizeLocation,
 } from '@/lib/atlasMnemonics';
-import { getSubCategorySwatchColor } from '@/lib/atlasPalette';
+import { getSubCategorySwatchColor, isRiverFeature } from '@/lib/atlasPalette';
 import {
   extractStatesForLocation,
   getAtlasSystemById,
@@ -822,6 +822,46 @@ export default function MappingHubClient() {
     [visibleLocations, spatialOrder, workspaceMode]
   );
 
+  // Always-on connected base river network for Explore (hydrology/basin views), Guided Tours & Recall Mode
+  // Prevents floating tributary stubs or missing parent mainstems across all decks & filters.
+  const { baseRiverNetwork, confluencePoints } = useMemo(() => {
+    const regionLocs = locations.filter((l) => l.region === mapRegion);
+    const confluences = regionLocs.filter(
+      (l) => l.sub_category === 'rivers' && !l.geojson_path
+    );
+
+    const shouldShowBaseHydrology =
+      workspaceMode === 'RECALL' ||
+      isTourActive ||
+      isSystemActive ||
+      activeLayers.has('rivers') ||
+      activeLayers.has('world_rivers_lakes') ||
+      activeLayers.has('dams_reservoirs') ||
+      activeLayers.has('lakes') ||
+      activeLayers.has('ports_waterways');
+
+    if (!shouldShowBaseHydrology) {
+      return { baseRiverNetwork: [], confluencePoints: confluences };
+    }
+
+    const rivers = regionLocs.filter(
+      (l) =>
+        isRiverFeature(l) &&
+        Boolean(l.geojson_path) &&
+        (l.geojson_path?.type === 'LineString' ||
+          l.geojson_path?.type === 'MultiLineString')
+    );
+
+    return { baseRiverNetwork: rivers, confluencePoints: confluences };
+  }, [
+    locations,
+    mapRegion,
+    workspaceMode,
+    isTourActive,
+    isSystemActive,
+    activeLayers,
+  ]);
+
   // Linked questions for PYQ Map Quiz (Mode B)
   const regionLinkedQuestions = useMemo(() => {
     const allowedQIds = new Set<string>();
@@ -1525,7 +1565,7 @@ export default function MappingHubClient() {
       : workspaceMode === 'RECALL'
         ? recallSubTab === 'ORDER_DRILL' && orderDrillOverlay
           ? `order:${orderDrillOverlay.axis}:${orderDrillOverlay.candidates.map((c) => c.loc.id).join(',')}`
-          : `recall:${recallSubTab}:${atlasTab}:${worldContinent}:${newsScope}:${quizPillar}:${pyqOnly}:${mustMemorizeOnly}:${recallDeck.length}`
+          : `recall:${recallSubTab}:${atlasTab}:${worldContinent}:${newsScope}:${quizPillar}:${pyqOnly}:${mustMemorizeOnly}:${recallDeck.length}:${recallShowTargetHighlight ? 'hl' : 'tap'}`
         : `explore:${mapRegion}:${atlasTab === 'world' ? worldContinent : atlasTab === 'news' ? newsScope : 'india'}:${[...activeLayerArray].sort().join(',')}:${pyqOnly}:${mustMemorizeOnly}:${searchQuery.trim().toLowerCase()}`;
 
   const isFlashcardActive =
@@ -1774,6 +1814,8 @@ export default function MappingHubClient() {
               }
               filterKey={activeFilterKey}
               locations={visibleLocations}
+              baseRiverNetwork={baseRiverNetwork}
+              confluencePoints={confluencePoints}
               selectedLocationId={
                 workspaceMode === 'EXPLORE'
                   ? selectedLocation?.id ?? null

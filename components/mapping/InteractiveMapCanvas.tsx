@@ -32,12 +32,17 @@ import {
   SEMANTIC_COLORS,
 } from '@/lib/atlasPalette';
 import {
+  buildConnectedRiverNetwork,
   computeLineLabelPlacement,
+  computeNearestPinDistanceDeg,
   computePolygonLabelCenter,
   extractOuterIndiaBoundaryLines,
+  findJunctionConnectedRiverIds,
   smoothGeoJsonToLatLngs,
+  type ConnectedRiverGeometry,
   type IndiaStatesFeatureCollection,
   type LatLngTuple,
+  type RiverFlowTier,
 } from '@/lib/geoSmoothing';
 import {
   computeSpatialOrderRanks,
@@ -120,6 +125,10 @@ export interface InteractiveMapCanvasProps {
   worldContinent?: WorldContinent;
   filterKey?: string;
   locations: MapLocationWithQuestions[];
+  /** Full connected river polylines for active region — always rendered cleanly underneath Explore, Tour & Recall */
+  baseRiverNetwork?: MapLocationWithQuestions[];
+  /** Confluence point pins (e.g., Panch Prayag) used to mathematically anchor river junctions */
+  confluencePoints?: MapLocationWithQuestions[];
   selectedLocationId: string | null;
   focusTarget?: MapFocusTarget | null;
   mapStyle?: BasemapStyle;
@@ -411,6 +420,8 @@ function createAtlasPinIcon(params: {
   isCurrentAffairs: boolean;
   rankNumber?: number;
   quizState: 'correct' | 'wrong' | null;
+  compactCluster?: boolean;
+  isTapMapNeutral?: boolean;
 }): L.DivIcon {
   const {
     subCategory,
@@ -425,6 +436,8 @@ function createAtlasPinIcon(params: {
     isCurrentAffairs,
     rankNumber,
     quizState,
+    compactCluster = false,
+    isTapMapNeutral = false,
   } = params;
 
   const pinBg = isRecallTarget
@@ -437,12 +450,56 @@ function createAtlasPinIcon(params: {
           ? '#57534E'
           : color;
 
-  const baseSize = isRecallTarget ? 34 : isSelected || quizState ? 31 : 26;
+  // Compact open-center reticle for tight clusters (e.g. Panch Prayag) so the two meeting rivers stay 100% visible!
+  if (isRecallTarget && compactCluster) {
+    const reticleSize = 24;
+    const html = `
+      <div class="atlas-pin-wrap" style="position:relative;width:${reticleSize}px;height:${reticleSize}px;display:flex;align-items:center;justify-content:center;">
+        <span class="atlas-recall-pulse-tight"></span>
+        <span class="atlas-recall-pulse-tight atlas-recall-pulse-delayed"></span>
+        <div class="atlas-pin-body" style="position:relative;width:${reticleSize}px;height:${reticleSize}px;border-radius:9999px;background:rgba(245,158,11,0.18);border:3px solid #D97706;box-shadow:0 0 0 2px rgba(251,248,241,0.92), 0 3px 10px rgba(180,83,9,0.45);display:flex;align-items:center;justify-content:center;">
+          <span style="width:6px;height:6px;border-radius:9999px;background:#B45309;border:1px solid #FBF8F1;"></span>
+        </div>
+      </div>
+    `;
+    return L.divIcon({
+      className: 'sahitick-map-pin',
+      html,
+      iconSize: [reticleSize, reticleSize],
+      iconAnchor: [reticleSize / 2, reticleSize / 2],
+    });
+  }
+
+  // Compact non-overlapping pins for Tap-on-Map neutral dots & non-active pins inside tight clusters
+  if (
+    !isRecallTarget &&
+    !isSelected &&
+    !quizState &&
+    (compactCluster || isTapMapNeutral)
+  ) {
+    const dotSize = isTapMapNeutral ? 18 : 16;
+    const borderRadius = isPass ? '5px' : '9999px';
+    const html = `
+      <div class="atlas-pin-wrap" style="position:relative;width:${dotSize}px;height:${dotSize}px;display:flex;align-items:center;justify-content:center;">
+        <div class="atlas-pin-body" style="position:relative;width:${dotSize}px;height:${dotSize}px;border-radius:${borderRadius};background:${pinBg};border:2px solid #FBF8F1;box-shadow:0 2px 6px rgba(26,24,21,0.36);display:flex;align-items:center;justify-content:center;">
+          <span style="width:4px;height:4px;border-radius:9999px;background:#FBF8F1;opacity:0.9;"></span>
+        </div>
+      </div>
+    `;
+    return L.divIcon({
+      className: 'sahitick-map-pin',
+      html,
+      iconSize: [dotSize, dotSize],
+      iconAnchor: [dotSize / 2, dotSize / 2],
+    });
+  }
+
+  const baseSize = isRecallTarget ? 29 : isSelected || quizState ? 29 : 25;
   const svg = getPinSvgGlyph(subCategory, isPass, isPeakOrGlacier);
 
   const pulseRing = isRecallTarget
-    ? `<span class="atlas-recall-pulse"></span>
-       <span class="atlas-recall-pulse atlas-recall-pulse-delayed"></span>`
+    ? `<span class="atlas-recall-pulse-tight"></span>
+       <span class="atlas-recall-pulse-tight atlas-recall-pulse-delayed"></span>`
     : isCurrentAffairs && !isLocked && !quizState
       ? `<span class="atlas-ca-pulse" style="border-color:${pinBg};"></span>
          <span class="atlas-ca-pulse atlas-ca-pulse-delayed" style="border-color:${pinBg};"></span>`
@@ -450,11 +507,11 @@ function createAtlasPinIcon(params: {
 
   const selectedHalo =
     isSelected || quizState || isRecallTarget
-      ? `<span style="position:absolute;inset:-6px;border-radius:9999px;border:2.5px solid ${pinBg};opacity:0.62;pointer-events:none;"></span>`
+      ? `<span style="position:absolute;inset:-4px;border-radius:9999px;border:2px solid ${pinBg};opacity:0.65;pointer-events:none;"></span>`
       : '';
 
   const pyqDot =
-    isPyqHotspot && !quizState && !isRecallTarget
+    isPyqHotspot && !quizState && !isRecallTarget && !compactCluster
       ? `<span title="UPSC PYQ" style="position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:9999px;background:#D97706;border:1.5px solid #FBF8F1;box-shadow:0 1px 4px rgba(180,83,9,0.7);"></span>`
       : '';
 
@@ -856,15 +913,26 @@ function MapViewportController({
         : 48;
 
     if (bounds && locations.length >= 2) {
+      const styleMaxZoom = BASEMAP_CONFIG[mapStyle].maxZoom;
+      const spanDeg = Math.max(
+        bounds.getNorth() - bounds.getSouth(),
+        bounds.getEast() - bounds.getWest()
+      );
+      const adaptiveMaxZoom =
+        region === 'world'
+          ? worldContinent && worldContinent !== 'all'
+            ? 5.5
+            : 4.5
+          : spanDeg < 1.8
+            ? Math.min(9.5, styleMaxZoom)
+            : spanDeg < 3.6
+              ? Math.min(8.2, styleMaxZoom)
+              : 6;
+
       map.flyToBounds(bounds, {
         paddingTopLeft: [48, 76],
         paddingBottomRight: [padRight, padBottom],
-        maxZoom:
-          region === 'world'
-            ? worldContinent && worldContinent !== 'all'
-              ? 5.5
-              : 4.5
-            : 6,
+        maxZoom: adaptiveMaxZoom,
         duration: 0.75,
         easeLinearity: 0.25,
       });
@@ -875,7 +943,7 @@ function MapViewportController({
         map.flyToBounds(pathBounds, {
           paddingTopLeft: [56, 80],
           paddingBottomRight: [padRight, padBottom],
-          maxZoom: 7,
+          maxZoom: Math.min(8.2, BASEMAP_CONFIG[mapStyle].maxZoom),
           duration: 0.75,
           easeLinearity: 0.25,
         });
@@ -922,10 +990,20 @@ function MapViewportController({
     if (loc?.geojson_path) {
       const pathBounds = computeSingleLocationBounds(loc);
       if (pathBounds) {
+        const spanDeg = Math.max(
+          pathBounds.getNorth() - pathBounds.getSouth(),
+          pathBounds.getEast() - pathBounds.getWest()
+        );
+        const lineMaxZoom =
+          spanDeg < 1.5
+            ? Math.min(8.8, styleMaxZoom)
+            : spanDeg < 3.2
+              ? Math.min(7.8, styleMaxZoom)
+              : Math.min(7, styleMaxZoom);
         map.flyToBounds(pathBounds, {
           paddingTopLeft: [56, 80],
           paddingBottomRight: [padRight, padBottom],
-          maxZoom: Math.min(7, styleMaxZoom),
+          maxZoom: lineMaxZoom,
           duration,
           easeLinearity: 0.25,
         });
@@ -933,13 +1011,50 @@ function MapViewportController({
       }
     }
 
-    const targetZoom = Math.min(focusTarget.zoom, styleMaxZoom);
-    const latOffset = hasBottomRecallBar ? -1.15 : 0;
-    map.flyTo([focusTarget.lat + latOffset, focusTarget.lng], targetZoom, {
+    // Smart tight-cluster auto-zoom: when neighboring pins are < 1.2° away (e.g. Panch Prayag),
+    // automatically zoom closer so junctions & meeting rivers read crisply without overlap!
+    const nearestDeg = computeNearestPinDistanceDeg(
+      focusTarget.lat,
+      focusTarget.lng,
+      loc?.id ?? null,
+      locations
+    );
+    const clusterBoostZoom =
+      nearestDeg < 0.38
+        ? 9.5
+        : nearestDeg < 0.75
+          ? 8.5
+          : nearestDeg < 1.2
+            ? 7.6
+            : focusTarget.zoom;
+
+    const targetZoom = Math.min(
+      Math.max(focusTarget.zoom, clusterBoostZoom),
+      styleMaxZoom
+    );
+
+    // Zoom-accurate vertical projection offset so the pin sits cleanly in the visible
+    // upper-center canvas above the bottom Recall/Tour card at EVERY zoom level (5 -> 12).
+    let targetCenter: LatLngTuple = [focusTarget.lat, focusTarget.lng];
+    if (hasBottomRecallBar) {
+      const projected = map.project(
+        L.latLng(focusTarget.lat, focusTarget.lng),
+        targetZoom
+      );
+      const mapHeight = map.getSize().y || 640;
+      const pixelShiftY = Math.round(Math.min(115, Math.max(70, mapHeight * 0.165)));
+      const shifted = map.unproject(
+        L.point(projected.x, projected.y + pixelShiftY),
+        targetZoom
+      );
+      targetCenter = [shifted.lat, shifted.lng];
+    }
+
+    map.flyTo(targetCenter, targetZoom, {
       duration,
       easeLinearity: 0.25,
     });
-  }, [map, focusTarget, mapStyle, hasBottomRecallBar, hasRightInspector]);
+  }, [map, focusTarget, mapStyle, hasBottomRecallBar, hasRightInspector, locations]);
 
   return null;
 }
@@ -1598,6 +1713,8 @@ export default function InteractiveMapCanvas({
   worldContinent,
   filterKey,
   locations,
+  baseRiverNetwork = [],
+  confluencePoints = [],
   selectedLocationId,
   focusTarget,
   mapStyle = 'parchment',
@@ -1733,6 +1850,7 @@ export default function InteractiveMapCanvas({
   const isOrderDrillActive = Boolean(
     orderDrillOverlay && orderDrillOverlay.candidates.length > 0
   );
+  const isTapMapMode = hideLabelsForQuiz && !recallTargetId && !isOrderDrillActive;
   const suppressTooltips =
     hideLabelsForQuiz || isRecallActive || isOrderDrillActive;
 
@@ -1822,6 +1940,42 @@ export default function InteractiveMapCanvas({
     [locations, spatialOrder, hideLabelsForQuiz, isRecallActive]
   );
 
+  // Build 100% continuous, vertex-snapped & confluence-pinned river network across Explore, Tour & Recall
+  const { mergedRiverPool, connectedRiverMap } = useMemo(() => {
+    const riverById = new Map<string, MapLocationWithQuestions>();
+    const confById = new Map<string, MapLocationWithQuestions>();
+
+    for (const r of baseRiverNetwork) {
+      if (
+        r.geojson_path &&
+        (r.geojson_path.type === 'LineString' ||
+          r.geojson_path.type === 'MultiLineString')
+      ) {
+        riverById.set(r.id, r);
+      }
+    }
+    for (const loc of locations) {
+      if (
+        isRiverFeature(loc) &&
+        loc.geojson_path &&
+        (loc.geojson_path.type === 'LineString' ||
+          loc.geojson_path.type === 'MultiLineString')
+      ) {
+        riverById.set(loc.id, loc);
+      } else if (loc.sub_category === 'rivers' && !loc.geojson_path) {
+        confById.set(loc.id, loc);
+      }
+    }
+    for (const pt of confluencePoints) {
+      confById.set(pt.id, pt);
+    }
+
+    const pool = Array.from(riverById.values());
+    const confluences = Array.from(confById.values());
+    const network = buildConnectedRiverNetwork(pool, confluences);
+    return { mergedRiverPool: pool, connectedRiverMap: network };
+  }, [baseRiverNetwork, locations, confluencePoints]);
+
   // Partition & Chaikin-smooth all vector geometries + compute inline label placements
   const {
     riverFeatures,
@@ -1840,6 +1994,9 @@ export default function InteractiveMapCanvas({
     const rivers: Array<{
       loc: MapLocationWithQuestions;
       positions: LatLngTuple[] | LatLngTuple[][];
+      upstreamLine: LatLngTuple[] | null;
+      downstreamLine: LatLngTuple[] | null;
+      flowTier: RiverFlowTier;
       endpoints: { origin: LatLngTuple; mouth: LatLngTuple } | null;
       palette: ReturnType<typeof getSemanticFeaturePalette>;
     }> = [];
@@ -1883,7 +2040,12 @@ export default function InteractiveMapCanvas({
         isOceanCurrentFeature(loc) ||
         isCoastLineFeature(loc);
 
-      const smoothed = smoothGeoJsonToLatLngs(loc.geojson_path, 2, loc.id);
+      const connectedRiver = isRiverFeature(loc)
+        ? connectedRiverMap.get(loc.id) ?? null
+        : null;
+      const smoothed = connectedRiver
+        ? null
+        : smoothGeoJsonToLatLngs(loc.geojson_path, 2, loc.id);
       const shortText = deriveShortLabel(loc, isHi);
       const defaultTier: 1 | 2 =
         loc.metadata?.label_tier ??
@@ -1907,13 +2069,47 @@ export default function InteractiveMapCanvas({
           tier: defaultTier,
           isPyq: loc.pyq_years.length > 0,
         });
+      } else if (connectedRiver) {
+        rivers.push({
+          loc,
+          positions: connectedRiver.positions,
+          upstreamLine: connectedRiver.isMultiLine
+            ? null
+            : connectedRiver.upstreamLine,
+          downstreamLine: connectedRiver.isMultiLine
+            ? null
+            : connectedRiver.downstreamLine,
+          flowTier: connectedRiver.flowTier,
+          endpoints: connectedRiver.endpoints,
+          palette,
+        });
+        const placement = computeLineLabelPlacement(connectedRiver.primaryLine);
+        const anchorPos = placement?.position ?? [loc.lat, loc.lng];
+        const isTributary = isTributaryRiverFeature(loc);
+        vecAnchors.push({ loc, position: anchorPos, color: palette.badgeColor });
+        labels.push({
+          id: loc.id,
+          loc,
+          position: anchorPos,
+          angleDeg: placement?.angleDeg ?? 0,
+          text: shortText,
+          kind: 'river',
+          color: palette.stroke,
+          tier: isTributary ? 2 : defaultTier,
+          minZoom: isTributary ? 6 : undefined,
+          isPyq: loc.pyq_years.length > 0,
+        });
       } else if (smoothed && smoothed.kind === 'line' && isFlowLine) {
         rivers.push({
           loc,
           positions: smoothed.positions,
-          endpoints: isOceanCurrentFeature(loc) || isCoastLineFeature(loc)
-            ? null
-            : getPathEndpoints(loc.geojson_path),
+          upstreamLine: null,
+          downstreamLine: null,
+          flowTier: 'secondary',
+          endpoints:
+            isOceanCurrentFeature(loc) || isCoastLineFeature(loc)
+              ? null
+              : getPathEndpoints(loc.geojson_path),
           palette,
         });
         const placement = computeLineLabelPlacement(smoothed.primaryLine);
@@ -1982,7 +2178,72 @@ export default function InteractiveMapCanvas({
       hasColdCurrent: coldCurrent,
       hasWaterway: waterway,
     };
-  }, [locations, isHi]);
+  }, [locations, connectedRiverMap, isHi]);
+
+  // Background continuous base river network (renders any connected rivers not in `locations`
+  // so Explore subsets, Guided Tours, and Recall Mode NEVER show floating/disconnected river stubs!)
+  const backgroundBaseRivers = useMemo(() => {
+    if (baseRiverNetwork.length === 0) return [];
+    const activeRiverIds = new Set(riverFeatures.map((r) => r.loc.id));
+    const list: Array<{
+      loc: MapLocationWithQuestions;
+      geom: ConnectedRiverGeometry;
+      palette: ReturnType<typeof getSemanticFeaturePalette>;
+    }> = [];
+    for (const rLoc of baseRiverNetwork) {
+      if (activeRiverIds.has(rLoc.id)) continue;
+      const geom = connectedRiverMap.get(rLoc.id);
+      if (!geom) continue;
+      list.push({
+        loc: rLoc,
+        geom,
+        palette: getSemanticFeaturePalette(rLoc),
+      });
+    }
+    return list;
+  }, [baseRiverNetwork, riverFeatures, connectedRiverMap]);
+
+  // Softly highlight the exact connected mainstem + feeder stream meeting at the active Tour or Recall pin
+  // (Strictly NO text labels or names are ever shown during Recall!)
+  const activeJunctionContext = useMemo(() => {
+    const activeId = recallTargetId ?? activeTourStopId;
+    if (!activeId) {
+      return {
+        primaryIds: new Set<string>(),
+        feederIds: new Set<string>(),
+      };
+    }
+    const targetLoc =
+      locations.find((l) => l.id === activeId) ??
+      confluencePoints.find((c) => c.id === activeId) ??
+      mergedRiverPool.find((r) => r.id === activeId) ??
+      null;
+    return findJunctionConnectedRiverIds(
+      targetLoc,
+      mergedRiverPool,
+      connectedRiverMap
+    );
+  }, [
+    recallTargetId,
+    activeTourStopId,
+    locations,
+    confluencePoints,
+    mergedRiverPool,
+    connectedRiverMap,
+  ]);
+
+  // Precompute nearest-neighbor distance for every point pin so tight clusters (e.g., Panch Prayag)
+  // render with crisp, compact, non-overlapping pins & open-center Amber junction reticles.
+  const pointNearestDistMap = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const pt of pointLocations) {
+      map.set(
+        pt.id,
+        computeNearestPinDistanceDeg(pt.lat, pt.lng, pt.id, pointLocations)
+      );
+    }
+    return map;
+  }, [pointLocations]);
 
   const highlightedLinkedRiverIds = useMemo(
     () => new Set(highlightedLinkedRivers.map((r) => r.id)),
@@ -2007,6 +2268,17 @@ export default function InteractiveMapCanvas({
       shortText: string;
     }> = [];
     for (const rLoc of highlightedLinkedRivers) {
+      const connected = connectedRiverMap.get(rLoc.id);
+      if (connected) {
+        const placement = computeLineLabelPlacement(connected.primaryLine);
+        list.push({
+          loc: rLoc,
+          positions: connected.positions,
+          labelPos: placement?.position ?? [rLoc.lat, rLoc.lng],
+          shortText: deriveShortLabel(rLoc, isHi),
+        });
+        continue;
+      }
       const smoothed = smoothGeoJsonToLatLngs(rLoc.geojson_path, 2, rLoc.id);
       if (!smoothed || smoothed.kind !== 'line') continue;
       const placement = computeLineLabelPlacement(smoothed.primaryLine);
@@ -2018,7 +2290,7 @@ export default function InteractiveMapCanvas({
       });
     }
     return list;
-  }, [highlightedLinkedRivers, allowCorridorGlow, isHi]);
+  }, [highlightedLinkedRivers, allowCorridorGlow, connectedRiverMap, isHi]);
 
   // Smooth linked mountain ranges / hills / plateaus illuminated in warm amber-terracotta halo
   const liveLinkedMountainFeatures = useMemo(() => {
@@ -2220,12 +2492,31 @@ export default function InteractiveMapCanvas({
         .atlas-ca-pulse-delayed {
           animation-delay: 1.1s;
         }
+        @keyframes atlas-radar-ring-tight {
+          0% {
+            transform: scale(0.95);
+            opacity: 0.78;
+          }
+          100% {
+            transform: scale(1.62);
+            opacity: 0;
+          }
+        }
         .atlas-recall-pulse {
           position: absolute;
           inset: -4px;
           border-radius: 9999px;
           border: 2.5px solid #d97706;
           animation: atlas-radar-ring 1.75s cubic-bezier(0.16, 1, 0.3, 1)
+            infinite;
+          pointer-events: none;
+        }
+        .atlas-recall-pulse-tight {
+          position: absolute;
+          inset: -3px;
+          border-radius: 9999px;
+          border: 2px solid #d97706;
+          animation: atlas-radar-ring-tight 1.75s cubic-bezier(0.16, 1, 0.3, 1)
             infinite;
           pointer-events: none;
         }
@@ -2696,6 +2987,115 @@ export default function InteractiveMapCanvas({
           </Pane>
         )}
 
+        {/* PANE 403: Always-On Continuous Connected Base River Network (Explore, Tour & Recall) */}
+        {backgroundBaseRivers.length > 0 && (
+          <Pane name="atlas-base-hydrology" style={{ zIndex: 403 }}>
+            {backgroundBaseRivers.map(({ loc, geom, palette }) => {
+              const isJunctionPrimary = activeJunctionContext.primaryIds.has(loc.id);
+              const isJunctionFeeder = activeJunctionContext.feederIds.has(loc.id);
+              const isJunctionActive = isJunctionPrimary || isJunctionFeeder;
+
+              const upWeight =
+                geom.flowTier === 'mainstem'
+                  ? isJunctionActive
+                    ? 3.1
+                    : 2.1
+                  : geom.flowTier === 'secondary'
+                    ? isJunctionActive
+                      ? 2.6
+                      : 1.65
+                    : isJunctionActive
+                      ? 2.4
+                      : 1.35;
+              const downWeight =
+                geom.flowTier === 'mainstem'
+                  ? isJunctionActive
+                    ? 4.4
+                    : 3.1
+                  : geom.flowTier === 'secondary'
+                    ? isJunctionActive
+                      ? 3.6
+                      : 2.35
+                    : isJunctionActive
+                      ? 3.2
+                      : 1.85;
+
+              const strokeColor = isJunctionPrimary
+                ? '#0284C7'
+                : isJunctionFeeder
+                  ? '#0EA5E9'
+                  : palette.stroke;
+              const baseOpacity = isJunctionActive
+                ? 0.94
+                : isTapMapMode
+                  ? 0.62
+                  : isRecallActive
+                    ? 0.56
+                    : 0.5;
+
+              return (
+                <React.Fragment key={`base-hydro-${loc.id}`}>
+                  {isJunctionActive && (
+                    <Polyline
+                      positions={geom.positions}
+                      interactive={false}
+                      smoothFactor={0.2}
+                      pathOptions={{
+                        color: isJunctionPrimary ? '#38BDF8' : '#7DD3FC',
+                        weight: downWeight + 6,
+                        opacity: 0.36,
+                        lineCap: 'round',
+                        lineJoin: 'round',
+                      }}
+                    />
+                  )}
+                  {geom.isMultiLine ? (
+                    <Polyline
+                      positions={geom.positions}
+                      interactive={false}
+                      smoothFactor={0.2}
+                      pathOptions={{
+                        color: strokeColor,
+                        weight: downWeight,
+                        opacity: baseOpacity,
+                        lineCap: 'round',
+                        lineJoin: 'round',
+                      }}
+                    />
+                  ) : (
+                    <>
+                      <Polyline
+                        positions={geom.upstreamLine}
+                        interactive={false}
+                        smoothFactor={0.2}
+                        pathOptions={{
+                          color: strokeColor,
+                          weight: upWeight,
+                          opacity: baseOpacity,
+                          lineCap: 'round',
+                          lineJoin: 'round',
+                        }}
+                      />
+                      <Polyline
+                        positions={geom.downstreamLine}
+                        interactive={false}
+                        smoothFactor={0.2}
+                        pathOptions={{
+                          color: strokeColor,
+                          weight: downWeight,
+                          opacity: baseOpacity,
+                          lineCap: 'round',
+                          lineJoin: 'round',
+                        }}
+                      />
+                    </>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </Pane>
+        )}
+
         {/* PANE 405: Wide Invisible Clickable Hit-Targets for Flowing Rivers */}
         {!isOrderDrillActive && (
         <Pane name="atlas-river-hit" style={{ zIndex: 405 }}>
@@ -2703,7 +3103,7 @@ export default function InteractiveMapCanvas({
             <Polyline
               key={`river-hit-${loc.id}`}
               positions={positions}
-              smoothFactor={1.2}
+              smoothFactor={0.2}
               pathOptions={{
                 color: palette.stroke,
                 weight: 18,
@@ -2730,131 +3130,174 @@ export default function InteractiveMapCanvas({
         </Pane>
         )}
 
-        {/* PANE 410: Smooth Semantic Himalayan Cobalt vs Peninsular Teal Rivers */}
+        {/* PANE 410: Smooth Semantic Himalayan Cobalt vs Peninsular Teal Tapered Rivers */}
         {!isOrderDrillActive && (
         <Pane name="atlas-river-visual" style={{ zIndex: 410 }}>
-          {riverFeatures.map(({ loc, positions, palette }) => {
-            const isSelected = loc.id === selectedLocationId;
-            const isHovered = loc.id === hoveredFeatureId;
-            const isRecallTarget =
-              loc.id === recallTargetId || loc.id === activeTourStopId;
-            const isCorrect = quizHighlight?.correctLocationId === loc.id;
-            const isDimmed = shouldDimFeature(loc.id, isCorrect);
+          {riverFeatures.map(
+            ({ loc, positions, upstreamLine, downstreamLine, flowTier, palette }) => {
+              const isSelected = loc.id === selectedLocationId;
+              const isHovered = loc.id === hoveredFeatureId;
+              const isRecallTarget =
+                loc.id === recallTargetId || loc.id === activeTourStopId;
+              const isCorrect = quizHighlight?.correctLocationId === loc.id;
+              const isJunctionPrimary = activeJunctionContext.primaryIds.has(loc.id);
+              const isJunctionFeeder = activeJunctionContext.feederIds.has(loc.id);
+              const isJunctionHighlighted =
+                !isRecallTarget && (isJunctionPrimary || isJunctionFeeder);
+              const isDimmed =
+                !isJunctionHighlighted && shouldDimFeature(loc.id, isCorrect);
 
-            const baseColor = isRecallTarget
-              ? SEMANTIC_COLORS.recallGold
-              : isCorrect
-                ? '#15803D'
-                : palette.stroke;
-            const glowColor = isRecallTarget
-              ? SEMANTIC_COLORS.recallGoldGlow
-              : isCorrect
-                ? '#4ADE80'
-                : palette.glow;
-            const flowColor = isRecallTarget
-              ? '#FEF3C7'
-              : palette.isWarmCurrent
-                ? '#FEE2E2'
-                : palette.isColdCurrent
-                  ? '#BAE6FD'
-                  : palette.isWaterway
-                    ? '#DBEAFE'
-                    : palette.isPeninsularRiver
-                      ? '#CCFBF1'
-                      : '#E0F2FE';
+              const baseColor = isRecallTarget
+                ? SEMANTIC_COLORS.recallGold
+                : isCorrect
+                  ? '#15803D'
+                  : isJunctionPrimary
+                    ? '#0284C7'
+                    : isJunctionFeeder
+                      ? '#0EA5E9'
+                      : palette.stroke;
+              const glowColor = isRecallTarget
+                ? SEMANTIC_COLORS.recallGoldGlow
+                : isCorrect
+                  ? '#4ADE80'
+                  : isJunctionHighlighted
+                    ? '#38BDF8'
+                    : palette.glow;
 
-            const isTributary = isTributaryRiverFeature(loc);
-            const isTier2River = loc.metadata?.label_tier === 2;
-            const baseWeight = isTributary ? 2.1 : isTier2River ? 2.4 : 3.3;
-            const elevatedWeight = isRecallTarget
-              ? 6
-              : isSelected || isCorrect
-                ? 5.2
-                : isHovered
-                  ? baseWeight + 2
-                  : baseWeight;
+              const isTributary = isTributaryRiverFeature(loc);
+              const isTier2River = loc.metadata?.label_tier === 2;
 
-            return (
-              <React.Fragment key={`river-vis-${loc.id}`}>
-                {/* Subtle luminous halo on hover / select / recall */}
-                <Polyline
-                  positions={positions}
-                  interactive={false}
-                  smoothFactor={1.2}
-                  pathOptions={{
-                    color: glowColor,
-                    weight: isRecallTarget
-                      ? 14
-                      : isSelected || isCorrect
-                        ? 11
-                        : isHovered
-                          ? 10
-                          : isTributary
-                            ? 3.8
-                            : isTier2River
-                              ? 4.5
-                              : 6,
-                    opacity: isDimmed
-                      ? 0.08
-                      : isRecallTarget
-                        ? 0.62
-                        : isSelected || isCorrect
-                          ? 0.46
-                          : isHovered
-                            ? 0.5
-                            : isTributary
-                              ? 0.14
-                              : 0.2,
-                    lineCap: 'round',
-                    lineJoin: 'round',
-                  }}
-                />
-                {/* Crisp Chaikin-smoothed river channel */}
-                <Polyline
-                  positions={positions}
-                  interactive={false}
-                  smoothFactor={1.2}
-                  pathOptions={{
-                    color: baseColor,
-                    weight: elevatedWeight,
-                    opacity: isDimmed ? 0.22 : isTributary && !isSelected && !isHovered ? 0.88 : 0.96,
-                    lineCap: 'round',
-                    lineJoin: 'round',
-                  }}
-                />
-                {/* Smooth animated flow dashes (subtle on hover/select for tributaries to keep resting view crisp) */}
-                {(isSelected || isHovered || isRecallTarget || (!isDimmed && !isTributary)) && (
+              // Tapered directional stroke widths: thinner headwaters/upstream -> bolder downstream mainstem
+              const restingUp =
+                flowTier === 'mainstem'
+                  ? 2.4
+                  : flowTier === 'secondary'
+                    ? 2.0
+                    : flowTier === 'headwater'
+                      ? 1.55
+                      : 1.7;
+              const restingDown =
+                flowTier === 'mainstem'
+                  ? 3.7
+                  : flowTier === 'secondary'
+                    ? 2.9
+                    : flowTier === 'headwater'
+                      ? 2.2
+                      : 2.35;
+
+              const upWeight = isRecallTarget
+                ? restingUp + 2.0
+                : isSelected || isCorrect
+                  ? restingUp + 1.6
+                  : isJunctionHighlighted
+                    ? restingUp + 1.1
+                    : isHovered
+                      ? restingUp + 1.4
+                      : restingUp;
+              const downWeight = isRecallTarget
+                ? restingDown + 2.2
+                : isSelected || isCorrect
+                  ? restingDown + 1.7
+                  : isJunctionHighlighted
+                    ? restingDown + 1.3
+                    : isHovered
+                      ? restingDown + 1.5
+                      : restingDown;
+
+              // Keep non-target rivers clearly legible in Recall (0.58) so the full drainage tree stays unbroken!
+              const strokeOpacity = isDimmed
+                ? isRecallActive
+                  ? 0.58
+                  : 0.34
+                : isTributary && !isSelected && !isHovered && !isJunctionHighlighted
+                  ? 0.9
+                  : 0.96;
+
+              return (
+                <React.Fragment key={`river-vis-${loc.id}`}>
+                  {/* Soft continuous luminous halo (zero gap-inducing dashArray) */}
                   <Polyline
                     positions={positions}
                     interactive={false}
-                    smoothFactor={1.2}
+                    smoothFactor={0.2}
                     pathOptions={{
-                      color: flowColor,
-                      weight:
-                        isRecallTarget || isSelected || isCorrect
-                          ? 2.4
-                          : isHovered
-                            ? 2
-                            : 1.3,
+                      color: glowColor,
+                      weight: isRecallTarget
+                        ? downWeight + 7
+                        : isSelected || isCorrect
+                          ? downWeight + 5.5
+                          : isJunctionHighlighted
+                            ? downWeight + 5.5
+                            : isHovered
+                              ? downWeight + 5
+                              : isTributary
+                                ? 3.8
+                                : isTier2River
+                                  ? 4.4
+                                  : 5.8,
                       opacity: isDimmed
                         ? 0.12
-                        : isRecallTarget || isSelected
-                          ? 0.94
-                          : isHovered
-                            ? 0.85
-                            : 0.54,
-                      dashArray: '8 14',
+                        : isRecallTarget
+                          ? 0.56
+                          : isSelected || isCorrect
+                            ? 0.44
+                            : isJunctionHighlighted
+                              ? 0.42
+                              : isHovered
+                                ? 0.48
+                                : isTributary
+                                  ? 0.14
+                                  : 0.2,
                       lineCap: 'round',
-                      className:
-                        isSelected || isHovered || isRecallTarget
-                          ? 'atlas-river-flow-line-selected'
-                          : 'atlas-river-flow-line',
+                      lineJoin: 'round',
                     }}
                   />
-                )}
-              </React.Fragment>
-            );
-          })}
+                  {/* Continuous solid tapered channel (thinner upstream -> thicker downstream, exact shared split vertex) */}
+                  {upstreamLine && downstreamLine ? (
+                    <>
+                      <Polyline
+                        positions={upstreamLine}
+                        interactive={false}
+                        smoothFactor={0.2}
+                        pathOptions={{
+                          color: baseColor,
+                          weight: upWeight,
+                          opacity: strokeOpacity,
+                          lineCap: 'round',
+                          lineJoin: 'round',
+                        }}
+                      />
+                      <Polyline
+                        positions={downstreamLine}
+                        interactive={false}
+                        smoothFactor={0.2}
+                        pathOptions={{
+                          color: baseColor,
+                          weight: downWeight,
+                          opacity: strokeOpacity,
+                          lineCap: 'round',
+                          lineJoin: 'round',
+                        }}
+                      />
+                    </>
+                  ) : (
+                    <Polyline
+                      positions={positions}
+                      interactive={false}
+                      smoothFactor={0.2}
+                      pathOptions={{
+                        color: baseColor,
+                        weight: downWeight,
+                        opacity: strokeOpacity,
+                        lineCap: 'round',
+                        lineJoin: 'round',
+                      }}
+                    />
+                  )}
+                </React.Fragment>
+              );
+            }
+          )}
         </Pane>
         )}
 
@@ -2867,7 +3310,7 @@ export default function InteractiveMapCanvas({
                   {/* Wide clickable hit-area so clicking the illuminated river inspects it */}
                   <Polyline
                     positions={positions}
-                    smoothFactor={1.2}
+                    smoothFactor={0.2}
                     pathOptions={{
                       color: '#0284C7',
                       weight: 16,
@@ -2884,61 +3327,49 @@ export default function InteractiveMapCanvas({
                       mouseout: () => closeFeatureHover(rLoc.id),
                     }}
                   />
-                  {/* Gently pulsing golden-cyan halo */}
+                  {/* Gently pulsing sky-cyan halo */}
                   <Polyline
                     positions={positions}
                     interactive={false}
-                    smoothFactor={1.2}
+                    smoothFactor={0.2}
                     pathOptions={{
                       color: '#38BDF8',
-                      weight: 13,
-                      opacity: 0.55,
+                      weight: 11,
+                      opacity: 0.48,
                       lineCap: 'round',
                       lineJoin: 'round',
                       className: 'atlas-linked-river-halo',
                     }}
                   />
-                  {/* Crisp glowing cobalt river stroke */}
+                  {/* Crisp unbroken cobalt river stroke */}
                   <Polyline
                     positions={positions}
                     interactive={false}
-                    smoothFactor={1.2}
+                    smoothFactor={0.2}
                     pathOptions={{
                       color: '#0284C7',
-                      weight: 4.5,
+                      weight: 4.2,
                       opacity: 0.96,
                       lineCap: 'round',
                       lineJoin: 'round',
                     }}
                   />
-                  {/* Animated flowing dashes */}
-                  <Polyline
-                    positions={positions}
-                    interactive={false}
-                    smoothFactor={1.2}
-                    pathOptions={{
-                      color: '#FEF3C7',
-                      weight: 2.2,
-                      opacity: 0.95,
-                      dashArray: '8 12',
-                      lineCap: 'round',
-                      className: 'atlas-river-flow-line-selected',
-                    }}
-                  />
-                  {/* Clean inline badge announcing the live linked river */}
-                  <Marker
-                    position={labelPos}
-                    interactive={false}
-                    zIndexOffset={540}
-                    icon={L.divIcon({
-                      className: 'sahitick-inline-label',
-                      html: `<div style="position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%);padding:2px 8px;border-radius:9999px;background:rgba(3,105,161,0.95);border:1.5px solid #FBF8F1;color:#FBF8F1;font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:10px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(3,105,161,0.45);pointer-events:none;">🌊 ${escapeHtml(
-                        shortText
-                      )}</div>`,
-                      iconSize: [0, 0],
-                      iconAnchor: [0, 0],
-                    })}
-                  />
+                  {/* Clean inline badge announcing the live linked river (hidden during unrevealed Recall) */}
+                  {!suppressTooltips && (
+                    <Marker
+                      position={labelPos}
+                      interactive={false}
+                      zIndexOffset={540}
+                      icon={L.divIcon({
+                        className: 'sahitick-inline-label',
+                        html: `<div style="position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%);padding:2px 8px;border-radius:9999px;background:rgba(3,105,161,0.95);border:1.5px solid #FBF8F1;color:#FBF8F1;font-family:var(--font-geist-mono),ui-monospace,monospace;font-size:10px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(3,105,161,0.45);pointer-events:none;">🌊 ${escapeHtml(
+                          shortText
+                        )}</div>`,
+                        iconSize: [0, 0],
+                        iconAnchor: [0, 0],
+                      })}
+                    />
+                  )}
                 </React.Fragment>
               )
             )}
@@ -3381,9 +3812,11 @@ export default function InteractiveMapCanvas({
                 ? 'wrong'
                 : null;
           const isCorrect = quizState === 'correct';
-          const isDimmed = shouldDimFeature(loc.id, isCorrect);
+          const isDimmed = isTapMapMode ? false : shouldDimFeature(loc.id, isCorrect);
           const palette = getSemanticFeaturePalette(loc);
           const rankNumber = spatialRanks.get(loc.id);
+          const nearestDeg = pointNearestDistMap.get(loc.id) ?? Infinity;
+          const isTightCluster = nearestDeg < 1.2;
 
           const icon = createAtlasPinIcon({
             subCategory: loc.sub_category,
@@ -3398,6 +3831,8 @@ export default function InteractiveMapCanvas({
             isCurrentAffairs: loc.subject_pillar === 'current_affairs',
             rankNumber,
             quizState,
+            compactCluster: isTightCluster,
+            isTapMapNeutral: isTapMapMode,
           });
 
           const zIndexOffset = isRecallTarget
@@ -3410,17 +3845,21 @@ export default function InteractiveMapCanvas({
                   ? 450
                   : 240;
 
-          const markerOpacity = isDimmed
-            ? isRecallActive
-              ? 0.22
-              : 0.25
-            : isLocked && !isSelected && !isHovered && !isRecallTarget
-              ? 0.84
-              : 1;
+          const markerOpacity = isTapMapMode
+            ? 1
+            : isDimmed
+              ? isRecallActive
+                ? isTightCluster
+                  ? 0.65
+                  : 0.28
+                : 0.28
+              : isLocked && !isSelected && !isHovered && !isRecallTarget
+                ? 0.84
+                : 1;
 
           return (
             <Marker
-              key={`${loc.id}:${rankNumber ?? 'none'}:${isSelected ? 's' : 'n'}:${isRecallTarget ? 'r' : 'x'}:${quizState ?? 'q'}:${isLocked ? 'l' : 'u'}`}
+              key={`${loc.id}:${rankNumber ?? 'none'}:${isSelected ? 's' : 'n'}:${isRecallTarget ? 'r' : 'x'}:${quizState ?? 'q'}:${isLocked ? 'l' : 'u'}:${isTightCluster ? 'c' : 'w'}:${isTapMapMode ? 't' : 'm'}`}
               position={[loc.lat, loc.lng]}
               icon={icon}
               opacity={markerOpacity}
