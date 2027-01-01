@@ -225,7 +225,7 @@ function PricingPageInner() {
 
     if (isSupabaseConfigured && profileLoaded && profileSource !== 'supabase') {
       setAuthPrompt(true);
-      router.push(loginReturnHref);
+      router.push(loginHrefForTier(planTier));
       return;
     }
 
@@ -250,7 +250,7 @@ function PricingPageInner() {
       onAuthRequired: () => {
         setCheckoutLoadingTier(null);
         setAuthPrompt(true);
-        router.push(loginReturnHref);
+        router.push(loginHrefForTier(planTier));
       },
       onBillingNotConfigured: (msg) => {
         setCheckoutLoadingTier(null);
@@ -274,6 +274,83 @@ function PricingPageInner() {
     setLocalFallbackHint(null);
   }
 
+  const isSignedOut =
+    isSupabaseConfigured && profileLoaded && profileSource !== 'supabase';
+  const startFreeHref = isSignedOut
+    ? `/login?next=${encodeURIComponent('/tests')}`
+    : '/tests';
+
+  function loginHrefForTier(planTier: PaidPlanTier): string {
+    const urlCode = searchParams.get('code');
+    const codePart = urlCode ? `&code=${encodeURIComponent(urlCode)}` : '';
+    const intent = planTier === 'GS_PRO' ? 'gs' : 'pro';
+    return `/login?next=${encodeURIComponent(
+      `/pricing?checkout=${intent}${codePart}`
+    )}`;
+  }
+
+  const checkoutRef = useRef(handleCheckout);
+  checkoutRef.current = handleCheckout;
+  const autoCheckoutDoneRef = useRef(false);
+
+  // After login, resume the exact Pro checkout the visitor clicked.
+  useEffect(() => {
+    const intent = searchParams.get('checkout');
+    if (!intent || autoCheckoutDoneRef.current || !profileLoaded) return;
+    if (isSupabaseConfigured && profileSource !== 'supabase') return;
+    const urlCode = searchParams.get('code');
+    if (urlCode && appliedCoupon === null && couponError === null) return;
+    autoCheckoutDoneRef.current = true;
+    router.replace(
+      urlCode ? `/pricing?code=${encodeURIComponent(urlCode)}` : '/pricing'
+    );
+    if (isProProfile(authenticatedProfile)) return;
+    if (intent === 'pro') void checkoutRef.current('COMPLETE_PRO');
+    else if (intent === 'gs') void checkoutRef.current('GS_PRO');
+  }, [
+    searchParams,
+    profileLoaded,
+    profileSource,
+    appliedCoupon,
+    couponError,
+    authenticatedProfile,
+    router,
+  ]);
+
+  const freeForeverItems = [
+    '13-Year Official UPSC PYQs (2013–2025)',
+    '2,100+ mapped GS-1 Qs across 242 micro-themes',
+    'Diagnostic -0.66 Trap Audit',
+    'Mistake Vault starter',
+    'Atlas Mapping preview',
+  ];
+  const proOnlyItems = [
+    'Full Adaptive Study Planner',
+    'Automated 1/3/7/11/21 Spaced-Revision & Memory Decay Queue',
+    'Sunday Mock Autopsy',
+    'Unlimited Fix-My-Leaks Drills',
+    'Full Atlas Recall Mode',
+    'Weekly Pulse Email',
+  ];
+  const pricingFaq = [
+    {
+      q: 'Is SahiTick really free, and do I need a card?',
+      a: 'Yes. The Free plan (₹0) needs no card and never expires: PYQs, the -0.66 Trap Audit diagnostic, a starter Mistake Vault and the Atlas preview. Pro only adds the planner, spaced-revision queue and deeper drills.',
+    },
+    {
+      q: 'Are the PYQs official, and is Hindi supported?',
+      a: 'Every PYQ is from the official UPSC papers for 2013–2025. Switch between English and हिंदी anywhere in the app.',
+    },
+    {
+      q: 'How long is Pro valid?',
+      a: 'Pro is a one-time payment valid through UPSC Prelims 2027. There is no auto-renewal and no recurring charge.',
+    },
+    {
+      q: 'How do payments and refunds work?',
+      a: 'Pay instantly by UPI or card via Razorpay. Your progress and Mistake Vault sync automatically. For any payment issue or refund request, email team@sahitick.in.',
+    },
+  ];
+
   const freeFeatures = isHi
     ? [
         '1 फ्री फुल-लेंथ डायग्नोस्टिक मॉक + 2 फ्री मिनी ड्रिल्स (100% अनलॉक्ड 8-Signal रिपोर्ट)',
@@ -282,10 +359,10 @@ function PricingPageInner() {
         'प्रीलिम्स प्लानर प्रीव्यू और बेसिक मिस्टेक ऑडिट',
       ]
     : [
-        '1 Free Full-Length Diagnostic Mock + 2 Mini Drills with full 8-Signal audit',
-        '7-subject PYQ Trend Heatmap + 1 free sample micro-theme per GS-1 subject',
-        'Sample Interactive Mapping layer (India Rivers + Flashcard preview)',
-        'Adaptive Prelims Planner preview & basic leak tracking',
+        '13-Year Official UPSC PYQs (2013–2025) — EN + हिंदी, free forever',
+        '2,100+ mapped GS-1 Qs across 242 micro-themes',
+        'Diagnostic -0.66 Trap Audit with full behavioral report',
+        'Mistake Vault starter + Atlas Mapping preview',
       ];
 
   return (
@@ -497,7 +574,7 @@ function PricingPageInner() {
                   {copy.tableFree}
                 </span>
                 <span className="font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
-                  {isHi ? 'कोई कार्ड नहीं' : 'No card needed'}
+                  {isHi ? 'कोई कार्ड नहीं' : '₹0 · No card required'}
                 </span>
               </div>
 
@@ -538,7 +615,7 @@ function PricingPageInner() {
 
             <div className="mt-8">
               <Link
-                href="/tests"
+                href={startFreeHref}
                 className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-3 text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] sm:text-sm ${bodyLangFont}`}
               >
                 {isHi ? 'फ्री डायग्नोस्टिक शुरू करें' : 'Start Free Diagnostic'}
@@ -642,6 +719,10 @@ function PricingPageInner() {
                   )}`
                 )}
               </button>
+              <p className="text-center font-mono text-[10.5px] leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
+                Instant UPI / Card via Razorpay · Progress &amp; Mistake Vault
+                sync automatically
+              </p>
             </div>
           </div>
 
@@ -762,6 +843,10 @@ function PricingPageInner() {
                     )}`
                   )}
                 </button>
+                <p className="text-center font-mono text-[10.5px] leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
+                  Instant UPI / Card via Razorpay · Progress &amp; Mistake Vault
+                  sync automatically
+                </p>
               </div>
             </div>
           </div>
@@ -785,11 +870,79 @@ function PricingPageInner() {
           </span>
         </div>
 
+                {/* Free Forever vs Pro breakdown */}
+        <section className="mx-auto mt-10 max-w-5xl">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-5 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C564C] dark:text-[#A39B8E]">
+                  Free Forever
+                </span>
+                <span className="metric-num font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+                  ₹0 · No Card Required
+                </span>
+              </div>
+              <ul className="mt-4 space-y-2 border-t border-[#DED5C3] pt-4 dark:border-[#2E2A24]">
+                {freeForeverItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-xs leading-relaxed text-[#5C564C] dark:text-[#C5BEB2]"
+                  >
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#34A876]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-[#14532D]/40 bg-[#FBF8F1] p-5 dark:border-[#34A876]/40 dark:bg-[#1D1B18]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#6EE7B7]">
+                  Pro adds
+                </span>
+                <span className="metric-num font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+                  One-time · valid till Prelims 2027
+                </span>
+              </div>
+              <ul className="mt-4 space-y-2 border-t border-[#DED5C3] pt-4 dark:border-[#2E2A24]">
+                {proOnlyItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3]"
+                  >
+                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#34A876]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* Collapsible "Compare All Features" Accordion (Collapsed by Default) */}
         <PricingComparisonTable
           gsPriceDisplay={formatPaiseAsRupees(gsPrice.finalPaise)}
           completePriceDisplay={formatPaiseAsRupees(completePrice.finalPaise)}
         />
+
+                {/* 4-item FAQ accordion */}
+        <section
+          aria-label="Pricing FAQ"
+          className="mx-auto mt-8 max-w-3xl divide-y divide-[#DED5C3] rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] dark:divide-[#2E2A24] dark:border-[#2E2A24] dark:bg-[#1D1B18]"
+        >
+          {pricingFaq.map((item) => (
+            <details key={item.q} className="group px-5 py-3.5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                <span>{item.q}</span>
+                <span className="text-[10px] text-[#5C564C] transition-transform group-open:rotate-180 dark:text-[#A39B8E]">
+                  ▼
+                </span>
+              </summary>
+              <p className="mt-2 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </section>
 
         {/* Calm "Try Free First" Reassurance Note */}
         <TryFreeReassuranceNote />

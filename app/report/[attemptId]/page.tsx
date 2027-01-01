@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookMarked,
+  Compass,
   CheckCircle2,
   Flame,
   Layers,
@@ -36,6 +37,7 @@ import { canAccessFixMyLeaks, isProProfile } from '@/lib/accessControl';
 import {
   createFixMyLeaksQuiz,
   DEMO_ATTEMPT_ID,
+  claimGuestAttemptToSupabase,
   getAttemptWithTelemetry,
   getLocalCustomQuizzes,
   updateLocalDemoProfileTier,
@@ -99,10 +101,24 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
     'ALL' | 'WRONG_ONLY' | MistakeCategory
   >('ALL');
   const [tierFilter, setTierFilter] = useState<'ALL' | SelectionTier>('ALL');
+  const [claimedNotice, setClaimedNotice] = useState(false);
 
   useEffect(() => {
     let active = true;
     async function load() {
+      // Guest -> account auto-claim: runs BEFORE loading so the freshly signed-in
+      // user can read the attempt that was created while signed out.
+      let justClaimed = false;
+      const claimTarget = new URLSearchParams(window.location.search).get(
+        'claim_guest'
+      );
+      if (claimTarget && claimTarget === params.attemptId) {
+        justClaimed = await claimGuestAttemptToSupabase(params.attemptId);
+        if (active) {
+          router.replace(`/report/${params.attemptId}`);
+        }
+      }
+
       const [attemptRes, catalogRes, profileRes] = await Promise.all([
         getAttemptWithTelemetry(params.attemptId),
         getQuizzesWithMeta(),
@@ -110,6 +126,7 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
       ]);
       if (!active) return;
 
+      setClaimedNotice(justClaimed);
       setAttempt(attemptRes.attempt);
       setTelemetry(attemptRes.telemetry);
       setSource(attemptRes.source);
@@ -360,6 +377,15 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
     quiz?.title_hi
   );
 
+  const mistakeSaveCount = diagnostic.question_results.filter(
+    (r) => r.is_correct === false || r.telemetry.confidence_tag === 'GUESS'
+  ).length;
+  const isGuestViewer =
+    isSupabaseConfigured && profileSource !== 'supabase' && source !== 'demo';
+  const claimHref = `/login?next=${encodeURIComponent(
+    `/report/${params.attemptId}?claim_guest=${params.attemptId}`
+  )}`;
+
   const mustDoHitPct =
     disc.must_do_total > 0
       ? Math.round((disc.must_do_correct / disc.must_do_total) * 100)
@@ -574,6 +600,48 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
         {/* ================================================================= */}
         {/* 2. MARKS LOST AUDIT (RECHARTS DONUT/BAR) & 8-FACTOR CLASSIFIER    */}
         {/* ================================================================= */}
+        {claimedNotice && (
+          <div className="flex justify-end">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#14532D]/30 bg-[#14532D]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Saved to your Mistake Vault
+            </span>
+          </div>
+        )}
+
+        {isGuestViewer && (
+          <section className="flex flex-col gap-4 rounded-2xl border border-[#14532D]/35 bg-[#FBF8F1] p-5 dark:border-[#34A876]/35 dark:bg-[#1D1B18] sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <BookMarked className="mt-0.5 h-5 w-5 shrink-0 text-[#14532D] dark:text-[#34A876]" />
+              <div>
+                <h2 className="text-base font-semibold tracking-[-0.015em] text-[#1A1815] dark:text-[#F3EFE6]">
+                  {mistakeSaveCount > 0 ? (
+                    <>
+                      Save these{' '}
+                      <span className="metric-num font-mono">
+                        {mistakeSaveCount}
+                      </span>{' '}
+                      mistakes to your 7/11/21 Mistake Vault (Free)
+                    </>
+                  ) : (
+                    'Save this audit to your 7/11/21 Mistake Vault (Free)'
+                  )}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E]">
+                  Keep this audit, unlock your adaptive Prelims 2027 plan &amp;
+                  track -0.66 leaks across 2,100+ PYQs.
+                </p>
+              </div>
+            </div>
+            <Link
+              href={claimHref}
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#14532D] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#114526] active:scale-[0.98] dark:bg-[#34A876] dark:text-[#141311]"
+            >
+              Save Free &amp; Continue →
+            </Link>
+          </section>
+        )}
+
         <MarksLostChart
           summary={summary}
           paperType={paperType}
@@ -1129,6 +1197,30 @@ export default function AttemptReportPage({ params }: ReportPageProps) {
           tierFilter={tierFilter}
           onTierFilterChange={setTierFilter}
         />
+        {/* Atlas Recall Mode next-step card */}
+        <section className="flex flex-col gap-3 rounded-2xl border border-[#1A1815]/80 bg-[#1A1815] p-5 text-[#FBF8F1] dark:border-[#F3EFE6]/30 dark:bg-[#F3EFE6] dark:text-[#141311] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <Compass className="mt-0.5 h-5 w-5 shrink-0" />
+            <div>
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] opacity-75">
+                2-MIN VISUAL DRILL
+              </div>
+              <h2 className="mt-0.5 text-base font-semibold tracking-[-0.015em]">
+                Done auditing? Try 2-Minute Atlas Recall Mode
+              </h2>
+              <p className="mt-0.5 text-xs opacity-80">
+                Pin National Parks, Rivers, Straits &amp; Ramsar Sites asked in
+                UPSC PYQs.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/mapping"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#FBF8F1] px-4 py-2.5 text-xs font-semibold text-[#1A1815] transition hover:bg-[#EDE6D6] active:scale-[0.98] dark:bg-[#1A1815] dark:text-[#F3EFE6]"
+          >
+            Open Atlas Recall →
+          </Link>
+        </section>
       </main>
 
       <FixLeaksUpgradeModal

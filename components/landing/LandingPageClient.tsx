@@ -501,6 +501,41 @@ export default function LandingPageClient({
               </Link>
             </div>
 
+                    {/* Atlas Recall Mode highlight (visual differentiator) */}
+            <Link
+              href="/mapping"
+              className="editorial-card mx-auto mt-8 flex max-w-2xl flex-col items-start gap-3 rounded-2xl border border-stone-200/80 bg-[#FBF8F1] px-5 py-4 text-left transition hover:border-[#14532D]/45 dark:border-zinc-800/80 dark:bg-[#1D1B18] dark:hover:border-[#34A876]/50 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <span className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#14532D]/30 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                  <Compass className="h-4 w-4" />
+                </span>
+                <span>
+                  <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#6EE7B7]">
+                    {isHi ? '2-मिनट विज़ुअल ड्रिल' : '2-MIN VISUAL DRILL'}
+                  </span>
+                  <span
+                    className={`mt-0.5 block text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${fontClass}`}
+                  >
+                    {isHi
+                      ? 'एटलस रिकॉल मोड — डायग्नोस्टिक व 13-वर्षीय PYQs के साथ'
+                      : 'Atlas Recall Mode — alongside the Diagnostic & 13-Year PYQs'}
+                  </span>
+                  <span
+                    className={`mt-0.5 block text-xs leading-relaxed text-[#5C564C] dark:text-[#A39B8E] ${fontClass}`}
+                  >
+                    {isHi
+                      ? 'UPSC PYQs में पूछे गए राष्ट्रीय उद्यान, नदियाँ, जलडमरूमध्य व रामसर साइट्स पिन करें।'
+                      : 'Pin National Parks, Rivers, Straits & Ramsar Sites asked in UPSC PYQs.'}
+                  </span>
+                </span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#14532D] dark:text-[#6EE7B7]">
+                {isHi ? 'एटलस रिकॉल खोलें' : 'Open Atlas Recall'}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+
             {/* Quiet 4-Metric Hairline Proof Strip */}
             <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-2 divide-y divide-[#DED5C3]/80 rounded-2xl border border-stone-200/80 bg-[#FBF8F1]/90 dark:divide-[#2E2A24] dark:border-zinc-800/80 dark:bg-[#1D1B18]/90 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
               {t.proof.map((metric) => (

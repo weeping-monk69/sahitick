@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const rawReturnTo =
     searchParams.get('returnTo') ?? searchParams.get('next') ?? null;
   const returnToPath = sanitizeReturnTo(rawReturnTo, '/');
-  const errorDescription = searchParams.get('error_description');
+  const errorDescription = searchParams.get('error_description') ?? searchParams.get('error');
 
   if (errorDescription) {
     const errUrl = new URL('/login', origin);

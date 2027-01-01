@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   ArrowRight,
   BookMarked,
@@ -66,6 +67,8 @@ export default function InlineAuditReport({
 }: InlineAuditReportProps) {
   const { lang } = useLanguage();
   const { theme } = useTheme();
+  const pathname = usePathname();
+  const onMappingPage = pathname ? pathname.indexOf('/mapping') === 0 : false;
   const isHi = lang === 'hi';
   const isPaper = theme === 'light';
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
@@ -377,6 +380,31 @@ export default function InlineAuditReport({
           {isHi ? 'वापस जाएँ' : 'Done'}
         </button>
       </div>
+
+            {/* 4b. Atlas Recall Mode next-step card */}
+      {!onMappingPage && (
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:flex-row sm:items-center sm:justify-between">
+          <div className={langFont}>
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#6EE7B7]">
+              2-MIN VISUAL DRILL
+            </div>
+            <div className="mt-0.5 text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+              Done auditing? Try 2-Minute Atlas Recall Mode
+            </div>
+            <p className="mt-0.5 text-xs text-[#5C564C] dark:text-[#A39B8E]">
+              Pin National Parks, Rivers, Straits &amp; Ramsar Sites asked in UPSC
+              PYQs.
+            </p>
+          </div>
+          <Link
+            href="/mapping"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
+          >
+            Open Atlas Recall
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      )}
 
       {/* 5. Contextual Footer Slot (e.g., Phase 4 Inline Upgrade CTA) */}
       {footerSlot}

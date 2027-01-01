@@ -48,9 +48,9 @@ const STUDY_OS_ITEMS: StudyOsLink[] = [
   },
   {
     href: '/mapping',
-    en: 'Mapping Atlas',
+    en: 'Atlas / Mapping',
     hi: 'मैपिंग एटलस',
-    descEn: '823+ UPSC pins & drills',
+    descEn: 'Recall Mode · 823+ UPSC pins',
     descHi: '823+ UPSC लोकेशन व ड्रिल्स',
     Icon: Compass,
   },
@@ -240,6 +240,19 @@ export default function SiteNavbar() {
               </div>
             )}
           </div>
+
+          {/* 1b. Atlas Recall Mode (top-level, high visibility) */}
+          <Link
+            href="/mapping"
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+              isRouteActive('/mapping')
+                ? 'bg-[#14532D]/10 text-[#14532D] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                : 'text-[#5C564C] hover:bg-[#EDE6D6]/65 hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:bg-[#1D1B18] dark:hover:text-[#F3EFE6]'
+            }`}
+          >
+            <Compass className="h-3.5 w-3.5" />
+            {isHi ? 'एटलस' : 'Atlas'}
+          </Link>
 
           {/* 2. Tests */}
           <Link

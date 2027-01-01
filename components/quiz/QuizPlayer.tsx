@@ -66,6 +66,7 @@ export default function QuizPlayer({
   const [autoSubmitNotice, setAutoSubmitNotice] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submitLockRef = useRef(false);
+  const [earlyExitOpen, setEarlyExitOpen] = useState(false);
 
   // Lookup map for resolving parent_pyq_id metadata on STATIC_AROUND_PYQ questions
   const questionLookup = useMemo(() => {
@@ -246,6 +247,12 @@ export default function QuizPlayer({
   const isHi = lang === 'hi';
   const isFirst = telemetry.currentIndex === 0;
   const isLast = telemetry.currentIndex === questions.length - 1;
+  const answeredCount = telemetry.summaryCounts.answered;
+  const remainingQs = questions.length - (telemetry.currentIndex + 1);
+  const minsLeft = Math.max(1, Math.ceil((remainingQs * 40) / 60));
+  const paceLabel =
+    remainingQs > 0 ? ` · ~${minsLeft} min left` : ' · last question';
+  const canFinishEarly = answeredCount >= 5 && !isLast;
   const isRevealed = mode === 'practice' && currentTelemetry.practice_checked;
   const isFiftyFiftyActive = currentTelemetry.eliminated_options.length === 2;
   const parentPyq = currentQuestion.parent_pyq_id
@@ -365,6 +372,7 @@ export default function QuizPlayer({
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="metric-num rounded-lg border border-[#14532D]/30 bg-[#14532D]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
                     Q {telemetry.currentIndex + 1} / {questions.length}
+                    {paceLabel}
                   </span>
                   <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[11px] font-medium text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#E5DFD3]">
                     {currentQuestion.subject}
@@ -591,6 +599,54 @@ export default function QuizPlayer({
                   timeSpentMs={telemetry.activeQuestionElapsedMs}
                   isPaper={isPaper}
                 />
+              )}
+
+              {/* Subtle Early Audit Exit (after 5 answered Qs) */}
+              {canFinishEarly && (
+                <div className="mt-5 border-t border-dashed border-[#DED5C3] pt-3 dark:border-[#2E2A24]">
+                  {earlyExitOpen ? (
+                    <div
+                      role="group"
+                      aria-label="Confirm early audit"
+                      className="flex flex-col gap-2.5 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3.5 py-3 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <span>
+                        Submit{' '}
+                        <span className="metric-num font-mono font-semibold">
+                          {answeredCount}
+                        </span>{' '}
+                        answered Qs &amp; view your -0.66 Trap Audit now?
+                      </span>
+                      <span className="flex shrink-0 items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={isSubmitting}
+                          onClick={() => void handleFinalSubmit(false)}
+                          className="inline-flex items-center rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#114526] disabled:opacity-50 dark:bg-[#34A876] dark:text-[#141311]"
+                        >
+                          Yes, view audit
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isSubmitting}
+                          onClick={() => setEarlyExitOpen(false)}
+                          className="inline-flex items-center rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#5C564C] transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                        >
+                          Keep going
+                        </button>
+                      </span>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={() => setEarlyExitOpen(true)}
+                      className="text-xs font-medium text-[#5C564C] underline-offset-2 transition hover:text-[#14532D] hover:underline dark:text-[#A39B8E] dark:hover:text-[#6EE7B7]"
+                    >
+                      Finish &amp; View Audit Early
+                    </button>
+                  )}
+                </div>
               )}
 
               {/* Desktop Action Bar */}

@@ -32,6 +32,7 @@ import { getQuestionSignals } from '@/lib/signals';
 import {
   getActiveProfile,
   getSupabaseBrowserClient,
+  getQuizzesWithMeta,
   incrementFreeTrialCounter,
 } from '@/lib/supabaseClient';
 import type {
@@ -1145,6 +1146,154 @@ export function buildDemoDiagnosticAttempt(): ComputedAttemptPayload {
     startedAt: '2026-12-14T08:15:00.000Z',
     submittedAt: '2026-12-14T08:22:30.000Z',
   });
+}
+
+// ============================================================================
+// Guest -> Account Single-Attempt Claim (`/report/[attemptId]?claim_guest=...`)
+// ============================================================================
+
+const CLAIMED_GUEST_ATTEMPTS_KEY = 'sahitick_claimed_guest_attempts_v1';
+const inflightGuestClaims: Record<string, Promise<boolean> | undefined> = {};
+
+async function runGuestAttemptClaim(attemptId: string): Promise<boolean> {
+  const client = getSupabaseBrowserClient();
+  if (!client) return false;
+
+  let userId: string | null = null;
+  try {
+    const {
+      data: { user },
+    } = await client.auth.getUser();
+    userId = user ? user.id : null;
+  } catch {
+    return false;
+  }
+  if (!userId) return false;
+
+  // Idempotent: this exact attempt was already claimed by this exact account.
+  const ledger = readLocalJson<Record<string, string>>(
+    CLAIMED_GUEST_ATTEMPTS_KEY,
+    {}
+  );
+  if (ledger[attemptId] === userId) return true;
+
+  // Read ONLY the requested attempt from localStorage (never the full set).
+  const localAttempts = readLocalJson<Attempt[]>(STORAGE_KEYS.ATTEMPTS, []);
+  const guestAttempt = localAttempts.find((a) => a.id === attemptId) ?? null;
+  if (!guestAttempt) return false;
+
+  // Anti cross-account bleed: only attempts created by the anonymous local guest
+  // profile (or already owned by this very user) may be claimed. An attempt
+  // stamped with ANOTHER authenticated account's Supabase UUID is refused.
+  const ownerId = guestAttempt.user_id;
+  const isGuestOwned =
+    ownerId === DEMO_LOCAL_PROFILE.id || !isUuidString(ownerId);
+  if (ownerId !== userId && !isGuestOwned) return false;
+
+  const telemetryMap = readLocalJson<Record<string, QuestionTelemetry[]>>(
+    STORAGE_KEYS.TELEMETRY,
+    {}
+  );
+  const claimedTelemetry: QuestionTelemetry[] = (
+    telemetryMap[attemptId] ?? []
+  ).map((row) => ({ ...row, attempt_id: attemptId }));
+  const claimedAttempt: Attempt = { ...guestAttempt, user_id: userId };
+
+  const quizIsDbBacked =
+    !guestAttempt.quiz_id || isUuidString(guestAttempt.quiz_id);
+  const questionsAreDbBacked = claimedTelemetry.every((row) =>
+    isUuidString(row.question_id)
+  );
+
+  if (quizIsDbBacked && questionsAreDbBacked) {
+    const dbAttempt: Attempt = {
+      ...claimedAttempt,
+      micro_theme_id: isUuidString(guestAttempt.micro_theme_id)
+        ? guestAttempt.micro_theme_id
+        : null,
+    };
+    const { error: attemptErr } = await client
+      .from('attempts')
+      .upsert(dbAttempt);
+    if (attemptErr) return false;
+
+    if (claimedTelemetry.length > 0) {
+      const { error: telemetryErr } = await client
+        .from('question_telemetry')
+        .upsert(claimedTelemetry, { onConflict: 'attempt_id,question_id' });
+      if (telemetryErr) return false;
+    }
+  }
+
+  // Re-stamp the local mirror so the report keeps loading for the new account.
+  mirrorToLocalStorage(claimedAttempt, claimedTelemetry);
+
+  const questionMap = new Map<string, Question>();
+  for (const q of SEED_QUESTIONS) questionMap.set(q.id, q);
+  try {
+    const catalog = await getQuizzesWithMeta();
+    for (const q of catalog.questions) questionMap.set(q.id, q);
+  } catch {
+    // Seed questions are enough for local-only attempts
+  }
+  const claimedQuestions: Question[] = [];
+  for (const row of claimedTelemetry) {
+    const q = questionMap.get(row.question_id);
+    if (q) claimedQuestions.push(q);
+  }
+
+  const sourceContext =
+    guestAttempt.session_source === 'MAPPING'
+      ? 'MAPPING'
+      : guestAttempt.session_source === 'MICRO_THEME'
+        ? 'MICRO_THEME'
+        : 'QUIZ';
+
+  await syncMistakesFromTelemetry({
+    attemptId,
+    sourceContext,
+    questions: claimedQuestions,
+    telemetryRows: claimedTelemetry,
+  });
+  void syncPlannerRevisionFromTelemetry({
+    sourceContext,
+    questions: claimedQuestions,
+    telemetryRows: claimedTelemetry,
+  });
+
+  // Clear the guest marker: record the claim so repeat calls are no-ops.
+  ledger[attemptId] = userId;
+  writeLocalJson(CLAIMED_GUEST_ATTEMPTS_KEY, ledger);
+  return true;
+}
+
+/**
+ * Claims ONE guest attempt (by id) into the freshly authenticated account:
+ * upserts attempt + question_telemetry, syncs Mistake Vault + planner revision
+ * and marks the guest attempt as claimed. Idempotent; never touches any other
+ * local attempt. Returns true when the attempt belongs to the signed-in user.
+ */
+export async function claimGuestAttemptToSupabase(
+  attemptId: string
+): Promise<boolean> {
+  if (!isBrowser() || !attemptId || attemptId === DEMO_ATTEMPT_ID) {
+    return false;
+  }
+  const existing = inflightGuestClaims[attemptId];
+  if (existing) return existing;
+
+  const task = runGuestAttemptClaim(attemptId).then(
+    (ok) => {
+      delete inflightGuestClaims[attemptId];
+      return ok;
+    },
+    () => {
+      delete inflightGuestClaims[attemptId];
+      return false;
+    }
+  );
+  inflightGuestClaims[attemptId] = task;
+  return task;
 }
 
 export async function getAttemptWithTelemetry(attemptId: string): Promise<{

@@ -132,6 +132,24 @@ function LoginPageInner() {
     isSupabaseConfigured && profileSource === 'supabase' && activeProfile;
   const trials = getRemainingFreeTrials(activeProfile);
 
+  // Zero-drop continuity: an already signed-in visitor arriving with an explicit
+  // `next` / `returnTo` is forwarded straight to the sanitized target.
+  const hasExplicitNext = Boolean(
+    searchParams.get('returnTo') ?? searchParams.get('next')
+  );
+  useEffect(() => {
+    if (checkingSession || !isAuthenticatedSupabase) return;
+    if (hasExplicitNext && nextPath !== '/' && nextPath !== '/login') {
+      router.replace(nextPath);
+    }
+  }, [
+    checkingSession,
+    isAuthenticatedSupabase,
+    hasExplicitNext,
+    nextPath,
+    router,
+  ]);
+
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#F6F1E7] text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6]">
       {/* Frosted Header */}
