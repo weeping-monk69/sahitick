@@ -56,6 +56,7 @@ import {
   matchesAtlasSearch,
   matchesWorldContinent,
 } from '@/lib/mappingData';
+import { MAP_THEORY_CONCEPTS } from '@/lib/mapTheoryGlossary';
 import {
   computeRoadmapSummary,
   getAtlasUserScopeKey,
@@ -94,7 +95,9 @@ import AtlasSidebar, {
   type NewsRegionFilter,
   type WorkspaceTab,
 } from './AtlasSidebar';
-import FlashcardRecallBar from './FlashcardRecallBar';
+import FlashcardRecallBar, {
+  type RecallSessionStats,
+} from './FlashcardRecallBar';
 import GuidedTourPlayer from './GuidedTourPlayer';
 import type {
   BasemapStyle,
@@ -106,6 +109,7 @@ import MapQuizEngine, {
   SpatialOrderDrillBar,
   type QuizPillarFilter,
 } from './MapQuizEngine';
+import { MapTheoryDrawer } from './MapTheorySheet';
 import SystemXRayRibbon from './SystemXRayRibbon';
 
 const InteractiveMapCanvas = dynamic(() => import('./InteractiveMapCanvas'), {
@@ -282,6 +286,7 @@ export default function MappingHubClient() {
   const [hudPopover, setHudPopover] = useState<
     null | 'layers' | 'filter' | 'controls'
   >(null);
+  const [theoryDrawerOpen, setTheoryDrawerOpen] = useState(false);
 
   // Paywall & Inline Practice Runner Modals
   const [upgradeModal, setUpgradeModal] = useState<{
@@ -350,6 +355,11 @@ export default function MappingHubClient() {
   const [recallTopicLabel, setRecallTopicLabel] = useState<string>('');
   const [recallIndex, setRecallIndex] = useState(0);
   const [recallRevealedId, setRecallRevealedId] = useState<string | null>(null);
+  const [recallStats, setRecallStats] = useState<RecallSessionStats>({
+    recalled: 0,
+    attempted: 0,
+    streak: 0,
+  });
 
   // Existing Mode B (PYQ Map Quiz) State
   const [quizPillar, setQuizPillar] = useState<QuizPillarFilter>('MIXED');
@@ -950,6 +960,7 @@ export default function MappingHubClient() {
       setRecallDeck(deckLocs);
       setRecallTopicLabel(label);
       setRecallIndex(0);
+      setRecallStats({ recalled: 0, attempted: 0, streak: 0 });
       setRecallSubTab('FLASHCARD');
       setWorkspaceMode('RECALL');
       // Auto-collapse clutter on desktop so recall feels expansive & focused
@@ -1160,6 +1171,61 @@ export default function MappingHubClient() {
     });
   }, []);
 
+  const findCatalogLocationByName = useCallback(
+    (rawName: string): MapLocationWithQuestions | null => {
+      const q = rawName.trim().toLowerCase();
+      if (!q || locations.length === 0) return null;
+
+      let best: MapLocationWithQuestions | null = null;
+      let bestScore = 0;
+
+      for (const loc of locations) {
+        const stripped = loc.name
+          .replace(/\s*\([^)]*\)/g, '')
+          .trim()
+          .toLowerCase();
+        const fullLower = loc.name.toLowerCase();
+        const slugWords = loc.slug.replace(/-/g, ' ').toLowerCase();
+
+        let score = 0;
+        if (stripped === q || fullLower === q) {
+          score = 100;
+        } else if (
+          stripped.startsWith(`${q} `) ||
+          stripped.startsWith(`${q}–`) ||
+          stripped.startsWith(`${q}-`)
+        ) {
+          score = 80;
+        } else if (
+          fullLower.includes(q) &&
+          (q.length >= 4 || stripped.split(/[\s–-]+/).includes(q))
+        ) {
+          score = 50;
+        } else if (slugWords.includes(q) && q.length >= 4) {
+          score = 35;
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = loc;
+        }
+      }
+
+      return best;
+    },
+    [locations]
+  );
+
+  const handleJumpToTheoryLocationName = useCallback(
+    (name: string) => {
+      const matched = findCatalogLocationByName(name);
+      if (!matched) return;
+      handleJumpToLocation(matched);
+      setTheoryDrawerOpen(false);
+    },
+    [findCatalogLocationByName, handleJumpToLocation]
+  );
+
   const handleClearLayers = () => {
     setActiveLayers(new Set());
     setSelectedLocation(null);
@@ -1336,6 +1402,7 @@ export default function MappingHubClient() {
   const handleExitRecall = useCallback(() => {
     setWorkspaceMode('EXPLORE');
     setRecallRevealedId(null);
+    setRecallStats({ recalled: 0, attempted: 0, streak: 0 });
     setOrderDrillOverlay(null);
     setQuizHighlight({});
     setFocusTarget(null);
@@ -1499,6 +1566,7 @@ export default function MappingHubClient() {
       if (e.key !== 'Escape') return;
       if (
         hudPopover ||
+        theoryDrawerOpen ||
         activePracticeSession ||
         upgradeModal.open ||
         guestGateOpen ||
@@ -1514,6 +1582,7 @@ export default function MappingHubClient() {
   }, [
     focusMode,
     hudPopover,
+    theoryDrawerOpen,
     activePracticeSession,
     upgradeModal.open,
     guestGateOpen,
@@ -1834,6 +1903,24 @@ export default function MappingHubClient() {
                     </button>
                   </div>
 
+                  {isFlashcardActive && (
+                    <div
+                      aria-live="polite"
+                      className="metric-num inline-flex items-center gap-2 rounded-xl border border-[#DED5C3]/95 bg-[#FBF8F1]/94 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#1A1815] shadow-md backdrop-blur-md tabular-nums dark:border-[#2E2A24] dark:bg-[#1D1B18]/94 dark:text-[#F3EFE6]"
+                    >
+                      <span className="text-[#14532D] dark:text-[#6EE7B7]">
+                        {isHi ? 'सही' : 'Recalled'}: {recallStats.recalled}/
+                        {recallStats.attempted}
+                      </span>
+                      <span className="text-[#DED5C3] dark:text-[#3A352D]">
+                        ·
+                      </span>
+                      <span className="text-[#B45309] dark:text-[#D99B43]">
+                        {isHi ? 'स्ट्रीक' : 'Streak'}: {recallStats.streak}
+                      </span>
+                    </div>
+                  )}
+
                   <button
                     type="button"
                     onClick={handleExitRecall}
@@ -2023,8 +2110,48 @@ export default function MappingHubClient() {
               )}
             </div>
 
-            {/* Top-Right: Just 2 Crisp Floating Popover Buttons (Filter + Map Controls) */}
+            {/* Top-Right: Theory Guide + Filter + Map Controls + Focus */}
             <div className="pointer-events-auto flex items-center gap-1.5">
+              {/* 0. UPSC Map Theory & Concept Definitions Guide Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setHudPopover(null);
+                  setTheoryDrawerOpen(true);
+                }}
+                aria-expanded={theoryDrawerOpen}
+                title={
+                  isHi
+                    ? 'UPSC मानचित्र सिद्धांत व शब्दावली गाइड'
+                    : 'Open UPSC Map Theory & Concepts Guide'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition ${
+                  theoryDrawerOpen
+                    ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
+                    : 'border-[#DED5C3]/95 bg-[#FBF8F1]/92 text-[#1A1815] hover:border-[#14532D]/50 hover:text-[#14532D] dark:border-[#2E2A24] dark:bg-[#1D1B18]/92 dark:text-[#F3EFE6] dark:hover:border-[#34A876]/55 dark:hover:text-[#6EE7B7]'
+                }`}
+              >
+                <BookOpen
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    theoryDrawerOpen
+                      ? 'text-current'
+                      : 'text-[#14532D] dark:text-[#34A876]'
+                  }`}
+                />
+                <span className="hidden sm:inline">
+                  {isHi ? 'सिद्धांत गाइड' : 'Theory Guide'}
+                </span>
+                <span
+                  className={`rounded-md px-1.5 py-0.2 font-mono text-[9.5px] font-bold tabular-nums ${
+                    theoryDrawerOpen
+                      ? 'bg-white/20 text-current dark:bg-black/20'
+                      : 'bg-[#14532D]/10 text-[#14532D] dark:bg-[#34A876]/18 dark:text-[#6EE7B7]'
+                  }`}
+                >
+                  {MAP_THEORY_CONCEPTS.length} {isHi ? 'शब्द' : 'Terms'}
+                </span>
+              </button>
+
               {/* 1. Filter Popover Pill (All | 🔥 Must-Memorize | PYQ Hotspots) */}
               {!isFlashcardActive && !isTourActive && (
                 <div className="relative">
@@ -2525,7 +2652,8 @@ export default function MappingHubClient() {
                 shortcutsDisabled={
                   Boolean(activePracticeSession) ||
                   Boolean(selectedLocation) ||
-                  upgradeModal.open
+                  upgradeModal.open ||
+                  theoryDrawerOpen
                 }
               />
             </div>
@@ -2538,6 +2666,7 @@ export default function MappingHubClient() {
             <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[24]">
               <FlashcardRecallBar
                 deck={recallDeck}
+                allLocations={locations}
                 topicLabel={recallTopicLabel}
                 currentIndex={recallIndex}
                 onIndexChange={setRecallIndex}
@@ -2552,6 +2681,7 @@ export default function MappingHubClient() {
                 onMarkMastered={handleMarkLocationMastered}
                 onMarkWeak={handleMarkLocationWeak}
                 onRevealStateChange={setRecallRevealedId}
+                onSessionStatsChange={setRecallStats}
                 isGuest={isGuest}
                 onRequestGuestSignIn={(ctx) => {
                   setGuestGateReason('QUESTION_LIMIT');
@@ -2562,7 +2692,8 @@ export default function MappingHubClient() {
                 shortcutsDisabled={
                   Boolean(activePracticeSession) ||
                   upgradeModal.open ||
-                  guestGateOpen
+                  guestGateOpen ||
+                  theoryDrawerOpen
                 }
               />
             </div>
@@ -2800,6 +2931,14 @@ export default function MappingHubClient() {
             savedAt: Date.now(),
           });
         }}
+      />
+
+      {/* UPSC Map Theory & Concept Definitions Slide-Over Drawer */}
+      <MapTheoryDrawer
+        open={theoryDrawerOpen}
+        onClose={() => setTheoryDrawerOpen(false)}
+        onJumpToLocationName={handleJumpToTheoryLocationName}
+        hasLocationMatch={(name) => Boolean(findCatalogLocationByName(name))}
       />
 
       {/* Existing Razorpay Upgrade Modal (Phase 4 Freemium Gating Preserved) */}

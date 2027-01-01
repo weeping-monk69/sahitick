@@ -47,11 +47,17 @@ import type {
   ThemeNode,
   YearFilterValue,
 } from '@/types/explore';
+import { getNcertGuidanceForTheme } from '@/lib/ncertMapping';
 import InlinePracticeRunner from './InlinePracticeRunner';
+import NcertGuideTab, {
+  NcertVerdictPill,
+  type NcertGuideTheme,
+} from './NcertGuideTab';
 import YearHeatmapStrip from './YearHeatmapStrip';
 
 type ExploreSourceFilter = 'ALL' | 'PYQ' | 'STATIC' | 'CA';
 type ExploreStatusFilter = 'ALL' | 'WEAK' | 'UNATTEMPTED';
+type ExploreView = 'topics' | 'ncert';
 
 const CA_HINT_RE =
   /current|affairs|news|scheme|mission|index|report|summit|treaty|convention|cop|rbi|budget|survey|policy|act|bill|space|ai|quantum|defence|defense|biotech|vaccine|energy|climate|species|international|organization|organisation|grouping|corridor|portal|digital/i;
@@ -95,6 +101,7 @@ export default function ExploreHubClient() {
   const [tierFilter, setTierFilter] = useState<'ALL' | PriorityTier>('ALL');
   const [statusFilter, setStatusFilter] = useState<ExploreStatusFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [view, setView] = useState<ExploreView>('topics');
 
   // Popover & Progressive Disclosure State
   const [mtDropdownOpen, setMtDropdownOpen] = useState(false);
@@ -818,6 +825,88 @@ export default function ExploreHubClient() {
     return modeVisibleMicroThemes[idx + 1];
   }, [activeSession, modeVisibleMicroThemes]);
 
+  // NCERT Guide: flat theme list with live PYQ / question counts
+  const ncertThemes = useMemo<NcertGuideTheme[]>(() => {
+    const list: NcertGuideTheme[] = [];
+    for (const s of subjects) {
+      for (const t of s.themes) {
+        for (const mt of t.micro_themes) {
+          list.push({
+            slug: mt.slug,
+            name: mt.name,
+            name_hi: mt.name_hi,
+            subject: s.name,
+            parent_theme: t.name,
+            question_count: mt.total_pyqs + mt.total_mocks,
+            pyq_count: mt.total_pyqs,
+          });
+        }
+      }
+    }
+    return list;
+  }, [subjects]);
+
+  const handleChangeView = useCallback((next: ExploreView) => {
+    setView(next);
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (next === 'ncert') {
+      params.set('view', 'ncert');
+    } else {
+      params.delete('view');
+      params.delete('tab');
+    }
+    const qs = params.toString();
+    window.history.replaceState(
+      {},
+      '',
+      `${window.location.pathname}${qs ? `?${qs}` : ''}`
+    );
+  }, []);
+
+  // Sync initial view from ?view=ncert / ?tab=ncert
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'ncert' || params.get('tab') === 'ncert') {
+      setView('ncert');
+    }
+  }, []);
+
+  // NCERT Guide -> "Practice PYQs": leave tab and open that exact micro-theme
+  const handleJumpToThemeSlug = useCallback(
+    (slug: string) => {
+      const target = slug.trim().toLowerCase();
+      for (const s of subjects) {
+        for (const t of s.themes) {
+          const matchedMt = t.micro_themes.find(
+            (m) => m.slug.toLowerCase() === target
+          );
+          if (matchedMt) {
+            handleChangeView('topics');
+            setSelectedSubjectId(s.id);
+            setSelectedMicroThemeId(matchedMt.id);
+            setExpandedThemes({ [t.id]: true });
+            setSearchQuery('');
+            setTierFilter('ALL');
+            setStatusFilter('ALL');
+            setSelectedYear('ALL');
+            if (matchedMt.total_pyqs === 0 && matchedMt.total_mocks > 0) {
+              setSourceFilter('STATIC');
+            } else {
+              setSourceFilter('ALL');
+            }
+            if (typeof window !== 'undefined') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            return;
+          }
+        }
+      }
+    },
+    [subjects, handleChangeView]
+  );
+
   const toggleTheme = (themeId: string) => {
     setExpandedThemes((prev) => ({ ...prev, [themeId]: !prev[themeId] }));
   };
@@ -869,8 +958,47 @@ export default function ExploreHubClient() {
           )}
         </div>
 
+        {/* View Switcher: Topics | NCERT Guide */}
+        <div
+          role="tablist"
+          aria-label="Explore views"
+          className="mb-4 inline-flex rounded-xl border border-[#DED5C3] bg-[#FBF8F1] p-0.5 dark:border-[#2E2A24] dark:bg-[#1D1B18]"
+        >
+          <button
+            role="tab"
+            type="button"
+            aria-selected={view === 'topics'}
+            onClick={() => handleChangeView('topics')}
+            className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              view === 'topics'
+                ? 'bg-[#1A1815] text-[#FBF8F1] dark:bg-[#F3EFE6] dark:text-[#141311]'
+                : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+            }`}
+          >
+            {isHi ? 'टॉपिक्स' : 'Topics'}
+          </button>
+          <button
+            role="tab"
+            type="button"
+            aria-selected={view === 'ncert'}
+            onClick={() => handleChangeView('ncert')}
+            className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              view === 'ncert'
+                ? 'bg-[#1A1815] text-[#FBF8F1] dark:bg-[#F3EFE6] dark:text-[#141311]'
+                : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+            }`}
+          >
+            {isHi ? 'NCERT गाइड' : 'NCERT Guide'}
+          </button>
+        </div>
+
         {/* Loading / Empty */}
-        {loading ? (
+        {view === 'ncert' && !loading && subjects.length > 0 ? (
+          <NcertGuideTab
+            themes={ncertThemes}
+            onJumpToTheme={handleJumpToThemeSlug}
+          />
+        ) : loading ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] py-16 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
             <Loader2 className="h-5 w-5 animate-spin text-[#14532D] dark:text-[#34A876]" />
             <p className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
@@ -1298,6 +1426,36 @@ export default function ExploreHubClient() {
                                   ? `${yearLabel} Qs`
                                   : 'Qs'}
                               </span>
+                              {(() => {
+                                let ncertCount = 0;
+                                for (const mtItem of theme.micro_themes) {
+                                  const ng = getNcertGuidanceForTheme({
+                                    slug: mtItem.slug,
+                                    name: mtItem.name,
+                                    subject: mtItem.subject_name,
+                                    parent_theme: theme.name,
+                                  });
+                                  if (ng.necessity !== 'SKIP_USE_STANDARD') {
+                                    ncertCount += 1;
+                                  }
+                                }
+                                if (ncertCount === 0) return null;
+                                return (
+                                  <>
+                                    <span>·</span>
+                                    <span
+                                      title={
+                                        isHi
+                                          ? 'NCERT से पढ़ने योग्य माइक्रो-थीम'
+                                          : 'Micro-themes worth reading from NCERT'
+                                      }
+                                      className="text-emerald-800 dark:text-emerald-300"
+                                    >
+                                      📘 {ncertCount} NCERT
+                                    </span>
+                                  </>
+                                );
+                              })()}
                               {theme.accuracy_pct !== null && (
                                 <>
                                   <span>·</span>
@@ -1385,7 +1543,19 @@ export default function ExploreHubClient() {
                                       ) : null}
                                     </div>
 
-                                    <div className="mt-1 flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                                    <NcertVerdictPill
+                                      theme={{
+                                        slug: mt.slug,
+                                        name: mt.name,
+                                        name_hi: mt.name_hi,
+                                        subject: mt.subject_name,
+                                        parent_theme: theme.name,
+                                        pyq_count: mt.total_pyqs,
+                                      }}
+                                      defaultOpen={selectedMicroThemeId === mt.id}
+                                    />
+
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-2.5 font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
                                       <span>
                                         {mt.total_pyqs} PYQs · {mt.total_mocks}{' '}
                                         Mocks

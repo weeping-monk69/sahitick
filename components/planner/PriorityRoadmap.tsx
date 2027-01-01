@@ -19,6 +19,7 @@ import {
   type CanonicalSubjectMeta,
   type HydratedMicroThemeItem,
 } from '@/lib/plannerEngine';
+import { getNcertGuidanceForTheme } from '@/lib/ncertMapping';
 import type { PriorityTier } from '@/types/explore';
 
 interface PriorityRoadmapProps {
@@ -248,8 +249,52 @@ export default function PriorityRoadmap({
                             </div>
                           </div>
 
-                          <div className="mt-1 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
-                            {item.name}
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                            <span>{item.name}</span>
+                            {(() => {
+                              const ng = getNcertGuidanceForTheme({
+                                slug: item.slug,
+                                name: item.name,
+                                subject: item.subjectName,
+                                parent_theme: item.themeName,
+                              });
+                              let hasSenior = false;
+                              for (let i = 0; i < ng.books.length; i++) {
+                                if (ng.books[i].classNum >= 11) {
+                                  hasSenior = true;
+                                  break;
+                                }
+                              }
+                              const isSkip = ng.books.length === 0;
+                              const label = isSkip
+                                ? 'Skip NCERT'
+                                : hasSenior
+                                  ? 'NCERT 11–12'
+                                  : 'NCERT 6–10';
+                              const tip = isSkip
+                                ? `Use: ${ng.standard_alt_en}`
+                                : ng.books
+                                    .map(
+                                      (b) =>
+                                        `Cl. ${b.classNum} ${b.bookTitle_en} — ${b.chapters}${
+                                          b.isPre2023Dropped ? ' (Pre-2023 PDF)' : ''
+                                        }`
+                                    )
+                                    .join('\n');
+                              const tone = isSkip
+                                ? 'border-slate-500/30 bg-slate-500/10 text-slate-700 dark:border-slate-400/30 dark:text-slate-300'
+                                : ng.necessity === 'MUST_READ'
+                                  ? 'border-emerald-700/30 bg-emerald-700/10 text-emerald-900 dark:border-emerald-400/35 dark:text-emerald-200'
+                                  : 'border-amber-700/30 bg-amber-700/10 text-amber-900 dark:border-amber-400/35 dark:text-amber-200';
+                              return (
+                                <span
+                                  title={tip}
+                                  className={`rounded border px-1 py-px font-mono text-[9px] font-bold ${tone}`}
+                                >
+                                  {label}
+                                </span>
+                              );
+                            })()}
                           </div>
                           {(item.attempted > 0 || hasFreshnessDot) && (
                             <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">

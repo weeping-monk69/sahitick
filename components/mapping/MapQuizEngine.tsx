@@ -28,6 +28,7 @@ import {
   buildPinDropChallenges,
   type PinDropChallenge,
 } from '@/lib/mappingData';
+import { extractConceptsFromText } from '@/lib/mapTheoryGlossary';
 import {
   getQuestionBadgeClasses,
   getQuestionSourceBadge,
@@ -52,6 +53,7 @@ import type {
   MapFocusTarget,
   OrderDrillMapOverlay,
 } from './InteractiveMapCanvas';
+import { InlineConceptChips } from './MapTheorySheet';
 
 export type MapQuizFormat = 'PIN_DROP' | 'SPATIAL_MCQ';
 export type QuizPillarFilter = 'MIXED' | SubjectPillar;
@@ -299,6 +301,33 @@ export default function MapQuizEngine({
         : [],
     [activeMcq, lang, formattedActiveMcq]
   );
+
+  // Extract linked UPSC geography concepts ONLY after the user has answered/revealed (zero hints before answer)
+  const revealedMcqConcepts = useMemo(() => {
+    if (!currentMcqResult || !activeMcq) return [];
+    const combinedText = [
+      activeMcq.question_text,
+      ...activeMcq.statements.map((s) => s.text),
+      activeMcq.explanation,
+      ...(activeMcq.step_by_step_logic ?? []),
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return extractConceptsFromText(combinedText, 3);
+  }, [currentMcqResult, activeMcq]);
+
+  const revealedPinConcepts = useMemo(() => {
+    if (!currentPinResult || !activeChallenge) return [];
+    const loc = activeChallenge.targetLocation;
+    const combinedText = [
+      loc.name,
+      activeChallenge.clueEn,
+      ...loc.quick_facts,
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return extractConceptsFromText(combinedText, 3);
+  }, [currentPinResult, activeChallenge]);
 
   const locationById = useMemo(() => {
     const map = new Map<string, MapLocationWithQuestions>();
@@ -662,6 +691,18 @@ export default function MapQuizEngine({
                       ))}
                   </ul>
 
+                  {revealedPinConcepts.length > 0 && (
+                    <InlineConceptChips
+                      concepts={revealedPinConcepts}
+                      heading={
+                        isHi
+                          ? 'इस प्रश्न के प्रमुख भूगोल शब्द'
+                          : 'Key Geography Terms in this Question'
+                      }
+                      compact
+                    />
+                  )}
+
                   <button
                     type="button"
                     onClick={handleNextPin}
@@ -930,6 +971,18 @@ export default function MapQuizEngine({
                       activeMcq.explanation_hi
                     )}
                   </p>
+
+                  {revealedMcqConcepts.length > 0 && (
+                    <InlineConceptChips
+                      concepts={revealedMcqConcepts}
+                      heading={
+                        isHi
+                          ? 'इस प्रश्न के प्रमुख भूगोल शब्द'
+                          : 'Key Geography Terms in this Question'
+                      }
+                      compact
+                    />
+                  )}
 
                   <button
                     type="button"

@@ -32,11 +32,13 @@ import {
   getMnemonicsForLocation,
   YIELD_TIER_META,
 } from '@/lib/atlasMnemonics';
+import { getConceptsForMapLocation } from '@/lib/mapTheoryGlossary';
 import {
   getSubCategoryMeta,
   SUBJECT_PILLAR_META,
   type MapLocationWithQuestions,
 } from '@/types/mapping';
+import { InlineConceptChips } from './MapTheorySheet';
 
 interface LocationDetailDrawerProps {
   location: MapLocationWithQuestions | null;
@@ -434,6 +436,50 @@ function getPortClassBadge(resourceType?: string): string | null {
   return null;
 }
 
+function findCatalogLocationByName(
+  rawName: string,
+  allLocations: MapLocationWithQuestions[],
+  excludeId?: string
+): MapLocationWithQuestions | null {
+  const q = rawName.trim().toLowerCase();
+  if (!q || allLocations.length === 0) return null;
+
+  let best: MapLocationWithQuestions | null = null;
+  let bestScore = 0;
+
+  for (const loc of allLocations) {
+    if (excludeId && loc.id === excludeId) continue;
+    const stripped = loc.name.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+    const fullLower = loc.name.toLowerCase();
+    const slugWords = loc.slug.replace(/-/g, ' ').toLowerCase();
+
+    let score = 0;
+    if (stripped === q || fullLower === q) {
+      score = 100;
+    } else if (
+      stripped.startsWith(`${q} `) ||
+      stripped.startsWith(`${q}–`) ||
+      stripped.startsWith(`${q}-`)
+    ) {
+      score = 80;
+    } else if (
+      fullLower.includes(q) &&
+      (q.length >= 4 || stripped.split(/[\s–-]+/).includes(q))
+    ) {
+      score = 50;
+    } else if (slugWords.includes(q) && q.length >= 4) {
+      score = 35;
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      best = loc;
+    }
+  }
+
+  return best;
+}
+
 export default function LocationDetailDrawer({
   location,
   allLocations = [],
@@ -460,6 +506,31 @@ export default function LocationDetailDrawer({
     () => (location ? getMnemonicsForLocation(location) : []),
     [location]
   );
+
+  const linkedConcepts = useMemo(() => {
+    if (!location) return [];
+    const locMeta = location.metadata ?? {};
+    const summaryParts = [
+      locMeta.tooltip_hook ?? '',
+      locMeta.origin ?? '',
+      locMeta.mouth ?? '',
+      locMeta.mountain_type ?? '',
+      locMeta.lake_type ?? '',
+      locMeta.biome ?? '',
+      locMeta.resource_type ?? '',
+      locMeta.strategic_importance ?? '',
+      locMeta.why_in_news ?? '',
+    ].filter(Boolean);
+    return getConceptsForMapLocation({
+      name: location.name,
+      category: location.category,
+      subcategory: location.sub_category,
+      subject_pillar: location.subject_pillar,
+      summary: summaryParts.join(' '),
+      facts: location.quick_facts,
+      state: location.state_or_country ?? undefined,
+    });
+  }, [location]);
 
   if (!location) return null;
 
@@ -1230,6 +1301,42 @@ export default function LocationDetailDrawer({
                   </div>
                 )}
             </>
+          )}
+
+          {/* UPSC Map Theory & Concept Definitions */}
+          {linkedConcepts.length > 0 && (
+            <InlineConceptChips
+              concepts={linkedConcepts}
+              heading={
+                isHi
+                  ? 'UPSC मानचित्र सिद्धांत व शब्दावली'
+                  : 'UPSC Map Theory & Terms'
+              }
+              onSelectLocationName={
+                onJumpToLocation && allLocations.length > 0
+                  ? (exampleName) => {
+                      const matched = findCatalogLocationByName(
+                        exampleName,
+                        allLocations,
+                        location.id
+                      );
+                      if (matched) onJumpToLocation(matched);
+                    }
+                  : undefined
+              }
+              hasLocationMatch={
+                onJumpToLocation && allLocations.length > 0
+                  ? (exampleName) =>
+                      Boolean(
+                        findCatalogLocationByName(
+                          exampleName,
+                          allLocations,
+                          location.id
+                        )
+                      )
+                  : undefined
+              }
+            />
           )}
 
           {/* High-Yield Quick Facts */}
