@@ -73,6 +73,7 @@ import {
   isGuestVisitor,
   saveGuestResumeState,
 } from '@/lib/guestGate';
+import { recordAtlasRecallProgress } from '@/lib/readinessEngine';
 import { getActiveProfile, isSupabaseConfigured } from '@/lib/supabaseClient';
 import type { Profile, Question } from '@/types/diagnostic';
 import type { ExplorePracticeSessionSpec } from '@/types/explore';
@@ -360,6 +361,12 @@ export default function MappingHubClient() {
     attempted: 0,
     streak: 0,
   });
+  const prevRecallStatsRef = useRef<RecallSessionStats>({
+    recalled: 0,
+    attempted: 0,
+    streak: 0,
+  });
+  const quizRecallStreakRef = useRef<number>(0);
 
   // Existing Mode B (PYQ Map Quiz) State
   const [quizPillar, setQuizPillar] = useState<QuizPillarFilter>('MIXED');
@@ -960,6 +967,7 @@ export default function MappingHubClient() {
       setRecallDeck(deckLocs);
       setRecallTopicLabel(label);
       setRecallIndex(0);
+      prevRecallStatsRef.current = { recalled: 0, attempted: 0, streak: 0 };
       setRecallStats({ recalled: 0, attempted: 0, streak: 0 });
       setRecallSubTab('FLASHCARD');
       setWorkspaceMode('RECALL');
@@ -1323,6 +1331,10 @@ export default function MappingHubClient() {
       if (weak.length > 0) {
         setMastery(recordAtlasWeakLocations(userScopeKey, weak));
       }
+      const totalSeq = mastered.length + weak.length;
+      if (totalSeq > 0) {
+        recordAtlasRecallProgress(mastered.length, totalSeq, mastered.length);
+      }
     },
     [userScopeKey]
   );
@@ -1399,9 +1411,24 @@ export default function MappingHubClient() {
     );
   };
 
+  const handleRecallSessionStatsChange = useCallback(
+    (next: RecallSessionStats) => {
+      const prev = prevRecallStatsRef.current;
+      const recalledDelta = Math.max(0, next.recalled - prev.recalled);
+      const attemptDelta = Math.max(0, next.attempted - prev.attempted);
+      prevRecallStatsRef.current = next;
+      setRecallStats(next);
+      if (attemptDelta > 0 || recalledDelta > 0) {
+        recordAtlasRecallProgress(recalledDelta, attemptDelta, next.streak);
+      }
+    },
+    []
+  );
+
   const handleExitRecall = useCallback(() => {
     setWorkspaceMode('EXPLORE');
     setRecallRevealedId(null);
+    prevRecallStatsRef.current = { recalled: 0, attempted: 0, streak: 0 };
     setRecallStats({ recalled: 0, attempted: 0, streak: 0 });
     setOrderDrillOverlay(null);
     setQuizHighlight({});
@@ -2681,7 +2708,7 @@ export default function MappingHubClient() {
                 onMarkMastered={handleMarkLocationMastered}
                 onMarkWeak={handleMarkLocationWeak}
                 onRevealStateChange={setRecallRevealedId}
-                onSessionStatsChange={setRecallStats}
+                onSessionStatsChange={handleRecallSessionStatsChange}
                 isGuest={isGuest}
                 onRequestGuestSignIn={(ctx) => {
                   setGuestGateReason('QUESTION_LIMIT');
@@ -2852,6 +2879,11 @@ export default function MappingHubClient() {
                   onRecordPinResult={(loc, isCorrect) => {
                     if (isCorrect) handleMarkLocationMastered(loc);
                     else handleMarkLocationWeak(loc);
+                    const nextStreak = isCorrect
+                      ? quizRecallStreakRef.current + 1
+                      : 0;
+                    quizRecallStreakRef.current = nextStreak;
+                    recordAtlasRecallProgress(isCorrect ? 1 : 0, 1, nextStreak);
                   }}
                   isGuest={isGuest}
                   onRequestGuestSignIn={(ctx) => {

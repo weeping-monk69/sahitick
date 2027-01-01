@@ -23,6 +23,7 @@ import {
   loadGuestMicroThemeProgress,
   saveGuestMicroThemeProgress,
 } from '@/lib/plannerEngine';
+import { notifyReadinessChanged } from '@/lib/readinessEngine';
 import {
   buildCompletedTopicRevisionUpdate,
   buildWrongLeakRevisionUpdate,
@@ -900,6 +901,7 @@ export async function setUserMistakeStagePersisted(params: {
 
   const optimisticMap = { ...currentMap, [questionId]: updated };
   mirrorSingleMistakeToLocalStorage(questionId, updated);
+  notifyReadinessChanged();
 
   if (!isUuidString(questionId)) {
     return { ok: true, nextMap: optimisticMap, record: updated };
@@ -968,6 +970,7 @@ export async function setUserMistakeStagePersisted(params: {
       : updated;
     const confirmedMap = { ...currentMap, [questionId]: confirmed };
     mirrorSingleMistakeToLocalStorage(questionId, confirmed);
+    notifyReadinessChanged();
 
     return { ok: true, nextMap: confirmedMap, record: confirmed };
   } catch (err) {
@@ -1034,6 +1037,7 @@ export async function advanceUserMistakeStagePersisted(params: {
 
   const optimisticMap = { ...currentMap, [questionId]: updated };
   mirrorSingleMistakeToLocalStorage(questionId, updated);
+  notifyReadinessChanged();
 
   if (!isUuidString(questionId)) {
     return { ok: true, nextMap: optimisticMap, record: updated };
@@ -1103,6 +1107,7 @@ export async function advanceUserMistakeStagePersisted(params: {
       : updated;
     const confirmedMap = { ...currentMap, [questionId]: confirmed };
     mirrorSingleMistakeToLocalStorage(questionId, confirmed);
+    notifyReadinessChanged();
 
     return { ok: true, nextMap: confirmedMap, record: confirmed };
   } catch (err) {
@@ -1268,6 +1273,7 @@ export async function submitQuizAttempt(params: {
           questions: params.questions,
           telemetryRows: canonicalTelemetry,
         });
+        notifyReadinessChanged();
 
         return {
           attempt: canonicalAttempt,
@@ -1289,6 +1295,7 @@ export async function submitQuizAttempt(params: {
     questions: params.questions,
     telemetryRows,
   });
+  notifyReadinessChanged();
 
   return {
     attempt,
@@ -1442,6 +1449,7 @@ export async function submitInlinePracticeAttempt(params: {
             questions: params.questions,
             telemetryRows: canonicalTelemetry,
           });
+          notifyReadinessChanged();
 
           return {
             attempt: canonicalAttempt,
@@ -1467,6 +1475,7 @@ export async function submitInlinePracticeAttempt(params: {
     questions: params.questions,
     telemetryRows,
   });
+  notifyReadinessChanged();
 
   return {
     attempt,
@@ -2039,6 +2048,7 @@ export function toggleMistakeRevised(questionId: string): Record<string, string>
     next[questionId] = new Date().toISOString();
   }
   writeLocalJson(STORAGE_KEYS.MISTAKE_REVISED, next);
+  notifyReadinessChanged();
   return next;
 }
 
@@ -2088,6 +2098,7 @@ export async function toggleMistakeRevisedPersisted(
   }
 
   writeLocalJson(STORAGE_KEYS.MISTAKE_REVISED, next);
+  notifyReadinessChanged();
   return next;
 }
 

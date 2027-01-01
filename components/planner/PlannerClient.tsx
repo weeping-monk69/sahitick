@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BarChart2,
@@ -13,6 +13,26 @@ import {
 import Footer from '@/components/Footer';
 import SiteNavbar from '@/components/SiteNavbar';
 import GuestSignInGateModal from '@/components/auth/GuestSignInGateModal';
+import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { SEED_QUESTIONS } from '@/data/seed_data';
+import {
+  loadCachedMistakeQuestions,
+  STORAGE_KEYS,
+} from '@/lib/attemptStore';
+import {
+  computePrelimsReadiness,
+  getSavedCutoffCategory,
+  READINESS_STORAGE_KEYS,
+  SAHITICK_READINESS_UPDATED_EVENT,
+  saveReadinessSnapshot,
+  setSavedCutoffCategory,
+  toReadinessCompactSnapshot,
+  type CutoffCategory,
+  type ReadinessAttemptLike,
+  type ReadinessMistakeLike,
+  type ReadinessQuestionLike,
+  type ReadinessTelemetryLike,
+} from '@/lib/readinessEngine';
 import {
   buildPlannerDashboard,
   CANONICAL_MICRO_THEMES,
@@ -51,6 +71,7 @@ import PlannerMentorBar, {
   type LatestMentorFeedback,
 } from './PlannerMentorBar';
 import PriorityRoadmap from './PriorityRoadmap';
+import PrelimsReadinessCard from './PrelimsReadinessCard';
 import RevisionQueueStrip from './RevisionQueueStrip';
 import SundayMockAutopsyBanner from './SundayMockAutopsyBanner';
 import TodayQueueSection from './TodayQueueSection';
@@ -292,7 +313,134 @@ const INITIAL_GUEST_RUNTIME: GuestRuntimeState = {
   recentCheckins: [],
 };
 
+function readLocalSignalsForPlanner(
+  authenticated: boolean,
+  userId: string,
+  totalVaultCount: number
+): {
+  attempts: ReadinessAttemptLike[];
+  telemetryByAttemptId: Record<string, ReadinessTelemetryLike[]>;
+  mistakes: ReadinessMistakeLike[];
+  questions: ReadinessQuestionLike[];
+} {
+  const empty = {
+    attempts: [] as ReadinessAttemptLike[],
+    telemetryByAttemptId: {} as Record<string, ReadinessTelemetryLike[]>,
+    mistakes: [] as ReadinessMistakeLike[],
+    questions: SEED_QUESTIONS as ReadinessQuestionLike[],
+  };
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+    return empty;
+  }
+
+  let attempts: ReadinessAttemptLike[] = [];
+  const telemetryByAttemptId: Record<string, ReadinessTelemetryLike[]> = {};
+  const mistakes: ReadinessMistakeLike[] = [];
+
+  try {
+    const rawAttempts = window.localStorage.getItem(STORAGE_KEYS.ATTEMPTS);
+    if (rawAttempts) {
+      const parsed = JSON.parse(rawAttempts) as Array<
+        ReadinessAttemptLike & { user_id?: string | null }
+      >;
+      if (Array.isArray(parsed)) {
+        attempts = authenticated
+          ? parsed.filter((a) => a && a.user_id === userId)
+          : parsed.filter((a) => Boolean(a));
+      }
+    }
+  } catch {
+    // Non-blocking
+  }
+
+  try {
+    const rawTel = window.localStorage.getItem(STORAGE_KEYS.TELEMETRY);
+    if (rawTel) {
+      const parsed = JSON.parse(rawTel) as Record<
+        string,
+        ReadinessTelemetryLike[]
+      >;
+      if (parsed && typeof parsed === 'object') {
+        const allowedAttemptIds = new Set<string>(
+          attempts
+            .map((a) => a.id)
+            .filter((id): id is string => typeof id === 'string' && id.length > 0)
+        );
+        const keys = Object.keys(parsed);
+        for (let i = 0; i < keys.length; i += 1) {
+          const k = keys[i];
+          if (
+            (!authenticated || allowedAttemptIds.has(k)) &&
+            Array.isArray(parsed[k])
+          ) {
+            telemetryByAttemptId[k] = parsed[k];
+          }
+        }
+      }
+    }
+  } catch {
+    // Non-blocking
+  }
+
+  try {
+    const rawMistakes = window.localStorage.getItem(
+      STORAGE_KEYS.USER_MISTAKES_V2
+    );
+    if (rawMistakes) {
+      const parsed = JSON.parse(rawMistakes) as Record<
+        string,
+        ReadinessMistakeLike & { user_id?: string | null }
+      >;
+      if (parsed && typeof parsed === 'object') {
+        const keys = Object.keys(parsed);
+        for (let i = 0; i < keys.length; i += 1) {
+          const rec = parsed[keys[i]];
+          if (!rec || !rec.question_id) continue;
+          if (authenticated && rec.user_id && rec.user_id !== userId) continue;
+          mistakes.push(rec);
+        }
+      }
+    }
+  } catch {
+    // Non-blocking
+  }
+
+  // Reconcile server-reported active vault count if device local mirror is cold
+  const localActiveCount = mistakes.filter(
+    (m) => m.recall_stage !== 'fixed' && !m.fixed_at
+  ).length;
+  if (totalVaultCount > localActiveCount) {
+    const missingCount = totalVaultCount - localActiveCount;
+    for (let i = 0; i < missingCount; i += 1) {
+      mistakes.push({
+        question_id: `__vault_active_${i}`,
+        recall_stage: 'day_1',
+        wrong_count: 1,
+      });
+    }
+  }
+
+  const questionMap = new Map<string, ReadinessQuestionLike>();
+  for (let i = 0; i < SEED_QUESTIONS.length; i += 1) {
+    questionMap.set(SEED_QUESTIONS[i].id, SEED_QUESTIONS[i]);
+  }
+  const cachedMistakeQs = loadCachedMistakeQuestions();
+  for (let i = 0; i < cachedMistakeQs.length; i += 1) {
+    questionMap.set(cachedMistakeQs[i].id, cachedMistakeQs[i]);
+  }
+
+  return {
+    attempts,
+    telemetryByAttemptId,
+    mistakes,
+    questions: Array.from(questionMap.values()),
+  };
+}
+
 export default function PlannerClient() {
+  const { lang } = useLanguage();
+  const [cutoffCategory, setCutoffCategory] = useState<CutoffCategory>('GEN');
+  const [readinessVersion, setReadinessVersion] = useState(0);
   const [loading, setLoading] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
   const [userId, setUserId] = useState<string>('guest');
@@ -472,6 +620,65 @@ export default function PlannerClient() {
   useEffect(() => {
     void hydratePlanner();
   }, [hydratePlanner]);
+
+  useEffect(() => {
+    setCutoffCategory(getSavedCutoffCategory());
+    const onReadinessChange = () => {
+      setCutoffCategory(getSavedCutoffCategory());
+      setReadinessVersion((v) => v + 1);
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (
+        !e.key ||
+        e.key === READINESS_STORAGE_KEYS.CUTOFF_CATEGORY ||
+        e.key === READINESS_STORAGE_KEYS.NCERT_READ_BOOKS ||
+        e.key === READINESS_STORAGE_KEYS.ATLAS_RECALL_STATS ||
+        e.key === STORAGE_KEYS.ATTEMPTS ||
+        e.key === STORAGE_KEYS.TELEMETRY ||
+        e.key === STORAGE_KEYS.USER_MISTAKES_V2
+      ) {
+        onReadinessChange();
+      }
+    };
+    window.addEventListener(SAHITICK_READINESS_UPDATED_EVENT, onReadinessChange);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(
+        SAHITICK_READINESS_UPDATED_EVENT,
+        onReadinessChange
+      );
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  const handleCutoffCategoryChange = useCallback((next: CutoffCategory) => {
+    setCutoffCategory(next);
+    setSavedCutoffCategory(next);
+  }, []);
+
+  const readinessReport = useMemo(() => {
+    if (!dashboard) return null;
+    // Reference readinessVersion so external NCERT/Atlas/Vault updates recompute cleanly
+    void readinessVersion;
+    const localSignals = readLocalSignalsForPlanner(
+      authenticated,
+      userId,
+      dashboard.totalVaultCount
+    );
+    return computePrelimsReadiness({
+      microThemes: dashboard.roadmap,
+      attempts: localSignals.attempts,
+      telemetryByAttemptId: localSignals.telemetryByAttemptId,
+      questions: localSignals.questions,
+      mistakes: localSignals.mistakes,
+      cutoffCategory,
+    });
+  }, [dashboard, authenticated, userId, cutoffCategory, readinessVersion]);
+
+  useEffect(() => {
+    if (!readinessReport) return;
+    saveReadinessSnapshot(toReadinessCompactSnapshot(readinessReport));
+  }, [readinessReport]);
 
   useEffect(() => {
     if (loading || !dashboard || hasCheckedRecalibrateRef.current) return;
@@ -1400,6 +1607,16 @@ export default function PlannerClient() {
                 )}
               </div>
             </header>
+
+            {/* Primary Prelims Ready % & Pass Probability Hero Card */}
+            {readinessReport && (
+              <PrelimsReadinessCard
+                report={readinessReport}
+                cutoffCategory={cutoffCategory}
+                onCutoffCategoryChange={handleCutoffCategoryChange}
+                lang={lang}
+              />
+            )}
 
             {/* Collapsible Readiness Telemetry (Hidden by Default) */}
             {readinessOpen && (

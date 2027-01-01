@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Footer from '@/components/Footer';
 import SiteNavbar from '@/components/SiteNavbar';
 import TestHub from '@/components/TestHub';
+import ReadinessCompactBar from '@/components/shared/ReadinessCompactBar';
 import { SEED_QUESTIONS, SEED_QUIZZES } from '@/data/seed_data';
 import { enrichQuizWithMeta } from '@/lib/supabaseClient';
 
@@ -22,6 +23,9 @@ export default function TestsPage() {
     <div className="min-h-screen overflow-x-hidden bg-[#F6F1E7] text-[#1A1815] transition-colors duration-200 dark:bg-[#141311] dark:text-[#F3EFE6]">
       <SiteNavbar />
       <main>
+        <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+          <ReadinessCompactBar />
+        </div>
         <TestHub
           initialQuizzes={initialQuizzes}
           initialQuestions={SEED_QUESTIONS}

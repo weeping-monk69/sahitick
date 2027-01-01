@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import Footer from '@/components/Footer';
 import SiteNavbar from '@/components/SiteNavbar';
+import ReadinessCompactBar from '@/components/shared/ReadinessCompactBar';
 import UpgradeModal from '@/components/billing/UpgradeModal';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import LeakDetectorPanel from '@/components/mistake-vault/LeakDetectorPanel';
@@ -91,6 +92,13 @@ import {
   getAllLocalPracticeQuestions,
   getLocalMicroThemeLabelMap,
 } from '@/lib/exploreData';
+import {
+  computePrelimsReadiness,
+  SAHITICK_READINESS_UPDATED_EVENT,
+  saveReadinessSnapshot,
+  toReadinessCompactSnapshot,
+  type ReadinessCompactSnapshot,
+} from '@/lib/readinessEngine';
 import {
   getActiveProfile,
   getQuizzesWithMeta,
@@ -203,6 +211,7 @@ export default function MistakeVaultPage() {
   const [busyQuestionIds, setBusyQuestionIds] = useState<
     Record<string, boolean>
   >({});
+  const [readinessTick, setReadinessTick] = useState(0);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const moreFiltersRef = useRef<HTMLDivElement | null>(null);
 
@@ -224,7 +233,13 @@ export default function MistakeVaultPage() {
   };
 
   useEffect(() => {
+    const onReadinessChange = () => setReadinessTick((n) => n + 1);
+    window.addEventListener(SAHITICK_READINESS_UPDATED_EVENT, onReadinessChange);
     return () => {
+      window.removeEventListener(
+        SAHITICK_READINESS_UPDATED_EVENT,
+        onReadinessChange
+      );
       if (toastTimerRef.current) {
         clearTimeout(toastTimerRef.current);
       }
@@ -935,6 +950,31 @@ export default function MistakeVaultPage() {
   );
   const luckyGuessCount = luckyGuessEntries.length;
 
+  const liveReadinessSnapshot: ReadinessCompactSnapshot | null = useMemo(() => {
+    if (loading || useSamplePreview) return null;
+    void readinessTick;
+    const report = computePrelimsReadiness({
+      attempts,
+      telemetryByAttemptId,
+      questions: allQuestions,
+      mistakes: userMistakesMap,
+    });
+    return toReadinessCompactSnapshot(report);
+  }, [
+    loading,
+    useSamplePreview,
+    attempts,
+    telemetryByAttemptId,
+    allQuestions,
+    userMistakesMap,
+    readinessTick,
+  ]);
+
+  useEffect(() => {
+    if (!liveReadinessSnapshot) return;
+    saveReadinessSnapshot(liveReadinessSnapshot);
+  }, [liveReadinessSnapshot]);
+
   const authenticatedProfile: Profile | null =
     !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
   const shouldRequireServerSync = Boolean(
@@ -1485,6 +1525,9 @@ export default function MistakeVaultPage() {
                 {fixLeaksError}
               </div>
             )}
+
+            {/* Live Compact Prelims Readiness Strip */}
+            <ReadinessCompactBar snapshotOverride={liveReadinessSnapshot} />
 
             {/* Single Quiet 3-Stat Hairline Strip */}
             <section

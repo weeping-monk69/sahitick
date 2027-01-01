@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowUpRight,
   BookOpen,
+  Check,
   ChevronDown,
   ChevronUp,
   Info,
@@ -12,6 +13,13 @@ import {
   X,
 } from 'lucide-react';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
+import {
+  getReadNcertBookIds,
+  MUST_READ_CORE_NCERT_BOOK_IDS,
+  READINESS_STORAGE_KEYS,
+  SAHITICK_READINESS_UPDATED_EVENT,
+  toggleNcertBookRead,
+} from '@/lib/readinessEngine';
 import {
   getMainsOnlyNcertBooks,
   getNcertGuidanceForTheme,
@@ -304,6 +312,42 @@ export default function NcertGuideTab({
   const [bandFilter, setBandFilter] = useState<ClassBandFilter>('all');
   const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>('all');
   const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
+  const [readBookIds, setReadBookIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    const syncReadBooks = () => setReadBookIds(getReadNcertBookIds());
+    syncReadBooks();
+    const onStorage = (e: StorageEvent) => {
+      if (!e.key || e.key === READINESS_STORAGE_KEYS.NCERT_READ_BOOKS) {
+        syncReadBooks();
+      }
+    };
+    window.addEventListener(SAHITICK_READINESS_UPDATED_EVENT, syncReadBooks);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(
+        SAHITICK_READINESS_UPDATED_EVENT,
+        syncReadBooks
+      );
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  const readBookSet = useMemo(() => new Set<string>(readBookIds), [readBookIds]);
+  const totalCoreCount = MUST_READ_CORE_NCERT_BOOK_IDS.length;
+  const readCoreCount = useMemo(() => {
+    let count = 0;
+    for (let i = 0; i < MUST_READ_CORE_NCERT_BOOK_IDS.length; i += 1) {
+      if (readBookSet.has(MUST_READ_CORE_NCERT_BOOK_IDS[i])) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [readBookSet]);
+
+  const handleToggleBookRead = (bookId: string) => {
+    setReadBookIds(toggleNcertBookRead(bookId));
+  };
 
   const [query, setQuery] = useState('');
   const [necessityFilter, setNecessityFilter] = useState<NecessityFilter>('ALL');
@@ -451,6 +495,23 @@ export default function NcertGuideTab({
               {t('Safe to skip', 'छोड़ना सुरक्षित')}
             </span>
           )}
+          <button
+            type="button"
+            aria-pressed={readBookSet.has(book.id)}
+            onClick={() => handleToggleBookRead(book.id)}
+            className={`ml-auto inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold transition ${
+              readBookSet.has(book.id)
+                ? 'border-[#14532D]/40 bg-[#14532D] text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
+                : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#14532D]/45 hover:text-[#14532D] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#6EE7B7]'
+            }`}
+          >
+            {readBookSet.has(book.id) && <Check className="h-2.5 w-2.5" />}
+            <span>
+              {readBookSet.has(book.id)
+                ? t('Read', 'पूर्ण')
+                : t('Mark Read', 'पढ़ा चिह्नित करें')}
+            </span>
+          </button>
         </div>
 
         <h3
@@ -867,7 +928,7 @@ export default function NcertGuideTab({
           </p>
         )}
 
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             aria-expanded={legendOpen}
@@ -882,6 +943,15 @@ export default function NcertGuideTab({
               <ChevronDown className="h-3 w-3" />
             )}
           </button>
+          <span className="metric-num inline-flex items-center gap-1.5 rounded-md border border-[#14532D]/25 bg-[#14532D]/[0.07] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#14532D] dark:border-[#34A876]/30 dark:bg-[#34A876]/12 dark:text-[#6EE7B7]">
+            <Check className="h-3 w-3" />
+            <span>
+              {readCoreCount}/{totalCoreCount}{' '}
+              {t('Core NCERTs Read', 'कोर NCERT पूर्ण')}
+            </span>
+          </span>
+        </div>
+        <div>
           {legendOpen && (
             <ul
               className={`mt-1.5 space-y-1 rounded-lg border border-[#DED5C3]/80 bg-[#F6F1E7] p-2.5 text-[11px] text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] ${langFont}`}
