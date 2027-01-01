@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ChevronDown,
   CloudUpload,
-  Loader2,
   RefreshCw,
   SlidersHorizontal,
 } from 'lucide-react';
@@ -41,6 +40,10 @@ import {
   applyMentorActionsToPlan,
   runDeterministicPlannerMentor,
 } from '@/lib/plannerMentor';
+import {
+  buildCompletedTopicRevisionUpdate,
+  buildManualFlagRevisionUpdate,
+} from '@/lib/revisionEngine';
 import { isSupabaseConfigured } from '@/lib/supabaseClient';
 import BaselineSurvey from './BaselineSurvey';
 import GapRecoveryBanner from './GapRecoveryBanner';
@@ -48,7 +51,181 @@ import PlannerMentorBar, {
   type LatestMentorFeedback,
 } from './PlannerMentorBar';
 import PriorityRoadmap from './PriorityRoadmap';
+import RevisionQueueStrip from './RevisionQueueStrip';
+import SundayMockAutopsyBanner from './SundayMockAutopsyBanner';
 import TodayQueueSection from './TodayQueueSection';
+
+// ============================================================================
+// Stale-While-Revalidate (`sessionStorage`) Cache (`sahitick_planner_v2:${userId}:${todayIst}`)
+// ============================================================================
+
+const PLANNER_CACHE_PREFIX = 'sahitick_planner_v2';
+const PLANNER_UID_POINTER_KEY = 'sahitick_planner_uid_v2';
+
+interface CachedPlannerSnapshot {
+  userId: string;
+  authenticated: boolean;
+  todayIst: string;
+  dashboard: PlannerDashboardState;
+  cachedAt: number;
+}
+
+function buildPlannerCacheKey(userId: string, todayIst: string): string {
+  return `${PLANNER_CACHE_PREFIX}:${userId}:${todayIst}`;
+}
+
+function readCachedPlannerSnapshot(): CachedPlannerSnapshot | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const todayIst = getTodayISTDateString();
+    const lastUid = window.sessionStorage.getItem(PLANNER_UID_POINTER_KEY);
+    if (!lastUid) return null;
+
+    const raw = window.sessionStorage.getItem(
+      buildPlannerCacheKey(lastUid, todayIst)
+    );
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw) as CachedPlannerSnapshot;
+    if (
+      !parsed ||
+      parsed.todayIst !== todayIst ||
+      !parsed.dashboard ||
+      !parsed.dashboard.revisionSummary ||
+      !Array.isArray(parsed.dashboard.todayQueue)
+    ) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedPlannerSnapshot(
+  userId: string,
+  authenticated: boolean,
+  dashboard: PlannerDashboardState
+): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const todayIst = dashboard.todayIST || getTodayISTDateString();
+    const payload: CachedPlannerSnapshot = {
+      userId,
+      authenticated,
+      todayIst,
+      dashboard,
+      cachedAt: Date.now(),
+    };
+    window.sessionStorage.setItem(PLANNER_UID_POINTER_KEY, userId);
+    window.sessionStorage.setItem(
+      buildPlannerCacheKey(userId, todayIst),
+      JSON.stringify(payload)
+    );
+  } catch {
+    // Non-blocking quota/storage error
+  }
+}
+
+function clearCachedPlannerSnapshots(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < window.sessionStorage.length; i += 1) {
+      const k = window.sessionStorage.key(i);
+      if (k && k.startsWith(`${PLANNER_CACHE_PREFIX}:`)) {
+        keysToRemove.push(k);
+      }
+    }
+    for (const k of keysToRemove) {
+      window.sessionStorage.removeItem(k);
+    }
+  } catch {
+    // Non-blocking
+  }
+}
+
+// ============================================================================
+// Layout-Matched Parchment Skeleton (First-Time Cold Visits Only)
+// ============================================================================
+
+function PlannerParchmentSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-label="Loading Prelims Planner"
+      className="space-y-4"
+    >
+      {/* Header Strip Skeleton */}
+      <div className="flex flex-col gap-3 border-b border-[#DED5C3]/80 pb-4 dark:border-[#2E2A24] sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-48 animate-pulse rounded-lg bg-[#E9E1D0] dark:bg-[#26231E]" />
+            <div className="h-6 w-16 animate-pulse rounded-md bg-[#E9E1D0] dark:bg-[#26231E]" />
+            <div className="h-6 w-20 animate-pulse rounded-md bg-[#E9E1D0] dark:bg-[#26231E]" />
+          </div>
+          <div className="h-3.5 w-72 animate-pulse rounded bg-[#EDE6D6] dark:bg-[#211E1A]" />
+        </div>
+        <div className="h-9 w-32 animate-pulse rounded-xl border border-[#DED5C3] bg-[#FBF8F1] dark:border-[#2E2A24] dark:bg-[#1D1B18]" />
+      </div>
+
+      {/* Freshness & Revision Queue Strip Skeleton */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] px-4 py-3 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="h-4 w-24 animate-pulse rounded bg-[#E9E1D0] dark:bg-[#26231E]" />
+          <div className="h-4 w-20 animate-pulse rounded bg-[#EDE6D6] dark:bg-[#211E1A]" />
+          <div className="h-4 w-28 animate-pulse rounded bg-[#EDE6D6] dark:bg-[#211E1A]" />
+          <div className="h-4 w-28 animate-pulse rounded bg-[#EDE6D6] dark:bg-[#211E1A]" />
+        </div>
+        <div className="h-6 w-44 animate-pulse rounded-xl bg-[#EDE6D6] dark:bg-[#211E1A]" />
+      </div>
+
+      {/* Mentor Bar Skeleton */}
+      <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+        <div className="h-3.5 w-40 animate-pulse rounded bg-[#E9E1D0] dark:bg-[#26231E]" />
+        <div className="mt-2.5 h-10 w-full animate-pulse rounded-xl bg-[#F6F1E7] dark:bg-[#141311]" />
+      </div>
+
+      {/* Energy Bar + 3 Daily Slot Card Skeletons */}
+      <div className="space-y-2.5">
+        <div className="rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-3 py-3 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <div className="h-6 w-20 animate-pulse rounded-lg bg-[#E9E1D0] dark:bg-[#26231E]" />
+              <div className="h-6 w-16 animate-pulse rounded-lg bg-[#EDE6D6] dark:bg-[#211E1A]" />
+              <div className="h-6 w-20 animate-pulse rounded-lg bg-[#EDE6D6] dark:bg-[#211E1A]" />
+            </div>
+            <div className="h-4 w-20 animate-pulse rounded bg-[#EDE6D6] dark:bg-[#211E1A]" />
+          </div>
+          <div className="mt-2.5 h-1.5 w-full animate-pulse rounded-full bg-[#EDE6D6] dark:bg-[#26231E]" />
+        </div>
+
+        {[0, 1, 2].map((idx) => (
+          <div
+            key={idx}
+            className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 dark:border-[#2E2A24] dark:bg-[#1D1B18]"
+          >
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+              <div className="min-w-0 flex-1 space-y-2">
+                <div className="h-3 w-52 animate-pulse rounded bg-[#E9E1D0] dark:bg-[#26231E]" />
+                <div className="h-5 w-64 animate-pulse rounded bg-[#E9E1D0] dark:bg-[#26231E]" />
+                <div className="h-3.5 w-full max-w-xl animate-pulse rounded bg-[#EDE6D6] dark:bg-[#211E1A]" />
+              </div>
+              <div className="flex shrink-0 gap-2 sm:flex-col">
+                <div className="h-8 w-32 animate-pulse rounded-xl bg-[#14532D]/20 dark:bg-[#34A876]/20" />
+                <div className="h-8 w-28 animate-pulse rounded-xl bg-[#EDE6D6] dark:bg-[#211E1A]" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// Guest Preview Dashboard Builder
+// ============================================================================
 
 interface GuestRuntimeState {
   lastRebalancedAt: string | null;
@@ -83,19 +260,15 @@ function buildLocalGuestDashboard(
   for (const r of progressRows) {
     merged.set(r.micro_theme_id, r);
   }
-  const nowIso = new Date().toISOString();
-  const nextWeekIso = new Date(
-    Date.now() + 7 * 24 * 60 * 60 * 1000
-  ).toISOString();
+  const now = new Date();
   for (const slug of draft.checked_micro_theme_slugs ?? []) {
     if (!merged.has(slug)) {
-      merged.set(slug, {
-        micro_theme_id: slug,
-        status: 'self_reported_done',
-        effort_remaining_pct: 25,
-        last_studied_at: nowIso,
-        next_review_at: nextWeekIso,
+      const seeded = buildCompletedTopicRevisionUpdate({
+        microThemeSlug: slug,
+        existing: null,
+        now,
       });
+      merged.set(slug, seeded);
     }
   }
 
@@ -107,6 +280,7 @@ function buildLocalGuestDashboard(
     totalVaultCount: 0,
     todayLog: runtime.todayLog,
     recentCheckins: runtime.recentCheckins,
+    now,
   });
 }
 
@@ -121,6 +295,7 @@ const INITIAL_GUEST_RUNTIME: GuestRuntimeState = {
 export default function PlannerClient() {
   const [loading, setLoading] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
+  const [userId, setUserId] = useState<string>('guest');
   const [dashboard, setDashboard] = useState<PlannerDashboardState | null>(
     null
   );
@@ -137,6 +312,8 @@ export default function PlannerClient() {
   const [editingSurvey, setEditingSurvey] = useState(false);
   const [submittingSurvey, setSubmittingSurvey] = useState(false);
   const [markingSlug, setMarkingSlug] = useState<string | null>(null);
+  const [revisingSlug, setRevisingSlug] = useState<string | null>(null);
+  const [flaggingSlug, setFlaggingSlug] = useState<string | null>(null);
   const [togglingSlotId, setTogglingSlotId] = useState<string | null>(null);
   const [rebalancing, setRebalancing] = useState(false);
   const [switchingEnergy, setSwitchingEnergy] = useState(false);
@@ -157,20 +334,63 @@ export default function PlannerClient() {
   const hasAutoSyncedRef = useRef(false);
   const hasCheckedRecalibrateRef = useRef(false);
 
+  const applyAndCacheDashboard = useCallback(
+    (
+      nextDashboard: PlannerDashboardState | null,
+      nextUserId: string,
+      isAuthed: boolean
+    ) => {
+      setDashboard(nextDashboard);
+      setUserId(nextUserId);
+      setAuthenticated(isAuthed);
+      if (nextDashboard) {
+        writeCachedPlannerSnapshot(nextUserId, isAuthed, nextDashboard);
+      }
+    },
+    []
+  );
+
   const hydratePlanner = useCallback(async () => {
-    setLoading(true);
+    // 1. Instant ~0ms Hydration from `sahitick_planner_v2:${userId}:${todayIst}` SWR Cache
+    const cached = readCachedPlannerSnapshot();
+    if (cached) {
+      setAuthenticated(cached.authenticated);
+      setUserId(cached.userId);
+      setDashboard(cached.dashboard);
+      if (!cached.authenticated) {
+        const draft = loadGuestPlannerSurveyDraft();
+        if (draft) {
+          setGuestDraft(draft);
+          setGuestProgress(loadGuestMicroThemeProgress());
+        }
+      }
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
     setErrorMsg(null);
     try {
+      // 2. Silent Background Revalidation from `/api/planner`
       const res = await fetch('/api/planner', { cache: 'no-store' });
       const data = (await res.json()) as {
         authenticated?: boolean;
+        userId?: string | null;
         hasPlan?: boolean;
         dashboard?: PlannerDashboardState | null;
         error?: string;
       };
 
       const isAuthed = Boolean(data.authenticated);
+      const resolvedUid =
+        isAuthed && typeof data.userId === 'string' && data.userId.length > 0
+          ? data.userId
+          : isAuthed && data.dashboard?.plan?.user_id
+            ? data.dashboard.plan.user_id
+            : 'guest';
+
       setAuthenticated(isAuthed);
+      setUserId(resolvedUid);
 
       // Seamless Guest-to-Google Survey Handoff
       const pendingDraft = loadGuestPlannerSurveyDraft();
@@ -194,11 +414,16 @@ export default function PlannerClient() {
         });
         if (syncRes.ok) {
           const synced = (await syncRes.json()) as {
+            userId?: string;
             dashboard?: PlannerDashboardState;
           };
           clearGuestPlannerSurveyDraft();
           if (synced.dashboard) {
-            setDashboard(synced.dashboard);
+            applyAndCacheDashboard(
+              synced.dashboard,
+              synced.userId ?? resolvedUid,
+              true
+            );
             setBannerMessage(
               'Your baseline survey has been synced to your Google account and linked to live PYQ telemetry.'
             );
@@ -209,31 +434,40 @@ export default function PlannerClient() {
       }
 
       if (isAuthed && data.hasPlan && data.dashboard) {
-        setDashboard(data.dashboard);
+        applyAndCacheDashboard(data.dashboard, resolvedUid, true);
       } else if (!isAuthed && pendingDraft) {
         const localProg = loadGuestMicroThemeProgress();
         setGuestDraft(pendingDraft);
         setGuestProgress(localProg);
-        setDashboard(
-          buildLocalGuestDashboard(pendingDraft, localProg, INITIAL_GUEST_RUNTIME)
+        const guestDash = buildLocalGuestDashboard(
+          pendingDraft,
+          localProg,
+          INITIAL_GUEST_RUNTIME
         );
+        applyAndCacheDashboard(guestDash, 'guest', false);
       } else {
+        clearCachedPlannerSnapshots();
         setDashboard(null);
       }
     } catch {
-      const pendingDraft = loadGuestPlannerSurveyDraft();
-      if (pendingDraft) {
-        const localProg = loadGuestMicroThemeProgress();
-        setGuestDraft(pendingDraft);
-        setGuestProgress(localProg);
-        setDashboard(
-          buildLocalGuestDashboard(pendingDraft, localProg, INITIAL_GUEST_RUNTIME)
-        );
+      if (!cached) {
+        const pendingDraft = loadGuestPlannerSurveyDraft();
+        if (pendingDraft) {
+          const localProg = loadGuestMicroThemeProgress();
+          setGuestDraft(pendingDraft);
+          setGuestProgress(localProg);
+          const guestDash = buildLocalGuestDashboard(
+            pendingDraft,
+            localProg,
+            INITIAL_GUEST_RUNTIME
+          );
+          applyAndCacheDashboard(guestDash, 'guest', false);
+        }
       }
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [applyAndCacheDashboard]);
 
   useEffect(() => {
     void hydratePlanner();
@@ -287,7 +521,12 @@ export default function PlannerClient() {
       const localProg = loadGuestMicroThemeProgress();
       setGuestDraft(payload);
       setGuestProgress(localProg);
-      setDashboard(buildLocalGuestDashboard(payload, localProg, guestRuntime));
+      const guestDash = buildLocalGuestDashboard(
+        payload,
+        localProg,
+        guestRuntime
+      );
+      applyAndCacheDashboard(guestDash, 'guest', false);
       setEditingSurvey(false);
       setSubmittingSurvey(false);
       if (isSupabaseConfigured) {
@@ -305,6 +544,7 @@ export default function PlannerClient() {
         body: JSON.stringify(payload),
       });
       const json = (await res.json()) as {
+        userId?: string;
         dashboard?: PlannerDashboardState;
         error?: string;
       };
@@ -313,7 +553,7 @@ export default function PlannerClient() {
         return;
       }
       clearGuestPlannerSurveyDraft();
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
       setEditingSurvey(false);
       setBannerMessage(
         'Prelims Command Center calibrated across 242 micro-themes.'
@@ -345,22 +585,19 @@ export default function PlannerClient() {
 
       let nextProgress = guestProgress;
       if (slot.microThemeSlug) {
-        const nowIso = new Date().toISOString();
-        const nextReviewAt = new Date(
-          Date.now() + 7 * 24 * 60 * 60 * 1000
-        ).toISOString();
+        const existingRow =
+          guestProgress.find((r) => r.micro_theme_id === slot.microThemeSlug) ??
+          null;
         if (done) {
+          const updatedRow = buildCompletedTopicRevisionUpdate({
+            microThemeSlug: slot.microThemeSlug,
+            existing: existingRow,
+          });
           nextProgress = [
             ...guestProgress.filter(
               (r) => r.micro_theme_id !== slot.microThemeSlug
             ),
-            {
-              micro_theme_id: slot.microThemeSlug,
-              status: 'self_reported_done',
-              effort_remaining_pct: 25,
-              last_studied_at: nowIso,
-              next_review_at: nextReviewAt,
-            },
+            updatedRow,
           ];
         } else {
           nextProgress = guestProgress.map((r) =>
@@ -394,9 +631,12 @@ export default function PlannerClient() {
         },
       };
       setGuestRuntime(nextRuntime);
-      setDashboard(
-        buildLocalGuestDashboard(guestDraft, nextProgress, nextRuntime)
+      const guestDash = buildLocalGuestDashboard(
+        guestDraft,
+        nextProgress,
+        nextRuntime
       );
+      applyAndCacheDashboard(guestDash, 'guest', false);
       setTogglingSlotId(null);
       return;
     }
@@ -415,6 +655,7 @@ export default function PlannerClient() {
         }),
       });
       const json = (await res.json()) as {
+        userId?: string;
         dashboard?: PlannerDashboardState;
         error?: string;
       };
@@ -422,7 +663,7 @@ export default function PlannerClient() {
         setErrorMsg(json.error ?? 'Could not update slot progress.');
         return;
       }
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
     } catch {
       setErrorMsg('Network error while updating slot status.');
     } finally {
@@ -435,25 +676,24 @@ export default function PlannerClient() {
     setErrorMsg(null);
 
     if (!authenticated && guestDraft) {
-      const nowIso = new Date().toISOString();
-      const nextReviewAt = new Date(
-        Date.now() + 7 * 24 * 60 * 60 * 1000
-      ).toISOString();
+      const existingRow =
+        guestProgress.find((r) => r.micro_theme_id === microThemeSlug) ?? null;
+      const updatedRow = buildCompletedTopicRevisionUpdate({
+        microThemeSlug,
+        existing: existingRow,
+      });
       const nextRows: UserMicroThemeProgressRow[] = [
         ...guestProgress.filter((r) => r.micro_theme_id !== microThemeSlug),
-        {
-          micro_theme_id: microThemeSlug,
-          status: 'self_reported_done',
-          effort_remaining_pct: 25,
-          last_studied_at: nowIso,
-          next_review_at: nextReviewAt,
-        },
+        updatedRow,
       ];
       saveGuestMicroThemeProgress(nextRows);
       setGuestProgress(nextRows);
-      setDashboard(
-        buildLocalGuestDashboard(guestDraft, nextRows, guestRuntime)
+      const guestDash = buildLocalGuestDashboard(
+        guestDraft,
+        nextRows,
+        guestRuntime
       );
+      applyAndCacheDashboard(guestDash, 'guest', false);
       setMarkingSlug(null);
       return;
     }
@@ -474,6 +714,7 @@ export default function PlannerClient() {
         }),
       });
       const json = (await res.json()) as {
+        userId?: string;
         dashboard?: PlannerDashboardState;
         error?: string;
       };
@@ -481,11 +722,151 @@ export default function PlannerClient() {
         setErrorMsg(json.error ?? 'Could not update topic progress.');
         return;
       }
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
     } catch {
       setErrorMsg('Network error while marking topic studied.');
     } finally {
       setMarkingSlug(null);
+    }
+  };
+
+  const handleMarkRevised = async (microThemeSlug: string) => {
+    setRevisingSlug(microThemeSlug);
+    setErrorMsg(null);
+
+    if (!authenticated && guestDraft) {
+      const existingRow =
+        guestProgress.find((r) => r.micro_theme_id === microThemeSlug) ?? null;
+      const updatedRow = buildCompletedTopicRevisionUpdate({
+        microThemeSlug,
+        existing: existingRow,
+      });
+      const nextRows: UserMicroThemeProgressRow[] = [
+        ...guestProgress.filter((r) => r.micro_theme_id !== microThemeSlug),
+        updatedRow,
+      ];
+      saveGuestMicroThemeProgress(nextRows);
+      setGuestProgress(nextRows);
+
+      const todayIST = getTodayISTDateString();
+      const prevOverride =
+        guestRuntime.todayOverride &&
+        guestRuntime.todayOverride.date === todayIST
+          ? guestRuntime.todayOverride
+          : { date: todayIST };
+      const prevCompleted = Array.isArray(prevOverride.completed_slot_ids)
+        ? prevOverride.completed_slot_ids
+        : [];
+      const nextRuntime: GuestRuntimeState = {
+        ...guestRuntime,
+        todayOverride: {
+          ...prevOverride,
+          date: todayIST,
+          completed_slot_ids: Array.from(
+            new Set([
+              ...prevCompleted,
+              `revision-lock-${microThemeSlug}`,
+              `monday-autopsy-${microThemeSlug}`,
+            ])
+          ),
+        },
+      };
+      setGuestRuntime(nextRuntime);
+      const guestDash = buildLocalGuestDashboard(
+        guestDraft,
+        nextRows,
+        nextRuntime
+      );
+      applyAndCacheDashboard(guestDash, 'guest', false);
+      setBannerMessage(
+        `Recall logged — next revision scheduled in +${updatedRow.intervalDays} days.`
+      );
+      setRevisingSlug(null);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/planner', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'mark_revised',
+          micro_theme_slug: microThemeSlug,
+        }),
+      });
+      const json = (await res.json()) as {
+        userId?: string;
+        dashboard?: PlannerDashboardState;
+        error?: string;
+      };
+      if (!res.ok || !json.dashboard) {
+        setErrorMsg(json.error ?? 'Could not advance revision stage.');
+        return;
+      }
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
+    } catch {
+      setErrorMsg('Network error while advancing revision stage.');
+    } finally {
+      setRevisingSlug(null);
+    }
+  };
+
+  const handleFlagRecall = async (microThemeSlug: string) => {
+    setFlaggingSlug(microThemeSlug);
+    setErrorMsg(null);
+
+    if (!authenticated && guestDraft) {
+      const existingRow =
+        guestProgress.find((r) => r.micro_theme_id === microThemeSlug) ?? null;
+      const flaggedRow = buildManualFlagRevisionUpdate({
+        microThemeSlug,
+        existing: existingRow,
+      });
+      const nextRows: UserMicroThemeProgressRow[] = [
+        ...guestProgress.filter((r) => r.micro_theme_id !== microThemeSlug),
+        flaggedRow,
+      ];
+      saveGuestMicroThemeProgress(nextRows);
+      setGuestProgress(nextRows);
+      const guestDash = buildLocalGuestDashboard(
+        guestDraft,
+        nextRows,
+        guestRuntime
+      );
+      applyAndCacheDashboard(guestDash, 'guest', false);
+      setBannerMessage(
+        'Topic flagged for urgent +1-day recall in your Revision Queue.'
+      );
+      setFlaggingSlug(null);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/planner', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'flag_recall',
+          micro_theme_slug: microThemeSlug,
+        }),
+      });
+      const json = (await res.json()) as {
+        userId?: string;
+        dashboard?: PlannerDashboardState;
+        error?: string;
+      };
+      if (!res.ok || !json.dashboard) {
+        setErrorMsg(json.error ?? 'Could not flag topic for recall.');
+        return;
+      }
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
+      setBannerMessage(
+        'Topic flagged for urgent +1-day recall in your Revision Queue.'
+      );
+    } catch {
+      setErrorMsg('Network error while flagging topic for recall.');
+    } finally {
+      setFlaggingSlug(null);
     }
   };
 
@@ -500,9 +881,12 @@ export default function PlannerClient() {
         lastRebalancedAt: new Date().toISOString(),
       };
       setGuestRuntime(nextRuntime);
-      setDashboard(
-        buildLocalGuestDashboard(guestDraft, guestProgress, nextRuntime)
+      const guestDash = buildLocalGuestDashboard(
+        guestDraft,
+        guestProgress,
+        nextRuntime
       );
+      applyAndCacheDashboard(guestDash, 'guest', false);
       setBannerMessage(
         'Zero-guilt rebalance complete: remaining days recomputed and Low-ROI Tier-3 topics deferred where needed.'
       );
@@ -517,6 +901,7 @@ export default function PlannerClient() {
         body: JSON.stringify({ action: 'smart_rebalance' }),
       });
       const json = (await res.json()) as {
+        userId?: string;
         dashboard?: PlannerDashboardState;
         error?: string;
       };
@@ -524,7 +909,7 @@ export default function PlannerClient() {
         setErrorMsg(json.error ?? 'Could not rebalance plan.');
         return;
       }
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
       setBannerMessage(
         'Zero-guilt rebalance complete: queue recalculated cleanly from today with zero overdue backlog.'
       );
@@ -559,9 +944,12 @@ export default function PlannerClient() {
         },
       };
       setGuestRuntime(nextRuntime);
-      setDashboard(
-        buildLocalGuestDashboard(guestDraft, guestProgress, nextRuntime)
+      const guestDash = buildLocalGuestDashboard(
+        guestDraft,
+        guestProgress,
+        nextRuntime
       );
+      applyAndCacheDashboard(guestDash, 'guest', false);
       setSwitchingEnergy(false);
       return;
     }
@@ -573,6 +961,7 @@ export default function PlannerClient() {
         body: JSON.stringify({ action: 'set_today_energy', energy_mode: mode }),
       });
       const json = (await res.json()) as {
+        userId?: string;
         dashboard?: PlannerDashboardState;
         error?: string;
       };
@@ -580,7 +969,7 @@ export default function PlannerClient() {
         setErrorMsg(json.error ?? 'Could not update today energy mode.');
         return;
       }
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
     } catch {
       setErrorMsg('Network error while switching today energy mode.');
     } finally {
@@ -608,9 +997,12 @@ export default function PlannerClient() {
           : null,
       };
       setGuestRuntime(nextRuntime);
-      setDashboard(
-        buildLocalGuestDashboard(guestDraft, guestProgress, nextRuntime)
+      const guestDash = buildLocalGuestDashboard(
+        guestDraft,
+        guestProgress,
+        nextRuntime
       );
+      applyAndCacheDashboard(guestDash, 'guest', false);
       setSwitchingEnergy(false);
       return;
     }
@@ -622,6 +1014,7 @@ export default function PlannerClient() {
         body: JSON.stringify({ action: 'clear_today_override' }),
       });
       const json = (await res.json()) as {
+        userId?: string;
         dashboard?: PlannerDashboardState;
         error?: string;
       };
@@ -629,7 +1022,7 @@ export default function PlannerClient() {
         setErrorMsg(json.error ?? 'Could not reset today override.');
         return;
       }
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
       setLatestMentorFeedback(null);
     } catch {
       setErrorMsg('Network error while resetting override.');
@@ -650,6 +1043,7 @@ export default function PlannerClient() {
         body: JSON.stringify({ action: 'acknowledge_gap', preset }),
       });
       const json = (await res.json()) as {
+        userId?: string;
         dashboard?: PlannerDashboardState;
         error?: string;
       };
@@ -657,7 +1051,7 @@ export default function PlannerClient() {
         setErrorMsg(json.error ?? 'Could not apply re-entry gear.');
         return;
       }
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
       setBannerMessage(
         preset === 'warmup'
           ? 'Warm-Up gear locked (60m) — focus on momentum today, normal pace tomorrow.'
@@ -714,9 +1108,12 @@ export default function PlannerClient() {
             : guestRuntime.lastRebalancedAt,
       };
       setGuestRuntime(nextRuntime);
-      setDashboard(
-        buildLocalGuestDashboard(guestDraft, guestProgress, nextRuntime)
+      const guestDash = buildLocalGuestDashboard(
+        guestDraft,
+        guestProgress,
+        nextRuntime
       );
+      applyAndCacheDashboard(guestDash, 'guest', false);
       setClosingDayOutcome(null);
       return;
     }
@@ -735,6 +1132,7 @@ export default function PlannerClient() {
         }),
       });
       const json = (await res.json()) as {
+        userId?: string;
         dashboard?: PlannerDashboardState;
         error?: string;
       };
@@ -742,7 +1140,7 @@ export default function PlannerClient() {
         setErrorMsg(json.error ?? 'Could not save day closure.');
         return;
       }
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(json.dashboard, json.userId ?? userId, true);
     } catch {
       setErrorMsg('Network error while closing today.');
     } finally {
@@ -815,9 +1213,12 @@ export default function PlannerClient() {
         ),
       };
       setGuestRuntime(nextRuntime);
-      setDashboard(
-        buildLocalGuestDashboard(updatedDraft, guestProgress, nextRuntime)
+      const guestDash = buildLocalGuestDashboard(
+        updatedDraft,
+        guestProgress,
+        nextRuntime
       );
+      applyAndCacheDashboard(guestDash, 'guest', false);
       setLatestMentorFeedback({
         mentor_reply: det.mentor_reply,
         applied_changes: appliedChanges,
@@ -846,7 +1247,11 @@ export default function PlannerClient() {
         return;
       }
 
-      setDashboard(json.dashboard);
+      applyAndCacheDashboard(
+        json.dashboard,
+        json.dashboard.plan.user_id || userId,
+        true
+      );
       setLatestMentorFeedback({
         mentor_reply: json.mentor_reply ?? 'Today’s queue has been updated.',
         applied_changes: json.applied_changes ?? [],
@@ -878,12 +1283,7 @@ export default function PlannerClient() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-5 px-4 py-6 sm:px-6 sm:py-8">
         {loading ? (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] py-20 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
-            <Loader2 className="h-6 w-6 animate-spin text-[#14532D] dark:text-[#34A876]" />
-            <p className="text-xs text-[#5C564C] dark:text-[#A39B8E]">
-              Hydrating your 242-topic Prelims Command Center…
-            </p>
-          </div>
+          <PlannerParchmentSkeleton />
         ) : !dashboard || editingSurvey ? (
           <BaselineSurvey
             initialValues={surveyInitialValues}
@@ -920,7 +1320,8 @@ export default function PlannerClient() {
                 <p className="metric-num mt-1 font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
                   {dashboard.modeMeta.label} · Tier-1{' '}
                   {dashboard.paceGps.tier1Locked}/{dashboard.paceGps.tier1Total}{' '}
-                  · {dashboard.dueVaultCount} due recall ·{' '}
+                  · {dashboard.revisionSummary.dueTodayCount} due revision ·{' '}
+                  {dashboard.dueVaultCount} due mistakes ·{' '}
                   {dashboard.plan.daily_hours}h/day
                 </p>
               </div>
@@ -1091,6 +1492,16 @@ export default function PlannerClient() {
               </div>
             )}
 
+            {/* Dismissible Sunday Mock Autopsy Banner */}
+            <SundayMockAutopsyBanner autopsy={dashboard.sundayAutopsy} />
+
+            {/* Compact Memory Freshness & 3->7->11->21 Revision Queue Strip */}
+            <RevisionQueueStrip
+              summary={dashboard.revisionSummary}
+              revisingSlug={revisingSlug}
+              onMarkRevised={(slug) => void handleMarkRevised(slug)}
+            />
+
             {/* Calm Zero-Guilt Gap Recovery Banner (ONLY when gap >= 1 day & unacknowledged today) */}
             {dashboard.gapRecovery && dashboard.gapRecovery.daysMissed >= 1 && (
               <GapRecoveryBanner
@@ -1132,11 +1543,13 @@ export default function PlannerClient() {
               isConsolidationDay={dashboard.isConsolidationDay}
               todayLog={dashboard.todayLog}
               togglingSlotId={togglingSlotId}
+              flaggingSlug={flaggingSlug}
               switchingEnergy={switchingEnergy}
               closingDayOutcome={closingDayOutcome}
               onToggleSlotDone={(slot, done) =>
                 void handleToggleSlotDone(slot, done)
               }
+              onFlagRecall={(slug) => void handleFlagRecall(slug)}
               onSelectEnergy={(mode) => void handleSelectEnergy(mode)}
               onResetOverride={() => void handleResetOverride()}
               onCloseDay={(outcome) => void handleCloseDay(outcome)}
@@ -1147,7 +1560,9 @@ export default function PlannerClient() {
               roadmap={dashboard.roadmap}
               subjects={dashboard.subjects}
               markingSlug={markingSlug}
+              flaggingSlug={flaggingSlug}
               onMarkStudied={(slug) => void handleMarkStudied(slug)}
+              onFlagRecall={(slug) => void handleFlagRecall(slug)}
             />
           </>
         )}

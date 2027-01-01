@@ -132,7 +132,9 @@ export interface ServerAuthContext {
  * Verifies the active Supabase user via `auth.getUser()` (never trusts raw
  * unverified cookies) and loads their corresponding `profiles` row.
  */
-export async function getServerAuthContext(): Promise<ServerAuthContext> {
+export async function getServerAuthContext(options?: {
+  skipProfile?: boolean;
+}): Promise<ServerAuthContext> {
   assertServerRuntime('getServerAuthContext');
 
   const supabase = createSupabaseServerClient();
@@ -147,6 +149,14 @@ export async function getServerAuthContext(): Promise<ServerAuthContext> {
 
   if (authError || !user) {
     return { user: null, profile: null, supabase };
+  }
+
+  if (options?.skipProfile) {
+    return {
+      user,
+      profile: null,
+      supabase,
+    };
   }
 
   const { data: profileData } = await supabase

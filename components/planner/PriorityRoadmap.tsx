@@ -11,6 +11,7 @@ import {
   Layers,
   Loader2,
   PauseCircle,
+  RotateCw,
   Search,
 } from 'lucide-react';
 import {
@@ -24,7 +25,9 @@ interface PriorityRoadmapProps {
   roadmap: HydratedMicroThemeItem[];
   subjects: CanonicalSubjectMeta[];
   markingSlug: string | null;
+  flaggingSlug?: string | null;
   onMarkStudied: (slug: string) => void;
+  onFlagRecall?: (slug: string) => void;
 }
 
 const TIER_ORDER: PriorityTier[] = ['high', 'medium', 'low'];
@@ -33,7 +36,9 @@ export default function PriorityRoadmap({
   roadmap,
   subjects,
   markingSlug,
+  flaggingSlug = null,
   onMarkStudied,
+  onFlagRecall,
 }: PriorityRoadmapProps) {
   const [expanded, setExpanded] = useState(false);
   const [subjectFilter, setSubjectFilter] = useState<string>('ALL');
@@ -164,11 +169,29 @@ export default function PriorityRoadmap({
                 <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                   {items.map((item) => {
                     const isMarking = markingSlug === item.slug;
+                    const isFlagging = flaggingSlug === item.slug;
+                    const hasFreshnessDot =
+                      item.freshness === 'GREEN' ||
+                      item.freshness === 'AMBER' ||
+                      item.freshness === 'RED';
+                    const freshnessDotColor =
+                      item.freshness === 'RED'
+                        ? 'bg-[#B91C1C] dark:bg-[#E06C65]'
+                        : item.freshness === 'AMBER'
+                          ? 'bg-[#D97706] dark:bg-[#F59E0B]'
+                          : 'bg-[#15803D] dark:bg-[#34A876]';
+                    const freshnessTextTone =
+                      item.freshness === 'RED'
+                        ? 'text-[#B91C1C] font-semibold dark:text-[#F2ABA6]'
+                        : item.freshness === 'AMBER'
+                          ? 'text-[#92400E] font-semibold dark:text-[#F3D19B]'
+                          : 'text-[#14532D] dark:text-[#6EE7B7]';
+
                     return (
                       <div
                         key={item.slug}
                         className={`flex flex-col justify-between gap-2.5 rounded-xl border p-3 transition ${
-                          item.isFalseConfidenceLeak
+                          item.isFalseConfidenceLeak || item.freshness === 'RED'
                             ? 'border-[#B91C1C]/40 bg-[#B91C1C]/[0.05] dark:border-[#E06C65]/40 dark:bg-[#E06C65]/10'
                             : item.isAutoParked
                               ? 'border-[#DED5C3]/70 bg-[#F6F1E7]/50 opacity-75 dark:border-[#2E2A24] dark:bg-[#141311]/50'
@@ -181,71 +204,129 @@ export default function PriorityRoadmap({
                               {item.subjectName}
                             </span>
 
-                            {item.isFalseConfidenceLeak ? (
-                              <span className="inline-flex items-center gap-1 rounded bg-[#B91C1C]/15 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#991B1B] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]">
-                                <AlertTriangle className="h-2.5 w-2.5" />
-                                False Confidence ({item.accuracy_pct}%)
-                              </span>
-                            ) : item.isAutoParked ? (
-                              <span className="inline-flex items-center gap-1 rounded bg-[#EDE6D6] px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]">
-                                <PauseCircle className="h-2.5 w-2.5" />
-                                Auto-Parked
-                              </span>
-                            ) : item.status === 'pyq_verified' ? (
-                              <span className="inline-flex items-center gap-1 rounded bg-[#14532D]/15 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#14532D] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]">
-                                <CheckCircle2 className="h-2.5 w-2.5" />
-                                PYQ Verified ({item.accuracy_pct}%)
-                              </span>
-                            ) : item.status === 'self_reported_done' ? (
-                              <span className="rounded bg-[#B45309]/12 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-[#92400E] dark:bg-[#D99B43]/15 dark:text-[#F3D19B]">
-                                Self-Reported
-                              </span>
-                            ) : (
-                              <span className="rounded bg-[#EDE6D6] px-1.5 py-0.5 font-mono text-[9.5px] text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]">
-                                {item.status === 'in_progress'
-                                  ? 'In Progress'
-                                  : 'Not Started'}
-                              </span>
-                            )}
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {hasFreshnessDot && (
+                                <span
+                                  title={item.freshnessLabel}
+                                  className={`metric-num inline-flex items-center gap-1 rounded border border-[#DED5C3]/80 bg-[#FBF8F1] px-1.5 py-0.5 font-mono text-[9.5px] dark:border-[#2E2A24] dark:bg-[#1D1B18] ${freshnessTextTone}`}
+                                >
+                                  <span
+                                    className={`h-1.5 w-1.5 rounded-full ${freshnessDotColor}`}
+                                  />
+                                  <span>
+                                    {item.compactAgeLabel ?? '0d'}
+                                  </span>
+                                </span>
+                              )}
+
+                              {item.isFalseConfidenceLeak ? (
+                                <span className="inline-flex items-center gap-1 rounded bg-[#B91C1C]/15 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#991B1B] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]">
+                                  <AlertTriangle className="h-2.5 w-2.5" />
+                                  False Confidence ({item.accuracy_pct}%)
+                                </span>
+                              ) : item.isAutoParked ? (
+                                <span className="inline-flex items-center gap-1 rounded bg-[#EDE6D6] px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]">
+                                  <PauseCircle className="h-2.5 w-2.5" />
+                                  Auto-Parked
+                                </span>
+                              ) : item.status === 'pyq_verified' ? (
+                                <span className="inline-flex items-center gap-1 rounded bg-[#14532D]/15 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-[#14532D] dark:bg-[#34A876]/20 dark:text-[#6EE7B7]">
+                                  <CheckCircle2 className="h-2.5 w-2.5" />
+                                  PYQ Verified ({item.accuracy_pct}%)
+                                </span>
+                              ) : item.status === 'self_reported_done' ? (
+                                <span className="rounded bg-[#B45309]/12 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-[#92400E] dark:bg-[#D99B43]/15 dark:text-[#F3D19B]">
+                                  Self-Reported
+                                </span>
+                              ) : (
+                                <span className="rounded bg-[#EDE6D6] px-1.5 py-0.5 font-mono text-[9.5px] text-[#5C564C] dark:bg-[#26231E] dark:text-[#A39B8E]">
+                                  {item.status === 'in_progress'
+                                    ? 'In Progress'
+                                    : 'Not Started'}
+                                </span>
+                              )}
+                            </div>
                           </div>
 
                           <div className="mt-1 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
                             {item.name}
                           </div>
-                          {item.attempted > 0 && (
-                            <div className="mt-0.5 font-mono text-[10px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
-                              PYQs: {item.correct}/{item.attempted} (
-                              {item.accuracy_pct ?? 0}%)
+                          {(item.attempted > 0 || hasFreshnessDot) && (
+                            <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
+                              {item.attempted > 0 && (
+                                <span>
+                                  PYQs: {item.correct}/{item.attempted} (
+                                  {item.accuracy_pct ?? 0}%)
+                                </span>
+                              )}
+                              {hasFreshnessDot && (
+                                <span>
+                                  {item.attempted > 0 ? '· ' : ''}
+                                  {item.freshnessLabel} · Next{' '}
+                                  {item.nextIntervalLabel}
+                                </span>
+                              )}
                             </div>
                           )}
                         </div>
 
-                        <div className="flex items-center justify-between gap-2 border-t border-[#DED5C3]/70 pt-2 dark:border-[#2E2A24]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DED5C3]/70 pt-2 dark:border-[#2E2A24]">
                           <Link
-                            href={`/explore?microTheme=${encodeURIComponent(item.slug)}`}
+                            href={`/explore?microTheme=${encodeURIComponent(item.slug)}&topic=${encodeURIComponent(item.slug)}`}
                             className="inline-flex items-center gap-1 font-mono text-[10.5px] font-semibold text-[#14532D] hover:underline dark:text-[#34A876]"
                           >
                             Practice PYQs
                             <ArrowUpRight className="h-3 w-3" />
                           </Link>
 
-                          {item.status !== 'pyq_verified' && (
-                            <button
-                              type="button"
-                              disabled={isMarking}
-                              onClick={() => onMarkStudied(item.slug)}
-                              className="inline-flex items-center gap-1 rounded-md border border-[#DED5C3] bg-[#FBF8F1] px-2 py-1 font-mono text-[10px] font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3]"
-                            >
-                              {isMarking ? (
-                                <Loader2 className="h-2.5 w-2.5 animate-spin" />
-                              ) : (
-                                <CheckCircle2 className="h-2.5 w-2.5" />
-                              )}
-                              {item.status === 'self_reported_done'
-                                ? 'Studied Again'
-                                : 'Mark Studied'}
-                            </button>
-                          )}
+                          <div className="flex items-center gap-1.5">
+                            {onFlagRecall && (
+                              <button
+                                type="button"
+                                disabled={
+                                  isFlagging || Boolean(item.isFlaggedForRecall)
+                                }
+                                title="Forgot / can't recall? Drop into +1d Revision Queue"
+                                onClick={() => onFlagRecall(item.slug)}
+                                className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[10px] font-semibold transition disabled:opacity-65 ${
+                                  item.isFlaggedForRecall
+                                    ? 'border-[#B45309]/35 bg-[#B45309]/10 text-[#92400E] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#F3D19B]'
+                                    : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:border-[#B45309]/45 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                                }`}
+                              >
+                                {isFlagging ? (
+                                  <Loader2 className="h-2.5 w-2.5 animate-spin" />
+                                ) : (
+                                  <RotateCw className="h-2.5 w-2.5" />
+                                )}
+                                {item.isFlaggedForRecall
+                                  ? 'Queued +1d'
+                                  : 'Flag Recall'}
+                              </button>
+                            )}
+
+                            {(item.status !== 'pyq_verified' ||
+                              item.freshness === 'RED' ||
+                              item.freshness === 'AMBER' ||
+                              item.isRevisionDue) && (
+                              <button
+                                type="button"
+                                disabled={isMarking}
+                                onClick={() => onMarkStudied(item.slug)}
+                                className="inline-flex items-center gap-1 rounded-md border border-[#DED5C3] bg-[#FBF8F1] px-2 py-1 font-mono text-[10px] font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3]"
+                              >
+                                {isMarking ? (
+                                  <Loader2 className="h-2.5 w-2.5 animate-spin" />
+                                ) : (
+                                  <CheckCircle2 className="h-2.5 w-2.5" />
+                                )}
+                                {item.status === 'self_reported_done' ||
+                                item.status === 'pyq_verified'
+                                  ? 'Mark Revised'
+                                  : 'Mark Studied'}
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     );

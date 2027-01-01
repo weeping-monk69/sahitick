@@ -12,6 +12,7 @@ import {
   Compass,
   Loader2,
   RotateCcw,
+  RotateCw,
   ShieldCheck,
   Sparkles,
   Target,
@@ -33,9 +34,11 @@ interface TodayQueueSectionProps {
   isConsolidationDay: boolean;
   todayLog: DailyPlannerLog | null;
   togglingSlotId: string | null;
+  flaggingSlug?: string | null;
   switchingEnergy: boolean;
   closingDayOutcome: DailyLogOutcome | null;
   onToggleSlotDone: (slot: DailySlotItem, done: boolean) => void;
+  onFlagRecall?: (microThemeSlug: string) => void;
   onSelectEnergy: (mode: EnergyMode) => void;
   onResetOverride: () => void;
   onCloseDay: (outcome: 'done' | 'partial' | 'skipped') => void;
@@ -59,9 +62,12 @@ function formatMinutesCompact(mins: number): string {
 
 function getSlotIcon(slotType: DailySlotItem['slot_type']) {
   switch (slotType) {
+    case 'monday_autopsy':
     case 'false_confidence_fix':
     case 'mistake_recall':
       return AlertTriangle;
+    case 'revision_lock':
+      return RotateCw;
     case 'mapping_anchor':
       return Compass;
     case 'csat_shield':
@@ -83,9 +89,11 @@ export default function TodayQueueSection({
   isConsolidationDay,
   todayLog,
   togglingSlotId,
+  flaggingSlug = null,
   switchingEnergy,
   closingDayOutcome,
   onToggleSlotDone,
+  onFlagRecall,
   onSelectEnergy,
   onResetOverride,
   onCloseDay,
@@ -243,7 +251,13 @@ export default function TodayQueueSection({
                 <div className="min-w-0 flex-1">
                   {/* Quiet Metadata Line */}
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] text-[#5C564C] dark:text-[#A39B8E]">
-                    <span className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[#14532D] dark:text-[#6EE7B7]">
+                    <span
+                      className={`inline-flex items-center gap-1 font-semibold uppercase tracking-wider ${
+                        item.slot_type === 'monday_autopsy'
+                          ? 'text-[#B91C1C] dark:text-[#F2ABA6]'
+                          : 'text-[#14532D] dark:text-[#6EE7B7]'
+                      }`}
+                    >
                       <Icon className="h-3 w-3" />
                       {item.slotLabel}
                     </span>
@@ -251,6 +265,36 @@ export default function TodayQueueSection({
                     <span className="metric-num">
                       {item.estimated_minutes}m
                     </span>
+                    {item.reasonBadge && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span
+                          className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                            item.freshness === 'RED' ||
+                            item.slot_type === 'monday_autopsy'
+                              ? 'bg-[#B91C1C]/12 text-[#991B1B] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]'
+                              : item.freshness === 'AMBER'
+                                ? 'bg-[#B45309]/12 text-[#92400E] dark:bg-[#D99B43]/18 dark:text-[#F3D19B]'
+                                : 'bg-[#14532D]/10 text-[#14532D] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                          }`}
+                        >
+                          {(item.freshness === 'RED' ||
+                            item.freshness === 'AMBER' ||
+                            item.freshness === 'GREEN') && (
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                item.freshness === 'RED'
+                                  ? 'bg-[#B91C1C] dark:bg-[#E06C65]'
+                                  : item.freshness === 'AMBER'
+                                    ? 'bg-[#D97706] dark:bg-[#F59E0B]'
+                                    : 'bg-[#15803D] dark:bg-[#34A876]'
+                              }`}
+                            />
+                          )}
+                          {item.reasonBadge}
+                        </span>
+                      </>
+                    )}
                     {item.truthBadge === 'FALSE_CONFIDENCE' && (
                       <>
                         <span aria-hidden="true">·</span>
@@ -338,6 +382,34 @@ export default function TodayQueueSection({
                     )}
                     {isSlotDone ? 'Done Today' : 'Mark Done'}
                   </button>
+
+                  {item.microThemeSlug && onFlagRecall && (
+                    <button
+                      type="button"
+                      disabled={
+                        flaggingSlug === item.microThemeSlug ||
+                        Boolean(item.isFlaggedForRecall)
+                      }
+                      title="Can't recall this concept cleanly? Queue urgent +1d recall"
+                      onClick={() => onFlagRecall(item.microThemeSlug!)}
+                      className={`inline-flex items-center justify-center gap-1 rounded-xl border px-2.5 py-1 font-mono text-[10.5px] font-semibold transition disabled:opacity-70 ${
+                        item.isFlaggedForRecall
+                          ? 'border-[#B45309]/35 bg-[#B45309]/10 text-[#92400E] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#F3D19B]'
+                          : 'border-transparent text-[#5C564C] hover:border-[#DED5C3] hover:bg-[#F6F1E7] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:border-[#2E2A24] dark:hover:bg-[#141311] dark:hover:text-[#F3EFE6]'
+                      }`}
+                    >
+                      {flaggingSlug === item.microThemeSlug ? (
+                        <Loader2 className="h-3 w-3 animate-spin" />
+                      ) : (
+                        <RotateCw className="h-3 w-3" />
+                      )}
+                      <span>
+                        {item.isFlaggedForRecall
+                          ? 'Queued +1d'
+                          : 'Flag Recall'}
+                      </span>
+                    </button>
+                  )}
                 </div>
               </div>
             </article>

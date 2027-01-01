@@ -48,14 +48,14 @@ const COPY = {
     eyebrow: 'SAHITICK UPSC PRELIMS OS',
     headline:
       'Cross the UPSC Prelims Cutoff by Fixing -0.66 Leaks & Unstructured Revision',
-    sub: 'One calm study operating system combining an Adaptive Prelims Planner, 823+ Location Mapping Atlas, Auto Mistake Vault v2, and 1,380+ Canonical GS-1 Questions.',
+    sub: 'One calm study operating system combining an Adaptive Prelims Planner, 823+ Location Mapping Atlas, Auto Mistake Vault v2, and 2,100+ GS-1 Questions with 13-Year Official UPSC PYQs (2013–2025).',
     primaryCta: 'Start Free Diagnostic',
     secondaryCta: 'Explore Mapping Atlas',
     tertiaryCta: 'Open Study OS',
     proof: [
       { value: '242', label: 'Canonical Micro-Themes' },
       { value: '823+', label: 'Mapped Locations' },
-      { value: '1,380+', label: 'GS-1 Questions' },
+      { value: '2,100+', label: '13-Year Official UPSC PYQs (2013–2025)' },
       { value: '-0.66', label: 'Leak Diagnostics' },
     ],
     showcaseTitle: 'Four Connected Engines. Zero Clutter.',
@@ -93,7 +93,7 @@ const COPY = {
         bullets: [
           'Automatically captures every wrong answer and low-confidence 50-50 guess across mocks and drills.',
           'Separates 50-50 elimination traps and Right→Wrong switches from genuine conceptual gaps.',
-          '1-click Fix My Leaks quizzes paired with Day 1 → 3 → 7 → 21 spaced recall.',
+          '1-click Fix My Leaks quizzes paired with Day 1 → 3 → 7 → 11 → 21 spaced recall.',
         ],
         ctaLabel: 'Open Mistake Vault',
         ctaHref: '/mistake-vault',
@@ -141,14 +141,14 @@ const COPY = {
     eyebrow: 'SAHITICK UPSC प्रीलिम्स OS',
     headline:
       '-0.66 नेगेटिव मार्किंग और बिखरे रिवीज़न को ठीक कर UPSC प्रीलिम्स कट-ऑफ पार करें',
-    sub: 'एक शांत, सटीक स्टडी ऑपरेटिंग सिस्टम — अडैप्टिव प्रीलिम्स प्लानर, 823+ लोकेशन मैपिंग एटलस, ऑटो मिस्टेक वॉल्ट v2 और 1,380+ कैनोनिकल GS-1 प्रश्न।',
+    sub: 'एक शांत, सटीक स्टडी ऑपरेटिंग सिस्टम — अडैप्टिव प्रीलिम्स प्लानर, 823+ लोकेशन मैपिंग एटलस, ऑटो मिस्टेक वॉल्ट v2 और 2,100+ GS-1 प्रश्न (13-वर्षीय आधिकारिक UPSC PYQs, 2013–2025)।',
     primaryCta: 'फ्री डायग्नोस्टिक शुरू करें',
     secondaryCta: 'मैपिंग एटलस देखें',
     tertiaryCta: 'स्टडी OS खोलें',
     proof: [
       { value: '242', label: 'कैनोनिकल माइक्रो-थीम' },
       { value: '823+', label: 'मैप्ड लोकेशन्स' },
-      { value: '1,380+', label: 'GS-1 प्रश्न बैंक' },
+      { value: '2,100+', label: '13-वर्षीय आधिकारिक UPSC PYQs (2013–2025)' },
       { value: '-0.66', label: 'लीक डायग्नोस्टिक्स' },
     ],
     showcaseTitle: 'चार जुड़े हुए इंजन। शून्य उलझन।',
@@ -186,7 +186,7 @@ const COPY = {
         bullets: [
           'हर गलत उत्तर और 50-50 तुक्का अपने-आप मिस्टेक वॉल्ट में लॉग होता है।',
           '50-50 एलिमिनेशन ट्रैप, Right→Wrong स्विच और कॉन्सेप्ट गैप को साफ़ अलग करता है।',
-          '1-क्लिक Fix My Leaks क्विज़ और Day 1 → 3 → 7 → 21 स्पेस्ड रिकॉल।',
+          '1-क्लिक Fix My Leaks क्विज़ और Day 1 → 3 → 7 → 11 → 21 स्पेस्ड रिकॉल।',
         ],
         ctaLabel: 'मिस्टेक वॉल्ट खोलें',
         ctaHref: '/mistake-vault',

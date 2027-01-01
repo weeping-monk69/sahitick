@@ -262,6 +262,55 @@ export interface WeeklyWin {
   message: string;
 }
 
+export interface WeeklyAutopsyLeak {
+  micro_theme_slug: string;
+  micro_theme_name: string;
+  subject_name: string;
+  wrong_count: number;
+  attempted_count: number;
+  negative_marks_lost: number;
+  recoverable_swing_marks: number;
+  explore_url: string;
+}
+
+export interface WeeklySundayAutopsy {
+  attempt_id: string;
+  attempt_title: string;
+  submitted_at: string;
+  is_sunday_mock: boolean;
+  total_questions: number;
+  net_score: number | null;
+  top3_negative_marks_lost: number;
+  leaks: WeeklyAutopsyLeak[];
+}
+
+export interface WeeklyDecayRadarItem {
+  micro_theme_slug: string;
+  micro_theme_name: string;
+  subject_name: string;
+  freshness: 'AMBER' | 'RED';
+  days_since_revised: number;
+  overdue_days: number;
+  status_label: string;
+  explore_url: string;
+}
+
+export interface WeeklyRevisionDigest {
+  due_now_count: number;
+  upcoming_7d_count: number;
+  fresh_green_count: number;
+  fading_amber_count: number;
+  decaying_red_count: number;
+  upcoming_items: Array<{
+    micro_theme_slug: string;
+    micro_theme_name: string;
+    subject_name: string;
+    next_interval_label: string;
+    trigger_label: string;
+    is_due_now: boolean;
+  }>;
+}
+
 export interface WeeklyAnalysis {
   week_start: string;
   week_end: string;
@@ -281,6 +330,9 @@ export interface WeeklyAnalysis {
   top_leaking_clusters: WeeklyClusterLeak[];
   root_cause: WeeklyRootCause | null;
   win: WeeklyWin | null;
+  sunday_autopsy?: WeeklySundayAutopsy | null;
+  decay_radar?: WeeklyDecayRadarItem[];
+  revision_digest?: WeeklyRevisionDigest;
 }
 
 // ============================================================================

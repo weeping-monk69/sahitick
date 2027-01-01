@@ -1,4 +1,5 @@
 import { SEED_QUESTIONS } from '@/data/seed_data';
+import { REVISION_TAXONOMY_LIST, type RevisionProgressRow } from '@/lib/revisionEngine';
 import {
   analyzeWeeklyPerformance,
   type WeeklyAttemptRow,
@@ -78,6 +79,8 @@ export function buildDemoWeeklyAnalyses(now: Date = new Date()): WeeklyAnalysis[
     id: q.id,
     source_type: q.source_type,
     concept_cluster: q.concept_cluster,
+    topic: q.topic,
+    micro_theme_id: q.micro_theme_id ?? null,
     subject: q.subject,
     paper_type: q.paper_type,
   }));
@@ -104,19 +107,54 @@ export function buildDemoWeeklyAnalyses(now: Date = new Date()): WeeklyAnalysis[
     9,
     now
   );
-  // Week 0 (this week): slump - Bouncer Bleed
-  const w2 = buildWeek(
+  // Week 0 (this week): Sunday Full Mock slump - Bouncer Bleed
+  const w2Base = buildWeek(
     'demo-w2',
     [...repeat(18, OK), ...repeat(6, GAP), ...repeat(6, TRAP), ...repeat(4, SKIP), ...repeat(6, FF_WIN)],
     48 - 12 * 0.66,
     0.5,
     now
   );
+  const w2 = {
+    attempt: {
+      ...w2Base.attempt,
+      quiz_tier: 'FULL_MOCK' as const,
+      quiz_title: 'Sunday GS-1 Full-Length Diagnostic Mock',
+    },
+    rows: w2Base.rows,
+  };
+
+  const sampleThemes = REVISION_TAXONOMY_LIST.slice(0, 4);
+  const demoProgress: RevisionProgressRow[] = sampleThemes.map((mt, idx) => {
+    const daysAgo = idx === 0 ? 18 : idx === 1 ? 13 : idx === 2 ? 7 : 3;
+    const revIso = new Date(now.getTime() - daysAgo * DAY_MS).toISOString();
+    const nextIso = new Date(
+      now.getTime() + (idx <= 2 ? -1 : 4) * DAY_MS
+    ).toISOString();
+    return {
+      micro_theme_id: mt.slug,
+      status: 'self_reported_done',
+      effort_remaining_pct: 25,
+      last_studied_at: revIso,
+      last_revised_at: revIso,
+      next_review_at: nextIso,
+      revision_stage: idx === 0 ? 2 : idx === 1 ? 1 : 2,
+      decay_flagged_at: null,
+      revision_trigger: 'studied',
+      revision_count: 1,
+    };
+  });
 
   const attempts = [w0.attempt, w1.attempt, w2.attempt];
   const telemetry = [...w0.rows, ...w1.rows, ...w2.rows];
 
   return [now, new Date(now.getTime() - 7 * DAY_MS)].map((windowEnd) =>
-    analyzeWeeklyPerformance({ attempts, telemetry, questions, now: windowEnd })
+    analyzeWeeklyPerformance({
+      attempts,
+      telemetry,
+      questions,
+      progressRows: demoProgress,
+      now: windowEnd,
+    })
   );
 }

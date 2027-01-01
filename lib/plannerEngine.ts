@@ -1,4 +1,14 @@
 import gs1FullTaxRaw from '@/data/seeds/gs1-full-taxonomy.json';
+import {
+  buildRevisionQueueSummary,
+  computeTopicFreshness,
+  type MemoryFreshness,
+  type RevisionQueueSummary,
+  type RevisionStage,
+  type RevisionTriggerCode,
+  type SundayMockAutopsyLeak,
+  type SundayMockAutopsyResult,
+} from '@/lib/revisionEngine';
 import type { TaxonomySeedFile } from '@/lib/seedSchemas';
 import type { PriorityTier } from '@/types/explore';
 
@@ -123,7 +133,9 @@ export type SlotType =
   | 'mistake_recall'
   | 'mapping_anchor'
   | 'consolidation_review'
-  | 'csat_shield';
+  | 'csat_shield'
+  | 'revision_lock'
+  | 'monday_autopsy';
 
 export interface UserStudyPlan {
   user_id: string;
@@ -149,6 +161,11 @@ export interface UserMicroThemeProgressRow {
   effort_remaining_pct: number;
   last_studied_at: string | null;
   next_review_at: string | null;
+  revision_stage?: number | null;
+  last_revised_at?: string | null;
+  decay_flagged_at?: string | null;
+  revision_trigger?: RevisionTriggerCode | string | null;
+  revision_count?: number | null;
   updated_at?: string;
 }
 
@@ -189,6 +206,7 @@ export interface HydratedMicroThemeItem extends CanonicalMicroTheme {
   status: MicroThemeProgressStatus;
   effort_remaining_pct: number;
   last_studied_at: string | null;
+  last_revised_at: string | null;
   next_review_at: string | null;
   attempted: number;
   correct: number;
@@ -197,6 +215,17 @@ export interface HydratedMicroThemeItem extends CanonicalMicroTheme {
   isFalseConfidenceLeak: boolean;
   isDay7ReviewDue: boolean;
   isAutoParked: boolean;
+  freshness: MemoryFreshness;
+  daysSinceLastRevised: number | null;
+  overdueDays: number;
+  isRevisionDue: boolean;
+  isFlaggedForRecall: boolean;
+  revisionStage: RevisionStage;
+  nextIntervalLabel: '+3d' | '+7d' | '+11d' | '+21d';
+  freshnessLabel: string;
+  compactAgeLabel: string | null;
+  triggerBadge: string | null;
+  slotReasonBadge: string | null;
   truthBadge:
     | 'PYQ_VERIFIED'
     | 'FALSE_CONFIDENCE'
@@ -222,6 +251,10 @@ export interface DailySlotItem {
   subjectSlug?: string;
   priorityTier?: PriorityTier;
   truthBadge?: HydratedMicroThemeItem['truthBadge'];
+  reasonBadge?: string | null;
+  freshness?: MemoryFreshness;
+  isFlaggedForRecall?: boolean;
+  nextIntervalLabel?: '+3d' | '+7d' | '+11d' | '+21d';
   canMarkStudied: boolean;
   alreadyStudiedToday?: boolean;
   completed?: boolean;
@@ -272,6 +305,8 @@ export interface PlannerDashboardState {
   subjects: CanonicalSubjectMeta[];
   dueVaultCount: number;
   totalVaultCount: number;
+  revisionSummary: RevisionQueueSummary;
+  sundayAutopsy: SundayMockAutopsyResult | null;
 }
 
 export interface PlannerSurveyPayload {
@@ -959,6 +994,7 @@ export function buildPlannerDashboard(params: {
   previousLog?: DailyPlannerLog | null;
   recentCheckins?: PlannerCheckinRecord[];
   latestAttemptAt?: string | null;
+  sundayAutopsy?: SundayMockAutopsyResult | null;
   now?: Date;
 }): PlannerDashboardState {
   const {
@@ -971,6 +1007,7 @@ export function buildPlannerDashboard(params: {
     previousLog = null,
     recentCheckins = [],
     latestAttemptAt = null,
+    sundayAutopsy = null,
     now = new Date(),
   } = params;
 
@@ -1049,6 +1086,7 @@ export function buildPlannerDashboard(params: {
       }
 
       const lastStudiedAt = saved?.last_studied_at ?? null;
+      const lastRevisedAt = saved?.last_revised_at ?? lastStudiedAt ?? null;
       const nextReviewAt = saved?.next_review_at ?? null;
       const daysSinceStudied = daysSinceIsoIST(lastStudiedAt, now);
       const nextReviewDue =
@@ -1059,6 +1097,12 @@ export function buildPlannerDashboard(params: {
         status === 'self_reported_done' &&
         !meetsPyqVerified &&
         (nextReviewDue || (daysSinceStudied !== null && daysSinceStudied >= 7));
+
+      const freshnessState = computeTopicFreshness({
+        progress: saved ?? null,
+        lastAttemptedAt: tel?.last_attempted_at ?? null,
+        now,
+      });
 
       const effortRemaining = meetsPyqVerified
         ? 0
@@ -1086,6 +1130,7 @@ export function buildPlannerDashboard(params: {
         status,
         effort_remaining_pct: effortRemaining,
         last_studied_at: lastStudiedAt,
+        last_revised_at: lastRevisedAt,
         next_review_at: nextReviewAt,
         attempted,
         correct,
@@ -1094,6 +1139,17 @@ export function buildPlannerDashboard(params: {
         isFalseConfidenceLeak,
         isDay7ReviewDue,
         isAutoParked: false,
+        freshness: freshnessState.freshness,
+        daysSinceLastRevised: freshnessState.daysSinceLastRevised,
+        overdueDays: freshnessState.overdueDays,
+        isRevisionDue: freshnessState.isDueToday,
+        isFlaggedForRecall: freshnessState.isFlaggedForRecall,
+        revisionStage: freshnessState.currentStage,
+        nextIntervalLabel: freshnessState.nextIntervalLabel,
+        freshnessLabel: freshnessState.freshnessLabel,
+        compactAgeLabel: freshnessState.compactAgeLabel,
+        triggerBadge: freshnessState.triggerBadge,
+        slotReasonBadge: freshnessState.slotReasonBadge,
         truthBadge,
       };
     }
@@ -1165,6 +1221,21 @@ export function buildPlannerDashboard(params: {
       item.priority_tier === 'low' &&
       item.status !== 'pyq_verified',
   }));
+
+  const roadmapBySlug = new Map<string, HydratedMicroThemeItem>(
+    roadmap.map((m) => [m.slug, m])
+  );
+
+  const lastAttemptedBySlug: Record<string, string | null> = {};
+  for (const slug of Object.keys(telemetryBySlug)) {
+    lastAttemptedBySlug[slug] = telemetryBySlug[slug]?.last_attempted_at ?? null;
+  }
+
+  const revisionSummary = buildRevisionQueueSummary({
+    progressRows,
+    lastAttemptedBySlug,
+    now,
+  });
 
   const tier3ParkedCount = roadmap.filter((m) => m.isAutoParked).length;
   const requiredDailyMicroThemes =
@@ -1394,7 +1465,18 @@ export function buildPlannerDashboard(params: {
         return a.isFalseConfidenceLeak ? -1 : 1;
       }
 
-      // 2. Day-7 retention decay review before new topics
+      // 2. Red Memory Decay (15d+ / 5d+ overdue) & Due Spaced-Revision items
+      const aRed = a.freshness === 'RED';
+      const bRed = b.freshness === 'RED';
+      if (aRed !== bRed) {
+        return aRed ? -1 : 1;
+      }
+
+      if (a.isRevisionDue !== b.isRevisionDue) {
+        return a.isRevisionDue ? -1 : 1;
+      }
+
+      // 3. Day-7 retention decay review before new topics
       if (a.isDay7ReviewDue !== b.isDay7ReviewDue) {
         return a.isDay7ReviewDue ? -1 : 1;
       }
@@ -1560,15 +1642,220 @@ export function buildPlannerDashboard(params: {
   }
 
   // ==========================================================================
+  // Priority Auto-Injections: Monday Mock Autopsy + Due 7/11/21 Revision Lock
+  // ==========================================================================
+  const completedSlotIdSet = new Set<string>(
+    Array.isArray(activeOverride?.completed_slot_ids)
+      ? activeOverride.completed_slot_ids
+      : []
+  );
+  const usedMicroThemeSlugs = new Set<string>();
+
+  const buildTopicHref = (slug: string): string =>
+    `/explore?microTheme=${encodeURIComponent(slug)}&topic=${encodeURIComponent(slug)}`;
+
+  const mondayAutopsySlots: DailySlotItem[] = [];
+  if (
+    sundayAutopsy &&
+    sundayAutopsy.topLeaks.length > 0 &&
+    !isConsolidationDay &&
+    (getISTWeekday(now) === 1 || sundayAutopsy.isSundayMock)
+  ) {
+    const maxAutopsySlots =
+      activeEnergyMode === 'warmup'
+        ? 1
+        : activeEnergyMode === 'light'
+          ? 2
+          : 3;
+    const mockMs = Date.parse(sundayAutopsy.submittedAt);
+
+    for (const leak of sundayAutopsy.topLeaks as SundayMockAutopsyLeak[]) {
+      if (mondayAutopsySlots.length >= maxAutopsySlots) break;
+      const mt = roadmapBySlug.get(leak.microThemeSlug);
+      if (!mt || avoidSubjectSet.has(mt.subjectSlug)) continue;
+
+      const slotId = `monday-autopsy-${mt.slug}`;
+      const saved = progressBySlug.get(mt.slug);
+      const lastRevIso =
+        saved?.last_revised_at ?? saved?.last_studied_at ?? null;
+      const revMs = lastRevIso ? Date.parse(lastRevIso) : NaN;
+      const revisedAfterMock =
+        Number.isFinite(mockMs) &&
+        Number.isFinite(revMs) &&
+        revMs > mockMs + 1000;
+      const revisedToday =
+        (revisedAfterMock && isSameISTDay(lastRevIso, now)) ||
+        completedSlotIdSet.has(slotId);
+
+      // Skip leaks already fixed on an earlier day after the mock
+      if (revisedAfterMock && !revisedToday) {
+        continue;
+      }
+
+      usedMicroThemeSlugs.add(mt.slug);
+      mondayAutopsySlots.push(
+        makeSlot({
+          id: slotId,
+          slotCode: 'SLOT_A',
+          slot_type: 'monday_autopsy',
+          slotLabel: `MONDAY AUTOPSY · -${leak.negativeMarksLost.toFixed(2)} LEAK`,
+          title: mt.name,
+          subtitle: `${mt.subjectName} · ${sundayAutopsy.attemptTitle}`,
+          estimated_minutes: activeEnergyMode === 'warmup' ? 30 : 35,
+          why_today: `Leaked -${leak.negativeMarksLost.toFixed(2)} negative marks (${leak.wrongCount}/${leak.attemptedCount} wrong) in ${sundayAutopsy.attemptTitle}. Plugging this concept boundary recovers +${leak.recoverableSwingMarks.toFixed(2)} swing marks.`,
+          how_to_execute: `Audit your ${leak.wrongCount} missed MCQ${leak.wrongCount === 1 ? '' : 's'} first (10m) → revise boundary exceptions (10m) → solve 6 linked PYQs blind (15m).`,
+          actionLabel: 'Fix Autopsy Leak →',
+          actionHref: buildTopicHref(mt.slug),
+          microThemeSlug: mt.slug,
+          subjectSlug: mt.subjectSlug,
+          priorityTier: mt.priority_tier,
+          truthBadge: mt.truthBadge,
+          reasonBadge: `${leak.wrongCount} Wrong · +${leak.recoverableSwingMarks.toFixed(2)} Swing`,
+          freshness: mt.freshness,
+          isFlaggedForRecall: mt.isFlaggedForRecall,
+          nextIntervalLabel: mt.nextIntervalLabel,
+          canMarkStudied: true,
+          alreadyStudiedToday: revisedToday,
+          tone: 'rose',
+        })
+      );
+    }
+  }
+
+  const queueItemBySlug = new Map(
+    revisionSummary.queueItems.map((q) => [q.microThemeSlug, q])
+  );
+
+  const maxRevLockSlots =
+    activeEnergyMode === 'warmup'
+      ? mondayAutopsySlots.length > 0
+        ? 0
+        : 1
+      : activeEnergyMode === 'deep' || activeEnergyMode === 'revision_only'
+        ? Math.max(0, 2 - Math.min(2, mondayAutopsySlots.length))
+        : mondayAutopsySlots.length >= 2
+          ? 0
+          : 1;
+
+  const revisionLockCandidateSlugs: string[] = [];
+  for (const completedId of Array.from(completedSlotIdSet)) {
+    if (completedId.startsWith('revision-lock-')) {
+      const slug = completedId.slice('revision-lock-'.length);
+      if (
+        roadmapBySlug.has(slug) &&
+        !usedMicroThemeSlugs.has(slug) &&
+        !revisionLockCandidateSlugs.includes(slug)
+      ) {
+        revisionLockCandidateSlugs.push(slug);
+      }
+    }
+  }
+
+  const urgentQueueItems = revisionSummary.queueItems.filter(
+    (item) =>
+      !usedMicroThemeSlugs.has(item.microThemeSlug) &&
+      !avoidSubjectSet.has(item.subjectSlug) &&
+      (item.isDueToday ||
+        item.freshness === 'RED' ||
+        ((item.triggerCode === 'wrong_leak' ||
+          item.triggerCode === 'manual_flag') &&
+          item.dueInDays <= 1))
+  );
+
+  if (focusSubjectSet.size > 0) {
+    urgentQueueItems.sort((a, b) => {
+      const af = focusSubjectSet.has(a.subjectSlug) ? 0 : 1;
+      const bf = focusSubjectSet.has(b.subjectSlug) ? 0 : 1;
+      return af - bf;
+    });
+  }
+
+  for (const item of urgentQueueItems) {
+    if (!revisionLockCandidateSlugs.includes(item.microThemeSlug)) {
+      revisionLockCandidateSlugs.push(item.microThemeSlug);
+    }
+  }
+
+  const revisionLockSlots: DailySlotItem[] = [];
+  for (const slug of revisionLockCandidateSlugs) {
+    if (revisionLockSlots.length >= maxRevLockSlots) break;
+    const mt = roadmapBySlug.get(slug);
+    if (!mt) continue;
+    const qItem = queueItemBySlug.get(slug);
+    const slotId = `revision-lock-${mt.slug}`;
+    const reasonBadge =
+      qItem?.slotReasonBadge ?? mt.slotReasonBadge ?? '7-Day Lock';
+
+    let whyText: string;
+    if (mt.freshness === 'RED') {
+      whyText = `Memory Decay Alert (${mt.freshnessLabel}): active PYQ recall today resets retention to Green and advances your cycle to ${mt.nextIntervalLabel}.`;
+    } else if (
+      qItem?.triggerCode === 'multi_wrong_today' ||
+      qItem?.triggerCode === 'wrong_leak'
+    ) {
+      whyText = `Shaky concept boundary detected in recent practice (${reasonBadge}). Immediate recall seals the UPSC trap before -0.66 habits form.`;
+    } else if (qItem?.triggerCode === 'manual_flag' || mt.isFlaggedForRecall) {
+      whyText = `You flagged ${mt.name} for active recall. A focused 25–30m PYQ lock restores sharp recall and advances it to ${mt.nextIntervalLabel}.`;
+    } else {
+      whyText = `Scheduled spaced-repetition checkpoint (${reasonBadge}). Completing recall advances ${mt.name} along the 3→7→11→21 retention ladder to ${mt.nextIntervalLabel}.`;
+    }
+
+    usedMicroThemeSlugs.add(mt.slug);
+    revisionLockSlots.push(
+      makeSlot({
+        id: slotId,
+        slotCode: 'SLOT_A',
+        slot_type: 'revision_lock',
+        slotLabel: 'REVISION LOCK · 7/11/21 RECALL',
+        title: mt.name,
+        subtitle: `${mt.subjectName} · ${mt.themeName} · Next ${mt.nextIntervalLabel}`,
+        estimated_minutes: 30,
+        why_today: whyText,
+        how_to_execute:
+          'Close notes and recall 5 core qualifiers (8m) → solve 8 linked PYQs under clock (15m) → verify any 50-50 hesitation (7m).',
+        actionLabel: 'Revise Now →',
+        actionHref: buildTopicHref(mt.slug),
+        microThemeSlug: mt.slug,
+        subjectSlug: mt.subjectSlug,
+        priorityTier: mt.priority_tier,
+        truthBadge: mt.truthBadge,
+        reasonBadge,
+        freshness: mt.freshness,
+        isFlaggedForRecall: mt.isFlaggedForRecall,
+        nextIntervalLabel: mt.nextIntervalLabel,
+        canMarkStudied: true,
+        alreadyStudiedToday: completedSlotIdSet.has(slotId),
+        tone:
+          mt.freshness === 'RED'
+            ? 'rose'
+            : mt.freshness === 'AMBER'
+              ? 'amber'
+              : 'emerald',
+      })
+    );
+  }
+
+  if (
+    carriedForwardTheme &&
+    usedMicroThemeSlugs.has(carriedForwardTheme.slug)
+  ) {
+    carriedForwardTheme = null;
+  }
+
+  // ==========================================================================
   // Assemble Today's Queue Based on Consolidation Day / Active Energy Mode
   // ==========================================================================
-  const todayQueue: DailySlotItem[] = [];
+  const todayQueue: DailySlotItem[] = [
+    ...mondayAutopsySlots,
+    ...revisionLockSlots,
+  ];
 
   if (isConsolidationDay) {
     // Weekly Consolidation & Mock Day: 0 new static topics
     const weeklyReviewCandidates = sortCandidates(
       roadmap.filter(
         (m) =>
+          !usedMicroThemeSlugs.has(m.slug) &&
           !m.isAutoParked &&
           !avoidSubjectSet.has(m.subjectSlug) &&
           (m.isFalseConfidenceLeak ||
@@ -1580,10 +1867,15 @@ export function buildPlannerDashboard(params: {
     );
 
     const reviewMt =
-      carriedForwardTheme ??
-      weeklyReviewCandidates[0] ??
-      roadmap.find((m) => m.priority_tier === 'high') ??
-      roadmap[0];
+      revisionLockSlots.length > 0
+        ? null
+        : carriedForwardTheme ??
+          weeklyReviewCandidates[0] ??
+          roadmap.find(
+            (m) =>
+              m.priority_tier === 'high' && !usedMicroThemeSlugs.has(m.slug)
+          ) ??
+          roadmap[0];
 
     if (reviewMt) {
       todayQueue.push(
@@ -1594,17 +1886,24 @@ export function buildPlannerDashboard(params: {
           slotLabel: 'Weekly Consolidation · Active Re-Drill',
           title: `Re-Lock: ${reviewMt.name}`,
           subtitle: `${reviewMt.subjectName} · ${reviewMt.themeName} · 0 New Static`,
-          estimated_minutes: Math.min(45, Math.max(30, Math.round(todayBudgetMinutes * 0.3))),
+          estimated_minutes: Math.min(
+            45,
+            Math.max(30, Math.round(todayBudgetMinutes * 0.3))
+          ),
           why_today:
             'Weekly consolidation day: locking what you read this week beats piling up new chapters.',
           how_to_execute:
             'Close your notebook for 10m and recall key exceptions → solve 10 linked PYQs under timer → seal weak facts.',
           actionLabel: 'Re-Drill PYQs →',
-          actionHref: `/explore?microTheme=${encodeURIComponent(reviewMt.slug)}`,
+          actionHref: buildTopicHref(reviewMt.slug),
           microThemeSlug: reviewMt.slug,
           subjectSlug: reviewMt.subjectSlug,
           priorityTier: reviewMt.priority_tier,
           truthBadge: reviewMt.truthBadge,
+          reasonBadge: reviewMt.slotReasonBadge,
+          freshness: reviewMt.freshness,
+          isFlaggedForRecall: reviewMt.isFlaggedForRecall,
+          nextIntervalLabel: reviewMt.nextIntervalLabel,
           canMarkStudied: true,
           alreadyStudiedToday: isSameISTDay(reviewMt.last_studied_at, now),
           isCarriedForward: carriedForwardTheme?.slug === reviewMt.slug,
@@ -1628,7 +1927,10 @@ export function buildPlannerDashboard(params: {
           title: 'Sectional / Full Prelims Mock + 15-Min Audit',
           subtitle:
             'Test elimination discipline under clock · Zero new syllabus today',
-          estimated_minutes: Math.min(90, Math.max(45, todayBudgetMinutes - 95)),
+          estimated_minutes: Math.min(
+            90,
+            Math.max(45, todayBudgetMinutes - 95)
+          ),
           why_today:
             'Weekly consolidation day: one timed simulation + 15-minute mistake audit reveals real -0.66 habits before they calcify.',
           how_to_execute:
@@ -1646,56 +1948,63 @@ export function buildPlannerDashboard(params: {
     }
   } else if (activeEnergyMode === 'warmup') {
     // Warm-Up Mode: max 2 light slots (~55-60 mins total)
-    const warmupCandidates = sortCandidates(
-      roadmap.filter(
-        (m) =>
-          !m.isAutoParked &&
-          !avoidSubjectSet.has(m.subjectSlug) &&
-          m.status !== 'pyq_verified' &&
-          (m.priority_tier === 'high' || m.isFalseConfidenceLeak)
-      ),
-      true
-    );
-    const warmupMt = carriedForwardTheme ?? warmupCandidates[0] ?? roadmap[0];
-
-    if (warmupMt) {
-      const pace = pacePreferences[warmupMt.subjectSlug] ?? 'normal';
-      const est = Math.min(40, Math.max(25, todayBudgetMinutes - 20));
-      todayQueue.push(
-        makeSlot({
-          id: `warmup-slot-${warmupMt.slug}`,
-          slotCode: 'SLOT_A',
-          slot_type: warmupMt.isFalseConfidenceLeak
-            ? 'false_confidence_fix'
-            : 'consolidation_review',
-          slotLabel: 'Warm-Up · High-Yield Momentum Block',
-          title: warmupMt.name,
-          subtitle: `${warmupMt.subjectName} · ${warmupMt.themeName}`,
-          estimated_minutes: est,
-          why_today:
-            carriedForwardTheme?.slug === warmupMt.slug
-              ? "Carried over from your last session — finish the last 20% and lock its PYQs so half-done reading doesn't fade."
-              : 'Warm-Up gear active: one familiar Tier-1 pillar + short PYQ set rebuilds study momentum with zero overwhelm.',
-          how_to_execute: buildExecutionProtocol({
-            mt: warmupMt,
-            pace,
-            mockBand,
-            isRevisionOnly: true,
-            isCarriedForward: carriedForwardTheme?.slug === warmupMt.slug,
-            minutes: est,
-          }),
-          actionLabel: 'Practice PYQs →',
-          actionHref: `/explore?microTheme=${encodeURIComponent(warmupMt.slug)}`,
-          microThemeSlug: warmupMt.slug,
-          subjectSlug: warmupMt.subjectSlug,
-          priorityTier: warmupMt.priority_tier,
-          truthBadge: warmupMt.truthBadge,
-          canMarkStudied: true,
-          alreadyStudiedToday: isSameISTDay(warmupMt.last_studied_at, now),
-          isCarriedForward: carriedForwardTheme?.slug === warmupMt.slug,
-          tone: warmupMt.isFalseConfidenceLeak ? 'rose' : 'emerald',
-        })
+    if (todayQueue.length === 0) {
+      const warmupCandidates = sortCandidates(
+        roadmap.filter(
+          (m) =>
+            !usedMicroThemeSlugs.has(m.slug) &&
+            !m.isAutoParked &&
+            !avoidSubjectSet.has(m.subjectSlug) &&
+            m.status !== 'pyq_verified' &&
+            (m.priority_tier === 'high' || m.isFalseConfidenceLeak)
+        ),
+        true
       );
+      const warmupMt = carriedForwardTheme ?? warmupCandidates[0] ?? roadmap[0];
+
+      if (warmupMt) {
+        const pace = pacePreferences[warmupMt.subjectSlug] ?? 'normal';
+        const est = Math.min(40, Math.max(25, todayBudgetMinutes - 20));
+        todayQueue.push(
+          makeSlot({
+            id: `warmup-slot-${warmupMt.slug}`,
+            slotCode: 'SLOT_A',
+            slot_type: warmupMt.isFalseConfidenceLeak
+              ? 'false_confidence_fix'
+              : 'consolidation_review',
+            slotLabel: 'Warm-Up · High-Yield Momentum Block',
+            title: warmupMt.name,
+            subtitle: `${warmupMt.subjectName} · ${warmupMt.themeName}`,
+            estimated_minutes: est,
+            why_today:
+              carriedForwardTheme?.slug === warmupMt.slug
+                ? "Carried over from your last session — finish the last 20% and lock its PYQs so half-done reading doesn't fade."
+                : 'Warm-Up gear active: one familiar Tier-1 pillar + short PYQ set rebuilds study momentum with zero overwhelm.',
+            how_to_execute: buildExecutionProtocol({
+              mt: warmupMt,
+              pace,
+              mockBand,
+              isRevisionOnly: true,
+              isCarriedForward: carriedForwardTheme?.slug === warmupMt.slug,
+              minutes: est,
+            }),
+            actionLabel: 'Practice PYQs →',
+            actionHref: buildTopicHref(warmupMt.slug),
+            microThemeSlug: warmupMt.slug,
+            subjectSlug: warmupMt.subjectSlug,
+            priorityTier: warmupMt.priority_tier,
+            truthBadge: warmupMt.truthBadge,
+            reasonBadge: warmupMt.slotReasonBadge,
+            freshness: warmupMt.freshness,
+            isFlaggedForRecall: warmupMt.isFlaggedForRecall,
+            nextIntervalLabel: warmupMt.nextIntervalLabel,
+            canMarkStudied: true,
+            alreadyStudiedToday: isSameISTDay(warmupMt.last_studied_at, now),
+            isCarriedForward: carriedForwardTheme?.slug === warmupMt.slug,
+            tone: warmupMt.isFalseConfidenceLeak ? 'rose' : 'emerald',
+          })
+        );
+      }
     }
 
     // Slot 2: Mistake recall if due, else 15-min Mapping Anchor (keeps total ~55-60m)
@@ -1705,73 +2014,80 @@ export function buildPlannerDashboard(params: {
       todayQueue.push(buildMappingSlot(15));
     }
   } else if (activeEnergyMode === 'light') {
-    // Light Mode (1-2h): 2-3 low-fatigue slots (Mistake Recall + Mapping + 1 light revision, zero heavy new static)
-    const lightCandidates = sortCandidates(
-      roadmap.filter(
-        (m) =>
-          !m.isAutoParked &&
-          !avoidSubjectSet.has(m.subjectSlug) &&
-          m.status !== 'pyq_verified' &&
-          (m.isFalseConfidenceLeak ||
-            m.isDay7ReviewDue ||
-            m.status === 'self_reported_done' ||
-            m.status === 'in_progress' ||
-            m.priority_tier === 'high')
-      ),
-      true
-    );
-
-    const lightMt = carriedForwardTheme ?? lightCandidates[0] ?? roadmap[0];
+    // Light Mode (1-2h): 2-3 low-fatigue slots
     const mistakeSlot =
       dueVaultCount > 0 ? buildMistakeOrRealitySlot(25) : null;
     const mappingSlot = buildMappingSlot(15);
 
-    if (lightMt) {
-      const pace = pacePreferences[lightMt.subjectSlug] ?? 'normal';
-      const remainingForRevision = Math.max(
-        25,
-        Math.min(
-          pace === 'slow' ? 55 : 45,
-          todayBudgetMinutes -
-            (mistakeSlot ? mistakeSlot.estimated_minutes : 0) -
-            mappingSlot.estimated_minutes
-        )
+    if (todayQueue.length === 0) {
+      const lightCandidates = sortCandidates(
+        roadmap.filter(
+          (m) =>
+            !usedMicroThemeSlugs.has(m.slug) &&
+            !m.isAutoParked &&
+            !avoidSubjectSet.has(m.subjectSlug) &&
+            m.status !== 'pyq_verified' &&
+            (m.isFalseConfidenceLeak ||
+              m.isDay7ReviewDue ||
+              m.status === 'self_reported_done' ||
+              m.status === 'in_progress' ||
+              m.priority_tier === 'high')
+        ),
+        true
       );
-      todayQueue.push(
-        makeSlot({
-          id: `light-rev-${lightMt.slug}`,
-          slotCode: 'SLOT_A',
-          slot_type: lightMt.isFalseConfidenceLeak
-            ? 'false_confidence_fix'
-            : 'consolidation_review',
-          slotLabel: 'Light Mode · Low-Fatigue Revision',
-          title: lightMt.name,
-          subtitle: `${lightMt.subjectName} · ${lightMt.themeName}`,
-          estimated_minutes: remainingForRevision,
-          why_today:
-            carriedForwardTheme?.slug === lightMt.slug
-              ? "Carried over from your last session — finish the last 20% and lock its PYQs so half-done reading doesn't fade."
-              : 'Light energy mode: zero heavy new textbooks today — locking a familiar high-yield micro-theme protects continuity without burnout.',
-          how_to_execute: buildExecutionProtocol({
-            mt: lightMt,
-            pace,
-            mockBand,
-            isRevisionOnly: true,
+
+      const lightMt = carriedForwardTheme ?? lightCandidates[0] ?? roadmap[0];
+      if (lightMt) {
+        const pace = pacePreferences[lightMt.subjectSlug] ?? 'normal';
+        const remainingForRevision = Math.max(
+          25,
+          Math.min(
+            pace === 'slow' ? 55 : 45,
+            todayBudgetMinutes -
+              (mistakeSlot ? mistakeSlot.estimated_minutes : 0) -
+              mappingSlot.estimated_minutes
+          )
+        );
+        todayQueue.push(
+          makeSlot({
+            id: `light-rev-${lightMt.slug}`,
+            slotCode: 'SLOT_A',
+            slot_type: lightMt.isFalseConfidenceLeak
+              ? 'false_confidence_fix'
+              : 'consolidation_review',
+            slotLabel: 'Light Mode · Low-Fatigue Revision',
+            title: lightMt.name,
+            subtitle: `${lightMt.subjectName} · ${lightMt.themeName}`,
+            estimated_minutes: remainingForRevision,
+            why_today:
+              carriedForwardTheme?.slug === lightMt.slug
+                ? "Carried over from your last session — finish the last 20% and lock its PYQs so half-done reading doesn't fade."
+                : 'Light energy mode: zero heavy new textbooks today — locking a familiar high-yield micro-theme protects continuity without burnout.',
+            how_to_execute: buildExecutionProtocol({
+              mt: lightMt,
+              pace,
+              mockBand,
+              isRevisionOnly: true,
+              isCarriedForward: carriedForwardTheme?.slug === lightMt.slug,
+              minutes: remainingForRevision,
+            }),
+            actionLabel: 'Practice PYQs →',
+            actionHref: buildTopicHref(lightMt.slug),
+            microThemeSlug: lightMt.slug,
+            subjectSlug: lightMt.subjectSlug,
+            priorityTier: lightMt.priority_tier,
+            truthBadge: lightMt.truthBadge,
+            reasonBadge: lightMt.slotReasonBadge,
+            freshness: lightMt.freshness,
+            isFlaggedForRecall: lightMt.isFlaggedForRecall,
+            nextIntervalLabel: lightMt.nextIntervalLabel,
+            canMarkStudied: true,
+            alreadyStudiedToday: isSameISTDay(lightMt.last_studied_at, now),
             isCarriedForward: carriedForwardTheme?.slug === lightMt.slug,
-            minutes: remainingForRevision,
-          }),
-          actionLabel: 'Practice PYQs →',
-          actionHref: `/explore?microTheme=${encodeURIComponent(lightMt.slug)}`,
-          microThemeSlug: lightMt.slug,
-          subjectSlug: lightMt.subjectSlug,
-          priorityTier: lightMt.priority_tier,
-          truthBadge: lightMt.truthBadge,
-          canMarkStudied: true,
-          alreadyStudiedToday: isSameISTDay(lightMt.last_studied_at, now),
-          isCarriedForward: carriedForwardTheme?.slug === lightMt.slug,
-          tone: lightMt.isFalseConfidenceLeak ? 'rose' : 'emerald',
-        })
-      );
+            tone: lightMt.isFalseConfidenceLeak ? 'rose' : 'emerald',
+          })
+        );
+      }
     }
 
     if (mistakeSlot) {
@@ -1789,6 +2105,7 @@ export function buildPlannerDashboard(params: {
     const revCandidates = sortCandidates(
       roadmap.filter(
         (m) =>
+          !usedMicroThemeSlugs.has(m.slug) &&
           !m.isAutoParked &&
           !avoidSubjectSet.has(m.subjectSlug) &&
           (focusSubjectSet.size > 0
@@ -1798,16 +2115,20 @@ export function buildPlannerDashboard(params: {
       true
     );
 
-    const revCount = todayBudgetMinutes >= 150 ? 2 : 1;
-    const pickedRev = pickInterleavedThemes(
-      revCandidates,
-      revCount,
-      carriedForwardTheme &&
-        (focusSubjectSet.size === 0 ||
-          focusSubjectSet.has(carriedForwardTheme.subjectSlug))
-        ? carriedForwardTheme
-        : null
-    );
+    const targetRevCount = todayBudgetMinutes >= 150 ? 2 : 1;
+    const remainingRevCount = Math.max(0, targetRevCount - todayQueue.length);
+    const pickedRev =
+      remainingRevCount > 0
+        ? pickInterleavedThemes(
+            revCandidates,
+            remainingRevCount,
+            carriedForwardTheme &&
+              (focusSubjectSet.size === 0 ||
+                focusSubjectSet.has(carriedForwardTheme.subjectSlug))
+              ? carriedForwardTheme
+              : null
+          )
+        : [];
 
     pickedRev.forEach((mt, idx) => {
       const pace = pacePreferences[mt.subjectSlug] ?? 'normal';
@@ -1854,11 +2175,15 @@ export function buildPlannerDashboard(params: {
             minutes: baseEst,
           }),
           actionLabel: 'Drill PYQs →',
-          actionHref: `/explore?microTheme=${encodeURIComponent(mt.slug)}`,
+          actionHref: buildTopicHref(mt.slug),
           microThemeSlug: mt.slug,
           subjectSlug: mt.subjectSlug,
           priorityTier: mt.priority_tier,
           truthBadge: mt.truthBadge,
+          reasonBadge: mt.slotReasonBadge,
+          freshness: mt.freshness,
+          isFlaggedForRecall: mt.isFlaggedForRecall,
+          nextIntervalLabel: mt.nextIntervalLabel,
           canMarkStudied: true,
           alreadyStudiedToday: isSameISTDay(mt.last_studied_at, now),
           isCarriedForward: isCarried,
@@ -1880,6 +2205,7 @@ export function buildPlannerDashboard(params: {
     const staticCandidates = sortCandidates(
       roadmap.filter(
         (m) =>
+          !usedMicroThemeSlugs.has(m.slug) &&
           !m.isAutoParked &&
           !avoidSubjectSet.has(m.subjectSlug) &&
           m.status !== 'pyq_verified' &&
@@ -1892,7 +2218,7 @@ export function buildPlannerDashboard(params: {
       false
     );
 
-    const staticSlotCount = isDeep
+    const baseStaticSlotCount = isDeep
       ? todayBudgetMinutes >= 300
         ? 3
         : 2
@@ -1900,24 +2226,50 @@ export function buildPlannerDashboard(params: {
         ? 1
         : 2;
 
-    const pickedStatic = pickInterleavedThemes(
-      staticCandidates,
-      staticSlotCount,
-      carriedForwardTheme &&
-        (focusSubjectSet.size === 0 ||
-          focusSubjectSet.has(carriedForwardTheme.subjectSlug))
-        ? carriedForwardTheme
-        : null
+    const reservedNonTopicSlots =
+      (dueVaultCount > 0 ? 1 : 0) + 1 + (plan.csat_shield_enabled ? 1 : 0);
+    const maxTopicSlotsAllowed = Math.max(1, 5 - reservedNonTopicSlots);
+    const desiredStaticSlots = Math.min(
+      Math.max(0, maxTopicSlotsAllowed - todayQueue.length),
+      mondayAutopsySlots.length > 0
+        ? Math.max(0, baseStaticSlotCount - mondayAutopsySlots.length)
+        : revisionLockSlots.length > 0
+          ? Math.max(
+              todayBudgetMinutes <= 135 ? 0 : 1,
+              baseStaticSlotCount - revisionLockSlots.length
+            )
+          : baseStaticSlotCount
     );
+
+    const pickedStatic =
+      desiredStaticSlots > 0
+        ? pickInterleavedThemes(
+            staticCandidates,
+            desiredStaticSlots,
+            carriedForwardTheme &&
+              (focusSubjectSet.size === 0 ||
+                focusSubjectSet.has(carriedForwardTheme.subjectSlug))
+              ? carriedForwardTheme
+              : null
+          )
+        : [];
 
     // Reserve time for Mistake Recall (only when due > 0) + Atlas Anchor (+ CSAT if enabled)
     const csatMins = plan.csat_shield_enabled ? 15 : 0;
     const mapMins = 10;
     const mistakeMaxMins =
       dueVaultCount > 0 ? (mockBand === '70_to_85' ? 30 : 25) : 0;
+    const injectedTopicMins = todayQueue.reduce(
+      (sum, s) => sum + s.estimated_minutes,
+      0
+    );
     const availableForStatic = Math.max(
-      45,
-      todayBudgetMinutes - csatMins - mapMins - mistakeMaxMins
+      35,
+      todayBudgetMinutes -
+        csatMins -
+        mapMins -
+        mistakeMaxMins -
+        injectedTopicMins
     );
     const perStaticDefault = Math.max(
       35,
@@ -1986,11 +2338,15 @@ export function buildPlannerDashboard(params: {
           }),
           actionLabel:
             pace === 'pyq_only' ? 'Start PYQ Drill →' : 'Practice PYQs →',
-          actionHref: `/explore?microTheme=${encodeURIComponent(mt.slug)}`,
+          actionHref: buildTopicHref(mt.slug),
           microThemeSlug: mt.slug,
           subjectSlug: mt.subjectSlug,
           priorityTier: mt.priority_tier,
           truthBadge: mt.truthBadge,
+          reasonBadge: mt.slotReasonBadge,
+          freshness: mt.freshness,
+          isFlaggedForRecall: mt.isFlaggedForRecall,
+          nextIntervalLabel: mt.nextIntervalLabel,
           canMarkStudied: true,
           alreadyStudiedToday: isSameISTDay(mt.last_studied_at, now),
           isCarriedForward: isCarried,
@@ -2036,11 +2392,6 @@ export function buildPlannerDashboard(params: {
   );
 
   // Hydrate per-slot completion from today_override.completed_slot_ids OR linked micro-theme studied today
-  const completedSlotIdSet = new Set<string>(
-    Array.isArray(activeOverride?.completed_slot_ids)
-      ? activeOverride.completed_slot_ids
-      : []
-  );
   const hydratedQueue: DailySlotItem[] = finalQueue.map((slot) => {
     const isCompleted =
       completedSlotIdSet.has(slot.id) || Boolean(slot.alreadyStudiedToday);
@@ -2076,6 +2427,8 @@ export function buildPlannerDashboard(params: {
     subjects: CANONICAL_SUBJECTS,
     dueVaultCount,
     totalVaultCount,
+    revisionSummary,
+    sundayAutopsy,
   };
 }
 

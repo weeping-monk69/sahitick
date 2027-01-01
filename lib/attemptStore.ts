@@ -18,6 +18,16 @@ import {
   type RecallStage,
   type UserMistakeRecord,
 } from '@/lib/mistakeVaultEngine';
+import {
+  loadGuestMicroThemeProgress,
+  saveGuestMicroThemeProgress,
+} from '@/lib/plannerEngine';
+import {
+  buildCompletedTopicRevisionUpdate,
+  buildWrongLeakRevisionUpdate,
+  resolveMicroThemeSlugForQuestion,
+  type RevisionProgressRow,
+} from '@/lib/revisionEngine';
 import { getQuestionSignals } from '@/lib/signals';
 import {
   getActiveProfile,
@@ -346,16 +356,182 @@ export async function syncMistakesFromTelemetry(params: {
     } = await client.auth.getUser();
     if (!user) return;
 
-    const payload = dbRowsToUpsert.map((r) => ({
+    const payload: Array<Record<string, unknown>> = dbRowsToUpsert.map((r) => ({
       ...r,
       user_id: user.id,
     }));
 
-    await client
+    const { error: upsertErr } = await client
       .from('user_mistakes')
       .upsert(payload, { onConflict: 'user_id,question_id' });
+
+    if (upsertErr && upsertErr.code === '23514') {
+      const legacyPayload = payload.map((r) => ({
+        ...r,
+        recall_stage:
+          r['recall_stage'] === 'day_11' ? 'day_7' : r['recall_stage'],
+      }));
+      await client
+        .from('user_mistakes')
+        .upsert(legacyPayload, { onConflict: 'user_id,question_id' });
+    }
   } catch {
     // Non-blocking: local mirror already updated
+  }
+}
+
+function invalidatePlannerSessionCache(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < window.sessionStorage.length; i += 1) {
+      const k = window.sessionStorage.key(i);
+      if (k && k.startsWith('sahitick_planner_v2:')) {
+        keys.push(k);
+      }
+    }
+    for (const k of keys) {
+      window.sessionStorage.removeItem(k);
+    }
+  } catch {
+    // Non-blocking
+  }
+}
+
+/**
+ * Syncs completed quiz / topic explorer / mapping outcomes into the 3->7->11->21
+ * Revision Queue & +1d Wrong-Leak Fast-Track (local guest progress + `/api/planner`).
+ */
+export async function syncPlannerRevisionFromTelemetry(params: {
+  sourceContext: 'QUIZ' | 'MICRO_THEME' | 'MAPPING';
+  questions: Question[];
+  telemetryRows: QuestionTelemetry[];
+}): Promise<void> {
+  const { sourceContext, questions, telemetryRows } = params;
+  if (telemetryRows.length === 0) return;
+
+  const qById = new Map(questions.map((q) => [q.id, q]));
+  const outcomesMap = new Map<
+    string,
+    {
+      micro_theme_id: string | null;
+      topic: string | null;
+      concept_cluster: string | null;
+      subject: string | null;
+      attempted: number;
+      correct: number;
+      wrong: number;
+    }
+  >();
+
+  for (const row of telemetryRows) {
+    if (row.selected_option === null) continue;
+    const q = qById.get(row.question_id);
+    if (!q || q.paper_type === 'CSAT') continue;
+
+    const bucketKey =
+      q.micro_theme_id || `${q.subject}::${q.topic}::${q.concept_cluster}`;
+    const cur = outcomesMap.get(bucketKey) ?? {
+      micro_theme_id: q.micro_theme_id ?? null,
+      topic: q.topic ?? null,
+      concept_cluster: q.concept_cluster ?? null,
+      subject: q.subject ?? null,
+      attempted: 0,
+      correct: 0,
+      wrong: 0,
+    };
+    cur.attempted += 1;
+    if (row.is_correct === true) cur.correct += 1;
+    else cur.wrong += 1;
+    outcomesMap.set(bucketKey, cur);
+  }
+
+  const outcomes = Array.from(outcomesMap.values());
+  if (outcomes.length === 0) return;
+
+  invalidatePlannerSessionCache();
+
+  // 1. Update local guest micro-theme progress immediately
+  try {
+    const guestRows = loadGuestMicroThemeProgress();
+    const guestBySlug = new Map<string, RevisionProgressRow>();
+    for (const r of guestRows) {
+      guestBySlug.set(r.micro_theme_id, r);
+    }
+
+    const bySlug = new Map<
+      string,
+      { attempted: number; correct: number; wrong: number }
+    >();
+    for (const item of outcomes) {
+      const slug = resolveMicroThemeSlugForQuestion({
+        microThemeId: item.micro_theme_id,
+        topic: item.topic,
+        conceptCluster: item.concept_cluster,
+        subject: item.subject,
+      });
+      if (!slug) continue;
+      const cur = bySlug.get(slug) ?? { attempted: 0, correct: 0, wrong: 0 };
+      cur.attempted += item.attempted;
+      cur.correct += item.correct;
+      cur.wrong += item.wrong;
+      bySlug.set(slug, cur);
+    }
+
+    const now = new Date();
+    for (const [slug, stats] of Array.from(bySlug.entries())) {
+      const existing = guestBySlug.get(slug) ?? null;
+      const accuracyPct =
+        stats.attempted > 0
+          ? Math.round((stats.correct / stats.attempted) * 1000) / 10
+          : 0;
+      const shouldDemote =
+        sourceContext === 'QUIZ' || sourceContext === 'MAPPING'
+          ? stats.wrong >= 1
+          : stats.wrong >= 2 || (stats.wrong >= 1 && accuracyPct < 70);
+
+      if (shouldDemote) {
+        guestBySlug.set(
+          slug,
+          buildWrongLeakRevisionUpdate({
+            microThemeSlug: slug,
+            existing,
+            wrongCountInSession: Math.max(1, stats.wrong),
+            source: 'quiz_leak',
+            now,
+          })
+        );
+      } else if (stats.attempted >= 1 && accuracyPct >= 70) {
+        guestBySlug.set(
+          slug,
+          buildCompletedTopicRevisionUpdate({
+            microThemeSlug: slug,
+            existing,
+            accuracyPct,
+            attemptedCount: stats.attempted,
+            now,
+          })
+        );
+      }
+    }
+    saveGuestMicroThemeProgress(Array.from(guestBySlug.values()));
+  } catch {
+    // Non-blocking guest mirror
+  }
+
+  // 2. Sync to server `/api/planner` when running in browser
+  if (typeof window !== 'undefined') {
+    void fetch('/api/planner', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'record_practice_outcomes',
+        source_context: sourceContext,
+        outcomes,
+      }),
+    }).catch(() => {
+      // Non-blocking background sync
+    });
   }
 }
 
@@ -604,6 +780,11 @@ export async function submitQuizAttempt(params: {
           questions: params.questions,
           telemetryRows: canonicalTelemetry,
         });
+        void syncPlannerRevisionFromTelemetry({
+          sourceContext: 'QUIZ',
+          questions: params.questions,
+          telemetryRows: canonicalTelemetry,
+        });
 
         return {
           attempt: canonicalAttempt,
@@ -616,6 +797,11 @@ export async function submitQuizAttempt(params: {
 
   await syncMistakesFromTelemetry({
     attemptId: attempt.id,
+    sourceContext: 'QUIZ',
+    questions: params.questions,
+    telemetryRows,
+  });
+  void syncPlannerRevisionFromTelemetry({
     sourceContext: 'QUIZ',
     questions: params.questions,
     telemetryRows,
@@ -768,6 +954,11 @@ export async function submitInlinePracticeAttempt(params: {
             questions: params.questions,
             telemetryRows: canonicalTelemetry,
           });
+          void syncPlannerRevisionFromTelemetry({
+            sourceContext: params.sessionSource,
+            questions: params.questions,
+            telemetryRows: canonicalTelemetry,
+          });
 
           return {
             attempt: canonicalAttempt,
@@ -784,6 +975,11 @@ export async function submitInlinePracticeAttempt(params: {
 
   await syncMistakesFromTelemetry({
     attemptId: attempt.id,
+    sourceContext: params.sessionSource,
+    questions: params.questions,
+    telemetryRows,
+  });
+  void syncPlannerRevisionFromTelemetry({
     sourceContext: params.sessionSource,
     questions: params.questions,
     telemetryRows,

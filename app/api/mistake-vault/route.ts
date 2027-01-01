@@ -29,7 +29,15 @@ const PatchMistakeSchema = z.discriminatedUnion('action', [
   z.object({
     action: z.literal('set_stage'),
     questionId: z.string().uuid(),
-    stage: z.enum(['new', 'day_1', 'day_3', 'day_7', 'day_21', 'fixed']),
+    stage: z.enum([
+      'new',
+      'day_1',
+      'day_3',
+      'day_7',
+      'day_11',
+      'day_21',
+      'fixed',
+    ]),
   }),
 ]);
 
@@ -128,28 +136,39 @@ export async function PATCH(request: Request) {
           ? advanceRecallStage(currentStage, now)
           : resetRecallStage(now);
 
-      const { data, error } = await supabase
+      const upsertPayload = {
+        user_id: user.id,
+        question_id: parsed.data.questionId,
+        recall_stage: transition.nextStage,
+        next_review_at: transition.nextReviewAt,
+        fixed_at: transition.fixedAt,
+        wrong_count:
+          parsed.data.outcome === 'wrong' ? currentWrong + 1 : currentWrong,
+        correct_streak:
+          parsed.data.outcome === 'correct' ? currentStreak + 1 : 0,
+        last_seen_at: nowIso,
+        updated_at: nowIso,
+      };
+
+      let { data, error } = await supabase
         .from('user_mistakes')
-        .upsert(
-          {
-            user_id: user.id,
-            question_id: parsed.data.questionId,
-            recall_stage: transition.nextStage,
-            next_review_at: transition.nextReviewAt,
-            fixed_at: transition.fixedAt,
-            wrong_count:
-              parsed.data.outcome === 'wrong'
-                ? currentWrong + 1
-                : currentWrong,
-            correct_streak:
-              parsed.data.outcome === 'correct' ? currentStreak + 1 : 0,
-            last_seen_at: nowIso,
-            updated_at: nowIso,
-          },
-          { onConflict: 'user_id,question_id' }
-        )
+        .upsert(upsertPayload, { onConflict: 'user_id,question_id' })
         .select('*')
         .single();
+
+      // Graceful fallback if `day_11` check constraint migration has not been run yet
+      if (error && error.code === '23514' && transition.nextStage === 'day_11') {
+        const retry = await supabase
+          .from('user_mistakes')
+          .upsert(
+            { ...upsertPayload, recall_stage: 'day_7' },
+            { onConflict: 'user_id,question_id' }
+          )
+          .select('*')
+          .single();
+        data = retry.data;
+        error = retry.error;
+      }
 
       if (error) {
         return NextResponse.json({ error: error.message }, { status: 500 });
@@ -164,7 +183,7 @@ export async function PATCH(request: Request) {
         ? new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000).toISOString()
         : new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
 
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from('user_mistakes')
       .upsert(
         {
@@ -179,6 +198,26 @@ export async function PATCH(request: Request) {
       )
       .select('*')
       .single();
+
+    if (error && error.code === '23514' && targetStage === 'day_11') {
+      const retry = await supabase
+        .from('user_mistakes')
+        .upsert(
+          {
+            user_id: user.id,
+            question_id: parsed.data.questionId,
+            recall_stage: 'day_7',
+            next_review_at: nextReviewAt,
+            fixed_at: null,
+            updated_at: nowIso,
+          },
+          { onConflict: 'user_id,question_id' }
+        )
+        .select('*')
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });

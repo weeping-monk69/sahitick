@@ -475,6 +475,106 @@ export default function WeeklyReportsPage() {
                         </div>
                       ) : null}
 
+                      {a.sunday_autopsy && a.sunday_autopsy.leaks.length > 0 && (
+                        <div className="mt-4 rounded-xl border border-[#B91C1C]/30 bg-[#B91C1C]/[0.05] p-4 dark:border-[#E06C65]/30 dark:bg-[#E06C65]/10">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B91C1C] dark:text-[#F2ABA6]">
+                              Sunday Mock Autopsy — Top{' '}
+                              {a.sunday_autopsy.leaks.length} Leaks (-
+                              {a.sunday_autopsy.top3_negative_marks_lost.toFixed(
+                                2
+                              )}{' '}
+                              Bleed)
+                            </span>
+                            <span className="font-mono text-[11px] text-[#5C564C] dark:text-[#A39B8E]">
+                              {a.sunday_autopsy.attempt_title}
+                            </span>
+                          </div>
+                          <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                            {a.sunday_autopsy.leaks.map((leak, lIdx) => (
+                              <Link
+                                key={leak.micro_theme_slug}
+                                href={`/explore?microTheme=${encodeURIComponent(leak.micro_theme_slug)}&topic=${encodeURIComponent(leak.micro_theme_slug)}`}
+                                className="rounded-lg border border-[#DED5C3] bg-[#FBF8F1] px-3 py-2 transition hover:border-[#B91C1C]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18]"
+                              >
+                                <div className="font-mono text-[10px] font-bold text-[#B91C1C] dark:text-[#F2ABA6]">
+                                  #{lIdx + 1} · -
+                                  {leak.negative_marks_lost.toFixed(2)} marks
+                                </div>
+                                <div className="mt-0.5 truncate text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                                  {leak.micro_theme_name}
+                                </div>
+                                <div className="font-mono text-[10px] text-[#5C564C] dark:text-[#A39B8E]">
+                                  {leak.wrong_count}/{leak.attempted_count}{' '}
+                                  wrong · {leak.subject_name}
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {a.decay_radar && a.decay_radar.length > 0 && (
+                        <div className="mt-4 rounded-xl border border-[#B45309]/30 bg-[#B45309]/[0.05] p-4 dark:border-[#D99B43]/30 dark:bg-[#D99B43]/10">
+                          <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#92400E] dark:text-[#F3D19B]">
+                            Memory Decay Radar (Amber 11–14d &amp; Red 15–21d+)
+                          </div>
+                          <div className="mt-2 space-y-1.5">
+                            {a.decay_radar.map((d) => (
+                              <div
+                                key={d.micro_theme_slug}
+                                className="flex flex-wrap items-center justify-between gap-2 text-xs"
+                              >
+                                <div className="flex items-center gap-2">
+                                  <span
+                                    className={`h-2 w-2 rounded-full ${
+                                      d.freshness === 'RED'
+                                        ? 'bg-[#B91C1C] dark:bg-[#E06C65]'
+                                        : 'bg-[#D97706] dark:bg-[#F59E0B]'
+                                    }`}
+                                  />
+                                  <span className="font-semibold text-[#1A1815] dark:text-[#F3EFE6]">
+                                    {d.micro_theme_name}
+                                  </span>
+                                  <span className="font-mono text-[10.5px] text-[#5C564C] dark:text-[#A39B8E]">
+                                    ({d.status_label})
+                                  </span>
+                                </div>
+                                <Link
+                                  href={`/explore?microTheme=${encodeURIComponent(d.micro_theme_slug)}&topic=${encodeURIComponent(d.micro_theme_slug)}`}
+                                  className="font-mono text-[11px] font-semibold text-[#14532D] hover:underline dark:text-[#6EE7B7]"
+                                >
+                                  Revise →
+                                </Link>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {a.revision_digest && (
+                        <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] p-3.5 dark:border-[#2E2A24] dark:bg-[#141311] sm:flex-row sm:items-center">
+                          <div className="text-xs text-[#1A1815] dark:text-[#E5DFD3]">
+                            <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#14532D] dark:text-[#6EE7B7]">
+                              Upcoming 7/11/21 Revision Queue:
+                            </span>{' '}
+                            <strong>
+                              {a.revision_digest.upcoming_7d_count}
+                            </strong>{' '}
+                            due this week ({a.revision_digest.due_now_count} due
+                            now · {a.revision_digest.fresh_green_count} fresh ·{' '}
+                            {a.revision_digest.fading_amber_count} fading ·{' '}
+                            {a.revision_digest.decaying_red_count} decaying)
+                          </div>
+                          <Link
+                            href="/planner"
+                            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#14532D] px-3 py-1.5 text-xs font-semibold text-[#FBF8F1] transition hover:bg-[#114526] dark:bg-[#34A876] dark:text-[#141311]"
+                          >
+                            Open Monday Autopsy Plan →
+                          </Link>
+                        </div>
+                      )}
+
                       <div className="mt-4">
                         <div className="text-xs font-semibold uppercase tracking-wide text-[#5C564C] dark:text-[#A39B8E]">
                           Top 3 weak concept clusters

@@ -101,7 +101,12 @@ async function handle(request: Request) {
     for (const user of users) {
       result.processed += 1;
       try {
-        const analysis = await analyzeUserWeek(admin, user.id);
+        const analysis = await analyzeUserWeek(
+          admin,
+          user.id,
+          new Date(),
+          baseUrl
+        );
 
         // Idempotency: skip if this week's email already went out
         const { data: existing } = await admin
@@ -136,6 +141,7 @@ async function handle(request: Request) {
           analysis,
           quizUrl: fixMyLeaksQuizUrl(quiz.id, baseUrl),
           reportsUrl: `${baseUrl}/weekly-reports`,
+          plannerUrl: `${baseUrl}/planner`,
         });
 
         const sendResult = await resend.emails.send({

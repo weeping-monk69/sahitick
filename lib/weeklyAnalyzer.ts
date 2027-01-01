@@ -1,5 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { MISTAKE_PRIORITY_ORDER, round2 } from '@/lib/diagnosticEngine';
+import {
+  buildRevisionQueueSummary,
+  buildWeeklyDecayAndDigestPayload,
+  computeSundayMockAutopsy,
+  formatWeeklyAutopsyPayload,
+  selectProgressRowsGraceful,
+  type RevisionProgressRow,
+} from '@/lib/revisionEngine';
 import type {
   MistakeCategory,
   QuestionSourceType,
@@ -55,6 +63,10 @@ export interface WeeklyAttemptRow {
   /** ISO timestamp used to bucket the attempt into a 7-day window. */
   at: string;
   quiz_tier: QuizTier | null;
+  quiz_title?: string | null;
+  raw_correct?: number | null;
+  raw_wrong?: number | null;
+  skipped_count?: number | null;
 }
 
 export interface WeeklyTelemetryRow {
@@ -75,6 +87,8 @@ export interface WeeklyQuestionRow {
   subject: string;
   paper_type: 'GS_1' | 'CSAT';
   selection_tier?: SelectionTier;
+  micro_theme_id?: string | null;
+  topic?: string | null;
 }
 
 export interface WeeklyAnalyzerInput {
@@ -85,6 +99,12 @@ export interface WeeklyAnalyzerInput {
   now?: Date;
   /** Clusters the user has explicitly marked as revised. */
   revisedClusters?: Iterable<string>;
+  /** User micro-theme progress rows for Memory Decay Radar & 7/11/21 Revision Digest. */
+  progressRows?: ReadonlyArray<RevisionProgressRow>;
+  /** Optional UUID -> canonical micro-theme slug map. */
+  mtIdToSlug?: ReadonlyMap<string, string>;
+  /** Base URL for deep links in Weekly Pulse payload (`https://sahitick.in`). */
+  baseUrl?: string;
 }
 
 // ============================================================================
@@ -576,6 +596,49 @@ export function analyzeWeeklyPerformance(
     };
   }
 
+  const baseUrl = input.baseUrl ?? 'https://sahitick.in';
+  const rawAutopsy = computeSundayMockAutopsy(
+    currentAttempts.map((a) => ({
+      id: a.id,
+      submitted_at: a.at,
+      net_score: a.net_score,
+      raw_correct: a.raw_correct ?? null,
+      raw_wrong: a.raw_wrong ?? null,
+      skipped_count: a.skipped_count ?? null,
+      quiz_tier: a.quiz_tier,
+      quiz_title: a.quiz_title ?? null,
+    })),
+    input.questions.map((q) => ({
+      id: q.id,
+      micro_theme_id: q.micro_theme_id ?? null,
+      topic: q.topic ?? null,
+      concept_cluster: q.concept_cluster,
+      subject: q.subject,
+      paper_type: q.paper_type,
+    })),
+    undefined,
+    {
+      telemetry: input.telemetry.map((t) => ({
+        attempt_id: t.attempt_id,
+        question_id: t.question_id,
+        selected_option: t.selected_option,
+        is_correct: t.is_correct,
+      })),
+      mtIdToSlug: input.mtIdToSlug,
+      now,
+    }
+  );
+  const sundayAutopsy = formatWeeklyAutopsyPayload(rawAutopsy, baseUrl);
+
+  const revisionSummary = buildRevisionQueueSummary({
+    progressRows: input.progressRows ?? [],
+    now,
+  });
+  const { decayRadar, revisionDigest } = buildWeeklyDecayAndDigestPayload({
+    summary: revisionSummary,
+    baseUrl,
+  });
+
   return {
     week_start: toIsoDate(currentStart),
     week_end: toIsoDate(new Date(now.getTime() - 1)),
@@ -588,6 +651,9 @@ export function analyzeWeeklyPerformance(
     top_leaking_clusters: cur.clusterLeaks.slice(0, 3),
     root_cause: rootCause,
     win,
+    sunday_autopsy: sundayAutopsy,
+    decay_radar: decayRadar,
+    revision_digest: revisionDigest,
   };
 }
 
@@ -615,64 +681,120 @@ function chunk<T>(items: T[], size: number): T[][] {
 export async function loadWeeklyAnalyzerInput(
   supabase: SupabaseClient,
   userId: string,
-  now: Date = new Date()
+  now: Date = new Date(),
+  baseUrl = 'https://sahitick.in'
 ): Promise<WeeklyAnalyzerInput> {
   const since = new Date(now.getTime() - 14 * DAY_MS).toISOString();
 
-  const { data: attemptData, error: attemptError } = await supabase
-    .from('attempts')
-    .select('id, net_score, potential_score, submitted_at, quiz:quizzes(quiz_tier)')
-    .eq('user_id', userId)
-    .not('submitted_at', 'is', null)
-    .gte('submitted_at', since);
+  const [attemptRes, progressRows, mtRes] = await Promise.all([
+    supabase
+      .from('attempts')
+      .select(
+        'id, net_score, potential_score, raw_correct, raw_wrong, skipped_count, submitted_at, quiz:quizzes(quiz_tier, title)'
+      )
+      .eq('user_id', userId)
+      .not('submitted_at', 'is', null)
+      .gte('submitted_at', since),
+    selectProgressRowsGraceful(supabase, userId),
+    supabase.from('micro_themes').select('id, slug'),
+  ]);
 
-  if (attemptError) throw new Error(`attempts query failed: ${attemptError.message}`);
+  if (attemptRes.error) {
+    throw new Error(`attempts query failed: ${attemptRes.error.message}`);
+  }
+
+  const mtIdToSlug = new Map<string, string>();
+  if (!mtRes.error && Array.isArray(mtRes.data)) {
+    for (const row of mtRes.data as Array<{ id: string; slug: string }>) {
+      if (row.id && row.slug) {
+        mtIdToSlug.set(row.id, row.slug);
+      }
+    }
+  }
 
   type RawAttempt = {
     id: string;
     net_score: number | null;
     potential_score: number | null;
+    raw_correct?: number | null;
+    raw_wrong?: number | null;
+    skipped_count?: number | null;
     submitted_at: string;
-    quiz: { quiz_tier: QuizTier } | { quiz_tier: QuizTier }[] | null;
+    quiz:
+      | { quiz_tier: QuizTier; title?: string }
+      | Array<{ quiz_tier: QuizTier; title?: string }>
+      | null;
   };
 
-  const attempts: WeeklyAttemptRow[] = ((attemptData ?? []) as unknown as RawAttempt[]).map(
-    (a) => {
-      const quiz = Array.isArray(a.quiz) ? a.quiz[0] : a.quiz;
-      return {
-        id: a.id,
-        net_score: a.net_score,
-        potential_score: a.potential_score,
-        at: a.submitted_at,
-        quiz_tier: quiz?.quiz_tier ?? null,
-      };
-    }
+  const attempts: WeeklyAttemptRow[] = (
+    (attemptRes.data ?? []) as unknown as RawAttempt[]
+  ).map((a) => {
+    const quiz = Array.isArray(a.quiz) ? a.quiz[0] : a.quiz;
+    return {
+      id: a.id,
+      net_score: a.net_score,
+      potential_score: a.potential_score,
+      raw_correct: a.raw_correct ?? null,
+      raw_wrong: a.raw_wrong ?? null,
+      skipped_count: a.skipped_count ?? null,
+      at: a.submitted_at,
+      quiz_tier: quiz?.quiz_tier ?? null,
+      quiz_title: quiz?.title ?? null,
+    };
+  });
+
+  const telemetryChunks = await Promise.all(
+    chunk(
+      attempts.map((a) => a.id),
+      100
+    ).map((ids) =>
+      supabase
+        .from('question_telemetry')
+        .select(
+          'attempt_id, question_id, question_order, time_spent_ms, selected_option, is_correct, mistake_category, selection_verdict'
+        )
+        .in('attempt_id', ids)
+    )
   );
 
   const telemetry: WeeklyTelemetryRow[] = [];
-  for (const ids of chunk(
-    attempts.map((a) => a.id),
-    100
-  )) {
-    const { data, error } = await supabase
-      .from('question_telemetry')
-      .select(
-        'attempt_id, question_id, question_order, time_spent_ms, selected_option, is_correct, mistake_category, selection_verdict'
-      )
-      .in('attempt_id', ids);
-    if (error) throw new Error(`telemetry query failed: ${error.message}`);
-    telemetry.push(...((data ?? []) as WeeklyTelemetryRow[]));
+  for (const res of telemetryChunks) {
+    if (res.error) throw new Error(`telemetry query failed: ${res.error.message}`);
+    telemetry.push(...((res.data ?? []) as WeeklyTelemetryRow[]));
   }
 
   const questionIds = Array.from(new Set(telemetry.map((t) => t.question_id)));
   const questions: WeeklyQuestionRow[] = [];
   for (const ids of chunk(questionIds, 100)) {
-    const { data, error } = await supabase
+    const primaryQRes = await supabase
       .from('questions')
-      .select('id, source_type, concept_cluster, subject, paper_type, selection_tier')
+      .select(
+        'id, micro_theme_id, topic, source_type, concept_cluster, subject, paper_type, selection_tier'
+      )
       .in('id', ids);
-    if (error) throw new Error(`questions query failed: ${error.message}`);
-    questions.push(...((data ?? []) as WeeklyQuestionRow[]));
+
+    if (!primaryQRes.error) {
+      questions.push(
+        ...((primaryQRes.data ?? []) as unknown as WeeklyQuestionRow[])
+      );
+    } else if (primaryQRes.error.code === '42703') {
+      const fallbackQRes = await supabase
+        .from('questions')
+        .select(
+          'id, topic, source_type, concept_cluster, subject, paper_type, selection_tier'
+        )
+        .in('id', ids);
+      if (fallbackQRes.error) {
+        throw new Error(
+          `questions query failed: ${fallbackQRes.error.message}`
+        );
+      }
+      questions.push(
+        ...((fallbackQRes.data ?? []) as unknown as WeeklyQuestionRow[])
+      );
+    } else {
+      throw new Error(`questions query failed: ${primaryQRes.error.message}`);
+    }
   }
 
   // Hydrate revised clusters from public.mistake_revisions if table exists
@@ -696,15 +818,25 @@ export async function loadWeeklyAnalyzerInput(
     // Graceful fallback if mistake_revisions is not yet migrated
   }
 
-  return { attempts, telemetry, questions, now, revisedClusters };
+  return {
+    attempts,
+    telemetry,
+    questions,
+    now,
+    revisedClusters,
+    progressRows,
+    mtIdToSlug,
+    baseUrl,
+  };
 }
 
 export async function analyzeUserWeek(
   supabase: SupabaseClient,
   userId: string,
-  now: Date = new Date()
+  now: Date = new Date(),
+  baseUrl = 'https://sahitick.in'
 ): Promise<WeeklyAnalysis> {
   return analyzeWeeklyPerformance(
-    await loadWeeklyAnalyzerInput(supabase, userId, now)
+    await loadWeeklyAnalyzerInput(supabase, userId, now, baseUrl)
   );
 }

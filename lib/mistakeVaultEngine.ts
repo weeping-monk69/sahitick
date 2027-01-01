@@ -31,6 +31,7 @@ export type RecallStage =
   | 'day_1'
   | 'day_3'
   | 'day_7'
+  | 'day_11'
   | 'day_21'
   | 'fixed';
 
@@ -87,8 +88,9 @@ export const RECALL_STAGE_META: Record<
   day_1: { label: 'Day 1', intervalDays: 1, stepIndex: 1 },
   day_3: { label: 'Day 3', intervalDays: 3, stepIndex: 2 },
   day_7: { label: 'Day 7', intervalDays: 7, stepIndex: 3 },
-  day_21: { label: 'Day 21', intervalDays: 21, stepIndex: 4 },
-  fixed: { label: 'Fixed', intervalDays: null, stepIndex: 5 },
+  day_11: { label: 'Day 11', intervalDays: 11, stepIndex: 4 },
+  day_21: { label: 'Day 21', intervalDays: 21, stepIndex: 5 },
+  fixed: { label: 'Fixed', intervalDays: null, stepIndex: 6 },
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -115,7 +117,7 @@ export function deriveDefaultErrorTag(
 
 /**
  * Advances spaced recall state machine:
- * `new -> day_1 (+1d) -> day_3 (+3d) -> day_7 (+7d) -> day_21 (+21d) -> fixed`
+ * `new -> day_1 (+1d) -> day_3 (+3d) -> day_7 (+7d) -> day_11 (+11d) -> day_21 (+21d) -> fixed`
  */
 export function advanceRecallStage(
   current: RecallStage,
@@ -146,6 +148,12 @@ export function advanceRecallStage(
         fixedAt: null,
       };
     case 'day_7':
+      return {
+        nextStage: 'day_11',
+        nextReviewAt: new Date(nowMs + 11 * DAY_MS).toISOString(),
+        fixedAt: null,
+      };
+    case 'day_11':
       return {
         nextStage: 'day_21',
         nextReviewAt: new Date(nowMs + 21 * DAY_MS).toISOString(),

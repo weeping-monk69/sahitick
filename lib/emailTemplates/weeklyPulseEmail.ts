@@ -6,6 +6,8 @@ export interface WeeklyPulseEmailParams {
   /** Absolute URL of the generated Fix-My-Leaks quiz (`/quiz/[id]?mode=practice`). */
   quizUrl: string;
   reportsUrl?: string;
+  /** Absolute URL of the Monday Autopsy Planner (`https://sahitick.in/planner`). */
+  plannerUrl?: string;
 }
 
 export interface RenderedEmail {
@@ -15,6 +17,7 @@ export interface RenderedEmail {
 }
 
 export const WEEKLY_PULSE_CTA_LABEL = 'Start My 15-Question Fix-My-Leaks Quiz';
+export const MONDAY_AUTOPSY_CTA_LABEL = 'Open Monday Autopsy Plan →';
 
 export function escapeHtml(value: string): string {
   return value
@@ -34,6 +37,7 @@ export function renderWeeklyPulseEmail(
   params: WeeklyPulseEmailParams
 ): RenderedEmail {
   const { analysis, quizUrl } = params;
+  const plannerUrl = params.plannerUrl ?? 'https://sahitick.in/planner';
   const first = params.name?.trim().split(/\s+/)[0] || 'Aspirant';
   const { current, deltas } = analysis;
   const up = deltas.net_score >= 0;
@@ -84,6 +88,100 @@ export function renderWeeklyPulseEmail(
         .join('')
     : `<tr><td style="padding:8px 0;font-size:14px;color:#64748b;">No leaking clusters this week. Nice work!</td></tr>`;
 
+  // Section 1: Sunday Mock Autopsy — Top 3 Leaks
+  const autopsy = analysis.sunday_autopsy ?? null;
+  const autopsyBlock =
+    autopsy && autopsy.leaks.length > 0
+      ? `
+      <div style="margin-top:22px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:16px;">
+        <div style="font-size:11px;font-weight:700;color:#b91c1c;text-transform:uppercase;letter-spacing:.06em;">
+          Sunday Mock Autopsy — Top ${autopsy.leaks.length} Leaks (-${escapeHtml(autopsy.top3_negative_marks_lost.toFixed(2))} Bleed)
+        </div>
+        <div style="font-size:13px;color:#475569;margin-top:4px;">
+          From <strong>${escapeHtml(autopsy.attempt_title)}</strong> — auto-injected at the top of your Monday Planner:
+        </div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;">
+          ${autopsy.leaks
+            .map(
+              (leak, idx) => `
+          <tr>
+            <td style="padding:8px 0;border-bottom:1px solid #fee2e2;font-size:13px;color:#0f172a;">
+              <strong>#${idx + 1} ${escapeHtml(leak.micro_theme_name)}</strong>
+              <span style="color:#b91c1c;font-weight:700;"> · -${escapeHtml(leak.negative_marks_lost.toFixed(2))} marks</span><br/>
+              <span style="font-size:12px;color:#64748b;">${escapeHtml(leak.subject_name)} · ${leak.wrong_count} wrong / ${leak.attempted_count} tried · </span>
+              <a href="${escapeHtml(leak.explore_url)}" style="font-size:12px;color:#059669;font-weight:700;text-decoration:none;">Practice PYQs →</a>
+            </td>
+          </tr>`
+            )
+            .join('')}
+        </table>
+      </div>`
+      : '';
+
+  // Section 2: Memory Decay Radar (Amber 11–14d & Red 15–21d+)
+  const decayRadar = analysis.decay_radar ?? [];
+  const decayRadarBlock =
+    decayRadar.length > 0
+      ? `
+      <div style="margin-top:20px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:16px;">
+        <div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.06em;">
+          Memory Decay Radar (Amber 11–14d &amp; Red 15–21d+)
+        </div>
+        <div style="font-size:13px;color:#475569;margin-top:4px;">
+          Refresh these studied topics before UPSC qualifiers slip out of long-term memory:
+        </div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">
+          ${decayRadar
+            .map((item) => {
+              const badgeBg = item.freshness === 'RED' ? '#fee2e2' : '#fef3c7';
+              const badgeColor =
+                item.freshness === 'RED' ? '#b91c1c' : '#b45309';
+              return `
+          <tr>
+            <td style="padding:7px 0;border-bottom:1px solid #fde68a;font-size:13px;color:#0f172a;">
+              <span style="display:inline-block;background:${badgeBg};color:${badgeColor};font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;margin-right:6px;">${escapeHtml(item.status_label)}</span>
+              <strong>${escapeHtml(item.micro_theme_name)}</strong>
+              <span style="font-size:12px;color:#64748b;"> (${escapeHtml(item.subject_name)}) · </span>
+              <a href="${escapeHtml(item.explore_url)}" style="font-size:12px;color:#059669;font-weight:700;text-decoration:none;">Revise →</a>
+            </td>
+          </tr>`;
+            })
+            .join('')}
+        </table>
+      </div>`
+      : '';
+
+  // Section 3: Upcoming 7/11/21 Revision Queue + Monday Autopsy Plan CTA
+  const digest = analysis.revision_digest;
+  const revisionDigestBlock = `
+      <div style="margin-top:20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;">
+        <div style="font-size:11px;font-weight:700;color:#14532d;text-transform:uppercase;letter-spacing:.06em;">
+          Upcoming 7 / 11 / 21-Day Revision Queue
+        </div>
+        <div style="font-size:14px;color:#0f172a;margin-top:6px;">
+          <strong>${digest?.upcoming_7d_count ?? 0}</strong> revision${(digest?.upcoming_7d_count ?? 0) === 1 ? '' : 's'} queued for the coming week
+          <span style="color:#64748b;font-size:13px;">
+            (${digest?.due_now_count ?? 0} due now · ${digest?.fresh_green_count ?? 0} fresh · ${digest?.fading_amber_count ?? 0} fading · ${digest?.decaying_red_count ?? 0} decaying)
+          </span>
+        </div>
+        ${
+          digest && digest.upcoming_items.length > 0
+            ? `<div style="margin-top:8px;font-size:12px;color:#475569;line-height:1.6;">
+                ${digest.upcoming_items
+                  .slice(0, 4)
+                  .map(
+                    (it) =>
+                      `• <strong>${escapeHtml(it.micro_theme_name)}</strong> (${escapeHtml(it.trigger_label)} → ${escapeHtml(it.next_interval_label)})`
+                  )
+                  .join('<br/>')}
+              </div>`
+            : ''
+        }
+        <div class="cta" style="margin-top:14px;">
+          <a href="${escapeHtml(plannerUrl)}" style="display:inline-block;background:#14532d;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;">${escapeHtml(MONDAY_AUTOPSY_CTA_LABEL)}</a>
+        </div>
+      </div>`;
+
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,6 +226,12 @@ export function renderWeeklyPulseEmail(
 
       <div style="margin-top:20px;">${diagnosisBlock}</div>
 
+      ${autopsyBlock}
+
+      ${decayRadarBlock}
+
+      ${revisionDigestBlock}
+
       <div style="margin-top:22px;">
         <div style="font-size:13px;font-weight:700;color:#0f172a;text-transform:uppercase;letter-spacing:.04em;">Top 3 Weak Concept Clusters</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${clusters}</table>
@@ -148,7 +252,7 @@ export function renderWeeklyPulseEmail(
 </body>
 </html>`;
 
-  const text = [
+  const textLines: string[] = [
     `Hi ${first}, here's your week (${analysis.week_start} → ${analysis.week_end})`,
     `Net score: ${current.net_score} (${signed(deltas.net_score)} vs last week)`,
     `50-50 strike rate: ${current.fifty_fifty_strike_rate}% (${signed(deltas.fifty_fifty_strike_rate, 1)})`,
@@ -160,12 +264,41 @@ export function renderWeeklyPulseEmail(
       : analysis.win
         ? `Biggest win: ${analysis.win.title} - ${analysis.win.message}`
         : '',
+  ];
+
+  if (autopsy && autopsy.leaks.length > 0) {
+    textLines.push(
+      '',
+      `Sunday Mock Autopsy — Top ${autopsy.leaks.length} Leaks (${autopsy.attempt_title}, -${autopsy.top3_negative_marks_lost.toFixed(2)} marks):`,
+      ...autopsy.leaks.map(
+        (l, idx) =>
+          `${idx + 1}. ${l.micro_theme_name} (${l.wrong_count} wrong, -${l.negative_marks_lost.toFixed(2)} marks) -> ${l.explore_url}`
+      )
+    );
+  }
+
+  if (decayRadar.length > 0) {
+    textLines.push(
+      '',
+      'Memory Decay Radar (Amber 11-14d & Red 15-21d+):',
+      ...decayRadar.map(
+        (d) => `- [${d.status_label}] ${d.micro_theme_name} -> ${d.explore_url}`
+      )
+    );
+  }
+
+  textLines.push(
+    '',
+    `Upcoming 7/11/21 Revision Queue: ${digest?.upcoming_7d_count ?? 0} due in the coming week (${digest?.due_now_count ?? 0} due now).`,
+    `${MONDAY_AUTOPSY_CTA_LABEL} ${plannerUrl}`,
     '',
     'Top weak clusters:',
-    ...analysis.top_leaking_clusters.map((c, i) => `${i + 1}. ${c.concept_cluster} (${c.wrong} wrong)`),
+    ...analysis.top_leaking_clusters.map(
+      (c, i) => `${i + 1}. ${c.concept_cluster} (${c.wrong} wrong)`
+    ),
     '',
-    `${WEEKLY_PULSE_CTA_LABEL}: ${quizUrl}`,
-  ].join('\n');
+    `${WEEKLY_PULSE_CTA_LABEL}: ${quizUrl}`
+  );
 
-  return { subject, html, text };
+  return { subject, html, text: textLines.join('\n') };
 }
