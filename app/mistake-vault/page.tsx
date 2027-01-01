@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Circle,
   Clock,
   ExternalLink,
   GitBranch,
@@ -40,29 +39,35 @@ import {
   getQuestionSourceBadge,
 } from '@/lib/questionBadge';
 import {
+  advanceUserMistakeStagePersisted,
   buildDemoDiagnosticAttempt,
   createFixMyLeaksQuiz,
   DEMO_ATTEMPT_ID,
+  fetchQuestionsByIds,
   getAllAttemptsWithTelemetry,
+  loadCachedMistakeQuestions,
   loadMistakeRevisionMap,
   loadUserMistakesMap,
-  recordUserMistakeRedrillPersisted,
-  toggleMistakeRevisedPersisted,
+  setUserMistakeStagePersisted,
   updateUserMistakeTagPersisted,
 } from '@/lib/attemptStore';
 import {
   formatOptionTimeline,
+  isDroppedUpscQuestion,
   MISTAKE_CATEGORY_META,
   MISTAKE_PRIORITY_ORDER,
   reanalyzePersistedAttempt,
   type AnalyzedQuestionResult,
 } from '@/lib/diagnosticEngine';
 import {
+  advanceRecallStage,
   computeLeakDetectorMetrics,
   deriveDefaultErrorTag,
+  formatNextReviewShort,
   generatePersonalRulebook,
   isMistakeDueNow,
   MISTAKE_ERROR_TAGS,
+  normalizeSubjectName,
   RECALL_STAGE_META,
   type MistakeCaptureReason,
   type MistakeErrorTag,
@@ -70,7 +75,10 @@ import {
   type UserMistakeRecord,
 } from '@/lib/mistakeVaultEngine';
 import { uiCopy } from '@/lib/i18n/uiCopy';
-import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import {
+  containsDevanagariText,
+  formatQuestionForDisplay,
+} from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import {
   ALL_SIGNAL_CODES,
@@ -91,6 +99,7 @@ import {
 import type {
   Attempt,
   MistakeCategory,
+  OptionKey,
   Profile,
   Question,
   QuestionTelemetry,
@@ -102,11 +111,15 @@ type GroupByMode =
   | 'micro_theme'
   | 'concept_cluster'
   | 'mistake_category';
-type VaultRecallTab = 'DUE' | 'ACTIVE' | 'FIXED' | 'ALL';
+type VaultRecallTab = 'ACTIVE' | 'DUE' | 'FIXED' | 'LUCKY_GUESSES' | 'ALL';
 
 interface MistakeVaultEntry {
   question: Question;
+  normalizedSubject: string;
   latestResult: AnalyzedQuestionResult;
+  previousWrongOption: OptionKey | null;
+  isFixedOnRetry: boolean;
+  isLuckyGuessOnly: boolean;
   mistakeCategory: MistakeCategory;
   captureReason: MistakeCaptureReason;
   errorTag: MistakeErrorTag;
@@ -117,6 +130,15 @@ interface MistakeVaultEntry {
   lastAttemptId: string;
   lastQuizTitle: string;
   lastTimestamp: string;
+  persistedId?: string;
+}
+
+interface VaultToastState {
+  id: number;
+  tone: 'success' | 'error';
+  message: string;
+  undoQuestionId?: string;
+  undoPreviousStage?: RecallStage;
 }
 
 export default function MistakeVaultPage() {
@@ -133,10 +155,13 @@ export default function MistakeVaultPage() {
   const [telemetryByAttemptId, setTelemetryByAttemptId] = useState<
     Record<string, QuestionTelemetry[]>
   >({});
-  const [allQuestions, setAllQuestions] = useState<Question[]>(() => [
-    ...SEED_QUESTIONS,
-    ...getAllLocalPracticeQuestions(),
-  ]);
+  const [allQuestions, setAllQuestions] = useState<Question[]>(() => {
+    const initMap = new Map<string, Question>();
+    for (const q of SEED_QUESTIONS) initMap.set(q.id, q);
+    for (const q of getAllLocalPracticeQuestions()) initMap.set(q.id, q);
+    for (const q of loadCachedMistakeQuestions()) initMap.set(q.id, q);
+    return Array.from(initMap.values());
+  });
   const [microThemeLabels, setMicroThemeLabels] = useState<
     Record<
       string,
@@ -174,7 +199,37 @@ export default function MistakeVaultPage() {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [moreFiltersOpen, setMoreFiltersOpen] = useState(false);
+  const [toastState, setToastState] = useState<VaultToastState | null>(null);
+  const [busyQuestionIds, setBusyQuestionIds] = useState<
+    Record<string, boolean>
+  >({});
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const moreFiltersRef = useRef<HTMLDivElement | null>(null);
+
+  const showVaultToast = (nextToast: Omit<VaultToastState, 'id'>) => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+    const stamped: VaultToastState = {
+      ...nextToast,
+      id: Date.now(),
+    };
+    setToastState(stamped);
+    toastTimerRef.current = setTimeout(
+      () => {
+        setToastState((cur) => (cur && cur.id === stamped.id ? null : cur));
+      },
+      nextToast.tone === 'error' ? 6500 : 5500
+    );
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -224,7 +279,49 @@ export default function MistakeVaultPage() {
       const merged = new Map<string, Question>();
       for (const q of SEED_QUESTIONS) merged.set(q.id, q);
       for (const q of getAllLocalPracticeQuestions()) merged.set(q.id, q);
+      for (const q of loadCachedMistakeQuestions()) merged.set(q.id, q);
       for (const q of catalogRes.questions) merged.set(q.id, q);
+
+      // Collect EVERY question_id referenced in telemetry OR user_mistakes so
+      // PYQ Practice questions past PostgREST's 1,000-row table limit ALWAYS hydrate!
+      const referencedIdsSet = new Set<string>();
+      for (const rows of Object.values(attemptsRes.telemetryByAttemptId)) {
+        for (const r of rows) {
+          if (r.question_id) referencedIdsSet.add(r.question_id);
+        }
+      }
+      for (const qId of Object.keys(mistakesRes.mistakesMap)) {
+        if (qId) referencedIdsSet.add(qId);
+      }
+
+      const missingIds = Array.from(referencedIdsSet).filter(
+        (id) => !merged.has(id)
+      );
+      if (missingIds.length > 0) {
+        const hydratedMissing = await fetchQuestionsByIds(missingIds);
+        if (!active) return;
+        for (const q of hydratedMissing) {
+          merged.set(q.id, q);
+        }
+
+        const missingParentIds = Array.from(
+          new Set(
+            hydratedMissing
+              .map((q) => q.parent_pyq_id)
+              .filter(
+                (pid): pid is string => Boolean(pid && !merged.has(pid))
+              )
+          )
+        );
+        if (missingParentIds.length > 0) {
+          const hydratedParents = await fetchQuestionsByIds(missingParentIds);
+          if (!active) return;
+          for (const pq of hydratedParents) {
+            merged.set(pq.id, pq);
+          }
+        }
+      }
+
       setAllQuestions(Array.from(merged.values()));
       if (catalogRes.quizzes.length > 0) {
         const mergedQz = new Map<string, Quiz>();
@@ -302,7 +399,10 @@ export default function MistakeVaultPage() {
     return generatePersonalRulebook(leakMetrics, weakMtName);
   }, [leakMetrics, microThemeLabels]);
 
-  const vaultEntries = useMemo<MistakeVaultEntry[]>(() => {
+  const vaultBundle = useMemo<{
+    vaultEntries: MistakeVaultEntry[];
+    luckyGuessEntries: MistakeVaultEntry[];
+  }>(() => {
     const sourceAttempts = effectiveAttemptsBundle.attempts;
     const sourceTelemetry = effectiveAttemptsBundle.telemetryByAttemptId;
 
@@ -312,13 +412,30 @@ export default function MistakeVaultPage() {
       )
     );
 
-    const entryByQuestionId = new Map<string, MistakeVaultEntry>();
+    interface PerQuestionAttemptAcc {
+      question: Question;
+      latestAnswered?: {
+        res: AnalyzedQuestionResult;
+        att: Attempt;
+        quizTitle: string;
+      };
+      latestWrong?: {
+        res: AnalyzedQuestionResult;
+        att: Attempt;
+        quizTitle: string;
+      };
+      wrongAttemptsCount: number;
+    }
+
+    const accByQId = new Map<string, PerQuestionAttemptAcc>();
 
     for (const att of sortedAttempts) {
       const rows = sourceTelemetry[att.id] ?? [];
       if (rows.length === 0) continue;
 
       const quiz = att.quiz_id ? quizLookup.get(att.quiz_id) : undefined;
+      const quizTitle =
+        att.session_title ?? quiz?.title ?? 'UPSC Prelims Attempt';
       const attemptQuestions: Question[] = [];
       const seen = new Set<string>();
       const sortedRows = [...rows].sort(
@@ -341,65 +458,258 @@ export default function MistakeVaultPage() {
       );
 
       for (const res of analyzed.question_results) {
-        const isWrong = res.is_correct === false;
-        const isLowConfOrFiftyFifty =
-          res.telemetry.selected_option !== null &&
-          (res.telemetry.confidence_tag === 'GUESS' ||
-            res.telemetry.confidence_tag === 'FIFTY_FIFTY');
+        if (Boolean(res.is_dropped) || isDroppedUpscQuestion(res.question)) {
+          continue;
+        }
+        if (res.telemetry.selected_option === null) continue;
 
-        if (!isWrong && !isLowConfOrFiftyFifty) continue;
-
-        const category: MistakeCategory =
-          res.mistake_category ??
-          (res.telemetry.confidence_tag === 'FIFTY_FIFTY'
-            ? 'FIFTY_FIFTY_CONVERSION_FAIL'
-            : res.telemetry.confidence_tag === 'GUESS'
-              ? 'BLIND_GUESS_PENALTY'
-              : 'CONCEPTUAL_GAP');
-
-        const captureReason: MistakeCaptureReason = isWrong
-          ? 'wrong'
-          : res.telemetry.confidence_tag === 'FIFTY_FIFTY'
-            ? 'fifty_fifty_guess'
-            : 'low_confidence';
-
-        const persisted = userMistakesMap[res.question.id];
-        const legacyRevised = Boolean(revisionMap[res.question.id]);
-        const recallStage: RecallStage =
-          persisted?.recall_stage ?? (legacyRevised ? 'fixed' : 'new');
-        const nextReviewAt =
-          persisted?.next_review_at ?? (att.submitted_at ?? att.started_at);
-        const errorTag: MistakeErrorTag =
-          persisted?.error_tag ??
-          deriveDefaultErrorTag(category, res.telemetry.confidence_tag);
-
-        const existing = entryByQuestionId.get(res.question.id);
-        if (existing) {
-          if (isWrong) existing.wrongCount += 1;
-        } else {
-          entryByQuestionId.set(res.question.id, {
+        let acc = accByQId.get(res.question.id);
+        if (!acc) {
+          acc = {
             question: res.question,
-            latestResult: res,
-            mistakeCategory: category,
-            captureReason,
-            errorTag,
-            recallStage,
-            nextReviewAt,
-            isDueNow: isMistakeDueNow({
-              recall_stage: recallStage,
-              next_review_at: nextReviewAt,
-            }),
-            wrongCount: persisted?.wrong_count ?? 1,
-            lastAttemptId: att.id,
-            lastQuizTitle:
-              att.session_title ?? quiz?.title ?? 'UPSC Prelims Attempt',
-            lastTimestamp: att.submitted_at ?? att.started_at,
-          });
+            wrongAttemptsCount: 0,
+          };
+          accByQId.set(res.question.id, acc);
+        }
+
+        if (!acc.latestAnswered) {
+          acc.latestAnswered = { res, att, quizTitle };
+        }
+
+        const isStrictlyWrong =
+          res.is_correct === false &&
+          res.telemetry.selected_option !== res.question.correct_option;
+        if (isStrictlyWrong) {
+          acc.wrongAttemptsCount += 1;
+          if (!acc.latestWrong) {
+            acc.latestWrong = { res, att, quizTitle };
+          }
         }
       }
     }
 
-    return Array.from(entryByQuestionId.values());
+    // Also hydrate any row persisted directly in `user_mistakes` whose attempt/telemetry was not in `attempts`
+    for (const persisted of Object.values(userMistakesMap)) {
+      if (!persisted || !persisted.question_id) continue;
+      if (accByQId.has(persisted.question_id)) continue;
+
+      const q = questionLookup.get(persisted.question_id);
+      if (!q || isDroppedUpscQuestion(q)) continue;
+
+      const rawOpt = persisted.last_selected_option;
+      const validOpt: OptionKey | null =
+        rawOpt === 'A' || rawOpt === 'B' || rawOpt === 'C' || rawOpt === 'D'
+          ? rawOpt
+          : null;
+      const isRightOpt = validOpt !== null && validOpt === q.correct_option;
+      const syntheticAttempt: Attempt = {
+        id: persisted.last_attempt_id ?? 'vault',
+        user_id: persisted.user_id ?? '',
+        quiz_id: null,
+        micro_theme_id: persisted.micro_theme_id,
+        session_source: persisted.source_context,
+        session_title:
+          persisted.source_context === 'MICRO_THEME'
+            ? `${q.topic} — Topic Practice`
+            : 'UPSC Prelims Practice',
+        started_at: persisted.last_seen_at,
+        submitted_at: persisted.last_seen_at,
+        net_score: null,
+        potential_score: null,
+        raw_correct: isRightOpt ? 1 : 0,
+        raw_wrong: isRightOpt ? 0 : 1,
+        skipped_count: 0,
+        diagnostic_summary: {},
+      };
+
+      const syntheticCategory: MistakeCategory =
+        persisted.last_mistake_category ?? 'CONCEPTUAL_GAP';
+
+      const syntheticResult: AnalyzedQuestionResult = {
+        question: q,
+        telemetry: {
+          question_id: q.id,
+          question_order: 0,
+          time_spent_ms: 0,
+          first_click_ms: null,
+          statement_marks: {},
+          eliminated_options: [],
+          option_switch_history: [],
+          confidence_tag: persisted.last_confidence_tag ?? null,
+          selected_option: validOpt,
+        },
+        is_correct: isRightOpt,
+        mistake_category: isRightOpt ? null : syntheticCategory,
+        selection_verdict: isRightOpt ? 'OPTIMAL_HIT' : 'CUTOFF_LEAK_MISS',
+        marks_delta: isRightOpt ? 2 : -0.66,
+        recoverable_marks: 0,
+        is_fifty_fifty_battle: persisted.last_confidence_tag === 'FIFTY_FIFTY',
+      };
+
+      const wasEverWrong =
+        persisted.capture_reason === 'wrong' ||
+        (!isRightOpt && validOpt !== null);
+
+      accByQId.set(q.id, {
+        question: q,
+        latestAnswered: {
+          res: syntheticResult,
+          att: syntheticAttempt,
+          quizTitle: syntheticAttempt.session_title ?? 'UPSC Prelims Practice',
+        },
+        latestWrong:
+          !isRightOpt && wasEverWrong
+            ? {
+                res: syntheticResult,
+                att: syntheticAttempt,
+                quizTitle:
+                  syntheticAttempt.session_title ?? 'UPSC Prelims Practice',
+              }
+            : undefined,
+        wrongAttemptsCount: wasEverWrong
+          ? Math.max(1, persisted.wrong_count || 1)
+          : 0,
+      });
+    }
+
+    const mistakes: MistakeVaultEntry[] = [];
+    const luckyGuesses: MistakeVaultEntry[] = [];
+
+    for (const acc of Array.from(accByQId.values())) {
+      const q = acc.question;
+      const persisted = userMistakesMap[q.id];
+      const latestAns = acc.latestAnswered;
+      if (!latestAns) continue;
+
+      const normalizedSubject = normalizeSubjectName(q.subject);
+      const wasEverWrong =
+        acc.wrongAttemptsCount > 0 || persisted?.capture_reason === 'wrong';
+
+      const latestSelected = latestAns.res.telemetry.selected_option;
+      const latestIsCorrect =
+        latestAns.res.is_correct === true ||
+        (latestSelected !== null && latestSelected === q.correct_option);
+
+      // Case 1: Question was NEVER answered wrong -> isolate low-confidence hits strictly in Lucky Guesses!
+      if (!wasEverWrong) {
+        const isLowConfGuess =
+          latestAns.res.telemetry.confidence_tag === 'GUESS' ||
+          latestAns.res.telemetry.confidence_tag === 'FIFTY_FIFTY' ||
+          (persisted !== undefined && persisted.capture_reason !== 'wrong');
+
+        if (!isLowConfGuess) continue;
+
+        const guessReason: MistakeCaptureReason =
+          latestAns.res.telemetry.confidence_tag === 'FIFTY_FIFTY'
+            ? 'fifty_fifty_guess'
+            : 'low_confidence';
+        const guessCategory: MistakeCategory =
+          latestAns.res.telemetry.confidence_tag === 'FIFTY_FIFTY'
+            ? 'FIFTY_FIFTY_CONVERSION_FAIL'
+            : 'BLIND_GUESS_PENALTY';
+
+        luckyGuesses.push({
+          question: q,
+          normalizedSubject,
+          latestResult: latestAns.res,
+          previousWrongOption: null,
+          isFixedOnRetry: false,
+          isLuckyGuessOnly: true,
+          mistakeCategory: guessCategory,
+          captureReason: guessReason,
+          errorTag:
+            persisted?.error_tag ??
+            deriveDefaultErrorTag(
+              guessCategory,
+              latestAns.res.telemetry.confidence_tag
+            ),
+          recallStage: 'fixed',
+          nextReviewAt: latestAns.att.submitted_at ?? latestAns.att.started_at,
+          isDueNow: false,
+          wrongCount: 0,
+          lastAttemptId: latestAns.att.id,
+          lastQuizTitle: latestAns.quizTitle,
+          lastTimestamp: latestAns.att.submitted_at ?? latestAns.att.started_at,
+          persistedId: persisted?.id,
+        });
+        continue;
+      }
+
+      // Case 2: Genuine Wrong Question (either still wrong, or graduated on a newer retry!)
+      const refWrong = acc.latestWrong ?? latestAns;
+      const category: MistakeCategory =
+        refWrong.res.mistake_category ??
+        persisted?.last_mistake_category ??
+        'CONCEPTUAL_GAP';
+      const errorTag: MistakeErrorTag =
+        persisted?.error_tag ??
+        deriveDefaultErrorTag(
+          category,
+          refWrong.res.telemetry.confidence_tag
+        );
+
+      // Check if user answered a previously wrong question CORRECTLY on retry
+      const retryAttemptMs = Date.parse(
+        latestAns.att.submitted_at ?? latestAns.att.started_at
+      );
+      const persistedUpdateMs = Date.parse(persisted?.updated_at ?? '');
+      const explicitlyReopenedAfterRetry =
+        latestIsCorrect &&
+        persisted !== undefined &&
+        persisted.recall_stage !== 'fixed' &&
+        Number.isFinite(persistedUpdateMs) &&
+        Number.isFinite(retryAttemptMs) &&
+        persistedUpdateMs > retryAttemptMs + 1000;
+
+      const isFixedOnRetry = latestIsCorrect && !explicitlyReopenedAfterRetry;
+
+      const legacyRevised = !persisted && Boolean(revisionMap[q.id]);
+      const recallStage: RecallStage = isFixedOnRetry
+        ? 'fixed'
+        : (persisted?.recall_stage ?? (legacyRevised ? 'fixed' : 'new'));
+
+      const nextReviewAt =
+        persisted?.next_review_at ??
+        (latestAns.att.submitted_at ?? latestAns.att.started_at);
+
+      // When reopened after retry, display the wrong result so user can review what trapped them
+      const displayResult =
+        explicitlyReopenedAfterRetry && acc.latestWrong
+          ? acc.latestWrong.res
+          : latestAns.res;
+
+      mistakes.push({
+        question: q,
+        normalizedSubject,
+        latestResult: displayResult,
+        previousWrongOption:
+          acc.latestWrong?.res.telemetry.selected_option ?? null,
+        isFixedOnRetry,
+        isLuckyGuessOnly: false,
+        mistakeCategory: category,
+        captureReason: 'wrong',
+        errorTag,
+        recallStage,
+        nextReviewAt,
+        isDueNow:
+          recallStage !== 'fixed' &&
+          !isFixedOnRetry &&
+          isMistakeDueNow({
+            recall_stage: recallStage,
+            next_review_at: nextReviewAt,
+          }),
+        wrongCount: Math.max(
+          acc.wrongAttemptsCount,
+          persisted?.wrong_count ?? 1
+        ),
+        lastAttemptId: latestAns.att.id,
+        lastQuizTitle: latestAns.quizTitle,
+        lastTimestamp: latestAns.att.submitted_at ?? latestAns.att.started_at,
+        persistedId: persisted?.id,
+      });
+    }
+
+    return { vaultEntries: mistakes, luckyGuessEntries: luckyGuesses };
   }, [
     effectiveAttemptsBundle,
     questionLookup,
@@ -408,20 +718,42 @@ export default function MistakeVaultPage() {
     revisionMap,
   ]);
 
+  const vaultEntries = vaultBundle.vaultEntries;
+  const luckyGuessEntries = vaultBundle.luckyGuessEntries;
+
+  // Defense-in-depth predicate: Active Mistakes NEVER include fixed items or rows where selected === correct
+  const isEntryStrictlyActiveWrong = (entry: MistakeVaultEntry): boolean => {
+    if (entry.isLuckyGuessOnly) return false;
+    if (entry.isFixedOnRetry) return false;
+    if (entry.recallStage === 'fixed') return false;
+    if (
+      entry.latestResult.telemetry.selected_option !== null &&
+      entry.latestResult.telemetry.selected_option ===
+        entry.question.correct_option
+    ) {
+      return false;
+    }
+    if (entry.latestResult.is_correct === true) return false;
+    return true;
+  };
+
+  const activePoolForFilters =
+    recallTab === 'LUCKY_GUESSES' ? luckyGuessEntries : vaultEntries;
+
   const availableSubjects = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const entry of vaultEntries) {
+    for (const entry of activePoolForFilters) {
       counts.set(
-        entry.question.subject,
-        (counts.get(entry.question.subject) ?? 0) + 1
+        entry.normalizedSubject,
+        (counts.get(entry.normalizedSubject) ?? 0) + 1
       );
     }
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
-  }, [vaultEntries]);
+  }, [activePoolForFilters]);
 
   const availableMicroThemes = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const entry of vaultEntries) {
+    for (const entry of activePoolForFilters) {
       const mtId = entry.question.micro_theme_id;
       if (mtId) {
         counts.set(mtId, (counts.get(mtId) ?? 0) + 1);
@@ -434,7 +766,7 @@ export default function MistakeVaultPage() {
         count,
       }))
       .sort((a, b) => b.count - a.count);
-  }, [vaultEntries, microThemeLabels]);
+  }, [activePoolForFilters, microThemeLabels]);
 
   const availableMistakes = useMemo(() => {
     const counts = new Map<MistakeCategory, number>();
@@ -451,11 +783,24 @@ export default function MistakeVaultPage() {
 
   const filteredEntries = useMemo(() => {
     const qLower = searchQuery.trim().toLowerCase();
-    return vaultEntries.filter((entry) => {
-      if (recallTab === 'DUE' && !entry.isDueNow) return false;
-      if (recallTab === 'ACTIVE' && entry.recallStage === 'fixed') return false;
-      if (recallTab === 'FIXED' && entry.recallStage !== 'fixed') return false;
-      if (subjectFilter !== 'ALL' && entry.question.subject !== subjectFilter) {
+    const sourceList =
+      recallTab === 'LUCKY_GUESSES' ? luckyGuessEntries : vaultEntries;
+
+    return sourceList.filter((entry) => {
+      if (recallTab === 'ACTIVE') {
+        if (!isEntryStrictlyActiveWrong(entry)) return false;
+      } else if (recallTab === 'DUE') {
+        if (!isEntryStrictlyActiveWrong(entry) || !entry.isDueNow) return false;
+      } else if (recallTab === 'FIXED') {
+        if (entry.recallStage !== 'fixed' && !entry.isFixedOnRetry) {
+          return false;
+        }
+      }
+
+      if (
+        subjectFilter !== 'ALL' &&
+        entry.normalizedSubject !== subjectFilter
+      ) {
         return false;
       }
       if (
@@ -465,12 +810,17 @@ export default function MistakeVaultPage() {
         return false;
       }
       if (
+        recallTab !== 'LUCKY_GUESSES' &&
         mistakeFilter !== 'ALL' &&
         entry.mistakeCategory !== mistakeFilter
       ) {
         return false;
       }
-      if (errorTagFilter !== 'ALL' && entry.errorTag !== errorTagFilter) {
+      if (
+        recallTab !== 'LUCKY_GUESSES' &&
+        errorTagFilter !== 'ALL' &&
+        entry.errorTag !== errorTagFilter
+      ) {
         return false;
       }
       if (signalFilter !== 'ALL') {
@@ -479,6 +829,7 @@ export default function MistakeVaultPage() {
       }
       if (qLower) {
         const haystack = [
+          entry.normalizedSubject,
           entry.question.subject,
           entry.question.module_name,
           entry.question.topic,
@@ -495,6 +846,7 @@ export default function MistakeVaultPage() {
     });
   }, [
     vaultEntries,
+    luckyGuessEntries,
     recallTab,
     subjectFilter,
     microThemeFilter,
@@ -521,8 +873,8 @@ export default function MistakeVaultPage() {
       let subtitle: string | undefined;
 
       if (groupBy === 'subject') {
-        key = entry.question.subject;
-        title = entry.question.subject;
+        key = entry.normalizedSubject;
+        title = entry.normalizedSubject;
       } else if (groupBy === 'micro_theme') {
         const mtId = entry.question.micro_theme_id;
         const meta = mtId ? microThemeLabels[mtId] : null;
@@ -531,12 +883,12 @@ export default function MistakeVaultPage() {
           ? pickLang(lang, meta.name, meta.name_hi)
           : entry.question.topic;
         subtitle = meta
-          ? `${meta.subject} · ${meta.theme}`
-          : `${entry.question.subject}`;
+          ? `${normalizeSubjectName(meta.subject)} · ${meta.theme}`
+          : entry.normalizedSubject;
       } else if (groupBy === 'concept_cluster') {
         key = entry.question.concept_cluster;
         title = entry.question.concept_cluster;
-        subtitle = entry.question.subject;
+        subtitle = entry.normalizedSubject;
       } else {
         key = entry.mistakeCategory;
         const meta = MISTAKE_CATEGORY_META[entry.mistakeCategory];
@@ -565,18 +917,29 @@ export default function MistakeVaultPage() {
     return list;
   }, [filteredEntries, groupBy, microThemeLabels, lang]);
 
+  const activeCount = useMemo(
+    () => vaultEntries.filter((e) => isEntryStrictlyActiveWrong(e)).length,
+    [vaultEntries]
+  );
   const dueCount = useMemo(
-    () => vaultEntries.filter((e) => e.isDueNow).length,
+    () =>
+      vaultEntries.filter((e) => isEntryStrictlyActiveWrong(e) && e.isDueNow)
+        .length,
     [vaultEntries]
   );
   const fixedCount = useMemo(
-    () => vaultEntries.filter((e) => e.recallStage === 'fixed').length,
+    () =>
+      vaultEntries.filter((e) => e.recallStage === 'fixed' || e.isFixedOnRetry)
+        .length,
     [vaultEntries]
   );
-  const activeCount = vaultEntries.length - fixedCount;
+  const luckyGuessCount = luckyGuessEntries.length;
 
   const authenticatedProfile: Profile | null =
     !isSupabaseConfigured || profileSource === 'supabase' ? profile : null;
+  const shouldRequireServerSync = Boolean(
+    isSupabaseConfigured && profileSource === 'supabase' && profile?.id
+  );
 
   const trapSelectValue =
     mistakeFilter !== 'ALL'
@@ -623,18 +986,225 @@ export default function MistakeVaultPage() {
     setMoreFiltersOpen(false);
   };
 
-  async function handleToggleRevised(questionId: string) {
-    const prevMap = revisionMap;
-    const optimistic = { ...prevMap };
-    if (optimistic[questionId]) {
-      delete optimistic[questionId];
-    } else {
-      optimistic[questionId] = new Date().toISOString();
-    }
-    setRevisionMap(optimistic);
+  function buildSeedFromEntry(
+    entry: MistakeVaultEntry
+  ): Partial<UserMistakeRecord> {
+    return {
+      id: entry.persistedId,
+      user_id: profile?.id ?? null,
+      micro_theme_id: entry.question.micro_theme_id ?? null,
+      capture_reason: 'wrong',
+      error_tag: entry.errorTag,
+      recall_stage: entry.recallStage,
+      trap_keywords: entry.question.trap_keywords ?? [],
+      signal_tags: getQuestionSignals(entry.question),
+      wrong_count: Math.max(1, entry.wrongCount),
+      last_attempt_id: entry.lastAttemptId,
+      last_selected_option:
+        entry.previousWrongOption ??
+        entry.latestResult.telemetry.selected_option,
+      last_confidence_tag: entry.latestResult.telemetry.confidence_tag,
+      last_mistake_category: entry.mistakeCategory,
+    };
+  }
 
-    const persisted = await toggleMistakeRevisedPersisted(questionId, prevMap);
-    setRevisionMap(persisted);
+  async function handleMarkFixed(entry: MistakeVaultEntry) {
+    const qId = entry.question.id;
+    const snapshotMap = userMistakesMap;
+    const previousStage: RecallStage =
+      entry.recallStage === 'fixed' ? 'day_1' : entry.recallStage;
+    const nowIso = new Date().toISOString();
+    const fixedReviewIso = new Date(
+      Date.now() + 90 * 24 * 60 * 60 * 1000
+    ).toISOString();
+
+    // 1. Optimistically remove card from Active immediately & increment Fixed (N)
+    const prevRec = snapshotMap[qId];
+    const optimisticRecord: UserMistakeRecord = {
+      id: prevRec?.id ?? entry.persistedId,
+      user_id: profile?.id ?? prevRec?.user_id ?? null,
+      question_id: qId,
+      micro_theme_id:
+        prevRec?.micro_theme_id ?? entry.question.micro_theme_id ?? null,
+      source_context: prevRec?.source_context ?? 'QUIZ',
+      capture_reason: 'wrong',
+      error_tag: prevRec?.error_tag ?? entry.errorTag,
+      recall_stage: 'fixed',
+      trap_keywords:
+        prevRec?.trap_keywords ?? entry.question.trap_keywords ?? [],
+      signal_tags: prevRec?.signal_tags ?? getQuestionSignals(entry.question),
+      wrong_count: prevRec?.wrong_count ?? Math.max(1, entry.wrongCount),
+      correct_streak: (prevRec?.correct_streak ?? 0) + 1,
+      last_attempt_id: prevRec?.last_attempt_id ?? entry.lastAttemptId,
+      last_selected_option:
+        prevRec?.last_selected_option ??
+        entry.latestResult.telemetry.selected_option,
+      last_confidence_tag:
+        prevRec?.last_confidence_tag ??
+        entry.latestResult.telemetry.confidence_tag,
+      last_mistake_category:
+        prevRec?.last_mistake_category ?? entry.mistakeCategory,
+      last_seen_at: nowIso,
+      next_review_at: fixedReviewIso,
+      fixed_at: nowIso,
+      updated_at: nowIso,
+    };
+
+    setUserMistakesMap((cur) => ({ ...cur, [qId]: optimisticRecord }));
+    setRevisionMap((cur) => ({ ...cur, [qId]: nowIso }));
+    setBusyQuestionIds((cur) => ({ ...cur, [qId]: true }));
+
+    showVaultToast({
+      tone: 'success',
+      message: 'Marked as Fixed — moved to Fixed tab',
+      undoQuestionId: qId,
+      undoPreviousStage: previousStage,
+    });
+
+    // 2. Persist to BOTH Supabase (`PATCH /api/mistake-vault`) & localStorage mirror
+    const res = await setUserMistakeStagePersisted({
+      questionId: qId,
+      stage: 'fixed',
+      currentMap: snapshotMap,
+      fallbackSeed: buildSeedFromEntry(entry),
+      userId: profile?.id ?? null,
+      requireServerSync: shouldRequireServerSync,
+    });
+
+    setBusyQuestionIds((cur) => ({ ...cur, [qId]: false }));
+
+    if (!res.ok) {
+      // Revert optimistic removal ONLY when server request actually fails
+      setUserMistakesMap(snapshotMap);
+      setRevisionMap((cur) => {
+        const next = { ...cur };
+        delete next[qId];
+        return next;
+      });
+      showVaultToast({
+        tone: 'error',
+        message: res.error ?? 'Could not mark item as Fixed. Please retry.',
+      });
+      return;
+    }
+
+    setUserMistakesMap((cur) => ({ ...cur, [qId]: res.record }));
+  }
+
+  async function handleUndoMarkFixed(
+    questionId: string,
+    restoreStage: RecallStage
+  ) {
+    setToastState(null);
+    const snapshotMap = userMistakesMap;
+    const prevRec = snapshotMap[questionId];
+    const nowIso = new Date().toISOString();
+
+    if (prevRec) {
+      setUserMistakesMap((cur) => ({
+        ...cur,
+        [questionId]: {
+          ...prevRec,
+          recall_stage: restoreStage,
+          fixed_at: null,
+          updated_at: nowIso,
+        },
+      }));
+    }
+    setRevisionMap((cur) => {
+      const next = { ...cur };
+      delete next[questionId];
+      return next;
+    });
+
+    const res = await setUserMistakeStagePersisted({
+      questionId,
+      stage: restoreStage,
+      currentMap: snapshotMap,
+      userId: profile?.id ?? null,
+      requireServerSync: shouldRequireServerSync,
+    });
+
+    if (!res.ok) {
+      setUserMistakesMap(snapshotMap);
+      showVaultToast({
+        tone: 'error',
+        message: res.error ?? 'Could not undo Fixed status.',
+      });
+      return;
+    }
+
+    setUserMistakesMap((cur) => ({ ...cur, [questionId]: res.record }));
+  }
+
+  async function handleReopenFixed(entry: MistakeVaultEntry) {
+    const qId = entry.question.id;
+    const snapshotMap = userMistakesMap;
+    const nowIso = new Date().toISOString();
+    const tomorrowIso = new Date(
+      Date.now() + 24 * 60 * 60 * 1000
+    ).toISOString();
+    const prevRec = snapshotMap[qId];
+
+    const optimisticRecord: UserMistakeRecord = {
+      ...(prevRec ?? {
+        question_id: qId,
+        micro_theme_id: entry.question.micro_theme_id ?? null,
+        source_context: 'QUIZ',
+        capture_reason: 'wrong',
+        error_tag: entry.errorTag,
+        trap_keywords: entry.question.trap_keywords ?? [],
+        signal_tags: getQuestionSignals(entry.question),
+        wrong_count: Math.max(1, entry.wrongCount),
+        correct_streak: 0,
+        last_attempt_id: entry.lastAttemptId,
+        last_selected_option:
+          entry.previousWrongOption ??
+          entry.latestResult.telemetry.selected_option,
+        last_confidence_tag: entry.latestResult.telemetry.confidence_tag,
+        last_mistake_category: entry.mistakeCategory,
+      }),
+      user_id: profile?.id ?? prevRec?.user_id ?? null,
+      recall_stage: 'day_1',
+      next_review_at: tomorrowIso,
+      fixed_at: null,
+      last_seen_at: nowIso,
+      updated_at: nowIso,
+    };
+
+    setUserMistakesMap((cur) => ({ ...cur, [qId]: optimisticRecord }));
+    setRevisionMap((cur) => {
+      const next = { ...cur };
+      delete next[qId];
+      return next;
+    });
+    setBusyQuestionIds((cur) => ({ ...cur, [qId]: true }));
+
+    const res = await setUserMistakeStagePersisted({
+      questionId: qId,
+      stage: 'day_1',
+      currentMap: snapshotMap,
+      fallbackSeed: buildSeedFromEntry(entry),
+      userId: profile?.id ?? null,
+      requireServerSync: shouldRequireServerSync,
+    });
+
+    setBusyQuestionIds((cur) => ({ ...cur, [qId]: false }));
+
+    if (!res.ok) {
+      setUserMistakesMap(snapshotMap);
+      showVaultToast({
+        tone: 'error',
+        message: res.error ?? 'Could not reopen item. Please retry.',
+      });
+      return;
+    }
+
+    setUserMistakesMap((cur) => ({ ...cur, [qId]: res.record }));
+    showVaultToast({
+      tone: 'success',
+      message: 'Reopened into Active queue (Day 1)',
+    });
   }
 
   async function handleSelectErrorTag(
@@ -645,45 +1215,98 @@ export default function MistakeVaultPage() {
       entry.question.id,
       tag,
       userMistakesMap,
-      {
-        micro_theme_id: entry.question.micro_theme_id ?? null,
-        capture_reason: entry.captureReason,
-        recall_stage: entry.recallStage,
-        trap_keywords: entry.question.trap_keywords ?? [],
-        signal_tags: getQuestionSignals(entry.question),
-        wrong_count: entry.wrongCount,
-        last_attempt_id: entry.lastAttemptId,
-        last_selected_option: entry.latestResult.telemetry.selected_option,
-        last_confidence_tag: entry.latestResult.telemetry.confidence_tag,
-        last_mistake_category: entry.mistakeCategory,
-      }
+      buildSeedFromEntry(entry)
     );
     setUserMistakesMap(updated);
   }
 
-  async function handleRedrillOutcome(
+  async function handleAdvanceRevisedStage(
     entry: MistakeVaultEntry,
     outcome: 'correct' | 'wrong'
   ) {
-    const updated = await recordUserMistakeRedrillPersisted(
-      entry.question.id,
-      outcome,
-      userMistakesMap,
-      {
+    const qId = entry.question.id;
+    const snapshotMap = userMistakesMap;
+    const now = new Date();
+    const nowIso = now.toISOString();
+    const transition =
+      outcome === 'correct'
+        ? advanceRecallStage(entry.recallStage, now)
+        : {
+            nextStage: 'day_1' as RecallStage,
+            nextReviewAt: new Date(
+              now.getTime() + 24 * 60 * 60 * 1000
+            ).toISOString(),
+            fixedAt: null,
+          };
+
+    const prevRec = snapshotMap[qId];
+    const optimisticRecord: UserMistakeRecord = {
+      ...(prevRec ?? {
+        id: entry.persistedId,
+        question_id: qId,
         micro_theme_id: entry.question.micro_theme_id ?? null,
-        capture_reason: entry.captureReason,
+        source_context: 'QUIZ',
+        capture_reason: 'wrong',
         error_tag: entry.errorTag,
-        recall_stage: entry.recallStage,
         trap_keywords: entry.question.trap_keywords ?? [],
         signal_tags: getQuestionSignals(entry.question),
-        wrong_count: entry.wrongCount,
+        wrong_count: Math.max(1, entry.wrongCount),
+        correct_streak: 0,
         last_attempt_id: entry.lastAttemptId,
-        last_selected_option: entry.latestResult.telemetry.selected_option,
+        last_selected_option:
+          entry.previousWrongOption ??
+          entry.latestResult.telemetry.selected_option,
         last_confidence_tag: entry.latestResult.telemetry.confidence_tag,
         last_mistake_category: entry.mistakeCategory,
-      }
+      }),
+      user_id: profile?.id ?? prevRec?.user_id ?? null,
+      recall_stage: transition.nextStage,
+      next_review_at: transition.nextReviewAt,
+      fixed_at: transition.fixedAt,
+      correct_streak:
+        outcome === 'correct' ? (prevRec?.correct_streak ?? 0) + 1 : 0,
+      last_seen_at: nowIso,
+      updated_at: nowIso,
+    };
+
+    setUserMistakesMap((cur) => ({ ...cur, [qId]: optimisticRecord }));
+    setBusyQuestionIds((cur) => ({ ...cur, [qId]: true }));
+
+    const res = await advanceUserMistakeStagePersisted({
+      questionId: qId,
+      outcome,
+      currentMap: snapshotMap,
+      fallbackSeed: buildSeedFromEntry(entry),
+      userId: profile?.id ?? null,
+      requireServerSync: shouldRequireServerSync,
+    });
+
+    setBusyQuestionIds((cur) => ({ ...cur, [qId]: false }));
+
+    if (!res.ok) {
+      setUserMistakesMap(snapshotMap);
+      showVaultToast({
+        tone: 'error',
+        message: res.error ?? 'Could not save spaced revision stage.',
+      });
+      return;
+    }
+
+    setUserMistakesMap((cur) => ({ ...cur, [qId]: res.record }));
+    const nextMeta = RECALL_STAGE_META[res.record.recall_stage];
+    const nextDateLabel = formatNextReviewShort(
+      res.record.next_review_at,
+      res.record.recall_stage
     );
-    setUserMistakesMap(updated);
+    showVaultToast({
+      tone: 'success',
+      message:
+        res.record.recall_stage === 'fixed'
+          ? 'Completed 21-day cycle — graduated to Fixed!'
+          : outcome === 'wrong'
+            ? `Reset to Day 1 · Next review ${nextDateLabel}`
+            : `Revised — advanced to ${nextMeta.label} (next review ${nextDateLabel})`,
+    });
   }
 
   async function handleLaunchFixMyLeaks() {
@@ -956,7 +1579,7 @@ export default function MistakeVaultPage() {
             )}
 
             {/* Empty State */}
-            {vaultEntries.length === 0 ? (
+            {vaultEntries.length === 0 && luckyGuessCount === 0 ? (
               <section className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-8 text-center shadow-[0_1px_2px_rgba(26,24,21,0.04)] dark:border-[#2E2A24] dark:bg-[#1D1B18]">
                 <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl border border-[#14532D]/25 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/30 dark:bg-[#34A876]/15 dark:text-[#34A876]">
                   <BookMarked className="h-5 w-5" />
@@ -988,6 +1611,86 @@ export default function MistakeVaultPage() {
               </section>
             ) : (
               <>
+                {/* Crisp Queue View Tabs: Wrong Answers Only (Default) · Due Today · Fixed · Optional Lucky Guesses */}
+                <div
+                  role="tablist"
+                  aria-label="Mistake Vault queues"
+                  className="flex flex-wrap items-center gap-1.5"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={recallTab === 'ACTIVE'}
+                    onClick={() => setRecallTab('ACTIVE')}
+                    className={`metric-num inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition ${
+                      recallTab === 'ACTIVE'
+                        ? 'border-[#1A1815] bg-[#1A1815] text-[#FBF8F1] shadow-sm dark:border-[#F3EFE6] dark:bg-[#F3EFE6] dark:text-[#141311]'
+                        : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                    }`}
+                  >
+                    <span>Active ({activeCount})</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={recallTab === 'DUE'}
+                    onClick={() => setRecallTab('DUE')}
+                    className={`metric-num inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition ${
+                      recallTab === 'DUE'
+                        ? 'border-[#B45309] bg-[#B45309] text-[#FBF8F1] shadow-sm dark:border-[#D99B43] dark:bg-[#D99B43] dark:text-[#141311]'
+                        : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:text-[#B45309] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#D99B43]'
+                    }`}
+                  >
+                    <span>Due Today ({dueCount})</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={recallTab === 'FIXED'}
+                    onClick={() => setRecallTab('FIXED')}
+                    className={`metric-num inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition ${
+                      recallTab === 'FIXED'
+                        ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] shadow-sm dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
+                        : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:text-[#14532D] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#6EE7B7]'
+                    }`}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    <span>Fixed ({fixedCount})</span>
+                  </button>
+
+                  {luckyGuessCount > 0 && (
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={recallTab === 'LUCKY_GUESSES'}
+                      onClick={() => setRecallTab('LUCKY_GUESSES')}
+                      className={`metric-num inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold transition ${
+                        recallTab === 'LUCKY_GUESSES'
+                          ? 'border-[#B45309] bg-[#B45309]/15 text-[#92400E] shadow-sm dark:border-[#D99B43] dark:bg-[#D99B43]/20 dark:text-[#F3D19B]'
+                          : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                      }`}
+                    >
+                      <span>Lucky Guesses ({luckyGuessCount})</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={recallTab === 'ALL'}
+                    onClick={() => setRecallTab('ALL')}
+                    className={`metric-num inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-xs font-medium transition ${
+                      recallTab === 'ALL'
+                        ? 'border-[#1A1815] bg-[#EDE6D6] text-[#1A1815] dark:border-[#F3EFE6]/40 dark:bg-[#26231E] dark:text-[#F3EFE6]'
+                        : 'border-[#DED5C3] bg-[#FBF8F1] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]'
+                    }`}
+                  >
+                    <span>All Mistakes ({vaultEntries.length})</span>
+                  </button>
+                </div>
+
                 {/* Single Compact Inline Dropdown Toolbar */}
                 <section
                   aria-label="Filter mistakes"
@@ -1058,10 +1761,19 @@ export default function MistakeVaultPage() {
                         }
                         className="w-full appearance-none rounded-xl border border-[#DED5C3] bg-[#F6F1E7] py-2 pl-3 pr-8 text-xs font-semibold text-[#1A1815] focus:border-[#14532D] focus:outline-none dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6]"
                       >
+                        <option value="ACTIVE">
+                          Active · Wrong Only ({activeCount})
+                        </option>
                         <option value="DUE">Due Today ({dueCount})</option>
-                        <option value="ACTIVE">Active ({activeCount})</option>
                         <option value="FIXED">Fixed ({fixedCount})</option>
-                        <option value="ALL">All ({vaultEntries.length})</option>
+                        {luckyGuessCount > 0 && (
+                          <option value="LUCKY_GUESSES">
+                            Lucky Guesses ({luckyGuessCount})
+                          </option>
+                        )}
+                        <option value="ALL">
+                          All Mistakes ({vaultEntries.length})
+                        </option>
                       </select>
                       <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C564C] dark:text-[#A39B8E]" />
                     </div>
@@ -1236,11 +1948,18 @@ export default function MistakeVaultPage() {
                         <div className="space-y-2.5">
                           {group.items.map((entry) => {
                             const { question, latestResult } = entry;
-                            const isFixed = entry.recallStage === 'fixed';
+                            const isFixed =
+                              entry.recallStage === 'fixed' ||
+                              entry.isFixedOnRetry;
                             const stageMeta =
                               RECALL_STAGE_META[entry.recallStage];
-                            const isRevised =
-                              isFixed || Boolean(revisionMap[question.id]);
+                            const nextReviewLabel = formatNextReviewShort(
+                              entry.nextReviewAt,
+                              entry.recallStage
+                            );
+                            const isBusy = Boolean(
+                              busyQuestionIds[question.id]
+                            );
                             const isExpanded = Boolean(
                               expandedIds[question.id]
                             );
@@ -1268,6 +1987,14 @@ export default function MistakeVaultPage() {
                               isHi &&
                               Array.isArray(question.options_hi) &&
                               question.options_hi.length > 0;
+                            const showHindiSourcePill =
+                              !isHi &&
+                              (formattedQ.hasUnexpectedHindiInEn ||
+                                question.options.some((o) =>
+                                  containsDevanagariText(o.text)
+                                ));
+                            const selectedOpt =
+                              latestResult.telemetry.selected_option;
 
                             return (
                               <article
@@ -1278,10 +2005,11 @@ export default function MistakeVaultPage() {
                                 <div className="p-4">
                                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                     <div className="min-w-0 flex-1 space-y-1.5">
-                                      {/* Max 2 quiet metadata tags */}
+                                      {/* Clean Editorial Metadata Strip */}
                                       <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10.5px]">
                                         <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
-                                          {question.subject} · {question.topic}
+                                          {entry.normalizedSubject} ·{' '}
+                                          {question.topic}
                                         </span>
                                         {(() => {
                                           const badge = getQuestionSourceBadge({
@@ -1301,30 +2029,73 @@ export default function MistakeVaultPage() {
                                             </span>
                                           );
                                         })()}
-                                        <span className="inline-flex items-center gap-1 rounded-md border border-[#B91C1C]/25 bg-[#B91C1C]/[0.07] px-2 py-0.5 font-semibold text-[#991B1B] dark:border-[#E06C65]/30 dark:bg-[#E06C65]/12 dark:text-[#F2ABA6]">
-                                          <AlertCircle className="h-3 w-3" />
-                                          {mistakeMeta.shortLabel}
-                                        </span>
-                                        <span
-                                          className={`text-[10px] font-semibold ${
-                                            isFixed
-                                              ? 'text-[#14532D] dark:text-[#6EE7B7]'
-                                              : entry.isDueNow
-                                                ? 'text-[#B45309] dark:text-[#D99B43]'
-                                                : 'text-[#5C564C] dark:text-[#A39B8E]'
-                                          }`}
-                                        >
-                                          {stageMeta.label}
-                                          {entry.isDueNow && !isFixed
-                                            ? ' · Due'
-                                            : ''}
-                                        </span>
+
+                                        {entry.isLuckyGuessOnly ? (
+                                          <span className="inline-flex items-center gap-1 rounded-md border border-[#B45309]/30 bg-[#B45309]/10 px-2 py-0.5 font-semibold text-[#92400E] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#F3D19B]">
+                                            Lucky{' '}
+                                            {entry.captureReason ===
+                                            'fifty_fifty_guess'
+                                              ? '50-50'
+                                              : 'Guess'}{' '}
+                                            · ✓ {question.correct_option}
+                                          </span>
+                                        ) : entry.isFixedOnRetry ? (
+                                          <span className="inline-flex items-center gap-1 rounded-md border border-[#14532D]/35 bg-[#14532D]/12 px-2 py-0.5 font-semibold text-[#14532D] dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                                            <CheckCircle2 className="h-3 w-3" />
+                                            Fixed on Retry (✓{' '}
+                                            {question.correct_option})
+                                          </span>
+                                        ) : isFixed ? (
+                                          <span className="inline-flex items-center gap-1 rounded-md border border-[#14532D]/35 bg-[#14532D]/10 px-2 py-0.5 font-semibold text-[#14532D] dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+                                            <CheckCircle2 className="h-3 w-3" />
+                                            Fixed · Key{' '}
+                                            {question.correct_option}
+                                          </span>
+                                        ) : (
+                                          <>
+                                            <span className="inline-flex items-center gap-1 rounded-md border border-[#B91C1C]/25 bg-[#B91C1C]/[0.07] px-2 py-0.5 font-semibold text-[#991B1B] dark:border-[#E06C65]/30 dark:bg-[#E06C65]/12 dark:text-[#F2ABA6]">
+                                              <AlertCircle className="h-3 w-3" />
+                                              {mistakeMeta.shortLabel}
+                                            </span>
+                                            <span className="metric-num rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-1.5 py-0.5 text-[10px] font-semibold text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#C5BEB2]">
+                                              {selectedOpt
+                                                ? `Picked ${selectedOpt}`
+                                                : 'Missed'}{' '}
+                                              · Key {question.correct_option}
+                                            </span>
+                                          </>
+                                        )}
+
+                                        {!entry.isLuckyGuessOnly && (
+                                          <span
+                                            className={`metric-num text-[10px] font-semibold ${
+                                              isFixed
+                                                ? 'text-[#14532D] dark:text-[#6EE7B7]'
+                                                : entry.isDueNow
+                                                  ? 'text-[#B45309] dark:text-[#D99B43]'
+                                                  : 'text-[#5C564C] dark:text-[#A39B8E]'
+                                            }`}
+                                          >
+                                            {stageMeta.label}
+                                            {!isFixed
+                                              ? ` · ${nextReviewLabel}`
+                                              : ''}
+                                          </span>
+                                        )}
+
+                                        {showHindiSourcePill && (
+                                          <span className="rounded border border-[#DED5C3] bg-[#EDE6D6]/70 px-1.5 py-0.5 font-mono text-[10px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
+                                            Hindi source text
+                                          </span>
+                                        )}
                                       </div>
 
                                       {/* Clean Question Stem */}
                                       <p
                                         className={`whitespace-pre-line text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${
-                                          formattedQ.isHindiStem ? langFont : ''
+                                          formattedQ.isHindiStem
+                                            ? 'font-devanagari leading-relaxed'
+                                            : langFont
                                         }`}
                                       >
                                         <TrapHighlighter
@@ -1335,39 +2106,51 @@ export default function MistakeVaultPage() {
                                       </p>
                                     </div>
 
-                                    {/* Compact Action Buttons */}
-                                    <div className="flex shrink-0 items-center gap-1.5">
-                                      {!isFixed ? (
+                                    {/* Distinct Action Buttons: Mark Revised (spaced stage) vs ✓ Mark Fixed (instant resolve) */}
+                                    <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                                      {!entry.isLuckyGuessOnly && !isFixed ? (
+                                        <>
+                                          <button
+                                            type="button"
+                                            disabled={isBusy}
+                                            title="Advance spaced recall stage (Day 1 → Day 3 → Day 7 → Day 11 → Day 21 → Fixed)"
+                                            onClick={() =>
+                                              void handleAdvanceRevisedStage(
+                                                entry,
+                                                'correct'
+                                              )
+                                            }
+                                            className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 hover:text-[#14532D] disabled:opacity-50 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] dark:hover:border-[#34A876]/45 dark:hover:text-[#6EE7B7]"
+                                          >
+                                            <Clock className="h-3 w-3 text-[#B45309] dark:text-[#D99B43]" />
+                                            <span>Mark Revised</span>
+                                          </button>
+
+                                          <button
+                                            type="button"
+                                            disabled={isBusy}
+                                            onClick={() =>
+                                              void handleMarkFixed(entry)
+                                            }
+                                            className="inline-flex items-center gap-1 rounded-xl border border-[#14532D]/35 bg-[#14532D]/10 px-2.5 py-1.5 text-xs font-semibold text-[#14532D] transition hover:bg-[#14532D] hover:text-[#FBF8F1] disabled:opacity-50 dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876] dark:hover:text-[#141311]"
+                                          >
+                                            <CheckCircle2 className="h-3.5 w-3.5" />
+                                            <span>✓ Mark Fixed</span>
+                                          </button>
+                                        </>
+                                      ) : !entry.isLuckyGuessOnly ? (
                                         <button
                                           type="button"
+                                          disabled={isBusy}
                                           onClick={() =>
-                                            void handleRedrillOutcome(
-                                              entry,
-                                              'correct'
-                                            )
+                                            void handleReopenFixed(entry)
                                           }
-                                          className="inline-flex items-center gap-1 rounded-xl border border-[#14532D]/35 bg-[#14532D]/10 px-2.5 py-1.5 text-xs font-semibold text-[#14532D] transition hover:bg-[#14532D] hover:text-[#FBF8F1] dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876] dark:hover:text-[#141311]"
-                                        >
-                                          <CheckCircle2 className="h-3.5 w-3.5" />
-                                          {entry.recallStage === 'day_21'
-                                            ? 'Mark Fixed'
-                                            : 'Recalled'}
-                                        </button>
-                                      ) : (
-                                        <button
-                                          type="button"
-                                          onClick={() =>
-                                            void handleRedrillOutcome(
-                                              entry,
-                                              'wrong'
-                                            )
-                                          }
-                                          className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 text-xs font-medium text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]"
+                                          className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1.5 text-xs font-medium text-[#5C564C] hover:text-[#1A1815] disabled:opacity-50 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
                                         >
                                           <RotateCcw className="h-3 w-3" />
-                                          Reopen
+                                          <span>Reopen</span>
                                         </button>
-                                      )}
+                                      ) : null}
 
                                       <button
                                         type="button"
@@ -1432,53 +2215,54 @@ export default function MistakeVaultPage() {
                                           ).toFixed(1)}
                                           s
                                         </span>
-                                        <Link
-                                          href={`/report/${entry.lastAttemptId}`}
-                                          className="inline-flex items-center gap-1 font-medium text-[#14532D] hover:underline dark:text-[#34A876]"
-                                        >
-                                          Report
-                                          <ExternalLink className="h-3 w-3" />
-                                        </Link>
-                                        {!isFixed && (
+                                        {entry.lastAttemptId !== 'vault' && (
+                                          <Link
+                                            href={`/report/${entry.lastAttemptId}`}
+                                            className="inline-flex items-center gap-1 font-medium text-[#14532D] hover:underline dark:text-[#34A876]"
+                                          >
+                                            Report
+                                            <ExternalLink className="h-3 w-3" />
+                                          </Link>
+                                        )}
+                                        {!entry.isLuckyGuessOnly && !isFixed && (
                                           <button
                                             type="button"
+                                            disabled={isBusy}
                                             onClick={() =>
-                                              void handleRedrillOutcome(
+                                              void handleAdvanceRevisedStage(
                                                 entry,
                                                 'wrong'
                                               )
                                             }
-                                            className="text-[#991B1B] hover:underline dark:text-[#F2ABA6]"
+                                            className="text-[#991B1B] hover:underline disabled:opacity-50 dark:text-[#F2ABA6]"
                                           >
-                                            Reset D1
+                                            Reset Day 1
                                           </button>
                                         )}
-                                        <button
-                                          type="button"
-                                          onClick={() =>
-                                            void handleToggleRevised(
-                                              question.id
-                                            )
-                                          }
-                                          className="inline-flex items-center gap-1 hover:text-[#14532D] dark:hover:text-[#34A876]"
-                                        >
-                                          {isRevised ? (
-                                            <CheckCircle2 className="h-3 w-3 text-[#14532D] dark:text-[#34A876]" />
-                                          ) : (
-                                            <Circle className="h-3 w-3" />
-                                          )}
-                                          {isRevised ? 'Revised' : 'Mark Revised'}
-                                        </button>
+                                        {!entry.isLuckyGuessOnly && !isFixed && (
+                                          <button
+                                            type="button"
+                                            disabled={isBusy}
+                                            onClick={() =>
+                                              void handleMarkFixed(entry)
+                                            }
+                                            className="inline-flex items-center gap-1 font-semibold text-[#14532D] hover:underline disabled:opacity-50 dark:text-[#6EE7B7]"
+                                          >
+                                            <CheckCircle2 className="h-3 w-3" />
+                                            Mark Fixed
+                                          </button>
+                                        )}
                                       </div>
                                     </div>
 
-                                    {signals.length > 0 && (
-                                      <div className="flex flex-wrap items-center gap-1.5">
-                                        {signals.map((code) => (
-                                          <SignalPill key={code} code={code} />
-                                        ))}
-                                      </div>
-                                    )}
+                                    {!entry.isLuckyGuessOnly &&
+                                      signals.length > 0 && (
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                          {signals.map((code) => (
+                                            <SignalPill key={code} code={code} />
+                                          ))}
+                                        </div>
+                                      )}
 
                                     {timelineSteps.length > 0 && (
                                       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-3 py-2 font-mono text-[11px] text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3]">
@@ -1582,16 +2366,32 @@ export default function MistakeVaultPage() {
                                               </strong>
                                               {optText}
                                             </span>
-                                            {isOfficial && (
-                                              <span className="rounded bg-[#14532D]/15 px-1.5 py-0.5 font-mono text-[10px] dark:bg-[#34A876]/20">
-                                                Correct
-                                              </span>
-                                            )}
-                                            {isSelected && !isOfficial && (
-                                              <span className="rounded bg-[#B91C1C]/15 px-1.5 py-0.5 font-mono text-[10px] dark:bg-[#E06C65]/20">
-                                                Your Pick
-                                              </span>
-                                            )}
+                                            <div className="flex shrink-0 flex-wrap items-center gap-1">
+                                              {isOfficial && (
+                                                <span className="rounded bg-[#14532D]/15 px-1.5 py-0.5 font-mono text-[10px] dark:bg-[#34A876]/20">
+                                                  Correct
+                                                </span>
+                                              )}
+                                              {isSelected && (
+                                                <span
+                                                  className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${
+                                                    isOfficial
+                                                      ? 'bg-[#14532D]/10 text-[#14532D] dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                                                      : 'bg-[#B91C1C]/15 text-[#991B1B] dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]'
+                                                  }`}
+                                                >
+                                                  Your Pick
+                                                </span>
+                                              )}
+                                              {entry.isFixedOnRetry &&
+                                                entry.previousWrongOption ===
+                                                  opt.key &&
+                                                !isOfficial && (
+                                                  <span className="rounded bg-[#B91C1C]/12 px-1.5 py-0.5 font-mono text-[10px] text-[#991B1B] dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
+                                                    Earlier Miss
+                                                  </span>
+                                                )}
+                                            </div>
                                           </div>
                                         );
                                       })}
@@ -1651,6 +2451,58 @@ export default function MistakeVaultPage() {
 
       <Footer />
 
+      {/* Crisp Editorial Toast (Mark Fixed + Undo / Stage Advance / Server Error) */}
+      {toastState && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 right-4 z-50 flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3 text-xs shadow-[0_12px_32px_rgba(26,24,21,0.16)] backdrop-blur-md sm:right-6 ${
+            toastState.tone === 'error'
+              ? 'border-[#B91C1C]/40 bg-[#FBF8F1]/95 dark:border-[#E06C65]/45 dark:bg-[#1D1B18]/95'
+              : 'border-[#DED5C3] bg-[#FBF8F1]/95 dark:border-[#2E2A24] dark:bg-[#1D1B18]/95'
+          }`}
+        >
+          <div
+            className={`flex items-center gap-2.5 ${
+              toastState.tone === 'error'
+                ? 'text-[#991B1B] dark:text-[#F2ABA6]'
+                : 'text-[#1A1815] dark:text-[#F3EFE6]'
+            }`}
+          >
+            {toastState.tone === 'error' ? (
+              <AlertCircle className="h-4 w-4 shrink-0 text-[#B91C1C] dark:text-[#E06C65]" />
+            ) : (
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#14532D] dark:text-[#34A876]" />
+            )}
+            <span className="font-medium">{toastState.message}</span>
+          </div>
+
+          {toastState.undoQuestionId && toastState.undoPreviousStage && (
+            <button
+              type="button"
+              onClick={() =>
+                void handleUndoMarkFixed(
+                  toastState.undoQuestionId!,
+                  toastState.undoPreviousStage!
+                )
+              }
+              className="shrink-0 rounded-lg border border-[#14532D]/35 bg-[#14532D]/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#14532D] transition hover:bg-[#14532D] hover:text-[#FBF8F1] dark:border-[#34A876]/40 dark:bg-[#34A876]/15 dark:text-[#6EE7B7] dark:hover:bg-[#34A876] dark:hover:text-[#141311]"
+            >
+              Undo
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setToastState(null)}
+            aria-label="Dismiss notification"
+            className="shrink-0 text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
       <UpgradeModal
         open={upgradeModalOpen}
         onClose={() => setUpgradeModalOpen(false)}
@@ -1669,6 +2521,30 @@ export default function MistakeVaultPage() {
           setTelemetryByAttemptId(attemptsRes.telemetryByAttemptId);
           setRevisionMap(revisionsRes.revisionMap);
           setUserMistakesMap(mistakesRes.mistakesMap);
+
+          const knownSet = new Set(allQuestions.map((q) => q.id));
+          const neededSet = new Set<string>();
+          for (const rows of Object.values(attemptsRes.telemetryByAttemptId)) {
+            for (const r of rows) {
+              if (r.question_id && !knownSet.has(r.question_id)) {
+                neededSet.add(r.question_id);
+              }
+            }
+          }
+          for (const qId of Object.keys(mistakesRes.mistakesMap)) {
+            if (qId && !knownSet.has(qId)) neededSet.add(qId);
+          }
+          const missingUpgradeIds = Array.from(neededSet);
+          if (missingUpgradeIds.length > 0) {
+            const extraQs = await fetchQuestionsByIds(missingUpgradeIds);
+            if (extraQs.length > 0) {
+              setAllQuestions((prev) => {
+                const map = new Map(prev.map((q) => [q.id, q]));
+                for (const eq of extraQs) map.set(eq.id, eq);
+                return Array.from(map.values());
+              });
+            }
+          }
         }}
       />
     </div>

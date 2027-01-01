@@ -1,5 +1,6 @@
 ﻿import {
   getScoringScheme,
+  isDroppedUpscQuestion,
   round2,
 } from '@/lib/diagnosticEngine';
 import {
@@ -41,6 +42,8 @@ export type MistakeCaptureReason =
   | 'fifty_fifty_guess';
 
 export interface UserMistakeRecord {
+  id?: string;
+  user_id?: string | null;
   question_id: string;
   micro_theme_id: string | null;
   source_context: 'QUIZ' | 'MICRO_THEME' | 'MAPPING';
@@ -58,6 +61,89 @@ export interface UserMistakeRecord {
   last_seen_at: string;
   next_review_at: string;
   fixed_at: string | null;
+  updated_at?: string | null;
+}
+
+/**
+ * Normalizes UPSC GS-1 subject aliases so duplicate headings never split
+ * Mistake Vault groups or filter dropdowns (e.g., "Indian Economy" -> "Economy",
+ * "Indian Polity" -> "Polity", "Indian Geography" -> "Geography",
+ * "Environment & Ecology" -> "Environment").
+ */
+export function normalizeSubjectName(
+  rawSubject: string | null | undefined
+): string {
+  const trimmed = (rawSubject ?? '').trim();
+  if (!trimmed) return 'General Studies';
+  const lower = trimmed.toLowerCase().replace(/\s+/g, ' ');
+
+  if (
+    lower === 'indian economy' ||
+    lower === 'economy' ||
+    lower === 'economics'
+  ) {
+    return 'Economy';
+  }
+  if (
+    lower === 'indian polity' ||
+    lower === 'polity' ||
+    lower === 'polity & governance' ||
+    lower === 'polity and governance' ||
+    lower === 'indian polity & governance' ||
+    lower === 'indian polity and governance'
+  ) {
+    return 'Polity';
+  }
+  if (
+    lower === 'indian geography' ||
+    lower === 'geography' ||
+    lower === 'physical & indian geography' ||
+    lower === 'world & indian geography'
+  ) {
+    return 'Geography';
+  }
+  if (
+    lower === 'environment & ecology' ||
+    lower === 'environment and ecology' ||
+    lower === 'ecology & environment' ||
+    lower === 'ecology and environment' ||
+    lower === 'environment'
+  ) {
+    return 'Environment';
+  }
+  if (
+    lower === 'science & technology' ||
+    lower === 'science and technology' ||
+    lower === 'science & tech' ||
+    lower === 'science and tech'
+  ) {
+    return 'Science & Technology';
+  }
+  if (
+    lower === 'art & culture' ||
+    lower === 'art and culture' ||
+    lower === 'indian art & culture' ||
+    lower === 'indian art and culture'
+  ) {
+    return 'Art & Culture';
+  }
+
+  return trimmed;
+}
+
+export function formatNextReviewShort(
+  nextReviewAt: string | null | undefined,
+  stage: RecallStage
+): string {
+  if (stage === 'fixed') return 'Resolved';
+  if (!nextReviewAt) return 'Due today';
+  const ms = Date.parse(nextReviewAt);
+  if (!Number.isFinite(ms)) return 'Due today';
+  if (ms <= Date.now()) return 'Due today';
+  return new Date(ms).toLocaleDateString('en-IN', {
+    month: 'short',
+    day: 'numeric',
+  });
 }
 
 export const MISTAKE_ERROR_TAGS: ReadonlyArray<{
@@ -295,6 +381,7 @@ export function computeLeakDetectorMetrics(params: {
     for (const row of rows) {
       if (row.selected_option === null) continue;
       const q = questionLookup.get(row.question_id);
+      if (q && isDroppedUpscQuestion(q)) continue;
       const scheme = getScoringScheme(q?.paper_type ?? 'GS_1');
 
       questionsAttempted += 1;

@@ -7,6 +7,7 @@ import {
 import type { LiveQuestionTelemetry } from '@/hooks/useQuestionTelemetry';
 import {
   analyzeAttemptDiagnostics,
+  isDroppedUpscQuestion,
   type DiagnosticTelemetryInput,
 } from '@/lib/diagnosticEngine';
 import {
@@ -49,6 +50,7 @@ export const STORAGE_KEYS = {
   TELEMETRY: 'upsc_diag_telemetry_v1',
   MISTAKE_REVISED: 'upsc_diag_mistake_revised_v1',
   USER_MISTAKES_V2: 'sahitick_user_mistakes_v2',
+  USER_MISTAKE_QUESTIONS_V1: 'sahitick_mistake_questions_v1',
   CUSTOM_QUIZZES: 'upsc_diag_custom_quizzes_v1',
   PROFILE: 'upsc_diag_profile_v1',
 } as const;
@@ -199,12 +201,90 @@ function isUuidString(val: string | null | undefined): val is string {
   );
 }
 
+function cacheMistakeQuestionsLocally(questions: Question[]): void {
+  if (!isBrowser() || questions.length === 0) return;
+  const existing = readLocalJson<Record<string, Question>>(
+    STORAGE_KEYS.USER_MISTAKE_QUESTIONS_V1,
+    {}
+  );
+  let changed = false;
+  for (const q of questions) {
+    if (q && q.id) {
+      existing[q.id] = q;
+      changed = true;
+    }
+  }
+  if (changed) {
+    writeLocalJson(STORAGE_KEYS.USER_MISTAKE_QUESTIONS_V1, existing);
+  }
+}
+
+export function loadCachedMistakeQuestions(): Question[] {
+  const map = readLocalJson<Record<string, Question>>(
+    STORAGE_KEYS.USER_MISTAKE_QUESTIONS_V1,
+    {}
+  );
+  return Object.values(map).filter((q): q is Question =>
+    Boolean(q && typeof q.id === 'string' && Array.isArray(q.options))
+  );
+}
+
+/**
+ * Batch-fetches specific `Question` rows by UUID directly from `public.questions`.
+ * Defeats PostgREST's default 1,000-row cap on unfiltered `questions` table selects
+ * so `PYQ Practice` (`STATIC_AROUND_PYQ`) questions past row 1,000 always hydrate on `/mistake-vault`.
+ */
+export async function fetchQuestionsByIds(
+  questionIds: string[]
+): Promise<Question[]> {
+  const uniqueUuids = Array.from(
+    new Set(questionIds.filter((id) => isUuidString(id)))
+  );
+  if (uniqueUuids.length === 0) return [];
+
+  const client = getSupabaseBrowserClient();
+  if (!client) return [];
+
+  const CHUNK_SIZE = 150;
+  const chunks: string[][] = [];
+  for (let i = 0; i < uniqueUuids.length; i += CHUNK_SIZE) {
+    chunks.push(uniqueUuids.slice(i, i + CHUNK_SIZE));
+  }
+
+  try {
+    const responses = await Promise.all(
+      chunks.map((chunk) =>
+        client.from('questions').select('*').in('id', chunk)
+      )
+    );
+
+    const hydrated: Question[] = [];
+    for (const res of responses) {
+      if (!res.error && Array.isArray(res.data)) {
+        for (const row of res.data as Question[]) {
+          hydrated.push(row);
+        }
+      }
+    }
+
+    if (hydrated.length > 0) {
+      cacheMistakeQuestionsLocally(hydrated);
+    }
+    return hydrated;
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Universal Auto-Capture into Mistake Vault (`public.user_mistakes` + localStorage):
- * - Captures EVERY wrong attempt AND every low-confidence (`GUESS`) / `FIFTY_FIFTY` guess.
- * - Links exact `micro_theme_id`, `trap_keywords`, and `signal_tags`.
- * - Advances spaced recall (`new -> day_1 -> day_3 -> day_7 -> day_21 -> fixed`) if a
- *   previously vaulted question is re-drilled correctly with confidence!
+ * - STRICT WRONG-ONLY CAPTURE: Only auto-inserts `is_correct === false` (non-dropped) questions
+ *   into `user_mistakes`. Never inserts `is_correct === true` rows (even `50-50` or `GUESS`)
+ *   into the primary Active Mistakes queue.
+ * - Links exact `micro_theme_id`, `trap_keywords`, and `signal_tags`, and caches full `Question`
+ *   snapshots locally so `PYQ Practice` items always hydrate with stem, 4 options, and explanation.
+ * - When a previously wrong question is answered CORRECTLY on retry, cleanly graduates it
+ *   (`recall_stage = 'fixed'`) instead of leaving `Selected A (✓ A)` as a red active trap.
  */
 export async function syncMistakesFromTelemetry(params: {
   attemptId: string;
@@ -218,78 +298,135 @@ export async function syncMistakesFromTelemetry(params: {
   const qById = new Map(questions.map((q) => [q.id, q]));
   const now = new Date();
   const nowIso = now.toISOString();
+  const fixedReviewIso = new Date(
+    now.getTime() + 90 * 24 * 60 * 60 * 1000
+  ).toISOString();
 
-  // 1. Update local mirror map first
+  const client = getSupabaseBrowserClient();
+  let activeUserId: string | null = null;
+  const existingDbMap: Record<string, UserMistakeRecord> = {};
+
+  if (client) {
+    try {
+      const {
+        data: { user },
+      } = await client.auth.getUser();
+      if (user) {
+        activeUserId = user.id;
+        const answeredUuids = Array.from(
+          new Set(
+            telemetryRows
+              .filter((r) => r.selected_option !== null && isUuidString(r.question_id))
+              .map((r) => r.question_id)
+          )
+        );
+        if (answeredUuids.length > 0) {
+          const { data: existingRows } = await client
+            .from('user_mistakes')
+            .select('*')
+            .eq('user_id', user.id)
+            .in('question_id', answeredUuids);
+          if (Array.isArray(existingRows)) {
+            for (const r of existingRows as UserMistakeRecord[]) {
+              if (r.question_id) {
+                existingDbMap[r.question_id] = r;
+              }
+            }
+          }
+        }
+      }
+    } catch {
+      // Non-blocking fallback to local mirror
+    }
+  }
+
+  // 1. Update local mirror map + collect questions to cache locally
   const localMap = readLocalJson<Record<string, UserMistakeRecord>>(
     STORAGE_KEYS.USER_MISTAKES_V2,
     {}
   );
   const dbRowsToUpsert: Array<Record<string, unknown>> = [];
+  const questionsToCache: Question[] = [];
 
   for (const row of telemetryRows) {
     if (row.selected_option === null) continue;
     const q = qById.get(row.question_id);
     if (!q) continue;
+    if (isDroppedUpscQuestion(q)) continue;
 
-    const isWrong = row.is_correct === false;
-    const isLowConfidenceGuess =
-      row.confidence_tag === 'GUESS' || row.confidence_tag === 'FIFTY_FIFTY';
-    const existingLocal = localMap[q.id];
+    const isWrong =
+      row.is_correct === false && row.selected_option !== q.correct_option;
+    const existingLocalRaw = localMap[q.id];
+    const existingLocalForUser =
+      existingLocalRaw &&
+      (!activeUserId ||
+        !existingLocalRaw.user_id ||
+        existingLocalRaw.user_id === activeUserId)
+        ? existingLocalRaw
+        : undefined;
+    const existing = existingDbMap[q.id] ?? existingLocalForUser;
 
-    // If question was already in vault and user got it RIGHT cleanly -> advance spaced recall!
-    if (!isWrong && !isLowConfidenceGuess && existingLocal && existingLocal.recall_stage !== 'fixed') {
-      const adv = advanceRecallStage(existingLocal.recall_stage, now);
-      const updatedRec: UserMistakeRecord = {
-        ...existingLocal,
-        recall_stage: adv.nextStage,
-        next_review_at: adv.nextReviewAt,
-        fixed_at: adv.fixedAt,
-        correct_streak: existingLocal.correct_streak + 1,
-        last_attempt_id: attemptId,
-        last_selected_option: row.selected_option,
-        last_confidence_tag: row.confidence_tag,
-        last_seen_at: nowIso,
-      };
-      localMap[q.id] = updatedRec;
-      if (isUuidString(q.id)) {
-        dbRowsToUpsert.push({
-          question_id: q.id,
-          micro_theme_id: isUuidString(q.micro_theme_id)
-            ? q.micro_theme_id
-            : null,
-          source_context: sourceContext,
-          capture_reason: updatedRec.capture_reason,
-          error_tag: updatedRec.error_tag,
-          recall_stage: updatedRec.recall_stage,
-          trap_keywords: q.trap_keywords ?? [],
-          signal_tags: getQuestionSignals(q),
-          wrong_count: updatedRec.wrong_count,
-          correct_streak: updatedRec.correct_streak,
-          last_attempt_id: isUuidString(attemptId) ? attemptId : null,
+    // If question WAS previously wrong in Vault and user answered it RIGHT on retry -> graduate cleanly!
+    if (!isWrong) {
+      if (existing && existing.recall_stage !== 'fixed') {
+        questionsToCache.push(q);
+        const updatedRec: UserMistakeRecord = {
+          ...existing,
+          user_id: activeUserId ?? existing.user_id ?? null,
+          recall_stage: 'fixed',
+          next_review_at: fixedReviewIso,
+          fixed_at: nowIso,
+          correct_streak: (existing.correct_streak ?? 0) + 1,
+          last_attempt_id: attemptId,
           last_selected_option: row.selected_option,
           last_confidence_tag: row.confidence_tag,
-          last_mistake_category: existingLocal.last_mistake_category,
           last_seen_at: nowIso,
-          next_review_at: updatedRec.next_review_at,
-          fixed_at: updatedRec.fixed_at,
-        });
+          updated_at: nowIso,
+        };
+        localMap[q.id] = updatedRec;
+
+        if (isUuidString(q.id)) {
+          dbRowsToUpsert.push({
+            question_id: q.id,
+            micro_theme_id: isUuidString(q.micro_theme_id)
+              ? q.micro_theme_id
+              : null,
+            source_context: sourceContext,
+            capture_reason: 'wrong',
+            error_tag:
+              updatedRec.error_tag ??
+              deriveDefaultErrorTag(
+                existing.last_mistake_category,
+                existing.last_confidence_tag
+              ),
+            recall_stage: 'fixed',
+            trap_keywords: q.trap_keywords ?? [],
+            signal_tags: getQuestionSignals(q),
+            wrong_count: Math.max(1, updatedRec.wrong_count),
+            correct_streak: updatedRec.correct_streak,
+            last_attempt_id: isUuidString(attemptId) ? attemptId : null,
+            last_selected_option: row.selected_option,
+            last_confidence_tag: row.confidence_tag,
+            last_mistake_category: existing.last_mistake_category,
+            last_seen_at: nowIso,
+            next_review_at: fixedReviewIso,
+            fixed_at: nowIso,
+            updated_at: nowIso,
+          });
+        }
       }
+      // Strict Wrong-Only Capture: NEVER auto-insert newly correct answers into Active Mistakes!
       continue;
     }
 
-    if (!isWrong && !isLowConfidenceGuess) continue;
-
-    const captureReason: MistakeCaptureReason = isWrong
-      ? 'wrong'
-      : row.confidence_tag === 'FIFTY_FIFTY'
-        ? 'fifty_fifty_guess'
-        : 'low_confidence';
-
+    // Genuine wrong answer (is_correct === false)
+    questionsToCache.push(q);
+    const captureReason: MistakeCaptureReason = 'wrong';
     const defaultTag =
-      existingLocal?.error_tag ??
+      existing?.error_tag ??
       deriveDefaultErrorTag(row.mistake_category, row.confidence_tag);
 
-    const nextStageState = existingLocal
+    const nextStageState = existing
       ? resetRecallStage(now)
       : {
           nextStage: 'new' as RecallStage,
@@ -298,6 +435,8 @@ export async function syncMistakesFromTelemetry(params: {
         };
 
     const nextRecord: UserMistakeRecord = {
+      id: existing?.id,
+      user_id: activeUserId ?? existing?.user_id ?? null,
       question_id: q.id,
       micro_theme_id: q.micro_theme_id ?? null,
       source_context: sourceContext,
@@ -306,7 +445,7 @@ export async function syncMistakesFromTelemetry(params: {
       recall_stage: nextStageState.nextStage,
       trap_keywords: q.trap_keywords ?? [],
       signal_tags: getQuestionSignals(q),
-      wrong_count: (existingLocal?.wrong_count ?? 0) + (isWrong ? 1 : 0) || 1,
+      wrong_count: (existing?.wrong_count ?? 0) + 1,
       correct_streak: 0,
       last_attempt_id: attemptId,
       last_selected_option: row.selected_option,
@@ -315,6 +454,7 @@ export async function syncMistakesFromTelemetry(params: {
       last_seen_at: nowIso,
       next_review_at: nextStageState.nextReviewAt,
       fixed_at: null,
+      updated_at: nowIso,
     };
 
     localMap[q.id] = nextRecord;
@@ -340,26 +480,21 @@ export async function syncMistakesFromTelemetry(params: {
         last_seen_at: nowIso,
         next_review_at: nextRecord.next_review_at,
         fixed_at: null,
+        updated_at: nowIso,
       });
     }
   }
 
+  cacheMistakeQuestionsLocally(questionsToCache);
   writeLocalJson(STORAGE_KEYS.USER_MISTAKES_V2, localMap);
 
-  // 2. Persist to Supabase `public.user_mistakes` (non-blocking if unmigrated or offline)
-  if (dbRowsToUpsert.length === 0) return;
-  const client = getSupabaseBrowserClient();
-  if (!client) return;
+  // 2. Persist to Supabase `public.user_mistakes`
+  if (dbRowsToUpsert.length === 0 || !client || !activeUserId) return;
 
   try {
-    const {
-      data: { user },
-    } = await client.auth.getUser();
-    if (!user) return;
-
     const payload: Array<Record<string, unknown>> = dbRowsToUpsert.map((r) => ({
       ...r,
-      user_id: user.id,
+      user_id: activeUserId,
     }));
 
     const { error: upsertErr } = await client
@@ -370,7 +505,7 @@ export async function syncMistakesFromTelemetry(params: {
       const legacyPayload = payload.map((r) => ({
         ...r,
         recall_stage:
-          r['recall_stage'] === 'day_11' ? 'day_7' : r['recall_stage'],
+          r['recall_stage'] === 'day_11' ? 'day_21' : r['recall_stage'],
       }));
       await client
         .from('user_mistakes')
@@ -540,6 +675,11 @@ export async function loadUserMistakesMap(): Promise<{
   mistakesMap: Record<string, UserMistakeRecord>;
   source: 'supabase' | 'local';
 }> {
+  const localMap = readLocalJson<Record<string, UserMistakeRecord>>(
+    STORAGE_KEYS.USER_MISTAKES_V2,
+    {}
+  );
+
   const client = getSupabaseBrowserClient();
   if (client) {
     try {
@@ -554,13 +694,53 @@ export async function loadUserMistakesMap(): Promise<{
           .eq('user_id', user.id);
 
         if (!error && Array.isArray(data)) {
-          const map: Record<string, UserMistakeRecord> = {};
+          const mergedForUser: Record<string, UserMistakeRecord> = {};
           for (const row of data as UserMistakeRecord[]) {
             if (row.question_id) {
-              map[row.question_id] = row;
+              mergedForUser[row.question_id] = row;
             }
           }
-          return { mistakesMap: map, source: 'supabase' };
+
+          // Reconcile same-user local mirror without ever resurrecting items marked Fixed
+          const nextLocalMirror: Record<string, UserMistakeRecord> = {
+            ...localMap,
+          };
+          for (const [qId, localRec] of Object.entries(localMap)) {
+            if (!localRec || !qId) continue;
+            const belongsToUser = localRec.user_id === user.id;
+            const dbRec = mergedForUser[qId];
+
+            if (!dbRec) {
+              // Keep non-UUID local-seed practice mistakes owned by this user
+              if (belongsToUser && !isUuidString(qId)) {
+                mergedForUser[qId] = localRec;
+              }
+              continue;
+            }
+
+            if (belongsToUser) {
+              const localTs = Date.parse(
+                localRec.updated_at ?? localRec.fixed_at ?? ''
+              );
+              const dbTs = Date.parse(
+                dbRec.updated_at ?? dbRec.fixed_at ?? dbRec.last_seen_at ?? ''
+              );
+              if (
+                Number.isFinite(localTs) &&
+                (!Number.isFinite(dbTs) || localTs > dbTs)
+              ) {
+                mergedForUser[qId] = { ...dbRec, ...localRec, id: dbRec.id };
+              }
+            }
+            nextLocalMirror[qId] = mergedForUser[qId];
+          }
+
+          for (const [qId, dbRec] of Object.entries(mergedForUser)) {
+            nextLocalMirror[qId] = dbRec;
+          }
+          writeLocalJson(STORAGE_KEYS.USER_MISTAKES_V2, nextLocalMirror);
+
+          return { mistakesMap: mergedForUser, source: 'supabase' };
         }
         return { mistakesMap: {}, source: 'supabase' };
       }
@@ -570,12 +750,376 @@ export async function loadUserMistakesMap(): Promise<{
   }
 
   return {
-    mistakesMap: readLocalJson<Record<string, UserMistakeRecord>>(
-      STORAGE_KEYS.USER_MISTAKES_V2,
-      {}
-    ),
+    mistakesMap: localMap,
     source: 'local',
   };
+}
+
+export interface MistakeMutationResult {
+  ok: boolean;
+  nextMap: Record<string, UserMistakeRecord>;
+  record: UserMistakeRecord;
+  error?: string;
+}
+
+function buildUpdatedMistakeRecord(
+  questionId: string,
+  prev: UserMistakeRecord | undefined,
+  fallbackSeed: Partial<UserMistakeRecord> | undefined,
+  overrides: Partial<UserMistakeRecord>,
+  nowIso: string
+): UserMistakeRecord {
+  return {
+    id: overrides.id ?? prev?.id ?? fallbackSeed?.id,
+    user_id: overrides.user_id ?? prev?.user_id ?? fallbackSeed?.user_id ?? null,
+    question_id: questionId,
+    micro_theme_id:
+      prev?.micro_theme_id ?? fallbackSeed?.micro_theme_id ?? null,
+    source_context:
+      prev?.source_context ?? fallbackSeed?.source_context ?? 'QUIZ',
+    capture_reason:
+      prev?.capture_reason ?? fallbackSeed?.capture_reason ?? 'wrong',
+    error_tag:
+      overrides.error_tag !== undefined
+        ? overrides.error_tag
+        : (prev?.error_tag ?? fallbackSeed?.error_tag ?? 'concept_gap'),
+    recall_stage:
+      overrides.recall_stage ??
+      prev?.recall_stage ??
+      fallbackSeed?.recall_stage ??
+      'new',
+    trap_keywords: prev?.trap_keywords ?? fallbackSeed?.trap_keywords ?? [],
+    signal_tags: prev?.signal_tags ?? fallbackSeed?.signal_tags ?? [],
+    wrong_count:
+      overrides.wrong_count ??
+      prev?.wrong_count ??
+      fallbackSeed?.wrong_count ??
+      1,
+    correct_streak:
+      overrides.correct_streak ??
+      prev?.correct_streak ??
+      fallbackSeed?.correct_streak ??
+      0,
+    last_attempt_id:
+      prev?.last_attempt_id ?? fallbackSeed?.last_attempt_id ?? null,
+    last_selected_option:
+      prev?.last_selected_option ?? fallbackSeed?.last_selected_option ?? null,
+    last_confidence_tag:
+      prev?.last_confidence_tag ?? fallbackSeed?.last_confidence_tag ?? null,
+    last_mistake_category:
+      prev?.last_mistake_category ?? fallbackSeed?.last_mistake_category ?? null,
+    last_seen_at: overrides.last_seen_at ?? prev?.last_seen_at ?? nowIso,
+    next_review_at: overrides.next_review_at ?? prev?.next_review_at ?? nowIso,
+    fixed_at:
+      overrides.fixed_at !== undefined
+        ? overrides.fixed_at
+        : (prev?.fixed_at ?? null),
+    updated_at: nowIso,
+  };
+}
+
+function mirrorSingleMistakeToLocalStorage(
+  questionId: string,
+  record: UserMistakeRecord | null
+): void {
+  const localMap = readLocalJson<Record<string, UserMistakeRecord>>(
+    STORAGE_KEYS.USER_MISTAKES_V2,
+    {}
+  );
+  if (record) {
+    localMap[questionId] = record;
+  } else {
+    delete localMap[questionId];
+  }
+  writeLocalJson(STORAGE_KEYS.USER_MISTAKES_V2, localMap);
+
+  // Keep legacy mistake_revised mirror strictly aligned with recall_stage === 'fixed'
+  const revMap = readLocalJson<Record<string, string>>(
+    STORAGE_KEYS.MISTAKE_REVISED,
+    {}
+  );
+  if (record && record.recall_stage === 'fixed') {
+    revMap[questionId] = record.fixed_at ?? new Date().toISOString();
+  } else {
+    delete revMap[questionId];
+  }
+  writeLocalJson(STORAGE_KEYS.MISTAKE_REVISED, revMap);
+}
+
+export async function setUserMistakeStagePersisted(params: {
+  questionId: string;
+  stage: RecallStage;
+  currentMap: Record<string, UserMistakeRecord>;
+  fallbackSeed?: Partial<UserMistakeRecord>;
+  userId?: string | null;
+  requireServerSync?: boolean;
+}): Promise<MistakeMutationResult> {
+  const {
+    questionId,
+    stage,
+    currentMap,
+    fallbackSeed,
+    userId,
+    requireServerSync = false,
+  } = params;
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const prev = currentMap[questionId];
+
+  const intervalDays =
+    stage === 'fixed'
+      ? 90
+      : stage === 'day_21'
+        ? 21
+        : stage === 'day_11'
+          ? 11
+          : stage === 'day_7'
+            ? 7
+            : stage === 'day_3'
+              ? 3
+              : stage === 'day_1'
+                ? 1
+                : 0;
+  const nextReviewAt = new Date(
+    now.getTime() + intervalDays * 24 * 60 * 60 * 1000
+  ).toISOString();
+
+  const updated = buildUpdatedMistakeRecord(
+    questionId,
+    prev,
+    fallbackSeed,
+    {
+      user_id: userId ?? prev?.user_id ?? fallbackSeed?.user_id ?? null,
+      recall_stage: stage,
+      next_review_at: nextReviewAt,
+      fixed_at: stage === 'fixed' ? nowIso : null,
+      last_seen_at: nowIso,
+    },
+    nowIso
+  );
+
+  const optimisticMap = { ...currentMap, [questionId]: updated };
+  mirrorSingleMistakeToLocalStorage(questionId, updated);
+
+  if (!isUuidString(questionId)) {
+    return { ok: true, nextMap: optimisticMap, record: updated };
+  }
+
+  if (!requireServerSync && !getSupabaseBrowserClient()) {
+    return { ok: true, nextMap: optimisticMap, record: updated };
+  }
+
+  try {
+    const res = await fetch('/api/mistake-vault', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'set_stage',
+        id: isUuidString(updated.id) ? updated.id : undefined,
+        questionId,
+        stage,
+        seed: {
+          microThemeId: isUuidString(updated.micro_theme_id)
+            ? updated.micro_theme_id
+            : null,
+          sourceContext: updated.source_context,
+          errorTag: updated.error_tag,
+          wrongCount: updated.wrong_count,
+          lastSelectedOption: updated.last_selected_option,
+          lastConfidenceTag: updated.last_confidence_tag,
+          lastMistakeCategory: updated.last_mistake_category,
+          trapKeywords: updated.trap_keywords,
+          signalTags: updated.signal_tags,
+        },
+      }),
+    });
+
+    if (res.status === 401 && !requireServerSync) {
+      return { ok: true, nextMap: optimisticMap, record: updated };
+    }
+
+    const payload = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      mistake?: UserMistakeRecord;
+      error?: string;
+    };
+
+    if (!res.ok || !payload.ok) {
+      if (requireServerSync) {
+        mirrorSingleMistakeToLocalStorage(questionId, prev ?? null);
+        return {
+          ok: false,
+          nextMap: currentMap,
+          record: updated,
+          error:
+            payload.error ?? 'Could not save Mistake Vault status to cloud.',
+        };
+      }
+      return { ok: true, nextMap: optimisticMap, record: updated };
+    }
+
+    const confirmed: UserMistakeRecord = payload.mistake
+      ? {
+          ...updated,
+          ...payload.mistake,
+          user_id: userId ?? payload.mistake.user_id ?? updated.user_id ?? null,
+          updated_at: payload.mistake.updated_at ?? nowIso,
+        }
+      : updated;
+    const confirmedMap = { ...currentMap, [questionId]: confirmed };
+    mirrorSingleMistakeToLocalStorage(questionId, confirmed);
+
+    return { ok: true, nextMap: confirmedMap, record: confirmed };
+  } catch (err) {
+    if (requireServerSync) {
+      mirrorSingleMistakeToLocalStorage(questionId, prev ?? null);
+      return {
+        ok: false,
+        nextMap: currentMap,
+        record: updated,
+        error:
+          err instanceof Error
+            ? err.message
+            : 'Network error while saving Mistake Vault status.',
+      };
+    }
+    return { ok: true, nextMap: optimisticMap, record: updated };
+  }
+}
+
+export async function advanceUserMistakeStagePersisted(params: {
+  questionId: string;
+  outcome: 'correct' | 'wrong';
+  currentMap: Record<string, UserMistakeRecord>;
+  fallbackSeed?: Partial<UserMistakeRecord>;
+  userId?: string | null;
+  requireServerSync?: boolean;
+}): Promise<MistakeMutationResult> {
+  const {
+    questionId,
+    outcome,
+    currentMap,
+    fallbackSeed,
+    userId,
+    requireServerSync = false,
+  } = params;
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const prev = currentMap[questionId];
+  const currentStage: RecallStage =
+    prev?.recall_stage ?? fallbackSeed?.recall_stage ?? 'new';
+  const transition =
+    outcome === 'correct'
+      ? advanceRecallStage(currentStage, now)
+      : resetRecallStage(now);
+
+  const updated = buildUpdatedMistakeRecord(
+    questionId,
+    prev,
+    fallbackSeed,
+    {
+      user_id: userId ?? prev?.user_id ?? fallbackSeed?.user_id ?? null,
+      recall_stage: transition.nextStage,
+      next_review_at: transition.nextReviewAt,
+      fixed_at: transition.fixedAt,
+      wrong_count:
+        (prev?.wrong_count ?? fallbackSeed?.wrong_count ?? 1) +
+        (outcome === 'wrong' ? 1 : 0),
+      correct_streak:
+        outcome === 'correct' ? (prev?.correct_streak ?? 0) + 1 : 0,
+      last_seen_at: nowIso,
+    },
+    nowIso
+  );
+
+  const optimisticMap = { ...currentMap, [questionId]: updated };
+  mirrorSingleMistakeToLocalStorage(questionId, updated);
+
+  if (!isUuidString(questionId)) {
+    return { ok: true, nextMap: optimisticMap, record: updated };
+  }
+
+  if (!requireServerSync && !getSupabaseBrowserClient()) {
+    return { ok: true, nextMap: optimisticMap, record: updated };
+  }
+
+  try {
+    const res = await fetch('/api/mistake-vault', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'redrill_result',
+        id: isUuidString(updated.id) ? updated.id : undefined,
+        questionId,
+        outcome,
+        currentStage,
+        seed: {
+          microThemeId: isUuidString(updated.micro_theme_id)
+            ? updated.micro_theme_id
+            : null,
+          sourceContext: updated.source_context,
+          errorTag: updated.error_tag,
+          wrongCount: updated.wrong_count,
+          lastSelectedOption: updated.last_selected_option,
+          lastConfidenceTag: updated.last_confidence_tag,
+          lastMistakeCategory: updated.last_mistake_category,
+          trapKeywords: updated.trap_keywords,
+          signalTags: updated.signal_tags,
+        },
+      }),
+    });
+
+    if (res.status === 401 && !requireServerSync) {
+      return { ok: true, nextMap: optimisticMap, record: updated };
+    }
+
+    const payload = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      mistake?: UserMistakeRecord;
+      error?: string;
+    };
+
+    if (!res.ok || !payload.ok) {
+      if (requireServerSync) {
+        mirrorSingleMistakeToLocalStorage(questionId, prev ?? null);
+        return {
+          ok: false,
+          nextMap: currentMap,
+          record: updated,
+          error:
+            payload.error ?? 'Could not update spaced recall stage in cloud.',
+        };
+      }
+      return { ok: true, nextMap: optimisticMap, record: updated };
+    }
+
+    const confirmed: UserMistakeRecord = payload.mistake
+      ? {
+          ...updated,
+          ...payload.mistake,
+          user_id: userId ?? payload.mistake.user_id ?? updated.user_id ?? null,
+          updated_at: payload.mistake.updated_at ?? nowIso,
+        }
+      : updated;
+    const confirmedMap = { ...currentMap, [questionId]: confirmed };
+    mirrorSingleMistakeToLocalStorage(questionId, confirmed);
+
+    return { ok: true, nextMap: confirmedMap, record: confirmed };
+  } catch (err) {
+    if (requireServerSync) {
+      mirrorSingleMistakeToLocalStorage(questionId, prev ?? null);
+      return {
+        ok: false,
+        nextMap: currentMap,
+        record: updated,
+        error:
+          err instanceof Error
+            ? err.message
+            : 'Network error while updating recall stage.',
+      };
+    }
+    return { ok: true, nextMap: optimisticMap, record: updated };
+  }
 }
 
 export async function updateUserMistakeTagPersisted(
@@ -586,31 +1130,16 @@ export async function updateUserMistakeTagPersisted(
 ): Promise<Record<string, UserMistakeRecord>> {
   const nowIso = new Date().toISOString();
   const prev = currentMap[questionId];
-  const updated: UserMistakeRecord = {
-    question_id: questionId,
-    micro_theme_id: prev?.micro_theme_id ?? fallbackSeed?.micro_theme_id ?? null,
-    source_context: prev?.source_context ?? fallbackSeed?.source_context ?? 'QUIZ',
-    capture_reason: prev?.capture_reason ?? fallbackSeed?.capture_reason ?? 'wrong',
-    error_tag: errorTag,
-    recall_stage: prev?.recall_stage ?? fallbackSeed?.recall_stage ?? 'new',
-    trap_keywords: prev?.trap_keywords ?? fallbackSeed?.trap_keywords ?? [],
-    signal_tags: prev?.signal_tags ?? fallbackSeed?.signal_tags ?? [],
-    wrong_count: prev?.wrong_count ?? fallbackSeed?.wrong_count ?? 1,
-    correct_streak: prev?.correct_streak ?? 0,
-    last_attempt_id: prev?.last_attempt_id ?? fallbackSeed?.last_attempt_id ?? null,
-    last_selected_option:
-      prev?.last_selected_option ?? fallbackSeed?.last_selected_option ?? null,
-    last_confidence_tag:
-      prev?.last_confidence_tag ?? fallbackSeed?.last_confidence_tag ?? null,
-    last_mistake_category:
-      prev?.last_mistake_category ?? fallbackSeed?.last_mistake_category ?? null,
-    last_seen_at: prev?.last_seen_at ?? nowIso,
-    next_review_at: prev?.next_review_at ?? nowIso,
-    fixed_at: prev?.fixed_at ?? null,
-  };
+  const updated = buildUpdatedMistakeRecord(
+    questionId,
+    prev,
+    fallbackSeed,
+    { error_tag: errorTag },
+    nowIso
+  );
 
   const nextMap = { ...currentMap, [questionId]: updated };
-  writeLocalJson(STORAGE_KEYS.USER_MISTAKES_V2, nextMap);
+  mirrorSingleMistakeToLocalStorage(questionId, updated);
 
   if (isUuidString(questionId)) {
     try {
@@ -619,6 +1148,7 @@ export async function updateUserMistakeTagPersisted(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'set_error_tag',
+          id: isUuidString(updated.id) ? updated.id : undefined,
           questionId,
           errorTag,
         }),
@@ -637,61 +1167,13 @@ export async function recordUserMistakeRedrillPersisted(
   currentMap: Record<string, UserMistakeRecord>,
   fallbackSeed?: Partial<UserMistakeRecord>
 ): Promise<Record<string, UserMistakeRecord>> {
-  const now = new Date();
-  const nowIso = now.toISOString();
-  const prev = currentMap[questionId];
-  const currentStage: RecallStage = prev?.recall_stage ?? 'new';
-  const transition =
-    outcome === 'correct'
-      ? advanceRecallStage(currentStage, now)
-      : resetRecallStage(now);
-
-  const updated: UserMistakeRecord = {
-    question_id: questionId,
-    micro_theme_id: prev?.micro_theme_id ?? fallbackSeed?.micro_theme_id ?? null,
-    source_context: prev?.source_context ?? fallbackSeed?.source_context ?? 'QUIZ',
-    capture_reason: prev?.capture_reason ?? fallbackSeed?.capture_reason ?? 'wrong',
-    error_tag: prev?.error_tag ?? fallbackSeed?.error_tag ?? 'concept_gap',
-    recall_stage: transition.nextStage,
-    trap_keywords: prev?.trap_keywords ?? fallbackSeed?.trap_keywords ?? [],
-    signal_tags: prev?.signal_tags ?? fallbackSeed?.signal_tags ?? [],
-    wrong_count:
-      (prev?.wrong_count ?? fallbackSeed?.wrong_count ?? 1) +
-      (outcome === 'wrong' ? 1 : 0),
-    correct_streak:
-      outcome === 'correct' ? (prev?.correct_streak ?? 0) + 1 : 0,
-    last_attempt_id: prev?.last_attempt_id ?? fallbackSeed?.last_attempt_id ?? null,
-    last_selected_option:
-      prev?.last_selected_option ?? fallbackSeed?.last_selected_option ?? null,
-    last_confidence_tag:
-      prev?.last_confidence_tag ?? fallbackSeed?.last_confidence_tag ?? null,
-    last_mistake_category:
-      prev?.last_mistake_category ?? fallbackSeed?.last_mistake_category ?? null,
-    last_seen_at: nowIso,
-    next_review_at: transition.nextReviewAt,
-    fixed_at: transition.fixedAt,
-  };
-
-  const nextMap = { ...currentMap, [questionId]: updated };
-  writeLocalJson(STORAGE_KEYS.USER_MISTAKES_V2, nextMap);
-
-  if (isUuidString(questionId)) {
-    try {
-      await fetch('/api/mistake-vault', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'redrill_result',
-          questionId,
-          outcome,
-        }),
-      });
-    } catch {
-      // Optimistic local state preserved
-    }
-  }
-
-  return nextMap;
+  const res = await advanceUserMistakeStagePersisted({
+    questionId,
+    outcome,
+    currentMap,
+    fallbackSeed,
+  });
+  return res.nextMap;
 }
 
 export async function submitQuizAttempt(params: {
@@ -890,13 +1372,10 @@ export async function submitInlinePracticeAttempt(params: {
   // 1. Always mirror locally for instant Mistake Vault & personal mastery sync
   mirrorToLocalStorage(attempt, telemetryRows);
 
-  // 2. Persist to Supabase when signed in and questions are DB-backed UUIDs
+  // 2. Persist to Supabase when signed in (saving all UUID-backed telemetry rows even in mixed sessions)
   const client = getSupabaseBrowserClient();
-  const allUuidQuestions =
-    params.questions.length > 0 &&
-    params.questions.every((q) => isUuid(q.id));
 
-  if (client && allUuidQuestions) {
+  if (client) {
     try {
       const {
         data: { user },
@@ -929,9 +1408,12 @@ export async function submitInlinePracticeAttempt(params: {
           .single();
 
         if (!attemptErr && savedAttempt) {
-          if (telemetryRows.length > 0) {
+          const uuidTelemetryRows = telemetryRows.filter((row) =>
+            isUuid(row.question_id)
+          );
+          if (uuidTelemetryRows.length > 0) {
             await client.from('question_telemetry').upsert(
-              telemetryRows.map((row) => ({
+              uuidTelemetryRows.map((row) => ({
                 ...row,
                 attempt_id: savedAttempt.id,
               })),
@@ -1410,32 +1892,68 @@ export async function getAllAttemptsWithTelemetry(): Promise<{
           .order('started_at', { ascending: false });
 
         if (!error && dbAttempts) {
-          if (dbAttempts.length === 0) {
-            return {
-              attempts: [],
-              telemetryByAttemptId: {},
-              source: 'supabase',
-            };
-          }
+          const ownLocalAttempts = readLocalJson<Attempt[]>(
+            STORAGE_KEYS.ATTEMPTS,
+            []
+          ).filter((a) => a.user_id === user.id);
+          const localTelemetryMap = readLocalJson<
+            Record<string, QuestionTelemetry[]>
+          >(STORAGE_KEYS.TELEMETRY, {});
 
-          const attemptIds = dbAttempts.map((a) => a.id as string);
-          const { data: dbTelemetry } = await client
-            .from('question_telemetry')
-            .select('*')
-            .in('attempt_id', attemptIds)
-            .order('question_order', { ascending: true });
+          const dbAttemptIdSet = new Set<string>(
+            dbAttempts.map((a) => String(a.id))
+          );
 
           const dbTelemetryByAttemptId: Record<string, QuestionTelemetry[]> =
             {};
-          for (const row of (dbTelemetry ?? []) as QuestionTelemetry[]) {
-            if (!dbTelemetryByAttemptId[row.attempt_id]) {
-              dbTelemetryByAttemptId[row.attempt_id] = [];
+
+          if (dbAttempts.length > 0) {
+            const attemptIds = dbAttempts.map((a) => a.id as string);
+            const ATTEMPT_CHUNK = 80;
+            const idChunks: string[][] = [];
+            for (let i = 0; i < attemptIds.length; i += ATTEMPT_CHUNK) {
+              idChunks.push(attemptIds.slice(i, i + ATTEMPT_CHUNK));
             }
-            dbTelemetryByAttemptId[row.attempt_id].push(row);
+
+            const chunkResults = await Promise.all(
+              idChunks.map((chunk) =>
+                client
+                  .from('question_telemetry')
+                  .select('*')
+                  .in('attempt_id', chunk)
+                  .order('question_order', { ascending: true })
+                  .limit(5000)
+              )
+            );
+
+            for (const res of chunkResults) {
+              for (const row of (res.data ?? []) as QuestionTelemetry[]) {
+                if (!dbTelemetryByAttemptId[row.attempt_id]) {
+                  dbTelemetryByAttemptId[row.attempt_id] = [];
+                }
+                dbTelemetryByAttemptId[row.attempt_id].push(row);
+              }
+            }
+          }
+
+          // Merge any same-user local attempts or non-UUID local telemetry rows
+          const combinedAttempts: Attempt[] = [...(dbAttempts as Attempt[])];
+          for (const localAtt of ownLocalAttempts) {
+            if (!dbAttemptIdSet.has(localAtt.id)) {
+              combinedAttempts.push(localAtt);
+              dbTelemetryByAttemptId[localAtt.id] =
+                localTelemetryMap[localAtt.id] ?? [];
+            } else if (
+              !dbTelemetryByAttemptId[localAtt.id] ||
+              dbTelemetryByAttemptId[localAtt.id].length === 0
+            ) {
+              dbTelemetryByAttemptId[localAtt.id] =
+                localTelemetryMap[localAtt.id] ?? [];
+            }
           }
 
           return {
-            attempts: (dbAttempts as Attempt[]).sort((a, b) =>
+            attempts: combinedAttempts.sort((a, b) =>
               (b.submitted_at ?? b.started_at).localeCompare(
                 a.submitted_at ?? a.started_at
               )

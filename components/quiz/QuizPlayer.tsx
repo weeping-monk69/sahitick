@@ -22,12 +22,16 @@ import {
 import { useLanguage } from '@/components/i18n/LanguageProvider';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { submitQuizAttempt } from '@/lib/attemptStore';
+import { isDroppedUpscQuestion } from '@/lib/diagnosticEngine';
 import { uiCopy } from '@/lib/i18n/uiCopy';
 import {
   getQuestionBadgeClasses,
   getQuestionSourceBadge,
 } from '@/lib/questionBadge';
-import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import {
+  containsDevanagariText,
+  formatQuestionForDisplay,
+} from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { OptionKey, Question, Quiz, RoundTag } from '@/types/diagnostic';
 import ConfidenceSelector from './ConfidenceSelector';
@@ -264,6 +268,11 @@ export default function QuizPlayer({
     lang,
     formattedQuestion
   );
+  const currentQuestionIsDropped = isDroppedUpscQuestion(currentQuestion);
+  const showHindiSourcePill =
+    !isHi &&
+    (formattedQuestion.hasUnexpectedHindiInEn ||
+      currentQuestion.options.some((o) => containsDevanagariText(o.text)));
   const currentRoundTag = currentTelemetry.round_tag ?? null;
 
   const roundButtons: { value: 1 | 2 | 3; label: string }[] = [
@@ -396,6 +405,16 @@ export default function QuizPlayer({
                       </span>
                     );
                   })()}
+                  {currentQuestionIsDropped && (
+                    <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6]/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#C5BEB2]">
+                      UPSC Dropped · 0 Penalty
+                    </span>
+                  )}
+                  {showHindiSourcePill && (
+                    <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6]/70 px-2 py-0.5 font-mono text-[10px] font-medium text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
+                      Hindi source text
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -503,6 +522,7 @@ export default function QuizPlayer({
                 eliminatedOptions={currentTelemetry.eliminated_options}
                 correctOption={currentQuestion.correct_option}
                 isRevealed={isRevealed}
+                isDropped={currentQuestionIsDropped}
                 isPaper={isPaper}
                 onSelectOption={(optKey) =>
                   telemetry.selectOption(currentQuestion.id, optKey)

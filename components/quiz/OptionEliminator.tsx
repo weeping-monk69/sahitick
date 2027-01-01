@@ -14,6 +14,7 @@ interface OptionEliminatorProps {
   eliminatedOptions: OptionKey[];
   correctOption: OptionKey;
   isRevealed: boolean;
+  isDropped?: boolean;
   isPaper?: boolean;
   onSelectOption: (optionKey: OptionKey) => void;
   onToggleEliminate: (optionKey: OptionKey) => void;
@@ -28,6 +29,7 @@ export default function OptionEliminator({
   eliminatedOptions,
   correctOption,
   isRevealed,
+  isDropped = false,
   onSelectOption,
   onToggleEliminate,
   onClearSelection,
@@ -40,8 +42,11 @@ export default function OptionEliminator({
   const langFont = useHindi ? 'font-devanagari leading-relaxed' : '';
 
   const isFiftyFiftyActive = eliminatedOptions.length === 2;
-  const scoringLabel =
-    paperType === 'CSAT' ? '+2.50 / -0.83' : '+2.00 / -0.66';
+  const scoringLabel = isDropped
+    ? 'UPSC Dropped · 0 Penalty'
+    : paperType === 'CSAT'
+      ? '+2.50 / -0.83'
+      : '+2.00 / -0.66';
 
   return (
     <div className="mt-7">
@@ -94,9 +99,10 @@ export default function OptionEliminator({
 
           const isEliminated = eliminatedOptions.includes(opt.key);
           const isSelected = selectedOption === opt.key;
-          const isCorrectRevealed = isRevealed && opt.key === correctOption;
+          const isCorrectRevealed =
+            isRevealed && !isDropped && opt.key === correctOption;
           const isWrongSelected =
-            isRevealed && isSelected && opt.key !== correctOption;
+            isRevealed && !isDropped && isSelected && opt.key !== correctOption;
 
           const containerClass = isCorrectRevealed
             ? 'border-[#14532D] bg-[#14532D]/10 shadow-sm dark:border-[#34A876] dark:bg-[#34A876]/15'

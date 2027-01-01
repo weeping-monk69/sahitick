@@ -17,9 +17,17 @@ export interface FormattedQuestionDisplay {
   isHindiStem: boolean;
   /** True when the resolved statements use Devanagari (Hindi). */
   isHindiStatements: boolean;
+  /** True when UI language is EN (`lang === 'en'`) yet source stem/statements still contain Devanagari. */
+  hasUnexpectedHindiInEn: boolean;
 }
 
 const DEVANAGARI_RE = /[\u0900-\u097F]/;
+
+export function containsDevanagariText(
+  value: string | null | undefined
+): boolean {
+  return typeof value === 'string' && DEVANAGARI_RE.test(value);
+}
 
 /**
  * Normalize whitespace and clean stray spaces before punctuation
@@ -556,11 +564,80 @@ function tryExtractInlineStatements(
  * 3. Stray whitespace before punctuation ("statements .", "कीजिए ।") is cleaned.
  * 4. Statement text is cleaned while respecting conditional clause continuations.
  */
+type QuestionFormatInput = Pick<
+  Question,
+  'question_text' | 'question_text_hi' | 'statements' | 'statements_hi'
+> & {
+  question_text_en?: string | null;
+  english_text?: string | null;
+  stem_en?: string | null;
+  statements_en?: QuestionStatement[] | null;
+};
+
+function resolveCleanEnglishStem(question: QuestionFormatInput): string {
+  const primary = question.question_text ?? '';
+  if (!DEVANAGARI_RE.test(primary)) {
+    return primary;
+  }
+
+  const candidates: Array<string | null | undefined> = [
+    question.question_text_en,
+    question.english_text,
+    question.stem_en,
+    // Guard against swapped EN/HI columns where question_text_hi holds clean English
+    question.question_text_hi,
+  ];
+
+  for (const candidate of candidates) {
+    if (
+      typeof candidate === 'string' &&
+      candidate.trim().length > 0 &&
+      !DEVANAGARI_RE.test(candidate)
+    ) {
+      return candidate;
+    }
+  }
+
+  return primary;
+}
+
+function resolveCleanEnglishStatements(
+  question: QuestionFormatInput
+): QuestionStatement[] {
+  const primary = Array.isArray(question.statements) ? question.statements : [];
+  const primaryHasHindi = primary.some((s) => DEVANAGARI_RE.test(s.text));
+  if (!primaryHasHindi) {
+    return primary;
+  }
+
+  if (
+    Array.isArray(question.statements_en) &&
+    question.statements_en.length === primary.length &&
+    !question.statements_en.some((s) => DEVANAGARI_RE.test(s.text))
+  ) {
+    return question.statements_en;
+  }
+
+  if (
+    Array.isArray(question.statements_hi) &&
+    question.statements_hi.length === primary.length &&
+    !question.statements_hi.some((s) => DEVANAGARI_RE.test(s.text))
+  ) {
+    return question.statements_hi.map((hiStmt, idx) => ({
+      ...primary[idx],
+      ...hiStmt,
+      is_correct:
+        typeof hiStmt.is_correct === 'boolean'
+          ? hiStmt.is_correct
+          : primary[idx]?.is_correct,
+    }));
+  }
+
+  return primary;
+}
+
 export function formatQuestionForDisplay(
-  question: Pick<
-    Question,
-    'question_text' | 'question_text_hi' | 'statements' | 'statements_hi'
-  >,
+  question: QuestionFormatInput,
   lang: Language
 ): FormattedQuestionDisplay {
   const wantHi = lang === 'hi';
@@ -568,16 +645,13 @@ export function formatQuestionForDisplay(
     wantHi &&
     typeof question.question_text_hi === 'string' &&
     question.question_text_hi.trim().length > 0;
-  const rawStem = hasHiStem
-    ? question.question_text_hi!
-    : question.question_text;
+  const resolvedEnStem = resolveCleanEnglishStem(question);
+  const rawStem = hasHiStem ? question.question_text_hi! : resolvedEnStem;
 
   const cleanedStem = cleanQuestionPunctuation(rawStem);
-  const isHindiStem = hasHiStem && DEVANAGARI_RE.test(cleanedStem);
+  const isHindiStem = DEVANAGARI_RE.test(cleanedStem);
 
-  const rawEnStatements = Array.isArray(question.statements)
-    ? question.statements
-    : [];
+  const rawEnStatements = resolveCleanEnglishStatements(question);
   const rawHiStatements =
     Array.isArray(question.statements_hi) && question.statements_hi.length > 0
       ? question.statements_hi
@@ -638,6 +712,7 @@ export function formatQuestionForDisplay(
       hasStatements: false,
       isHindiStem,
       isHindiStatements: false,
+      hasUnexpectedHindiInEn: !wantHi && DEVANAGARI_RE.test(workingStem),
     };
   }
 
@@ -686,9 +761,14 @@ export function formatQuestionForDisplay(
     }
   );
 
-  const isHindiStatements =
-    useHiStatements &&
-    displayStatements.some((s) => DEVANAGARI_RE.test(s.text));
+  const isHindiStatements = displayStatements.some((s) =>
+    DEVANAGARI_RE.test(s.text)
+  );
+  const hasUnexpectedHindiInEn =
+    !wantHi &&
+    (DEVANAGARI_RE.test(openingStem) ||
+      (closingPrompt !== null && DEVANAGARI_RE.test(closingPrompt)) ||
+      isHindiStatements);
 
   return {
     openingStem,
@@ -699,5 +779,6 @@ export function formatQuestionForDisplay(
     hasStatements: true,
     isHindiStem,
     isHindiStatements,
+    hasUnexpectedHindiInEn,
   };
 }

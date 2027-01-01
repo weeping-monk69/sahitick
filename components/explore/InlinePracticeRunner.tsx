@@ -1,6 +1,12 @@
 'use client';
 
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -23,7 +29,10 @@ import TrapHighlighter from '@/components/quiz/TrapHighlighter';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { useQuestionTelemetry } from '@/hooks/useQuestionTelemetry';
 import { submitInlinePracticeAttempt } from '@/lib/attemptStore';
-import type { DiagnosticEngineOutput } from '@/lib/diagnosticEngine';
+import {
+  isDroppedUpscQuestion,
+  type DiagnosticEngineOutput,
+} from '@/lib/diagnosticEngine';
 import {
   getGuestAttemptCount,
   recordGuestAttempt,
@@ -33,7 +42,10 @@ import {
   getQuestionBadgeClasses,
   getQuestionSourceBadge,
 } from '@/lib/questionBadge';
-import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import {
+  containsDevanagariText,
+  formatQuestionForDisplay,
+} from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { Question } from '@/types/diagnostic';
 import type { ExplorePracticeSessionSpec } from '@/types/explore';
@@ -84,6 +96,12 @@ export default function InlinePracticeRunner({
     session.questions
   );
   const [attemptKey, setAttemptKey] = useState<string>(session.id);
+
+  // Cleanly reset active question set & runner instance whenever topic/session switches (e.g. "Next: <Topic> →")
+  useEffect(() => {
+    setActiveQuestions(session.questions);
+    setAttemptKey(session.id);
+  }, [session.id, session.microThemeId, session.themeId, session.questions]);
 
   return (
     <InlinePracticeRunnerCore
@@ -152,6 +170,19 @@ function InlinePracticeRunnerCore({
     isSubmitted: Boolean(reportState),
     initialIndex: initialQuestionIndex,
   });
+
+  // Defense-in-depth reset if parent topic/session updates without remounting
+  const prevSessionIdRef = useRef<string>(session.id);
+  useEffect(() => {
+    if (prevSessionIdRef.current !== session.id) {
+      prevSessionIdRef.current = session.id;
+      submitLockRef.current = false;
+      setIsSubmitting(false);
+      setReportState(null);
+      telemetry.clearSession();
+      telemetry.goToQuestion(initialQuestionIndex);
+    }
+  }, [session.id, initialQuestionIndex, telemetry]);
 
   const guardGuestQuestionAttempt = useCallback(
     (questionId: string, targetIndex: number, recordOnAllow: boolean): boolean => {
@@ -336,9 +367,13 @@ function InlinePracticeRunnerCore({
                   const isCurrent = idx === telemetry.currentIndex;
                   const isAnswered = Boolean(t?.selected_option);
                   const isChecked = Boolean(t?.practice_checked);
+                  const qIsDropped = isDroppedUpscQuestion(q);
                   const isRight =
-                    isChecked && t?.selected_option === q.correct_option;
+                    !qIsDropped &&
+                    isChecked &&
+                    t?.selected_option === q.correct_option;
                   const isWrong =
+                    !qIsDropped &&
                     isChecked &&
                     t?.selected_option !== null &&
                     t?.selected_option !== q.correct_option;
@@ -402,6 +437,20 @@ function InlinePracticeRunnerCore({
                     <span className="rounded-md border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
                       {currentQuestion.topic}
                     </span>
+                    {isDroppedUpscQuestion(currentQuestion) && (
+                      <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6]/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#C5BEB2]">
+                        UPSC Dropped · 0 Penalty
+                      </span>
+                    )}
+                    {!isHi &&
+                      (formattedQuestion?.hasUnexpectedHindiInEn ||
+                        currentQuestion.options.some((o) =>
+                          containsDevanagariText(o.text)
+                        )) && (
+                        <span className="rounded-md border border-[#DED5C3] bg-[#EDE6D6]/70 px-2 py-0.5 font-mono text-[10px] font-medium text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
+                          Hindi source text
+                        </span>
+                      )}
                   </div>
 
                   <span className="font-mono text-[11px] text-[#5C564C] tabular-nums dark:text-[#A39B8E]">
@@ -413,7 +462,9 @@ function InlinePracticeRunnerCore({
                 {/* Question Stem (Opening Context / Premise) */}
                 <div
                   className={`mt-4 whitespace-pre-line text-[15px] font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-base ${
-                    formattedQuestion?.isHindiStem ? langFont : ''
+                    formattedQuestion?.isHindiStem
+                      ? 'font-devanagari leading-relaxed'
+                      : langFont
                   }`}
                 >
                   <TrapHighlighter
@@ -479,6 +530,7 @@ function InlinePracticeRunnerCore({
                   eliminatedOptions={currentTelemetry.eliminated_options}
                   correctOption={currentQuestion.correct_option}
                   isRevealed={currentTelemetry.practice_checked}
+                  isDropped={isDroppedUpscQuestion(currentQuestion)}
                   isPaper={isPaper}
                   onSelectOption={(opt) => {
                     if (

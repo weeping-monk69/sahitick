@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   ArrowRight,
   BookMarked,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -23,18 +24,34 @@ import TrapHighlighter from '@/components/quiz/TrapHighlighter';
 import ShareScoreCard from '@/components/report/ShareScoreCard';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import {
+  isDroppedUpscQuestion,
   MISTAKE_CATEGORY_META,
   MISTAKE_PRIORITY_ORDER,
   SELECTION_VERDICT_META,
+  type AnalyzedQuestionResult,
   type DiagnosticEngineOutput,
 } from '@/lib/diagnosticEngine';
 import {
   getQuestionBadgeClasses,
   getQuestionSourceBadge,
 } from '@/lib/questionBadge';
-import { formatQuestionForDisplay } from '@/lib/questionFormatter';
+import {
+  containsDevanagariText,
+  formatQuestionForDisplay,
+} from '@/lib/questionFormatter';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { MistakeCategory, Question } from '@/types/diagnostic';
+
+type ReviewFilterTab = 'WRONG' | 'ALL' | 'CORRECT' | 'SKIPPED';
+
+interface IndexedQuestionResult {
+  res: AnalyzedQuestionResult;
+  originalIndex: number;
+  isDropped: boolean;
+  isWrong: boolean;
+  isCorrect: boolean;
+  isSkipped: boolean;
+}
 
 export interface InlineAuditReportProps {
   sessionTitle: string;
@@ -73,8 +90,56 @@ export default function InlineAuditReport({
   const isPaper = theme === 'light';
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
 
+  const indexedResults = useMemo<IndexedQuestionResult[]>(() => {
+    return diagnostic.question_results.map((res, idx) => {
+      const isDropped =
+        Boolean(res.is_dropped) || isDroppedUpscQuestion(res.question);
+      const isSkipped = !isDropped && res.telemetry.selected_option === null;
+      const isWrong =
+        !isDropped &&
+        res.telemetry.selected_option !== null &&
+        res.is_correct === false;
+      const isCorrect = !isDropped && res.is_correct === true;
+      return {
+        res,
+        originalIndex: idx,
+        isDropped,
+        isWrong,
+        isCorrect,
+        isSkipped,
+      };
+    });
+  }, [diagnostic.question_results]);
+
+  const totalCount = indexedResults.length;
+  const wrongCount = useMemo(
+    () => indexedResults.filter((item) => item.isWrong).length,
+    [indexedResults]
+  );
+  const correctCount = useMemo(
+    () => indexedResults.filter((item) => item.isCorrect).length,
+    [indexedResults]
+  );
+  const skippedCount = useMemo(
+    () => indexedResults.filter((item) => item.isSkipped).length,
+    [indexedResults]
+  );
+  const droppedCount = useMemo(
+    () => indexedResults.filter((item) => item.isDropped).length,
+    [indexedResults]
+  );
+
   const [shareOpen, setShareOpen] = useState(false);
-  const [reviewOpen, setReviewOpen] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState<boolean>(() => wrongCount > 0);
+  const [reviewFilter, setReviewFilter] = useState<ReviewFilterTab>(() =>
+    wrongCount > 0 ? 'WRONG' : 'ALL'
+  );
+  const reviewSectionRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setReviewOpen(wrongCount > 0);
+    setReviewFilter(wrongCount > 0 ? 'WRONG' : 'ALL');
+  }, [submittedAt, wrongCount]);
 
   const recoverable = Math.max(
     0,
@@ -85,13 +150,19 @@ export default function InlineAuditReport({
     attempted > 0 ? Math.round((diagnostic.raw_correct / attempted) * 100) : 0;
 
   const mistakeQuestions = useMemo(() => {
-    return diagnostic.question_results
-      .filter(
-        (res) =>
-          res.is_correct === false || res.telemetry.confidence_tag === 'GUESS'
-      )
-      .map((res) => res.question);
-  }, [diagnostic.question_results]);
+    return indexedResults
+      .filter((item) => item.isWrong)
+      .map((item) => item.res.question);
+  }, [indexedResults]);
+
+  const filteredReviewItems = useMemo(() => {
+    return indexedResults.filter((item) => {
+      if (reviewFilter === 'WRONG') return item.isWrong;
+      if (reviewFilter === 'CORRECT') return item.isCorrect;
+      if (reviewFilter === 'SKIPPED') return item.isSkipped;
+      return true;
+    });
+  }, [indexedResults, reviewFilter]);
 
   const activeMistakeRows = useMemo(() => {
     return MISTAKE_PRIORITY_ORDER.map((category) => ({
@@ -148,16 +219,21 @@ export default function InlineAuditReport({
             )}
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-xs tabular-nums">
-            <span className="rounded-lg border border-[#14532D]/25 bg-[#14532D]/10 px-2.5 py-1 font-semibold text-[#14532D] dark:border-[#34A876]/30 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
-              {diagnostic.raw_correct} ✓
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums">
+            <span className="metric-num rounded-lg border border-[#14532D]/25 bg-[#14532D]/10 px-2.5 py-1 font-semibold text-[#14532D] dark:border-[#34A876]/30 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]">
+              {correctCount} ✓
             </span>
-            <span className="rounded-lg border border-[#B91C1C]/25 bg-[#B91C1C]/10 px-2.5 py-1 font-semibold text-[#B91C1C] dark:border-[#E06C65]/30 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
-              {diagnostic.raw_wrong} ✕
+            <span className="metric-num rounded-lg border border-[#B91C1C]/25 bg-[#B91C1C]/10 px-2.5 py-1 font-semibold text-[#B91C1C] dark:border-[#E06C65]/30 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
+              {wrongCount} ✕
             </span>
-            <span className="rounded-lg border border-[#DED5C3] bg-[#EDE6D6]/70 px-2.5 py-1 font-medium text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
-              {diagnostic.skipped_count} {isHi ? 'छोड़े' : 'Skip'}
+            <span className="metric-num rounded-lg border border-[#DED5C3] bg-[#EDE6D6]/70 px-2.5 py-1 font-medium text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
+              {skippedCount} {isHi ? 'छोड़े' : 'Skip'}
             </span>
+            {droppedCount > 0 && (
+              <span className="metric-num rounded-lg border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1 font-medium text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#C5BEB2]">
+                {droppedCount} {isHi ? 'हटाए गए' : 'Dropped'}
+              </span>
+            )}
           </div>
         </div>
 
@@ -321,11 +397,52 @@ export default function InlineAuditReport({
 
       {/* 4. Action CTAs Row */}
       <div className="flex flex-wrap items-center gap-2.5">
+        {wrongCount > 0 ? (
+          <button
+            type="button"
+            onClick={() => {
+              setReviewFilter('WRONG');
+              setReviewOpen(true);
+              setTimeout(() => {
+                reviewSectionRef.current?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start',
+                });
+              }, 40);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] active:scale-[0.98] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
+          >
+            <ListChecks className="h-3.5 w-3.5 text-[#E06C65] dark:text-[#B91C1C]" />
+            {isHi
+              ? `केवल गलत प्रश्न देखें (${wrongCount})`
+              : `Review Wrong Only (${wrongCount})`}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              setReviewFilter('ALL');
+              setReviewOpen((prev) => !prev);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1A1815] px-4 py-2.5 text-xs font-semibold text-[#FBF8F1] shadow-sm transition hover:bg-[#2E2A25] dark:bg-[#F3EFE6] dark:text-[#141311] dark:hover:bg-[#E7E0D2]"
+          >
+            <ListChecks className="h-3.5 w-3.5" />
+            {isHi
+              ? `सभी प्रश्न देखें (${totalCount})`
+              : `Review All Questions (${totalCount})`}
+            {reviewOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
+          </button>
+        )}
+
         {mistakeQuestions.length > 0 && onRetryMistakes && (
           <button
             type="button"
             onClick={() => onRetryMistakes(mistakeQuestions)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#B91C1C] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:opacity-90 active:scale-[0.98] dark:bg-[#E06C65] dark:text-[#141311]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#B91C1C]/35 bg-[#FBF8F1] px-4 py-2.5 text-xs font-semibold text-[#B91C1C] transition hover:bg-[#B91C1C]/10 active:scale-[0.98] dark:border-[#E06C65]/40 dark:bg-[#1D1B18] dark:text-[#F2ABA6] dark:hover:bg-[#E06C65]/15"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             {isHi
@@ -358,19 +475,27 @@ export default function InlineAuditReport({
           {isHi ? 'स्कोर कार्ड शेयर करें' : 'Share Score Card'}
         </button>
 
-        <button
-          type="button"
-          onClick={() => setReviewOpen((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-4 py-2.5 text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6]"
-        >
-          <ListChecks className="h-3.5 w-3.5" />
-          {isHi ? 'प्रश्नवार समीक्षा' : 'Review All Questions'}
-          {reviewOpen ? (
-            <ChevronUp className="h-3.5 w-3.5" />
-          ) : (
-            <ChevronDown className="h-3.5 w-3.5" />
-          )}
-        </button>
+        {wrongCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setReviewOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] px-4 py-2.5 text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D]/45 dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#F3EFE6]"
+          >
+            <ListChecks className="h-3.5 w-3.5" />
+            {reviewOpen
+              ? isHi
+                ? 'समीक्षा छुपाएँ'
+                : 'Hide Review'
+              : isHi
+                ? 'सभी प्रश्न देखें'
+                : `Review All (${totalCount})`}
+            {reviewOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
+          </button>
+        )}
 
         <button
           type="button"
@@ -424,160 +549,406 @@ export default function InlineAuditReport({
         />
       )}
 
-      {/* 7. Question-by-Question Review Accordion */}
-      {reviewOpen && (
-        <div className="space-y-3">
-          {diagnostic.question_results.map((res, idx) => {
-            const q = res.question;
-            const formattedQ = formatQuestionForDisplay(q, lang);
-            const trapKws = getDisplayTrapKeywords(q, lang, formattedQ);
-            const logicSteps =
-              isHi && q.step_by_step_logic_hi && q.step_by_step_logic_hi.length > 0
-                ? q.step_by_step_logic_hi
-                : q.step_by_step_logic ?? [];
-            const verdictMeta = SELECTION_VERDICT_META[res.selection_verdict];
+      {/* 7. Question-by-Question Review Accordion (Auto-open on Wrong Only when wrongCount > 0) */}
+      <div ref={reviewSectionRef} id="inline-question-review">
+        {reviewOpen && (
+          <div className="space-y-3.5">
+            {/* Filter Pills Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-3 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {wrongCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setReviewFilter('WRONG')}
+                    className={`metric-num inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition ${
+                      reviewFilter === 'WRONG'
+                        ? 'border-[#B91C1C] bg-[#B91C1C] text-[#FBF8F1] shadow-sm dark:border-[#E06C65] dark:bg-[#E06C65] dark:text-[#141311]'
+                        : 'border-[#B91C1C]/30 bg-[#B91C1C]/10 text-[#B91C1C] hover:bg-[#B91C1C]/15 dark:border-[#E06C65]/35 dark:bg-[#E06C65]/12 dark:text-[#F2ABA6]'
+                    }`}
+                  >
+                    <XCircle className="h-3.5 w-3.5" />
+                    {isHi ? `केवल गलत (${wrongCount})` : `Wrong Only (${wrongCount})`}
+                  </button>
+                )}
 
-            return (
-              <div
-                key={q.id}
-                className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 dark:border-[#2E2A24] dark:bg-[#1D1B18]"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C3] pb-2.5 dark:border-[#2E2A24]">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#1A1815] dark:text-[#F3EFE6]">
-                      Q{idx + 1}
-                    </span>
-                    {res.is_correct ? (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532D] dark:text-[#34A876]">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Correct ({res.telemetry.selected_option})
-                      </span>
-                    ) : res.telemetry.selected_option === null ? (
-                      <span className="text-xs font-semibold text-[#B45309] dark:text-[#D99B43]">
-                        Skipped · Key: {q.correct_option}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#B91C1C] dark:text-[#E06C65]">
-                        <XCircle className="h-3.5 w-3.5" />
-                        Picked {res.telemetry.selected_option} · Key: {q.correct_option}
-                      </span>
-                    )}
-                    {(() => {
-                      const badge = getQuestionSourceBadge({
-                        source_type: q.source_type,
-                        exam_year: q.exam_year,
-                        year: q.year,
-                        lang,
-                      });
-                      if (!badge) return null;
-                      return (
-                        <span
-                          className={getQuestionBadgeClasses(
-                            badge.isOfficialPyq
-                          )}
-                        >
-                          {badge.compactLabel}
-                        </span>
-                      );
-                    })()}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {res.mistake_category && (
-                      <span className="rounded border border-[#B91C1C]/30 bg-[#B91C1C]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#B91C1C] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
-                        {MISTAKE_CATEGORY_META[res.mistake_category].shortLabel}
-                      </span>
-                    )}
-                    <span className="rounded border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 font-mono text-[10px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
-                      {verdictMeta.shortLabel}
-                    </span>
-                  </div>
-                </div>
-
-                <div
-                  className={`mt-3 whitespace-pre-line text-sm font-medium text-[#1A1815] dark:text-[#F3EFE6] ${
-                    formattedQ.isHindiStem ? langFont : ''
+                <button
+                  type="button"
+                  onClick={() => setReviewFilter('ALL')}
+                  className={`metric-num inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition ${
+                    reviewFilter === 'ALL'
+                      ? 'border-[#1A1815] bg-[#1A1815] text-[#FBF8F1] shadow-sm dark:border-[#F3EFE6] dark:bg-[#F3EFE6] dark:text-[#141311]'
+                      : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
                   }`}
                 >
-                  <TrapHighlighter
-                    text={formattedQ.openingStem}
-                    trapKeywords={trapKws}
-                    active
-                    lightSurface={isPaper}
-                  />
-                </div>
+                  {isHi ? `सभी (${totalCount})` : `All (${totalCount})`}
+                </button>
 
-                {formattedQ.displayStatements.length > 0 && (
-                  <div className="mt-2.5 space-y-1.5">
-                    {formattedQ.displayStatements.map((stmt) => (
-                      <div
-                        key={stmt.id}
-                        className="flex flex-col gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] sm:flex-row sm:items-start sm:justify-between"
-                      >
-                        <p className={formattedQ.isHindiStatements ? langFont : ''}>
-                          <span className="mr-1.5 font-mono font-semibold text-[#14532D] dark:text-[#34A876]">
-                            {stmt.id}.
+                <button
+                  type="button"
+                  onClick={() => setReviewFilter('CORRECT')}
+                  className={`metric-num inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition ${
+                    reviewFilter === 'CORRECT'
+                      ? 'border-[#14532D] bg-[#14532D] text-[#FBF8F1] shadow-sm dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]'
+                      : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#14532D] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#6EE7B7]'
+                  }`}
+                >
+                  {isHi ? `सही (${correctCount})` : `Correct (${correctCount})`}
+                </button>
+
+                {skippedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setReviewFilter('SKIPPED')}
+                    className={`metric-num inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold transition ${
+                      reviewFilter === 'SKIPPED'
+                        ? 'border-[#B45309] bg-[#B45309] text-[#FBF8F1] shadow-sm dark:border-[#D99B43] dark:bg-[#D99B43] dark:text-[#141311]'
+                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:text-[#B45309] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#D99B43]'
+                    }`}
+                  >
+                    {isHi ? `छोड़े गए (${skippedCount})` : `Skipped (${skippedCount})`}
+                  </button>
+                )}
+              </div>
+
+              {mistakeQuestions.length > 0 && onRetryMistakes && (
+                <button
+                  type="button"
+                  onClick={() => onRetryMistakes(mistakeQuestions)}
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#B91C1C]/30 bg-[#F6F1E7] px-3 py-1.5 text-[11px] font-semibold text-[#B91C1C] transition hover:bg-[#B91C1C]/10 dark:border-[#E06C65]/35 dark:bg-[#141311] dark:text-[#F2ABA6]"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  {isHi
+                    ? `गलतियाँ फिर हल करें (${mistakeQuestions.length})`
+                    : `Retry Mistakes (${mistakeQuestions.length})`}
+                </button>
+              )}
+            </div>
+
+            {filteredReviewItems.length === 0 ? (
+              <div className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-6 text-center text-xs text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]">
+                {isHi
+                  ? 'इस फ़िल्टर में कोई प्रश्न नहीं है।'
+                  : 'No questions in this filter.'}
+              </div>
+            ) : (
+              filteredReviewItems.map((item) => {
+                const { res, originalIndex, isDropped } = item;
+                const q = res.question;
+                const formattedQ = formatQuestionForDisplay(q, lang);
+                const trapKws = getDisplayTrapKeywords(q, lang, formattedQ);
+                const logicSteps =
+                  isHi &&
+                  q.step_by_step_logic_hi &&
+                  q.step_by_step_logic_hi.length > 0
+                    ? q.step_by_step_logic_hi
+                    : q.step_by_step_logic ?? [];
+                const verdictMeta = SELECTION_VERDICT_META[res.selection_verdict];
+                const mistakeMeta = res.mistake_category
+                  ? MISTAKE_CATEGORY_META[res.mistake_category]
+                  : null;
+                const useHindiOpts =
+                  isHi &&
+                  Array.isArray(q.options_hi) &&
+                  q.options_hi.length > 0;
+                const hasHindiOptionsInEn =
+                  !isHi &&
+                  Array.isArray(q.options) &&
+                  q.options.some((o) => containsDevanagariText(o.text));
+                const showHindiSourcePill =
+                  !isHi &&
+                  (formattedQ.hasUnexpectedHindiInEn || hasHindiOptionsInEn);
+
+                return (
+                  <div
+                    key={q.id}
+                    className="rounded-2xl border border-[#DED5C3] bg-[#FBF8F1] p-4 dark:border-[#2E2A24] dark:bg-[#1D1B18] sm:p-5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C3] pb-2.5 dark:border-[#2E2A24]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="metric-num font-mono text-xs font-bold text-[#1A1815] dark:text-[#F3EFE6]">
+                          Q{originalIndex + 1}
+                        </span>
+                        {isDropped ? (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#DED5C3] bg-[#EDE6D6]/80 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#C5BEB2]">
+                            UPSC Dropped · 0 Penalty
                           </span>
-                          <TrapHighlighter
-                            text={stmt.text}
-                            trapKeywords={trapKws}
-                            active
-                            lightSurface={isPaper}
-                          />
-                        </p>
-                        {typeof stmt.is_correct === 'boolean' && (
-                          <span
-                            className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
-                              stmt.is_correct
-                                ? 'border-[#14532D]/30 text-[#14532D] dark:border-[#34A876]/35 dark:text-[#6EE7B7]'
-                                : 'border-[#B91C1C]/30 text-[#B91C1C] dark:border-[#E06C65]/35 dark:text-[#F2ABA6]'
-                            }`}
-                          >
-                            {stmt.is_correct ? 'TRUE' : 'FALSE'}
+                        ) : res.is_correct ? (
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532D] dark:text-[#34A876]">
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            Correct ({res.telemetry.selected_option})
+                          </span>
+                        ) : res.telemetry.selected_option === null ? (
+                          <span className="text-xs font-semibold text-[#B45309] dark:text-[#D99B43]">
+                            Skipped · Key: {q.correct_option}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#B91C1C] dark:text-[#E06C65]">
+                            <XCircle className="h-3.5 w-3.5" />
+                            Picked {res.telemetry.selected_option} · Key:{' '}
+                            {q.correct_option}
+                          </span>
+                        )}
+                        {(() => {
+                          const badge = getQuestionSourceBadge({
+                            source_type: q.source_type,
+                            exam_year: q.exam_year,
+                            year: q.year,
+                            lang,
+                          });
+                          if (!badge) return null;
+                          return (
+                            <span
+                              className={getQuestionBadgeClasses(
+                                badge.isOfficialPyq
+                              )}
+                            >
+                              {badge.compactLabel}
+                            </span>
+                          );
+                        })()}
+                        {showHindiSourcePill && (
+                          <span className="rounded border border-[#DED5C3] bg-[#EDE6D6]/70 px-2 py-0.5 font-mono text-[10px] font-medium text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#A39B8E]">
+                            Hindi source text
                           </span>
                         )}
                       </div>
-                    ))}
-                  </div>
-                )}
-
-                {formattedQ.closingPrompt && (
-                  <div
-                    className={`mt-2.5 whitespace-pre-line text-sm font-medium text-[#1A1815] dark:text-[#F3EFE6] ${
-                      formattedQ.isHindiStem ? langFont : ''
-                    }`}
-                  >
-                    <TrapHighlighter
-                      text={formattedQ.closingPrompt}
-                      trapKeywords={trapKws}
-                      active
-                      lightSurface={isPaper}
-                    />
-                  </div>
-                )}
-
-                {logicSteps.length > 0 && (
-                  <div className="mt-3 rounded-xl border border-[#B45309]/25 bg-[#B45309]/[0.06] p-3 dark:border-[#D99B43]/30 dark:bg-[#D99B43]/10">
-                    <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#D99B43]">
-                      {isHi ? 'स्टेप-बाय-स्टेप लॉजिक' : 'Step-by-Step Elimination Logic'}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {!isDropped && mistakeMeta && (
+                          <span className="rounded border border-[#B91C1C]/30 bg-[#B91C1C]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#B91C1C] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]">
+                            {mistakeMeta.shortLabel}
+                          </span>
+                        )}
+                        {!isDropped && (
+                          <span className="rounded border border-[#DED5C3] bg-[#F6F1E7] px-2 py-0.5 font-mono text-[10px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]">
+                            {verdictMeta.shortLabel}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                    <ol className={`mt-1.5 list-decimal space-y-1 pl-4 text-xs text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}>
-                      {logicSteps.map((step, sIdx) => (
-                        <li key={sIdx}>{step}</li>
-                      ))}
-                    </ol>
-                  </div>
-                )}
 
-                <p
-                  className={`mt-3 text-xs leading-relaxed text-[#5C564C] dark:text-[#C5BEB2] ${langFont}`}
-                >
-                  {pickLang(lang, q.explanation, q.explanation_hi)}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      )}
+                    {/* Question Stem */}
+                    <div
+                      className={`mt-3 whitespace-pre-line text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${
+                        formattedQ.isHindiStem
+                          ? 'font-devanagari leading-relaxed'
+                          : langFont
+                      }`}
+                    >
+                      <TrapHighlighter
+                        text={formattedQ.openingStem}
+                        trapKeywords={trapKws}
+                        active
+                        lightSurface={isPaper}
+                      />
+                    </div>
+
+                    {/* Numbered Statements */}
+                    {formattedQ.displayStatements.length > 0 && (
+                      <div className="mt-2.5 space-y-1.5">
+                        {formattedQ.displayStatements.map((stmt) => (
+                          <div
+                            key={stmt.id}
+                            className="flex flex-col gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-xs text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3] sm:flex-row sm:items-start sm:justify-between"
+                          >
+                            <p
+                              className={
+                                formattedQ.isHindiStatements
+                                  ? 'font-devanagari leading-relaxed'
+                                  : langFont
+                              }
+                            >
+                              <span className="mr-1.5 font-mono font-semibold text-[#14532D] dark:text-[#34A876]">
+                                {stmt.id}.
+                              </span>
+                              <TrapHighlighter
+                                text={stmt.text}
+                                trapKeywords={trapKws}
+                                active
+                                lightSurface={isPaper}
+                              />
+                            </p>
+                            {typeof stmt.is_correct === 'boolean' && (
+                              <span
+                                className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                  stmt.is_correct
+                                    ? 'border-[#14532D]/30 text-[#14532D] dark:border-[#34A876]/35 dark:text-[#6EE7B7]'
+                                    : 'border-[#B91C1C]/30 text-[#B91C1C] dark:border-[#E06C65]/35 dark:text-[#F2ABA6]'
+                                }`}
+                              >
+                                {stmt.is_correct ? 'TRUE' : 'FALSE'}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Closing Prompt */}
+                    {formattedQ.closingPrompt && (
+                      <div
+                        className={`mt-2.5 whitespace-pre-line text-sm font-medium text-[#1A1815] dark:text-[#F3EFE6] ${
+                          formattedQ.isHindiStem
+                            ? 'font-devanagari leading-relaxed'
+                            : langFont
+                        }`}
+                      >
+                        <TrapHighlighter
+                          text={formattedQ.closingPrompt}
+                          trapKeywords={trapKws}
+                          active
+                          lightSurface={isPaper}
+                        />
+                      </div>
+                    )}
+
+                    {/* All 4 Options (A / B / C / D) */}
+                    {Array.isArray(q.options) && q.options.length > 0 && (
+                      <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {q.options.map((opt, optIdx) => {
+                          const hiOpt = useHindiOpts
+                            ? q.options_hi!.find((o) => o.key === opt.key) ??
+                              q.options_hi![optIdx]
+                            : null;
+                          const optText =
+                            hiOpt && hiOpt.text.trim().length > 0
+                              ? hiOpt.text
+                              : opt.text;
+                          const optHasDevanagari =
+                            containsDevanagariText(optText);
+
+                          const isOfficialCorrect =
+                            !isDropped && opt.key === q.correct_option;
+                          const isUserPick =
+                            opt.key === res.telemetry.selected_option;
+                          const isWrongPick =
+                            !isDropped && isUserPick && !isOfficialCorrect;
+
+                          let optionCardClass =
+                            'border-[#DED5C3] bg-[#F6F1E7]/80 text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#E5DFD3]';
+                          let optionBubbleClass =
+                            'border-[#D4C9B4] bg-[#FBF8F1] text-[#5C564C] dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#A39B8E]';
+
+                          if (isOfficialCorrect) {
+                            optionCardClass =
+                              'border-[#14532D]/50 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/50 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]';
+                            optionBubbleClass =
+                              'border-[#14532D] bg-[#14532D] text-[#FBF8F1] dark:border-[#34A876] dark:bg-[#34A876] dark:text-[#141311]';
+                          } else if (isWrongPick) {
+                            optionCardClass =
+                              'border-[#B91C1C]/50 bg-[#B91C1C]/10 text-[#991B1B] dark:border-[#E06C65]/50 dark:bg-[#E06C65]/15 dark:text-[#F2ABA6]';
+                            optionBubbleClass =
+                              'border-[#B91C1C] bg-[#B91C1C] text-[#FBF8F1] dark:border-[#E06C65] dark:bg-[#E06C65] dark:text-[#141311]';
+                          } else if (isDropped && isUserPick) {
+                            optionCardClass =
+                              'border-[#DED5C3] bg-[#EDE6D6]/70 text-[#1A1815] dark:border-[#3A352D] dark:bg-[#26231E] dark:text-[#F3EFE6]';
+                            optionBubbleClass =
+                              'border-[#5C564C] bg-[#5C564C] text-[#FBF8F1] dark:border-[#A39B8E] dark:bg-[#A39B8E] dark:text-[#141311]';
+                          }
+
+                          return (
+                            <div
+                              key={opt.key}
+                              className={`flex items-start justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs ${optionCardClass}`}
+                            >
+                              <div className="flex min-w-0 items-start gap-2.5">
+                                <span
+                                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border font-mono text-[10.5px] font-bold ${optionBubbleClass}`}
+                                >
+                                  {opt.key}
+                                </span>
+                                <span
+                                  className={`leading-relaxed ${
+                                    optHasDevanagari
+                                      ? 'font-devanagari leading-relaxed'
+                                      : langFont
+                                  }`}
+                                >
+                                  {optText}
+                                </span>
+                              </div>
+
+                              <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
+                                {isOfficialCorrect && (
+                                  <span className="rounded-md border border-[#14532D]/30 bg-[#14532D]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/20 dark:text-[#6EE7B7]">
+                                    {isHi ? 'सही उत्तर' : 'Correct Answer'}
+                                  </span>
+                                )}
+                                {isUserPick && !isDropped && (
+                                  <span
+                                    className={`rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                      isOfficialCorrect
+                                        ? 'border-[#14532D]/30 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                                        : 'border-[#B91C1C]/30 bg-[#B91C1C]/15 text-[#B91C1C] dark:border-[#E06C65]/35 dark:bg-[#E06C65]/20 dark:text-[#F2ABA6]'
+                                    }`}
+                                  >
+                                    {isHi ? 'आपका चयन' : 'Your Pick'}
+                                  </span>
+                                )}
+                                {isDropped && isUserPick && (
+                                  <span className="rounded-md border border-[#DED5C3] bg-[#FBF8F1] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#C5BEB2]">
+                                    Your Pick · 0.00
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Trap Reason & Fix Callout (for Wrong Questions) */}
+                    {!isDropped && mistakeMeta && (
+                      <div className="mt-3 rounded-xl border border-[#B91C1C]/25 bg-[#B91C1C]/[0.05] p-3 dark:border-[#E06C65]/30 dark:bg-[#E06C65]/10">
+                        <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#B91C1C] dark:text-[#F2ABA6]">
+                          Trap Diagnosis · {mistakeMeta.label}
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3]">
+                          {mistakeMeta.description}{' '}
+                          <strong className="font-semibold text-[#14532D] dark:text-[#6EE7B7]">
+                            Fix:
+                          </strong>{' '}
+                          {mistakeMeta.remedy}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Step-by-Step Elimination Logic */}
+                    {logicSteps.length > 0 && (
+                      <div className="mt-3 rounded-xl border border-[#B45309]/25 bg-[#B45309]/[0.06] p-3 dark:border-[#D99B43]/30 dark:bg-[#D99B43]/10">
+                        <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#D99B43]">
+                          {isHi
+                            ? 'स्टेप-बाय-स्टेप लॉजिक'
+                            : 'Step-by-Step Elimination Logic'}
+                        </div>
+                        <ol
+                          className={`mt-1.5 list-decimal space-y-1 pl-4 text-xs text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
+                        >
+                          {logicSteps.map((step, sIdx) => (
+                            <li key={sIdx}>{step}</li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+
+                    {/* Official Explanation */}
+                    <div className="mt-3 rounded-xl border border-[#DED5C3] bg-[#F6F1E7]/75 p-3.5 dark:border-[#2E2A24] dark:bg-[#141311]">
+                      <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#14532D] dark:text-[#6EE7B7]">
+                        <BookOpen className="h-3.5 w-3.5" />
+                        {isHi ? 'व्याख्या व समाधान' : 'Explanation'}
+                      </div>
+                      <p
+                        className={`mt-1.5 whitespace-pre-line text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
+                      >
+                        {pickLang(lang, q.explanation, q.explanation_hi)}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -224,6 +224,56 @@ export function calculateNetScore(
   return round2(correct * scheme.correct - wrong * scheme.wrong);
 }
 
+const DROPPED_QUESTION_TEXT_RE =
+  /\[\s*UPSC\s+Official\s+Key\s*:\s*Question\s+Dropped\s*\]|\bQuestion\s+Dropped\b|\bofficially\s+dropped\s+by\s+UPSC\b|\bdropped\s+from\s+evaluation\b/i;
+
+/**
+ * Detects officially dropped UPSC PYQs so they are excluded from -0.66 negative
+ * penalty calculations and rendered with a neutral "UPSC Dropped · 0 Penalty" badge.
+ */
+export function isDroppedUpscQuestion(
+  question:
+    | Pick<
+        Question,
+        | 'official_key_status'
+        | 'correct_option'
+        | 'explanation'
+        | 'explanation_hi'
+        | 'question_text'
+      >
+    | null
+    | undefined
+): boolean {
+  if (!question) return false;
+  if (question.official_key_status === 'DROPPED') return true;
+
+  const rawKey = question.correct_option as string | null | undefined;
+  if (!rawKey || !/^[ABCD]$/i.test(String(rawKey).trim())) {
+    return true;
+  }
+
+  if (
+    typeof question.explanation === 'string' &&
+    DROPPED_QUESTION_TEXT_RE.test(question.explanation)
+  ) {
+    return true;
+  }
+  if (
+    typeof question.explanation_hi === 'string' &&
+    DROPPED_QUESTION_TEXT_RE.test(question.explanation_hi)
+  ) {
+    return true;
+  }
+  if (
+    typeof question.question_text === 'string' &&
+    DROPPED_QUESTION_TEXT_RE.test(question.question_text)
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
 // ============================================================================
 // Normalized Telemetry Input Contract (accepts Live OR Persisted Telemetry)
 // ============================================================================
@@ -599,6 +649,9 @@ export function classifyMistakeCategory(
   telemetry: NormalizedTelemetryRow,
   context: MistakeClassificationContext
 ): MistakeCategory | null {
+  if (isDroppedUpscQuestion(question)) {
+    return null;
+  }
   // Only classify wrong attempts
   if (
     telemetry.selected_option === null ||
@@ -739,6 +792,7 @@ export interface AnalyzedQuestionResult {
   question: Question;
   telemetry: NormalizedTelemetryRow;
   is_correct: boolean | null;
+  is_dropped?: boolean;
   mistake_category: MistakeCategory | null;
   selection_verdict: SelectionVerdict;
   marks_delta: number;
@@ -754,6 +808,7 @@ export interface DiagnosticEngineOutput {
   raw_correct: number;
   raw_wrong: number;
   skipped_count: number;
+  dropped_count?: number;
   summary: DiagnosticSummary;
   question_results: AnalyzedQuestionResult[];
 }
@@ -817,6 +872,7 @@ export function analyzeAttemptDiagnostics(params: {
   let rawCorrect = 0;
   let rawWrong = 0;
   let skippedCount = 0;
+  let droppedCount = 0;
   let totalTimeMs = 0;
 
   // 50-50 Battleground
@@ -917,6 +973,31 @@ export function analyzeAttemptDiagnostics(params: {
     totalTimeMs += telemetry.time_spent_ms;
 
     const selected = telemetry.selected_option;
+    const isDropped = isDroppedUpscQuestion(question);
+
+    if (isDropped) {
+      droppedCount += 1;
+      if (
+        telemetry.time_spent_ms >
+        DIAGNOSTIC_THRESHOLDS.TIME_SINKHOLE_PRIOR_MIN_MS
+      ) {
+        hasPriorTimeSinkhole = true;
+      }
+
+      questionResults.push({
+        question,
+        telemetry,
+        is_correct: null,
+        is_dropped: true,
+        mistake_category: null,
+        selection_verdict: 'SMART_SKIP',
+        marks_delta: 0,
+        recoverable_marks: 0,
+        is_fifty_fifty_battle: false,
+      });
+      continue;
+    }
+
     const isCorrect: boolean | null =
       selected === null ? null : selected === question.correct_option;
     const fiftyFifty = isFiftyFiftyBattle(question, telemetry);
@@ -1107,9 +1188,10 @@ export function analyzeAttemptDiagnostics(params: {
     });
   }
 
-  // Final Score Calculations
+  // Final Score Calculations (exclude officially dropped questions from max_score & penalty)
+  const effectiveScoredQuestions = Math.max(0, totalQuestions - droppedCount);
   const netScore = calculateNetScore(rawCorrect, rawWrong, paperType);
-  const maxScore = round2(totalQuestions * scheme.correct);
+  const maxScore = round2(effectiveScoredQuestions * scheme.correct);
   const totalRecoverableRaw = round2(
     recoverableFromEgoBouncer +
       recoverableFromKeywordBlindness +
@@ -1287,6 +1369,7 @@ export function analyzeAttemptDiagnostics(params: {
     raw_correct: rawCorrect,
     raw_wrong: rawWrong,
     skipped_count: skippedCount,
+    dropped_count: droppedCount,
     summary,
     question_results: questionResults,
   };

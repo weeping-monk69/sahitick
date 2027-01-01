@@ -1544,6 +1544,7 @@ export default function ExploreHubClient() {
       {/* Focused Zero-Reload Inline Practice Runner Modal */}
       {activeSession && (
         <InlinePracticeRunner
+          key={`${activeSession.microThemeId ?? activeSession.themeId ?? 'topic'}:${activeSession.id}`}
           session={activeSession}
           isGuest={isGuest}
           initialQuestionIndex={resumeQuestionIndex}

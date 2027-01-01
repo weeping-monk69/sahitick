@@ -14,6 +14,7 @@ import {
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import { SignalPill } from '@/components/signals/SignalPill';
 import { uiCopy } from '@/lib/i18n/uiCopy';
+import { isDroppedUpscQuestion } from '@/lib/diagnosticEngine';
 import { GOLDEN_RULE, getQuestionSignals } from '@/lib/signals';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { OptionKey, PaperType, Question } from '@/types/diagnostic';
@@ -65,7 +66,8 @@ export default function PracticeRevealPanel({
 
   const isHi = lang === 'hi';
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
-  const isCorrect = selectedOption === question.correct_option;
+  const isDropped = isDroppedUpscQuestion(question);
+  const isCorrect = !isDropped && selectedOption === question.correct_option;
   const isSkipped = selectedOption === null;
   const marksRight = paperType === 'CSAT' ? '+2.50' : '+2.00';
   const marksWrong = paperType === 'CSAT' ? '-0.83' : '-0.66';
@@ -83,7 +85,11 @@ export default function PracticeRevealPanel({
       {/* Top Verdict + Selection Tier Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED5C3] pb-3.5 dark:border-[#2E2A24]">
         <div className="flex items-center gap-2">
-          {isCorrect ? (
+          {isDropped ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DED5C3] bg-[#EDE6D6]/80 px-2.5 py-1 font-mono text-xs font-semibold text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#26231E] dark:text-[#C5BEB2]">
+              UPSC Dropped · 0 Penalty (0.00 Marks)
+            </span>
+          ) : isCorrect ? (
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#14532D] dark:text-[#34A876]">
               <CheckCircle2 className="h-4 w-4" />
               Correct ({marksRight} Marks)
