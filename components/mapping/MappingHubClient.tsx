@@ -356,6 +356,8 @@ export default function MappingHubClient() {
   const [recallTopicLabel, setRecallTopicLabel] = useState<string>('');
   const [recallIndex, setRecallIndex] = useState(0);
   const [recallRevealedId, setRecallRevealedId] = useState<string | null>(null);
+  const [recallShowTargetHighlight, setRecallShowTargetHighlight] =
+    useState(true);
   const [recallStats, setRecallStats] = useState<RecallSessionStats>({
     recalled: 0,
     attempted: 0,
@@ -837,6 +839,11 @@ export default function MappingHubClient() {
 
   useEffect(() => {
     if (!activeRecallCard) return;
+    if (!recallShowTargetHighlight) {
+      // Unrevealed Tap-on-Map mode: keep full deck/region visible as neutral dots without zooming onto target
+      setFocusTarget(null);
+      return;
+    }
     setFocusTarget({
       lat: activeRecallCard.lat,
       lng: activeRecallCard.lng,
@@ -844,7 +851,7 @@ export default function MappingHubClient() {
       location: activeRecallCard,
       seq: Date.now(),
     });
-  }, [activeRecallCard]);
+  }, [activeRecallCard, recallShowTargetHighlight]);
 
   // Active Guided Story Tour Stop -> smooth cinematic flyTo / fitBounds (duration: 0.9s)
   useEffect(() => {
@@ -962,6 +969,8 @@ export default function MappingHubClient() {
       setTourStopIndex(0);
       setSelectedLocation(null);
       setRecallRevealedId(null);
+      setRecallShowTargetHighlight(true);
+      setQuizPinTapEvent(null);
       setQuizHighlight({});
       setSpatialOrder('off');
       setRecallDeck(deckLocs);
@@ -1428,6 +1437,8 @@ export default function MappingHubClient() {
   const handleExitRecall = useCallback(() => {
     setWorkspaceMode('EXPLORE');
     setRecallRevealedId(null);
+    setRecallShowTargetHighlight(true);
+    setQuizPinTapEvent(null);
     prevRecallStatsRef.current = { recalled: 0, attempted: 0, streak: 0 };
     setRecallStats({ recalled: 0, attempted: 0, streak: 0 });
     setOrderDrillOverlay(null);
@@ -1439,7 +1450,11 @@ export default function MappingHubClient() {
   const handleMapSelectLocation = useCallback(
     (loc: MapLocationWithQuestions) => {
       if (workspaceMode === 'RECALL') {
-        if (recallSubTab === 'PYQ_QUIZ' || recallSubTab === 'ORDER_DRILL') {
+        if (
+          recallSubTab === 'FLASHCARD' ||
+          recallSubTab === 'PYQ_QUIZ' ||
+          recallSubTab === 'ORDER_DRILL'
+        ) {
           setQuizPinTapEvent((prev) => ({
             loc,
             seq: (prev?.seq ?? 0) + 1,
@@ -1770,7 +1785,11 @@ export default function MappingHubClient() {
               showStateBorders={showStateBorders}
               showReferenceLines={showReferenceLines}
               hideLabelsForQuiz={workspaceMode === 'RECALL'}
-              recallTargetId={activeRecallCard?.id ?? null}
+              recallTargetId={
+                isFlashcardActive && recallShowTargetHighlight
+                  ? (activeRecallCard?.id ?? null)
+                  : null
+              }
               recallRevealedId={
                 isFlashcardActive
                   ? recallRevealedId
@@ -2709,6 +2728,10 @@ export default function MappingHubClient() {
                 onMarkWeak={handleMarkLocationWeak}
                 onRevealStateChange={setRecallRevealedId}
                 onSessionStatsChange={handleRecallSessionStatsChange}
+                selectedPinEvent={quizPinTapEvent}
+                onHighlightPins={setQuizHighlight}
+                onFocusLocation={setFocusTarget}
+                onTargetVisibilityChange={setRecallShowTargetHighlight}
                 isGuest={isGuest}
                 onRequestGuestSignIn={(ctx) => {
                   setGuestGateReason('QUESTION_LIMIT');

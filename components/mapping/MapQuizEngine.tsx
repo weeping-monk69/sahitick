@@ -38,6 +38,17 @@ import {
   recordGuestAttempt,
   shouldTriggerGuestSignInGate,
 } from '@/lib/guestGate';
+import {
+  buildUpscStatementTrapQuestion,
+  generateRecallOptions,
+  haversineDistanceKm,
+  redactLocationNameFromText,
+  resolveRecallEntityType,
+  selectHardDistractors,
+  stripRecallOptionSpoilers,
+  type RecallDistractorOptions,
+  type UpscStatementTrapQuestion,
+} from '@/lib/recallMatcher';
 import { getDisplayTrapKeywords } from '@/lib/trapKeywords';
 import type { OptionKey, Question } from '@/types/diagnostic';
 import {
@@ -57,6 +68,32 @@ import { InlineConceptChips } from './MapTheorySheet';
 
 export type MapQuizFormat = 'PIN_DROP' | 'SPATIAL_MCQ';
 export type QuizPillarFilter = 'MIXED' | SubjectPillar;
+
+// Re-export tiered Haversine proximity hard-distractor engine & UPSC trap builder
+export {
+  buildUpscStatementTrapQuestion,
+  generateRecallOptions,
+  haversineDistanceKm,
+  selectHardDistractors,
+  stripRecallOptionSpoilers,
+  type RecallDistractorOptions,
+  type UpscStatementTrapQuestion,
+};
+
+/**
+ * Tiered UPSC Hard-Distractor wrapper for MapQuizEngine & Recall flows:
+ * prioritizes same active deck/day + same category/basin + shortest Haversine distance,
+ * then falls back to same macro-region (Himalayan↔Himalayan, Peninsular↔Peninsular,
+ * West-flowing↔West-flowing), guaranteeing strictly unique cleaned option labels.
+ */
+export function selectProximityHardDistractors(
+  target: MapLocationWithQuestions,
+  pool: MapLocationWithQuestions[],
+  deckIds?: Set<string>,
+  count = 3
+): MapLocationWithQuestions[] {
+  return selectHardDistractors(target, pool, count, { deckIds });
+}
 
 function isPairMatchQuestion(q: Question): boolean {
   const hay = [
@@ -603,9 +640,14 @@ export default function MapQuizEngine({
               <div className="rounded-xl border border-[#B45309]/30 bg-[#B45309]/[0.07] p-3.5 dark:border-[#D99B43]/35 dark:bg-[#D99B43]/10">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#B45309] dark:text-[#D99B43]">
-                    {isHi
-                      ? 'मानचित्र पर सही स्थान टैप करें'
-                      : 'TAP THE MATCHING PIN OR RIVER'}
+                    {(() => {
+                      const entityMeta = resolveRecallEntityType(
+                        activeChallenge.targetLocation
+                      );
+                      return isHi
+                        ? `मानचित्र पर सही ${entityMeta.labelHi} टैप करें`
+                        : `TAP THE MATCHING ${entityMeta.labelEn.toUpperCase()}`;
+                    })()}
                   </span>
                   <span
                     className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase ${
@@ -624,7 +666,10 @@ export default function MapQuizEngine({
                 <p
                   className={`mt-2 text-sm font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
                 >
-                  {isHi ? activeChallenge.clueHi : activeChallenge.clueEn}
+                  {redactLocationNameFromText(
+                    isHi ? activeChallenge.clueHi : activeChallenge.clueEn,
+                    activeChallenge.targetLocation
+                  )}
                 </p>
                 {activeChallenge.targetLocation.pyq_years.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
@@ -1458,7 +1503,11 @@ export function SpatialOrderDrillBar({
                 <div
                   className={`mt-1.5 line-clamp-2 text-xs font-semibold leading-snug text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
                 >
-                  {pickLang(lang, loc.name, loc.name_hi)}
+                  {submitted
+                    ? pickLang(lang, loc.name, loc.name_hi)
+                    : stripRecallOptionSpoilers(
+                        pickLang(lang, loc.name, loc.name_hi)
+                      )}
                 </div>
                 {submitted && isWrongPick && userRank !== null && (
                   <div className="mt-1 font-mono text-[9.5px] font-semibold opacity-85">

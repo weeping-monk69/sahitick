@@ -6,6 +6,7 @@ import {
   BookmarkPlus,
   Check,
   CheckCircle2,
+  Crosshair,
   Eye,
   Flame,
   HelpCircle,
@@ -13,13 +14,14 @@ import {
   ListChecks,
   Play,
   RotateCcw,
+  ShieldAlert,
+  Shuffle,
   Sparkles,
   X,
   XCircle,
 } from 'lucide-react';
 import { pickLang, useLanguage } from '@/components/i18n/LanguageProvider';
 import {
-  getSemanticFeaturePalette,
   removeAtlasWeakLocationLocal,
   saveMissedRecallToMistakeVault,
 } from '@/lib/atlasPalette';
@@ -30,16 +32,25 @@ import {
 import { buildPinDropChallenges } from '@/lib/mappingData';
 import { getConceptsForMapLocation } from '@/lib/mapTheoryGlossary';
 import {
+  buildUpscStatementTrapQuestion,
+  extractParentheticalClue,
   generateRecallOptions,
   isRecallAnswerMatch,
+  redactLocationNameFromText,
+  resolveRecallEntityType,
+  stripRecallOptionSpoilers,
 } from '@/lib/recallMatcher';
 import type { MapLocationWithQuestions } from '@/types/mapping';
+import type { MapFocusTarget } from './InteractiveMapCanvas';
 import { InlineConceptChips } from './MapTheorySheet';
 
 const RECALL_MODE_STORAGE_KEY = 'sahitick_map_recall_mode_v1';
+const RECALL_DRILL_STORAGE_KEY = 'sahitick_map_recall_drill_v1';
 const OPTION_LETTERS: readonly ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
 
 export type RecallInputMode = 'type' | 'mcq';
+export type RecallDrillPreference = 'mixed' | 'identify' | 'tap_map' | 'upsc_trap';
+type ActiveDrillMode = 'identify' | 'tap_map' | 'upsc_trap';
 
 export interface RecallSessionStats {
   recalled: number;
@@ -62,12 +73,24 @@ type CardVerdict =
       pickedOptionId: string;
     }
   | {
+      kind: 'map_tap_correct';
+      attempts: number;
+    }
+  | {
+      kind: 'trap_correct';
+      pickedKey: 'A' | 'B' | 'C' | 'D';
+    }
+  | {
+      kind: 'trap_wrong';
+      pickedKey: 'A' | 'B' | 'C' | 'D';
+    }
+  | {
       kind: 'revealed';
     };
 
 export interface FlashcardRecallBarProps {
   deck: MapLocationWithQuestions[];
-  /** Full loaded Atlas catalog used to pick realistic same-category/region distractors */
+  /** Full loaded Atlas catalog used to pick realistic same-category/region proximity distractors */
   allLocations?: MapLocationWithQuestions[];
   topicLabel: string;
   currentIndex: number;
@@ -84,6 +107,17 @@ export interface FlashcardRecallBarProps {
   onRevealStateChange?: (revealedLocationId: string | null) => void;
   /** Notify parent toolbar of live Recalled / Attempted / Streak counts */
   onSessionStatsChange?: (stats: RecallSessionStats) => void;
+  /** Direct pin tap events from InteractiveMapCanvas for Reverse Spatial ("Tap on Map") mode */
+  selectedPinEvent?: { loc: MapLocationWithQuestions; seq: number } | null;
+  /** Highlight correct (Emerald) or wrong (Rose) pin directly on the map canvas */
+  onHighlightPins?: (highlight: {
+    correctLocationId?: string | null;
+    wrongLocationId?: string | null;
+  }) => void;
+  /** Fly/focus the map camera on reveal or correct Tap-on-Map hit */
+  onFocusLocation?: (target: MapFocusTarget | null) => void;
+  /** Hide Amber highlight on target pin during unrevealed Tap-on-Map mode */
+  onTargetVisibilityChange?: (showAmberTarget: boolean) => void;
   /** Disable keyboard shortcuts when a modal or inline practice runner is open */
   shortcutsDisabled?: boolean;
   isGuest?: boolean;
@@ -100,6 +134,35 @@ function readStoredRecallMode(): RecallInputMode {
   }
 }
 
+function readStoredDrillPref(): RecallDrillPreference {
+  if (typeof window === 'undefined') return 'mixed';
+  try {
+    const raw = window.localStorage.getItem(RECALL_DRILL_STORAGE_KEY);
+    if (
+      raw === 'mixed' ||
+      raw === 'identify' ||
+      raw === 'tap_map' ||
+      raw === 'upsc_trap'
+    ) {
+      return raw;
+    }
+    return 'mixed';
+  } catch {
+    return 'mixed';
+  }
+}
+
+const TRAP_OPTIONS: ReadonlyArray<{
+  key: 'A' | 'B' | 'C' | 'D';
+  labelEn: string;
+  labelHi: string;
+}> = [
+  { key: 'A', labelEn: '1 only', labelHi: 'केवल 1' },
+  { key: 'B', labelEn: '2 only', labelHi: 'केवल 2' },
+  { key: 'C', labelEn: 'Both 1 and 2', labelHi: '1 और 2 दोनों' },
+  { key: 'D', labelEn: 'Neither 1 nor 2', labelHi: 'न तो 1 और न ही 2' },
+];
+
 export default function FlashcardRecallBar({
   deck,
   allLocations = [],
@@ -114,6 +177,10 @@ export default function FlashcardRecallBar({
   onMarkWeak,
   onRevealStateChange,
   onSessionStatsChange,
+  selectedPinEvent = null,
+  onHighlightPins,
+  onFocusLocation,
+  onTargetVisibilityChange,
   shortcutsDisabled = false,
   isGuest = false,
   onRequestGuestSignIn,
@@ -122,14 +189,21 @@ export default function FlashcardRecallBar({
   const isHi = lang === 'hi';
   const langFont = isHi ? 'font-devanagari leading-relaxed' : '';
 
+  const [drillPref, setDrillPref] = useState<RecallDrillPreference>('mixed');
   const [preferredMode, setPreferredMode] = useState<RecallInputMode>('type');
   const [pinFallbackMcq, setPinFallbackMcq] = useState(false);
   const [typedAnswer, setTypedAnswer] = useState('');
   const [wrongTryHint, setWrongTryHint] = useState(false);
+  const [wrongTapFeedback, setWrongTapFeedback] = useState<{
+    locId: string;
+    cleanName: string;
+  } | null>(null);
+  const [tapWrongCount, setTapWrongCount] = useState(0);
   const [verdict, setVerdict] = useState<CardVerdict | null>(null);
 
   const [revealed, setRevealed] = useState(false);
-  const [showHint, setShowHint] = useState(false);
+  // Progressive hint level: 0 = hidden (no state/region leak), 1 = State/Region, 2 = 1st Redacted UPSC Clue
+  const [hintLevel, setHintLevel] = useState<0 | 1 | 2>(0);
   const [knewIds, setKnewIds] = useState<string[]>([]);
   const [missedIds, setMissedIds] = useState<string[]>([]);
   const [streak, setStreak] = useState(0);
@@ -138,10 +212,12 @@ export default function FlashcardRecallBar({
   const [vaultToast, setVaultToast] = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const lastHandledPinSeqRef = useRef<number>(selectedPinEvent?.seq ?? 0);
 
-  // Hydrate persisted recall style preference
+  // Hydrate persisted recall preferences
   useEffect(() => {
     setPreferredMode(readStoredRecallMode());
+    setDrillPref(readStoredDrillPref());
   }, []);
 
   const handleSetPreferredMode = (nextMode: RecallInputMode) => {
@@ -157,9 +233,58 @@ export default function FlashcardRecallBar({
     }
   };
 
+  const handleSetDrillPref = (nextDrill: RecallDrillPreference) => {
+    setDrillPref(nextDrill);
+    setWrongTryHint(false);
+    setWrongTapFeedback(null);
+    setTapWrongCount(0);
+    if (!revealed) {
+      onHighlightPins?.({});
+    }
+    try {
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(RECALL_DRILL_STORAGE_KEY, nextDrill);
+      }
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
   const currentCard = deck[currentIndex] ?? null;
+
+  // Single source of truth for Type vs 4-Options (fixes active-state desync bug!)
   const activeViewMode: RecallInputMode =
     preferredMode === 'mcq' || pinFallbackMcq ? 'mcq' : 'type';
+
+  // Resolve active drill mode for current card
+  const activeDrillMode: ActiveDrillMode = useMemo(() => {
+    if (drillPref === 'identify') return 'identify';
+    if (drillPref === 'tap_map') {
+      return deck.length >= 2 ? 'tap_map' : 'identify';
+    }
+    if (drillPref === 'upsc_trap') return 'upsc_trap';
+    // Mixed UPSC default cycles smoothly across Identify -> Tap on Map -> UPSC Trap
+    if (deck.length < 2) {
+      return currentIndex % 2 === 0 ? 'identify' : 'upsc_trap';
+    }
+    const slot = currentIndex % 3;
+    if (slot === 0) return 'identify';
+    if (slot === 1) return 'tap_map';
+    return 'upsc_trap';
+  }, [drillPref, currentIndex, deck.length]);
+
+  const deckIdSet = useMemo(() => {
+    const set = new Set<string>();
+    for (let i = 0; i < deck.length; i++) {
+      set.add(deck[i].id);
+    }
+    return set;
+  }, [deck]);
+
+  const distractorPool = useMemo(
+    () => (allLocations.length > 0 ? allLocations : deck),
+    [allLocations, deck]
+  );
 
   // Build smart 1-line clue map for the deck (reuses curated UPSC clues + metadata fallback)
   const clueById = useMemo(() => {
@@ -171,12 +296,55 @@ export default function FlashcardRecallBar({
     return map;
   }, [deck]);
 
-  // Deterministic 4-option set for current card
+  // Tiered Haversine proximity + same-deck/category hard distractors (zero duplicate cleaned labels)
   const mcqOptions = useMemo(() => {
     if (!currentCard) return [];
-    const pool = allLocations.length > 0 ? allLocations : deck;
-    return generateRecallOptions(currentCard, pool, 4);
-  }, [currentCard, allLocations, deck]);
+    return generateRecallOptions(currentCard, distractorPool, 4, {
+      deckIds: deckIdSet,
+    });
+  }, [currentCard, distractorPool, deckIdSet]);
+
+  // Dynamic 2-Statement UPSC Prelims Trap question for Mode 2
+  const trapQuestion = useMemo(() => {
+    if (!currentCard) return null;
+    return buildUpscStatementTrapQuestion(
+      currentCard,
+      distractorPool,
+      deckIdSet
+    );
+  }, [currentCard, distractorPool, deckIdSet]);
+
+  // Entity-type prompt resolver (fixes "Himalayan River" mismatch on Confluences/Passes/etc.)
+  const entityMeta = useMemo(
+    () => (currentCard ? resolveRecallEntityType(currentCard) : null),
+    [currentCard]
+  );
+
+  // Build rich, spoiler-free UPSC clue for Tap-on-Map & Progressive Hint Level 2
+  const safeClueText = useMemo(() => {
+    if (!currentCard) return '';
+    const curated = clueById.get(currentCard.id);
+    const rawCurated = isHi ? curated?.hi : curated?.en;
+    const parenClue = extractParentheticalClue(currentCard.name);
+    const fallbackFact =
+      (isHi && currentCard.quick_facts_hi && currentCard.quick_facts_hi[0]) ||
+      currentCard.quick_facts[0] ||
+      currentCard.metadata?.tooltip_hook ||
+      '';
+
+    const base = rawCurated || fallbackFact;
+    const redactedBase = redactLocationNameFromText(base, currentCard);
+
+    if (
+      parenClue &&
+      !redactedBase.toLowerCase().includes(parenClue.toLowerCase())
+    ) {
+      return redactedBase
+        ? `${parenClue} — ${redactedBase}`
+        : parenClue;
+    }
+    return redactedBase;
+  }, [currentCard, clueById, isHi]);
 
   // Linked UPSC Map Theory concepts (only rendered AFTER reveal so zero hints leak!)
   const revealedTheoryConcepts = useMemo(() => {
@@ -204,7 +372,7 @@ export default function FlashcardRecallBar({
     });
   }, [revealed, currentCard]);
 
-  // Emit live session stats for MappingHubClient's compact top Recall pill
+  // Emit live session stats for MappingHubClient's compact top Recall pill -> recordAtlasRecallProgress
   useEffect(() => {
     const attemptedSet = new Set<string>([...knewIds, ...missedIds]);
     onSessionStatsChange?.({
@@ -226,16 +394,31 @@ export default function FlashcardRecallBar({
     };
   }, [revealed, finished, currentCard, onRevealStateChange]);
 
+  // Hide Amber highlight on target pin during unrevealed Tap-on-Map mode; restore on reveal or other modes
+  useEffect(() => {
+    const shouldShowAmberTarget =
+      finished ||
+      activeDrillMode !== 'tap_map' ||
+      (revealed && verdict?.kind !== 'map_tap_correct');
+    onTargetVisibilityChange?.(shouldShowAmberTarget);
+    return () => {
+      onTargetVisibilityChange?.(true);
+    };
+  }, [finished, activeDrillMode, revealed, verdict, onTargetVisibilityChange]);
+
   // Reset per-card local state cleanly whenever index or deck changes
   useEffect(() => {
     setRevealed(false);
-    setShowHint(false);
+    setHintLevel(0);
     setVaultToast(null);
     setTypedAnswer('');
     setWrongTryHint(false);
+    setWrongTapFeedback(null);
+    setTapWrongCount(0);
     setPinFallbackMcq(false);
     setVerdict(null);
-  }, [currentIndex, deck]);
+    onHighlightPins?.({});
+  }, [currentIndex, deck, onHighlightPins]);
 
   // Reset entire session when deck identity changes
   useEffect(() => {
@@ -244,13 +427,16 @@ export default function FlashcardRecallBar({
     setStreak(0);
     setFinished(false);
     setRevealed(false);
-    setShowHint(false);
+    setHintLevel(0);
     setVaultToast(null);
     setTypedAnswer('');
     setWrongTryHint(false);
+    setWrongTapFeedback(null);
+    setTapWrongCount(0);
     setPinFallbackMcq(false);
     setVerdict(null);
-  }, [deck]);
+    onHighlightPins?.({});
+  }, [deck, onHighlightPins]);
 
   const checkGuestAttemptGate = useCallback(
     (card: MapLocationWithQuestions): boolean => {
@@ -267,6 +453,7 @@ export default function FlashcardRecallBar({
   );
 
   const advanceCard = useCallback(() => {
+    onHighlightPins?.({});
     if (currentIndex + 1 >= deck.length) {
       setFinished(true);
     } else {
@@ -287,6 +474,7 @@ export default function FlashcardRecallBar({
     isGuest,
     onIndexChange,
     onRequestGuestSignIn,
+    onHighlightPins,
   ]);
 
   const recordCorrectRecall = useCallback(
@@ -328,7 +516,71 @@ export default function FlashcardRecallBar({
     [isHi, onMarkWeak, onWeakListMutated]
   );
 
-  // Submit typed answer
+  // Handle direct map pin taps in Reverse Spatial ("Tap on Map") mode!
+  useEffect(() => {
+    if (!selectedPinEvent) return;
+    if (selectedPinEvent.seq === lastHandledPinSeqRef.current) return;
+    lastHandledPinSeqRef.current = selectedPinEvent.seq;
+
+    if (
+      finished ||
+      revealed ||
+      !currentCard ||
+      activeDrillMode !== 'tap_map'
+    ) {
+      return;
+    }
+
+    const picked = selectedPinEvent.loc;
+    if (picked.id === currentCard.id) {
+      if (!checkGuestAttemptGate(currentCard)) return;
+      setWrongTapFeedback(null);
+      setVerdict({
+        kind: 'map_tap_correct',
+        attempts: tapWrongCount + 1,
+      });
+      setRevealed(true);
+      onHighlightPins?.({
+        correctLocationId: currentCard.id,
+        wrongLocationId: null,
+      });
+      onFocusLocation?.({
+        lat: currentCard.lat,
+        lng: currentCard.lng,
+        zoom: Math.max(currentCard.zoom_level, 6),
+        location: currentCard,
+        seq: Date.now(),
+      });
+      recordCorrectRecall(currentCard);
+    } else {
+      const cleanedPickedName = stripRecallOptionSpoilers(
+        pickLang(lang, picked.name, picked.name_hi)
+      );
+      setTapWrongCount((prev) => prev + 1);
+      setWrongTapFeedback({
+        locId: picked.id,
+        cleanName: cleanedPickedName,
+      });
+      onHighlightPins?.({
+        correctLocationId: null,
+        wrongLocationId: picked.id,
+      });
+    }
+  }, [
+    selectedPinEvent,
+    finished,
+    revealed,
+    currentCard,
+    activeDrillMode,
+    tapWrongCount,
+    lang,
+    checkGuestAttemptGate,
+    onHighlightPins,
+    onFocusLocation,
+    recordCorrectRecall,
+  ]);
+
+  // Submit typed answer (Hard Identify — Type Mode)
   const handleTypedSubmit = useCallback(
     (e?: React.FormEvent) => {
       if (e) e.preventDefault();
@@ -369,7 +621,7 @@ export default function FlashcardRecallBar({
     ]
   );
 
-  // Pick one of the 4 MCQ options
+  // Pick one of the 4 proximity MCQ options (Hard Identify — 4 Options Mode)
   const handlePickMcqOption = useCallback(
     (picked: MapLocationWithQuestions) => {
       if (!currentCard || revealed) return;
@@ -380,9 +632,17 @@ export default function FlashcardRecallBar({
 
       if (picked.id === currentCard.id) {
         setVerdict({ kind: 'mcq_correct', pickedOptionId: picked.id });
+        onHighlightPins?.({
+          correctLocationId: currentCard.id,
+          wrongLocationId: null,
+        });
         recordCorrectRecall(currentCard);
       } else {
         setVerdict({ kind: 'mcq_wrong', pickedOptionId: picked.id });
+        onHighlightPins?.({
+          correctLocationId: null,
+          wrongLocationId: picked.id,
+        });
         void recordMissedRecall(currentCard);
       }
     },
@@ -390,10 +650,59 @@ export default function FlashcardRecallBar({
       currentCard,
       revealed,
       checkGuestAttemptGate,
+      onHighlightPins,
       recordCorrectRecall,
       recordMissedRecall,
     ]
   );
+
+  // Pick one of the 4 Prelims Statement Trap options (A/B/C/D)
+  const handlePickTrapOption = useCallback(
+    (pickedKey: 'A' | 'B' | 'C' | 'D') => {
+      if (!currentCard || !trapQuestion || revealed) return;
+      if (!checkGuestAttemptGate(currentCard)) return;
+
+      setRevealed(true);
+      if (pickedKey === trapQuestion.correctKey) {
+        setVerdict({ kind: 'trap_correct', pickedKey });
+        onHighlightPins?.({
+          correctLocationId: currentCard.id,
+          wrongLocationId: null,
+        });
+        recordCorrectRecall(currentCard);
+      } else {
+        setVerdict({ kind: 'trap_wrong', pickedKey });
+        void recordMissedRecall(currentCard);
+      }
+    },
+    [
+      currentCard,
+      trapQuestion,
+      revealed,
+      checkGuestAttemptGate,
+      onHighlightPins,
+      recordCorrectRecall,
+      recordMissedRecall,
+    ]
+  );
+
+  // Progressive Hint button handler (0 -> 1 State -> 2 Clue) without spoiling name or active Trap statement
+  const handleCycleHint = useCallback(() => {
+    if (!currentCard || revealed) return;
+    const canRevealState =
+      Boolean(currentCard.state_or_country) &&
+      !(activeDrillMode === 'upsc_trap' && trapQuestion?.testsState);
+
+    setHintLevel((prev) => {
+      if (prev === 0) {
+        return canRevealState ? 1 : 2;
+      }
+      if (prev === 1) {
+        return safeClueText && activeDrillMode !== 'tap_map' ? 2 : 0;
+      }
+      return 0;
+    });
+  }, [currentCard, revealed, activeDrillMode, trapQuestion, safeClueText]);
 
   // Escape-hatch "Reveal Answer"
   const handleRevealEscapeHatch = useCallback(() => {
@@ -402,7 +711,26 @@ export default function FlashcardRecallBar({
     setVerdict({ kind: 'revealed' });
     setRevealed(true);
     setStreak(0);
-  }, [currentCard, revealed]);
+    if (activeDrillMode === 'tap_map') {
+      // Lock spatial memory: clear wrong flash, glow target in Amber, and fly to it!
+      onHighlightPins?.({});
+      onTargetVisibilityChange?.(true);
+      onFocusLocation?.({
+        lat: currentCard.lat,
+        lng: currentCard.lng,
+        zoom: Math.max(currentCard.zoom_level, 6),
+        location: currentCard,
+        seq: Date.now(),
+      });
+    }
+  }, [
+    currentCard,
+    revealed,
+    activeDrillMode,
+    onHighlightPins,
+    onTargetVisibilityChange,
+    onFocusLocation,
+  ]);
 
   // Manual Knew / Missed buttons (for passive Reveal flow)
   const handleMarkKnewAndNext = useCallback(() => {
@@ -433,20 +761,18 @@ export default function FlashcardRecallBar({
     setStreak(0);
     setFinished(false);
     setRevealed(false);
-    setShowHint(false);
+    setHintLevel(0);
     setTypedAnswer('');
     setWrongTryHint(false);
+    setWrongTapFeedback(null);
+    setTapWrongCount(0);
     setPinFallbackMcq(false);
     setVerdict(null);
+    onHighlightPins?.({});
     onIndexChange(0);
   };
 
-  // Keyboard shortcuts:
-  // - In MCQ mode (unrevealed, not in input): 1-4 picks A-D
-  // - H = toggle Hint (unrevealed, not in input)
-  // - Space = Reveal (unrevealed, not in input)
-  // - ArrowRight / Enter (after reveal, not in input) = Next Pin
-  // - Escape = Exit Recall
+  // Keyboard shortcuts across all 3 drill modes
   useEffect(() => {
     if (shortcutsDisabled || finished || !currentCard) return;
 
@@ -471,8 +797,8 @@ export default function FlashcardRecallBar({
 
       if (isTextInput) return;
 
-      // 1-4 selects 4-Option MCQ choices when open
-      if (!revealed && activeViewMode === 'mcq') {
+      // 1-4 picks A-D in Hard Identify (4 Options) OR UPSC Statement Trap
+      if (!revealed) {
         const idxMap: Record<string, number> = {
           '1': 0,
           '2': 1,
@@ -480,10 +806,21 @@ export default function FlashcardRecallBar({
           '4': 3,
         };
         const optIdx = idxMap[e.key];
-        if (optIdx !== undefined && mcqOptions[optIdx]) {
-          e.preventDefault();
-          handlePickMcqOption(mcqOptions[optIdx]);
-          return;
+        if (optIdx !== undefined) {
+          if (activeDrillMode === 'identify' && activeViewMode === 'mcq') {
+            if (mcqOptions[optIdx]) {
+              e.preventDefault();
+              handlePickMcqOption(mcqOptions[optIdx]);
+              return;
+            }
+          } else if (activeDrillMode === 'upsc_trap') {
+            const trapOpt = TRAP_OPTIONS[optIdx];
+            if (trapOpt) {
+              e.preventDefault();
+              handlePickTrapOption(trapOpt.key);
+              return;
+            }
+          }
         }
       }
 
@@ -495,7 +832,7 @@ export default function FlashcardRecallBar({
 
       if ((e.key === 'h' || e.key === 'H') && !revealed) {
         e.preventDefault();
-        setShowHint((prev) => !prev);
+        handleCycleHint();
         return;
       }
 
@@ -505,7 +842,12 @@ export default function FlashcardRecallBar({
         return;
       }
 
-      if (revealed && e.key === 'Enter' && verdict && verdict.kind !== 'revealed') {
+      if (
+        revealed &&
+        e.key === 'Enter' &&
+        verdict &&
+        verdict.kind !== 'revealed'
+      ) {
         e.preventDefault();
         advanceCard();
         return;
@@ -538,10 +880,13 @@ export default function FlashcardRecallBar({
     finished,
     currentCard,
     revealed,
+    activeDrillMode,
     activeViewMode,
     mcqOptions,
     verdict,
     handlePickMcqOption,
+    handlePickTrapOption,
+    handleCycleHint,
     handleRevealEscapeHatch,
     advanceCard,
     handleMarkKnewAndNext,
@@ -615,21 +960,23 @@ export default function FlashcardRecallBar({
     );
   }
 
-  if (!currentCard) return null;
+  if (!currentCard || !entityMeta) return null;
 
-  const palette = getSemanticFeaturePalette(currentCard);
   const progressPct = Math.round(((currentIndex + 1) / deck.length) * 100);
-  const clue = clueById.get(currentCard.id);
-  const clueText = isHi ? clue?.hi : clue?.en;
   const facts = (
     isHi && currentCard.quick_facts_hi && currentCard.quick_facts_hi.length > 0
       ? currentCard.quick_facts_hi
       : currentCard.quick_facts
   ).slice(0, 2);
   const hasMoreCards = currentIndex + 1 < deck.length;
+  const isWrongVerdict =
+    verdict?.kind === 'mcq_wrong' || verdict?.kind === 'trap_wrong';
+  const canShowStateHint =
+    Boolean(currentCard.state_or_country) &&
+    !(activeDrillMode === 'upsc_trap' && trapQuestion?.testsState);
 
   return (
-    <div className="pointer-events-auto mx-auto max-h-[68vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 shadow-[0_18px_50px_rgba(26,24,21,0.24)] backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
+    <div className="pointer-events-auto mx-auto max-h-[70vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DED5C3] bg-[#FBF8F1]/97 shadow-[0_18px_50px_rgba(26,24,21,0.24)] backdrop-blur-xl dark:border-[#2E2A24] dark:bg-[#1D1B18]/97">
       {/* Slim Amber-Gold Progress Rail */}
       <div className="h-1 w-full bg-[#EDE6D6] dark:bg-[#26231E]">
         <div
@@ -639,7 +986,7 @@ export default function FlashcardRecallBar({
       </div>
 
       <div className="p-3.5 sm:p-4">
-        {/* Top Meta Strip: Progress + Topic + Mode Segmented Toggle (Type | 4 Options) + Close */}
+        {/* Top Meta Strip: Progress + Topic + Drill-Style Switcher + Close */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="metric-num inline-flex items-center gap-1.5 rounded-full border border-[#D97706]/35 bg-[#D97706]/12 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-[#B45309] tabular-nums dark:border-[#D99B43]/40 dark:bg-[#D99B43]/15 dark:text-[#D99B43]">
@@ -659,46 +1006,68 @@ export default function FlashcardRecallBar({
             )}
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Compact Mode Preference Segmented Pill: Type | 4 Options */}
+          <div className="flex items-center gap-1.5">
+            {/* Compact Drill-Style Selector: Mixed UPSC | Identify | Tap on Map | UPSC Trap */}
             <div
               role="group"
-              aria-label={isHi ? 'रिकॉल मोड शैली' : 'Recall answer style'}
+              aria-label={isHi ? 'UPSC ड्रिल प्रकार' : 'UPSC recall drill style'}
               className="inline-flex items-center rounded-lg border border-[#DED5C3] bg-[#F6F1E7] p-0.5 dark:border-[#2E2A24] dark:bg-[#141311]"
             >
-              <button
-                type="button"
-                aria-pressed={preferredMode === 'type'}
-                onClick={() => handleSetPreferredMode('type')}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold transition ${
-                  preferredMode === 'type'
-                    ? 'bg-[#1A1815] text-[#FBF8F1] dark:bg-[#F3EFE6] dark:text-[#141311]'
-                    : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                }`}
-              >
-                <Keyboard className="h-3 w-3" />
-                <span>{isHi ? 'लिखें' : 'Type'}</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={preferredMode === 'mcq'}
-                onClick={() => handleSetPreferredMode('mcq')}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold transition ${
-                  preferredMode === 'mcq'
-                    ? 'bg-[#1A1815] text-[#FBF8F1] dark:bg-[#F3EFE6] dark:text-[#141311]'
-                    : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
-                }`}
-              >
-                <ListChecks className="h-3 w-3" />
-                <span>{isHi ? '4 विकल्प' : '4 Options'}</span>
-              </button>
+              {(
+                [
+                  {
+                    id: 'mixed',
+                    labelEn: 'Mixed',
+                    labelHi: 'मिक्स्ड',
+                    Icon: Shuffle,
+                  },
+                  {
+                    id: 'identify',
+                    labelEn: 'Identify',
+                    labelHi: 'पहचानें',
+                    Icon: ListChecks,
+                  },
+                  {
+                    id: 'tap_map',
+                    labelEn: 'Tap Map',
+                    labelHi: 'मैप टैप',
+                    Icon: Crosshair,
+                  },
+                  {
+                    id: 'upsc_trap',
+                    labelEn: 'UPSC Trap',
+                    labelHi: 'कथन ट्रैप',
+                    Icon: ShieldAlert,
+                  },
+                ] as const
+              ).map(({ id, labelEn, labelHi, Icon }) => {
+                const isActive = drillPref === id;
+                const disabled = id === 'tap_map' && deck.length < 2;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    disabled={disabled}
+                    aria-pressed={isActive}
+                    onClick={() => handleSetDrillPref(id)}
+                    className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                      isActive
+                        ? 'bg-[#14532D] text-[#FBF8F1] shadow-xs dark:bg-[#34A876] dark:text-[#141311]'
+                        : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                    }`}
+                  >
+                    <Icon className="h-2.5 w-2.5 shrink-0" />
+                    <span>{isHi ? labelHi : labelEn}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <button
               type="button"
               onClick={onExit}
               aria-label="Exit Flashcard Recall"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -706,63 +1075,289 @@ export default function FlashcardRecallBar({
         </div>
 
         {/* ================================================================ */}
-        {/* BEFORE REVEAL: Active Typing Recall OR 4-Option MCQ + Escape     */}
+        {/* BEFORE REVEAL: 3 UPSC Recall Drill Modes (Zero Spoiler Leaks!)   */}
         {/* ================================================================ */}
         {!revealed ? (
           <div className="mt-3 space-y-3">
-            {/* Prompt + Non-leaking Clues + Hint Toggle */}
-            <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
-              <div className="min-w-0">
+            {/* Sub-header row: Drill Badge + Accurate Entity Prompt + (Type|4 Options for Identify) + Hint */}
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${
+                      activeDrillMode === 'tap_map'
+                        ? 'border-sky-700/30 bg-sky-700/10 text-sky-900 dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-200'
+                        : activeDrillMode === 'upsc_trap'
+                          ? 'border-[#B45309]/35 bg-[#B45309]/10 text-[#9A3412] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/15 dark:text-[#FBBF24]'
+                          : 'border-[#14532D]/30 bg-[#14532D]/10 text-[#14532D] dark:border-[#34A876]/35 dark:bg-[#34A876]/15 dark:text-[#6EE7B7]'
+                    }`}
+                  >
+                    {activeDrillMode === 'tap_map'
+                      ? isHi
+                        ? 'रिवर्स मैप टैप'
+                        : 'TAP ON MAP'
+                      : activeDrillMode === 'upsc_trap'
+                        ? isHi
+                          ? 'UPSC 2-कथन प्रीलिम्स ट्रैप'
+                          : 'UPSC STATEMENT TRAP'
+                        : isHi
+                          ? 'हार्ड पिन पहचान'
+                          : 'HARD IDENTIFY'}
+                  </span>
+                  <span className="font-mono text-[9.5px] font-semibold text-[#5C564C] dark:text-[#A39B8E]">
+                    {isHi ? entityMeta.labelHi : entityMeta.labelEn}
+                  </span>
+                </div>
+
+                {/* Accurate Dynamic Entity Prompt (ZERO state/region leak before reveal!) */}
                 <p
                   className={`text-sm font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
                 >
-                  {isHi
-                    ? `मानचित्र पर सुनहरे रंग में हाइलाइट किए गए ${palette.kindLabelHi} की पहचान करें।`
-                    : `Identify the highlighted ${palette.kindLabel} glowing in Amber-Gold on the map.`}
-                </p>
-                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10.5px] text-[#5C564C] dark:text-[#A39B8E]">
-                  <span>
-                    {currentCard.region === 'india'
+                  {activeDrillMode === 'tap_map'
+                    ? isHi
+                      ? `मानचित्र पर इस ${entityMeta.labelHi} के पिन पर टैप करें:`
+                      : `Tap the pin on the map for this ${entityMeta.labelEn}:`
+                    : activeDrillMode === 'upsc_trap'
                       ? isHi
-                        ? 'भारत एटलस'
-                        : 'India Atlas'
+                        ? `हाइलाइट किए गए ${entityMeta.labelHi} के बारे में निम्नलिखित कथनों पर विचार करें:`
+                        : `Consider the following statements about the highlighted ${entityMeta.labelEn}:`
                       : isHi
-                        ? 'विश्व एटलस'
-                        : 'World Atlas'}
-                  </span>
-                  {currentCard.state_or_country && (
-                    <span>· {currentCard.state_or_country}</span>
-                  )}
-                </div>
+                        ? entityMeta.promptHi
+                        : entityMeta.promptEn}
+                </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setShowHint((prev) => !prev)}
-                className={`inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition sm:self-center ${
-                  showHint
-                    ? 'border-[#B45309]/40 bg-[#B45309]/12 text-[#B45309] dark:border-[#D99B43]/40 dark:bg-[#D99B43]/15 dark:text-[#D99B43]'
-                    : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]'
-                }`}
-              >
-                <HelpCircle className="h-3.5 w-3.5" />
-                <span>{isHi ? 'हिंट' : 'Hint'}</span>
-              </button>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {/* Fixed Single-Source-of-Truth Type | 4 Options Toggle (Identify mode only) */}
+                {activeDrillMode === 'identify' && (
+                  <div
+                    role="group"
+                    aria-label={isHi ? 'उत्तर देने का तरीका' : 'Identify input mode'}
+                    className="inline-flex items-center rounded-lg border border-[#DED5C3] bg-[#F6F1E7] p-0.5 dark:border-[#2E2A24] dark:bg-[#141311]"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={activeViewMode === 'type'}
+                      onClick={() => handleSetPreferredMode('type')}
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold transition ${
+                        activeViewMode === 'type'
+                          ? 'bg-[#1A1815] text-[#FBF8F1] shadow-xs dark:bg-[#F3EFE6] dark:text-[#141311]'
+                          : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                      }`}
+                    >
+                      <Keyboard className="h-3 w-3" />
+                      <span>{isHi ? 'लिखें' : 'Type'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={activeViewMode === 'mcq'}
+                      onClick={() => handleSetPreferredMode('mcq')}
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold transition ${
+                        activeViewMode === 'mcq'
+                          ? 'bg-[#1A1815] text-[#FBF8F1] shadow-xs dark:bg-[#F3EFE6] dark:text-[#141311]'
+                          : 'text-[#5C564C] hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]'
+                      }`}
+                    >
+                      <ListChecks className="h-3 w-3" />
+                      <span>{isHi ? '4 विकल्प' : '4 Options'}</span>
+                    </button>
+                  </div>
+                )}
+
+                {/* Progressive Hint Button (reveals State -> Redacted Clue ONLY on click!) */}
+                {(canShowStateHint ||
+                  (safeClueText && activeDrillMode !== 'tap_map')) && (
+                  <button
+                    type="button"
+                    onClick={handleCycleHint}
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1.5 text-[10.5px] font-semibold transition ${
+                      hintLevel > 0
+                        ? 'border-[#B45309]/40 bg-[#B45309]/12 text-[#B45309] dark:border-[#D99B43]/40 dark:bg-[#D99B43]/15 dark:text-[#D99B43]'
+                        : 'border-[#DED5C3] bg-[#F6F1E7] text-[#5C564C] hover:border-[#14532D]/40 hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E]'
+                    }`}
+                  >
+                    <HelpCircle className="h-3 w-3" />
+                    <span>
+                      {hintLevel === 0
+                        ? isHi
+                          ? 'हिंट'
+                          : 'Hint'
+                        : hintLevel === 1 &&
+                            safeClueText &&
+                            activeDrillMode !== 'tap_map'
+                          ? isHi
+                            ? 'और हिंट'
+                            : 'More Hint'
+                          : isHi
+                            ? 'हिंट छिपाएँ'
+                            : 'Hide Hint'}
+                    </span>
+                  </button>
+                )}
+              </div>
             </div>
 
-            {showHint && clueText && (
+            {/* Progressive Hint Box (Only appears when user explicitly clicks Hint) */}
+            {hintLevel > 0 && (
               <div
-                className={`rounded-xl border border-[#D97706]/30 bg-[#D97706]/[0.08] px-3 py-2 text-xs leading-relaxed text-[#1A1815] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/10 dark:text-[#F3EFE6] ${langFont}`}
+                className={`space-y-1 rounded-xl border border-[#D97706]/30 bg-[#D97706]/[0.08] px-3 py-2 text-xs leading-relaxed text-[#1A1815] dark:border-[#D99B43]/35 dark:bg-[#D99B43]/10 dark:text-[#F3EFE6] ${langFont}`}
               >
-                <span className="mr-1.5 font-mono text-[10px] font-bold uppercase text-[#B45309] dark:text-[#D99B43]">
-                  {isHi ? 'संकेत:' : 'Clue:'}
-                </span>
-                {clueText}
+                {canShowStateHint && currentCard.state_or_country && (
+                  <div>
+                    <span className="mr-1.5 font-mono text-[10px] font-bold uppercase text-[#B45309] dark:text-[#D99B43]">
+                      {isHi ? 'राज्य / क्षेत्र:' : 'State / Region:'}
+                    </span>
+                    <span className="font-semibold">
+                      {currentCard.state_or_country}
+                    </span>
+                  </div>
+                )}
+                {hintLevel === 2 &&
+                  safeClueText &&
+                  activeDrillMode !== 'tap_map' && (
+                    <div>
+                      <span className="mr-1.5 font-mono text-[10px] font-bold uppercase text-[#B45309] dark:text-[#D99B43]">
+                        {isHi ? 'संकेत:' : 'Clue:'}
+                      </span>
+                      <span>{safeClueText}</span>
+                    </div>
+                  )}
               </div>
             )}
 
-            {/* MODE A: TYPE-TO-ANSWER FLOW */}
-            {activeViewMode === 'type' ? (
+            {/* ============================================================ */}
+            {/* DRILL MODE 1: TAP ON MAP (Reverse Spatial Recall)            */}
+            {/* ============================================================ */}
+            {activeDrillMode === 'tap_map' ? (
+              <div className="space-y-2.5">
+                <div className="rounded-xl border border-sky-700/30 bg-sky-700/[0.07] px-3.5 py-2.5 dark:border-sky-400/30 dark:bg-sky-500/[0.1]">
+                  <p
+                    className={`text-xs font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] sm:text-[13px] ${langFont}`}
+                  >
+                    {safeClueText ||
+                      (isHi
+                        ? `मानचित्र पर सही ${entityMeta.labelHi} खोजकर टैप करें।`
+                        : `Locate and tap the matching ${entityMeta.labelEn} dot on the map.`)}
+                  </p>
+                </div>
+
+                {wrongTapFeedback ? (
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-[#B91C1C]/35 bg-[#B91C1C]/10 px-3 py-2 text-xs font-semibold text-[#991B1B] dark:border-[#F87171]/40 dark:bg-[#F87171]/15 dark:text-[#FCA5A5]">
+                    <div className="flex items-center gap-1.5">
+                      <XCircle className="h-4 w-4 shrink-0" />
+                      <span className={langFont}>
+                        {isHi
+                          ? `आपने "${wrongTapFeedback.cleanName}" टैप किया — फिर प्रयास करें या उत्तर देखें।`
+                          : `You tapped ${wrongTapFeedback.cleanName} — try again or Reveal.`}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleRevealEscapeHatch}
+                      className="shrink-0 rounded-lg border border-current/30 bg-[#FBF8F1]/85 px-2 py-0.5 font-mono text-[10px] font-bold transition hover:bg-[#B91C1C] hover:text-white dark:bg-[#141311]/70"
+                    >
+                      {isHi ? 'उत्तर देखें' : 'Reveal'}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 rounded-xl border border-dashed border-[#DED5C3] bg-[#F6F1E7]/75 px-3 py-2 text-[11px] text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#141311]/75 dark:text-[#A39B8E]">
+                    <Crosshair className="h-3.5 w-3.5 shrink-0 text-[#0369A1] dark:text-[#38BDF8]" />
+                    <span className={langFont}>
+                      {isHi
+                        ? 'सभी पिन तटस्थ बिंदुओं के रूप में दिख रहे हैं — सीधे मानचित्र पर सही पिन टैप करें।'
+                        : 'Target highlight & labels are hidden — tap any neutral pin directly on the map.'}
+                    </span>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={handleRevealEscapeHatch}
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-[#5C564C] transition hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    <span>{isHi ? 'उत्तर देखें' : 'Reveal'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={advanceCard}
+                    className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1 text-xs font-semibold text-[#5C564C] transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                  >
+                    <span>{isHi ? 'अगला' : 'Skip'}</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
+            ) : activeDrillMode === 'upsc_trap' && trapQuestion ? (
+              /* ============================================================ */
+              /* DRILL MODE 2: UPSC 2-STATEMENT PRELIMS TRAP MCQ              */
+              /* ============================================================ */
+              <div className="space-y-2.5">
+                <ul className="space-y-1.5">
+                  {trapQuestion.statements.map((stmt) => (
+                    <li
+                      key={stmt.id}
+                      className={`flex items-start gap-2 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-xs leading-relaxed text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] ${langFont}`}
+                    >
+                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-md bg-[#1A1815] font-mono text-[10px] font-bold text-[#FBF8F1] dark:bg-[#F3EFE6] dark:text-[#141311]">
+                        {stmt.id}
+                      </span>
+                      <span>{isHi ? stmt.text_hi : stmt.text_en}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="font-mono text-[10.5px] font-semibold text-[#5C564C] dark:text-[#A39B8E]">
+                  {isHi
+                    ? 'उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?'
+                    : 'Which of the statements given above is/are correct?'}
+                </p>
+
+                <div className="grid grid-cols-2 gap-2">
+                  {TRAP_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() => handlePickTrapOption(opt.key)}
+                      className={`flex items-center gap-2 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-3 py-2 text-left text-xs font-semibold text-[#1A1815] transition hover:border-[#14532D] hover:bg-[#FBF8F1] focus:outline-none focus:ring-2 focus:ring-[#14532D]/25 dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#F3EFE6] dark:hover:border-[#34A876] dark:hover:bg-[#1D1B18] ${langFont}`}
+                    >
+                      <span className="metric-num inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#DED5C3] bg-[#FBF8F1] font-mono text-[10.5px] font-bold text-[#5C564C] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#A39B8E]">
+                        {opt.key}
+                      </span>
+                      <span>{isHi ? opt.labelHi : opt.labelEn}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <span className="hidden font-mono text-[10px] text-[#5C564C]/80 dark:text-[#A39B8E]/80 sm:inline">
+                    {isHi ? 'शॉर्टकट: 1–4 चुनें' : 'Keys 1–4 to answer'}
+                  </span>
+                  <div className="ml-auto flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleRevealEscapeHatch}
+                      className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-[#5C564C] transition hover:text-[#1A1815] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>{isHi ? 'उत्तर देखें' : 'Reveal'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={advanceCard}
+                      className="inline-flex items-center gap-1 rounded-xl border border-[#DED5C3] bg-[#F6F1E7] px-2.5 py-1 text-xs font-semibold text-[#5C564C] transition hover:text-[#1A1815] dark:border-[#2E2A24] dark:bg-[#141311] dark:text-[#A39B8E] dark:hover:text-[#F3EFE6]"
+                    >
+                      <span>{isHi ? 'अगला' : 'Skip'}</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : activeViewMode === 'type' ? (
+              /* ============================================================ */
+              /* DRILL MODE 3A: HARD IDENTIFY — TYPE-TO-ANSWER                */
+              /* ============================================================ */
               <form onSubmit={handleTypedSubmit} className="space-y-2.5">
                 <div className="relative">
                   <input
@@ -777,8 +1372,8 @@ export default function FlashcardRecallBar({
                     spellCheck={false}
                     placeholder={
                       isHi
-                        ? 'जगह का नाम लिखें (जैसे Kaziranga, Narmada)'
-                        : 'Type place name (e.g., Kaziranga, Narmada) — case insensitive'
+                        ? 'जगह का नाम लिखें (जैसे Devprayag, Kaziranga, Narmada)'
+                        : 'Type place name (e.g., Devprayag, Kaziranga, Narmada) — case insensitive'
                     }
                     className={`w-full rounded-xl border bg-[#F6F1E7] px-3.5 py-2.5 text-xs font-medium text-[#1A1815] placeholder:text-[#5C564C]/75 focus:outline-none focus:ring-2 dark:bg-[#141311] dark:text-[#F3EFE6] dark:placeholder:text-[#A39B8E]/70 sm:text-sm ${
                       wrongTryHint
@@ -794,7 +1389,7 @@ export default function FlashcardRecallBar({
                     <span>
                       {isHi
                         ? 'सही नहीं — फिर प्रयास करें, 4 विकल्प चुनें या उत्तर देखें।'
-                        : 'Not quite — try again, use 4 Options, or Reveal.'}
+                        : 'Not quite — try again, switch to 4 Options, or Reveal.'}
                     </span>
                   </p>
                 )}
@@ -845,11 +1440,17 @@ export default function FlashcardRecallBar({
                 </div>
               </form>
             ) : (
-              /* MODE B: 4-OPTION MCQ FLOW */
+              /* ============================================================ */
+              /* DRILL MODE 3B: HARD IDENTIFY — PROXIMITY 4-OPTION MCQ        */
+              /* (Parenthetical spoilers stripped until Reveal!)              */
+              /* ============================================================ */
               <div className="space-y-2.5">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {mcqOptions.map((opt, idx) => {
                     const letter = OPTION_LETTERS[idx] ?? 'A';
+                    const cleanLabel = stripRecallOptionSpoilers(
+                      pickLang(lang, opt.name, opt.name_hi)
+                    );
                     return (
                       <button
                         key={opt.id}
@@ -861,7 +1462,7 @@ export default function FlashcardRecallBar({
                           {letter}
                         </span>
                         <span className="line-clamp-2 leading-snug">
-                          {pickLang(lang, opt.name, opt.name_hi)}
+                          {cleanLabel}
                         </span>
                       </button>
                     );
@@ -909,20 +1510,20 @@ export default function FlashcardRecallBar({
           </div>
         ) : (
           /* ============================================================== */
-          /* AFTER REVEAL: Verdict + Details + Facts + Theory Chips + Next  */
+          /* AFTER REVEAL: Verdict + Explanations + Full Name + Facts + Next*/
           /* ============================================================== */
           <div className="mt-3 space-y-3">
             {/* Instant Verdict Banner */}
             {verdict && verdict.kind !== 'revealed' && (
               <div
                 className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${
-                  verdict.kind === 'mcq_wrong'
+                  isWrongVerdict
                     ? 'border-[#B91C1C]/35 bg-[#B91C1C]/10 text-[#991B1B] dark:border-[#F87171]/40 dark:bg-[#F87171]/15 dark:text-[#FCA5A5]'
                     : 'border-[#14532D]/35 bg-[#14532D]/12 text-[#14532D] dark:border-[#34A876]/40 dark:bg-[#34A876]/18 dark:text-[#6EE7B7]'
                 }`}
               >
                 <div className="flex items-center gap-1.5">
-                  {verdict.kind === 'mcq_wrong' ? (
+                  {isWrongVerdict ? (
                     <XCircle className="h-4 w-4 shrink-0" />
                   ) : (
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -934,18 +1535,30 @@ export default function FlashcardRecallBar({
                           ? '✓ बिल्कुल सही पहचान!'
                           : '✓ Correct!'
                         : isHi
-                          ? `✓ लगभग सही! मानक नाम: ${currentCard.name}`
-                          : `✓ Close enough! Canonical: ${currentCard.name}`
-                      : verdict.kind === 'mcq_correct'
+                          ? `✓ लगभग सही! मानक नाम: ${stripRecallOptionSpoilers(currentCard.name)}`
+                          : `✓ Close enough! Canonical: ${stripRecallOptionSpoilers(currentCard.name)}`
+                      : verdict.kind === 'map_tap_correct'
                         ? isHi
-                          ? '✓ सही विकल्प!'
-                          : '✓ Correct!'
-                        : isHi
-                          ? '✗ गलत विकल्प — सही उत्तर नीचे देखें'
-                          : '✗ Not quite — review the canonical pin below'}
+                          ? `✓ सटीक मैप टैप! (${verdict.attempts === 1 ? 'पहला प्रयास' : `${verdict.attempts} प्रयास`})`
+                          : `✓ Spot-On Map Tap! (${verdict.attempts === 1 ? 'First try' : `${verdict.attempts} tries`})`
+                        : verdict.kind === 'trap_correct'
+                          ? isHi
+                            ? `✓ सही UPSC कथन विश्लेषण (${verdict.pickedKey})!`
+                            : `✓ Cracked the UPSC Trap (${verdict.pickedKey})!`
+                          : verdict.kind === 'trap_wrong'
+                            ? isHi
+                              ? `✗ गलत विकल्प (${verdict.pickedKey}) — सही उत्तर: ${trapQuestion?.correctKey ?? ''}`
+                              : `✗ Caught by the trap (${verdict.pickedKey}) — Correct: ${trapQuestion?.correctKey ?? ''}`
+                            : verdict.kind === 'mcq_correct'
+                              ? isHi
+                                ? '✓ सही विकल्प!'
+                                : '✓ Correct!'
+                              : isHi
+                                ? '✗ गलत विकल्प — सही उत्तर नीचे देखें'
+                                : '✗ Not quite — review the canonical pin below'}
                   </span>
                 </div>
-                {streak > 1 && verdict.kind !== 'mcq_wrong' && (
+                {streak > 1 && !isWrongVerdict && (
                   <span className="metric-num shrink-0 rounded-md bg-[#14532D]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold dark:bg-[#34A876]/20">
                     {isHi ? `स्ट्रीक ${streak}` : `Streak ${streak}`}
                   </span>
@@ -953,7 +1566,52 @@ export default function FlashcardRecallBar({
               </div>
             )}
 
-            {/* Highlighted 4-Option Recap when answered via MCQ */}
+            {/* Statement-by-Statement True/False Breakdown (UPSC Trap Mode) */}
+            {activeDrillMode === 'upsc_trap' && trapQuestion && (
+              <div className="space-y-1.5">
+                {trapQuestion.statements.map((stmt) => (
+                  <div
+                    key={stmt.id}
+                    className={`rounded-xl border p-2.5 text-xs ${
+                      stmt.isTrue
+                        ? 'border-[#14532D]/30 bg-[#14532D]/[0.07] dark:border-[#34A876]/35 dark:bg-[#34A876]/10'
+                        : 'border-[#B91C1C]/30 bg-[#B91C1C]/[0.06] dark:border-[#F87171]/35 dark:bg-[#F87171]/10'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span
+                        className={`font-medium text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                      >
+                        <strong className="mr-1 font-mono">{stmt.id}.</strong>
+                        {isHi ? stmt.text_hi : stmt.text_en}
+                      </span>
+                      <span
+                        className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase ${
+                          stmt.isTrue
+                            ? 'bg-[#14532D] text-[#FBF8F1] dark:bg-[#34A876] dark:text-[#141311]'
+                            : 'bg-[#B91C1C] text-white dark:bg-[#EF4444]'
+                        }`}
+                      >
+                        {stmt.isTrue
+                          ? isHi
+                            ? 'सही ✓'
+                            : 'TRUE ✓'
+                          : isHi
+                            ? 'गलत ✗'
+                            : 'FALSE ✗'}
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-1 text-[11px] leading-relaxed text-[#5C564C] dark:text-[#D5CEC2] ${langFont}`}
+                    >
+                      {isHi ? stmt.reason_hi : stmt.reason_en}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Highlighted 4-Option Recap with FULL Names & Parenthetical Explanations Revealed */}
             {verdict &&
               (verdict.kind === 'mcq_correct' || verdict.kind === 'mcq_wrong') &&
               mcqOptions.length > 0 && (
@@ -967,18 +1625,18 @@ export default function FlashcardRecallBar({
                     return (
                       <div
                         key={opt.id}
-                        className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[11px] ${
+                        className={`flex items-start gap-2 rounded-lg border px-2.5 py-1.5 text-[11px] ${
                           isCorrectOpt
                             ? 'border-[#14532D] bg-[#14532D]/12 font-semibold text-[#14532D] dark:border-[#34A876] dark:bg-[#34A876]/18 dark:text-[#6EE7B7]'
                             : isPickedWrong
                               ? 'border-[#B91C1C] bg-[#B91C1C]/10 font-semibold text-[#991B1B] dark:border-[#F87171] dark:bg-[#F87171]/15 dark:text-[#FCA5A5]'
-                              : 'border-[#DED5C3]/60 bg-[#F6F1E7]/50 text-[#5C564C] opacity-60 dark:border-[#2E2A24] dark:bg-[#141311]/50 dark:text-[#A39B8E]'
+                              : 'border-[#DED5C3]/60 bg-[#F6F1E7]/50 text-[#5C564C] opacity-65 dark:border-[#2E2A24] dark:bg-[#141311]/50 dark:text-[#A39B8E]'
                         }`}
                       >
                         <span className="font-mono text-[10px] font-bold">
                           {letter}.
                         </span>
-                        <span className={`truncate ${langFont}`}>
+                        <span className={`leading-snug ${langFont}`}>
                           {pickLang(lang, opt.name, opt.name_hi)}
                         </span>
                       </div>
@@ -987,7 +1645,7 @@ export default function FlashcardRecallBar({
                 </div>
               )}
 
-            {/* Revealed Canonical Title + State + Linked PYQ */}
+            {/* Revealed Canonical Title (FULL with parentheticals) + State/Region + Linked PYQ */}
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
                 <h3
@@ -1001,11 +1659,18 @@ export default function FlashcardRecallBar({
                       {currentCard.name_hi}
                     </span>
                   )}
-                  {currentCard.state_or_country && (
-                    <span className="font-mono text-[10.5px] text-[#5C564C] dark:text-[#A39B8E]">
-                      · {currentCard.state_or_country}
-                    </span>
-                  )}
+                  <span className="font-mono text-[10.5px] text-[#5C564C] dark:text-[#A39B8E]">
+                    {currentCard.region === 'india'
+                      ? isHi
+                        ? 'भारत एटलस'
+                        : 'India Atlas'
+                      : isHi
+                        ? 'विश्व एटलस'
+                        : 'World Atlas'}
+                    {currentCard.state_or_country
+                      ? ` · ${currentCard.state_or_country}`
+                      : ''}
+                  </span>
                 </div>
               </div>
 
@@ -1042,14 +1707,15 @@ export default function FlashcardRecallBar({
               </ul>
             )}
 
-            {/* Linked UPSC Map Theory Chips (revealed only after answer) */}
+            {/* Linked UPSC Visual Map Theory Chips (revealed only after answer) */}
             {revealedTheoryConcepts.length > 0 && (
               <InlineConceptChips
+                key={currentCard.id}
                 concepts={revealedTheoryConcepts}
                 heading={
                   isHi
-                    ? 'संबद्ध UPSC मानचित्र सिद्धांत'
-                    : 'Linked UPSC Map Theory'
+                    ? 'संबद्ध UPSC दृश्य सिद्धांत'
+                    : 'Linked UPSC Visual Theory'
                 }
                 compact
               />

@@ -7,6 +7,8 @@ import {
   BookOpen,
   ChevronDown,
   ChevronUp,
+  Eye,
+  Lightbulb,
   MapPin,
   Search,
   Sparkles,
@@ -20,6 +22,7 @@ import {
   type MapTheoryCategory,
   type MapTheoryConcept,
 } from '@/lib/mapTheoryGlossary';
+import { MapConceptDiagram } from './MapConceptDiagrams';
 
 // ============================================================================
 // 1. InlineConceptChips — Compact Hairline Pills + Expandable Inline Card
@@ -66,7 +69,7 @@ export function InlineConceptChips({
             <span>{heading}</span>
           </span>
           <span className="font-mono text-[9.5px] text-[#5C564C] dark:text-[#A39B8E]">
-            {isHi ? 'परिभाषा हेतु टैप करें' : 'Tap to inspect'}
+            {isHi ? 'चित्र व सरल अर्थ हेतु टैप करें' : 'Tap for diagram & intuition'}
           </span>
         </div>
       )}
@@ -75,6 +78,7 @@ export function InlineConceptChips({
       <div className="flex flex-wrap gap-1.5">
         {concepts.map((concept) => {
           const isOpen = activeConcept?.slug === concept.slug;
+          const hasDiagram = Boolean(concept.diagramId);
           return (
             <button
               key={concept.slug}
@@ -91,14 +95,18 @@ export function InlineConceptChips({
                   : 'border-[#DED5C3] bg-[#FBF8F1] text-[#1A1815] hover:border-[#14532D]/50 hover:text-[#14532D] dark:border-[#2E2A24] dark:bg-[#1D1B18] dark:text-[#E5DFD3] dark:hover:border-[#34A876]/55 dark:hover:text-[#6EE7B7]'
               } ${langFont}`}
             >
-              <BookOpen className="h-3 w-3 shrink-0 opacity-80" />
+              {hasDiagram ? (
+                <Eye className="h-3 w-3 shrink-0 opacity-85" />
+              ) : (
+                <BookOpen className="h-3 w-3 shrink-0 opacity-80" />
+              )}
               <span>{isHi ? concept.term_hi : concept.term_en}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Expanded Inline Definition Card */}
+      {/* Expanded Inline Visual + Intuition Card */}
       {activeConcept && (
         <div className="space-y-2.5 rounded-xl border border-[#DED5C3] bg-[#FBF8F1] p-3 shadow-xs dark:border-[#2E2A24] dark:bg-[#1D1B18]">
           <div className="flex items-start justify-between gap-2">
@@ -113,6 +121,12 @@ export function InlineConceptChips({
                     ? MAP_THEORY_CATEGORY_META[activeConcept.category].short_hi
                     : MAP_THEORY_CATEGORY_META[activeConcept.category].short_en}
                 </span>
+                {activeConcept.diagramId && (
+                  <span className="inline-flex items-center gap-0.5 rounded border border-sky-700/25 bg-sky-700/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-sky-900 dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-200">
+                    <Eye className="h-2.5 w-2.5" />
+                    <span>{isHi ? 'चित्र' : 'Visual'}</span>
+                  </span>
+                )}
               </div>
               <h4
                 className={`mt-1 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
@@ -130,14 +144,30 @@ export function InlineConceptChips({
             </button>
           </div>
 
-          {/* Definition */}
-          <p
-            className={`text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
-          >
-            {isHi ? activeConcept.short_def_hi : activeConcept.short_def_en}
-          </p>
+          {/* 1. Visual Concept Diagram (5-Second Visual Grasp) */}
+          {activeConcept.diagramId && (
+            <MapConceptDiagram
+              diagramId={activeConcept.diagramId}
+              lang={lang}
+            />
+          )}
 
-          {/* UPSC Prelims Trap (Subtle Terracotta / Amber Highlight) */}
+          {/* 2. In Plain Words / आसान भाषा में (Everyday Intuition Callout) */}
+          <div className="rounded-lg border border-amber-700/25 bg-[#F6EFE2] p-2.5 dark:border-[#D99B43]/30 dark:bg-[#241F17]">
+            <div className="mb-1 inline-flex items-center gap-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#9A3412] dark:text-[#FBBF24]">
+              <Lightbulb className="h-3 w-3 shrink-0" />
+              <span>{isHi ? 'आसान भाषा में' : 'In Plain Words'}</span>
+            </div>
+            <p
+              className={`text-xs font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+            >
+              {isHi
+                ? activeConcept.simple_analogy_hi
+                : activeConcept.simple_analogy_en}
+            </p>
+          </div>
+
+          {/* 3. UPSC Prelims Trap & Map Examples */}
           <div className="rounded-lg border border-[#B45309]/30 bg-[#B45309]/[0.07] p-2.5 dark:border-[#D99B43]/35 dark:bg-[#D99B43]/10">
             <div className="mb-0.5 inline-flex items-center gap-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#9A3412] dark:text-[#FBBF24]">
               <AlertTriangle className="h-3 w-3 shrink-0" />
@@ -199,6 +229,18 @@ export function InlineConceptChips({
               </div>
             </div>
           )}
+
+          {/* 4. Formal Exam Definition (Clean Secondary Text Below) */}
+          <div className="border-t border-[#DED5C3]/75 pt-2 dark:border-[#2E2A24]">
+            <div className="mb-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+              {isHi ? 'परीक्षा परिभाषा' : 'Exam Definition'}
+            </div>
+            <p
+              className={`text-[11px] leading-relaxed text-[#5C564C] dark:text-[#C5BEB2] ${langFont}`}
+            >
+              {isHi ? activeConcept.short_def_hi : activeConcept.short_def_en}
+            </p>
+          </div>
 
           {/* PYQ Hint */}
           <div className="flex items-center gap-1 border-t border-[#DED5C3]/70 pt-1.5 font-mono text-[9.5px] text-[#5C564C] dark:border-[#2E2A24] dark:text-[#A39B8E]">
@@ -283,6 +325,8 @@ export function MapTheoryDrawer({
       const hay = [
         c.term_en,
         c.term_hi,
+        c.simple_analogy_en,
+        c.simple_analogy_hi,
         c.short_def_en,
         c.short_def_hi,
         c.upsc_trap_en,
@@ -475,6 +519,12 @@ export function MapTheoryDrawer({
                         >
                           {isHi ? catMeta.short_hi : catMeta.short_en}
                         </span>
+                        {concept.diagramId && (
+                          <span className="inline-flex items-center gap-0.5 rounded border border-sky-700/25 bg-sky-700/10 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-sky-900 dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-200">
+                            <Eye className="h-2.5 w-2.5" />
+                            <span>{isHi ? 'आरेख' : 'Visual'}</span>
+                          </span>
+                        )}
                       </div>
                       <h3
                         className={`mt-1 text-xs font-semibold text-[#1A1815] dark:text-[#F3EFE6] sm:text-[13px] ${langFont}`}
@@ -485,7 +535,9 @@ export function MapTheoryDrawer({
                         <p
                           className={`mt-0.5 line-clamp-1 text-[11px] text-[#5C564C] dark:text-[#A39B8E] ${langFont}`}
                         >
-                          {isHi ? concept.short_def_hi : concept.short_def_en}
+                          {isHi
+                            ? concept.simple_analogy_hi
+                            : concept.simple_analogy_en}
                         </p>
                       )}
                     </div>
@@ -499,14 +551,33 @@ export function MapTheoryDrawer({
                   </button>
 
                   {isExpanded && (
-                    <div className="space-y-2.5 border-t border-[#DED5C3]/80 bg-[#FBF8F1] p-3 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
-                      <p
-                        className={`text-xs leading-relaxed text-[#1A1815] dark:text-[#E5DFD3] ${langFont}`}
-                      >
-                        {isHi ? concept.short_def_hi : concept.short_def_en}
-                      </p>
+                    <div className="space-y-3 border-t border-[#DED5C3]/80 bg-[#FBF8F1] p-3 dark:border-[#2E2A24] dark:bg-[#1D1B18]">
+                      {/* 1. Visual Diagram (First!) */}
+                      {concept.diagramId && (
+                        <MapConceptDiagram
+                          diagramId={concept.diagramId}
+                          lang={lang}
+                        />
+                      )}
 
-                      {/* UPSC Trap */}
+                      {/* 2. In Plain Words / आसान भाषा में (Warm Soft Callout) */}
+                      <div className="rounded-lg border border-amber-700/25 bg-[#F6EFE2] p-2.5 dark:border-[#D99B43]/30 dark:bg-[#241F17]">
+                        <div className="mb-1 inline-flex items-center gap-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#9A3412] dark:text-[#FBBF24]">
+                          <Lightbulb className="h-3 w-3 shrink-0" />
+                          <span>
+                            {isHi ? 'आसान भाषा में' : 'In Plain Words'}
+                          </span>
+                        </div>
+                        <p
+                          className={`text-xs font-medium leading-relaxed text-[#1A1815] dark:text-[#F3EFE6] ${langFont}`}
+                        >
+                          {isHi
+                            ? concept.simple_analogy_hi
+                            : concept.simple_analogy_en}
+                        </p>
+                      </div>
+
+                      {/* 3. UPSC Trap & Indian Examples */}
                       <div className="rounded-lg border border-[#B45309]/30 bg-[#B45309]/[0.07] p-2.5 dark:border-[#D99B43]/35 dark:bg-[#D99B43]/10">
                         <div className="mb-0.5 inline-flex items-center gap-1 font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#9A3412] dark:text-[#FBBF24]">
                           <AlertTriangle className="h-3 w-3 shrink-0" />
@@ -570,6 +641,18 @@ export function MapTheoryDrawer({
                           </div>
                         </div>
                       )}
+
+                      {/* 4. Formal Exam Definition (Clean Secondary Text Below) */}
+                      <div className="border-t border-[#DED5C3]/75 pt-2 dark:border-[#2E2A24]">
+                        <div className="mb-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#5C564C] dark:text-[#A39B8E]">
+                          {isHi ? 'परीक्षा परिभाषा' : 'Formal Exam Definition'}
+                        </div>
+                        <p
+                          className={`text-[11px] leading-relaxed text-[#5C564C] dark:text-[#C5BEB2] ${langFont}`}
+                        >
+                          {isHi ? concept.short_def_hi : concept.short_def_en}
+                        </p>
+                      </div>
 
                       {/* PYQ Hint */}
                       <div className="flex items-center gap-1 border-t border-[#DED5C3]/70 pt-1.5 font-mono text-[9.5px] text-[#5C564C] dark:border-[#2E2A24] dark:text-[#A39B8E]">

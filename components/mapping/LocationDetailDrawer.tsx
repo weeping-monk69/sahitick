@@ -1303,14 +1303,15 @@ export default function LocationDetailDrawer({
             </>
           )}
 
-          {/* UPSC Map Theory & Concept Definitions */}
+          {/* UPSC Visual Map Theory & Plain-Intuition Definitions */}
           {linkedConcepts.length > 0 && (
             <InlineConceptChips
+              key={location.id}
               concepts={linkedConcepts}
               heading={
                 isHi
-                  ? 'UPSC मानचित्र सिद्धांत व शब्दावली'
-                  : 'UPSC Map Theory & Terms'
+                  ? 'UPSC दृश्य सिद्धांत व सरल शब्दावली'
+                  : 'UPSC Visual Theory & Terms'
               }
               onSelectLocationName={
                 onJumpToLocation && allLocations.length > 0
